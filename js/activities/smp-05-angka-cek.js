@@ -45,9 +45,9 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menghitung dan memeriksa digit cek dengan cara Luhn dan EAN-13, menyelidiki salah ketik yang tertangkap dan yang lolos, dan menjelaskan mengapa pengali dibutuhkan.',
   extraModes: [
-    { id: 'penghitung', icon: '🧮', label: 'Penghitung Langkah', desc: 'Ketik nomor 8 atau 13 angka; lihat setiap langkah dan keputusannya, atau cari digit ceknya', create: createCalculator },
-    { id: 'lab', icon: '🔬', label: 'Laboratorium Salah Ketik', desc: 'Tukar dua angka bersebelahan atau ubah satu angka; catat kesalahan yang lolos', create: createLab },
-    { id: 'tim', icon: '🤝', label: 'Salah Ketik Rahasia', desc: 'Tim A membuat salah ketik rahasia, tim B memeriksa dan menebak letaknya', create: createTeams },
+    { id: 'penghitung', icon: '🧮', label: 'Penghitung Langkah', desc: 'Ketik nomor 8 atau 13 angka, lalu lihat setiap langkah perhitungan dan keputusannya. Kamu juga bisa mencari digit ceknya.', create: createCalculator },
+    { id: 'lab', icon: '🔬', label: 'Laboratorium Salah Ketik', desc: 'Tukar dua angka bersebelahan atau ubah satu angka, lalu catat salah ketik mana yang lolos tanpa ketahuan.', create: createLab },
+    { id: 'tim', icon: '🤝', label: 'Salah Ketik Rahasia', desc: 'Tim A membuat salah ketik secara rahasia. Tim B memeriksa nomornya dan menebak letak salah ketiknya.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act angka-cek' });
@@ -59,11 +59,11 @@ export default {
       const next = () => { if (!solved) { solved = true; if (ctx.solved()) setTimeout(render, 2400); } };
       const ask = (prompt, opts, columns = 2, subject = null) => choice(wrap, { prompt, subject, ctx, shuffle: true, onRight: next, columns, options: opts.map(([label, correct]) => ({ label: String(label), correct })) });
       if (r === 0) fillRound(wrap, ctx, { m: 'luhn', body: '1708194', prompt: 'Kartu perpustakaan 1708194?: isi hasil yang digandakan, jumlahnya, lalu digit ceknya.', done: next });
-      else if (r === 1) fillRound(wrap, ctx, { m: 'luhn', body: ctx.rand.pick(['3141592', '2718281']), digitOnly: true, prompt: 'Cari digit cek kartu ini.', done: next });
+      else if (r === 1) fillRound(wrap, ctx, { m: 'luhn', body: ctx.rand.pick(['3141592', '2718281']), digitOnly: true, prompt: 'Cari digit cek kartu perpustakaan ini dengan cara yang sama: gandakan angka ke-1, 3, 5, dan 7, jumlahkan semuanya, lalu cari digit cek yang membuat jumlahnya kelipatan 10.', done: next });
       else if (r === 2) markRound(wrap, ctx, { items: [['luhn', '52034188'], ['luhn', '52534188'], ['luhn', '71628341'], ['luhn', '71682341']], prompt: 'Periksa nomor kartu: benar (✓) atau salah ketik (✗)?', done: next });
       else if (r === 3) ask('Nomor asli 34095521 salah ketik menjadi 34905521. Keduanya berjumlah 30 dengan cara Luhn. Apa artinya?', [['Komputer tidak tahu; angka 0 dan 9 tertukar', true], ['Komputer tahu; angka 0 dan 9 tertukar'], ['Komputer tidak tahu; angka 4 dan 0 tertukar'], ['Tidak ada yang salah ketik']], 1, numberView('luhn', '34905521'));
       else if (r === 4) fillRound(wrap, ctx, { m: 'ean', body: '899123456789', prompt: 'Kode batang keripik 899123456789?: isi hasil yang dikali 3, jumlahnya, lalu digit ceknya.', done: next });
-      else if (r === 5) fillRound(wrap, ctx, { m: 'ean', body: '899765432101', digitOnly: true, prompt: 'Cari digit cek kode batang ini.', done: next });
+      else if (r === 5) fillRound(wrap, ctx, { m: 'ean', body: '899765432101', digitOnly: true, prompt: 'Cari digit cek kode batang ini dengan cara yang sama: kalikan angkanya bergantian dengan 1 dan 3, jumlahkan, lalu cari digit cek yang membuat jumlahnya kelipatan 10.', done: next });
       else if (r === 6) labRound(wrap, ctx, { m: 'ean', start: '8992016382701', goal: 3, swapsOnly: true, done: next });
       else if (r === 7) ask('Pada EAN-13, dua angka bersebelahan yang tertukar tidak ketahuan jika selisih kedua angka itu …', [[5, true], [1], [3], [9]], 4);
       else if (r === 8) ask('Mengapa jumlah biasa (tanpa pengali) tidak bisa mengetahui angka yang tertukar?', [['Urutan tidak mengubah hasil penjumlahan (1 + 2 = 2 + 1)', true], ['Karena angkanya terlalu banyak'], ['Karena jumlahnya selalu kelipatan 10'], ['Karena tidak ada digit cek']], 1);
@@ -191,7 +191,7 @@ function labRound(wrap, ctx, { m, start, goal, swapsOnly, done }) {
     done();
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, `Laboratorium salah ketik: kode ${start}.`), el('div', { class: 'ck-lab' }, stage, log), msg);
+  wrap.append(el('p', { class: 'prompt' }, `Laboratorium salah ketik. Mulai dari kode ${start}, coba tukar dua angka bersebelahan dengan ⇄. Temukan pertukaran yang lolos, yaitu yang jumlahnya tetap kelipatan 10.`), el('div', { class: 'ck-lab' }, stage, log), msg);
 }
 
 function createCalculator(root, ctx) {
@@ -270,7 +270,7 @@ function createTeams(root, ctx) {
       },
     }));
     draw();
-    wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${reader + 1}: periksa nomor ${METHODS[m].label} ini.`), view, msg,
+    wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${reader + 1}: periksa nomor ${METHODS[m].label} ini. Benar atau salah ketik? Jika salah ketik, tebak letaknya.`), view, msg,
       el('div', { class: 'kode-baris' }, button('✓ Benar', () => { if (stage !== 'decide') return; stage = 'end'; finish(slipped ? `Salah ketiknya lolos pemeriksaan! Tim ${maker + 1} dapat poin.` : `Jumlahnya ${total(m, cur)}, bukan kelipatan 10: ini salah ketik.`, slipped ? maker : null); }, 'small'),
         button('✗ Salah ketik', () => { if (stage !== 'decide') return; if (slipped) { stage = 'end'; finish('Jumlahnya kelipatan 10, jadi pemeriksaan tidak bisa tahu.', maker); return; } stage = 'where'; msg.textContent = `Benar, jumlahnya ${total(m, cur)}. Sekarang ketuk angka yang menurutmu berubah.`; }, 'small')));
   }

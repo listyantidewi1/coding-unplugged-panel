@@ -337,7 +337,7 @@ function createMap(root, ctx) {
   }
   function drawTools() {
     tools.replaceChildren(
-      onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Peta lembar kerja'), () => { m = PETA; reset(); }),
+      onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Peta contoh'), () => { m = PETA; reset(); }),
       onTap(el('button', { class: 'seg-btn', type: 'button' }, `🎲 Peta acak (${n} desa)`), () => { m = randomMap(ctx.rand, n); reset(); }),
       onTap(el('button', { class: 'seg-btn', type: 'button' }, '−'), () => { n = Math.max(12, n - 2); drawTools(); }),
       onTap(el('button', { class: 'seg-btn', type: 'button' }, '+'), () => { n = Math.min(20, n + 2); drawTools(); }),

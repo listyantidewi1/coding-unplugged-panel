@@ -127,7 +127,7 @@ function createNames(root, ctx) {
   wrap.append(el('p', { class: 'prompt' }, 'Pembuat nama pengguna'),
     el('div', { class: 'ot-pilih' }, textInput(nama, (v) => { nama = v.replace(/\s+/g, ' ').replace(/^ /, ''); draw(); }, 'Nama rekaan', 30),
       el('label', { class: 'ot-input' }, el('small', null, 'Nomor absen'), (() => { const i = el('input', { type: 'number', min: '1', max: '40', value: String(absen) }); i.addEventListener('input', () => { absen = Math.max(1, Math.min(40, Math.round(Number(i.value)) || 1)); draw(); }); return i; })()),
-      el('div', { class: 'seg' }, [['Aturan lembar kerja', false], ['Aturan baru: kata terakhir bila kata pertama < 3 huruf', true]].map(([t, v]) => onTap(el('button', { class: `seg-btn ${baru === v ? 'on' : ''}`, type: 'button' }, t), (e) => { baru = v; e.currentTarget.parentNode.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('on', b === e.currentTarget)); draw(); }))),
+      el('div', { class: 'seg' }, [['Aturan awal', false], ['Aturan baru: kata terakhir bila kata pertama < 3 huruf', true]].map(([t, v]) => onTap(el('button', { class: `seg-btn ${baru === v ? 'on' : ''}`, type: 'button' }, t), (e) => { baru = v; e.currentTarget.parentNode.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('on', b === e.currentTarget)); draw(); }))),
       el('small', null, 'Gunakan nama rekaan. Nama yang diketik hanya dipakai di layar dan tidak disimpan.')), list);
   draw();
 }

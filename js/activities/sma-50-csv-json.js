@@ -338,7 +338,7 @@ function createParser(root, ctx) {
     panel.replaceChildren(berkas(teks, { rusak: A.rusak, cls: 'kecil' }), tabs, isi);
   }
   wrap.append(el('p', { class: 'prompt' }, 'Pengurai CSV: panen.csv'),
-    el('div', { class: 'cj-atur' }, button('Berkas lembar kerja', () => muat(CSV)), button('Hanya baris sah', () => muat(BERSIH)), button('+ baris Pak Edi,0.5,2.900', () => muat(teks.replace(/\n?$/, '\nPak Edi,0.5,2.900\n'))), button('+ baris Pak Darto lagi', () => muat(teks.replace(/\n?$/, '\nPak Darto,0.5,2900\n')))),
+    el('div', { class: 'cj-atur' }, button('Berkas contoh', () => muat(CSV)), button('Hanya baris sah', () => muat(BERSIH)), button('+ baris Pak Edi,0.5,2.900', () => muat(teks.replace(/\n?$/, '\nPak Edi,0.5,2.900\n'))), button('+ baris Pak Darto lagi', () => muat(teks.replace(/\n?$/, '\nPak Darto,0.5,2900\n')))),
     el('div', { class: 'cj-dua lebar' }, el('div', { class: 'cj-sunting' }, area, el('p', { class: 'cj-ket' }, 'Ketikan hanya tampil di layar ini dan tidak disimpan. Pakai nama rekaan.')), panel));
   hasil();
 }

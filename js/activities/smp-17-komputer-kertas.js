@@ -58,7 +58,7 @@ export const MULTIPLY = { 0: 'AMBIL 15', 1: 'TAMBAH 13', 2: 'SIMPAN 15', 3: 'AMB
 export const TASKS = {
   mundur: { prompt: 'Kotak 13 berisi 5 dan kotak 14 berisi 1. Tulis program yang menampilkan 5, 4, 3, 2, 1, lalu berhenti.', data: { 13: 5, 14: 1 }, tests: [5, 3, 1, 0].map((n) => ({ set: { 13: n, 14: 1 }, label: `kotak 13 = ${n}`, ok: (st) => st.halted && !st.galat && st.out.join() === Array.from({ length: n }, (_, i) => n - i).join() })) },
   jumlah: { prompt: 'Kotak 10, 11, 12 berisi 4, 9, 6. Simpan jumlahnya di kotak 13 dan tampilkan.', data: { 10: 4, 11: 9, 12: 6 }, tests: [[4, 9, 6], [1, 2, 3], [10, 0, -5]].map(([a, b, c]) => ({ set: { 10: a, 11: b, 12: c }, label: `${a} + ${b} + ${c}`, ok: (st) => st.halted && !st.galat && st.mem[13] === a + b + c && st.out.join() === String(a + b + c) })) },
-  tiga: { prompt: 'Tampilkan bilangan di kotak 15 sebanyak tiga kali, lalu berhenti.', data: { 15: 7 }, tests: [7, 0, -2, 12].map((n) => ({ set: { 15: n }, label: `kotak 15 = ${n}`, ok: (st) => st.halted && !st.galat && st.out.join() === [n, n, n].join() })) },
+  tiga: { prompt: 'Tulis program di kotak memori yang menampilkan bilangan di kotak 15 sebanyak tiga kali, lalu berhenti. Ketuk kotak untuk memilih perintahnya, lalu jalankan.', data: { 15: 7 }, tests: [7, 0, -2, 12].map((n) => ({ set: { 15: n }, label: `kotak 15 = ${n}`, ok: (st) => st.halted && !st.galat && st.out.join() === [n, n, n].join() })) },
 };
 export function check(mem, task) {
   return task.tests.map((t) => { const m = mem.map((c) => c); for (const [k, v] of Object.entries(t.set)) m[k] = v; const st = run(m); return { label: t.label, pass: t.ok(st), out: st.out, halted: st.halted }; });
@@ -145,7 +145,7 @@ function traceRound(wrap, ctx, { prog, done }) {
     draw();
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Jalankan program dan isi A sesudah setiap langkah.'), stage,
+  wrap.append(el('p', { class: 'prompt' }, 'Kamu menjadi komputer kertas. Kotak 0 sampai 15 adalah memori, dan A adalah tempat menghitung. Jalankan program mulai dari kotak 0, lalu isi nilai A sesudah setiap langkah.'), stage,
     el('div', { class: 'kode-baris' }, el('div', { class: 'keys keypad' }, [...'1234567890'].map((d) => onTap(el('button', { class: 'key', type: 'button' }, d), () => { if (typed.length < 4) { typed += d; draw(); } })),
       onTap(el('button', { class: 'key', type: 'button' }, '±'), () => { neg = !neg; draw(); }), onTap(el('button', { class: 'key wide', type: 'button', 'aria-label': 'hapus' }, '⌫'), () => { typed = typed.slice(0, -1); draw(); })), button('OK', enter, 'primary')), msg);
 }
@@ -163,7 +163,7 @@ export default {
   goal: 'Murid memasangkan komponen komputer dengan fungsinya, menjalankan siklus ambil–jalankan, membedakan nomor kotak dan isi kotak, menulis program yang lolos uji, dan menjelaskan akibat data yang menimpa program.',
   extraModes: [
     { id: 'simulator', icon: '🧮', label: 'Simulator 16 Kotak', desc: 'Ketik program dan bilangan, lalu jalankan langkah demi langkah atau sampai berhenti', create: createSim },
-    { id: 'tim', icon: '🎯', label: 'Tebak Keluaran', desc: 'Tim A menulis program, tim B menebak keluarannya sebelum dijalankan', create: createTeams },
+    { id: 'tim', icon: '🎯', label: 'Tebak Keluaran', desc: 'Tim A menulis program di komputer kertas. Tim B menebak keluarannya sebelum program dijalankan.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kertas' });
@@ -200,7 +200,7 @@ function componentRound(wrap, ctx, { done }) {
         el('div', { class: 'seg' }, Object.keys(FUNCS).map((k) => onTap(el('button', { class: `seg-btn ${pick[i] === k ? 'on' : ''}`, type: 'button', 'data-i': i, 'data-k': k }, k), () => { if (!finished) { pick[i] = k; draw(); } })))))));
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Pasangkan komponen komputer dengan fungsinya.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
+  wrap.append(el('p', { class: 'prompt' }, 'Pasangkan setiap komponen komputer dengan fungsinya. Untuk setiap komponen, ketuk huruf fungsinya (A sampai E), lalu tekan Periksa.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
     if (finished) return;
     const bad = COMPONENTS.map(([, k], i) => (pick[i] !== k ? i : -1)).filter((i) => i >= 0);
     if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `${bad.length} pasangan belum tepat.`; ctx.mistake(); return; }

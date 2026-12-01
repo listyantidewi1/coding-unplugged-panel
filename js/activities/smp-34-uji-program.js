@@ -114,7 +114,7 @@ function createRunner(root, ctx) {
       el('div', { class: 'seg' }, Object.entries(PROGS).map(([k, [t]]) => onTap(el('button', { class: `seg-btn ${prog === k ? 'on' : ''}`, type: 'button' }, t), () => { prog = k; ran = false; draw(); }))),
       el('div', { class: 'up-kerja' }, codeView(PROGS[prog][1], { cls: 'up-kode' }),
         el('div', { class: 'up-samping' }, caseInputs((d, e) => { cases.push([d, e]); ran = false; draw(); }),
-          el('div', { class: 'up-tombol' }, button('▶ Jalankan semua kasus', () => { ran = true; draw(); }, 'primary'), button('Muat 12 kasus lembar kerja', () => { cases = CASES.map(([d]) => [d, rule(d)]); ran = false; draw(); }), button('Kosongkan', () => { cases = []; ran = false; draw(); })),
+          el('div', { class: 'up-tombol' }, button('▶ Jalankan semua kasus', () => { ran = true; draw(); }, 'primary'), button('Muat 12 kasus contoh', () => { cases = CASES.map(([d]) => [d, rule(d)]); ran = false; draw(); }), button('Kosongkan', () => { cases = []; ran = false; draw(); })),
           ran ? testTable(PROGS[prog][1], cases, { onRemove: (k) => { cases.splice(k, 1); draw(); } }) : el('ul', { class: 'up-daftar' }, cases.length ? cases.map(([d, e], k) => el('li', null, `${k + 1}. ${listText(d)} → harapan: ${e}`)) : el('li', null, 'Belum ada kasus uji.')))));
   };
   draw();

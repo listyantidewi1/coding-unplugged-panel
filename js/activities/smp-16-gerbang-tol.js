@@ -162,24 +162,24 @@ export default {
       const next = () => { if (!solved) { solved = true; if (ctx.solved()) setTimeout(render, 2400); } };
       const ask = (prompt, opts, columns = 1, subject = null) => choice(wrap, { prompt, subject, ctx, shuffle: true, onRight: next, columns, options: opts.map(([l, correct]) => ({ label: String(l), correct })) });
       const seqRound = (events, prompt) => sequenceRound(wrap, ctx, { items: events, want: runToll(events).seen, options: STATES, prompt,
-        after: (w) => choice(w, { prompt: 'Berapa kali saldo dipotong?', ctx, columns: 3, onRight: next, options: [0, 1, 2].map((n) => ({ label: `${n} kali`, correct: n === runToll(events).charged })) }) });
+        after: (w) => choice(w, { prompt: 'Saldo dipotong setiap kali gerbang terbuka. Berapa kali saldo dipotong?', ctx, columns: 3, onRight: next, options: [0, 1, 2].map((n) => ({ label: `${n} kali`, correct: n === runToll(events).charged })) }) });
       if (r === 0) {
         const want = Object.fromEntries(STATES.map((s) => [s, EVENTS.map((e) => nextToll(s, e))]));
-        cycleTable(wrap, ctx, { rows: STATES, cols: EVENTS, options: STATES, want, given: { 'MENUNGGU|0': 1, 'MEMERIKSA|1': 1 }, prompt: 'Isi tabel transisi gerbang tol.', extra: diagram(TOLL_POS, TOLL_EDGES.slice(0, 6)), onDone: () => { setTimeout(next, 0); return 'Benar. Sel yang berubah 6, sel yang tetap 14: sama dengan 6 panah di diagram.'; } });
+        cycleTable(wrap, ctx, { rows: STATES, cols: EVENTS, options: STATES, want, given: { 'MENUNGGU|0': 1, 'MEMERIKSA|1': 1 }, prompt: 'Gerbang tol otomatis berpindah keadaan setiap kali ada kejadian, misalnya kartu ditempel atau mobil lewat. Isi tabel transisinya: untuk setiap keadaan dan kejadian, ke keadaan mana gerbang berpindah?', extra: diagram(TOLL_POS, TOLL_EDGES.slice(0, 6)), onDone: () => { setTimeout(next, 0); return 'Benar. Sel yang berubah 6, sel yang tetap 14: sama dengan 6 panah di diagram.'; } });
       } else if (r === 1) seqRound(SEQS[1], 'Mulai dari MENUNGGU: kartu, kurang, kartu, cukup, lewat.');
       else if (r === 2) seqRound(SEQS[2], 'Pengemudi gugup: kartu, cukup, kartu, lewat.');
       else if (r === 3) ask('Pada urutan kartu, cukup, kartu, lewat, mengapa penting kartu kedua tidak mengubah keadaan?', [['Supaya saldo tidak terpotong dua kali untuk satu mobil: saat TERBUKA, kartu tidak memicu pemeriksaan baru', true], ['Supaya palang menutup lebih cepat'], ['Karena kartu kedua selalu saldonya kurang'], ['Supaya petugas menekan batal']], 1, diagram(TOLL_POS, TOLL_EDGES.slice(0, 6), { at: 'TERBUKA' }));
       else if (r === 4) ask('Pembaca kartu rusak dan tidak pernah mengirim cukup atau kurang. Gerbang terus di keadaan … dan kejadian "waktu habis" dipasang dari … ke …', [['MEMERIKSA; panah waktu habis dari MEMERIKSA ke MENUNGGU', true], ['MENUNGGU; dari MENUNGGU ke TERBUKA'], ['TERBUKA; dari TERBUKA ke MENUNGGU'], ['SALDO KURANG; dari SALDO KURANG ke MEMERIKSA']], 1, diagram(TOLL_POS, TOLL_EDGES.slice(0, 6), { at: 'MEMERIKSA' }));
       else if (r === 5) cycleTable(wrap, ctx, { rows: ['AWAL', '2', '27'], cols: INPUTS, options: LOCK, want: LOCK_RIGHT, given: { 'AWAL|0': 1, '2|1': 1, '27|2': 1 }, prompt: 'Kunci loker 2-7-1: terbuka begitu tiga angka terakhir adalah 2, 7, 1. Lengkapi tabelnya.', onDone: () => { setTimeout(next, 0); return 'Benar. Sel ("2", 2) dan ("27", 2) ke "2": angka 2 yang baru ditekan bisa menjadi awal kode.'; } });
-      else if (r === 6) sequenceRound(wrap, ctx, { items: [...'27271'], want: runLock(LOCK_RIGHT, '27271'), options: LOCK, prompt: 'Uji tabel loker: tekan 2 7 2 7 1. Keadaan setelah setiap angka?', done: next });
+      else if (r === 6) sequenceRound(wrap, ctx, { items: [...'27271'], want: runLock(LOCK_RIGHT, '27271'), options: LOCK, prompt: 'Uji tabel kunci loker dengan menekan 2, 7, 2, 7, 1. Ketuk keadaan loker setelah setiap angka, berurutan.', done: next });
       else if (r === 7) ask('Tabel Sari: ("2", 2) → AWAL dan ("27", 2) → AWAL. Urutan mana yang seharusnya membuka loker, tetapi tidak membuka loker Sari?', [['2 2 7 1', true], ['2 7 1'], ['5 2 7 1'], ['7 2 1']], 2,
         el('table', { class: 'kls-tabel gt-tabel' }, el('thead', null, el('tr', null, el('th', null, ''), ...INPUTS.map((c) => el('th', null, c)))), el('tbody', null, ...LOCK.slice(0, 3).map((s) => el('tr', null, el('th', null, s), ...LOCK_SARI[s].map((v) => el('td', null, v)))))));
       else if (r === 8) ask('Mainan Bima: A → mati, B → nyala, BB → mati, AB → nyala, BA → nyala, BAB → mati, ABBA → mati, BBB → nyala. Ramalkan ABABAB dan AABBA.', [['ABABAB nyala, AABBA mati (lampu nyala bila B ditekan ganjil kali)', true], ['ABABAB mati, AABBA nyala'], ['Keduanya nyala'], ['Keduanya mati']]);
       else {
         const events = Array.from({ length: 6 }, () => ctx.rand.pick(EVENTS));
         const res = runToll(events);
-        choice(wrap, { prompt: `Mulai dari MENUNGGU: ${events.join(', ')}. Apa keadaan akhirnya?`, ctx, columns: 2, options: STATES.map((st) => ({ label: st, correct: st === res.seen.at(-1) })),
-          onRight: () => choice(wrap, { prompt: 'Berapa kali saldo dipotong?', ctx, columns: 4, onRight: next, options: [0, 1, 2, 3].map((n) => ({ label: `${n} kali`, correct: n === res.charged })) }) });
+        choice(wrap, { prompt: `Gerbang mulai dari keadaan MENUNGGU, lalu terjadi: ${events.join(', ')}. Telusuri tabel transisinya. Apa keadaan akhirnya?`, ctx, columns: 2, options: STATES.map((st) => ({ label: st, correct: st === res.seen.at(-1) })),
+          onRight: () => choice(wrap, { prompt: 'Saldo dipotong setiap kali gerbang terbuka. Berapa kali saldo dipotong?', ctx, columns: 4, onRight: next, options: [0, 1, 2, 3].map((n) => ({ label: `${n} kali`, correct: n === res.charged })) }) });
       }
     }
     render();

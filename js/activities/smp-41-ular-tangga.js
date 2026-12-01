@@ -77,7 +77,7 @@ export default {
   maxPlayers: 4,
   goal: 'Isi larik penanda dari papan, telusuri program ular tangga dengan urutan dadu tetap, temukan bug Dodi, lalu lihat bagaimana aturan "dapat 6, lempar lagi" mengubah pemenang.',
   extraModes: [
-    { id: 'papan', icon: '🎲', label: 'Papan dan Program', desc: 'Papan 30 kotak dan program berjalan bersama. Pilih urutan dadu lembar kerja atau acak, program Dodi, aturan baru, dan ubah letak ular serta tangga', create: createBoard },
+    { id: 'papan', icon: '🎲', label: 'Papan dan Program', desc: 'Papan 30 kotak dan program berjalan bersama. Pilih urutan dadu contoh atau acak, program Dodi, aturan baru, dan ubah letak ular serta tangga', create: createBoard },
     { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak Kotak', desc: '2–4 tim menjadi pemain (giliran MOD n + 1). Sebelum bidak bergerak, tim menyebut kotak tujuannya menurut program', create: createTeams },
   ],
   create(root, ctx) {
@@ -119,7 +119,7 @@ function createBoard(root, ctx) {
   let papan = { ...PAPAN }; let o = { n: 2, dodi: 'tidak', lagi: 'tidak', pantul: false }; let src = 'lk'; let g = mulai(2); let rows = []; let k = 0; let edit = false; let pick = null; let msg = ''; let dice = [...DADU];
   const opts = () => ({ ...o, papan });
   const reset = () => { g = mulai(o.n); rows = []; k = 0; msg = ''; dice = src === 'lk' ? [...DADU] : []; draw(); };
-  const one = () => { if (g.pemenang || g.error) return false; let d; if (src === 'lk') { if (k >= dice.length) { msg = 'Urutan dadu lembar kerja sudah habis.'; return false; } d = dice[k]; } else d = 1 + Math.floor(Math.random() * 6); k++; g = lempar(g, d, opts()); rows.push(g.row); ctx.sound.tap(); return true; };
+  const one = () => { if (g.pemenang || g.error) return false; let d; if (src === 'lk') { if (k >= dice.length) { msg = 'Urutan dadu contoh sudah habis.'; return false; } d = dice[k]; } else d = 1 + Math.floor(Math.random() * 6); k++; g = lempar(g, d, opts()); rows.push(g.row); ctx.sound.tap(); return true; };
   const seg = (items, cur, set) => el('div', { class: 'seg' }, items.map(([v, t]) => onTap(el('button', { class: `seg-btn ${cur === v ? 'on' : ''}`, type: 'button' }, t), () => set(v))));
   const cell = (c) => {
     if (!edit) return;
@@ -130,7 +130,7 @@ function createBoard(root, ctx) {
   function draw() {
     const last = g.row;
     wrap.replaceChildren(...[el('p', { class: 'prompt' }, 'Papan dan program'),
-      el('div', { class: 'ut-atur' }, seg([['lk', 'urutan dadu lembar kerja'], ['acak', 'dadu acak']], src, (v) => { src = v; reset(); }), stepper(o.n, (v) => { o.n = v; reset(); }, { min: 2, max: 4, label: 'pemain' }),
+      el('div', { class: 'ut-atur' }, seg([['lk', 'urutan dadu contoh'], ['acak', 'dadu acak']], src, (v) => { src = v; reset(); }), stepper(o.n, (v) => { o.n = v; reset(); }, { min: 2, max: 4, label: 'pemain' }),
         seg([['tidak', 'baris 17 asli'], ['hapus', 'Dodi: tanpa baris 17'], ['36', 'Dodi: larik 36']], o.dodi, (v) => { o.dodi = v; if (v !== 'tidak') o.pantul = false; reset(); })),
       el('div', { class: 'ut-atur' }, seg([['tidak', 'giliran biasa'], ['dadu', 'dapat 6, lempar lagi'], ['gerak', 'lempar lagi hanya bila bergerak']], o.lagi, (v) => { o.lagi = v; reset(); }),
         onTap(el('button', { class: `seg-btn ${o.pantul ? 'on' : ''}`, type: 'button' }, `${o.pantul ? '☑' : '☐'} pantul`), () => { o.pantul = !o.pantul; if (o.pantul) o.dodi = 'tidak'; reset(); }),

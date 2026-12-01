@@ -130,7 +130,7 @@ function balapRound(area, ctx, { oops, done }) {
     tick();
   }
   function finish() {
-    say(msg, 'info', 'Tabel waktu lembar kerja (ms). Bila n digandakan, waktunya kira-kira dikali berapa?');
+    say(msg, 'info', 'Tabel waktu hasil percobaan (ms). Bila n digandakan, waktunya kira-kira dikali berapa?');
     area.insertBefore(fillBoard(ctx, { oops, msg, view: rowsView([['data acak 26 → 81 → 415: kira-kira × ', '_'], ['hampir urut 0,12 → 0,25 → 0,56: kira-kira × ', '_']]), chips: ['4', '2', '1', '8'], want: ['4', '2'],
       hints: ['Seperti versi bersarang: kuadrat.', 'Hampir tidak ada geseran: linear.'], done: () => { say(msg, '', 'Sisip cocok untuk nomor yang tiba hampir urut: hampir tidak ada yang digeser, dan nomor baru bisa disisipkan satu per satu.'); done(); } }), msg);
   }

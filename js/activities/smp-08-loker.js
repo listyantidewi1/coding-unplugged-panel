@@ -62,7 +62,7 @@ export default {
   goal: 'Murid menghitung nomor loker dengan fungsi hash, menangani tabrakan dengan loker kosong berikutnya, mencari tas dengan sedikit bukaan, dan membandingkan hash dengan pencarian berurutan dan biner.',
   extraModes: [
     { id: 'mesin', icon: '🧮', label: 'Mesin Hash', desc: 'Ketik nama; lihat nilai huruf, jumlah, dan sisanya. Ganti banyak loker atau pakai bobot posisi', create: createMachine },
-    { id: 'lorong', icon: '🚪', label: 'Lorong Loker', desc: 'Masukkan nama, lihat tabrakan, cari tas, dan bandingkan cara A, B, C', create: createHallway },
+    { id: 'lorong', icon: '🚪', label: 'Lorong Loker', desc: 'Masukkan nama-nama ke loker, lihat tabrakan, cari tas, dan bandingkan cara A, B, dan C.', create: createHallway },
     { id: 'tim', icon: '🤝', label: 'Loker Tertutup', desc: 'Tim A menyimpan nama secara rahasia, tim B mencari dengan bukaan sesedikit mungkin', create: createTeams },
   ],
   create(root, ctx) {
@@ -116,7 +116,7 @@ function hashRound(wrap, ctx, { name, done }) {
       el('div', { class: 'hash-isi' }, 'Jumlah = ', box('sum'), ' · sisa bagi 11 = ', box('mod')));
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, `Hitung nomor loker ${name}.`), row,
+  wrap.append(el('p', { class: 'prompt' }, `Nomor loker dihitung dari nama: ubah setiap huruf menjadi angka (A = 1, B = 2, …), jumlahkan, lalu cari sisa bagi 11. Hitung nomor loker ${name}.`), row,
     el('div', { class: 'kode-baris' }, keypad((d) => { if (finished) return; vals[focus] = (vals[focus] + d).slice(0, 3); ctx.sound.tap(); draw(); }, () => { vals[focus] = vals[focus].slice(0, -1); draw(); }), button('Periksa', () => {
       if (finished) return;
       const wrong = [];
@@ -194,7 +194,7 @@ function searchRound(wrap, ctx, { lockers, name, done, closed = false, free = fa
     done(step);
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, `Cari tas ${name}.`), msg, stage);
+  wrap.append(el('p', { class: 'prompt' }, `Cari tas ${name}. Hitung dulu nomor lokernya, lalu ketuk loker untuk membukanya. Jika isinya bukan ${name}, buka loker berikutnya.`), msg, stage);
   if (closed) stage.classList.add('rahasia');
 }
 
@@ -211,7 +211,7 @@ function createMachine(root, ctx) {
   let weighted = false;
   function draw() {
     const t = name ? total(name, weighted) : 0;
-    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Mesin hash: ketik nama.'),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Ini mesin hash. Ketik sebuah nama, lalu lihat bagaimana nomor lokernya dihitung.'),
       el('div', { class: 'huruf-nilai' }, [...(name || ' ')].map((ch, i) => el('span', null, el('b', null, ch), el('small', null, ch.trim() ? (weighted ? `${val(ch)}×${i + 1}` : val(ch)) : '')))),
       el('p', { class: 'reveal' }, name ? `Jumlah ${t} → ${t} : ${n} = ${Math.floor(t / n)} sisa ${t % n} → loker ${t % n}` : '…'),
       el('div', { class: 'kode-baris' }, ...[11, 13, 20].map((v) => button(`${v} loker`, () => { n = v; draw(); }, n === v ? 'primary small' : 'small')),

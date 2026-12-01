@@ -195,7 +195,7 @@ function reorderRound(wrap, ctx, { arrival, done }) {
     }))), el('p', { class: 'ab-jejak' }, `Pesan: ${got.map((i) => want[i].text).join('') || '…'}`));
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Amplop tiba di server tidak berurutan.'), stage, msg);
+  wrap.append(el('p', { class: 'prompt' }, 'Potongan pesan tiba di server tidak berurutan. Susun ulang amplopnya menurut nomor urut supaya pesannya terbaca.'), stage, msg);
 }
 
 // Choose a layer for each job.
@@ -209,7 +209,7 @@ function layerRound(wrap, ctx, { done }) {
       el('div', { class: 'seg' }, LAYERS.map((l) => onTap(el('button', { class: `seg-btn ${pick[i] === l ? 'on' : ''}`, type: 'button', 'data-i': i, 'data-l': l }, l), () => { if (!finished) { pick[i] = l; draw(); } })))))));
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Siapa mengerjakan apa?'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
+  wrap.append(el('p', { class: 'prompt' }, 'Pengiriman pesan di jaringan dikerjakan oleh empat lapisan: Aplikasi, Transport, Internet, dan Jaringan fisik. Lapisan mana yang mengerjakan setiap tugas? Ketuk lapisan untuk setiap tugas.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
     if (finished) return;
     const bad = JOBS.map(([, l], i) => (pick[i] !== l ? i : -1)).filter((i) => i >= 0);
     if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `${bad.length} pekerjaan belum tepat.`; ctx.mistake(); return; }
@@ -232,8 +232,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid mengubah nama menjadi alamat IP, membungkus potongan pesan dengan nomor urut dan alamat, menelusuri jalan amplop dengan tabel penerusan, menyusun ulang potongan, dan menghubungkan pekerjaan dengan lapisannya.',
   extraModes: [
-    { id: 'bungkus', icon: '📦', label: 'Pembungkus Amplop', desc: 'Ketik pesan, pilih tujuan, lihat DNS dan amplop berlapisnya', create: createWrapper },
-    { id: 'jaringan', icon: '🛠️', label: 'Gangguan Jaringan', desc: 'Kirim pesan, lalu acak urutan tiba, hilangkan amplop, atau matikan router', create: createNetwork },
+    { id: 'bungkus', icon: '📦', label: 'Pembungkus Amplop', desc: 'Ketik pesan dan pilih tujuannya, lalu lihat DNS mencari alamatnya dan pesan dibungkus amplop berlapis.', create: createWrapper },
+    { id: 'jaringan', icon: '🛠️', label: 'Gangguan Jaringan', desc: 'Kirim pesan, lalu coba acak urutan tiba, hilangkan satu amplop, atau matikan router, dan lihat apa yang terjadi.', create: createNetwork },
     { id: 'tim', icon: '🎯', label: 'Tim Router', desc: 'Tim menjadi R1, R2, R3, dan server; setiap tim memutuskan langkah untuk perangkatnya', create: createTeams },
   ],
   create(root, ctx) {
@@ -250,9 +250,9 @@ export default {
         ask(`Komputer tidak mengerti nama. Tanya DNS: alamat IP ${name} adalah …`, Object.values(DEVICES).map((d) => [d.ip, d.ip === DNS[name]]), 3,
           el('table', { class: 'kls-tabel ab-dns' }, el('thead', null, el('tr', null, el('th', null, 'Nama'), el('th', null, 'Alamat IP'))), el('tbody', null, ...Object.entries(DNS).map(([n, ip]) => el('tr', null, el('td', null, n), el('td', null, ip))))));
       } else if (r === 1) wrapRound(wrap, ctx, { msg: MESSAGE, from: 'rani', name: 'perpus.sekolah', done: next });
-      else if (r === 2) routeRound(wrap, ctx, { from: 'rani', to: 'perpus', prompt: 'Antar amplop Rani ke Server Perpustakaan (10.3.0.7).', done: next });
-      else if (r === 3) routeRound(wrap, ctx, { from: 'perpus', to: 'rani', prompt: 'Server membalas "BUKU SIAP DIAMBIL" ke Rani (10.1.0.12).', done: next });
-      else if (r === 4) routeRound(wrap, ctx, { from: 'joko', to: 'printer', prompt: 'Joko mencetak tugas ke printer.lab (10.2.0.9).', done: next });
+      else if (r === 2) routeRound(wrap, ctx, { from: 'rani', to: 'perpus', prompt: 'Antar amplop Rani ke Server Perpustakaan (10.3.0.7). Ketuk perangkat satu per satu dari laptop Rani, melewati router, sampai ke server.', done: next });
+      else if (r === 3) routeRound(wrap, ctx, { from: 'perpus', to: 'rani', prompt: 'Server membalas "BUKU SIAP DIAMBIL" ke Rani (10.1.0.12). Antar amplop balasannya dengan mengetuk perangkat satu per satu.', done: next });
+      else if (r === 4) routeRound(wrap, ctx, { from: 'joko', to: 'printer', prompt: 'Joko mencetak tugas ke printer.lab (10.2.0.9). Antar amplopnya dengan mengetuk perangkat satu per satu.', done: next });
       else if (r === 5) reorderRound(wrap, ctx, { arrival: [2, 0, 1], done: next });
       else if (r === 6) ask('Amplop 2 hilang. Server menerima "1 dari 3" dan "3 dari 3". Apa yang terjadi?', [['Dari nomor urut server tahu nomor 2 belum datang dan meminta kirim ulang; ini tugas lapisan Transport', true], ['Server menebak isinya; tugas lapisan Aplikasi'], ['Router mencari amplop yang hilang; tugas lapisan Internet'], ['Pesan dibaca tanpa potongan 2; tidak ada yang mengurus']], 1, el('div', { class: 'ab-amplop-baris' }, wrapAll(MESSAGE, DEVICES.rani.ip, 'perpus.sekolah').map((e, i) => envelope(e, { lost: i === 1 }))));
       else if (r === 7) layerRound(wrap, ctx, { done: next });
@@ -352,7 +352,7 @@ function createTeams(root, ctx) {
         const sv = el('div');
         wrap.append(sv);
         const room = Object.keys(DEVICES).filter((d) => routerOf(DEVICES[d].ip) === routerOf(DEVICES[to].ip));
-        choice(sv, { prompt: 'Tim Server: amplop sampai di ruangan. Serahkan ke perangkat mana?', ctx, columns: room.length, onRight: () => { score[3]++; show(); ctx.sound.win(); sv.append(el('div', { class: 'kode-baris' }, button('Amplop berikutnya ➜', round, 'primary'))); },
+        choice(sv, { prompt: 'Tim Server: amplop sudah sampai di ruangan. Baca alamat IP tujuannya. Ke perangkat mana amplop ini diserahkan?', ctx, columns: room.length, onRight: () => { score[3]++; show(); ctx.sound.win(); sv.append(el('div', { class: 'kode-baris' }, button('Amplop berikutnya ➜', round, 'primary'))); },
           options: room.map((d) => ({ label: `${DEVICES[d].name} (${DEVICES[d].ip})`, correct: d === to })) });
       },
     });

@@ -650,7 +650,7 @@ function createPembeda(root, ctx) {
       el('div', { class: 'kode-baris' }, button(`▶ Jalankan pengacak (benih ${seed})`, runAcak, 'primary'), button('Benih lain', () => { seed++; runAcak(); })),
       acakHasil ? el('div', { class: 'rk-acak' }, acakHasil.map(([x, h]) => el('div', { class: h.beda ? 'beda' : 'sama' }, el('small', null, VERSI[x].nama), el('b', null, `${h.beda} beda`),
         h.contohBeda ? onTap(el('button', { class: 'rk-contoh', type: 'button' }, 'pakai contoh'), () => { a = 'bayu'; b = x; ed.set(h.contohBeda); draw(); }) : null))) : null,
-      acakHasil ? el('p', { class: 'rk-catatan' }, 'Angka di lembar kerja (0, 0, 478, 128) berasal dari pengacak Python dengan random.seed(1). Pengacak layar ini memakai bilangan acak lain, jadi hitungan Rina dan Dodi sedikit berbeda, tetapi versi rapi dan Rudi tetap 0.') : null));
+      acakHasil ? el('p', { class: 'rk-catatan' }, 'Angka contoh (0, 0, 478, 128) berasal dari pengacak Python dengan random.seed(1). Pengacak layar ini memakai bilangan acak lain, jadi hitungan Rina dan Dodi sedikit berbeda, tetapi versi rapi dan Rudi tetap 0.') : null));
   draw(); showOut();
 }
 

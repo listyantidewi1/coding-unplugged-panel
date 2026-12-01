@@ -27,8 +27,10 @@ export function choice(root, { prompt, subject, options, ctx, onRight, columns, 
     });
     return b;
   });
+  // Every question also says what to do, even when its text only asks.
+  const ask = typeof prompt === 'string' && prompt && !/\b(Ketuk|Tekan|Pilih|Seret|Sentuh)\b/.test(prompt) ? `${prompt} Ketuk jawabanmu.` : prompt;
   root.append(...[
-    el('p', { class: 'prompt' }, prompt),
+    el('p', { class: 'prompt' }, ask),
     subject ? el('div', { class: 'subject' }, subject) : null,
     el('div', { class: 'opts', style: columns ? { '--cols': columns } : null }, buttons)].filter(Boolean));
 }

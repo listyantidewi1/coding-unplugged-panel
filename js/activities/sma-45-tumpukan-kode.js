@@ -248,7 +248,7 @@ function waktuRound(area, ctx, { oops, done }) {
     if (depan >= 3) return; if (i !== depan) { oops(); say(msg, 'bad', 'popleft() mengambil yang paling depan.'); return; }
     depan++; ctx.sound.tap(); draw();
     if (depan < 3) { say(msg, 'info', 'Tidak ada yang bergeser: hanya penanda depan yang pindah.'); return; }
-    say(msg, 'info', 'Tabel waktu lembar kerja (ms). Bila n digandakan, waktunya kira-kira dikali berapa?');
+    say(msg, 'info', 'Tabel waktu hasil percobaan (ms). Bila n digandakan, waktunya kira-kira dikali berapa?');
     box.append(fillBoard(ctx, { oops, msg, view: rowsView([['list.pop(0): 214 → 874 → 3.585, × ', '_', ' (', '_', ')'], ['deque.popleft(): 1,8 → 3,7 → 8,0, × ', '_', ' (', '_', ')']]), chips: ['4', 'kuadrat', '2', 'linear', '8', 'tetap'], want: ['4', 'kuadrat', '2', 'linear'],
       hints: ['874 / 214 ≈ 4.', 'n(n − 1)/2 geseran.', '3,7 / 1,8 ≈ 2.', 'Satu langkah per pasien.'], done: () => { say(msg, '', 'Untuk antrean raksasa, deque jauh lebih cepat karena tidak ada geseran.'); done(); } }));
   }

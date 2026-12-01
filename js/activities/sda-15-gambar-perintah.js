@@ -271,7 +271,7 @@ function createTarget(root, ctx) {
         done: () => {
           ed.lock(false); ed.light(-1);
           const ok = !res.out && sameDrawing(res.lines, goal);
-          info.textContent = ok ? `✅ Sama persis! Programmu memakai ${ed.prog.length} perintah. Contoh di lembar kerja memakai ${t.prog.length}.` : '✗ Gambarnya belum sama. Bandingkan dengan target.';
+          info.textContent = ok ? `✅ Sama persis! Programmu memakai ${ed.prog.length} perintah. Program kunci memakai ${t.prog.length}.` : '✗ Gambarnya belum sama. Bandingkan dengan target.';
           if (ok) ctx.sound.win(); else ctx.sound.bad();
         },
       });

@@ -46,8 +46,8 @@ export default {
   extraModes: [
     { id: 'penggabung', icon: '🔀', label: 'Penggabung', desc: 'Dua tumpukan urut acak; ketuk tumpukan dengan lembar teratas yang lebih kecil', create: createMerger },
     { id: 'pohon', icon: '🌳', label: 'Pohon Bagi-dan-Taklukkan', desc: '16 kartu acak digabung tahap demi tahap; bandingkan dengan pengurutan gelembung', create: createTree },
-    { id: 'gotong', icon: '⏱️', label: 'Gotong Royong', desc: 'Berapa detik setiap tahap dengan 1, 2, 4, atau 8 pekerja?', create: createWorkers },
-    { id: 'tim', icon: '🤝', label: 'Gabung Bergiliran', desc: 'Tim bergantian mengerjakan satu penggabungan; kesalahan menambah waktu', create: createTeams },
+    { id: 'gotong', icon: '⏱️', label: 'Gotong Royong', desc: 'Bandingkan lamanya setiap tahap pengurutan gabung jika dikerjakan 1, 2, 4, atau 8 pekerja bersamaan.', create: createWorkers },
+    { id: 'tim', icon: '🤝', label: 'Gabung Bergiliran', desc: 'Tim bergantian mengerjakan satu penggabungan. Setiap kesalahan menambah waktu tim.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act gotong' });
@@ -113,7 +113,7 @@ function merger(holder, ctx, { a, b, onDone, onWrong, prompt }) {
 }
 
 function mergeRound(wrap, ctx, { a, b, done }) {
-  merger(wrap, ctx, { a, b, prompt: `Gabungkan ${a.join(' ')} dan ${b.join(' ')}.`, onWrong: () => ctx.mistake(), onDone: () => done() });
+  merger(wrap, ctx, { a, b, prompt: `Dua tumpukan lembar jawaban sudah urut: ${a.join(' ')} dan ${b.join(' ')}. Gabungkan menjadi satu tumpukan urut. Bandingkan lembar teratas kedua tumpukan, lalu ketuk tumpukan yang lembar teratasnya lebih kecil.`, onWrong: () => ctx.mistake(), onDone: () => done() });
 }
 
 function treeView(st, upto, current = null) {
@@ -153,7 +153,7 @@ function treeRound(wrap, ctx, { sheets, from, to, done, onWrong, onMerge }) {
       },
     });
   }
-  wrap.append(el('p', { class: 'prompt' }, `Pengurutan gabung, tahap ${from + 1} sampai ${to}.`), tree, area);
+  wrap.append(el('p', { class: 'prompt' }, `Pengurutan gabung: 16 lembar diurutkan dengan menggabungkan tumpukan kecil menjadi tumpukan yang makin besar. Kerjakan tahap ${from + 1} sampai ${to}, satu penggabungan demi satu penggabungan.`), tree, area);
   step();
 }
 
@@ -174,7 +174,7 @@ function createMerger(root, ctx) {
     const a = all.slice(0, n).sort((x, y) => x - y);
     const b = all.slice(n).sort((x, y) => x - y);
     wrap.replaceChildren();
-    merger(wrap, ctx, { a, b, prompt: `Gabungkan dua tumpukan berisi ${n}.`, onDone() { ctx.sound.win(); wrap.append(button('Tumpukan lain ➜', go, 'primary')); } });
+    merger(wrap, ctx, { a, b, prompt: `Gabungkan dua tumpukan urut yang masing-masing berisi ${n} lembar. Ketuk tumpukan yang lembar teratasnya lebih kecil.`, onDone() { ctx.sound.win(); wrap.append(button('Tumpukan lain ➜', go, 'primary')); } });
   }
   go();
 }
@@ -196,7 +196,7 @@ function createWorkers(root, ctx) {
   const st = stages(SHEETS);
   let w = 1;
   function draw() {
-    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Gotong royong: 1 detik setiap perbandingan.'),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Gotong royong: setiap perbandingan butuh 1 detik, dan beberapa pekerja bisa menggabungkan tumpukan yang berbeda pada saat yang sama. Lihat berapa detik setiap tahap dengan 1, 2, 4, atau 8 pekerja.'),
       el('div', { class: 'kode-baris' }, ...[1, 2, 4, 8].map((v) => button(`${v} pekerja`, () => { w = v; draw(); }, w === v ? 'primary small' : 'small'))),
       workersView(st, w),
       el('p', { class: 'reveal info' }, `Sendirian: pengurutan gabung 49 detik, gelembung 120 detik. Tahap 4 tetap 15 detik berapa pun pekerjanya.`));

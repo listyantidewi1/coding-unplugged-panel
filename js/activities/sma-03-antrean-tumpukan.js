@@ -477,7 +477,7 @@ function createClinic(root, ctx) {
   function fresh() { const n = ctx.rand.int(6, 8); list = names.slice(0, n).map((nm) => [nm, ctx.rand.int(0, 40), ctx.rand.pick(['merah', 'kuning', 'hijau', 'hijau'])]).sort((a, b) => a[1] - b[1]); Object.keys(results).forEach((k) => delete results[k]); }
   function draw() {
     wrap.replaceChildren(el('div', { class: 'seg' }, [['prioritas', 'Antrean prioritas'], ['fifo', 'Antrean biasa']].map(([k, l]) => onTap(el('button', { class: `seg-btn ${rule === k ? 'on' : ''}`, type: 'button' }, l), () => { rule = k; draw(); })),
-      onTap(el('button', { class: 'seg-btn', type: 'button' }, '🎲 Pasien acak'), () => { fresh(); draw(); }), onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Pasien lembar kerja'), () => { list = PASIEN; Object.keys(results).forEach((k) => delete results[k]); draw(); })));
+      onTap(el('button', { class: 'seg-btn', type: 'button' }, '🎲 Pasien acak'), () => { fresh(); draw(); }), onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Pasien contoh'), () => { list = PASIEN; Object.keys(results).forEach((k) => delete results[k]); draw(); })));
     clinicRound(wrap, ctx, { list, rule, free: true, done: (rows) => { results[rule] = rows; wrap.append(compare()); } });
   }
   const compare = () => el('div', { class: 'ab-lapisan' }, ['prioritas', 'fifo'].filter((k) => results[k]).map((k) => {

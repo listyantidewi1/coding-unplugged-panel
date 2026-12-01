@@ -33,9 +33,9 @@ export default {
   maxPlayers: 4,
   goal: 'Murid memilih pertanyaan ya/tidak yang membagi dua, menghitung banyak bit untuk sejumlah pilihan, dan menyadari bahwa teks punya bagian yang bisa ditebak.',
   extraModes: [
-    { id: 'provinsi', icon: '🗺️', label: 'Tebak Provinsi', desc: 'Komputer menyimpan provinsi rahasia; tanya dengan templat ya/tidak', create: (r, c) => freeProvince(r, c) },
+    { id: 'provinsi', icon: '🗺️', label: 'Tebak Provinsi', desc: 'Komputer menyimpan provinsi rahasia. Tanyakan pertanyaan ya/tidak sampai kamu menemukannya.', create: (r, c) => freeProvince(r, c) },
     { id: 'komputer', icon: '🤖', label: 'Lawan Komputer', desc: 'Pilih provinsi; komputer menebak dengan membagi dua, paling banyak 6 pertanyaan', create: (r, c) => freeComputer(r, c) },
-    { id: 'huruf', icon: '🔤', label: 'Tebak Huruf', desc: 'Tebak kalimat huruf demi huruf; huruf mudah hijau, huruf sulit merah', create: (r, c) => freeLetters(r, c) },
+    { id: 'huruf', icon: '🔤', label: 'Tebak Huruf', desc: 'Tebak kalimat huruf demi huruf. Huruf yang mudah ditebak menjadi hijau, yang sulit menjadi merah.', create: (r, c) => freeLetters(r, c) },
     { id: 'tim', icon: '🤝', label: 'Paling Sedikit Bertanya', desc: 'Tim bergantian menebak provinsi rahasia; pertanyaan paling sedikit menang', create: createTeams },
   ],
   create(root, ctx) {
@@ -51,7 +51,7 @@ export default {
       else if (r === 1) ask('Pertanyaan pertama mana yang lebih baik bila jawabannya sedang tidak beruntung?', [['"Nomornya 19 atau kurang?": ya 19, tidak 19', true], ['"Di Pulau Jawa?": ya 6, tidak 32'], ['"Di Pulau Jawa?": ya 19, tidak 19'], ['Keduanya sama saja']], 1);
       else if (r === 2) fillNumbers(wrap, ctx, { prompt: 'Strategi membagi dua: isi sisa provinsi pada keadaan paling tidak beruntung.', heads: [0, 1, 2, 3, 4, 5, 6].map((k) => `ke-${k}`), want: halving(38), given: [0], label: 'Sisa', done: next });
       else if (r === 3) ask('Lima jawaban ya/tidak membentuk berapa pola? Apa artinya untuk 38 provinsi?', [['32 pola; paling sedikit dua provinsi punya pola yang sama', true], ['25 pola; cukup untuk 38 provinsi'], ['32 pola; cukup untuk 38 provinsi'], ['10 pola; hanya 10 provinsi tertebak']], 1);
-      else if (r === 4) fillNumbers(wrap, ctx, { prompt: 'Berapa pertanyaan (bit) paling sedikit untuk sekian pilihan?', heads: ['2', '4', '8', '16', '38', '100', '1.000', '1.000.000'], want: [2, 4, 8, 16, 38, 100, 1000, 1e6].map(bitsFor), given: [0, 1], label: 'Bit', done: next });
+      else if (r === 4) fillNumbers(wrap, ctx, { prompt: 'Setiap pertanyaan ya/tidak memberi 1 bit. Berapa pertanyaan paling sedikit yang dibutuhkan untuk menebak satu dari sekian pilihan? Isi tabelnya.', heads: ['2', '4', '8', '16', '38', '100', '1.000', '1.000.000'], want: [2, 4, 8, 16, 38, 100, 1000, 1e6].map(bitsFor), given: [0, 1], label: 'Bit', done: next });
       else if (r === 5) computerGame(wrap, ctx, { done: next });
       else if (r === 6) letterGame(wrap, ctx, { sentence: ctx.rand.pick(SENTENCES), done: next });
       else if (r === 7) ask('Pada catatan Rina, berapa total tebakan dan rata-rata tebakan per huruf?', [['Total 50, rata-rata sekitar 2,8', true], ['Total 18, rata-rata 1'], ['Total 50, rata-rata 27'], ['Total 45, rata-rata 2,5']], 2, recordView());
@@ -153,7 +153,7 @@ function computerGame(wrap, ctx, { done }) {
     stage.replaceChildren(el('div', { class: 'kode-baris' }, button('Ya', () => reply(true), 'primary'), button('Tidak', () => reply(false), 'primary'), el('small', { class: 'prov-milik' }, `Rahasiamu: ${mine.no}. ${mine.name}`)), provinceBoard(set, { hi: mine.no }));
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Lawan komputer: pilih provinsi, komputer menebak dengan membagi dua.'), msg, stage, log);
+  wrap.append(el('p', { class: 'prompt' }, 'Sekarang kamu yang menyimpan rahasia. Pilih sebuah provinsi, lalu jawab pertanyaan komputer dengan Ya atau Tidak. Komputer menebak dengan membagi dua.'), msg, stage, log);
 }
 
 // Guess a sentence letter by letter; count guesses per letter.
@@ -194,7 +194,7 @@ function letterGame(wrap, ctx, { sentence, done }) {
     draw();
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Tebak kalimat rahasia huruf demi huruf.'), slots, msg, keys);
+  wrap.append(el('p', { class: 'prompt' }, 'Komputer menyimpan sebuah kalimat rahasia. Tebak kalimatnya huruf demi huruf dengan mengetuk huruf di papan. Catat berapa tebakan yang kamu butuhkan untuk setiap huruf.'), slots, msg, keys);
 }
 
 // Number boxes for a table row, typed with a keypad.

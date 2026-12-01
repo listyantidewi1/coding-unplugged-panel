@@ -354,7 +354,7 @@ function createMap(root, ctx) {
     starts.replaceChildren('Tetangga terdekat dari: ', ...m.ids.map((c) => onTap(el('button', { class: 'seg-btn', type: 'button' }, c), () => { const r = rotateTo(nearest(m, c)); b.set(r); say(out, '', `Tetangga terdekat dari ${c}: ${tourLen(m, r)} km (ditulis dari gudang).`); })));
   }
   tools.append(
-    onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Peta lembar kerja'), () => { m = PETA; reset(); }),
+    onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Peta contoh'), () => { m = PETA; reset(); }),
     onTap(el('button', { class: 'seg-btn', type: 'button' }, '🎲 Peta acak'), () => { m = randomMap(ctx.rand, k); reset(); }),
     onTap(el('button', { class: 'seg-btn', type: 'button' }, '−'), () => { k = Math.max(4, k - 1); m = randomMap(ctx.rand, k); reset(); }),
     onTap(el('button', { class: 'seg-btn', type: 'button' }, '+'), () => { k = Math.min(9, k + 1); m = randomMap(ctx.rand, k); reset(); }),

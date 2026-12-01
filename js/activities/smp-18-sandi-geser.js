@@ -122,10 +122,10 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menyandikan dan membaca pesan dengan sandi geser, memecahkan sandi dengan frekuensi huruf, menghitung banyak kemungkinan kata sandi, menjelaskan kata sandi yang aman, dan membedakan kriptografi dari steganografi.',
   extraModes: [
-    { id: 'roda', icon: '🎡', label: 'Roda Sandi', desc: 'Putar cakram dalam; ketik pesan dan lihat sandinya langsung', create: createWheel },
+    { id: 'roda', icon: '🎡', label: 'Roda Sandi', desc: 'Putar cakram dalam untuk memilih kunci, lalu ketik pesan dan lihat sandinya langsung.', create: createWheel },
     { id: 'frekuensi', icon: '📊', label: 'Penghitung Huruf', desc: 'Diagram frekuensi pesan di samping frekuensi Bahasa Indonesia; geser sampai puncaknya cocok', create: createFreq },
     { id: 'katasandi', icon: '🔑', label: 'Penghitung Kemungkinan', desc: 'Pilih panjang dan jenis karakter; lihat banyak kemungkinan dan waktu menebak (tanpa memasukkan kata sandi)', create: createPassword },
-    { id: 'tim', icon: '🎯', label: 'Pecahkan Sandi Lawan', desc: 'Tim A menulis pesan dan memilih kunci; tim B memecahkannya secepat mungkin', create: createTeams },
+    { id: 'tim', icon: '🎯', label: 'Pecahkan Sandi Lawan', desc: 'Tim A menulis pesan dan memilih kunci. Tim B memecahkan sandinya secepat mungkin.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act sandi' });
@@ -136,17 +136,17 @@ export default {
       let solved = false;
       const next = () => { if (!solved) { solved = true; if (ctx.solved()) setTimeout(render, 2400); } };
       const ask = (prompt, opts, columns = 1, subject = null, onRight = next) => choice(wrap, { prompt, subject, ctx, shuffle: true, onRight, columns, options: opts.map(([l, correct]) => ({ label: String(l), correct })) });
-      if (r === 0) typeRound(wrap, ctx, { prompt: 'Sandikan dengan kunci 3 (huruf asli di luar, sandi di dalam).', given: 'SAYA SUKA MEMBACA', want: shift('SAYA SUKA MEMBACA', 3), key: 3, done: next });
-      else if (r === 1) typeRound(wrap, ctx, { prompt: 'Sinta mengirim pesan dengan kunci 5. Apa isinya?', given: 'YJRZN FPZ IN PFSYNS', want: 'TEMUI AKU DI KANTIN', key: 5, done: next, note: 'Cari huruf sandi di cakram dalam, lalu baca huruf asli di luarnya.' });
+      if (r === 0) typeRound(wrap, ctx, { prompt: 'Sandi geser mengganti setiap huruf dengan huruf beberapa langkah sesudahnya. Kuncinya 3, jadi A menjadi D. Pada cakram, huruf asli di luar dan huruf sandi di dalam. Sandikan pesan ini.', given: 'SAYA SUKA MEMBACA', want: shift('SAYA SUKA MEMBACA', 3), key: 3, done: next });
+      else if (r === 1) typeRound(wrap, ctx, { prompt: 'Sinta mengirim pesan dengan sandi geser kunci 5. Geser setiap huruf 5 langkah mundur untuk membacanya. Apa isi pesannya?', given: 'YJRZN FPZ IN PFSYNS', want: 'TEMUI AKU DI KANTIN', key: 5, done: next, note: 'Cari huruf sandi di cakram dalam, lalu baca huruf asli di luarnya.' });
       else if (r === 2) ask('Hitung huruf pesan ini. Huruf mana yang paling sering muncul?', [['K (17 kali)', true], ['X (8 kali)'], ['O (5 kali)'], ['A (0 kali)']], 2, el('p', { class: 'sg-pesan' }, CRACK),
         () => ask('Jika K adalah sandi untuk A, berapa kuncinya?', [[10, true], [11], [17], [3]], 4));
-      else if (r === 3) crackRound(wrap, ctx, { cipher: CRACK, want: 10, prompt: 'Pecahkan pesan Raka.', done: next });
+      else if (r === 3) crackRound(wrap, ctx, { cipher: CRACK, want: 10, prompt: 'Raka mengirim pesan sandi geser, tetapi kuncinya tidak diberitahu. Putar cakram sampai pesannya terbaca, lalu pecahkan pesannya.', done: next });
       else if (r === 4) ask('Berapa banyak kunci sandi geser yang benar-benar mengubah pesan? Jika satu kunci dicoba 10 detik, berapa lama paling lama?', [['25 kunci, 250 detik (sekitar 4 menit)', true], ['26 kunci, 260 detik'], ['25 kunci, 25 detik'], ['Tak terhingga']]);
       else if (r === 5) ask('Komputer penebak mencoba 1 miliar kata sandi per detik. PIN 4 angka dan 8 huruf kecil ditebak paling lama dalam …', [['PIN: 10.000 kemungkinan, seketika; 8 huruf kecil: sekitar 209 detik (3,5 menit)', true], ['PIN: 40 kemungkinan; 8 huruf kecil: 15 juta tahun'], ['PIN: 10.000 detik; 8 huruf kecil: 208 hari'], ['Keduanya sekitar 15 juta tahun']]);
       else if (r === 6) ask('Kata sandi "rahasia" punya lebih dari 8 miliar kemungkinan untuk 7 huruf kecil. Mengapa tetap mudah ditebak?', [['Penebak mencoba kata umum dan kata sandi yang pernah bocor lebih dulu (serangan kamus)', true], ['Karena huruf kecil lebih mudah'], ['Karena 7 adalah bilangan ganjil'], ['Tidak mudah; 8 miliar sudah aman']]);
-      else if (r === 7) typeRound(wrap, ctx, { prompt: 'Baca huruf pertama setiap baris. Di mana Sinta menunggu?', subject: el('blockquote', { class: 'sg-pantun' }, ...PANTUN.map((l) => el('div', null, el('b', null, l[0]), l.slice(1)))), want: 'AULA', key: null, done: next, note: 'Ketik nama tempatnya.' });
+      else if (r === 7) typeRound(wrap, ctx, { prompt: 'Sinta menyembunyikan pesan di dalam pantun. Baca huruf pertama setiap baris dari atas ke bawah. Di mana Sinta menunggu?', subject: el('blockquote', { class: 'sg-pantun' }, ...PANTUN.map((l) => el('div', null, el('b', null, l[0]), l.slice(1)))), want: 'AULA', key: null, done: next, note: 'Ketik nama tempatnya.' });
       else if (r === 8) ask('Sandi geser menyembunyikan … pesan; pantun rahasia menyembunyikan … pesan.', [['arti; keberadaan (kriptografi dan steganografi)', true], ['keberadaan; arti'], ['panjang; rima'], ['pengirim; penerima']]);
-      else { const text = ctx.rand.pick(SENTENCES); const k = ctx.rand.int(3, 23); crackRound(wrap, ctx, { cipher: shift(text, k), want: k, prompt: 'Pesan sandi baru. Temukan kuncinya!', done: next }); }
+      else { const text = ctx.rand.pick(SENTENCES); const k = ctx.rand.int(3, 23); crackRound(wrap, ctx, { cipher: shift(text, k), want: k, prompt: 'Ini pesan sandi geser baru. Coba beberapa kunci atau hitung huruf yang paling sering muncul, lalu temukan kuncinya!', done: next }); }
     }
     render();
   },

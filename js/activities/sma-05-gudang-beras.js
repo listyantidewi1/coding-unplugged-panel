@@ -382,7 +382,7 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menjalankan quicksort sebagai regu gudang yang membayar satu kupon per penimbangan: memilah karung dengan pivot pertama, mengalami kasus terburuk pada kiriman urut, memakai nilai tengah dari tiga, memilih pivot sendiri menuju kasus terbaik T(n), membuktikan batas bawah log₂(n!) dengan timbangan tersembunyi, dan menyusun kiriman penyabot.',
   extraModes: [
-    { id: 'gudang', icon: '🏭', label: 'Lantai Gudang', desc: 'Pilih susunan karung (acak, urut, terbalik, lembar kerja, atau ketik sendiri), lalu pilih pivot sendiri atau jalankan otomatis; total dibandingkan dengan kasus terbaik dan batas bawah', create: createFloor },
+    { id: 'gudang', icon: '🏭', label: 'Lantai Gudang', desc: 'Pilih susunan karung (acak, urut, terbalik, contoh, atau ketik sendiri), lalu pilih pivot sendiri atau jalankan otomatis; total dibandingkan dengan kasus terbaik dan batas bawah', create: createFloor },
     { id: 'giliran', icon: '🔁', label: 'Pivot Bergiliran', desc: 'Setiap tim mengurutkan susunan karung yang sama dengan memilih pivot sendiri; perbandingan paling sedikit menang', create: createTeams },
   ],
   create(root, ctx) {

@@ -390,7 +390,7 @@ function createDrawers(root, ctx) {
   }
   const play = () => { clearInterval(timer); shown = 0; draw(); timer = setInterval(() => { if (!wrap.isConnected || shown >= codes.length) { clearInterval(timer); return; } shown++; ctx.sound.tap(); draw(); }, 350); };
   wrap.append(el('p', { class: 'prompt' }, 'Laci hash: pilih data dan aturan laci.'),
-    el('div', { class: 'seg' }, [['lembar', '12 kode lembar kerja'], ['wilayah', '40 kode satu wilayah (diawali 32)']].map(([k, l]) => onTap(el('button', { class: 'seg-btn', type: 'button' }, l), () => { data = k; codes = k === 'lembar' ? KODE : region(); play(); }))),
+    el('div', { class: 'seg' }, [['lembar', '12 kode contoh'], ['wilayah', '40 kode satu wilayah (diawali 32)']].map(([k, l]) => onTap(el('button', { class: 'seg-btn', type: 'button' }, l), () => { data = k; codes = k === 'lembar' ? KODE : region(); play(); }))),
     el('div', { class: 'seg' }, Object.entries(RULES).map(([k, r]) => onTap(el('button', { class: 'seg-btn', type: 'button' }, r.label), () => { rule = k; play(); }))),
     stage, el('div', { class: 'kode-baris' }, button('▶ Masukkan lagi', play, 'primary'), button('Langsung semua', () => { clearInterval(timer); shown = codes.length; draw(); })));
   play();
