@@ -5424,6 +5424,10 @@ button.pls-chip, .pls-pilih { cursor: pointer; }
 .pls-sampah span { font-size: clamp(1.2rem, 6cqmin, 3rem); line-height: 1; }
 .pls-sampah small { font-weight: 800; font-size: clamp(0.55rem, 2.2cqmin, 1rem); }
 .pls-sampah.pilih { cursor: pointer; }
+.pls-deret { display: grid; grid-template-columns: repeat(4, auto); justify-content: center; gap: 0.6cqmin; max-width: 56cqw; }
+.pls-deret .pls-sampah { padding: 0.2cqmin 0.6cqmin; gap: 0; }
+.pls-deret .pls-sampah span { font-size: clamp(0.9rem, 3.6cqmin, 1.8rem); }
+.pls-deret .pls-sampah small { font-size: clamp(0.5rem, 1.6cqmin, 0.8rem); }
 .pls-sampah.pilih.on { border-color: #1d4ed8; background: #dbeafe; }
 .pls-pool { display: flex; flex-wrap: wrap; justify-content: center; gap: 1cqmin; }
 .pls-pool.kunci { pointer-events: none; }

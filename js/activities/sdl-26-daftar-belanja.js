@@ -250,26 +250,26 @@ const nums = (list, ans) => ({ nums: list, ans });
 
 // Worksheet questions in order. `upto` runs only the first lines.
 const PLAN = [
-  { prog: P1, numbers: true, upto: 4, prompt: 'Soal 1. Apa isi daftar sesudah baris 4?', opts: textOpts(L('beras', 'telur', 'tempe'), [L('tempe', 'telur', 'beras'), L('beras', 'tempe'), L('beras', 'telur', 'tempe', 'cabai')]) },
-  { prog: P1, numbers: true, upto: 6, prompt: 'Apa isi daftar sesudah baris 6 (HAPUS "telur")?', opts: textOpts(L('beras', 'tempe', 'cabai'), [L('beras', '(kosong)', 'tempe', 'cabai'), L('beras', 'cabai', 'tempe'), L('telur', 'tempe', 'cabai')]) },
-  { prog: P1, numbers: true, prompt: 'Apa isi daftar di akhir program?', opts: textOpts(L(...FINAL), [L('beras', 'telur', 'tempe', 'cabai', 'kangkung', 'minyak goreng'), L('minyak goreng', 'kangkung', 'cabai', 'tempe', 'beras'), L('beras', 'tempe', 'cabai', 'kangkung')]) },
-  { prog: P1, numbers: true, prompt: 'a. Berapa PANJANG belanja di akhir program?', ...nums([4, 5, 6, 7], 5) },
-  { prog: P1, numbers: true, prompt: 'b. Apa barang ke-3 DARI belanja di akhir program?', opts: textOpts('cabai', ['tempe', 'kangkung', 'telur']) },
-  { prog: P1, numbers: true, upto: 5, prompt: 'c. Apa barang ke-2 DARI belanja sesudah baris 5?', opts: textOpts('telur', ['tempe', 'beras', 'cabai']) },
-  { prog: P1, numbers: true, upto: 6, prompt: 'Apa barang ke-2 sesudah baris 6?', opts: textOpts('tempe', ['telur', 'cabai', 'tidak ada (kosong)']) },
-  { prog: P1, numbers: true, upto: 6, prompt: 'Mengapa barang ke-2 berubah?', opts: textOpts('Telur dihapus, jadi semua isi sesudahnya naik satu nomor.', ['Tempe ditambahkan di nomor 2.', 'Nomor 2 menjadi kosong, lalu diisi tempe.']) },
-  { prog: SUM, start: FINAL, prompt: 'Soal 2. Berapa isi total sesudah putaran 3?', ...nums([20000, 25000, 29000, 33000], 25000) },
-  { prog: SUM, start: FINAL, prompt: 'Berapa total belanja?', ...nums([43000, 45000, 47000, 51000], 47000) },
-  { prog: SUM, start: FINAL, prompt: 'Ibu memberi Sari Rp50.000. Berapa uang kembaliannya?', ...nums([3000, 7000, 13000, 47000], 3000) },
-  { prog: raka(2, 'P'), start: FINAL, prompt: 'Soal 3. Berapa total menurut program Raka?', ...nums([29000, 33000, 41000, 47000], 33000) },
-  { prog: raka(2, 'P'), start: FINAL, prompt: 'Barang mana yang terlewat?', opts: textOpts('beras', ['minyak goreng', 'tempe', 'tidak ada yang terlewat']) },
-  { start: FINAL, prompt: 'b. Program mana yang sudah diperbaiki?', progs: [raka(1, 'P'), raka(2, 'P-1'), raka(1, 'P-1'), raka(3, 'P')] },
-  { prog: raka(1, 'P-1'), start: FINAL, prompt: 'c. Kalau Raka menulis DARI 1 SAMPAI PANJANG belanja − 1, barang mana yang terlewat?', opts: textOpts('minyak goreng', ['beras', 'kangkung', 'tidak ada yang terlewat']) },
-  { prog: MIN, show: MIN_BLANK, start: FINAL, prompt: 'Soal 4. Tanda apa yang tepat di titik-titik pertama?', opts: textOpts('<', ['>', '=']), columns: 3 },
-  { prog: MIN, show: MIN_BLANK, start: FINAL, prompt: 'ATUR termurah MENJADI apa?', opts: textOpts('barang', ['harga(barang)', '0', 'barang ke-1 DARI belanja']) },
-  { prog: MIN, start: FINAL, prompt: 'Putaran 3 (cabai). Apakah cabai lebih murah dari termurah?', opts: textOpts('ya, 5.000 < 6.000, jadi termurah menjadi cabai', ['tidak, termurah tetap beras', 'ya, jadi termurah menjadi tempe']) },
-  { prog: MIN, start: FINAL, prompt: 'Barang termurah apa?', opts: textOpts('kangkung', ['garam', 'cabai', 'minyak goreng']) },
-  { prog: COUNT, start: FINAL, prompt: 'Tantangan. Berapa barang yang harganya lebih dari Rp10.000?', ...nums([1, 2, 3, 5], 2) },
+  { prog: P1, numbers: true, upto: 4, prompt: 'Soal 1. Sari mencatat belanjaan Ibu dengan program daftar ini. Jalankan programnya di kepalamu baris demi baris. Apa isi daftar belanja sesudah baris 4? Ketuk jawabanmu.', opts: textOpts(L('beras', 'telur', 'tempe'), [L('tempe', 'telur', 'beras'), L('beras', 'tempe'), L('beras', 'telur', 'tempe', 'cabai')]) },
+  { prog: P1, numbers: true, upto: 6, prompt: 'Baris 6 menghapus "telur" dari daftar. Apa isi daftar sesudah baris 6? Ketuk jawabanmu.', opts: textOpts(L('beras', 'tempe', 'cabai'), [L('beras', '(kosong)', 'tempe', 'cabai'), L('beras', 'cabai', 'tempe'), L('telur', 'tempe', 'cabai')]) },
+  { prog: P1, numbers: true, prompt: 'Jalankan sampai baris terakhir. Apa isi daftar di akhir program? Ketuk jawabanmu.', opts: textOpts(L(...FINAL), [L('beras', 'telur', 'tempe', 'cabai', 'kangkung', 'minyak goreng'), L('minyak goreng', 'kangkung', 'cabai', 'tempe', 'beras'), L('beras', 'tempe', 'cabai', 'kangkung')]) },
+  { prog: P1, numbers: true, prompt: 'PANJANG adalah banyaknya barang di dalam daftar. Berapa PANJANG daftar belanja di akhir program? Ketuk jawabanmu.', ...nums([4, 5, 6, 7], 5) },
+  { prog: P1, numbers: true, prompt: 'Barang dihitung dari depan, mulai dari 1. Apa barang ke-3 di daftar belanja di akhir program? Ketuk jawabanmu.', opts: textOpts('cabai', ['tempe', 'kangkung', 'telur']) },
+  { prog: P1, numbers: true, upto: 5, prompt: 'Kembali ke saat sesudah baris 5. Apa barang ke-2 di daftar belanja saat itu? Ketuk jawabanmu.', opts: textOpts('telur', ['tempe', 'beras', 'cabai']) },
+  { prog: P1, numbers: true, upto: 6, prompt: 'Sekarang sesudah baris 6. Apa barang ke-2 di daftar belanja? Ketuk jawabanmu.', opts: textOpts('tempe', ['telur', 'cabai', 'tidak ada (kosong)']) },
+  { prog: P1, numbers: true, upto: 6, prompt: 'Barang ke-2 sesudah baris 5 berbeda dengan sesudah baris 6. Mengapa? Ketuk jawabanmu.', opts: textOpts('Telur dihapus, jadi semua isi sesudahnya naik satu nomor.', ['Tempe ditambahkan di nomor 2.', 'Nomor 2 menjadi kosong, lalu diisi tempe.']) },
+  { prog: SUM, start: FINAL, prompt: 'Soal 2. Program ini menjumlahkan harga semua barang di daftar. Setiap putaran mengambil satu barang, dari yang pertama. Berapa isi kotak total sesudah putaran ke-3? Ketuk jawabanmu.', ...nums([20000, 25000, 29000, 33000], 25000) },
+  { prog: SUM, start: FINAL, prompt: 'Lanjutkan sampai semua barang dijumlahkan. Berapa total belanjanya? Ketuk jawabanmu.', ...nums([43000, 45000, 47000, 51000], 47000) },
+  { prog: SUM, start: FINAL, prompt: 'Ibu memberi Sari uang Rp50.000 untuk membayar semua belanjaan. Berapa uang kembaliannya? Ketuk jawabanmu.', ...nums([3000, 7000, 13000, 47000], 3000) },
+  { prog: raka(2, 'P'), start: FINAL, prompt: 'Soal 3. Raka menulis program penjumlah yang berbeda. Perhatikan urutan mulai dan berakhirnya. Berapa total menurut program Raka? Ketuk jawabanmu.', ...nums([29000, 33000, 41000, 47000], 33000) },
+  { prog: raka(2, 'P'), start: FINAL, prompt: 'Total Raka lebih kecil dari total yang benar. Barang mana yang terlewat? Ketuk jawabanmu.', opts: textOpts('beras', ['minyak goreng', 'tempe', 'tidak ada yang terlewat']) },
+  { start: FINAL, prompt: 'Program mana yang sudah diperbaiki sehingga semua barang dijumlahkan? Ketuk jawabanmu.', progs: [raka(1, 'P'), raka(2, 'P-1'), raka(1, 'P-1'), raka(3, 'P')] },
+  { prog: raka(1, 'P-1'), start: FINAL, prompt: 'Bagaimana jika Raka menulis DARI 1 SAMPAI PANJANG belanja − 1? Barang mana yang terlewat? Ketuk jawabanmu.', opts: textOpts('minyak goreng', ['beras', 'kangkung', 'tidak ada yang terlewat']) },
+  { prog: MIN, show: MIN_BLANK, start: FINAL, prompt: 'Soal 4. Program ini mencari barang termurah. Kotak termurah mula-mula diisi barang pertama, lalu setiap barang dibandingkan dengannya. Tanda apa yang tepat untuk titik-titik pertama? Ketuk jawabanmu.', opts: textOpts('<', ['>', '=']), columns: 3 },
+  { prog: MIN, show: MIN_BLANK, start: FINAL, prompt: 'Jika ditemukan barang yang lebih murah, kotak termurah diganti menjadi apa? Pilih isi titik-titik kedua. Ketuk jawabanmu.', opts: textOpts('barang', ['harga(barang)', '0', 'barang ke-1 DARI belanja']) },
+  { prog: MIN, start: FINAL, prompt: 'Pada putaran ke-3, barangnya cabai. Apakah harga cabai lebih murah daripada barang di kotak termurah saat itu? Ketuk jawabanmu.', opts: textOpts('ya, 5.000 < 6.000, jadi termurah menjadi cabai', ['tidak, termurah tetap beras', 'ya, jadi termurah menjadi tempe']) },
+  { prog: MIN, start: FINAL, prompt: 'Setelah semua putaran selesai, barang apa yang ada di kotak termurah? Ketuk jawabanmu.', opts: textOpts('kangkung', ['garam', 'cabai', 'minyak goreng']) },
+  { prog: COUNT, start: FINAL, prompt: 'Tantangan. Program ini menghitung barang yang harganya lebih dari Rp10.000. Berapa isi kotak banyak di akhir? Ketuk jawabanmu.', ...nums([1, 2, 3, 5], 2) },
 ];
 
 function stage(prog, start, numbers) {
@@ -311,8 +311,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menelusuri daftar yang ditambah dan dihapus, menjelajah daftar untuk menjumlahkan dan mencari yang termurah, serta menemukan barang yang terlewat karena hitungan dimulai dari nomor yang salah.',
   extraModes: [
-    { id: 'pasar', icon: '🧺', label: 'Daftar Pasar', desc: 'Ubah daftar belanja dan program penjelajahnya, lalu lihat kotak-kotaknya bergeser', create: createMarket },
-    { id: 'tebak', icon: '🔁', label: 'Tebak Daftar', desc: 'Satu tim memberi 5–8 perintah, tim lain menebak panjang daftar dan barang ke-n', create: createGuess },
+    { id: 'pasar', icon: '🧺', label: 'Daftar Pasar', desc: 'Ubah daftar belanja dan program penjelajahnya, lalu jalankan dan lihat bagaimana barang-barang bergeser saat ditambah atau dihapus.', create: createMarket },
+    { id: 'tebak', icon: '🔁', label: 'Tebak Daftar', desc: 'Satu tim memberi 5 sampai 8 perintah daftar. Tim lain menebak panjang daftar dan barang pada urutan tertentu.', create: createGuess },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act daftar-belanja' });
@@ -430,7 +430,7 @@ function createMarket(root, ctx) {
   }, 'primary');
   draw();
   view.set(null);
-  wrap.append(el('p', { class: 'prompt' }, 'Ketuk perintah untuk mengubahnya, pilih penjelajah, lalu jalankan.'), examples, scanRow,
+  wrap.append(el('p', { class: 'prompt' }, 'Ketuk perintah di program daftar untuk mengubahnya. Lalu pilih program penjelajah dan tekan Jalankan untuk melihat setiap barang diambil satu per satu.'), examples, scanRow,
     el('div', { class: 'dbl-soal' }, code, el('div', { class: 'dbl-samping' }, view.node, vars.node, el('div', { class: 'row' }, go, stepBtn))), info);
   return { destroy() { stop?.(); } };
 }
@@ -447,7 +447,7 @@ function createGuess(root, ctx) {
     const a = turn % 2, b = 1 - a;
     const lines = [];
     let mode = 'tambahkan';
-    const head = el('p', { class: 'prompt' }, `Tim ${a + 1}: beri 5 sampai 8 perintah daftar. Tim ${b + 1} jangan dulu melihat jawabannya.`);
+    const head = el('p', { class: 'prompt' }, `Tim ${a + 1}: tambahkan 5 sampai 8 perintah daftar, misalnya TAMBAHKAN atau HAPUS. Tim ${b + 1} akan menebak panjang daftar dan barang ke-n, jadi jangan lihat jawabannya dulu.`);
     const info = el('p', { class: 'dbl-info' });
     const code = el('div', { class: 'dbl-kode' });
     const listNow = () => runList([B(), ...lines]).list;

@@ -110,20 +110,20 @@ const PROC_TEXT = ['PROSEDUR ketupat(luar, tengah):', '    warnai atas, kiri, ka
 
 // Worksheet questions in order. `show` is the program woven after a right answer.
 const PLAN = [
-  { code: P1, show: P1, prompt: 'Soal 1. Kain mana yang dihasilkan program ini?',
+  { code: P1, show: P1, prompt: 'Soal 1. Prosedur ketupat membuat satu blok motif: kotak atas, kiri, kanan, dan bawah diberi warna luar, dan kotak tengah diberi warna tengah. Program di bawah memanggilnya empat kali. Kain mana yang dihasilkan? Ketuk jawabanmu.',
     pics: [P1, [C('ketupat', 'kuning', 'merah'), C('ketupat', 'merah', 'biru'), C('ketupat', 'kuning', 'merah'), C('ketupat', 'merah', 'biru')], [C('ketupat', 'merah', 'kuning'), C('ketupat', 'merah', 'kuning'), C('ketupat', 'biru', 'merah'), C('ketupat', 'biru', 'merah')]] },
-  { code: P1, show: P1, prompt: 'Banyak kotak merah, kuning, dan biru?', opts: opts(`merah ${N1.merah}, kuning ${N1.kuning}, biru ${N1.biru}`, ['merah 8, kuning 2, biru 10', 'merah 10, kuning 4, biru 8', 'merah 12, kuning 2, biru 8']) },
-  { code: P1, show: P1, prompt: 'Program yang sama dengan ULANGI?', opts: opts('ULANGI 2 KALI [ ketupat(merah, kuning), ketupat(biru, merah) ]', ['ULANGI 4 KALI [ ketupat(merah, kuning) ]', 'ULANGI 2 KALI [ ketupat(merah, kuning) ]']) },
-  { prompt: 'Soal 2a. Ada benang merah, kuning, dan biru. Berapa macam blok ketupat yang bisa dibuat?', nums: [3, 6, 9, 27], ans: 9 },
-  { prompt: 'Tanpa parameter perlu berapa prosedur? Dengan parameter?', opts: opts('9 prosedur, dan cukup 1 dengan parameter', ['3 prosedur, dan 1 dengan parameter', '9 prosedur, dan 2 dengan parameter']) },
-  { target: P3, show: P3, prompt: 'Soal 3. Program mana yang menghasilkan kain ini?',
+  { code: P1, show: P1, prompt: 'Hitung semua kotak berwarna pada kain itu. Berapa kotak merah, kuning, dan biru? Ketuk jawabanmu.', opts: opts(`merah ${N1.merah}, kuning ${N1.kuning}, biru ${N1.biru}`, ['merah 8, kuning 2, biru 10', 'merah 10, kuning 4, biru 8', 'merah 12, kuning 2, biru 8']) },
+  { code: P1, show: P1, prompt: 'Program mana yang memakai ULANGI dan menghasilkan kain yang sama? Ketuk jawabanmu.', opts: opts('ULANGI 2 KALI [ ketupat(merah, kuning), ketupat(biru, merah) ]', ['ULANGI 4 KALI [ ketupat(merah, kuning) ]', 'ULANGI 2 KALI [ ketupat(merah, kuning) ]']) },
+  { prompt: 'Soal 2a. Penenun punya benang merah, kuning, dan biru. Warna luar dan warna tengah boleh sama. Berapa macam blok ketupat yang bisa dibuat? Ketuk jawabanmu.', nums: [3, 6, 9, 27], ans: 9 },
+  { prompt: 'Tanpa parameter, setiap macam blok perlu prosedurnya sendiri. Dengan parameter, warnanya bisa diisi saat memanggil. Berapa prosedur yang dibutuhkan tanpa parameter, dan berapa dengan parameter? Ketuk jawabanmu.', opts: opts('9 prosedur, dan cukup 1 dengan parameter', ['3 prosedur, dan 1 dengan parameter', '9 prosedur, dan 2 dengan parameter']) },
+  { target: P3, show: P3, prompt: 'Soal 3. Lihat gambar kain jadi. Program mana yang menghasilkan kain ini? Ketuk jawabanmu.',
     opts: opts(P3.map(callText).join(', '), [[C('ketupat', 'hitam', 'kuning'), C('ketupat', 'hitam', 'kuning'), C('ketupat', 'kuning', 'hitam'), C('ketupat', 'kuning', 'hitam')].map(callText).join(', '),
       [C('ketupat', 'kuning', 'hitam'), C('ketupat', 'hitam', 'kuning'), C('ketupat', 'kuning', 'hitam'), C('ketupat', 'hitam', 'kuning')].map(callText).join(', ')]) },
-  { code: [C('ketupat', 'kuning', 'merah')], show: [C('ketupat', 'kuning', 'merah')], prompt: 'Soal 4a. Dika menulis ketupat(kuning, merah). Blok mana yang dihasilkan?',
+  { code: [C('ketupat', 'kuning', 'merah')], show: [C('ketupat', 'kuning', 'merah')], prompt: 'Soal 4a. Dika ingin ketupat merah bertengah kuning, lalu menulis ketupat(kuning, merah). Blok mana yang sebenarnya dihasilkan? Ketuk jawabanmu.',
     pics: [[C('ketupat', 'kuning', 'merah')], [C('ketupat', 'merah', 'kuning')], [C('tumpal', 'kuning')]] },
-  { code: [C('ketupat', 'kuning', 'merah')], prompt: 'Mengapa hasilnya bukan ketupat merah bertengah kuning?', opts: opts('nilai diisi menurut urutan: pertama ke luar, kedua ke tengah', ['komputer memilih warna secara acak', 'kuning lebih kuat daripada merah']) },
-  { code: [C('ketupat', 'merah')], show: [C('ketupat', 'merah')], prompt: 'Soal 4c. Mengapa ketupat(merah) tidak bisa dijalankan?', opts: opts('ketupat memerlukan dua nilai, warna tengah tidak diketahui', ['merah tidak boleh di luar', 'nama prosedurnya salah']) },
-  { code: P5, show: P5, proc5: true, prompt: 'Soal 5. kain(hitam, kuning): empat panggilan ketupat yang dijalankan?', opts: opts(p5Calls(), ['ketupat(hitam, kuning) · ketupat(hitam, kuning) · ketupat(kuning, hitam) · ketupat(kuning, hitam)', 'ketupat(warna1, warna2) · ketupat(warna2, warna1) · ketupat(warna1, warna2) · ketupat(warna2, warna1)']) },
+  { code: [C('ketupat', 'kuning', 'merah')], prompt: 'Mengapa hasilnya bukan ketupat merah bertengah kuning seperti yang Dika inginkan? Ketuk jawabanmu.', opts: opts('nilai diisi menurut urutan: pertama ke luar, kedua ke tengah', ['komputer memilih warna secara acak', 'kuning lebih kuat daripada merah']) },
+  { code: [C('ketupat', 'merah')], show: [C('ketupat', 'merah')], prompt: 'Soal 4c. Seseorang menulis ketupat(merah). Mengapa panggilan ini tidak bisa dijalankan? Ketuk jawabanmu.', opts: opts('ketupat memerlukan dua nilai, warna tengah tidak diketahui', ['merah tidak boleh di luar', 'nama prosedurnya salah']) },
+  { code: P5, show: P5, proc5: true, prompt: 'Soal 5. Prosedur kain memanggil prosedur ketupat. Jika kita memanggil kain(hitam, kuning), empat panggilan ketupat apa yang dijalankan, berurutan? Ketuk jawabanmu.', opts: opts(p5Calls(), ['ketupat(hitam, kuning) · ketupat(hitam, kuning) · ketupat(kuning, hitam) · ketupat(kuning, hitam)', 'ketupat(warna1, warna2) · ketupat(warna2, warna1) · ketupat(warna1, warna2) · ketupat(warna2, warna1)']) },
 ];
 
 function round(wrap, ctx, p, next) {
@@ -157,8 +157,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menjalankan program kain yang memanggil prosedur dengan parameter, menebak program dari kain jadi, menemukan bug urutan parameter, dan membuat prosedur motif sendiri.',
   extraModes: [
-    { id: 'studio', icon: '🧵', label: 'Studio Tenun', desc: 'Buat prosedur motif, susun panggilan, dan tenun kainnya', create: createStudio },
-    { id: 'tebak', icon: '🔍', label: 'Kain Rahasia', desc: 'Satu tim menenun kain rahasia, tim lain menulis programnya', create: createGuess },
+    { id: 'studio', icon: '🧵', label: 'Studio Tenun', desc: 'Buat prosedur motifmu sendiri, susun panggilannya dengan warna pilihanmu, lalu tenun kainnya.', create: createStudio },
+    { id: 'tebak', icon: '🔍', label: 'Kain Rahasia', desc: 'Satu tim menenun kain secara rahasia. Tim lain melihat kainnya dan menulis program yang menghasilkannya.', create: createGuess },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act motif-tenun' });
@@ -252,7 +252,7 @@ function createStudio(root, ctx) {
     button('+ Panggilan', () => prog.add(), 'small'),
     rowsBtn);
   holder.append(clothView(4).node);
-  wrap.append(el('p', { class: 'prompt' }, 'Ketuk kotak motifku untuk memilih parameter. Ketuk nama prosedur atau warna untuk mengubah panggilan.'), examples,
+  wrap.append(el('p', { class: 'prompt' }, 'Buat motifmu sendiri: ketuk kotak di prosedur motifku untuk memilih kotak mana yang memakai warna parameter. Lalu ketuk nama prosedur atau warna pada setiap panggilan untuk mengubahnya, dan tekan Tenun untuk melihat kainnya.'), examples,
     el('div', { class: 'tnn-soal' }, motif.node, el('div', { class: 'tnn-kolom' }, prog.node, go, holder)), info);
   return { destroy() { stop?.(); } };
 }
@@ -268,7 +268,7 @@ function createGuess(root, ctx) {
     const a = turn % 2, b = 1 - a;
     const procs = freshProcs();
     const secret = callsEditor(ctx, procs, [C('ketupat', 'biru', 'kuning'), C('tumpal', 'merah'), C('ketupat', 'kuning', 'biru'), C('tumpal', 'merah')]);
-    const head = el('p', { class: 'prompt' }, `Tim ${a + 1}: susun program rahasia. Tim ${b + 1} jangan melihat layar.`);
+    const head = el('p', { class: 'prompt' }, `Tim ${a + 1}: susun program tenun secara rahasia. Tim ${b + 1} jangan melihat layar dulu.`);
     const info = el('p', { class: 'tnn-info' });
     const ready = button('Tenun rahasia ✓', () => {
       const target = weave(secret.calls, procs);

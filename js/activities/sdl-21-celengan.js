@@ -159,20 +159,20 @@ const textOpts = (right, wrongs) => [right, ...wrongs].map((t, i) => ({ label: t
 
 // Worksheet questions in order.
 const PLAN = [
-  { prog: P1, numbers: true, prompt: 'Soal 1. Isi tabungan sesudah baris 4 (Rabu)?', ...money([3000, 5000, 7000, 9000], 7000) },
-  { prog: P1, numbers: true, prompt: 'Isi tabungan sesudah baris 5 (Kamis)?', ...money([3000, 4000, 7000, 11000], 3000) },
-  { prog: P1, numbers: true, prompt: 'Isi tabungan di akhir minggu?', ...money([9000, 10000, 15000, 19000], 10000) },
-  { prog: P1, numbers: true, prompt: 'Kapan isi tabungan paling banyak?', opts: textOpts('sesudah baris 7 (Sabtu): 15.000', ['sesudah baris 8 (Minggu): 10.000', 'sesudah baris 4 (Rabu): 7.000']) },
-  { prog: P1, numbers: true, prompt: 'Berapa uang masuk dan uang keluar seluruhnya?', opts: textOpts('masuk 19.000, keluar 9.000', ['masuk 17.000, keluar 9.000', 'masuk 19.000, keluar 5.000', 'masuk 10.000, keluar 9.000']) },
-  { prog: P2A, prompt: 'Soal 2a. Isi kotak kelereng di akhir?', ...money([5, 8, 11, 13], 11) },
-  { prog: P2B, prompt: 'Soal 2b. Isi kotak tabungan di akhir?', ...money([1000, 6000, 7000, 11000], 1000) },
-  { prog: P2C, prompt: 'Soal 2c. Isi kotak tabungan di akhir?', ...money([2500, 8000, 10000, 12500], 10000) },
-  { prog: BUG, prompt: 'Soal 3. Program Nisa: isi tabungan di akhir putaran 3?', ...money([0, 2000, 6000, 14000], 2000), chart: true },
-  { prog: BUG, prompt: 'Seharusnya tabungan 14.000. Program Nisa mencatat berapa?', ...money([0, 2000, 7000, 14000], 2000), chart: true },
-  { prompt: 'Program mana yang sudah diperbaiki?', progs: [FIXED, [U(7, S('tambah', 'tabungan', 2000), S('atur', 'tabungan', 0))], [U(7, S('atur', 'tabungan', 2000))], [S('atur', 'tabungan', 0), U(7, S('atur', 'tabungan', 2000))]], play: FIXED },
-  { prog: BUKU, blank: true, prompt: 'Soal 4. Buku harganya 25.000. ULANGI berapa KALI supaya uangnya cukup?', ...money([8, 9, 10, 25], 9) },
-  { prog: BUKU, prompt: 'Isi tabungan setelah membeli buku?', ...money([0, 1000, 2000, 3000], 2000) },
-  { prog: NENEK, prompt: 'Tantangan. Hari ke berapa tabungan pertama kali cukup untuk membeli buku 25.000?', ...money([5, 6, 7, 9], 7) },
+  { prog: P1, numbers: true, prompt: 'Soal 1. Ini program celengan Nisa selama seminggu. Kotak "tabungan" menyimpan isi celengannya. Jalankan programnya di kepalamu baris demi baris. Berapa isi tabungan sesudah baris 4 (Rabu)? Ketuk jawabanmu.', ...money([3000, 5000, 7000, 9000], 7000) },
+  { prog: P1, numbers: true, prompt: 'Lanjutkan dari jawabanmu tadi. Berapa isi tabungan sesudah baris 5 (Kamis)? Ketuk jawabanmu.', ...money([3000, 4000, 7000, 11000], 3000) },
+  { prog: P1, numbers: true, prompt: 'Berapa isi tabungan setelah semua baris dijalankan, yaitu di akhir minggu? Ketuk jawabanmu.', ...money([9000, 10000, 15000, 19000], 10000) },
+  { prog: P1, numbers: true, prompt: 'Sesudah baris ke berapa isi tabungan paling banyak? Ketuk jawabanmu.', opts: textOpts('sesudah baris 7 (Sabtu): 15.000', ['sesudah baris 8 (Minggu): 10.000', 'sesudah baris 4 (Rabu): 7.000']) },
+  { prog: P1, numbers: true, prompt: 'Jumlahkan semua uang yang masuk (TAMBAH) dan semua uang yang keluar (KURANGI) selama seminggu. Ketuk jawabanmu.', opts: textOpts('masuk 19.000, keluar 9.000', ['masuk 17.000, keluar 9.000', 'masuk 19.000, keluar 5.000', 'masuk 10.000, keluar 9.000']) },
+  { prog: P2A, prompt: 'Soal 2a. Program ini memakai kotak bernama "kelereng". Berapa isi kotak kelereng setelah semua baris dijalankan? Ketuk jawabanmu.', ...money([5, 8, 11, 13], 11) },
+  { prog: P2B, prompt: 'Soal 2b. Ingat, ATUR mengganti isi kotak, sedangkan TAMBAH dan KURANGI mengubahnya. Berapa isi kotak tabungan di akhir? Ketuk jawabanmu.', ...money([1000, 6000, 7000, 11000], 1000) },
+  { prog: P2C, prompt: 'Soal 2c. Program ini memakai ULANGI. Berapa isi kotak tabungan setelah perulangannya selesai? Ketuk jawabanmu.', ...money([2500, 8000, 10000, 12500], 10000) },
+  { prog: BUG, prompt: 'Soal 3. Nisa ingin menabung 2.000 setiap hari selama 7 hari dengan program ini. Telusuri putaran demi putaran. Berapa isi tabungan di akhir putaran ke-3? Ketuk jawabanmu.', ...money([0, 2000, 6000, 14000], 2000), chart: true },
+  { prog: BUG, prompt: 'Nisa sudah menabung 7 × 2.000 = 14.000. Berapa isi tabungan yang dicatat programnya di akhir? Ketuk jawabanmu.', ...money([0, 2000, 7000, 14000], 2000), chart: true },
+  { prompt: 'Program Nisa punya bug. Program mana yang sudah diperbaiki sehingga tabungannya menjadi 14.000? Ketuk program yang benar.', progs: [FIXED, [U(7, S('tambah', 'tabungan', 2000), S('atur', 'tabungan', 0))], [U(7, S('atur', 'tabungan', 2000))], [S('atur', 'tabungan', 0), U(7, S('atur', 'tabungan', 2000))]], play: FIXED },
+  { prog: BUKU, blank: true, prompt: 'Soal 4. Nisa ingin membeli buku cerita seharga 25.000 dan menabung 3.000 setiap hari. Paling sedikit berapa KALI perulangannya supaya uangnya cukup? Ketuk jawabanmu.', ...money([8, 9, 10, 25], 9) },
+  { prog: BUKU, prompt: 'Dengan ULANGI 9 KALI, berapa sisa tabungan Nisa setelah membeli buku? Ketuk jawabanmu.', ...money([0, 1000, 2000, 3000], 2000) },
+  { prog: NENEK, prompt: 'Tantangan. Pada hari ke-5, Nenek memberi tambahan 5.000. Pada hari ke berapa tabungan Nisa pertama kali cukup untuk membeli buku seharga 25.000? Ketuk jawabanmu.', ...money([5, 6, 7, 9], 7) },
 ];
 
 // Bars of tabungan at the end of each turn of the outer ULANGI.
@@ -216,8 +216,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menjalankan program dengan kotak bernama (variabel) memakai tabel jejak, menemukan bug ATUR di dalam perulangan, dan menulis program untuk mencapai target tabungan.',
   extraModes: [
-    { id: 'editor', icon: '🧮', label: 'Kotak Variabel', desc: 'Susun program ATUR, TAMBAH, KURANGI, ULANGI, JIKA dan lihat isi kotaknya', create: createEditor },
-    { id: 'minggu', icon: '📅', label: 'Tebak Akhir Minggu', desc: 'Satu tim memilih kejadian 7 hari, tim lain menebak isi tabungan', create: createWeek },
+    { id: 'editor', icon: '🧮', label: 'Kotak Variabel', desc: 'Susun program sendiri dengan kartu ATUR, TAMBAH, KURANGI, ULANGI, dan JIKA, lalu jalankan baris demi baris dan lihat isi kotaknya berubah.', create: createEditor },
+    { id: 'minggu', icon: '📅', label: 'Tebak Akhir Minggu', desc: 'Satu tim memilih kejadian selama 7 hari. Tim lain menebak isi tabungan di akhir minggu.', create: createWeek },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act celengan' });
@@ -388,7 +388,7 @@ function createEditor(root, ctx) {
     button('Target buku', () => board.set(BUKU), 'small'),
     button('Hadiah Nenek', () => board.set(NENEK), 'small'),
     button('Kosongkan', () => board.clear(), 'small'));
-  wrap.append(el('p', { class: 'prompt' }, 'Susun program, lalu jalankan langkah demi langkah dan lihat isi kotaknya.'), examples,
+  wrap.append(el('p', { class: 'prompt' }, 'Ketuk kartu ATUR, TAMBAH, KURANGI, ULANGI, atau JIKA untuk menyusun program. Tekan Jalankan untuk menjalankan semuanya, atau Langkah untuk menjalankan satu baris saja. Perhatikan isi kotaknya berubah. Kamu juga bisa membuka contoh program.'), examples,
     el('div', { class: 'clg-atas' }, board.node,
       el('div', { class: 'clg-samping' }, el('div', { class: 'row' }, boxes.node, tube.node), el('div', { class: 'row' }, go, stepBtn), extra)), info);
   return { destroy() { stop?.(); } };
@@ -415,7 +415,7 @@ function createWeek(root, ctx) {
     stop?.();
     const a = turn % 2, b = 1 - a;
     const picks = DAYS.map(() => 0);
-    const head = el('p', { class: 'prompt' }, `Tim ${a + 1}: ketuk kejadian setiap hari untuk mengubahnya. Uang tidak boleh kurang dari 0.`);
+    const head = el('p', { class: 'prompt' }, `Tim ${a + 1}: ketuk setiap hari untuk memilih kejadiannya, misalnya menabung atau membeli sesuatu. Tabungan tidak boleh kurang dari 0.`);
     const info = el('p', { class: 'clg-info' });
     const rows = el('div', { class: 'clg-minggu' });
     const program = () => [S('atur', 'tabungan', 0, 'awal minggu'),

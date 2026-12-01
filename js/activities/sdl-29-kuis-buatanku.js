@@ -179,23 +179,23 @@ const q = (x) => `"${x}"`;
 // Worksheet questions in order. `who` is whose answers run after the right
 // answer; `upto` stops the run early.
 const PLAN = [
-  { quiz: BASE, who: 'Toni', upto: 6, prompt: 'Soal 1a. Baris mana yang menerima masukan dari pemain?', opts: textOpts('baris 3 dan 5', ['baris 2 dan 20', 'baris 4 dan 6', 'baris 1 dan 13']) },
-  { quiz: BASE, who: 'Toni', prompt: 'b. Baris mana yang menampilkan keluaran?', opts: textOpts('baris 2, 14, 17, 19, dan 20', ['baris 3 dan 5', 'baris 1, 13, dan 16', 'baris 14, 17, dan 19 saja']) },
-  { quiz: BASE, who: 'Toni', upto: 6, prompt: 'c. Apa isi jawaban tepat setelah baris 5 dijalankan (Toni)?', opts: textOpts('"12"', ['"Kali Jernih"', '"Kali Jernih" dan "12"', '1']) },
-  { quiz: BASE, who: 'Dika', prompt: 'Soal 2. Berapa skor Dika?', ...nums([2, 3, 4, 5], 4) },
-  { quiz: BASE, who: 'Dika', prompt: 'Pesan apa yang didapat Dika?', opts: textOpts(q(MSGS.mid), [q(MSGS.top), q(MSGS.low)]) },
-  { quiz: BASE, who: 'Rina', prompt: 'Berapa skor Rina?', ...nums([1, 2, 3, 4], 2) },
-  { quiz: BASE, who: 'Rina', prompt: 'Pesan apa yang didapat Rina?', opts: textOpts(q(MSGS.low), [q(MSGS.mid), q(MSGS.top)]) },
-  { quiz: BASE, who: 'Toni', prompt: 'Skor Toni dan pesannya?', opts: textOpts(`5, ${q(MSGS.top)}`, [`4, ${q(MSGS.mid)}`, `5, ${q(MSGS.mid)}`]) },
-  { quiz: RAKA, who: 'Toni', prompt: 'Soal 3. Program Raka. Toni menjawab semuanya benar. Apa yang ditampilkan di akhir?', opts: textOpts(`${q(MSGS.low)} lalu "Skormu: 0"`, [`${q(MSGS.top)} lalu "Skormu: 5"`, 'Program berhenti karena error.']) },
-  { quiz: RAKA, who: 'Toni', prompt: 'b. Apa kesalahan Raka?', opts: textOpts('Ia menambah variabel jawaban, bukan skor. Seharusnya TAMBAH skor 1.', ['Toni salah menulis jawabannya.', 'ATUR skor MENJADI 0 harus dihapus.']) },
-  { quiz: GT, who: 'skor3', name: 'Pemain dengan skor 3', prompt: 'Soal 4. Baris 16 menjadi JIKA skor > 3. Pemain dengan skor 3 mendapat pesan apa?', opts: textOpts(q(MSGS.low), [q(MSGS.mid), q(MSGS.top)]) },
-  { quiz: GT, who: 'skor3', name: 'Pemain dengan skor 3', prompt: 'b. Apakah itu sesuai aturan (skor 3–4 mendapat "Bagus! Sedikit lagi.")?', opts: textOpts('Tidak. Syaratnya harus skor ≥ 3 (atau skor > 2).', ['Ya, sudah sesuai.', 'Tidak. Syaratnya harus skor < 3.']), playQuiz: BASE },
-  { quiz: SECOND, collapse: true, who: 'Rina', prompt: 'Soal 5. Kesempatan kedua: TANYA … SIMPAN KE apa?', opts: textOpts('jawaban', ['skor', 'pertanyaan']) },
-  { quiz: SECOND, collapse: true, who: 'Rina', prompt: 'Lalu JIKA jawaban = "Kali Jernih" MAKA …?', opts: textOpts('TAMBAH skor 1', ['TAMBAH jawaban 1', 'ATUR skor MENJADI 1', 'TAMPILKAN skor']) },
-  { quiz: SECOND, collapse: true, who: 'Rina', again: RINA2, prompt: 'Rina menjawab "12", "keripik talas", dan "Gunung Arga" pada kesempatan kedua. Skornya sekarang?', ...nums([2, 3, 4, 5], 5) },
-  { quiz: SECOND, collapse: true, who: 'Rina', again: RINA2, prompt: 'Pesan apa yang didapat Rina sekarang?', opts: textOpts(q(MSGS.top), [q(MSGS.mid), q(MSGS.low)]) },
-  { quiz: SECOND, collapse: true, who: 'Rina', again: RINA2, prompt: 'Apa yang perlu dipikirkan pembuat kuis?', opts: textOpts('Kesempatan kedua membuat "Hebat!" lebih mudah didapat. Apakah itu adil?', ['Kesempatan kedua membuat skor berkurang.', 'Tidak ada yang berubah.']) },
+  { quiz: BASE, who: 'Toni', upto: 6, prompt: 'Soal 1. Ini program kuis Kenali Wanasari. Di atasnya ada jawaban yang diketik seorang pemain. Masukan adalah sesuatu yang diberikan pemain ke program. Baris mana yang menerima masukan dari pemain? Ketuk jawabanmu.', opts: textOpts('baris 3 dan 5', ['baris 2 dan 20', 'baris 4 dan 6', 'baris 1 dan 13']) },
+  { quiz: BASE, who: 'Toni', prompt: 'Keluaran adalah sesuatu yang ditunjukkan program kepada pemain. Baris mana yang menampilkan keluaran? Ketuk jawabanmu.', opts: textOpts('baris 2, 14, 17, 19, dan 20', ['baris 3 dan 5', 'baris 1, 13, dan 16', 'baris 14, 17, dan 19 saja']) },
+  { quiz: BASE, who: 'Toni', upto: 6, prompt: 'Toni sedang bermain. Lihat jawaban Toni. Apa isi kotak jawaban tepat setelah baris 5 dijalankan? Ketuk jawabanmu.', opts: textOpts('"12"', ['"Kali Jernih"', '"Kali Jernih" dan "12"', '1']) },
+  { quiz: BASE, who: 'Dika', prompt: 'Soal 2. Sekarang Dika yang bermain. Lihat jawaban Dika dan telusuri programnya. Berapa skor Dika di akhir? Ketuk jawabanmu.', ...nums([2, 3, 4, 5], 4) },
+  { quiz: BASE, who: 'Dika', prompt: 'Lihat bagian akhir program yang memilih pesan menurut skor. Pesan apa yang didapat Dika? Ketuk jawabanmu.', opts: textOpts(q(MSGS.mid), [q(MSGS.top), q(MSGS.low)]) },
+  { quiz: BASE, who: 'Rina', prompt: 'Sekarang Rina yang bermain. Lihat jawaban Rina. Berapa skor Rina di akhir? Ketuk jawabanmu.', ...nums([1, 2, 3, 4], 2) },
+  { quiz: BASE, who: 'Rina', prompt: 'Pesan apa yang didapat Rina? Ketuk jawabanmu.', opts: textOpts(q(MSGS.low), [q(MSGS.mid), q(MSGS.top)]) },
+  { quiz: BASE, who: 'Toni', prompt: 'Kembali ke Toni. Berapa skor Toni, dan pesan apa yang ia dapat? Ketuk jawabanmu.', opts: textOpts(`5, ${q(MSGS.top)}`, [`4, ${q(MSGS.mid)}`, `5, ${q(MSGS.mid)}`]) },
+  { quiz: RAKA, who: 'Toni', prompt: 'Soal 3. Raka menulis program kuis yang sedikit berbeda. Toni menjawab semua pertanyaan dengan benar. Apa yang ditampilkan di akhir? Ketuk jawabanmu.', opts: textOpts(`${q(MSGS.low)} lalu "Skormu: 0"`, [`${q(MSGS.top)} lalu "Skormu: 5"`, 'Program berhenti karena error.']) },
+  { quiz: RAKA, who: 'Toni', prompt: 'Apa kesalahan dalam program Raka? Ketuk jawabanmu.', opts: textOpts('Ia menambah variabel jawaban, bukan skor. Seharusnya TAMBAH skor 1.', ['Toni salah menulis jawabannya.', 'ATUR skor MENJADI 0 harus dihapus.']) },
+  { quiz: GT, who: 'skor3', name: 'Pemain dengan skor 3', prompt: 'Soal 4. Seseorang mengubah baris 16 menjadi JIKA skor > 3. Pemain dengan skor 3 mendapat pesan apa? Ketuk jawabanmu.', opts: textOpts(q(MSGS.low), [q(MSGS.mid), q(MSGS.top)]) },
+  { quiz: GT, who: 'skor3', name: 'Pemain dengan skor 3', prompt: 'Aturannya: pemain dengan skor 3 atau 4 mendapat pesan "Bagus! Sedikit lagi." Apakah hasil tadi sesuai aturan? Ketuk jawabanmu.', opts: textOpts('Tidak. Syaratnya harus skor ≥ 3 (atau skor > 2).', ['Ya, sudah sesuai.', 'Tidak. Syaratnya harus skor < 3.']), playQuiz: BASE },
+  { quiz: SECOND, collapse: true, who: 'Rina', prompt: 'Soal 5. Pembuat kuis ingin memberi kesempatan kedua jika jawaban pertama salah. Pada baris TANYA kesempatan kedua, jawabannya disimpan ke kotak apa? Ketuk jawabanmu.', opts: textOpts('jawaban', ['skor', 'pertanyaan']) },
+  { quiz: SECOND, collapse: true, who: 'Rina', prompt: 'Lalu, JIKA jawaban = "Kali Jernih", apa yang seharusnya dilakukan program? Ketuk jawabanmu.', opts: textOpts('TAMBAH skor 1', ['TAMBAH jawaban 1', 'ATUR skor MENJADI 1', 'TAMPILKAN skor']) },
+  { quiz: SECOND, collapse: true, who: 'Rina', again: RINA2, prompt: 'Dengan kesempatan kedua, Rina memperbaiki jawabannya menjadi "12", "keripik talas", dan "Gunung Arga". Berapa skornya sekarang? Ketuk jawabanmu.', ...nums([2, 3, 4, 5], 5) },
+  { quiz: SECOND, collapse: true, who: 'Rina', again: RINA2, prompt: 'Dengan skor barunya, pesan apa yang didapat Rina sekarang? Ketuk jawabanmu.', opts: textOpts(q(MSGS.top), [q(MSGS.mid), q(MSGS.low)]) },
+  { quiz: SECOND, collapse: true, who: 'Rina', again: RINA2, prompt: 'Kesempatan kedua membuat skor lebih mudah naik. Apa yang perlu dipikirkan pembuat kuis? Ketuk jawabanmu.', opts: textOpts('Kesempatan kedua membuat "Hebat!" lebih mudah didapat. Apakah itu adil?', ['Kesempatan kedua membuat skor berkurang.', 'Tidak ada yang berubah.']) },
 ];
 
 function round(wrap, ctx, p, next) {
@@ -231,8 +231,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menjalankan program kuis dengan masukan pemain, menemukan bug variabel skor, memeriksa batas pesan, menambahkan kesempatan kedua, dan membuat kuis sendiri.',
   extraModes: [
-    { id: 'susun', icon: '🛠️', label: 'Penyusun Kuis', desc: 'Ketik pertanyaan dan jawaban, lihat programnya, lalu mainkan kuisnya', create: createMaker },
-    { id: 'antartim', icon: '🔁', label: 'Kuis Antar-Tim', desc: 'Tim membuat kuis untuk tim lain, lalu peran ditukar dan skor dibandingkan', create: createTeams },
+    { id: 'susun', icon: '🛠️', label: 'Penyusun Kuis', desc: 'Ketik pertanyaan dan jawabanmu sendiri, lihat program kuisnya tersusun, lalu mainkan kuisnya.', create: createMaker },
+    { id: 'antartim', icon: '🔁', label: 'Kuis Antar-Tim', desc: 'Setiap tim membuat kuis untuk tim lain. Lalu peran ditukar dan skor kedua tim dibandingkan.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kuis-buatanku' });
@@ -360,7 +360,7 @@ function createMaker(root, ctx) {
   }, 'primary');
   const showForm = () => host.replaceChildren(form.node, el('div', { class: 'row' }, playBtn));
   showForm();
-  wrap.append(el('p', { class: 'prompt' }, 'Ketik pertanyaan dan jawabannya. Programnya tersusun sendiri di samping.'), examples, host, el('p', { class: 'kbk-catatan' }, NOTE));
+  wrap.append(el('p', { class: 'prompt' }, 'Ketik pertanyaan dan jawaban yang benar untuk kuismu. Programnya tersusun sendiri di samping. Setelah selesai, mainkan kuisnya untuk mencoba.'), examples, host, el('p', { class: 'kbk-catatan' }, NOTE));
   return { destroy() {} };
 }
 
@@ -388,7 +388,7 @@ function createTeams(root, ctx) {
         },
       });
     }, 'primary');
-    const head = el('p', { class: 'prompt' }, `Tim ${maker + 1}: buat 3 pertanyaan untuk Tim ${player + 1}. Tim ${player + 1} jangan melihat dulu.`);
+    const head = el('p', { class: 'prompt' }, `Tim ${maker + 1}: ketik 3 pertanyaan beserta jawabannya untuk Tim ${player + 1}. Tim ${player + 1} jangan melihat layar dulu.`);
     host.replaceChildren(form.node, ready);
     wrap.replaceChildren(head, host, el('p', { class: 'kbk-catatan' }, NOTE));
   }

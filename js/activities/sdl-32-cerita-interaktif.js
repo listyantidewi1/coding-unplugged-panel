@@ -294,29 +294,29 @@ const SARI = ['A', 'tap:kantong:0', 'btn:Lari', 'tap:kantong:1', 'tap:kantong:2'
 // Worksheet questions in order. `story` and `script` run after the right
 // answer; `only` keeps the program short.
 const PLAN = [
-  { story: KANCIL, only: [1], script: ['A', 'tap:daun:0', 'btn:Lanjut'], prompt: 'Soal 1a. Pembaca memilih A. Adegan mana saja yang tampil sampai TAMAT?', opts: textOpts('1 → 2 → 3 → 4', ['1 → 2 → 4', '1 → 3 → 4', '1 → 2 → 3']) },
-  { story: KANCIL, only: [1], script: ['B', 'btn:Lanjut'], prompt: 'Bila pembaca memilih B?', opts: textOpts('1 → 3 → 4', ['1 → 2 → 3 → 4', '1 → 3', '1 → 4']) },
-  { story: KANCIL, only: [3], script: ['B'], prompt: 'b. Berapa kali Kancil bertanya "Siput, di mana kamu?"', ...nums([1, 3, 5, 15], 5) },
-  { story: KANCIL, only: [3], script: ['B'], prompt: 'Tanpa kartu ULANGI, berapa kartu untuk menggantikan baris 4–8 adegan 3?', ...nums([5, 8, 15, 20], 15) },
-  { story: KANCIL, only: [3], script: ['B'], prompt: 'Dengan ULANGI, berapa kartu?', ...nums([3, 4, 5, 15], 4) },
-  { story: KANCIL, only: [4], script: RINA, prompt: 'c. Rina mengetuk 3 daun, lalu Lanjut. Apa kata Siput di adegan 4?', opts: textOpts('"Masih ada temanku yang bersembunyi di balik daun."', ['"Kamu menemukan semua temanku! Kami menang karena bekerja sama."']) },
-  { story: KANCIL, only: [4], script: RINA, prompt: 'Berapa bintang yang tampil?', ...nums([0, 3, 5, 6], 3) },
-  { story: KANCIL, only: [3], script: TONI, prompt: 'd. Toni mengetuk daun yang sama enam kali. Berapa bintang dari daun itu?', ...nums([0, 1, 5, 6], 1) },
-  { story: KANCIL, only: [3], script: TONI, prompt: 'Kartu mana yang membuatnya begitu?', opts: textOpts('SEMBUNYIKAN daun itu (adegan 3 baris 12)', ['TAMBAH bintang 1 (adegan 3 baris 13)', 'ULANGI 5 KALI (adegan 3 baris 4)']) },
-  { story: KANCIL, only: [3, 4], prompt: 'Bila kartu itu dibuang, apa yang bisa terjadi di adegan 4?', opts: textOpts('Satu daun diketuk 5 kali sudah memberi 5 bintang, jadi Siput berkata "Kamu menemukan semua temanku!"', ['Daun tidak bisa diketuk sama sekali.', 'Bintang selalu 0.']) },
-  { story: KANCIL, only: [3], prompt: 'e. Contoh perulangan di program Kancil dan Siput?', opts: textOpts('Adegan 3 baris 4–8: ULANGI 5 KALI', ['Adegan 1 baris 6: TANYA PEMBACA', 'Adegan 3 baris 11: KETIKA daun DIKETUK', 'Adegan 1 baris 3: ATUR bintang MENJADI 0']) },
-  { story: KANCIL, only: [3], prompt: 'Contoh kejadian?', opts: textOpts('Adegan 3 baris 11: KETIKA daun DIKETUK', ['Adegan 3 baris 4: ULANGI 5 KALI', 'Adegan 4 baris 3: JIKA bintang = 5']) },
-  { story: D, only: [1], script: ['B'], prompt: 'Soal 2a. Draf Timun Mas. Uji pilihan B. Apa yang terjadi?', opts: textOpts('Cerita macet karena adegan 5 tidak ada.', ['Cerita langsung TAMAT.', 'Timun Mas kembali ke adegan 1.']) },
-  { story: D, only: [1], script: ['B'], prompt: 'Nomor daftar periksa yang tidak lolos?', ...nums([1, 2, 3, 4], 1), checklist: true },
-  { story: D, only: [2], script: ['A', 'tap:kantong:2', 'tap:kantong:2', 'tap:kantong:2', 'tap:kantong:2'], prompt: 'b. Ani mengetuk kantong garam empat kali. Berapa bintangnya?', ...nums([0, 1, 4, 8], 4) },
-  { story: D, only: [2], prompt: 'Perbaikannya?', opts: textOpts('Tambahkan SEMBUNYIKAN kantong itu di bawah KETIKA kantong DIKETUK.', ['Ganti TAMBAH bintang 1 menjadi TAMBAH bintang 4.', 'Hapus TAMBAH bintang 1.']), play: timunMas({ hide: true }), script: ['A', 'tap:kantong:2', 'tap:kantong:2'], playOnly: [2] },
-  { story: D, only: [2, 3], script: DIMAS, prompt: 'c. Dimas memilih A, mengetuk keempat kantong, lalu Lari. Adegan apa yang tampil setelah adegan 3?', opts: textOpts('adegan 2 lagi', ['adegan 4', 'TAMAT']) },
-  { story: D, only: [3], prompt: 'Perbaikan baris 6 adegan 3 (pakai JIKA dan bintang)?', opts: textOpts('JIKA bintang ≥ 4 MAKA PINDAH KE ADEGAN 4 JIKA TIDAK PINDAH KE ADEGAN 2', ['JIKA bintang = 0 MAKA PINDAH KE ADEGAN 4 JIKA TIDAK PINDAH KE ADEGAN 2', 'JIKA bintang ≥ 4 MAKA PINDAH KE ADEGAN 2 JIKA TIDAK PINDAH KE ADEGAN 4']), play: timunMas({ ifStars: true, hide: true }), script: DIMAS, playOnly: [3] },
-  { story: FIXED, only: [2, 3], script: SARI, prompt: 'd. Setelah ketiga perbaikan: A, 1 kantong, Lari, 3 kantong lagi, Lari. Adegan yang tampil?', opts: textOpts('1 → 2 → 3 → 2 → 3 → 4', ['1 → 2 → 3 → 4', '1 → 2 → 3 → 2 → 4']) },
-  { story: FIXED, only: [3], script: SARI, prompt: 'Berapa langkah Buto Ijo maju seluruhnya?', ...nums([3, 6, 9, 12], 6) },
-  { story: FIXED, only: [4], script: SARI, prompt: 'Berapa bintang yang tampil di akhir?', ...nums([1, 3, 4, 5], 4) },
-  { prompt: 'Soal 6a. Mengapa asal cerita rakyat perlu ditulis di halaman judul?', opts: textOpts('Untuk menghargai masyarakat yang mewariskannya, dan supaya pembaca tahu cerita ini diceritakan ulang.', ['Supaya ceritanya lebih panjang.', 'Karena aplikasi mewajibkannya.']) },
-  { prompt: 'b. Data apa yang tidak boleh ditulis di halaman judul cerita yang dibagikan?', opts: textOpts('nama lengkap, alamat rumah, nomor telepon, tanggal lahir, dan foto diri', ['nama panggilan dan kelas', 'judul cerita dan asal daerahnya']) },
+  { story: KANCIL, only: [1], script: ['A', 'tap:daun:0', 'btn:Lanjut'], prompt: 'Soal 1. Ini program cerita interaktif Kancil dan Siput. Pembaca bisa memilih jalan cerita. Jika pembaca memilih A, adegan mana saja yang tampil sampai TAMAT? Ketuk jawabanmu.', opts: textOpts('1 → 2 → 3 → 4', ['1 → 2 → 4', '1 → 3 → 4', '1 → 2 → 3']) },
+  { story: KANCIL, only: [1], script: ['B', 'btn:Lanjut'], prompt: 'Jika pembaca memilih B, adegan mana saja yang tampil sampai TAMAT? Ketuk jawabanmu.', opts: textOpts('1 → 3 → 4', ['1 → 2 → 3 → 4', '1 → 3', '1 → 4']) },
+  { story: KANCIL, only: [3], script: ['B'], prompt: 'Lihat adegan 3. Berapa kali Kancil bertanya "Siput, di mana kamu?" Ketuk jawabanmu.', ...nums([1, 3, 5, 15], 5) },
+  { story: KANCIL, only: [3], script: ['B'], prompt: 'Jika tidak memakai kartu ULANGI, berapa kartu yang dibutuhkan untuk menggantikan baris 4 sampai 8 di adegan 3? Ketuk jawabanmu.', ...nums([5, 8, 15, 20], 15) },
+  { story: KANCIL, only: [3], script: ['B'], prompt: 'Dengan kartu ULANGI, berapa kartu yang dipakai di baris 4 sampai 8? Ketuk jawabanmu.', ...nums([3, 4, 5, 15], 4) },
+  { story: KANCIL, only: [4], script: RINA, prompt: 'Rina mengetuk 3 daun, lalu menekan Lanjut. Apa kata Siput di adegan 4? Ketuk jawabanmu.', opts: textOpts('"Masih ada temanku yang bersembunyi di balik daun."', ['"Kamu menemukan semua temanku! Kami menang karena bekerja sama."']) },
+  { story: KANCIL, only: [4], script: RINA, prompt: 'Berapa bintang yang tampil untuk Rina? Ketuk jawabanmu.', ...nums([0, 3, 5, 6], 3) },
+  { story: KANCIL, only: [3], script: TONI, prompt: 'Toni mengetuk daun yang sama enam kali. Berapa bintang yang ia dapat dari daun itu? Ketuk jawabanmu.', ...nums([0, 1, 5, 6], 1) },
+  { story: KANCIL, only: [3], script: TONI, prompt: 'Kartu mana di program yang membuat hasilnya begitu? Ketuk jawabanmu.', opts: textOpts('SEMBUNYIKAN daun itu (adegan 3 baris 12)', ['TAMBAH bintang 1 (adegan 3 baris 13)', 'ULANGI 5 KALI (adegan 3 baris 4)']) },
+  { story: KANCIL, only: [3, 4], prompt: 'Jika kartu itu dibuang, apa yang bisa terjadi di adegan 4? Ketuk jawabanmu.', opts: textOpts('Satu daun diketuk 5 kali sudah memberi 5 bintang, jadi Siput berkata "Kamu menemukan semua temanku!"', ['Daun tidak bisa diketuk sama sekali.', 'Bintang selalu 0.']) },
+  { story: KANCIL, only: [3], prompt: 'Mana contoh perulangan di program Kancil dan Siput? Ketuk jawabanmu.', opts: textOpts('Adegan 3 baris 4–8: ULANGI 5 KALI', ['Adegan 1 baris 6: TANYA PEMBACA', 'Adegan 3 baris 11: KETIKA daun DIKETUK', 'Adegan 1 baris 3: ATUR bintang MENJADI 0']) },
+  { story: KANCIL, only: [3], prompt: 'Mana contoh kejadian (KETIKA) di program Kancil dan Siput? Ketuk jawabanmu.', opts: textOpts('Adegan 3 baris 11: KETIKA daun DIKETUK', ['Adegan 3 baris 4: ULANGI 5 KALI', 'Adegan 4 baris 3: JIKA bintang = 5']) },
+  { story: D, only: [1], script: ['B'], prompt: 'Soal 2. Ini draf cerita Timun Mas yang masih punya bug. Uji ceritanya dengan memilih B. Apa yang terjadi? Ketuk jawabanmu.', opts: textOpts('Cerita macet karena adegan 5 tidak ada.', ['Cerita langsung TAMAT.', 'Timun Mas kembali ke adegan 1.']) },
+  { story: D, only: [1], script: ['B'], prompt: 'Periksa hasil tadi dengan daftar periksa di samping. Nomor berapa yang tidak lolos? Ketuk jawabanmu.', ...nums([1, 2, 3, 4], 1), checklist: true },
+  { story: D, only: [2], script: ['A', 'tap:kantong:2', 'tap:kantong:2', 'tap:kantong:2', 'tap:kantong:2'], prompt: 'Ani mengetuk kantong garam empat kali. Berapa bintang yang ia dapat? Ketuk jawabanmu.', ...nums([0, 1, 4, 8], 4) },
+  { story: D, only: [2], prompt: 'Bagaimana cara memperbaikinya? Ketuk jawabanmu.', opts: textOpts('Tambahkan SEMBUNYIKAN kantong itu di bawah KETIKA kantong DIKETUK.', ['Ganti TAMBAH bintang 1 menjadi TAMBAH bintang 4.', 'Hapus TAMBAH bintang 1.']), play: timunMas({ hide: true }), script: ['A', 'tap:kantong:2', 'tap:kantong:2'], playOnly: [2] },
+  { story: D, only: [2, 3], script: DIMAS, prompt: 'Dimas memilih A, mengetuk keempat kantong, lalu menekan Lari. Adegan apa yang tampil setelah adegan 3? Ketuk jawabanmu.', opts: textOpts('adegan 2 lagi', ['adegan 4', 'TAMAT']) },
+  { story: D, only: [3], prompt: 'Baris 6 di adegan 3 perlu diperbaiki dengan JIKA dan bintang. Perbaikan mana yang benar? Ketuk jawabanmu.', opts: textOpts('JIKA bintang ≥ 4 MAKA PINDAH KE ADEGAN 4 JIKA TIDAK PINDAH KE ADEGAN 2', ['JIKA bintang = 0 MAKA PINDAH KE ADEGAN 4 JIKA TIDAK PINDAH KE ADEGAN 2', 'JIKA bintang ≥ 4 MAKA PINDAH KE ADEGAN 2 JIKA TIDAK PINDAH KE ADEGAN 4']), play: timunMas({ ifStars: true, hide: true }), script: DIMAS, playOnly: [3] },
+  { story: FIXED, only: [2, 3], script: SARI, prompt: 'Setelah ketiga perbaikan, pembaca memilih A, mengetuk 1 kantong, menekan Lari, mengetuk 3 kantong lagi, lalu menekan Lari. Adegan apa saja yang tampil? Ketuk jawabanmu.', opts: textOpts('1 → 2 → 3 → 2 → 3 → 4', ['1 → 2 → 3 → 4', '1 → 2 → 3 → 2 → 4']) },
+  { story: FIXED, only: [3], script: SARI, prompt: 'Pada jalan cerita tadi, berapa langkah Buto Ijo maju seluruhnya? Ketuk jawabanmu.', ...nums([3, 6, 9, 12], 6) },
+  { story: FIXED, only: [4], script: SARI, prompt: 'Berapa bintang yang tampil di akhir cerita? Ketuk jawabanmu.', ...nums([1, 3, 4, 5], 4) },
+  { prompt: 'Soal 3. Sebelum cerita dibagikan, halaman judulnya perlu dilengkapi. Mengapa asal cerita rakyat perlu ditulis di halaman judul? Ketuk jawabanmu.', opts: textOpts('Untuk menghargai masyarakat yang mewariskannya, dan supaya pembaca tahu cerita ini diceritakan ulang.', ['Supaya ceritanya lebih panjang.', 'Karena aplikasi mewajibkannya.']) },
+  { prompt: 'Data apa yang tidak boleh ditulis di halaman judul cerita yang dibagikan kepada orang lain? Ketuk jawabanmu.', opts: textOpts('nama lengkap, alamat rumah, nomor telepon, tanggal lahir, dan foto diri', ['nama panggilan dan kelas', 'judul cerita dan asal daerahnya']) },
 ];
 
 function round(wrap, ctx, p, next) {
@@ -355,9 +355,9 @@ export default {
   maxPlayers: 4,
   goal: 'Murid membaca program cerita interaktif, menguji draf berbug dengan daftar periksa, lalu membuat, menguji, dan menyiapkan cerita rakyat interaktifnya sendiri.',
   extraModes: [
-    { id: 'main', icon: '▶️', label: 'Main dan Periksa', desc: 'Mainkan Kancil dan Siput atau draf Timun Mas, lalu perbaiki bugnya', create: createPlay },
-    { id: 'susun', icon: '🛠️', label: 'Penyusun Adegan', desc: 'Buat cerita tiga adegan, periksa, lalu mainkan', create: createBuilder },
-    { id: 'uji', icon: '🔁', label: 'Uji Cerita Tim Lain', desc: 'Satu tim membuat cerita, tim lain memainkan dan mengisi daftar periksa', create: createTeams },
+    { id: 'main', icon: '▶️', label: 'Main dan Periksa', desc: 'Mainkan cerita Kancil dan Siput atau draf Timun Mas, lalu temukan dan perbaiki bugnya.', create: createPlay },
+    { id: 'susun', icon: '🛠️', label: 'Penyusun Adegan', desc: 'Buat cerita interaktifmu sendiri dengan tiga adegan, periksa dengan daftar periksa, lalu mainkan.', create: createBuilder },
+    { id: 'uji', icon: '🔁', label: 'Uji Cerita Tim Lain', desc: 'Satu tim membuat cerita. Tim lain memainkannya dan mengisi daftar periksa.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act cerita-interaktif' });
@@ -519,7 +519,7 @@ function createTeams(root, ctx) {
     pl?.stop();
     const a = turn % 2, b = 1 - a;
     const draft = blankDraft();
-    const head = el('p', { class: 'prompt' }, `Tim ${a + 1}: buat cerita tiga adegan. Bug boleh disengaja!`);
+    const head = el('p', { class: 'prompt' }, `Tim ${a + 1}: buat cerita tiga adegan untuk dimainkan tim lain. Kamu boleh sengaja menyelipkan bug!`);
     const bld = builder(ctx, draft, () => {});
     wrap.replaceChildren(head, bld.node, button('Cerita siap ✓', test, 'primary'), el('p', { class: 'cri-catatan-kecil' }, NOTE));
     function test() {

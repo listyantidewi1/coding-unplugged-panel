@@ -197,25 +197,25 @@ const bugOpts = (right) => textOpts(right, BUGS.filter((b) => b !== right));
 
 // Worksheet questions in order.
 const PLAN = [
-  { kasus: 1, prompt: 'Kasus 1. Di mana robot sesudah baris 3?', opts: textOpts('C6, ke atas', ['C4, ke atas', 'A4, ke kiri', 'C5, ke atas']) },
-  { kasus: 1, prompt: 'Nampan ditaruh di mana?', opts: textOpts('perpustakaan (C6)', ['Kelas 5A (A4)', 'kantin (C1)', 'B6']) },
-  { kasus: 1, prompt: 'Baris pertama yang berbeda dari harapan?', ...nums([2, 3, 4, 5], 3) },
-  { kasus: 1, prompt: 'Jenis bugnya?', opts: bugOpts('urutan tertukar') },
-  { kasus: 1, prompt: 'Perbaikannya?', opts: textOpts('Tukar baris 3 dan 4: BELOK KIRI, lalu MAJU 2.', ['Ganti MAJU 2 menjadi MAJU 1.', 'Ganti BELOK KIRI menjadi BELOK KANAN.']), fix: true },
-  { kasus: 2, prompt: 'Kasus 2. Meja mana yang tidak kebagian soto?', opts: textOpts('meja 4', ['meja 1', 'meja 3', 'semua kebagian']) },
-  { kasus: 2, prompt: 'Berapa mangkuk dibawa kembali ke kantin?', ...nums([0, 1, 2, 3], 1) },
-  { kasus: 2, prompt: 'Baris yang salah dan jenis bugnya?', opts: textOpts('baris 2, jumlah ulangan salah', ['baris 4, urutan tertukar', 'baris 6, variabel lupa diubah']) },
-  { kasus: 2, prompt: 'Perbaikannya?', opts: textOpts('ULANGI 4 KALI', ['AMBIL 3 mangkuk', 'MAJU 2']), fix: true },
-  { kasus: 3, prompt: 'Kasus 3. Uang pas 8.000. Apa hasil program?', opts: textOpts('"Uang kurang"', ['serahkan soto']) },
-  { kasus: 3, prompt: 'Baris yang salah dan jenis bugnya?', opts: textOpts('baris 2, syarat terbalik', ['baris 3, urutan tertukar', 'baris 5, jumlah ulangan salah']) },
-  { kasus: 3, prompt: 'Perbaikannya?', opts: textOpts('JIKA uang ≥ 8.000 MAKA', ['JIKA uang > 8.000 MAKA', 'JIKA uang = 8.000 MAKA', 'JIKA uang ≤ 8.000 MAKA']), fix: '≥' },
-  { kasus: 3, prompt: 'Teman menyarankan JIKA uang > 8.000. Kasus uji mana yang membuktikan saran itu masih salah?', opts: textOpts('8.000', ['10.000', '5.000']), fix: '>', columns: 3 },
-  { kasus: 4, orders: 5, prompt: 'Kasus 4a. Uji dengan 5 pesanan. Berapa yang diserahkan? Apakah bug terlihat?', opts: textOpts('5 diserahkan, bug tidak terlihat', ['5 diserahkan, bug terlihat', '20 diserahkan, bug tidak terlihat']) },
-  { kasus: 4, orders: 22, prompt: 'b. Uji dengan 22 pesanan. Apa hasil program?', opts: textOpts('22 diserahkan, 0 kali "Maaf, habis"', ['20 diserahkan, 2 kali "Maaf, habis"', '0 diserahkan, 22 kali "Maaf, habis"']) },
-  { kasus: 4, orders: 22, prompt: 'c. Isi sisa di akhir program dan jenis bugnya?', opts: textOpts('20, variabel lupa diubah', ['0, variabel lupa diubah', '−2, syarat terbalik']) },
-  { kasus: 4, orders: 22, prompt: 'd. Perbaikannya?', opts: textOpts('Tambah KURANGI sisa 1 tepat setelah SERAHKAN nasi goreng.', ['Tambah KURANGI sisa 1 setelah TAMPILKAN "Maaf, habis".', 'Ganti JIKA sisa > 0 menjadi JIKA sisa ≥ 0.']), fix: true },
-  { kasus: 5, tests: [2, 3, 4], prompt: 'Soal 5. Aturan: 3 porsi atau lebih dapat potongan. Kasus uji mana yang menemukan bug > sebagai ganti ≥?', opts: textOpts('3 porsi', ['2 porsi', '4 porsi', '10 porsi']) },
-  { kasus: 5, tests: [2, 3, 4], prompt: 'Tiga kasus uji mana yang terbaik?', opts: textOpts('2, 3, dan 4 porsi', ['1, 2, dan 10 porsi', '4, 5, dan 6 porsi', '3, 3, dan 3 porsi']) },
+  { kasus: 1, prompt: 'Kasus 1. Robot pengantar harus membawa nampan dari kantin ke Kelas 5A, tetapi programnya punya bug. Telusuri programnya baris demi baris. Robot mulai di C1 menghadap ke atas. Di mana robot dan ke mana ia menghadap sesudah baris 3? Ketuk jawabanmu.', opts: textOpts('C6, ke atas', ['C4, ke atas', 'A4, ke kiri', 'C5, ke atas']) },
+  { kasus: 1, prompt: 'Lanjutkan sampai baris terakhir. Di mana nampan ditaruh? Ketuk jawabanmu.', opts: textOpts('perpustakaan (C6)', ['Kelas 5A (A4)', 'kantin (C1)', 'B6']) },
+  { kasus: 1, prompt: 'Bandingkan posisi robot dengan harapan di setiap baris. Baris mana yang pertama kali berbeda dari harapan? Ketuk jawabanmu.', ...nums([2, 3, 4, 5], 3) },
+  { kasus: 1, prompt: 'Bug apa yang terjadi di program ini? Ketuk jawabanmu.', opts: bugOpts('urutan tertukar') },
+  { kasus: 1, prompt: 'Bagaimana cara memperbaiki programnya? Ketuk jawabanmu.', opts: textOpts('Tukar baris 3 dan 4: BELOK KIRI, lalu MAJU 2.', ['Ganti MAJU 2 menjadi MAJU 1.', 'Ganti BELOK KIRI menjadi BELOK KANAN.']), fix: true },
+  { kasus: 2, prompt: 'Kasus 2. Robot harus membagikan satu mangkuk soto ke setiap meja, lalu kembali ke kantin. Telusuri programnya. Meja mana yang tidak kebagian soto? Ketuk jawabanmu.', opts: textOpts('meja 4', ['meja 1', 'meja 3', 'semua kebagian']) },
+  { kasus: 2, prompt: 'Berapa mangkuk yang dibawa robot kembali ke kantin? Ketuk jawabanmu.', ...nums([0, 1, 2, 3], 1) },
+  { kasus: 2, prompt: 'Baris mana yang salah, dan apa jenis bugnya? Ketuk jawabanmu.', opts: textOpts('baris 2, jumlah ulangan salah', ['baris 4, urutan tertukar', 'baris 6, variabel lupa diubah']) },
+  { kasus: 2, prompt: 'Bagaimana cara memperbaiki programnya? Ketuk jawabanmu.', opts: textOpts('ULANGI 4 KALI', ['AMBIL 3 mangkuk', 'MAJU 2']), fix: true },
+  { kasus: 3, prompt: 'Kasus 3. Harga soto 8.000. Program kasir menyerahkan soto jika uangnya cukup. Seorang pembeli membayar dengan uang pas 8.000. Apa hasil program? Ketuk jawabanmu.', opts: textOpts('"Uang kurang"', ['serahkan soto']) },
+  { kasus: 3, prompt: 'Baris mana yang salah, dan apa jenis bugnya? Ketuk jawabanmu.', opts: textOpts('baris 2, syarat terbalik', ['baris 3, urutan tertukar', 'baris 5, jumlah ulangan salah']) },
+  { kasus: 3, prompt: 'Bagaimana cara memperbaiki programnya? Ketuk jawabanmu.', opts: textOpts('JIKA uang ≥ 8.000 MAKA', ['JIKA uang > 8.000 MAKA', 'JIKA uang = 8.000 MAKA', 'JIKA uang ≤ 8.000 MAKA']), fix: '≥' },
+  { kasus: 3, prompt: 'Seorang teman menyarankan JIKA uang > 8.000. Kasus uji mana yang membuktikan saran itu masih salah? Ketuk jawabanmu.', opts: textOpts('8.000', ['10.000', '5.000']), fix: '>', columns: 3 },
+  { kasus: 4, orders: 5, prompt: 'Kasus 4. Kantin punya 20 porsi nasi goreng hari ini. Program ini menyerahkan nasi goreng selama masih ada sisa. Uji dengan 5 pesanan. Berapa porsi yang diserahkan, dan apakah bugnya terlihat? Ketuk jawabanmu.', opts: textOpts('5 diserahkan, bug tidak terlihat', ['5 diserahkan, bug terlihat', '20 diserahkan, bug tidak terlihat']) },
+  { kasus: 4, orders: 22, prompt: 'Sekarang uji dengan 22 pesanan. Apa hasil program? Ketuk jawabanmu.', opts: textOpts('22 diserahkan, 0 kali "Maaf, habis"', ['20 diserahkan, 2 kali "Maaf, habis"', '0 diserahkan, 22 kali "Maaf, habis"']) },
+  { kasus: 4, orders: 22, prompt: 'Berapa isi kotak sisa di akhir program, dan apa jenis bugnya? Ketuk jawabanmu.', opts: textOpts('20, variabel lupa diubah', ['0, variabel lupa diubah', '−2, syarat terbalik']) },
+  { kasus: 4, orders: 22, prompt: 'Bagaimana cara memperbaiki programnya? Ketuk jawabanmu.', opts: textOpts('Tambah KURANGI sisa 1 tepat setelah SERAHKAN nasi goreng.', ['Tambah KURANGI sisa 1 setelah TAMPILKAN "Maaf, habis".', 'Ganti JIKA sisa > 0 menjadi JIKA sisa ≥ 0.']), fix: true },
+  { kasus: 5, tests: [2, 3, 4], prompt: 'Soal 5. Aturan baru: pembeli 3 porsi atau lebih mendapat potongan. Programmer mungkin salah menulis > padahal seharusnya ≥. Kasus uji mana yang bisa menemukan bug itu? Ketuk jawabanmu.', opts: textOpts('3 porsi', ['2 porsi', '4 porsi', '10 porsi']) },
+  { kasus: 5, tests: [2, 3, 4], prompt: 'Kamu hanya boleh memilih tiga kasus uji. Tiga kasus uji mana yang paling baik untuk menguji aturan potongan ini? Ketuk jawabanmu.', opts: textOpts('2, 3, dan 4 porsi', ['1, 2, dan 10 porsi', '4, 5, dan 6 porsi', '3, 3, dan 3 porsi']) },
 ];
 
 function round(wrap, ctx, p, next) {
@@ -284,8 +284,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menelusuri program dengan tabel jejak, menemukan baris pertama yang berbeda dari harapan, menamai jenis bug, memperbaikinya, dan merancang kasus uji di nilai batas.',
   extraModes: [
-    { id: 'jejak', icon: '🔎', label: 'Penjejak Langkah', desc: 'Jalankan keempat kasus baris demi baris dan uji dengan nilai pilihanmu', create: createTracer },
-    { id: 'selipkan', icon: '🔁', label: 'Selipkan Bug', desc: 'Satu tim menyelipkan bug, tim lain menemukan baris dan jenisnya', create: createPlant },
+    { id: 'jejak', icon: '🔎', label: 'Penjejak Langkah', desc: 'Jalankan keempat kasus baris demi baris dan uji programnya dengan nilai pilihanmu sendiri.', create: createTracer },
+    { id: 'selipkan', icon: '🔁', label: 'Selipkan Bug', desc: 'Satu tim menyelipkan bug ke sebuah program. Tim lain mencari baris yang salah dan jenis bugnya.', create: createPlant },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act detektif-bug' });
@@ -366,7 +366,7 @@ function createTracer(root, ctx) {
     }
   }
   show();
-  wrap.append(el('p', { class: 'prompt' }, 'Tulis harapan, jalankan baris demi baris, lalu cari baris pertama yang berbeda.'), tabs, host, info);
+  wrap.append(el('p', { class: 'prompt' }, 'Pilih sebuah kasus. Tulis dulu harapanmu, lalu jalankan program baris demi baris dan cari baris pertama yang hasilnya berbeda dari harapan. Kamu juga bisa mengubah nilai uji.'), tabs, host, info);
   return { destroy() { stop?.(); } };
 }
 
@@ -388,7 +388,7 @@ function createPlant(root, ctx) {
   let turn = 0;
   function start() {
     const a = turn % 2, b = 1 - a;
-    const head = el('p', { class: 'prompt' }, `Tim ${a + 1}: pilih program lalu selipkan satu bug. Tim ${b + 1} jangan melihat.`);
+    const head = el('p', { class: 'prompt' }, `Tim ${a + 1}: pilih sebuah program, lalu selipkan satu bug ke dalamnya. Tim ${b + 1} jangan melihat layar dulu.`);
     const list = el('div', { class: 'dtb-pilihan' }, POOL.flatMap((p) => p.bugs.map((bug) => onTap(el('button', { class: 'dtb-pilih', type: 'button' }, el('b', null, p.name), el('span', null, `bug: ${bug.type}`)), () => { ctx.sound.tap(); hunt(p, bug); }))));
     wrap.replaceChildren(head, list);
     function hunt(p, bug) {
