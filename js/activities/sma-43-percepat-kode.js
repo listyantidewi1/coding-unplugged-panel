@@ -356,10 +356,10 @@ function createCounter(root, ctx) {
   const wrap = el('div', { class: 'act percepat-kode' });
   root.append(wrap);
   let ver = 'bersarang'; let n = 12; let steps = 0; let before = {};
-  const counter = el('div', { class: 'pk-hitung' }); const showCount = (done) => counter.replaceChildren(el('small', null, 'banyak langkah menurut lembar kerja'), el('b', null, fmtNum(steps)), el('small', null, done ? `✓ selesai · pola: ${verOf(ver)[3]}` : 'ketuk Langkah atau Otomatis'));
+  const counter = el('div', { class: 'pk-hitung' }); const showCount = (done) => counter.replaceChildren(el('small', null, 'banyak langkah yang dihitung'), el('b', null, fmtNum(steps)), el('small', null, done ? `✓ selesai · pola: ${verOf(ver)[3]}` : 'ketuk Langkah atau Otomatis'));
   const draw = () => {
     const pickV = el('div', { class: 'seg pk-versi' }, VERSI.map(([id, label]) => onTap(el('button', { class: `seg-btn ${id === ver ? 'on' : ''}`, type: 'button' }, label), () => { ver = id; draw(); })));
-    const pickN = el('div', { class: 'seg pk-versi' }, [12, 100, 1000, 2000, 4000, 8000].map((x) => onTap(el('button', { class: `seg-btn ${x === n ? 'on' : ''}`, type: 'button' }, x === 12 ? '12 kode lembar kerja' : `${fmtNum(x)} kode acak`), () => { n = x; draw(); })));
+    const pickN = el('div', { class: 'seg pk-versi' }, [12, 100, 1000, 2000, 4000, 8000].map((x) => onTap(el('button', { class: `seg-btn ${x === n ? 'on' : ''}`, type: 'button' }, x === 12 ? '12 kode contoh' : `${fmtNum(x)} kode acak`), () => { n = x; draw(); })));
     let body;
     if (n === 12) {
       const lines = linesOf(ver);

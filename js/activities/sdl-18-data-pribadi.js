@@ -79,8 +79,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid memilah informasi yang boleh, perlu izin, dan tidak boleh dibagikan, mengenali tanda bahaya dalam pesan, dan memahami mengapa kalimat sandi yang panjang lebih kuat.',
   extraModes: [
-    { id: 'sandi', icon: '🔑', label: 'Pengukur Kalimat Sandi', desc: 'Ketik contoh kata sandi dan lihat panjang, jenis karakter, dan banyak kemungkinannya. Tidak disimpan.', create: createMeter },
-    { id: 'kuis', icon: '🚦', label: 'Kuis Dua Tim', desc: 'Kartu muncul di tengah; tim pertama yang mengetuk warna lampu yang tepat mendapat poin', create: createQuiz },
+    { id: 'sandi', icon: '🔑', label: 'Pengukur Kalimat Sandi', desc: 'Ketik sebuah contoh kata sandi (jangan kata sandi aslimu). Layar menunjukkan panjangnya, jenis karakter yang dipakai, dan banyak kemungkinan tebakannya. Tidak ada yang disimpan.', create: createMeter },
+    { id: 'kuis', icon: '🚦', label: 'Kuis Dua Tim', desc: 'Dua tim berhadapan. Sebuah kartu informasi muncul di tengah. Tim yang lebih dulu mengetuk warna lampu yang tepat mendapat poin.', create: createQuiz },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act rahasia' });
@@ -93,12 +93,12 @@ export default {
       const ask = (prompt, opts, subject, columns = 1, shuffle = true) => choice(wrap, { prompt, subject, ctx, onRight: next, columns, options: (shuffle ? ctx.rand.shuffle(opts) : opts).map(([label, correct]) => ({ label, correct })) });
       if (r === 0) lightsRound(wrap, ctx, next);
       else if (r <= 3) chatRound(wrap, ctx, CHATS[r - 1], next);
-      else if (r === 4) ask('PIN 4 angka: 10 × 10 × 10 × 10. Berapa banyak kemungkinannya?', [['10.000', true], ['40'], ['1.000'], ['4.000']], null, 4, false);
-      else if (r === 5) ask('PIN 6 angka: berapa banyak kemungkinannya?', [['1.000.000', true], ['60'], ['100.000'], ['600.000']], null, 4, false);
-      else if (r === 6) ask('Kata sandi 3 huruf kecil: 26 × 26 × 26. Berapa banyak kemungkinannya?', [['17.576', true], ['78'], ['2.600'], ['676']], null, 4, false);
-      else if (r === 7) ask('Setiap tambahan satu angka pada PIN, banyak kemungkinannya menjadi …', [['10 kali lipat', true], ['bertambah 10'], ['2 kali lipat'], ['tetap sama']], null, 2, false);
-      else if (r === 8) ask('Kata sandi mana yang paling kuat?', [['PayungKodok7SendokPelangi!', true], ['123456'], ['rina2015'], ['kucing']], null, 2);
-      else ask('Mengapa "rina2015" lemah?', [
+      else if (r === 4) ask('Sebuah PIN terdiri dari 4 angka, dan setiap angka bisa 0 sampai 9. Jadi banyak kemungkinannya 10 × 10 × 10 × 10. Berapa hasilnya? Ketuk jawabanmu.', [['10.000', true], ['40'], ['1.000'], ['4.000']], null, 4, false);
+      else if (r === 5) ask('Sekarang PIN-nya 6 angka, dan setiap angka tetap bisa 0 sampai 9. Ada berapa banyak kemungkinan PIN? Ketuk jawabanmu.', [['1.000.000', true], ['60'], ['100.000'], ['600.000']], null, 4, false);
+      else if (r === 6) ask('Sebuah kata sandi terdiri dari 3 huruf kecil, dan setiap huruf bisa a sampai z (26 huruf). Jadi banyak kemungkinannya 26 × 26 × 26. Berapa hasilnya? Ketuk jawabanmu.', [['17.576', true], ['78'], ['2.600'], ['676']], null, 4, false);
+      else if (r === 7) ask('Jika PIN ditambah satu angka lagi, apa yang terjadi pada banyak kemungkinannya? Ketuk jawabanmu.', [['10 kali lipat', true], ['bertambah 10'], ['2 kali lipat'], ['tetap sama']], null, 2, false);
+      else if (r === 8) ask('Kata sandi yang kuat sulit ditebak orang lain. Kata sandi mana yang paling kuat? Ketuk jawabanmu.', [['PayungKodok7SendokPelangi!', true], ['123456'], ['rina2015'], ['kucing']], null, 2);
+      else ask('Rina memakai kata sandi "rina2015". Mengapa kata sandi ini lemah? Ketuk jawabanmu.', [
         ['Berisi nama dan tahun yang mudah ditebak oleh orang yang mengenalmu', true], ['Karena ada angkanya'], ['Karena terlalu panjang'],
       ]);
     }
@@ -128,7 +128,7 @@ function lightsRound(wrap, ctx, done) {
     info.textContent = `${LIGHTS[it.key].icon} ${it.text}: ${it.why}`;
     if (--left === 0) done();
   });
-  wrap.append(el('p', { class: 'prompt' }, 'Lampu Lalu Lintas Informasi: kamu mengobrol dengan teman baru di gim daring yang belum pernah kamu temui.'), area, info);
+  wrap.append(el('p', { class: 'prompt' }, 'Lampu Lalu Lintas Informasi. Kamu sedang mengobrol dengan teman baru di gim daring. Kamu belum pernah bertemu dengannya. Setiap kartu berisi satu informasi tentang dirimu. Taruh kartu di lampu hijau jika boleh dibagikan, kuning jika harus tanya orang tua dulu, atau merah jika rahasia.'), area, info);
 }
 
 function chatRound(wrap, ctx, chat, done) {
@@ -144,11 +144,11 @@ function chatRound(wrap, ctx, chat, done) {
       found++;
       ctx.sound.good();
       signs.append(el('li', null, `⚠️ ${lab}`));
-      if (found === need) choice(q, { prompt: 'Apa yang akan kamu lakukan?', ctx, onRight: done, columns: 1, options: ctx.rand.shuffle(chat.act).map(([label, correct]) => ({ label, correct })) });
+      if (found === need) choice(q, { prompt: 'Kamu sudah menemukan semua tanda bahayanya. Apa yang sebaiknya kamu lakukan? Ketuk jawabanmu.', ctx, onRight: done, columns: 1, options: ctx.rand.shuffle(chat.act).map(([label, correct]) => ({ label, correct })) });
     });
     return s;
   }));
-  wrap.append(el('p', { class: 'prompt' }, `Tanda Bahaya: ketuk bagian pesan yang mencurigakan (${need} bagian).`),
+  wrap.append(el('p', { class: 'prompt' }, `Tanda Bahaya. Kamu menerima pesan ini dari orang yang tidak kamu kenal. Baca pesannya, lalu ketuk setiap bagian yang mencurigakan. Ada ${need} bagian yang harus ditemukan.`),
     el('div', { class: 'hp-layar' }, el('div', { class: 'hp-atas' }, `💬 ${chat.from}`), bubble, el('small', { class: 'small-note' }, 'Pesan rekaan untuk latihan.')), signs, q);
 }
 

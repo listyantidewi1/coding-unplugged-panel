@@ -95,7 +95,7 @@ function sortRound(wrap, ctx, start, next) {
   }
   draw();
   wrap.append(
-    el('p', { class: 'prompt' }, 'Bandingkan dua anak yang disorot. Kiri lebih tinggi? Tukar! Kalau tidak, lanjut.'),
+    el('p', { class: 'prompt' }, 'Barisan upacara harus urut dari yang paling pendek di kiri. Bandingkan dua anak yang disorot. Jika anak di kiri lebih tinggi, tekan Tukar. Jika tidak, tekan Lanjut. Ulangi sampai barisan urut.'),
     row,
     el('div', { class: 'row' }, button('🔁 Tukar', swap, 'primary'), button('➡️ Lanjut, tidak ditukar', skip), counter),
     msg,
@@ -113,7 +113,7 @@ export default {
   rounds: 4,
   maxPlayers: 4,
   goal: 'Murid mengurutkan barisan dengan aturan "bandingkan dua yang bersebelahan, tukar bila salah urutan", mencatat setiap putaran, dan tahu kapan berhenti.',
-  extraModes: [{ id: 'kelas', icon: '🙋', label: 'Kelas Bersama', desc: 'Delapan tokoh; murid menukar dua tokoh bersebelahan bersama-sama sambil menyebut aturannya', create: createClass }],
+  extraModes: [{ id: 'kelas', icon: '🙋', label: 'Kelas Bersama', desc: 'Delapan tokoh berbaris. Seluruh kelas menukar dua tokoh yang bersebelahan sambil menyebut aturannya bersama-sama', create: createClass }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act baris' });
     root.append(wrap);
@@ -125,7 +125,7 @@ export default {
       else if (r === 1) sortRound(wrap, ctx, LINE6, next);
       else if (r === 2) {
         choice(wrap, {
-          prompt: 'Mengapa anak paling tinggi selalu sampai di ujung kanan setelah putaran pertama?',
+          prompt: 'Setelah putaran pertama, anak yang paling tinggi selalu sudah berada di ujung kanan. Mengapa begitu? Ketuk alasan yang benar.',
           ctx, onRight: next, columns: 1,
           options: ctx.rand.shuffle([
             { icon: '➡️', label: 'Ia lebih tinggi dari siapa pun di sebelahnya, jadi terus bertukar ke kanan', correct: true },
@@ -181,7 +181,7 @@ function createClass(root, ctx) {
     if (ok) ctx.sound.win(); else ctx.sound.bad();
   }, 'primary');
   wrap.append(
-    el('p', { class: 'prompt' }, 'Urutkan barisan bersama-sama: paling pendek di kiri, paling tinggi di kanan.'),
+    el('p', { class: 'prompt' }, 'Urutkan barisan bersama-sama: paling pendek di kiri, paling tinggi di kanan. Ketuk dua tokoh yang bersebelahan untuk menukarnya, lalu tekan Periksa.'),
     row, el('div', { class: 'row' }, check, button('Barisan baru', fresh)), msg);
   fresh();
 }

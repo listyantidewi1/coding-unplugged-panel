@@ -70,7 +70,7 @@ function spotRound(wrap, ctx, next) {
   // The screen is not confusing: tapping it counts as a mistake.
   onTap(p.querySelector('.lift-screen'), () => { ctx.mistake(); shake(p.querySelector('.lift-screen')); });
   wrap.append(
-    el('p', { class: 'prompt' }, 'Perpustakaan kota punya 4 lantai. Ketuk DUA hal yang membingungkan di panel lift ini.'),
+    el('p', { class: 'prompt' }, 'Perpustakaan kota punya 4 lantai. Nenek bingung memakai panel lift ini. Cari DUA bagian panel yang membuat bingung, lalu ketuk bagian itu.'),
     el('div', { class: 'lift-layout' }, p, el('div', { class: 'lift-side' }, el('div', { class: 'label' }, 'Yang membingungkan:'), list)));
 }
 
@@ -126,7 +126,7 @@ export default {
   rounds: 4,
   maxPlayers: 4,
   goal: 'Murid mengenali tampilan yang membingungkan, memilih rancangan yang lebih mudah dipakai, lalu merancang, menguji, dan memperbaiki panel lift.',
-  extraModes: [{ id: 'rancang', icon: '✏️', label: 'Rancang dan Uji', desc: 'Satu tim merancang panel, tim lain menguji dengan tugas berwaktu, lalu panel diperbaiki', create: createDesign }],
+  extraModes: [{ id: 'rancang', icon: '✏️', label: 'Rancang dan Uji', desc: 'Satu tim merancang panel lift, tim lain mengujinya dengan tugas berwaktu, lalu panel diperbaiki bersama', create: createDesign }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act lift-act' });
     root.append(wrap);
@@ -138,12 +138,12 @@ export default {
       if (r === 0) spotRound(wrap, ctx, next);
       else if (r === 1) {
         choice(wrap, {
-          prompt: 'Mana panel yang lebih mudah dipakai Nenek?', ctx, onRight: next, columns: 2,
+          prompt: 'Bandingkan dua panel lift ini. Panel mana yang lebih mudah dipakai Nenek? Ketuk panel itu.', ctx, onRight: next, columns: 2,
           options: [{ icon: panel(BAD), label: 'Panel A' }, { icon: panel(GOOD), label: 'Panel B', correct: true }],
         });
       } else if (r === 2) {
         choice(wrap, {
-          prompt: 'Bagaimana tombol darurat sebaiknya dibuat?', ctx, onRight: next, columns: 3,
+          prompt: 'Tombol darurat harus cepat ditemukan saat lift macet. Bagaimana tombol darurat sebaiknya dibuat? Ketuk jawabanmu.', ctx, onRight: next, columns: 3,
           options: ctx.rand.shuffle([
             { icon: liftButton({ kind: 'darurat', color: 'merah', big: true, label: true }), label: 'merah, besar, ada gambar lonceng', correct: true },
             { icon: liftButton({ kind: 'darurat', color: 'abu' }), label: 'abu-abu seperti tombol lain' },
@@ -151,7 +151,7 @@ export default {
           ]),
         });
       } else {
-        wrap.append(el('p', { class: 'prompt' }, 'Uji panel yang baik! Kerjakan setiap tugas secepat mungkin.'));
+        wrap.append(el('p', { class: 'prompt' }, 'Sekarang uji panel yang baik. Layar memberi tugas, misalnya pergi ke lantai tertentu. Kerjakan setiap tugas dengan mengetuk tombol yang tepat secepat mungkin.'));
         stop = testPanel(wrap, ctx, GOOD, (results) => {
           wrap.append(resultTable(results));
           next();
@@ -201,7 +201,7 @@ function createDesign(root, ctx) {
     } else tools.append(el('p', { class: 'small-note' }, 'Ketuk kotak di panel untuk menaruh tombol.'));
     const test = button('▶ Uji panel', () => {
       selected = -1;
-      wrap.replaceChildren(el('p', { class: 'prompt' }, 'Tim penguji: kerjakan setiap tugas secepat mungkin!'));
+      wrap.replaceChildren(el('p', { class: 'prompt' }, 'Tim penguji: kerjakan setiap tugas yang muncul dengan mengetuk tombol di panel secepat mungkin!'));
       stop = testPanel(wrap, ctx, slots.slice(), (results) => {
         ctx.sound.win();
         wrap.append(resultTable(results), el('div', { class: 'row' }, button('✏️ Perbaiki panel', () => design('Perbaiki bagian yang membuat penguji bingung, lalu uji ulang.'), 'primary')));
@@ -209,7 +209,7 @@ function createDesign(root, ctx) {
     }, 'primary');
     test.disabled = missing.length > 0;
     wrap.append(
-      el('p', { class: 'prompt' }, note || 'Rancang panel lift untuk gedung 4 lantai. Ingat urutan, ukuran, warna, dan gambar.'),
+      el('p', { class: 'prompt' }, note || 'Rancang panel lift untuk gedung 4 lantai. Ketuk kotak di panel untuk menaruh tombol, lalu atur jenis, warna, ukuran, dan gambarnya. Pikirkan supaya panel mudah dipakai semua orang, lalu tekan Uji panel.'),
       el('div', { class: 'lift-layout' }, grid, tools),
       el('p', { class: 'small-note' }, missing.length ? `Belum ada: ${missing.map((k) => KINDS[k].name).join(', ')}` : 'Semua tombol sudah ada.'),
       test);

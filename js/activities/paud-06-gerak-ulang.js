@@ -89,7 +89,7 @@ function rhythmRound(wrap, ctx, unit, count, next) {
   }, 'primary');
   check.disabled = true;
   wrap.append(
-    el('p', { class: 'prompt' }, 'Lihat gerakan ini. Bagian mana yang diulang? Isi kotak ulangi dan pilih berapa kali.'),
+    el('p', { class: 'prompt' }, 'Lihat deretan gerakan ini. Ada beberapa gerakan yang diulang terus. Pilih gerakan yang diulang untuk mengisi kotak ulangi, lalu pilih berapa kali diulang. Tekan Menari untuk mencoba.'),
     el('div', { class: 'chain long' }, long.map((m, i) => el('span', { class: i % unit.length === unit.length - 1 ? 'gap-after' : '' }, MOVES[m].icon))),
     el('div', { class: 'dance-row' }, d.node, el('div', { class: 'dance-side' }, block.node, block.palette, el('div', { class: 'row' }, listen, check))));
 }
@@ -105,7 +105,7 @@ export default {
   rounds: 4,
   maxPlayers: 4,
   goal: 'Anak menemukan bagian gerakan yang diulang dan menuliskannya sebagai "ulangi … sebanyak … kali".',
-  extraModes: [{ id: 'kreasi', icon: '💃', label: 'Buat Tarian', desc: 'Susun gerakan, tokoh menari, kelas ikut bergerak', create: createDance }],
+  extraModes: [{ id: 'kreasi', icon: '💃', label: 'Buat Tarian', desc: 'Anak menyusun gerakan sendiri, tokoh di layar menari, dan seluruh kelas ikut bergerak', create: createDance }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act gerak' });
     root.append(wrap);
@@ -115,7 +115,7 @@ export default {
       const next = () => { if (ctx.solved()) setTimeout(render, 1300); };
       if (r % 4 === 0) {
         choice(wrap, {
-          prompt: 'Lagu "Kepala Pundak Lutut Kaki". Dua gerakan muncul dua kali berturut-turut. Yang mana?',
+          prompt: 'Ingat lagu "Kepala Pundak Lutut Kaki". Ada dua gerakan yang dilakukan dua kali berturut-turut. Gerakan mana itu? Ketuk jawabanmu.',
           subject: '🙆 kepala · 🤷 pundak · 🦵 lutut · 🦶 kaki · 🦵 lutut · 🦶 kaki',
           ctx, onRight: next, columns: 3,
           options: ctx.rand.shuffle([
@@ -145,7 +145,7 @@ function createDance(root, ctx) {
   const go = button('▶ Menari', () => { if (answer) d.perform(expand(answer.unit, answer.count), ctx.sound); }, 'primary');
   go.disabled = true;
   wrap.append(
-    el('p', { class: 'prompt' }, 'Buat tarianmu! Pilih tiga gerakan dan berapa kali diulang, lalu menari bersama.'),
+    el('p', { class: 'prompt' }, 'Buat tarianmu sendiri! Pilih tiga gerakan, lalu pilih berapa kali gerakan itu diulang. Tekan tombol menari, lalu ikuti tokohnya bersama teman-teman.'),
     el('div', { class: 'dance-row' }, d.node, el('div', { class: 'dance-side' }, block.node, block.palette,
       el('div', { class: 'row' }, go, button('Hapus', () => block.clear(), 'ghost')))));
   root.append(wrap);

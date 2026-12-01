@@ -15,12 +15,12 @@ const ALL = TOYS.flatMap((t) => Object.keys(COLORS).map((c) => ({ ...t, color: c
 
 const RULES = {
   warna: {
-    prompt: 'Kelompokkan menurut warna!',
+    prompt: 'Mainan ini ada yang merah dan ada yang biru. Kelompokkan mainan menurut warnanya!',
     bins: [{ key: 'merah', label: 'Keranjang MERAH', icon: '🟥' }, { key: 'biru', label: 'Keranjang BIRU', icon: '🟦' }],
     of: (t) => t.color,
   },
   gelinding: {
-    prompt: 'Sekarang dengan cara lain: mana yang bisa menggelinding?',
+    prompt: 'Sekarang kelompokkan mainan yang sama dengan cara lain: mana yang bisa menggelinding, dan mana yang tidak bisa?',
     bins: [{ key: 'ya', label: 'BISA menggelinding', icon: '⚽' }, { key: 'tidak', label: 'TIDAK BISA menggelinding', icon: '🧱' }],
     of: (t) => (t.rolls ? 'ya' : 'tidak'),
   },
@@ -28,9 +28,9 @@ const RULES = {
 
 // Odd-one-out sets: the first item breaks the shared property.
 const ODD = [
-  { prompt: 'Semua benda ini bulat, kecuali satu. Mana yang tidak cocok?', items: [['📦', 'kotak'], ['⚽', 'bola'], ['🍊', 'jeruk'], ['🔵', 'kelereng']] },
-  { prompt: 'Semua benda ini bisa dimakan, kecuali satu. Mana yang tidak cocok?', items: [['👟', 'sepatu'], ['🍌', 'pisang'], ['🍚', 'nasi'], ['🍉', 'semangka']] },
-  { prompt: 'Semua hewan ini bisa terbang, kecuali satu. Mana yang tidak cocok?', items: [['🐟', 'ikan'], ['🐦', 'burung'], ['🦋', 'kupu-kupu'], ['🐝', 'lebah']] },
+  { prompt: 'Semua benda ini bentuknya bulat, kecuali satu. Benda mana yang tidak bulat? Ketuk benda itu.', items: [['📦', 'kotak'], ['⚽', 'bola'], ['🍊', 'jeruk'], ['🔵', 'kelereng']] },
+  { prompt: 'Semua benda ini bisa dimakan, kecuali satu. Benda mana yang tidak bisa dimakan? Ketuk benda itu.', items: [['👟', 'sepatu'], ['🍌', 'pisang'], ['🍚', 'nasi'], ['🍉', 'semangka']] },
+  { prompt: 'Semua hewan ini bisa terbang, kecuali satu. Hewan mana yang tidak bisa terbang? Ketuk hewan itu.', items: [['🐟', 'ikan'], ['🐦', 'burung'], ['🦋', 'kupu-kupu'], ['🐝', 'lebah']] },
 ];
 
 // "Tebak aturanku": the first rule is the right one.
@@ -63,7 +63,7 @@ function sortRound(wrap, ctx, ruleKey, next) {
     ctx.sound.tap();
     if (--left === 0) next();
   });
-  wrap.append(el('p', { class: 'prompt' }, `${rule.prompt} Seret mainan ke keranjang.`), area);
+  wrap.append(el('p', { class: 'prompt' }, `${rule.prompt} Seret setiap mainan ke keranjang yang cocok.`), area);
 }
 
 export default {
@@ -97,7 +97,7 @@ export default {
       } else {
         const g = GUESS[pass % GUESS.length];
         choice(wrap, {
-          prompt: 'Tebak aturanku! Mengapa benda-benda ini ada di keranjang yang sama?',
+          prompt: 'Tebak aturanku! Benda-benda di keranjang ini dikumpulkan dengan satu aturan. Apa aturannya? Ketuk jawabanmu.',
           subject: el('div', { class: 'guess' }, el('div', { class: 'guess-items' }, g.items), el('small', null, g.note)),
           ctx, onRight: next, columns: 3,
           options: ctx.rand.shuffle(g.rules.map(([icon, label], i) => ({ icon, label, correct: i === 0 }))),

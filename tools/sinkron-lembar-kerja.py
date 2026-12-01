@@ -29,6 +29,21 @@ def kategori(cell):
     return KAT.get(name)
 
 
+# The site must make sense without the book: point at activities by their
+# on-screen title instead of the sheet id, and say "aktivitas" for "lembar".
+TITLES = {}
+for f in (root / 'lembar-kerja').glob('*.md'):
+    m = re.match(r'#\s*\S+\s*·\s*(.+)', f.read_text(encoding='utf-8').split('\n', 1)[0])
+    if m:
+        TITLES[f.stem] = m.group(1).strip()
+
+
+def untuk_web(t):
+    t = re.sub(r'<code>([a-z]+-\d+-[a-z0-9-]+)</code>', lambda m: f'aktivitas <i>{TITLES.get(m.group(1), m.group(1))}</i>', t)
+    t = re.sub(r'\b([Dd])i lembar ini\b', r'\1i aktivitas ini', t)
+    return t
+
+
 intro, kat, extra = {}, {}, set()
 for line in (root / 'kategori.md').read_text(encoding='utf-8').splitlines():
     m = re.match(r'\|\s*`([a-z]+-\d+-[a-z0-9-]+)`[^|]*\|[^|]*\|([^|]*)\|', line)
@@ -41,7 +56,7 @@ for f in sorted((root / 'lembar-kerja').glob('*.md')):
     m = re.search(r'<!-- pengantar -->\s*\n(.*?)\n\s*<!-- /pengantar -->', text, re.S)
     if m:
         paras = [p.strip() for p in re.split(r'\n\s*\n', m.group(1)) if p.strip()]
-        intro[f.stem] = [inline(' '.join(l.strip().lstrip('> ').strip() for l in p.splitlines())) for p in paras]
+        intro[f.stem] = [untuk_web(inline(' '.join(l.strip().lstrip('> ').strip() for l in p.splitlines()))) for p in paras]
     m = re.search(r'^\|\s*\*\*Kategori\*\*\s*\|([^|]*)\|', text, re.M)
     if m and kategori(re.sub(r'(?i)[·,;+]?\s*pengayaan', '', m.group(1))):
         kat[f.stem] = kategori(re.sub(r'(?i)[·,;+]?\s*pengayaan', '', m.group(1)))

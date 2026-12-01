@@ -40,14 +40,14 @@ function messages(where) {
 }
 
 function trip(rand, round) {
-  if (round === 0) return { from: RUMAH, to: WARUNG, where: 'warung', prompt: 'Ibu berpesan: mampir ke warung dulu. Tulis panah dari rumah Sari ke warung!' };
-  if (round === 1) return { from: WARUNG, to: NENEK, where: 'rumah Nenek', prompt: 'Sekarang dari warung ke rumah Nenek. Sungai hanya bisa diseberangi lewat jembatan!' };
+  if (round === 0) return { from: RUMAH, to: WARUNG, where: 'warung', prompt: 'Sari mau ke rumah Nenek, tetapi Ibu berpesan supaya mampir ke warung dulu. Tulis program panah dari rumah Sari ke warung. Ketuk panah untuk menyusunnya, satu panah satu kotak, lalu tekan Jalan.' };
+  if (round === 1) return { from: WARUNG, to: NENEK, where: 'rumah Nenek', prompt: 'Sekarang tulis program dari warung ke rumah Nenek. Ingat, sungai hanya bisa diseberangi lewat jembatan! Ketuk panah untuk menyusunnya, lalu tekan Jalan.' };
   for (;;) {
     const [from, to] = rand.shuffle(world.free());
     const best = world.shortest(from, to);
     if (best && best.length >= 5 && best.length <= 8) {
       const [icon, label] = rand.pick(FRIENDS);
-      return { from, to, where: label, marks: { [key(from)]: { icon: '🚩', label: 'mulai' }, [key(to)]: { icon, label } }, prompt: `Sari mau ke ${label}. Tulis panahnya dari 🚩!` };
+      return { from, to, where: label, marks: { [key(from)]: { icon: '🚩', label: 'mulai' }, [key(to)]: { icon, label } }, prompt: `Sari mau ke ${label}. Tulis program panah dari bendera 🚩, satu panah satu kotak, lalu tekan Jalan.` };
     }
   }
 }
@@ -63,7 +63,7 @@ export const sdaRumahNenek = {
   rounds: 5,
   maxPlayers: 4,
   goal: 'Murid menulis urutan panah agar Sari sampai tanpa menginjak sawah atau sungai, menghitung langkahnya, dan mencari jalan terpendek.',
-  extraModes: [{ id: 'pasangan', icon: '👫', label: 'Berpasangan', desc: 'Satu menulis program, satu menjalankan dengan "Satu Langkah", lalu bertukar', create: createPair }],
+  extraModes: [{ id: 'pasangan', icon: '👫', label: 'Berpasangan', desc: 'Satu anak menulis program panah, temannya menjalankannya dengan "Satu Langkah", lalu mereka bertukar tugas', create: createPair }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kampung' });
     root.append(wrap);
@@ -103,7 +103,7 @@ function kakakRound(wrap, ctx, next) {
   strip.set(KAKAK);
   const msg = el('p', { class: 'reveal' });
   choice(wrap, {
-    prompt: 'Kakak menulis program ini dari rumah Sari. Telusuri dengan jari: Sari sampai di mana?',
+    prompt: 'Kakak menulis program panah ini, mulai dari rumah Sari. Telusuri panahnya satu per satu dengan jarimu di peta. Sari sampai di mana? Ketuk jawabanmu.',
     subject: el('div', { class: 'peta-layout' }, board.node, el('div', { class: 'peta-side' }, strip.node, msg)),
     ctx, columns: 3,
     onRight() {
@@ -125,7 +125,7 @@ function createPair(root, ctx) {
   root.append(wrap);
   programmer(wrap, world, ctx, {
     from: RUMAH, to: NENEK, messages: messages('rumah Nenek'),
-    prompt: 'Murid 1 menulis panah dari rumah Sari ke rumah Nenek. Murid 2 menekan "Satu Langkah". Lalu bertukar!',
+    prompt: 'Murid pertama menulis program panah dari rumah Sari ke rumah Nenek. Murid kedua menekan "Satu Langkah" untuk menjalankannya satu per satu. Setelah itu, bertukar tugas!',
     onResult(res, program, retry) {
       if (res.end === 'sampai') ctx.sound.win(); else ctx.sound.bad();
       retry();
@@ -254,7 +254,7 @@ export const sdaRuteSalah = {
   rounds: 4,
   maxPlayers: 4,
   goal: 'Murid menjalankan program langkah demi langkah, menemukan panah yang salah (yang kadang terletak sebelum masalahnya terlihat), memperbaikinya, dan menguji ulang dari awal.',
-  extraModes: [{ id: 'tukar', icon: '🔀', label: 'Tukar Teka-teki', desc: 'Satu tim menulis program dan menyelipkan bug, tim lain memburunya', create: createSwap }],
+  extraModes: [{ id: 'tukar', icon: '🔀', label: 'Tukar Teka-teki', desc: 'Satu tim menulis program yang benar lalu diam-diam menyelipkan satu kesalahan, tim lain mencari dan memperbaikinya', create: createSwap }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kampung' });
     root.append(wrap);
@@ -267,7 +267,7 @@ export const sdaRuteSalah = {
         : r === 1 ? 'Hati-hati: panah yang salah tidak selalu panah tempat Sari tercebur!'
           : 'Jalankan satu per satu dan berhenti di langkah pertama yang salah.';
       bugHunt(wrap, ctx, puzzle, {
-        prompt: `Program ${puzzle.who} ke ${puzzle.where} punya bug. Ketuk panah yang salah dan ganti.`,
+        prompt: `Program ${puzzle.who} ke ${puzzle.where} punya satu kesalahan (bug). Tekan Satu Langkah untuk menjalankannya pelan-pelan. Setelah menemukan panah yang salah, ketuk panah itu dan pilih panah penggantinya.`,
         hint,
         onFixed: next,
         onFail: () => ctx.mistake(),
@@ -286,7 +286,7 @@ function createSwap(root, ctx) {
     wrap.replaceChildren();
     programmer(wrap, world, ctx, {
       from: RUMAH, to: WARUNG, messages: messages('warung'),
-      prompt: 'Tim 1: tulis program yang benar dari rumah Sari ke warung, lalu tekan Jalan.',
+      prompt: 'Tim 1: tulis program panah yang benar dari rumah Sari ke warung, lalu tekan Jalan untuk mengujinya.',
       onResult(res, program, retry) {
         if (res.end !== 'sampai') { ctx.sound.bad(); retry(); return; }
         ctx.sound.good();
@@ -310,13 +310,13 @@ function createSwap(root, ctx) {
     });
     strip.set(program);
     wrap.append(
-      el('p', { class: 'prompt' }, 'Tim lain menutup mata! Ketuk satu panah dan ganti supaya programnya salah.'),
+      el('p', { class: 'prompt' }, 'Tim lain menutup mata dulu! Ketuk satu panah, lalu ganti dengan panah lain supaya programnya menjadi salah.'),
       el('div', { class: 'peta-side wide' }, strip.node, el('div', { class: 'picker' })));
   }
   function hunt(program) {
     wrap.replaceChildren();
     bugHunt(wrap, ctx, { who: 'Tim 1', from: RUMAH, to: WARUNG, where: 'warung', program }, {
-      prompt: 'Tim 2: buka mata! Ada satu bug. Jalankan satu per satu, lalu perbaiki.',
+      prompt: 'Tim 2: buka mata! Program ini punya satu panah yang salah. Tekan Satu Langkah untuk menjalankannya pelan-pelan, lalu ketuk panah yang salah dan perbaiki.',
       onFixed(steps, msg) {
         ctx.sound.win();
         msg.textContent += ` Bug ditemukan setelah ${steps} langkah dijalankan.`;

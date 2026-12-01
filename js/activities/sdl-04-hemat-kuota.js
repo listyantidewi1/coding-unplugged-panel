@@ -102,7 +102,7 @@ function writeRound(wrap, ctx, rows, r, next) {
     next();
   }, 'primary');
   wrap.append(
-    el('p', { class: 'prompt' }, `Tulis baris ${r + 1} dengan cara ringkas (banyak kotak lalu warnanya).`),
+    el('p', { class: 'prompt' }, `Setiap huruf atau angka yang dikirim memakai satu kuota. Tulis baris ${r + 1} dengan cara ringkas: banyak kotak, lalu warnanya. Contoh: 3H5P2H berarti 3 hitam, 5 putih, 2 hitam. Lalu tekan Kirim.`),
     el('div', { class: 'kuota-layout' }, motifView(rows, r), el('div', { class: 'kuota-side' }, pad.node, send)),
     msg);
 }
@@ -133,7 +133,7 @@ function readRound(wrap, ctx, msgs, next) {
     });
     if (wrong) { ctx.mistake(); shake(grid.node); }
   }, 'small');
-  wrap.append(el('p', { class: 'prompt' }, 'Nenek membalas dengan cara ringkas. Ketuk kotak yang hitam (H).'), grid.node, check);
+  wrap.append(el('p', { class: 'prompt' }, 'Nenek membalas dengan cara ringkas, misalnya 2H berarti 2 kotak hitam dan 6P berarti 6 kotak putih. Uraikan pesannya: ketuk kotak yang seharusnya hitam (H), lalu tekan Periksa.'), grid.node, check);
 }
 
 function randomRow(rand) {
@@ -160,8 +160,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid meringkas motif dengan menulis banyak kotak lalu warnanya, menghitung kuota, menemukan baris yang justru lebih boros, dan memilih cara paling hemat untuk setiap baris.',
   extraModes: [
-    { id: 'motif', icon: '🧵', label: 'Motif dan Kuota', desc: 'Warnai motif 10 × 5, lihat pesan biasa dan ringkas setiap baris, lalu tekan Paling Hemat', create: createExplore },
-    { id: 'nenek', icon: '📨', label: 'Kirim ke Nenek', desc: 'Tulis pesan ringkas 3 baris; layar menguraikannya menjadi motif untuk diperiksa', create: createSend },
+    { id: 'motif', icon: '🧵', label: 'Motif dan Kuota', desc: 'Warnai motif 10 × 5 sendiri, lihat pesan biasa dan ringkas setiap baris, lalu tekan Paling Hemat untuk cara termurah', create: createExplore },
+    { id: 'nenek', icon: '📨', label: 'Kirim ke Nenek', desc: 'Tulis pesan ringkas untuk 3 baris motif, lalu layar menguraikannya kembali menjadi motif untuk diperiksa', create: createSend },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kuota' });
@@ -173,14 +173,14 @@ export default {
       if (r === 0) writeRound(wrap, ctx, MOTIF, 1, next);
       else if (r === 1) {
         choice(wrap, {
-          prompt: 'Baris mana yang justru lebih boros dengan cara ringkas?', subject: motifView(MOTIF), ctx, onRight: next, columns: 5,
+          prompt: 'Cara ringkas biasanya hemat, tetapi tidak selalu. Bandingkan kuota setiap baris. Baris mana yang justru lebih boros jika ditulis dengan cara ringkas? Ketuk jawabanmu.', subject: motifView(MOTIF), ctx, onRight: next, columns: 5,
           options: [1, 2, 3, 4, 5].map((n) => ({ label: `Baris ${n}`, correct: n === 3 })),
         });
       } else if (r === 2) {
         const t = quotaTable(() => MOTIF);
         t.draw();
         choice(wrap, {
-          prompt: 'Boleh pilih cara biasa atau ringkas untuk setiap baris. Berapa kuota paling sedikit untuk seluruh motif?', subject: t.node, ctx, onRight: next, columns: 4,
+          prompt: 'Sekarang kamu boleh memilih cara biasa atau cara ringkas untuk setiap baris, mana yang lebih hemat. Berapa kuota paling sedikit untuk mengirim seluruh motif? Ketuk jawabanmu.', subject: t.node, ctx, onRight: next, columns: 4,
           options: [28, 30, 38, 50].map((n) => ({ label: String(n), correct: n === 28 })),
         });
       } else if (r === 3) readRound(wrap, ctx, REPLY, next);
@@ -205,7 +205,7 @@ function createExplore(root) {
   const bestBtn = button('⭐ Paling Hemat', () => { best = !best; table.best(best); bestBtn.classList.toggle('on', best); }, 'small');
   table.draw();
   wrap.append(
-    el('p', { class: 'prompt' }, 'Ketuk kotak untuk mengubah motif. Amati kuotanya.'),
+    el('p', { class: 'prompt' }, 'Ketuk kotak untuk mengubah warnanya menjadi hitam atau putih. Amati berapa kuota yang dipakai cara biasa dan cara ringkas untuk setiap baris.'),
     grid.node, table.node,
     el('div', { class: 'row' }, bestBtn, button('Kosongkan', () => { grid.fill(new Array(5 * COLS).fill(0)); table.draw(); }, 'small ghost')));
 }
@@ -241,7 +241,7 @@ function createSend(root, ctx) {
   }, 'primary');
   draw();
   wrap.append(
-    el('p', { class: 'prompt' }, 'Rancang motif 3 baris yang sangat hemat. Pilih baris, tulis pesannya, lalu kirim.'),
+    el('p', { class: 'prompt' }, 'Rancang motif 3 baris yang sangat hemat kuota. Pilih barisnya, tulis pesan ringkasnya dengan tombol angka dan warna, lalu tekan Kirim ke Nenek.'),
     el('div', { class: 'kuota-layout' }, el('div', { class: 'kuota-side' }, lines, pad.node), el('div', { class: 'kuota-side' }, send, out)),
     note);
 }

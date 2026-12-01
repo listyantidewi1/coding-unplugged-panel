@@ -11,6 +11,25 @@ import { sound } from './sound.js';
 export const PLAYER_COLORS = ['#2563eb', '#ea580c', '#16a34a', '#9333ea'];
 const MEDALS = ['🥇', '🥈', '🥉', '🏅'];
 
+// Long instructions get a smaller type size so the board below them still fits
+// in the pane. Prompts are re-checked whenever an activity rewrites them.
+function fitPrompts(body) {
+  const mark = () => body.querySelectorAll('.prompt').forEach((p) => {
+    const n = p.textContent.length;
+    p.classList.toggle('panjang', n > 70 && n <= 150);
+    p.classList.toggle('sangat-panjang', n > 150);
+  });
+  mark();
+  let queued = false;
+  const obs = new MutationObserver(() => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; mark(); });
+  });
+  obs.observe(body, { childList: true, subtree: true, characterData: true });
+  return () => obs.disconnect();
+}
+
 export function runSession(root, activity, { mode, players, extra, first = 0, seed, onExit, onReplay }) {
   const paneCount = mode === 'race' ? players : 1;
   const teams = mode === 'turns' ? players : 0;
@@ -113,13 +132,14 @@ export function runSession(root, activity, { mode, players, extra, first = 0, se
     }
 
     const handle = (extra ? extra.create : activity.create)(body, ctx);
+    const stopFit = fitPrompts(body);
 
     return {
       state,
       tick() {
         if (!state.doneAt && !extra) timeEl.textContent = formatTime(performance.now() - startedAt);
       },
-      destroy() { handle?.destroy?.(); },
+      destroy() { stopFit(); handle?.destroy?.(); },
     };
   }
 

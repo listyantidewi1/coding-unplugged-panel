@@ -97,8 +97,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid melihat masalah kata hilang dan urutan tertukar, memakai nomor urut, balasan, dan kirim ulang sampai pesan utuh, lalu merumuskan protokolnya.',
   extraModes: [
-    { id: 'simulasi', icon: '⛰️', label: 'Simulasi Dua Desa', desc: 'Atur peluang tersesat, urutan acak, nomor urut, balasan, dan kirim ulang otomatis', create: createSim },
-    { id: 'dua-sisi', icon: '🤝', label: 'Pengirim dan Penerima', desc: 'Dua tim di dua sisi panel: satu mengirim, satu membalas; layar diam-diam menyesatkan merpati', create: createTwoSides },
+    { id: 'simulasi', icon: '⛰️', label: 'Simulasi Dua Desa', desc: 'Atur sendiri peluang merpati tersesat, urutan tiba yang acak, nomor urut, balasan, dan kirim ulang otomatis, lalu amati hasilnya', create: createSim },
+    { id: 'dua-sisi', icon: '🤝', label: 'Pengirim dan Penerima', desc: 'Dua tim di dua sisi panel: satu tim mengirim pesan, tim lain membalas, sementara layar diam-diam menyesatkan beberapa merpati', create: createTwoSides },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act merpati-act' });
@@ -153,7 +153,7 @@ function roundPlain(wrap, ctx, next) {
       ['Ada kata yang hilang dan urutannya tertukar, jadi artinya bisa berubah', true], ['Tidak ada masalah, pesannya utuh'], ['Hanya urutannya yang tertukar'],
     ]) });
   }, 'primary');
-  wrap.append(el('p', { class: 'prompt' }, 'Ronde 1, tanpa aturan: satu merpati membawa satu kata. Lepaskan merpatinya!'), v.node, el('div', { class: 'row' }, go), q);
+  wrap.append(el('p', { class: 'prompt' }, 'Desa Atas mengirim pesan ke Desa Bawah dengan merpati pos. Satu merpati membawa satu kata, dan belum ada aturan apa pun. Tekan Lepaskan merpati, lalu amati kata-kata yang tiba di Desa Bawah.'), v.node, el('div', { class: 'row' }, go), q);
   return v;
 }
 
@@ -185,7 +185,7 @@ function roundNumbered(wrap, ctx, next) {
       },
     });
   }, 'primary');
-  wrap.append(el('p', { class: 'prompt' }, 'Ronde 2, nomor urut: setiap kartu diberi nomor dan jumlah kartu.'), v.node, el('div', { class: 'row' }, go), q);
+  wrap.append(el('p', { class: 'prompt' }, 'Ronde 2: sekarang setiap kartu diberi nomor urut dan jumlah seluruh kartu, misalnya 3 dari 8. Lepaskan merpatinya, lalu ketuk kotak nomor yang tidak tiba dan tekan Periksa.'), v.node, el('div', { class: 'row' }, go), q);
   return v;
 }
 
@@ -267,7 +267,7 @@ function roundResend(wrap, ctx, next) {
     });
   }, 'primary');
   paint();
-  wrap.append(el('p', { class: 'prompt' }, 'Ronde 3, balasan dan kirim ulang: kamu Pengirimnya. Kirim sampai pesan lengkap.'), v.node,
+  wrap.append(el('p', { class: 'prompt' }, 'Ronde 3: kamu Pengirimnya. Penerima akan membalas dengan nomor kartu yang sudah diterima. Pilih nomor kartu yang dikirim, tekan Kirim, baca balasannya, lalu kirim ulang kartu yang belum diterima sampai pesan lengkap.'), v.node,
     el('div', { class: 'merpati-bawah' }, el('div', { class: 'col' }, el('div', { class: 'row' }, go, counter.node), msg),
       el('table', { class: 'tabel-kiriman' }, el('thead', null, el('tr', null, ['Kiriman', 'Dikirim', 'Tiba', 'Balasan?'].map((h) => el('th', null, h)))), table)));
   return v;
@@ -297,7 +297,7 @@ function orderRound(wrap, ctx, next) {
     });
     return b;
   });
-  wrap.append(el('p', { class: 'prompt' }, 'Susun protokol untuk Pengirim: ketuk aturannya sesuai urutan.'),
+  wrap.append(el('p', { class: 'prompt' }, 'Aturan berkirim pesan disebut protokol. Susun protokol untuk Pengirim: ketuk aturan-aturan ini sesuai urutan yang benar, dari yang dilakukan pertama.'),
     el('div', { class: 'protokol-wrap' }, el('div', { class: 'opts', style: { '--cols': 1 } }, buttons), list));
 }
 
@@ -357,7 +357,7 @@ function roundReply(wrap, ctx, next, r) {
       },
     });
   }, 'primary');
-  wrap.append(el('p', { class: 'prompt' }, findDup ? 'Kamu Penerima. Cari kartu yang dobel!' : 'Kamu Penerima. Tulis balasan untuk Pengirim.'), v.node, el('div', { class: 'row' }, go), q);
+  wrap.append(el('p', { class: 'prompt' }, findDup ? 'Kamu Penerima. Kadang Pengirim mengirim ulang kartu yang sebenarnya sudah tiba. Lepaskan merpatinya, lalu cari dan ketuk kartu yang tiba dua kali!' : 'Kamu Penerima. Lepaskan merpatinya, lalu tulis balasan untuk Pengirim: ketuk semua nomor kartu yang sudah kamu terima, lalu tekan Kirim balasan.'), v.node, el('div', { class: 'row' }, go), q);
   return v;
 }
 
@@ -441,7 +441,7 @@ function createTwoSides(root, ctx) {
     live?.stop();
     const input = el('input', { class: 'txt wide', value: words.join(' '), 'aria-label': 'pesan', maxlength: 80 });
     const pick = button('Pesan contoh lain', () => { input.value = POOL[Math.floor(Math.random() * POOL.length)].join(' '); }, 'small ghost');
-    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Tim Pengirim: tulis pesan (3 sampai 10 kata), lalu Mulai.'), el('div', { class: 'row wrap' }, input, pick),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Tim Pengirim: tulis pesanmu, 3 sampai 10 kata, lalu tekan Mulai. Tim Penerima menunggu di sisi lain.'), el('div', { class: 'row wrap' }, input, pick),
       button('Mulai', () => {
         const w = input.value.trim().toUpperCase().split(/\s+/).filter(Boolean).slice(0, 10);
         if (w.length < 3) { shake(input); return; }

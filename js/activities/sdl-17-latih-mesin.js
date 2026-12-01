@@ -123,8 +123,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid melatih mesin dengan kartu contoh, menebak seperti mesin dengan menghitung poin ciri, dan melihat bahwa contoh yang berat sebelah atau buah yang belum pernah dicontohkan membuat tebakan salah.',
   extraModes: [
-    { id: 'lab', icon: '🧪', label: 'Lab Latih dan Uji', desc: 'Tambah atau buang kartu contoh kapan saja dan lihat tebakan mesin langsung berubah', create: createLab },
-    { id: 'tim', icon: '🕵️', label: 'Melatih dan Menguji', desc: 'Satu tim diam-diam memilih contoh; tim lain menguji dan menebak apa yang salah', create: createTeams },
+    { id: 'lab', icon: '🧪', label: 'Lab Latih dan Uji', desc: 'Tambah atau buang kartu contoh kapan saja, lalu lihat tebakan mesin langsung berubah', create: createLab },
+    { id: 'tim', icon: '🕵️', label: 'Melatih dan Menguji', desc: 'Satu tim diam-diam memilih kartu contoh untuk melatih mesin, lalu tim lain mengujinya dan menebak apa yang salah dengan contohnya', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act latih' });
@@ -135,26 +135,26 @@ export default {
       let solved = false;
       const next = () => { if (!solved) { solved = true; if (ctx.solved()) setTimeout(render, 3000); } };
       const ask = (prompt, opts, subject) => choice(wrap, { prompt, subject, ctx, onRight: next, columns: 1, options: ctx.rand.shuffle(opts).map(([label, correct]) => ({ label, correct })) });
-      if (r === 0) trainRound(wrap, ctx, { cards: ctx.rand.shuffle(EXAMPLES), prompt: 'Latih: seret (atau ketuk) setiap kartu contoh ke otak mesin. Lihat Tabel Ingatan terisi.', done: next });
+      if (r === 0) trainRound(wrap, ctx, { cards: ctx.rand.shuffle(EXAMPLES), prompt: 'Mesin pengenal buah belajar dari contoh. Latih mesinnya: seret setiap kartu contoh ke otak mesin, atau ketuk kartunya. Perhatikan Tabel Ingatan terisi dengan ciri-ciri setiap buah.', done: next });
       else if (r === 1) ask('Lihat Tabel Ingatan. Warna apa saja yang diingat mesin untuk mangga?', [['hijau dan kuning', true], ['kuning saja'], ['hijau, kuning, dan oranye']], el('div', { class: 'ingatan-wrap' }, memoryTable(memory(EXAMPLES))));
       else if (r <= 4) {
         const card = MYSTERY[[0, 1, 5][r - 2]];
-        guessRound(wrap, ctx, { examples: EXAMPLES, card, prompt: `Jadilah mesin: beri 1 poin untuk setiap ciri ${card.id} yang ada di baris buah. Buah mana yang poinnya terbanyak?`, done: next });
-      } else if (r === 5) ask('Mengapa tebakan mesin untuk M6 (ungu, bulat, sedang) salah?', [
+        guessRound(wrap, ctx, { examples: EXAMPLES, card, prompt: `Jadilah mesin! Lihat ciri buah misteri ${card.id}. Untuk setiap buah di Tabel Ingatan, beri 1 poin untuk setiap ciri yang sama. Buah dengan poin terbanyak menjadi tebakan mesin. Buah apa itu? Ketuk jawabanmu.`, done: next });
+      } else if (r === 5) ask('Buah misteri M6 berwarna ungu, bulat, dan sedang, tetapi tebakan mesin salah. Mengapa begitu? Ketuk jawabanmu.', [
         ['Manggis belum pernah ada di kartu contoh, jadi mesin memilih buah paling mirip yang ia kenal', true], ['Mesin lupa menghitung warna'], ['Manggis sebenarnya sejenis jeruk'],
       ]);
-      else if (r === 6) guessRound(wrap, ctx, { examples: YOUNG_MANGO, card: MYSTERY[0], prompt: 'Contoh mangga diganti tiga mangga muda: hijau, lonjong, besar. Tebak ulang M1!', done: next });
-      else if (r === 7) ask('Mengapa M1 sekarang ditebak salah?', [
+      else if (r === 6) guessRound(wrap, ctx, { examples: YOUNG_MANGO, card: MYSTERY[0], prompt: 'Sekarang semua contoh mangga diganti dengan tiga mangga muda: hijau, lonjong, besar. Ingatan mesin berubah. Jadilah mesin lagi dan tebak ulang buah misteri M1. Ketuk jawabanmu.', done: next });
+      else if (r === 7) ask('Tadi M1 ditebak benar, sekarang salah. Mengapa M1 sekarang ditebak salah? Ketuk jawabanmu.', [
         ['Semua contoh mangga hijau dan besar, jadi mesin "mengira" mangga selalu hijau dan besar. Data latihan perlu beragam', true],
         ['Karena mangga kuning sudah tidak ada di dunia'], ['Karena mesin rusak'],
       ]);
       else if (r === 8) {
         let step = 0;
         trainRound(wrap, ctx, {
-          cards: [MANGGIS], have: EXAMPLES, prompt: 'Ajari mesin buah baru: seret kartu manggis ke otak mesin.',
+          cards: [MANGGIS], have: EXAMPLES, prompt: 'Mesin belum pernah melihat manggis. Ajari mesin buah baru: seret kartu manggis ke otak mesin.',
           done(inside) {
             if (step++) return;
-            setTimeout(() => { wrap.replaceChildren(); guessRound(wrap, ctx, { examples: inside, card: MYSTERY[5], prompt: 'Sekarang tebak ulang M6 (ungu, bulat, sedang).', done: next }); }, 900);
+            setTimeout(() => { wrap.replaceChildren(); guessRound(wrap, ctx, { examples: inside, card: MYSTERY[5], prompt: 'Mesin sudah mengenal manggis. Sekarang jadilah mesin dan tebak ulang buah misteri M6 (ungu, bulat, sedang). Ketuk jawabanmu.', done: next }); }, 900);
           },
         });
       } else ask('Aplikasi pengenal suara hanya dilatih dengan suara satu logat. Apa yang mungkin terjadi pada pengguna dari daerah lain, dan bagaimana memperbaikinya?', [
@@ -204,7 +204,7 @@ function createTeams(root, ctx) {
   function train() {
     const tray = el('div', { class: 'contoh-baki' }, POOL.map((e, i) => onTap(exampleCard(e, { class: 'contoh-kartu tambah' }), () => { chosen.push(POOL[i]); ctx.sound.tap(); count.textContent = `${chosen.length} kartu contoh dipilih`; })));
     const count = el('p', { class: 'reveal info' }, `${chosen.length} kartu contoh dipilih`);
-    wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${trainer}: pilih kartu contoh diam-diam (boleh sengaja berat sebelah). Tim ${3 - trainer} jangan melihat!`), tray, count,
+    wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${trainer}: pilih kartu contoh untuk melatih mesin secara diam-diam. Boleh sengaja dibuat berat sebelah, misalnya hanya mangga hijau. Tim ${3 - trainer} jangan melihat!`), tray, count,
       el('div', { class: 'row' }, button('Ulangi pilihan', () => { chosen = []; count.textContent = '0 kartu contoh dipilih'; }, 'small ghost'),
         button(`Selesai, serahkan ke Tim ${3 - trainer} ➜`, () => { if (chosen.length) test(); else shake(count); }, 'primary')));
   }
@@ -216,7 +216,7 @@ function createTeams(root, ctx) {
       results.append(el('div', { class: `uji-baris ${g === m.truth ? '' : 'salah'}` }, mysteryCard(m, true), el('span', null, `Tebakan mesin: ${g} ${g === m.truth ? '✓' : '✗'}`)));
     }, 'small')));
     const diag = el('div', { class: 'col' });
-    wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${3 - trainer}: uji mesin Tim ${trainer} dengan kartu misteri. Apa yang salah dengan contoh latihannya?`), tests, results, diag,
+    wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${3 - trainer}: uji mesin buatan Tim ${trainer} dengan kartu misteri. Perhatikan tebakan yang salah. Apa yang salah dengan contoh latihannya?`), tests, results, diag,
       el('div', { class: 'row' }, button('Buka contoh latihannya', () => {
         diag.replaceChildren(el('div', { class: 'ingatan-wrap' }, memoryTable(mem)), el('div', { class: 'contoh-baki kecil' }, chosen.map((e) => exampleCard(e))));
       }, 'small'), button('Tukar peran', () => { trainer = 3 - trainer; chosen = []; train(); }, 'primary')));

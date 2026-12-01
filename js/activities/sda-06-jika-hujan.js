@@ -79,7 +79,7 @@ function walkRound(wrap, ctx, gates, answers, title, next) {
   });
   d.current(0);
   wrap.append(
-    el('p', { class: 'prompt' }, `${title}: ${factText(gates, answers)}. Seret Dimas (atau ketuk cabang) yang benar di setiap gerbang.`),
+    el('p', { class: 'prompt' }, `${title}: ${factText(gates, answers)}. Dimas berangkat ke sekolah dan melewati beberapa gerbang pertanyaan. Di setiap gerbang, pilih cabang YA atau TIDAK yang sesuai dengan keadaan hari ini. Seret Dimas ke cabang itu, atau ketuk cabangnya.`),
     d.node, log);
 }
 
@@ -108,7 +108,7 @@ function guessRound(wrap, ctx, gates, answers, next) {
   check.disabled = true;
   const did = gates.map((g, i) => (answers[i] ? g.ya : g.tidak));
   wrap.append(
-    el('p', { class: 'prompt' }, 'Tebak harinya! Dimas sudah sampai di sekolah. Lihat apa yang Dimas lakukan.'),
+    el('p', { class: 'prompt' }, 'Tebak keadaan harinya! Dimas sudah sampai di sekolah. Lihat apa saja yang Dimas lakukan di jalan, lalu jawab setiap pertanyaan gerbang dengan ya atau tidak, dan tekan Periksa.'),
     el('div', { class: 'did big' }, el('b', null, 'Dimas: '), did.map(([i, t]) => el('span', { class: 'did-item' }, `${i} ${t}`))),
     d.node, el('div', { class: 'guess-rows' }, rows.map((r) => r.node)), check);
 }
@@ -131,8 +131,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid mengikuti aturan "jika … maka …, jika tidak …" di tiga gerbang keputusan dan menebak keadaan dari hasil akhirnya.',
   extraModes: [
-    { id: 'koin', icon: '🪙', label: 'Lempar Koin', desc: 'Setiap tim melempar koin di setiap gerbang dan mencatat perjalanan Dimas', create: createCoin },
-    { id: 'gerbang', icon: '🛠️', label: 'Buat Gerbang', desc: 'Ganti pertanyaan di setiap gerbang untuk membuat aturan baru', create: createGates },
+    { id: 'koin', icon: '🪙', label: 'Lempar Koin', desc: 'Tim bergiliran melempar koin di setiap gerbang untuk menentukan ya atau tidak, lalu membandingkan perjalanan Dimas', create: createCoin },
+    { id: 'gerbang', icon: '🛠️', label: 'Buat Gerbang', desc: 'Ganti pertanyaan di setiap gerbang untuk membuat aturan jika–maka yang baru', create: createGates },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act hujan' });
@@ -198,7 +198,7 @@ function createCoin(root, ctx, gates = BASE) {
   }
   const stageHolder = el('div', { class: 'gates-holder' });
   wrap.append(
-    el('p', { class: 'prompt' }, 'Lempar koin di setiap gerbang: gambar = YA, angka = TIDAK. Catat perjalanan Dimas untuk setiap tim!'),
+    el('p', { class: 'prompt' }, 'Tekan Lempar koin di setiap gerbang. Jika koin menunjukkan gambar, Dimas mengambil cabang YA. Jika angka, Dimas mengambil cabang TIDAK. Tim bergiliran, dan perjalanan Dimas untuk setiap tim dicatat di bawah.'),
     stageHolder, el('div', { class: 'coin-row' }, coin, flip, say), logs);
   fresh();
 }
@@ -215,7 +215,7 @@ function createGates(root, ctx) {
       el('div', { class: 'row' }, QUESTIONS.map((q) => onTap(el('button', { class: `move-btn ${chosen[i] === q ? 'on' : ''}`, type: 'button', disabled: chosen.includes(q) && chosen[i] !== q },
         el('span', null, q.icon), el('small', null, q.q)), () => { chosen[i] = q; edit(); })))));
     wrap.replaceChildren(
-      el('p', { class: 'prompt' }, 'Pilih pertanyaan untuk setiap gerbang. Aturan "jika … maka …, jika tidak …" ikut berubah.'),
+      el('p', { class: 'prompt' }, 'Pilih pertanyaan baru untuk setiap gerbang. Aturan "jika … maka …, jika tidak …" di bawahnya akan ikut berubah sesuai pilihanmu.'),
       preview, el('div', { class: 'gate-picks' }, pickers),
       el('div', { class: 'row' },
         button('🪙 Main lempar koin', () => { wrap.remove(); createCoin(root, ctx, chosen.slice()); }, 'primary'),

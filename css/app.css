@@ -246,7 +246,10 @@ button:focus-visible, a:focus-visible { outline: 4px solid #f59e0b; outline-offs
   overflow-x: hidden;
   overscroll-behavior: contain;
 }
-.prompt { margin: 0; text-align: center; font-weight: 700; font-size: clamp(0.8rem, 5cqmin, 2.2rem); }
+.prompt { margin: 0; text-align: center; font-weight: 700; font-size: clamp(0.8rem, 5cqmin, 2.2rem); flex-shrink: 0; }
+/* Longer instructions (marked by session.js) step down in size so the board still fits. */
+.prompt.panjang { font-size: clamp(0.75rem, 3.5cqmin, 1.7rem); line-height: 1.3; text-wrap: pretty; }
+.prompt.sangat-panjang { font-size: clamp(0.7rem, 2.9cqmin, 1.45rem); line-height: 1.3; font-weight: 600; text-wrap: pretty; }
 .act .btn { font-size: clamp(0.8rem, 4.5cqmin, 1.6rem); min-height: max(2.2rem, 9cqmin); }
 
 /* Lanjutkan Polanya */
@@ -638,7 +641,7 @@ span.code-cell { border-style: solid; cursor: default; }
 .dimas { position: absolute; font-size: clamp(1.4rem, 7cqmin, 4rem); cursor: grab; touch-action: none; z-index: 2; filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.3)); }
 .end-cell .dimas { position: static; }
 .branch .dimas { right: -0.3em; top: -0.5em; font-size: clamp(1.2rem, 5cqmin, 3rem); }
-.did { display: flex; flex-wrap: wrap; gap: 1cqmin; align-items: center; justify-content: center; font-size: clamp(0.7rem, 3cqmin, 1.4rem); min-height: 1.6em; }
+.did { display: flex; flex-wrap: wrap; gap: 1cqmin; align-items: center; justify-content: center; font-size: clamp(0.7rem, 3cqmin, 1.4rem); min-height: 1.6em; flex-shrink: 0; }
 .did.big { font-size: clamp(0.8rem, 3.6cqmin, 1.8rem); }
 .did-item { padding: 0.2em 0.6em; border-radius: 999px; background: #f1f5f9; font-weight: 700; }
 .guess-rows { display: flex; flex-wrap: wrap; gap: 1.5cqmin 3cqmin; justify-content: center; }

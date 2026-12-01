@@ -105,7 +105,7 @@ function renderLanjut(body, p, ctx, next) {
   }
 
   body.append(
-    el('p', { class: 'prompt' }, 'Lanjutkan polanya! Pilih dua bentuk berikutnya.'),
+    el('p', { class: 'prompt' }, 'Bentuk-bentuk ini berulang dengan pola yang sama. Bentuk apa yang datang sesudahnya? Ketuk bentuk di bawah untuk mengisi dua kotak kosong.'),
     row, palette);
 }
 
@@ -123,7 +123,7 @@ function renderBeda(body, p, ctx, next) {
     }
   }));
   body.append(
-    el('p', { class: 'prompt' }, 'Ada satu bentuk yang tidak sesuai. Sentuh bentuk itu!'),
+    el('p', { class: 'prompt' }, 'Bentuk-bentuk ini seharusnya berulang, tetapi ada satu bentuk yang salah. Cari bentuk yang tidak sesuai dengan polanya, lalu ketuk bentuk itu.'),
     el('div', { class: 'seq', style: { '--count': items.length } }, items));
 }
 
@@ -166,11 +166,11 @@ function createOwn(root, ctx) {
       ctx.sound.good();
     } else {
       msg.classList.add('bad');
-      msg.textContent = 'Belum berulang teratur. Sentuh bentuk untuk mengganti.';
+      msg.textContent = 'Polanya belum berulang dengan teratur. Ketuk bentuk di kotak untuk menghapusnya, lalu pilih bentuk lain.';
     }
   }
   wrap.append(
-    el('p', { class: 'prompt' }, 'Buat polamu sendiri! Pilih enam bentuk yang berulang.'),
+    el('p', { class: 'prompt' }, 'Buat polamu sendiri! Ketuk bentuk di bawah untuk mengisi enam kotak. Susun bentuknya supaya berulang, misalnya dua bentuk bergantian.'),
     el('div', { class: 'seq', style: { '--count': 6 } }, slots), msg, palette);
   root.append(wrap);
 }
@@ -186,7 +186,7 @@ export default {
   rounds: 6,
   maxPlayers: 4,
   goal: 'Anak melanjutkan pola berulang, menemukan bentuk yang tidak sesuai, dan membuat pola sendiri.',
-  extraModes: [{ id: 'kreasi', icon: '✏️', label: 'Buat Pola', desc: 'Susun enam bentuk sendiri', create: createOwn }],
+  extraModes: [{ id: 'kreasi', icon: '✏️', label: 'Buat Pola', desc: 'Anak menyusun enam bentuk menjadi pola berulang buatannya sendiri', create: createOwn }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act pola' });
     root.append(wrap);

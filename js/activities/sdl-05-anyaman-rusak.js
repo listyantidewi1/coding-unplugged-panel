@@ -90,7 +90,7 @@ function fillRound(wrap, ctx, motif, next) {
     },
   });
   wrap.append(
-    el('p', { class: 'prompt' }, 'Isi kotak penyeimbang (bingkai putus-putus) supaya setiap baris dan kolom punya kotak gelap GENAP.'),
+    el('p', { class: 'prompt' }, 'Perajin menambahkan kotak penyeimbang (berbingkai putus-putus) di tepi tikar. Gunanya: setiap baris dan setiap kolom harus punya kotak gelap berjumlah GENAP. Ketuk kotak penyeimbang untuk menggelapkan atau memutihkannya.'),
     m.node,
     el('div', { class: 'row' }, helpButton(m)));
 }
@@ -102,7 +102,7 @@ function helpButton(m) {
 }
 
 // Find the one flipped square.
-function findRound(wrap, ctx, values, next, prompt = 'Satu kotak rusak dan berubah warna. Ketuk kotak itu!') {
+function findRound(wrap, ctx, values, next, prompt = 'Tikar ini dikirim, dan di jalan satu kotak rusak sehingga warnanya berubah. Cari baris dan kolom yang jumlah kotak gelapnya GANJIL. Kotak rusak ada di persilangannya. Ketuk kotak itu!') {
   const bad = oddCell(values);
   let done = false;
   const msg = el('p', { class: 'reveal' });
@@ -151,8 +151,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid melengkapi kotak penyeimbang agar setiap baris dan kolom genap, menemukan satu kotak yang rusak, dan memeriksa nomor ISBN dengan digit cek.',
   extraModes: [
-    { id: 'kirim', icon: '📦', label: 'Tikar Sendiri', desc: 'Susun motif 5 × 5, lengkapi penyeimbang, lalu kirim: layar atau tim perajin membalik satu kotak, tim pemeriksa mencarinya', create: createOwn },
-    { id: 'isbn', icon: '📚', label: 'Cek ISBN', desc: 'Ketik ISBN 13 angka; layar menampilkan perkalian 1 dan 3, jumlahnya, dan apakah nomornya benar', create: createIsbn },
+    { id: 'kirim', icon: '📦', label: 'Tikar Sendiri', desc: 'Susun motif 5 × 5 dan lengkapi kotak penyeimbangnya. Setelah dikirim, layar atau tim perajin merusak satu kotak, dan tim pemeriksa mencarinya', create: createOwn },
+    { id: 'isbn', icon: '📚', label: 'Cek ISBN', desc: 'Ketik ISBN 13 angka dari buku sungguhan. Layar menunjukkan perkalian 1 dan 3, jumlahnya, dan apakah nomornya benar', create: createIsbn },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act anyaman' });
@@ -163,22 +163,22 @@ export default {
       const next = () => { if (ctx.solved()) setTimeout(render, 2400); };
       if (r === 0) fillRound(wrap, ctx, parse(MOTIF), next);
       else if (r === 1) findRound(wrap, ctx, parse(BROKEN_1), next);
-      else if (r === 2) findRound(wrap, ctx, parse(BROKEN_2), next, 'Tikar lain, satu kotak rusak lagi. Ketuk kotak itu!');
+      else if (r === 2) findRound(wrap, ctx, parse(BROKEN_2), next, 'Ini tikar lain, dan satu kotaknya rusak lagi. Cari baris dan kolom yang jumlah kotak gelapnya ganjil, lalu ketuk kotak di persilangannya.');
       else if (r === 3) {
         const m = mat(parse(BROKEN_2), { counts: true });
         m.mark(5 * N + 1, 'found');
         choice(wrap, {
-          prompt: 'Kotak rusak pada tikar tadi (baris 6, kolom 2) bagian dari …', subject: m.node, ctx, onRight: next, columns: 2,
+          prompt: 'Kotak rusak pada tikar tadi ada di baris 6, kolom 2. Kotak itu termasuk bagian motif atau bagian kotak penyeimbang? Ketuk jawabanmu.', subject: m.node, ctx, onRight: next, columns: 2,
           options: [{ label: 'kotak penyeimbang', correct: true }, { label: 'motif' }],
         });
       } else if (r === 4) {
         choice(wrap, {
-          prompt: 'ISBN 978-623-00-1234-1. Jumlahkan baris "Hasil". Berapa jumlahnya?', subject: isbnTable(ISBN_OK), ctx, onRight: next, columns: 4,
+          prompt: 'Nomor ISBN di buku juga punya angka pemeriksa. Setiap angka dikali 1 dan 3 secara bergantian, dan hasilnya ada di baris "Hasil". Jumlahkan semua angka di baris itu. Berapa jumlahnya? Ketuk jawabanmu.', subject: isbnTable(ISBN_OK), ctx, onRight: next, columns: 4,
           options: [86, 90, 96, 100].map((n) => ({ label: String(n), correct: n === isbnSum(ISBN_OK) })),
         });
       } else if (r === 5) {
         choice(wrap, {
-          prompt: 'Salah ketik: 978-623-00-1284-1. Apakah jumlahnya kelipatan 10?', subject: isbnTable(ISBN_TYPO), ctx, onRight: next, columns: 2,
+          prompt: 'ISBN yang benar selalu menghasilkan jumlah kelipatan 10. Ada salah ketik: 978-623-00-1284-1. Lihat jumlahnya. Apakah jumlahnya kelipatan 10? Ketuk jawabanmu.', subject: isbnTable(ISBN_TYPO), ctx, onRight: next, columns: 2,
           options: [{ label: 'ya, nomornya benar' }, { label: 'tidak, ada yang salah', correct: true }],
         });
       } else {
@@ -233,12 +233,12 @@ function createOwn(root, ctx) {
     m.draw();
     msg.textContent = '';
     const texts = {
-      motif: 'Ketuk kotak 5 × 5 untuk membuat motif tikar.',
-      imbang: 'Sekarang isi kotak penyeimbang supaya setiap baris dan kolom genap.',
-      siap: 'Tikar siap! Kirim lewat jalan (layar membalik satu kotak) atau biarkan tim perajin membalik satu kotak diam-diam.',
-      perajin: 'Tim perajin: ketuk SATU kotak untuk membaliknya. Tim lain tutup mata!',
-      periksa: 'Tim pemeriksa: kotak mana yang rusak? Ketuk kotak itu.',
-      selesai: 'Hebat! Buat tikar baru atau kirim lagi.',
+      motif: 'Ketuk kotak di bagian 5 × 5 untuk membuat motif tikarmu. Setelah selesai, tekan Lanjut.',
+      imbang: 'Sekarang isi kotak penyeimbang di tepi tikar, supaya setiap baris dan setiap kolom punya kotak gelap berjumlah genap.',
+      siap: 'Tikar siap dikirim! Tekan Kirim supaya layar merusak satu kotak secara acak, atau tekan Perajin membalik supaya tim perajin merusak satu kotak secara diam-diam.',
+      perajin: 'Tim perajin: ketuk SATU kotak untuk membalik warnanya. Tim lain tutup mata dulu!',
+      periksa: 'Tim pemeriksa: satu kotak sudah rusak. Cari baris dan kolom yang jumlah kotak gelapnya ganjil, lalu ketuk kotak yang rusak.',
+      selesai: 'Hebat, kotak rusaknya ketemu! Buat tikar baru, atau kirim tikar yang sama lagi.',
     };
     prompt.textContent = texts[s];
     const btns = {
@@ -277,7 +277,7 @@ function createIsbn(root) {
   const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].map((k) => onTap(el('button', { class: 'key', type: 'button' }, k), () => { if (digits.length < 13) { digits.push(Number(k)); draw(); } }));
   keys.push(onTap(el('button', { class: 'key wide', type: 'button', 'aria-label': 'hapus' }, '⌫'), () => { digits.pop(); draw(); }));
   wrap.append(
-    el('p', { class: 'prompt' }, 'Ketik ISBN dari sampul belakang buku.'),
+    el('p', { class: 'prompt' }, 'Ambil sebuah buku dan cari ISBN di sampul belakangnya. Ketuk angkanya satu per satu. Layar akan memeriksa apakah nomornya benar.'),
     shown, el('div', { class: 'keys keypad' }, keys), table, verdict,
     el('div', { class: 'row' }, button('Contoh 978-623-00-1234-1', () => { digits = ISBN_OK.slice(); draw(); }, 'small ghost')));
   draw();

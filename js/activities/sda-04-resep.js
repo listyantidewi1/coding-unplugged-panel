@@ -124,26 +124,26 @@ function orderRound(wrap, ctx, { prompt, extra }, next) {
 
 const QUESTIONS = [
   {
-    prompt: 'Apa yang terjadi jika gula dimasukkan SETELAH teh dituang ke gelas berisi es?',
+    prompt: 'Bayangkan gula baru dimasukkan SETELAH teh dituang ke gelas berisi es. Apa yang terjadi pada gulanya? Ketuk jawabanmu.',
     options: [['⬇️', 'gula mengendap di dasar gelas'], ['🍯', 'teh menjadi lebih manis'], ['💧', 'es batu langsung mencair']],
   },
   {
-    prompt: 'Apa yang terjadi jika kantong teh TIDAK diangkat dan dibiarkan lama sekali?',
+    prompt: 'Bayangkan kantong teh TIDAK diangkat, tetapi dibiarkan di teko lama sekali. Apa yang terjadi pada tehnya? Ketuk jawabanmu.',
     options: [['😖', 'teh sangat pekat dan pahit'], ['🧊', 'teh menjadi dingin'], ['🍬', 'teh menjadi manis']],
   },
   {
-    prompt: 'Langkah mana yang boleh dikerjakan lebih awal tanpa mengubah hasil?',
+    prompt: 'Ada langkah yang boleh dipindah lebih awal dan es tehnya tetap jadi. Langkah mana itu? Ketuk jawabanmu.',
     options: [['🧊', 'masukkan es batu ke gelas'], ['🫗', 'tuang teh manis ke gelas berisi es']],
   },
 ];
 
 const PLAN = [
-  { kind: 'urut', prompt: 'Kartu resep Pak Joko tercampur! Seret kartu ke nomor 1 sampai 6, lalu tekan Coba.' },
+  { kind: 'urut', prompt: 'Pak Joko ingin membuat es teh manis, tetapi kartu resepnya tercampur. Seret setiap kartu ke nomor 1 sampai 6 menurut urutan yang benar, lalu tekan Coba untuk melihat hasilnya di dapur.' },
   { kind: 'tanya', q: 0 },
   { kind: 'tanya', q: 1 },
   { kind: 'tanya', q: 2 },
   {
-    kind: 'urut', prompt: 'Susun lagi, tetapi kali ini es batu dimasukkan di langkah pertama!',
+    kind: 'urut', prompt: 'Susun resepnya lagi, tetapi kali ini es batu harus dimasukkan ke gelas di langkah pertama. Apakah es tehnya tetap jadi? Seret kartunya, lalu tekan Coba.',
     extra: { ok: (order) => STEPS[order[0]].key === 'es', msg: 'Es teh jadi, tetapi es batu belum di langkah pertama. Coba pindahkan!' },
   },
 ];
@@ -159,7 +159,7 @@ export default {
   rounds: 5,
   maxPlayers: 4,
   goal: 'Murid mengurutkan langkah resep, melihat akibat urutan yang salah, dan membedakan langkah yang boleh ditukar dengan yang tidak.',
-  extraModes: [{ id: 'tukar', icon: '🔀', label: 'Tukar Kartu', desc: 'Satu tim diam-diam menukar dua kartu, tim lain mencari dan memperbaikinya', create: createSwap }],
+  extraModes: [{ id: 'tukar', icon: '🔀', label: 'Tukar Kartu', desc: 'Satu tim diam-diam menukar dua kartu resep, lalu tim lain mencari dua kartu itu dan memperbaikinya', create: createSwap }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act resep' });
     root.append(wrap);
@@ -205,7 +205,7 @@ function createSwap(root, ctx) {
       draw();
     }, picked));
     draw();
-    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Tim lain menutup mata! Ini resep yang benar. Ketuk dua kartu untuk menukarnya diam-diam.'), holder, msg);
+    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Tim lain menutup mata dulu! Ini resep yang benar. Ketuk dua kartu untuk menukar tempatnya secara diam-diam.'), holder, msg);
   }
   function hunt(order) {
     const k = kitchen();
@@ -230,7 +230,7 @@ function createSwap(root, ctx) {
       });
     }, 'primary');
     wrap.replaceChildren(
-      el('p', { class: 'prompt' }, 'Buka mata! Tekan Coba untuk melihat akibatnya. Lalu ketuk dua kartu yang tertukar untuk memperbaikinya.'),
+      el('p', { class: 'prompt' }, 'Buka mata! Dua kartu resep sudah ditukar. Tekan Coba untuk melihat akibatnya di dapur, lalu ketuk dua kartu yang tertukar untuk mengembalikannya.'),
       el('div', { class: 'order-layout resep-layout' }, holder, el('div', { class: 'order-side' }, k.node, run)));
   }
   hide();

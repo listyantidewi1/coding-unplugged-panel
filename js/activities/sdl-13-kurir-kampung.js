@@ -330,9 +330,9 @@ function roundaboutView(ctx, { rule, cars = [1, 1, 1, 1], onEnd }) {
 }
 
 const BOUNDARY = {
-  A: { q: 'Apa yang terjadi dengan Aturan A?', opts: [['Macet total: setiap mobil menunggu bagian di depannya yang terisi', true], ['Semua mobil keluar dengan lancar'], ['Hanya mobil dari Utara yang tertahan']] },
-  B: { q: 'Aturan B: bisakah bundaran macet?', opts: [['Tidak: selalu ada satu bagian kosong, jadi mobil di belakangnya bisa maju', true], ['Ya, sama seperti Aturan A']] },
-  C: { q: 'Aturan C: bisakah bundaran macet?', opts: [['Ya: kalau semua memeriksa bersamaan, semua melihat kosong lalu masuk bersamaan', true], ['Tidak pernah, karena mobil memeriksa dua bagian']] },
+  A: { q: 'Kamu sudah menjalankan bundaran dengan Aturan A. Apa yang terjadi? Ketuk jawabanmu.', opts: [['Macet total: setiap mobil menunggu bagian di depannya yang terisi', true], ['Semua mobil keluar dengan lancar'], ['Hanya mobil dari Utara yang tertahan']] },
+  B: { q: 'Dengan Aturan B, bisakah bundaran macet? Ketuk jawabanmu.', opts: [['Tidak: selalu ada satu bagian kosong, jadi mobil di belakangnya bisa maju', true], ['Ya, sama seperti Aturan A']] },
+  C: { q: 'Dengan Aturan C, bisakah bundaran macet? Ketuk jawabanmu.', opts: [['Ya: kalau semua memeriksa bersamaan, semua melihat kosong lalu masuk bersamaan', true], ['Tidak pernah, karena mobil memeriksa dua bagian']] },
 };
 
 export default {
@@ -347,8 +347,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid mencari rute tercepat di peta berbobot, mengisi dan memperbarui papan petunjuk seperti router, serta menguji aturan masuk bundaran untuk mencegah kebuntuan.',
   extraModes: [
-    { id: 'papan', icon: '🪧', label: 'Papan Petunjuk', desc: 'Isi papan, kirim paket dari kampung mana pun, lalu tekan "Banjir!"', create: createSigns },
-    { id: 'bundaran', icon: '🚗', label: 'Bundaran', desc: 'Uji aturan masuk A, B, C, atau susun aturanmu sendiri', create: createRoundabout },
+    { id: 'papan', icon: '🪧', label: 'Papan Petunjuk', desc: 'Isi papan petunjuk setiap kampung, kirim paket dari kampung mana pun, lalu buat banjir dan lihat apakah paket tetap sampai', create: createSigns },
+    { id: 'bundaran', icon: '🚗', label: 'Bundaran', desc: 'Uji aturan masuk bundaran A, B, atau C, atau susun aturanmu sendiri, lalu lihat apakah mobil bisa macet', create: createRoundabout },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kurir' });
@@ -362,20 +362,20 @@ export default {
       const r = ctx.round;
       let solved = false;
       const next = () => { if (!solved) { solved = true; if (ctx.solved()) setTimeout(render, 2600); } };
-      if (r === 0) routeRound(wrap, ctx, { from: 'A', prompt: 'Jalan dari Asri yang paling pendek ke Cempaka (3 menit). Apakah itu pasti paling cepat? Ketuk kampung satu per satu dari Asri sampai Harapan lewat jalur tercepat.', done: next });
-      else if (r === 1) live = signRound(wrap, ctx, { signs: {}, prompt: 'Isi papan petunjuk setiap kampung: "Paket ke Harapan, oper ke …". Mulai dari kampung yang dekat Harapan.', done: next });
+      if (r === 0) routeRound(wrap, ctx, { from: 'A', prompt: 'Paket dari Asri harus sampai ke Harapan secepat mungkin. Angka di setiap jalan adalah waktu tempuhnya dalam menit. Jalan terpendek dari Asri adalah ke Cempaka (3 menit), tetapi itu belum tentu jalur tercepat ke Harapan. Ketuk kampung satu per satu, mulai dari Asri sampai Harapan, lewat jalur yang total waktunya paling sedikit.', done: next });
+      else if (r === 1) live = signRound(wrap, ctx, { signs: {}, prompt: 'Setiap kampung punya papan petunjuk: "Paket ke Harapan, oper ke …". Kurir hanya membaca papan di kampungnya. Isi papan setiap kampung dengan kampung tetangga yang membawa paket paling cepat ke Harapan. Mulailah dari kampung yang dekat dengan Harapan.', done: next });
       else if (r === 2) {
         const sub = el('div', { class: 'kurir-sub' });
         const map = villageMap(ctx, { signs: KEY, editable: false });
         sub.append(map.node);
         choice(wrap, {
-          prompt: 'Paket dari Cempaka berangkat. Setiap kurir hanya membaca papan di kampungnya. Lewat mana paketnya?', subject: sub, ctx, onRight: next, columns: 2,
+          prompt: 'Paket dari Cempaka berangkat. Setiap kurir hanya membaca papan di kampungnya, lalu mengoper paket ke kampung yang tertulis. Ikuti papannya satu per satu. Lewat kampung mana saja paketnya? Ketuk jawabanmu.', subject: sub, ctx, onRight: next, columns: 2,
           options: [['Cempaka → Durian → Flamboyan → Harapan, 12 menit', true], ['Cempaka → Embung → Flamboyan → Harapan, 13 menit'], ['Cempaka → Embung → Gading → Harapan, 14 menit'], ['Cempaka → Asri → Bambu → Durian → Flamboyan → Harapan']].map(([label, correct]) => ({ label, correct })),
         });
-      } else if (r === 3) live = signRound(wrap, ctx, { signs: { ...KEY }, cut: new Set(['DF']), prompt: 'Banjir! Jalan Durian–Flamboyan putus. Perbarui papan yang perlu diganti, lalu kirim paket.', done: next });
+      } else if (r === 3) live = signRound(wrap, ctx, { signs: { ...KEY }, cut: new Set(['DF']), prompt: 'Banjir! Jalan antara Durian dan Flamboyan putus. Beberapa papan sekarang menunjuk ke jalan yang tidak bisa dilewati. Perbarui papan yang perlu diganti, lalu kirim paket untuk mengujinya.', done: next });
       else if (r === 4) {
         choice(wrap, {
-          prompt: 'Setelah banjir, Durian menulis "oper ke Bambu", padahal papan Bambu masih "oper ke Durian". Apa yang terjadi pada paket dari Durian?', ctx, onRight: next, columns: 1,
+          prompt: 'Setelah banjir, papan Durian ditulis "oper ke Bambu", padahal papan Bambu masih "oper ke Durian". Ikuti kedua papan itu. Apa yang terjadi pada paket dari Durian? Ketuk jawabanmu.', ctx, onRight: next, columns: 1,
           options: [['Paket bolak-balik antara Durian dan Bambu terus dan tidak pernah sampai', true], ['Paket sampai, hanya sedikit lebih lambat'], ['Paket langsung kembali ke Durian dan berhenti']].map(([label, correct]) => ({ label, correct })),
         });
       } else if (r <= 7) {
@@ -391,17 +391,17 @@ export default {
           },
         });
         box.append(live.node);
-        wrap.append(el('p', { class: 'prompt' }, `Bundaran Harapan · Aturan ${id}. Keempat mobil datang bersamaan. Jalankan giliran demi giliran.`), box, q);
+        wrap.append(el('p', { class: 'prompt' }, `Bundaran Harapan dengan Aturan ${id}. Keempat mobil datang dari empat arah bersamaan. Baca aturannya, lalu tekan Giliran! berkali-kali untuk menjalankan bundaran giliran demi giliran dan amati apa yang terjadi.`), box, q);
       } else if (r === 8) {
         choice(wrap, {
-          prompt: 'Mana yang termasuk kebuntuan (semua saling menunggu)?', ctx, onRight: next, columns: 1,
+          prompt: 'Kebuntuan terjadi jika semua saling menunggu sehingga tidak ada yang bisa bergerak. Mana yang termasuk kebuntuan? Ketuk jawabanmu.', ctx, onRight: next, columns: 1,
           options: [['Kakak memegang pensil dan menunggu penghapus dari adik; adik memegang penghapus dan menunggu pensil dari kakak', true], ['Antre membeli bakso dan dilayani satu per satu'], ['Dua kurir lewat jalan yang berbeda dan sampai bersamaan']].map(([label, correct]) => ({ label, correct })),
         });
       } else {
         // Only roads on the fastest routes, so some sign really has to change.
         const k = ctx.rand.pick(['AB', 'BD', 'CD', 'EF', 'FH', 'GH']);
         const road = [k[0], k[1]];
-        live = signRound(wrap, ctx, { signs: { ...KEY }, cut: new Set([k]), prompt: `Banjir di jalan ${PLACES[road[0]].n}–${PLACES[road[1]].n}! Perbarui papan yang perlu diganti.`, done: next });
+        live = signRound(wrap, ctx, { signs: { ...KEY }, cut: new Set([k]), prompt: `Banjir! Jalan antara ${PLACES[road[0]].n} dan ${PLACES[road[1]].n} putus. Perbarui papan petunjuk yang perlu diganti supaya paket tetap sampai ke Harapan, lalu kirim paket untuk mengujinya.`, done: next });
       }
     }
     render();

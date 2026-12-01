@@ -98,7 +98,7 @@ function round(wrap, ctx, p, next) {
     const s = p.s ?? 'peluit';
     wrap.append(ruleTable(ROBI_RULES));
     choice(wrap, {
-      prompt: p.q === 'peluit' ? 'Peluit tidak ada di aturan Robi. Apa yang dilakukan Robi?' : 'Dengarkan bunyinya. Apa yang dilakukan Robi?',
+      prompt: p.q === 'peluit' ? 'Dengarkan bunyinya. Bunyi peluit tidak ada di aturan Robi. Jadi, apa yang dilakukan Robi? Ketuk jawabanmu.' : 'Dengarkan bunyinya, lalu lihat aturan Robi di atas. Apa yang dilakukan Robi? Ketuk jawabanmu.',
       subject: listen(ctx, s),
       ctx, onRight: next, columns: p.q === 'peluit' ? 4 : 3,
       options: moveOptions(p.q === 'peluit' ? ['duduk', 'lompat', 'putar', 'diam'] : ['duduk', 'lompat', 'putar'], ROBI_RULES[s] ?? 'diam'),
@@ -111,7 +111,7 @@ function round(wrap, ctx, p, next) {
     const again = button('▶ Lihat lagi', () => r.move(ROBI_RULES[s]), 'small');
     wrap.append(ruleTable(ROBI_RULES));
     choice(wrap, {
-      prompt: 'Robi bergerak! Bunyi apa yang tadi terdengar?',
+      prompt: 'Lihat gerakan Robi, lalu cocokkan dengan aturan di atas. Bunyi apa yang tadi membuat Robi bergerak seperti itu? Ketuk jawabanmu.',
       subject: el('div', { class: 'kbl-stage' }, r.node, again),
       ctx, onRight: () => { SOUNDS[s].play(ctx.sound); next(); }, columns: 4,
       options: ['bel', 'tepuk', 'kentongan', 'peluit'].map((k) => ({ icon: SOUNDS[k].icon(), label: SOUNDS[k].short, correct: k === s })),
@@ -124,7 +124,7 @@ function round(wrap, ctx, p, next) {
   const s = ctx.rand.pick(Object.keys(rules));
   wrap.append(el('p', { class: 'kbl-sub' }, 'Ini aturan buatan teman. Aturannya berbeda!'), ruleTable(rules));
   choice(wrap, {
-    prompt: 'Dengarkan bunyinya. Apa yang dilakukan robot teman?',
+    prompt: 'Dengarkan bunyinya, lalu baca aturan robot teman di atas. Apa yang dilakukan robot teman? Ketuk jawabanmu.',
     subject: listen(ctx, s),
     ctx, onRight: next, columns: 4,
     options: moveOptions(['duduk', 'lompat', 'putar', 'lambai'], rules[s]),
@@ -143,8 +143,8 @@ export default {
   maxPlayers: 4,
   goal: 'Anak menjalankan aturan "kalau terdengar bunyi ini, maka bergerak begitu", tahu bahwa robot diam bila tidak ada aturan untuk bunyi itu, dan membuat aturannya sendiri.',
   extraModes: [
-    { id: 'aturan', icon: '🤖', label: 'Aturan Robi', desc: 'Susun aturan, ketuk bunyi, dan kelas bergerak bersama Robi', create: createRules },
-    { id: 'tebak', icon: '🙈', label: 'Tebak Aturan', desc: 'Satu anak menyusun aturan rahasia, teman menebak dari gerakan Robi', create: createGuess },
+    { id: 'aturan', icon: '🤖', label: 'Aturan Robi', desc: 'Susun aturan bunyi dan gerak, lalu ketuk bunyinya. Seluruh kelas bergerak bersama Robi', create: createRules },
+    { id: 'tebak', icon: '🙈', label: 'Tebak Aturan', desc: 'Satu anak menyusun aturan rahasia, lalu teman menebak aturannya dari gerakan Robi', create: createGuess },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kalau-bel' });
@@ -217,7 +217,7 @@ function createRules(root, ctx) {
   const board = ruleBoard(ctx);
   board.set(ROBI_RULES);
   wrap.append(
-    el('p', { class: 'prompt' }, 'Seret kartu gerak ke samping bunyi. Ketuk bunyinya, lalu bergerak bersama Robi!'),
+    el('p', { class: 'prompt' }, 'Buat aturan untuk Robi: seret kartu gerak ke samping setiap bunyi. Lalu ketuk sebuah bunyi, dan bergeraklah bersama Robi!'),
     board.node,
     el('div', { class: 'row' },
       button('Aturan Robi', () => { board.clear(); board.set(ROBI_RULES); }, 'small'),
@@ -235,7 +235,7 @@ function createGuess(root, ctx) {
   function start() {
     wrap.replaceChildren();
     const maker = turn % 2, guesser = 1 - maker;
-    const head = el('p', { class: 'prompt' }, `Tim ${maker + 1}: susun aturan rahasia. Tim ${guesser + 1} jangan melihat!`);
+    const head = el('p', { class: 'prompt' }, `Tim ${maker + 1}: susun aturan rahasia untuk Robi dengan menyeret kartu gerak ke samping bunyi. Tim ${guesser + 1} jangan melihat dulu!`);
     const board = ruleBoard(ctx);
     const ready = button('🙈 Tutup kartu', () => {
       if (!Object.keys(board.rules).length) { shake(board.node); return; }

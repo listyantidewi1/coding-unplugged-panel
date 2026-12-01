@@ -120,9 +120,9 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menjalankan tarian yang memakai gerakan bernama, menghitung kartu yang dihemat, mengubah arti sebuah gerakan, dan membuat gerakan bernamanya sendiri.',
   extraModes: [
-    { id: 'studio', icon: '💃', label: 'Studio Tari', desc: 'Buat gerakan bernama, susun tarian, dan menari bersama', create: (r, c) => createStudio(r, c, 'studio') },
-    { id: 'tim', icon: '🤝', label: 'Gerakan Tim', desc: 'Tim A membuat gerakan bernama, tim B menyusun tarian', create: (r, c) => createStudio(r, c, 'tim') },
-    { id: 'ringkas', icon: '✂️', label: 'Ringkas Tarian', desc: 'Ringkas tarian panjang dengan gerakan bernama', create: createSummary },
+    { id: 'studio', icon: '💃', label: 'Studio Tari', desc: 'Buat gerakan bernama dari beberapa kartu gerak, susun tarian dengan gerakan itu, lalu menari bersama', create: (r, c) => createStudio(r, c, 'studio') },
+    { id: 'tim', icon: '🤝', label: 'Gerakan Tim', desc: 'Satu tim membuat gerakan bernama, lalu tim lain menyusun tarian dengan gerakan itu', create: (r, c) => createStudio(r, c, 'tim') },
+    { id: 'ringkas', icon: '✂️', label: 'Ringkas Tarian', desc: 'Ringkas tarian panjang yang ditulis satu per satu dengan memakai gerakan bernama', create: createSummary },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act gerak-bernama' });
@@ -261,18 +261,18 @@ function createStudio(root, ctx, mode) {
   const next = el('div', { class: 'row' });
   function drawHead() {
     const a = turn % 2 + 1, b = 3 - a;
-    if (!team) { head.textContent = 'Buat gerakan bernama, susun tarian, lalu menari bersama!'; next.replaceChildren(); return; }
+    if (!team) { head.textContent = 'Buat gerakan bernama: beri nama, pilih ikon, lalu ketuk 2 sampai 4 kartu gerak. Setelah itu, susun tarian dengan gerakan bernamamu dan menari bersama!'; next.replaceChildren(); return; }
     if (phase === 'buat') {
-      head.textContent = `Tim ${a}: beri nama, pilih ikon, lalu ketuk 2–4 kartu gerak untuk gerakan bernama.`;
+      head.textContent = `Tim ${a}: buat gerakan bernama. Beri nama, pilih ikon, lalu ketuk 2 sampai 4 kartu gerak untuk isinya.`;
       next.replaceChildren(button(`Selesai, giliran Tim ${b} ▶`, () => {
         if (!named.some((n) => n.body.length >= 2)) { shake(boxRow); return; }
         phase = 'susun'; drawAll();
       }, 'primary'));
     } else if (phase === 'susun') {
-      head.textContent = `Tim ${b}: susun tarian dengan gerakan bernama milik Tim ${a}.`;
+      head.textContent = `Tim ${b}: susun tarian dengan memakai gerakan bernama buatan Tim ${a}. Ketuk gerakan untuk menaruhnya di papan tarian.`;
       next.replaceChildren(button('Siap menari ▶', () => { if (!dance.length) { shake(board); return; } phase = 'tari'; drawAll(); }, 'primary'));
     } else {
-      head.textContent = 'Kedua tim menari bersama!';
+      head.textContent = 'Tariannya sudah jadi. Tekan Menari, lalu kedua tim menari bersama mengikuti tokoh!';
       next.replaceChildren(button('🔁 Tukar peran', () => { turn++; reset(); }, 'primary'));
     }
   }
@@ -338,7 +338,7 @@ function createSummary(root, ctx) {
       }
     }, 'primary');
     draw();
-    wrap.replaceChildren(el('p', { class: 'prompt' }, `${L.title} ditulis satu per satu (${L.moves.length} kartu). Ringkas dengan gerakan bernama!`),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, `${L.title} ditulis satu per satu, panjangnya ${L.moves.length} kartu. Cari bagian yang muncul berulang, jadikan gerakan bernama, lalu tulis ulang tariannya supaya lebih pendek.`),
       el('div', { class: 'gn-tarian panjang' }, L.moves.map((m) => el('span', { class: 'gn-mini', title: MOVES[m].label }, MOVES[m].icon))),
       boxRow, pick, board, palette, el('div', { class: 'row' }, check, button('Tarian lain ▶', () => { idx++; show(); }, 'small')), info);
   }

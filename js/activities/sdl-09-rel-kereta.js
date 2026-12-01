@@ -141,7 +141,7 @@ function playRound(wrap, ctx, input, next, { prompt, label, net = NETWORK } = {}
   }, 'primary');
   focus();
   wrap.append(
-    el('p', { class: 'prompt' }, prompt || 'Ketuk pos yang harus MENUKAR gerbong di baris yang menyala, lalu Jalankan.'),
+    el('p', { class: 'prompt' }, prompt || 'Gerbong masuk dari atas dan harus keluar urut dari kecil ke besar. Di setiap pos, nomor yang lebih kecil harus pindah ke rel kiri. Ketuk pos yang harus MENUKAR gerbong di baris yang menyala, lalu tekan Jalankan baris.'),
     y.node, el('div', { class: 'row' }, go, counter), msg);
 }
 
@@ -179,8 +179,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menjalankan gerbong melalui pos wesel, melihat bahwa semua urutan keluar terurut, mencoba rel yang rusak, dan merancang rel 3 jalur.',
   extraModes: [
-    { id: 'jelajah', icon: '🛤️', label: 'Peta Rel', desc: 'Susun gerbong atau Acak, pilih muatan angka, huruf, atau kota, tekan Jalan; coba juga Hapus pos', create: createExplore },
-    { id: 'rancang', icon: '🛠️', label: 'Rancang Rel', desc: 'Rel 3 atau 4 jalur kosong: pasang pos, lalu uji semua urutan', create: createDesign },
+    { id: 'jelajah', icon: '🛤️', label: 'Peta Rel', desc: 'Susun urutan gerbong sendiri atau tekan Acak, pilih muatan angka, huruf, atau kota, lalu tekan Jalan. Coba juga hapus pos dan lihat akibatnya', create: createExplore },
+    { id: 'rancang', icon: '🛠️', label: 'Rancang Rel', desc: 'Rancang rel 3 atau 4 jalur sendiri: pasang pos, lalu uji apakah semua urutan gerbong keluar urut', create: createDesign },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act rel' });
@@ -192,24 +192,24 @@ export default {
       wrap.replaceChildren();
       const r = ctx.round;
       const next = () => { if (ctx.solved()) setTimeout(render, 2800); };
-      if (r === 0) playRound(wrap, ctx, [6, 4, 3, 2, 1, 5], next, { prompt: 'Kereta pertama: 6 4 3 2 1 5. Ketuk pos yang harus menukar di baris yang menyala, lalu Jalankan.' });
-      else if (r === 1) playRound(wrap, ctx, CITIES, next, { prompt: 'Gerbong tujuan kota: nama yang lebih awal menurut abjad ke rel kiri.' });
+      if (r === 0) playRound(wrap, ctx, [6, 4, 3, 2, 1, 5], next, { prompt: 'Kereta pertama datang dengan urutan 6, 4, 3, 2, 1, 5. Di setiap pos, dua gerbong dibandingkan, dan nomor yang lebih kecil harus pindah ke rel kiri. Ketuk pos yang harus MENUKAR gerbong di baris yang menyala, lalu tekan Jalankan baris.' });
+      else if (r === 1) playRound(wrap, ctx, CITIES, next, { prompt: 'Sekarang gerbong membawa nama kota. Di setiap pos, nama yang lebih awal menurut abjad harus pindah ke rel kiri. Ketuk pos yang harus MENUKAR di baris yang menyala, lalu tekan Jalankan baris.' });
       else if (r === 2) {
         const y = yard(6, BROKEN);
         const ask = el('div');
         stop = animate(y, BROKEN, [2, 1, 3, 4, 5, 6], (out) => {
           choice(ask, {
-            prompt: `Pos 1–2 di baris 4 hilang. Keluar: ${out.join(' ')}. Apakah rel ini masih bisa dipercaya?`, ctx, onRight: next, columns: 1,
+            prompt: `Pada rel ini, pos antara rel 1 dan 2 di baris 4 hilang. Gerbong keluar dengan urutan ${out.join(' ')}. Apakah rel ini masih bisa dipercaya untuk mengurutkan? Ketuk jawabanmu.`, ctx, onRight: next, columns: 1,
             options: [
               { label: 'Tidak. Satu urutan yang gagal sudah membuktikan rancangannya salah.', correct: true },
               { label: 'Ya. Hampir semua gerbong sudah urut.' },
             ],
           });
         }, 900);
-        wrap.append(el('p', { class: 'prompt' }, 'Rel yang rusak: perhatikan gerbong 2, 1, 3, 4, 5, 6.'), y.node, ask);
+        wrap.append(el('p', { class: 'prompt' }, 'Ini rel yang rusak. Perhatikan gerbong 2, 1, 3, 4, 5, 6 bergerak melewatinya, lalu lihat urutan keluarnya.'), y.node, ask);
       } else if (r === 3) {
         choice(wrap, {
-          prompt: 'Rel ini punya 12 pos, tetapi gerbong hanya melewati 5 baris. Mengapa lebih cepat daripada satu petugas yang membandingkan satu per satu?', ctx, onRight: next, columns: 1,
+          prompt: 'Rel ini punya 12 pos, tetapi gerbong hanya melewati 5 baris. Mengapa cara ini lebih cepat daripada satu petugas yang membandingkan gerbong satu per satu? Ketuk jawabanmu.', ctx, onRight: next, columns: 1,
           options: ctx.rand.shuffle([
             { label: 'Pos dalam satu baris menghubungkan rel yang berbeda, jadi bekerja bersamaan', correct: true },
             { label: 'Gerbongnya lebih cepat daripada petugas' },
@@ -277,7 +277,7 @@ function createExplore(root, ctx) {
         });
       }, 'primary'),
       button(removing ? '✅ Selesai hapus' : '✂️ Hapus pos', () => { removing = !removing; draw(); }, removing ? 'small on' : 'small'));
-    wrap.replaceChildren(el('p', { class: 'prompt' }, removing ? 'Ketuk pos untuk menghapus atau memasangnya lagi.' : 'Ketuk dua gerbong di atas untuk menukar urutan masuk.'), y.node, bar, msg);
+    wrap.replaceChildren(el('p', { class: 'prompt' }, removing ? 'Ketuk pos untuk menghapusnya atau memasangnya lagi, lalu tekan Jalan untuk melihat apakah gerbong tetap keluar urut.' : 'Ketuk dua gerbong di atas untuk menukar urutan masuknya, lalu tekan Jalan untuk melihat gerbong melewati rel.'), y.node, bar, msg);
   }
   draw();
   return { destroy() { stop?.(); } };
@@ -321,7 +321,7 @@ function createDesign(root, ctx) {
     const out = results ? el('div', { class: 'perm-chips' }, results.map((x) => el('span', { class: `chip-perm ${x.ok ? 'ok' : 'bad'}` }, x.p.join('-')))) : null;
     const note = results ? el('p', { class: results.every((x) => x.ok) ? 'reveal' : 'reveal bad' },
       results.every((x) => x.ok) ? `Berhasil untuk semua ${results.length} urutan dengan ${posts.length} pos!` : `${results.filter((x) => !x.ok).length} urutan gagal.`) : null;
-    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Ketuk dua kotak "+" di bawah untuk memasang pos baru di antara dua rel.'), y.node, bar, out, note);
+    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Ketuk dua kotak "+" di bawah untuk memasang pos baru di antara dua rel. Setelah itu, tekan Uji semua urutan untuk memeriksa rancanganmu.'), y.node, bar, out, note);
   }
   draw();
 }

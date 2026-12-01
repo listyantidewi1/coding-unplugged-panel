@@ -37,7 +37,7 @@ function book(n, { open = true, cls = '' } = {}) {
 
 // Cara A, guided: the book in hand meets each book on the table; tap
 // "Tukar" when the table book is smaller, "Tidak" otherwise.
-function caraA(wrap, ctx, data, next, prompt = 'Cara A: cari yang terkecil. Buku di tangan bertemu buku di meja.') {
+function caraA(wrap, ctx, data, next, prompt = 'Cara A, cari yang terkecil: kamu memegang satu buku, lalu membandingkannya dengan buku di meja satu per satu. Jika buku di meja lebih kecil, tekan Tukar. Jika tidak, tekan Tidak tukar. Buku terkecil masuk ke rak, lalu ulangi.') {
   let table = data.slice();
   let shelf = [];
   let hand = table.shift();
@@ -111,7 +111,7 @@ function caraA(wrap, ctx, data, next, prompt = 'Cara A: cari yang terkecil. Buku
 
 // Cara B, guided: the next book walks left along the shelf; "Geser" while
 // the shelf book is bigger, "Sisipkan" when it is not (or at the start).
-function caraB(wrap, ctx, data, next, prompt = 'Cara B: sisipkan satu per satu. Bandingkan dengan buku di rak, dari kanan.') {
+function caraB(wrap, ctx, data, next, prompt = 'Cara B, sisipkan satu per satu: ambil buku sesuai urutan datang, lalu bandingkan dengan buku di rak mulai dari kanan. Jika buku di rak lebih besar, tekan Geser. Jika tidak, tekan Sisipkan di sini.') {
   const queue = data.slice();
   const shelf = [queue.shift()];
   let cur = queue.shift();
@@ -180,7 +180,7 @@ function caraB(wrap, ctx, data, next, prompt = 'Cara B: sisipkan satu per satu. 
 
 // Free sorting: books are closed; tap two to peek and compare, drag books
 // onto the shelf. Solved when the shelf is full and in order.
-function freeSort(wrap, ctx, data, next, prompt = 'Susun buku di rak dari nomor terkecil. Ketuk dua buku untuk membandingkan, lalu seret ke rak.') {
+function freeSort(wrap, ctx, data, next, prompt = 'Susun buku di rak dari nomor terkecil di kiri. Buku tertutup, jadi ketuk dua buku untuk membuka dan membandingkannya, lalu seret buku ke tempatnya di rak.') {
   let peek = [];
   let count = 0;
   let done = false;
@@ -255,8 +255,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid mengurutkan buku dengan dua cara (cari yang terkecil dan sisipkan satu per satu), menghitung perbandingan, dan memilih cara yang cocok untuk rak yang hampir rapi.',
   extraModes: [
-    { id: 'bebas', icon: '📖', label: 'Rak Bebas', desc: 'Buku tertutup, bandingkan dua sekaligus lalu seret ke rak; pilih urutan datang, hampir rapi, atau terbalik', create: createFree },
-    { id: 'duel', icon: '⚖️', label: 'Cara A lawan Cara B', desc: 'Dua tim merapikan rak yang sama, satu dengan Cara A dan satu dengan Cara B; bandingkan jumlah perbandingannya', create: createDuel },
+    { id: 'bebas', icon: '📖', label: 'Rak Bebas', desc: 'Rapikan rak dengan caramu sendiri: buku tertutup, bandingkan dua sekaligus lalu seret ke rak. Pilih urutan datang, hampir rapi, atau terbalik', create: createFree },
+    { id: 'duel', icon: '⚖️', label: 'Cara A lawan Cara B', desc: 'Dua tim merapikan rak yang sama, satu dengan Cara A dan satu dengan Cara B, lalu membandingkan banyak perbandingannya', create: createDuel },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act rak' });
@@ -269,18 +269,18 @@ export default {
       else if (r === 1) caraB(wrap, ctx, ARRIVE, next);
       else if (r === 2) {
         choice(wrap, {
-          prompt: 'Rak hampir rapi: 372 398 428 595 520 641 745 912. Berapa perbandingan dengan Cara B?', ctx, onRight: next, columns: 4,
+          prompt: 'Besoknya petugas menemukan rak yang hampir rapi: 372, 398, 428, 595, 520, 641, 745, 912. Hanya 595 dan 520 yang tertukar. Kalau dirapikan dengan Cara B, berapa perbandingan yang dibutuhkan? Ketuk jawabanmu.', ctx, onRight: next, columns: 4,
           options: [8, 14, 21, 28].map((x) => ({ label: String(x), correct: x === countB(ALMOST) })),
         });
       } else if (r === 3) {
         choice(wrap, {
-          prompt: `Rak hampir rapi: Cara A tetap ${countA(ALMOST)} perbandingan, Cara B hanya ${countB(ALMOST)}. Cara mana yang lebih cocok untuk rak yang hampir rapi?`, ctx, onRight: next, columns: 2,
+          prompt: `Untuk rak yang hampir rapi, Cara A tetap butuh ${countA(ALMOST)} perbandingan, sedangkan Cara B hanya ${countB(ALMOST)}. Cara mana yang lebih cocok untuk merapikan rak yang hampir rapi? Ketuk jawabanmu.`, ctx, onRight: next, columns: 2,
           options: [{ label: 'Cara A: cari yang terkecil' }, { label: 'Cara B: sisipkan satu per satu', correct: true }],
         });
       } else {
         const nums = ctx.rand.shuffle(Array.from({ length: 90 }, (_, i) => 100 + i * 10)).slice(0, 6);
-        if (r % 2) caraB(wrap, ctx, nums, next, 'Cara B dengan buku lain.');
-        else caraA(wrap, ctx, nums, next, 'Cara A dengan buku lain.');
+        if (r % 2) caraB(wrap, ctx, nums, next, 'Sekarang rapikan buku lain dengan Cara B: ambil buku satu per satu, bandingkan dengan buku di rak dari kanan, tekan Geser jika buku rak lebih besar, atau Sisipkan di sini jika tidak.');
+        else caraA(wrap, ctx, nums, next, 'Sekarang rapikan buku lain dengan Cara A: bandingkan buku di tangan dengan buku di meja satu per satu, tekan Tukar jika buku di meja lebih kecil, lalu taruh yang terkecil di rak.');
       }
     }
     render();

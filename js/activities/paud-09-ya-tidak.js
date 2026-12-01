@@ -52,7 +52,7 @@ function writeRound(wrap, ctx, thing, next) {
   }, 'primary');
   check.disabled = true;
   wrap.append(
-    el('p', { class: 'prompt' }, `Tulis kode untuk ${thing.label}. Ketuk kotak: ${YA} ya, ${TIDAK} tidak.`),
+    el('p', { class: 'prompt' }, `Tulis kode untuk ${thing.label}. Jawab setiap pertanyaan di atas kotak. Ketuk kotak sekali untuk ${YA} ya, ketuk lagi untuk ${TIDAK} tidak. Lalu tekan Periksa.`),
     el('div', { class: 'code-layout' },
       el('div', { class: 'thing' }, el('span', { class: 'thing-icon' }, thing.icon), el('span', null, thing.label)),
       el('div', { class: 'code-grid' }, header(), el('div', { class: 'code-row' }, cells))),
@@ -62,7 +62,7 @@ function writeRound(wrap, ctx, thing, next) {
 function readRound(wrap, ctx, code, optionLabels, next) {
   const answer = THINGS.find((t) => t.code.join() === code.join());
   choice(wrap, {
-    prompt: 'Tebak bendanya! Benda mana yang cocok dengan kode ini?',
+    prompt: `Tebak bendanya! Baca kodenya: ${YA} berarti ya, ${TIDAK} berarti tidak. Benda mana yang cocok dengan kode ini? Ketuk benda itu.`,
     subject: el('div', { class: 'code-grid' }, header(), el('div', { class: 'code-row' }, code.map((b) => el('span', { class: 'code-cell' }, b ? YA : TIDAK)))),
     ctx, onRight: next, columns: 3,
     options: ctx.rand.shuffle(optionLabels.map((l) => byLabel(l)).map((t) => ({ icon: t.icon, label: t.label, correct: t === answer }))),
@@ -80,7 +80,7 @@ export default {
   rounds: 6,
   maxPlayers: 4,
   goal: 'Anak menuliskan benda sebagai kode tiga tanda (☀️ ya, 🌙 tidak) dan menebak benda dari kodenya.',
-  extraModes: [{ id: 'rahasia', icon: '🤫', label: 'Benda Rahasia', desc: 'Satu tim memilih diam-diam, tim lain menebak dari kode', create: createSecret }],
+  extraModes: [{ id: 'rahasia', icon: '🤫', label: 'Benda Rahasia', desc: 'Satu tim memilih benda secara diam-diam, lalu tim lain menebak bendanya hanya dari kode', create: createSecret }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act yatidak' });
     root.append(wrap);
@@ -107,7 +107,7 @@ function createSecret(root, ctx) {
   root.append(wrap);
   function pickScreen() {
     wrap.replaceChildren(
-      el('p', { class: 'prompt' }, 'Tim lain menutup mata! Pilih satu benda rahasia.'),
+      el('p', { class: 'prompt' }, 'Tim lain menutup mata dulu! Pilih satu benda rahasia. Layar akan menampilkan kodenya saja.'),
       el('div', { class: 'opts', style: { '--cols': 4 } }, THINGS.map((t) => onTap(el('button', { class: 'opt', type: 'button' },
         el('span', { class: 'opt-icon' }, t.icon), el('span', { class: 'opt-label' }, t.label)), () => guessScreen(t)))));
   }
@@ -115,7 +115,7 @@ function createSecret(root, ctx) {
     wrap.replaceChildren();
     const result = el('p', { class: 'reveal' });
     choice(wrap, {
-      prompt: 'Buka mata! Ini kode benda rahasianya. Benda apa?',
+      prompt: 'Buka mata! Ini kode benda rahasianya. Benda apa yang cocok dengan kode ini? Ketuk jawabanmu.',
       subject: el('div', { class: 'code-grid' }, header(), el('div', { class: 'code-row' }, secret.code.map((b) => el('span', { class: 'code-cell' }, b ? YA : TIDAK)))),
       ctx, columns: 4,
       onRight() {

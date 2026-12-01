@@ -157,25 +157,25 @@ const pic = (key) => miniTiles(patternSet(key, 6));
 
 // Worksheet questions 1–6. After a right answer the robot runs the program.
 const PLAN = [
-  { prog: Q1, prompt: 'Soal 1. Ubin mana saja yang dicat?', pics: ['baris1', 'tegak', 'datar', 'tepi'] },
-  { prog: Q1, prompt: 'Tanpa ULANGI, program ini perlu berapa kartu?', nums: [3, 6, 7, 12], ans: 12 },
-  { prog: Q1, prompt: 'Dengan ULANGI, berapa kartunya? Kartu ULANGI dihitung satu.', nums: [2, 3, 6, 12], ans: 3 },
-  { prog: Q2, prompt: 'Soal 2. Pola apa yang dicat robot?', pics: ['tegak', 'datar', 'catur', 'tepi'] },
-  { prog: Q2, prompt: 'Berapa kali WARNAI dijalankan?', nums: [6, 9, 18, 36], ans: 18 },
-  { prog: Q2, prompt: 'Berapa kartu di program ini?', nums: [4, 6, 10, 18], ans: 6 },
-  { prog: Q2, prompt: 'Tanpa ULANGI, programnya perlu berapa kartu?', nums: [18, 36, 54, 60], ans: 60 },
-  { prog: Q3, prompt: 'Soal 3. Pola apa yang dicat robot?', pics: ['catur', 'tegak', 'datar', 'lebar'] },
-  { prog: Q3, prompt: 'Apa gunanya kartu MAJU sesudah PINDAH BARIS yang pertama?',
+  { prog: Q1, prompt: 'Soal 1. Robot pengecat menjalankan program di atas pada teras ubin. Ubin mana saja yang akan dicat? Ketuk gambar pola yang benar.', pics: ['baris1', 'tegak', 'datar', 'tepi'] },
+  { prog: Q1, prompt: 'Bayangkan program yang sama ditulis tanpa kartu ULANGI, jadi setiap perintah ditulis satu per satu. Berapa kartu yang dibutuhkan? Ketuk jawabanmu.', nums: [3, 6, 7, 12], ans: 12 },
+  { prog: Q1, prompt: 'Sekarang hitung kartu pada program di atas yang memakai ULANGI. Kartu ULANGI dihitung satu kartu. Berapa jumlahnya? Ketuk jawabanmu.', nums: [2, 3, 6, 12], ans: 3 },
+  { prog: Q2, prompt: 'Soal 2. Program ini punya ULANGI di dalam ULANGI. Baca programnya dengan teliti. Pola apa yang dicat robot? Ketuk gambar pola yang benar.', pics: ['tegak', 'datar', 'catur', 'tepi'] },
+  { prog: Q2, prompt: 'Hitung berapa kali perintah WARNAI dijalankan robot dari awal sampai selesai. Ingat, ULANGI di dalam ikut diulang oleh ULANGI di luar. Ketuk jawabanmu.', nums: [6, 9, 18, 36], ans: 18 },
+  { prog: Q2, prompt: 'Hitung kartu yang tertulis di program ini. Setiap kartu ULANGI dihitung satu. Berapa jumlahnya? Ketuk jawabanmu.', nums: [4, 6, 10, 18], ans: 6 },
+  { prog: Q2, prompt: 'Jika program ini ditulis tanpa ULANGI, setiap perintah yang dijalankan harus ditulis satu per satu. Berapa kartu yang dibutuhkan? Ketuk jawabanmu.', nums: [18, 36, 54, 60], ans: 60 },
+  { prog: Q3, prompt: 'Soal 3. Baca program ini dengan teliti, termasuk kartu di antara kedua ULANGI. Pola apa yang dicat robot? Ketuk gambar pola yang benar.', pics: ['catur', 'tegak', 'datar', 'lebar'] },
+  { prog: Q3, prompt: 'Di program ini ada kartu MAJU tepat sesudah PINDAH BARIS yang pertama. Apa gunanya kartu itu? Ketuk jawabanmu.',
     texts: ['menggeser awal baris genap satu ubin ke kanan', 'membuat robot mengecat dua kali', 'membawa robot ke baris berikutnya'] },
-  { target: 'datar', play: Q4A, prompt: 'Soal 4a. Program mana yang membuat pola garis mendatar ini?',
+  { target: 'datar', play: Q4A, prompt: 'Soal 4a. Lihat pola target di atas: garis-garis mendatar. Program mana yang membuat pola ini? Ketuk program yang benar.',
     progs: [Q4A, [L(6, L(6, 'W', 'M'), 'P')], [L(3, L(3, 'W', 'M', 'M'), 'P', 'P')], [L(3, L(6, 'W', 'M'), 'P')]] },
-  { target: 'tepi', play: Q4B, prompt: 'Soal 4b. Program mana yang membuat pola tepi ini tanpa mengecat selasar?',
+  { target: 'tepi', play: Q4B, prompt: 'Soal 4b. Lihat pola target di atas: hanya ubin di tepi kiri dan kanan yang dicat. Program mana yang membuat pola ini tanpa mengecat selasar di luar teras? Ketuk program yang benar.',
     progs: [Q4B, [L(6, 'W', L(6, 'M'), 'W', 'P')], [L(6, 'W', L(4, 'M'), 'W', 'P')], [L(5, 'W', L(5, 'M'), 'W', 'P')]] },
-  { prog: Q3, prompt: 'Soal 5. Papan catur: 63 kartu tanpa ULANGI, 12 kartu dengan ULANGI. Berapa kartu yang dihemat?', nums: [45, 51, 53, 75], ans: 51 },
-  { prog: Q4B, prompt: 'Pola tepi: berapa kartu tanpa ULANGI?', nums: [8, 36, 42, 48], ans: 48 },
-  { prog: Q6, prompt: 'Soal 6. Program Raka mengecat selasar. Di kolom berapa?', nums: [5, 6, 7, 8], ans: 7 },
-  { prog: Q6, prompt: 'Berapa kali robot mengecat selasar?', nums: [1, 3, 6, 18], ans: 6 },
-  { prog: Q6, play: Q2, prompt: 'Bagaimana memperbaiki program Raka?',
+  { prog: Q3, prompt: 'Soal 5. Program papan catur perlu 63 kartu jika ditulis tanpa ULANGI, tetapi hanya 12 kartu dengan ULANGI. Berapa kartu yang dihemat? Ketuk jawabanmu.', nums: [45, 51, 53, 75], ans: 51 },
+  { prog: Q4B, prompt: 'Sekarang program pola tepi. Jika ditulis tanpa ULANGI, berapa kartu yang dibutuhkan? Ketuk jawabanmu.', nums: [8, 36, 42, 48], ans: 48 },
+  { prog: Q6, prompt: 'Soal 6. Program Raka salah: robot ikut mengecat selasar di luar teras. Teras hanya 6 kolom. Di kolom berapa robot mengecat selasar? Ketuk jawabanmu.', nums: [5, 6, 7, 8], ans: 7 },
+  { prog: Q6, prompt: 'Selama program Raka berjalan, berapa kali robot mengecat selasar? Ketuk jawabanmu.', nums: [1, 3, 6, 18], ans: 6 },
+  { prog: Q6, play: Q2, prompt: 'Bagaimana cara memperbaiki program Raka supaya robot tidak mengecat selasar lagi? Ketuk jawabanmu.',
     texts: ['ganti ULANGI 4 di dalam menjadi ULANGI 3', 'ganti ULANGI 6 di luar menjadi ULANGI 5', 'hapus satu MAJU'] },
 ];
 
@@ -204,9 +204,9 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menjalankan dan menulis program dengan ULANGI di dalam ULANGI untuk pola ubin, menghitung perintah yang dijalankan dan kartu yang dihemat, serta memperbaiki program yang mengecat selasar.',
   extraModes: [
-    { id: 'editor', icon: '🤖', label: 'Editor Robot', desc: 'Susun program bersarang dan lihat robot mengecat teras', create: createEditor },
-    { id: 'pola', icon: '🎨', label: 'Pola Tim', desc: 'Satu tim mewarnai pola, tim lain menulis program terpendeknya', create: createTeamPattern },
-    { id: 'target', icon: '🎯', label: 'Pola Target', desc: 'Buat program untuk pola target dengan kartu sesedikit mungkin', create: createTarget },
+    { id: 'editor', icon: '🤖', label: 'Editor Robot', desc: 'Susun program sendiri dengan ULANGI di dalam ULANGI, lalu lihat robot mengecat teras sesuai programmu.', create: createEditor },
+    { id: 'pola', icon: '🎨', label: 'Pola Tim', desc: 'Satu tim membuat pola ubin. Tim lain menulis program terpendek untuk pola itu. Setelah itu peran ditukar.', create: createTeamPattern },
+    { id: 'target', icon: '🎯', label: 'Pola Target', desc: 'Layar menunjukkan sebuah pola target. Buat program yang mengecat pola itu dengan kartu sesedikit mungkin.', create: createTarget },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act ubin-teras' });
@@ -354,7 +354,7 @@ function createEditor(root, ctx) {
     button('Program Raka', () => board.set(Q6), 'small'),
     button('Kosongkan', () => board.clear(), 'small'));
   pickSize(6);
-  wrap.append(el('p', { class: 'prompt' }, 'Susun program bersarang, lalu jalankan robot pengecat ubin.'), el('div', { class: 'row' }, sizes, examples),
+  wrap.append(el('p', { class: 'prompt' }, 'Pilih ukuran teras, lalu susun program dengan mengetuk kartu di bawah. Ketuk ULANGI untuk membuka perulangan, dan tekan Tutup kurung ] untuk menutupnya. Tekan Jalankan untuk melihat robot mengecat. Kamu juga bisa membuka contoh program.'), el('div', { class: 'row' }, sizes, examples),
     el('div', { class: 'ubt-atas' }, holder, el('div', { class: 'ubt-kanan' }, board.node, el('div', { class: 'row' }, run.go, cnt.node))), info);
   return { destroy() { run.stop(); } };
 }
@@ -381,13 +381,13 @@ function createTeamPattern(root, ctx) {
       },
     });
     let fixed = false;
-    const head = el('p', { class: 'prompt' }, `Tim ${a + 1}: ketuk ubin untuk membuat pola. Tim ${b + 1} jangan melihat programnya, cukup polanya.`);
+    const head = el('p', { class: 'prompt' }, `Tim ${a + 1}: ketuk ubin untuk membuat sebuah pola, lalu tekan Pola siap. Tim ${b + 1} akan menulis program untuk pola itu.`);
     const info = el('p', { class: 'ubt-info' });
     const lockBtn = button('Pola siap ✓', () => {
       if (!pattern.size) { shake(view.node); return; }
       fixed = true;
       lockBtn.remove();
-      head.textContent = `Tim ${b + 1}: tulis program terpendek untuk pola ini, lalu jalankan.`;
+      head.textContent = `Tim ${b + 1}: tulis program dengan kartu sesedikit mungkin yang mengecat pola ini, lalu tekan Jalankan untuk mengujinya.`;
       const goal = miniTiles(pattern);
       const cnt = counters();
       const board = editor(ctx);
@@ -444,7 +444,7 @@ function createTarget(root, ctx) {
       },
     });
     wrap.replaceChildren(
-      el('p', { class: 'prompt' }, `Pola target: ${PATTERNS[t.key].label}. Ubin bergaris adalah target. Buat programnya dengan kartu sesedikit mungkin.`),
+      el('p', { class: 'prompt' }, `Pola target: ${PATTERNS[t.key].label}. Ubin bergaris adalah ubin yang harus dicat. Susun program dengan kartu sesedikit mungkin, lalu tekan Jalankan untuk memeriksanya.`),
       el('div', { class: 'ubt-atas' }, view.node, el('div', { class: 'ubt-kanan' }, board.node, cnt.node,
         el('div', { class: 'row' }, run.go, button('Pola berikutnya ⏭', () => { idx++; start(); }, 'small')))), info);
   }
