@@ -10029,3 +10029,5 @@ button.pw45-kotak { cursor: pointer; }
 .ak-butuh { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 10px; padding: 8px 12px; font-size: .92em; }
 .ak-butuh ol { margin: 4px 0 0; padding-left: 1.4em; }
 .ak-butuh li { margin: 1px 0; }
+.ak-butuh summary { cursor: pointer; }
+@container (max-height: 520px) { .ak-butuh { font-size: .8em; padding: 4px 8px; } }
