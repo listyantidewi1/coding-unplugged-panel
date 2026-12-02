@@ -337,12 +337,12 @@ const KEJADIAN13 = {
 };
 
 const HEAD13 = {
-  benang: ['Benang Bentrok', 'Setiap dua ujian dari satu murid tidak boleh satu sesi: hubungkan dengan benang.'],
-  robot: ['Robot Penjadwal', 'Robot memilih sesi bernomor terkecil yang belum dipakai tetangga. Ketuk sesi yang akan dipilih robot.'],
-  warnai: ['Warnai Jadwal', 'Tempel kartu mata pelajaran di papan sesi. Jadwal harus lolos uji protes dengan sesi paling sedikit.'],
-  bukti: ['Bukti Hemat', 'Buktikan bahwa jadwal tidak bisa lebih hemat dari 4 sesi.'],
-  kejadian: ['Kartu Kejadian', 'Data berubah. Tebak arah perubahannya, lalu perbaiki jadwal.'],
-  boss: ['Dua Ruang', 'Hanya ada dua ruang, jadi setiap sesi paling banyak 2 ujian. Ketuk kartu ujian, lalu ketuk sesinya.'],
+  benang: ['Benang Bentrok', 'Sembilan murid harus ikut ujian susulan delapan mata pelajaran. Dua ujian yang diikuti murid yang sama bentrok, jadi tidak boleh di sesi yang sama. Hubungkan setiap pasangan ujian yang bentrok dengan benang. Gambar ini disebut graf bentrok.'],
+  robot: ['Robot Penjadwal', 'Robot penjadwal memakai cara rakus: untuk setiap ujian, pilih sesi bernomor terkecil yang belum dipakai ujian tetangganya di graf bentrok. Ketuk sesi yang akan dipilih robot untuk setiap ujian.'],
+  warnai: ['Warnai Jadwal', 'Setiap sesi ujian seperti satu warna, dan ujian yang terhubung benang tidak boleh berwarna sama. Tempel kartu mata pelajaran di papan sesi. Jadwal harus lolos uji protes, yaitu tidak ada murid yang ujiannya bentrok, dengan sesi sesedikit mungkin.'],
+  bukti: ['Bukti Hemat', 'Bagaimana kita tahu jadwal tidak bisa lebih hemat? Bila ada beberapa ujian yang semuanya saling bentrok, setiap ujian itu butuh sesi sendiri. Temukan bukti bahwa jadwal tidak bisa kurang dari 4 sesi.'],
+  kejadian: ['Kartu Kejadian', 'Data murid berubah, sehingga benang bentrok bertambah atau berkurang. Tebak apakah banyak sesi naik, turun, atau tetap, lalu perbaiki jadwalnya.'],
+  boss: ['Dua Ruang', 'Hanya ada dua ruang ujian, jadi setiap sesi paling banyak berisi 2 ujian. Ujian yang bentrok tetap tidak boleh satu sesi. Ketuk kartu ujian, lalu ketuk sesinya. Susun jadwal dengan sesi sesedikit mungkin.'],
 };
 
 export default {

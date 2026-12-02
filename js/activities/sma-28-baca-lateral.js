@@ -188,16 +188,16 @@ export const CALLS = [['ajak', 'Jangan teruskan tautannya; bagikan kartu ini.', 
 export const CLAIM = 'Fajar memakai kas kelas untuk kampanye.';
 export const words = (t) => t.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 const HEAD28 = {
-  vertikal: ['Baca Vertikal', 'Ketuk enam tanda mencurigakan di halaman artikel, lalu nilai "Tentang kami".'],
-  tab1: ['Buka Tab', 'Buka tab baru dan taruh setiap temuan di timbangan: melemahkan, netral, atau mendukung.'],
-  tab2: ['Buka Tab Lagi', 'Timbang tiga tab berikutnya, lalu cap artikelnya.'],
-  foto: ['Selidiki Foto', 'Temukan tiga petunjuk di foto yang membantah keterangan "Selasa pukul 07.00 di kantin".'],
-  balik: ['Cari Gambar Terbalik', 'Urutkan hasil pencarian dari yang paling lama, lalu tentukan jenis fotonya.'],
-  video: ['Video Terpotong', 'Tandai bagian rekaman lengkap yang dibuang dari klip, lalu cari tab yang sejalan.'],
-  ekosistem: ['Ekosistem Periksa Fakta', 'Seret setiap pihak ke perannya dalam melawan hoaks.'],
-  grup: ['Tahan Sebaran di Grup', 'Pilih balasan yang menahan hoaks di grup kelas.'],
-  akun: ['Akun Penyebar', 'Ketuk tanda bahaya di profil akun penyebar pertama, lalu ambil tindakan.'],
-  bos: ['Kartu Cek Fakta', 'Rakit kartu cek fakta paling banyak 60 kata untuk menghentikan meteran.'],
+  vertikal: ['Baca Vertikal', 'Artikel "TERBONGKAR!" tentang calon ketua OSIS Fajar beredar di grup kelas, dan meteran menunjukkan berapa orang yang sudah menerimanya. Membaca vertikal berarti memeriksa artikel dari atas ke bawah tanpa meninggalkan halamannya. Ketuk enam tanda mencurigakan di halaman artikel, lalu nilai halaman "Tentang kami".'],
+  tab1: ['Buka Tab', 'Membaca lateral berarti meninggalkan artikel dan membuka tab baru untuk memeriksa siapa pembuatnya dan apa kata sumber lain. Buka tab baru, lalu taruh setiap temuan di timbangan: melemahkan, netral, atau mendukung artikel.'],
+  tab2: ['Buka Tab Lagi', 'Periksa tiga tab berikutnya, termasuk pengumuman resmi panitia dan rekap kas kelas. Timbang setiap temuan, lalu beri cap pada artikelnya.'],
+  foto: ['Selidiki Foto', 'Artikel memakai foto Fajar membagikan makanan dengan keterangan "Selasa pukul 07.00 di kantin". Foto sering diambil dari kejadian lain. Temukan tiga petunjuk di foto yang membantah keterangan itu.'],
+  balik: ['Cari Gambar Terbalik', 'Pencarian gambar terbalik menemukan tempat lain foto itu pernah muncul. Unggahan paling lama menunjukkan asal fotonya. Urutkan hasil pencarian dari yang paling lama, lalu tentukan jenis foto tersebut.'],
+  video: ['Video Terpotong', 'Klip pendek bisa menyesatkan bila bagian pentingnya dibuang. Bandingkan klip dengan rekaman lengkap rapat kelas. Tandai bagian yang dibuang, lalu cari tab yang sejalan dengan rekaman lengkap.'],
+  ekosistem: ['Ekosistem Periksa Fakta', 'Melawan hoaks butuh banyak pihak: panitia resmi, pemeriksa fakta, platform, dan kita sendiri. Seret setiap pihak ke perannya.'],
+  grup: ['Tahan Sebaran di Grup', 'Hoaks sudah masuk grup kelas. Balasan yang baik menahan sebaran tanpa mempermalukan pengirim dan menunjukkan sumber yang benar. Pilih balasan yang menahan hoaks di grup.'],
+  akun: ['Akun Penyebar', 'Hoaks pertama kali disebar oleh sebuah akun. Akun palsu punya tanda bahaya, misalnya baru dibuat atau meniru akun resmi. Ketuk tanda bahaya di profil akun itu, lalu ambil tindakan yang tepat.'],
+  bos: ['Kartu Cek Fakta', 'Kartu cek fakta yang singkat dan jelas lebih mudah dibagikan daripada hoaksnya. Rakit kartu cek fakta paling banyak 60 kata, berisi klaim, status, dan buktinya, untuk menghentikan meteran sebaran.'],
 };
 const msg28 = (t) => el('p', { class: 'reveal info' }, t);
 

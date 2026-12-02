@@ -91,16 +91,16 @@ const aliasTracer = (lines, labels, o = {}) => pyTracer(lines, { cls: 'dg-jejak'
 // ---------- Permainan: Sekretariat Lomba ----------
 // The players run the contest office; the Panitia Ceroboh calls missing keys and makes aliases.
 const HEAD37 = {
-  amplop: ['Buka Amplop', 'Buka amplop kunci yang tepat, lalu ketuk kotak nilainya.', 'Ada yang memanggil amplop "Garuda"!'],
-  isi: ['Kunci dan Isi', 'Lengkapi hasil setiap ekspresi dari kartu nilai.', 'Kunci dan isi dicampur aduk!'],
-  peringkat: ['Papan Peringkat', 'Hitung total, lalu urutkan kartu tuple dari yang terbesar.', 'Papan peringkat masih kosong!'],
-  seri: ['Nilai Seri', 'Urutkan tuple terbalik, lalu perbaiki nilai P3K Melati.', 'Tuple ditulis terbalik!'],
-  juara: ['Juara Setiap Pos', 'Ketuk regu yang menjadi terbaik setelah setiap pemeriksaan.', 'Kartu terbaik tertukar!'],
-  frek: ['Hitung Juara Umum', 'Masukkan setiap nama ke amplopnya, atau buat amplop baru.', 'Sepuluh nama datang sekaligus!'],
-  rudi: ['Bug Rudi', 'Temukan galatnya, lalu ganti baris Rudi dengan get.', 'Rudi menghapus pemeriksaan in!'],
-  alias: ['Jebakan Alias', 'Tempelkan label pada list yang tepat, lalu tambahkan regu putri.', 'Satu list diberi dua label!'],
-  salin: ['Pakai .copy()', 'Pisahkan list dengan .copy(), lalu bandingkan dengan bilangan.', 'Lapangan putra kemasukan regu putri!'],
-  bos: ['Lomba Kemah dan Penentu Seri', 'Ambil nilai dari struktur bersarang, lalu jadikan P3K penentu seri.', 'Nilai seri lagi di upacara penutupan!'],
+  amplop: ['Buka Amplop', 'Panitia lomba Pramuka menyimpan nilai empat regu di Python. List adalah deret kotak bernomor mulai dari 0. Dictionary seperti kumpulan amplop: setiap amplop punya kunci, misalnya nama regu, dan berisi nilainya. nilai["Melati"][2] berarti buka amplop Melati, lalu ambil kotak nomor 2. Buka amplop kunci yang tepat, lalu ketuk kotak nilainya.', 'Ada yang memanggil amplop "Garuda"!'],
+  isi: ['Kunci dan Isi', 'Ekspresi Python mengambil data dari list dan dictionary nilai lomba. Ingat, kunci dictionary ditulis dalam tanda petik dan nomor kotak list dimulai dari 0. Lengkapi hasil setiap ekspresi dengan kartu nilai yang tepat.', 'Kunci dan isi dicampur aduk!'],
+  peringkat: ['Papan Peringkat', 'Panitia harus mengumumkan peringkat menurut total nilai keempat mata lomba. Hitung total setiap regu dengan sum, lalu urutkan kartu tuple (nama, total) dari total terbesar.', 'Papan peringkat masih kosong!'],
+  seri: ['Nilai Seri', 'Saat tuple diurutkan, Python membandingkan isi pertamanya dulu. Bila tuple ditulis (total, nama), urutan menurut total. Urutkan tuple yang ditulis terbalik, lalu perbaiki nilai P3K Melati yang salah catat.', 'Tuple ditulis terbalik!'],
+  juara: ['Juara Setiap Pos', 'Program mencari juara setiap mata lomba dengan menyimpan regu terbaik sementara, lalu menggantinya bila menemukan nilai yang lebih tinggi. Ketuk regu yang menjadi terbaik setelah setiap pemeriksaan.', 'Kartu terbaik tertukar!'],
+  frek: ['Hitung Juara Umum', 'Juara umum adalah regu yang paling sering menjadi juara pos. Program menghitungnya dengan dictionary frekuensi: setiap nama punya amplop berisi hitungan. Untuk setiap nama, tambah isi amplopnya, atau buat amplop baru bila belum ada.', 'Sepuluh nama datang sekaligus!'],
+  rudi: ['Bug Rudi', 'Rudi menghapus pemeriksaan apakah amplop sudah ada, sehingga program berhenti dengan KeyError saat bertemu nama baru. Temukan galatnya, lalu ganti baris Rudi dengan get, yang memberi nilai awal 0 bila kuncinya belum ada.', 'Rudi menghapus pemeriksaan in!'],
+  alias: ['Jebakan Alias', 'Di Python, menulis semua_regu = regu_putra tidak membuat salinan. Kedua nama menjadi label untuk list yang sama, sehingga mengubah satu ikut mengubah yang lain. Ini disebut alias. Tempelkan label pada list yang tepat, lalu tambahkan regu putri dan lihat akibatnya.', 'Satu list diberi dua label!'],
+  salin: ['Pakai .copy()', 'Supaya list benar-benar terpisah, buat salinannya dengan .copy(). Pisahkan list regu putra dan putri dengan .copy(), lalu bandingkan dengan bilangan, yang tidak mengalami masalah alias.', 'Lapangan putra kemasukan regu putri!'],
+  bos: ['Lomba Kemah dan Penentu Seri', 'Lomba kemah memakai data bersarang: dictionary yang berisi list dan dictionary lain. Ambil nilai dari struktur bersarang ini, lalu jadikan nilai P3K penentu bila total dua regu seri.', 'Nilai seri lagi di upacara penutupan!'],
 };
 const msg37 = (t) => el('p', { class: 'reveal info' }, t);
 export const AMPLOP_Q = [['nilai["Melati"][2]', 'Melati-2'], ['mata_lomba[2]', 'ml-2'], ['nilai["Rajawali"][-1]', 'Rajawali-3'], ['mata_lomba.index("P3K")', 'ml-3'], ['max(nilai["Anggrek"])', 'Anggrek-3'], ['nilai["Garuda"]', 'KeyError']];

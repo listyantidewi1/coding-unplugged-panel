@@ -13,6 +13,7 @@ import { el, button, onTap, newSeed } from './core/util.js';
 import { runSession, PLAYER_COLORS } from './core/session.js';
 import { sound } from './core/sound.js';
 import { PENGANTAR, KATEGORI, PENGAYAAN } from './activities/meta.js';
+import { KONTEKS } from './activities/konteks.js';
 
 // Book categories; the third label is shown only once an activity uses it.
 const KATS = [
@@ -175,13 +176,24 @@ function renderPlay(a, { mode, players, extra, start: first = 0 }) {
   const storyBtn = PENGANTAR[a.id] ? button('📖', () => showStory(a), 'icon') : null;
   storyBtn?.setAttribute('aria-label', 'Baca pengantar');
   app.append(toolbar(a.title, back, storyBtn));
-  // Free-play modes open with a short "how to use" line, so the screen explains itself.
-  if (extra?.desc) {
-    const tip = el('p', { class: 'cara-main' }, el('span', null, `${extra.icon || 'ℹ️'} ${extra.label}: ${extra.desc}`));
-    const hide = button('✕', () => tip.remove(), 'icon kecil');
-    hide.setAttribute('aria-label', 'Tutup petunjuk');
-    tip.append(hide);
-    app.append(tip);
+  // The story stays on screen while playing: who, what the problem is, and what counts as done.
+  // Free-play modes add a "how to use" line. Both can be folded away to a single line.
+  const k = KONTEKS[a.id];
+  if (k || extra?.desc) {
+    const isi = el('div', { class: 'konteks-isi' },
+      k && el('p', null, el('b', null, '📖 Ceritanya: '), k[0], ' ', el('b', null, '🎯 Tugasmu: '), k[1]),
+      extra?.desc && el('p', { class: 'konteks-cara' }, el('b', null, `${extra.icon || 'ℹ️'} ${extra.label}: `), extra.desc));
+    const bar = el('section', { class: 'konteks', 'aria-label': 'Cerita dan tugas' }, isi);
+    const lipat = button('Sembunyikan', () => {
+      const kecil = bar.classList.toggle('dilipat');
+      lipat.textContent = kecil ? 'Tampilkan' : 'Sembunyikan';
+    }, 'ghost kecil');
+    lipat.setAttribute('aria-label', 'Sembunyikan atau tampilkan cerita');
+    const tombol = el('div', { class: 'konteks-tombol' }, PENGANTAR[a.id] ? button('Baca cerita lengkap', () => showStory(a), 'ghost kecil') : null, lipat);
+    bar.append(tombol);
+    // Three or four players share a small screen: start folded to one line.
+    if ((players || 1) >= 3) { bar.classList.add('dilipat'); lipat.textContent = 'Tampilkan'; }
+    app.append(bar);
   }
   const holder = el('div', { class: 'play' });
   app.append(holder);

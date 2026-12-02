@@ -446,14 +446,14 @@ function doublerRound(wrap, ctx, num, done) {
 }
 
 const ROUND_HEAD = {
-  pack: ['Kemas Paket', 'Kalian petugas loket Kantor Pos Byte. Kemas karakter ini ke kotak byte UTF-8: pilih banyak kotak, potong pita bit, masukkan, lalu tempel label heksa.'],
-  unpack: ['Buka Paket', 'Paket datang hanya berlabel heksa. Buka kotak pertama, baca awalannya untuk tahu berapa kotak satu karakter, lalu tebak karakternya.'],
-  lost: ['Paket Hilang', 'Satu kotak hilang di perjalanan. Buka paket satu per satu; bila kotak lanjutan tidak diawali 10, tandai rusak dan lanjutkan.'],
-  ship: ['Ongkos Kirim', 'Dimas mengirim status ini. Taruh kartu karakter di nampan 1, 2, 3, atau 4 kotak, lalu timbang. Ongkos dihitung per byte.'],
-  clock: ['Jam 8 Bit', 'Sensor ruang pembeku mengirim suhu sebagai 8 bit komplemen dua. Putar token di jam 256 posisi.'],
-  sum: ['Jam 8 Bit: Penjumlahan', 'Menjumlah di jam berarti memutar token ke depan. Amati apa yang terjadi saat token melewati puncak dan dasar jam.'],
-  frac: ['Mesin Pengganda', 'Ubah pecahan desimal ke biner: tekan ×2, ambil bit yang keluar, ulangi dengan sisanya.'],
-  boss: ['Emoji Keluarga', 'Emoji keluarga tampil satu gambar, tetapi tersusun dari 5 titik kode yang direkatkan ZWJ (penyambung tak terlihat). Timbang paketnya.'],
+  pack: ['Kemas Paket', 'Kantor Pos Byte mengirim setiap karakter di dalam kotak byte menurut aturan UTF-8 (1 byte = 8 bit). Nomor karakter, yang disebut titik kode (misalnya U+A9B2), ditulis sebagai pita bit. Satu kotak punya 7 tempat bit, dua kotak 11, tiga kotak 16, dan empat kotak 21. Pilih banyak kotak paling sedikit yang muat, potong pita bit, masukkan ke kotak, lalu tempel label heksa (isi setiap kotak ditulis dengan dua angka 0–9 dan A–F).'],
+  unpack: ['Buka Paket', 'Paket datang hanya berlabel heksa. Awalan bit kotak pertama memberi tahu ukuran paket: 0 berarti 1 kotak, 110 berarti 2 kotak, 1110 berarti 3 kotak, dan 11110 berarti 4 kotak. Kotak lanjutan selalu diawali 10. Buka kotak pertama, tentukan berapa kotak untuk satu karakter, lalu tebak karakternya.'],
+  lost: ['Paket Hilang', 'Satu kotak hilang di perjalanan sehingga ada karakter yang rusak. Ingat, kotak lanjutan selalu diawali 10. Buka paket satu per satu. Bila kotak yang seharusnya lanjutan tidak diawali 10, tandai karakter itu rusak dan lanjutkan ke karakter berikutnya. Berhasil bila semua karakter yang utuh terbaca.'],
+  ship: ['Ongkos Kirim', 'Dimas mengirim status yang mencampur huruf Latin, aksara Jawa, dan emoji. Ongkos kirim dihitung per byte. Banyak kotak bergantung pada titik kodenya: sampai U+007F 1 kotak, sampai U+07FF 2 kotak, sampai U+FFFF 3 kotak, dan di atasnya 4 kotak. Taruh setiap kartu karakter di nampan yang sesuai, lalu tekan Timbang.'],
+  clock: ['Jam 8 Bit', 'Sensor ruang pembeku mengirim suhu dalam 8 bit, yang hanya punya 256 pola. Dengan aturan komplemen dua, pola 0 sampai 127 berarti bilangan positif dan pola 128 sampai 255 berarti −128 sampai −1, sehingga suhu di bawah nol bisa dikirim. Jam 256 posisi menunjukkan kedua arti itu. Putar token sampai pola bitnya sesuai suhu yang diminta, lalu tekan Kirim.'],
+  sum: ['Jam 8 Bit: Penjumlahan', 'Menjumlah di jam 8 bit berarti memutar token ke depan sebanyak angka yang ditambahkan. Karena hanya ada 256 posisi, token yang melewati puncak kembali ke awal, dan nilai bertandanya bisa melompat dari positif ke negatif. Putar token sesuai tugas, lalu amati apa yang terjadi saat token melewati puncak dan dasar jam.'],
+  frac: ['Mesin Pengganda', 'Sensor juga mengirim angka pecahan, misalnya 0,625, yang harus disimpan dalam biner. Caranya: kalikan pecahan dengan 2. Bila hasilnya 1 atau lebih, bit 1 keluar dan angka 1 dibuang. Bila kurang dari 1, bit 0 keluar. Ulangi dengan sisanya. Bit yang keluar berurutan adalah pecahan binernya.'],
+  boss: ['Emoji Keluarga', 'Emoji keluarga tampak satu gambar, tetapi tersusun dari 5 titik kode: tiga emoji orang yang direkatkan dua ZWJ (penyambung tak terlihat). Taruh setiap kartu di nampan sesuai banyak kotaknya, lalu tekan Timbang. Berhasil bila total byte paket emoji ini tepat.'],
 };
 
 export default {

@@ -420,16 +420,16 @@ function bossRound(host, ctx, { done }) {
 }
 
 const HEAD22 = {
-  akhir: ['Undian Curang', 'Pak Darto bicara paling akhir. Bisakah ia memilih pemenang?'],
-  amplop: ['Undian Amplop', 'Angka setiap anggota terkunci di amplop. Tekan Buka bersama, lalu hitung pemenangnya.'],
-  sekongkol: ['Persekongkolan', 'Lima orang bersekongkol, satu orang jujur. Siapa yang menang?'],
-  tangkap: ['Tangkap Pencurang', 'Buka petunjuk, tunjuk pencurang dan triknya.'],
-  celah: ['Tutup Celahnya', 'Pasangkan kejadian dengan aturan penutup, lalu pilah sifatnya.'],
-  sidik: ['Sidik Digital', 'Mesin sidik sebagai amplop digital: tanpa garam dan dengan garam.'],
-  lingkar: ['Rata-rata Rahasia', 'Jalankan kertas melingkar, lalu hitung rata-ratanya.'],
-  bocor: ['Kertas yang Bocor', 'Dua orang bersekongkol. Siapa yang terbongkar?'],
-  ancam: ['Kartu Ancaman', 'Mana yang dicegah protokol undian, mana yang butuh perlindungan lain?'],
-  boss: ['Pembagian Rahasia', 'Pecah uang saku jadi tiga bagian. Berapa orang yang dibutuhkan untuk membongkarnya?'],
+  akhir: ['Undian Curang', 'Arisan RT pindah ke grup daring. Cara undiannya: setiap anggota menyebut angka 0 sampai 5, angka dijumlahkan, lalu sisa bagi 6 menentukan kursi pemenang. Masalahnya, orang yang bicara paling akhir sudah tahu angka orang lain. Ketuk angka Pak Darto supaya dirinya sendiri menang.'],
+  amplop: ['Undian Amplop', 'Supaya tidak ada yang bisa menunggu angka orang lain, setiap anggota mengunci angkanya di amplop lebih dulu, baru semua amplop dibuka bersama. Tekan Buka bersama, jumlahkan angkanya, lalu tentukan kursi pemenang dari sisa bagi 6.'],
+  sekongkol: ['Persekongkolan', 'Lima anggota bersekongkol menulis angka yang sama, tetapi Bu Sari jujur dan memilih angkanya secara acak. Selama ada satu orang jujur, hasil undian tetap acak. Pilih angka Bu Sari dan lihat siapa yang menang.'],
+  tangkap: ['Tangkap Pencurang', 'Ada anggota yang mencoba curang dengan trik amplop. Buka petunjuk satu per satu, lalu tunjuk pencurangnya dan triknya.'],
+  celah: ['Tutup Celahnya', 'Setiap kecurangan bisa ditutup dengan aturan undian, misalnya amplop yang menolak dibuka dianggap kalah. Pasangkan setiap kejadian dengan aturan penutupnya, lalu pilah sifat yang dijaga aturan itu.'],
+  sidik: ['Sidik Digital', 'Di grup daring, amplop diganti mesin sidik: angka dimasukkan dan keluar kode sidik yang tidak bisa dibalik. Bila angkanya hanya 0 sampai 5, Tim Rudi cukup mencoba semuanya. Garam, yaitu kata rahasia yang ditambahkan ke angka sebelum masuk mesin, membuat tebakan itu gagal. Coba mesin sidik tanpa garam dan dengan garam.'],
+  lingkar: ['Rata-rata Rahasia', 'Lima sahabat ingin tahu rata-rata uang saku tanpa ada yang tahu uang saku orang lain. Ani menulis angka acak ditambah uang sakunya, lalu kertas berpindah melingkar dan setiap orang menambahkan uang sakunya. Jalankan kertasnya, lalu hitung rata-ratanya setelah angka acak dikurangkan.'],
+  bocor: ['Kertas yang Bocor', 'Cara kertas melingkar bisa bocor bila dua orang bersekongkol saling menunjukkan kertas yang mereka tulis dan terima. Selisih kedua kertas itu membongkar uang saku orang di antara mereka. Ketuk dua orang yang bersekongkol.'],
+  ancam: ['Kartu Ancaman', 'Protokol undian hanya mencegah satu jenis ancaman, yaitu pemenang yang diatur. Ancaman lain, seperti penipuan investasi atau akun yang dibajak, butuh perlindungan lain. Pilah setiap kartu ancaman.'],
+  boss: ['Pembagian Rahasia', 'Cara yang lebih kuat: setiap orang memecah uang sakunya menjadi 3 bagian acak, menyimpan 1, dan memberikan 2 bagian kepada orang lain. Jumlah semua bagian tetap sama dengan jumlah uang saku. Hitung berapa orang yang harus bersekongkol untuk membongkar uang saku seseorang.'],
 };
 
 export default {

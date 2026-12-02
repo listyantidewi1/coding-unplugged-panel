@@ -362,12 +362,12 @@ function saboteurRound(wrap, ctx, { goal = 23, done }) {
 }
 
 const HEAD05 = {
-  pilah: ['Timbang dan Pilah', 'Pivot karung pertama. Kirim setiap karung yang ditimbang ke lajur ringan atau berat.'],
-  urut: ['Hari Sial: Kiriman Sudah Urut', 'Karung datang sudah urut. Regu tetap memakai pivot pertama. Cukupkah 30 kupon?'],
-  tengah: ['Nilai Tengah dari Tiga', 'Lihat karung pertama, tengah, dan terakhir; pilih yang beratnya di tengah sebagai pivot.'],
-  bebas: ['Pilih Pivot Sendiri', 'Pilih pivot yang membagi kelompok hampir sama besar.'],
-  sedikit: ['Timbang Paling Sedikit', 'Berat karung tersembunyi. Timbangan hanya menunjukkan yang lebih berat. Jajarkan dengan timbangan sesedikit mungkin.'],
-  boss: ['Penyabot', 'Kini kamu regu lawan: susun karung supaya nilai tengah dari tiga memakai banyak kupon.'],
+  pilah: ['Timbang dan Pilah', 'Regu gudang menjajarkan karung dari yang paling ringan. Setiap kali dua karung dibandingkan di timbangan, satu kupon tenaga disobek, dan sehari hanya ada 30 kupon. Caranya: pilih satu karung sebagai pivot (karung pembanding). Di misi ini pivot selalu karung pertama. Karung lain ditimbang dengan pivot, lalu dikirim ke lajur ringan atau berat. Ulangi pada setiap lajur sampai semua urut.'],
+  urut: ['Hari Sial: Kiriman Sudah Urut', 'Hari sial: karung datang sudah urut dari yang paling ringan. Regu tetap memakai karung pertama sebagai pivot (karung pembanding). Jalankan seperti Misi 1, lalu lihat apakah 30 kupon tenaga cukup dan mengapa.'],
+  tengah: ['Nilai Tengah dari Tiga', 'Siasat baru untuk memilih pivot (karung pembanding): lihat karung pertama, tengah, dan terakhir, lalu pilih yang beratnya di tengah. Pivot seperti ini membagi karung menjadi dua lajur yang lebih seimbang, sehingga kupon tenaga lebih hemat. Memilih pivot tidak memakai kupon.'],
+  bebas: ['Pilih Pivot Sendiri', 'Kamu bebas memilih pivot (karung pembanding) di setiap kelompok. Pivot terbaik membagi kelompok menjadi dua lajur yang hampir sama besar, karena itulah yang paling hemat kupon. Usahakan memakai kupon sesedikit mungkin.'],
+  sedikit: ['Timbang Paling Sedikit', 'Kali ini berat karung tersembunyi. Timbangan hanya menunjukkan karung mana yang lebih berat, dan setiap timbangan memakai satu kupon. Timbang pasangan karung sampai hanya tersisa satu susunan yang mungkin, lalu jajarkan karung dari yang paling ringan. Berhasil bila jajarannya benar dengan timbangan sesedikit mungkin.'],
+  boss: ['Penyabot', 'Sekarang kamu regu lawan yang ingin membuat regu gudang boros tenaga. Mereka selalu memilih pivot dengan siasat nilai tengah dari tiga. Susun 10 karung sedemikian rupa sehingga siasat itu memakai kupon sebanyak mungkin.'],
 };
 
 export default {

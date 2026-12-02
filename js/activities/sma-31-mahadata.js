@@ -111,16 +111,16 @@ export const RACES = [
 ];
 export const HEAT = [['Alun-alun', 230], ['Pasar', 142], ['Stan kuliner', 87], ['Jembatan', 64], ['Sawah utara', 15], ['Parkir timur', 41], ['Gang Kenanga', 12], ['Balai desa', 25], ['Kebun tebu', 9], ['Terminal', 76], ['Tepi sungai', 3], ['Pos ronda', 18]];
 const HEAD31 = {
-  map: ['Tahap Map', 'Ketuk setiap tagar pada 15 kartu bagian A; Pencatat menulisnya dengan huruf kecil.'],
-  ejaan: ['Gabungkan Ejaan', 'Ketuk dua ejaan dari tagar yang sama untuk menggabungkannya.'],
-  kurir: ['Kurir Kertas', 'Seret setiap kertas tagar ke server menurut huruf pertamanya.'],
-  imbang: ['Seimbangkan Beban', 'Pindahkan tagar antarserver sampai setiap server menerima 20–26 kertas.'],
-  reduce: ['Penjumlah', 'Seret jumlah yang tepat ke setiap tagar: A + B + C + D.'],
-  siluman: ['Tangkap Akun Siluman', 'Ketuk delapan unggahan dari akun siluman di bagian D.'],
-  balap1: ['Balapan di Atas Kertas', 'Seret waktu yang tepat ke setiap lintasan, lalu tonton balapannya.'],
-  balap2: ['Balapan Mahadata', 'Data makin besar: seret waktunya, lalu tonton balapannya.'],
-  ciri: ['Lima Ciri Mahadata', 'Seret setiap kartu ciri ke pernyataannya.'],
-  bos: ['Gerbang Privasi', 'Loloskan data gabungan, tahan data yang menunjuk orang, lalu tutup kotak peta yang sepi.'],
+  map: ['Tahap Map', 'Dinas Pariwisata ingin tahu tagar festival yang paling banyak dibicarakan. Unggahannya terlalu banyak untuk dihitung satu orang, jadi pekerjaan dibagi dengan map–reduce. Tahap map: setiap kelompok membaca bagiannya dan mencatat setiap tagar yang muncul. Ketuk setiap tagar pada 15 kartu bagian A, dan Pencatat menuliskannya dengan huruf kecil.'],
+  ejaan: ['Gabungkan Ejaan', 'Orang menulis tagar yang sama dengan ejaan berbeda, misalnya huruf besar atau kecil. Bila tidak digabung, hitungannya terpecah dan hasilnya salah. Ketuk dua ejaan dari tagar yang sama untuk menggabungkannya.'],
+  kurir: ['Kurir Kertas', 'Setelah map, kertas tagar dikirim ke beberapa server supaya setiap tagar dihitung oleh satu server saja. Aturannya menurut huruf pertama tagar. Seret setiap kertas tagar ke server yang tepat.'],
+  imbang: ['Seimbangkan Beban', 'Satu server menerima jauh lebih banyak kertas daripada yang lain, sehingga semua harus menunggunya. Pindahkan tagar antarserver sampai setiap server menerima 20 sampai 26 kertas.'],
+  reduce: ['Penjumlah', 'Tahap reduce: setiap server menjumlahkan hitungan satu tagar dari keempat bagian, A + B + C + D. Seret jumlah yang tepat ke setiap tagar untuk menemukan tagar terpopuler.'],
+  siluman: ['Tangkap Akun Siluman', 'Mahadata bisa dikotori akun siluman yang mengunggah berulang-ulang untuk menaikkan sebuah tagar. Ciri-cirinya, misalnya, unggahan yang hampir sama dalam waktu berdekatan. Ketuk delapan unggahan dari akun siluman di bagian D.'],
+  balap1: ['Balapan di Atas Kertas', 'Apakah bekerja bersama benar-benar lebih cepat? Satu orang membaca semua kartu, sedangkan empat server membagi kartunya tetapi butuh waktu tambahan untuk mengirim dan menjumlahkan. Seret waktu yang tepat ke setiap lintasan, lalu tonton balapannya.'],
+  balap2: ['Balapan Mahadata', 'Sekarang datanya seribu kali lebih banyak. Waktu tambahan untuk mengirim dan menjumlahkan tetap sama, tetapi waktu membaca ikut membesar. Seret waktunya, lalu tonton balapannya.'],
+  ciri: ['Lima Ciri Mahadata', 'Mahadata dikenali dari lima ciri: volume (ukurannya sangat besar), kecepatan (datang terus-menerus), keragaman (berbagai bentuk), kebenaran (bisa berisi data palsu), dan nilai (kegunaannya). Seret setiap kartu ciri ke pernyataannya.'],
+  bos: ['Gerbang Privasi', 'Data festival juga menyimpan jejak orang. Data gabungan boleh dibagikan, tetapi data yang bisa menunjuk satu orang harus ditahan. Kotak peta yang sepi juga berbahaya, karena orang di dalamnya mudah dikenali. Loloskan, tahan, dan tutup dengan tepat.'],
 };
 const msg31 = (t) => el('p', { class: 'reveal info' }, t);
 const bar = (frac, cls = '') => el('div', { class: `md31-batang ${cls}` }, el('i', { style: { width: `${Math.min(100, frac * 100)}%` } }));

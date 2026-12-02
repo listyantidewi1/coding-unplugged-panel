@@ -104,16 +104,16 @@ const outView = (R, p) => el('pre', { class: 'pg-layar ok' }, [...(p.input ? [`$
 // cause upwards, and write the prescription. One patient shows no symptoms.
 const T42 = 'Seret kartu gejala, ketuk baris yang ditunjuk dan baris penyebab, lalu beri resep.';
 const HEAD42 = {
-  rapor: ['Baca Rekam Medis', 'Baca traceback dari bawah: gejala, baris berhenti, pemanggil, lalu resep.', 'Pasien pertama: rapor.py!'],
+  rapor: ['Baca Rekam Medis', 'Enam program sekolah berhenti dengan pesan galat berbahasa Inggris. Pesan itu disebut traceback, dan dibaca dari bawah: baris terakhir adalah gejala (jenis galat), di atasnya baris tempat program berhenti, lalu baris pemanggilnya. Baca traceback rapor.py, lalu beri resep perbaikannya.', 'Pasien pertama: rapor.py!'],
   p1: ['Pasien 1: Jadwal Piket', T42, 'Hari Jumat membuat program pingsan!'],
   p2: ['Pasien 2: Kasir Kantin', T42, '"Nasi goreng" tidak dikenali!'],
   p3: ['Pasien 3: Stok Koperasi', T42, 'Petugas mengetik 12…'],
   p4: ['Pasien 4: Rata-rata Kelas', T42, 'Kelas X-2 belum punya nilai!'],
   p5: ['Pasien 5: Keterangan Tuntas', T42, 'Guru mengetik 60…'],
   p6: ['Pasien 6: Barang Habis', T42, 'Tidak ada keluaran sama sekali!'],
-  rapat: ['Rapat Dokter', 'Kelompokkan keenam pasien menurut pola penyakitnya.', 'Pola apa yang sama?'],
-  sunyi: ['Pasien Tanpa Gejala', 'Pasang paling banyak tiga titik periksa untuk mengepung bug.', 'Iuran 143000, bendahara 71000. Tanpa pesan galat!'],
-  bos: ['Pasien yang Bandel', 'Rakit program yang meminta ulang sampai petugas mengetik angka.', 'Petugas mengetik "dua belas"!'],
+  rapat: ['Rapat Dokter', 'Setelah memeriksa keenam pasien, para dokter mencari pola: ada galat yang ketahuan sebelum program berjalan, ada yang muncul saat berjalan, dan ada yang tidak menimbulkan pesan sama sekali. Kelompokkan keenam pasien menurut pola penyakitnya.', 'Pola apa yang sama?'],
+  sunyi: ['Pasien Tanpa Gejala', 'Program iuran tidak menampilkan pesan galat, tetapi hasilnya salah. Bug tanpa gejala dicari dengan titik periksa, yaitu print yang menampilkan isi variabel di tengah program. Pasang paling banyak tiga titik periksa untuk mengepung bug.', 'Iuran 143000, bendahara 71000. Tanpa pesan galat!'],
+  bos: ['Pasien yang Bandel', 'Petugas mengetik "dua belas" alih-alih angka, sehingga int() gagal. Program yang tangguh tidak berhenti, tetapi meminta ulang sampai masukannya benar. Rakit program yang meminta ulang sampai petugas mengetik angka.', 'Petugas mengetik "dua belas"!'],
 };
 const msg42 = (t) => el('p', { class: 'reveal info' }, t);
 export const JENIS = ['TypeError', 'IndexError', 'KeyError', 'ZeroDivisionError', 'NameError', 'IndentationError', 'ValueError', 'SyntaxError'];

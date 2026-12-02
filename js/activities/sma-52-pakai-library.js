@@ -55,16 +55,16 @@ const uniq = (xs) => [...new Set(xs)];
 // outside, 5 pasaran inside), library cards, the weton machine, and a hunt for
 // Si Kabisat Palsu: the fake 29 February 1900 and 2100 in Rudi's code.
 const HEAD52 = {
-  putar: ['Putar Roda Weton', 'Dari Jumat Legi, putar roda satu hari demi satu hari.', 'Roda pasaran? Biar kuacak!'],
-  siklus: ['Siklus 35 Hari', 'Temukan kapan pasaran, hari, dan weton terulang, lalu lompat 100 hari.', '100 hari terlalu jauh untuk diputar!'],
-  kartu: ['Kartu Pustaka yang Tepat', 'Seret kartu fungsi ke setiap kebutuhan.', 'Kartu palsuku mirip sekali!'],
-  teliti: ['Baca Dokumentasi Teliti', 'Uji isoweekday di kalender, lalu tentukan batas randint.', 'Senin jadi Selasa, hehe.'],
-  mesin: ['Mesin Weton', 'Ketuk tanggal, hitung sisa bagi, lalu baca wetonnya.', 'Tanggal sebelum patokan pasti rusak!'],
-  buru: ['Buru Si Kabisat Palsu', 'Ramalkan tanggal mana yang dihitung benar oleh kode Rudi.', 'Aku 29 Februari 1900!'],
-  perbaiki: ['Usir Si Kabisat Palsu', 'Perbaiki aturan kabisat Rudi.', 'Tahun abad selalu kabisat, kan?'],
-  pustaka: ['Pustaka Mana yang Dipercaya?', 'Seret setiap kartu risiko ke baris Pustaka A yang menimbulkannya, atau ketuk kartu lalu ketuk barisnya.', 'Pustaka gratis, ambil saja!'],
-  adu: ['Adu Tebak Weton', 'Dari Kamis Pon, 1 Januari 2026, tebak weton tanggal ini.', 'Tanggalnya kuambil acak!'],
-  bos: ['Pasar Pon Berikutnya', 'Susun pencari pasar, lalu jalankan dengan roda.', 'Pasar hewan tutup hari ini!'],
+  putar: ['Putar Roda Weton', 'Weton adalah pasangan hari (Senin sampai Minggu) dan pasaran Jawa (Legi, Pahing, Pon, Wage, Kliwon). 17 Agustus 1945 jatuh pada Jumat Legi. Tekan tombol +1 hari dan amati bagaimana kedua roda berputar bersama.', 'Roda pasaran? Biar kuacak!'],
+  siklus: ['Siklus 35 Hari', 'Pasaran berulang setiap 5 hari dan hari berulang setiap 7 hari, jadi weton yang sama berulang setiap 35 hari. Temukan ketiga angka itu, lalu pakai sisa bagi untuk melompat 100 hari tanpa memutar satu per satu.', '100 hari terlalu jauh untuk diputar!'],
+  kartu: ['Kartu Pustaka yang Tepat', 'Pustaka adalah kumpulan fungsi siap pakai buatan orang lain, misalnya modul datetime di Python untuk urusan tanggal. Seret kartu fungsi yang tepat ke setiap kebutuhan program weton.', 'Kartu palsuku mirip sekali!'],
+  teliti: ['Baca Dokumentasi Teliti', 'Memakai pustaka berarti membaca dokumentasinya dengan teliti. isoweekday memberi angka 1 untuk Senin, bukan 0, dan randint(a, b) ikut memasukkan b. Uji isoweekday di kalender, lalu tentukan batas randint yang benar.', 'Senin jadi Selasa, hehe.'],
+  mesin: ['Mesin Weton', 'Program weton menghitung selisih hari dari tanggal patokan, lalu memakai sisa bagi 5 untuk pasaran dan sisa bagi 7 untuk hari. Ketuk sebuah tanggal, hitung sisa baginya, lalu baca wetonnya.', 'Tanggal sebelum patokan pasti rusak!'],
+  buru: ['Buru Si Kabisat Palsu', 'Rudi menulis sendiri aturan tahun kabisat: setiap tahun yang habis dibagi 4. Padahal tahun abad seperti 1900 dan 2100 bukan kabisat. Ramalkan tanggal mana yang tetap dihitung benar oleh kode Rudi.', 'Aku 29 Februari 1900!'],
+  perbaiki: ['Usir Si Kabisat Palsu', 'Aturan kabisat lengkap: habis dibagi 4, kecuali tahun abad, tetapi tahun yang habis dibagi 400 tetap kabisat. Perbaiki fungsi kabisat Rudi. Inilah alasan kita sering lebih aman memakai pustaka yang sudah diuji banyak orang.', 'Tahun abad selalu kabisat, kan?'],
+  pustaka: ['Pustaka Mana yang Dipercaya?', 'Tidak semua pustaka layak dipakai. Pustaka yang tidak dirawat, tanpa dokumentasi, atau tanpa izin pakai bisa membawa masalah. Seret setiap kartu risiko ke baris Pustaka A yang menimbulkannya, atau ketuk kartu lalu ketuk barisnya.', 'Pustaka gratis, ambil saja!'],
+  adu: ['Adu Tebak Weton', 'Patokan baru: 1 Januari 2026 adalah Kamis Pon. Hitung banyak hari sampai tanggal yang muncul, lalu pakai sisa bagi 5 dan 7 untuk menebak wetonnya. Tebakan tercepat yang benar mendapat poin.', 'Tanggalnya kuambil acak!'],
+  bos: ['Pasar Pon Berikutnya', 'Pasar hewan di desa hanya buka pada pasaran Pon. Susun fungsi pasar_berikutnya yang maju satu hari selama pasarannya belum Pon, lalu jalankan dengan roda untuk memeriksa hasilnya.', 'Pasar hewan tutup hari ini!'],
 };
 const msg52 = (t) => el('p', { class: 'reveal info' }, t);
 const dua52 = (...k) => el('div', { class: 'rw52-dua' }, ...k);

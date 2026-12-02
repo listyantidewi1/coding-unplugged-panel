@@ -485,14 +485,14 @@ function randomShop(rand) {
 }
 
 const HEAD10 = {
-  robot: ['Robot Rakus', 'Tebak oleh-oleh yang diambil robot berikutnya, sebelum robot bergerak.'],
-  lawan: ['Kalahkan Robot', 'Isi koper tanpa melewati batas dengan nilai lebih tinggi dari kedua robot. Cari yang terbaik.'],
-  semua: ['Periksa Semua', 'Setiap anggota tim memeriksa 16 kode. Coret yang terlalu berat, lalu ketuk yang terbaik.'],
-  mesin: ['Mesin Pemeriksa', 'Mencoba semua kode: berapa oleh-oleh sampai mesin bekerja lebih dari setahun?'],
-  papan: ['Papan Ingatan', 'Untuk sel kuning, pilih yang lebih besar: ketuk sel biru (tidak bawa) atau sel hijau (bawa, ditambah nilainya).'],
-  jejak: ['Papan Ingatan', 'Isi baris terakhir dengan mengetuk sel biru atau hijau, lalu telusuri dari sel kanan bawah untuk menemukan isi koper.'],
-  kejadian: ['Kartu Kejadian', 'Jawab setiap kartu dengan mengetuk satu sel papan, atau nyatakan tidak bisa dibaca.'],
-  boss: ['Boleh Dipotong', 'Jika oleh-oleh boleh dipotong, berapa nilai tertinggi? Apa artinya bagi koper utuh?'],
+  robot: ['Robot Rakus', 'Rani hanya punya sisa bagasi 10 kg, dan setiap oleh-oleh punya berat serta nilai kegembiraan bagi keluarga. Tujuannya nilai total terbesar tanpa melebihi 10 kg. Robot rakus selalu mengambil oleh-oleh menurut satu aturan sederhana. Tebak oleh-oleh yang diambil robot berikutnya sebelum robot bergerak.'],
+  lawan: ['Kalahkan Robot', 'Robot rakus tidak selalu menemukan isi koper terbaik. Isi koper tanpa melewati batas berat dengan nilai lebih tinggi daripada kedua robot. Cari isi koper dengan nilai terbaik.'],
+  semua: ['Periksa Semua', 'Cara yang pasti benar adalah mencoba semua kemungkinan isi koper. Setiap kemungkinan ditulis sebagai kode: angka 1 berarti oleh-oleh dibawa dan 0 berarti tidak. Timmu memeriksa 16 kode. Coret kode yang terlalu berat, lalu ketuk kode dengan nilai terbaik.'],
+  mesin: ['Mesin Pemeriksa', 'Mencoba semua kemungkinan menjadi sangat lama bila oleh-olehnya banyak, karena setiap oleh-oleh baru menggandakan banyak kode. Hitung berapa oleh-oleh sampai mesin pemeriksa bekerja lebih dari setahun.'],
+  papan: ['Papan Ingatan', 'Pemrograman dinamis mengisi papan ingatan supaya tidak perlu mencoba semua kode. Setiap sel menyimpan nilai terbaik untuk batas berat di kolomnya dengan oleh-oleh sampai barisnya. Untuk sel kuning, pilih yang lebih besar: ketuk sel biru (oleh-oleh ini tidak dibawa) atau sel hijau (dibawa, ditambah nilainya).'],
+  jejak: ['Papan Ingatan', 'Sel kanan bawah papan ingatan berisi nilai terbaik, tetapi kita juga perlu tahu isi kopernya. Isi baris terakhir dengan mengetuk sel biru atau hijau, lalu telusuri mundur dari sel kanan bawah: bila nilai berubah dari baris di atasnya, oleh-oleh itu dibawa.'],
+  kejadian: ['Kartu Kejadian', 'Papan ingatan yang sudah terisi bisa menjawab banyak pertanyaan baru tanpa menghitung ulang. Jawab setiap kartu kejadian dengan mengetuk satu sel papan, atau nyatakan tidak bisa dibaca bila papan tidak menyimpan jawabannya.'],
+  boss: ['Boleh Dipotong', 'Bayangkan oleh-oleh boleh dipotong, misalnya separuh kue. Ambil dulu yang nilai per kg-nya terbesar. Berapa nilai tertinggi yang bisa dicapai? Nilai itu adalah batas atas: koper berisi oleh-oleh utuh tidak mungkin melebihinya.'],
 };
 
 export default {

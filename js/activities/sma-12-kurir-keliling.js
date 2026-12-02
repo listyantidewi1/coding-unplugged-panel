@@ -176,14 +176,14 @@ export default {
       const next = (wait = 2600) => { if (!solved) { solved = true; if (ctx.solved()) setTimeout(render, wait); } };
       const head = (no, judul, tujuan) => wrap.append(misiHead(no, judul, tujuan, '🛵'));
       if (r === 0) {
-        head(1, 'Kurir Malas', 'Kurir selalu ke kota terdekat yang belum didatangi. Ketuk kotanya satu per satu, lalu pulang ke Gudang.');
+        head(1, 'Kurir Malas', 'Kurir mengantar paket dari Gudang ke lima kota lalu pulang ke Gudang. Tangki motornya hanya cukup 70 km, jadi rutenya harus pendek. Kurir malas selalu pergi ke kota terdekat yang belum didatangi. Ketuk kota-kotanya sesuai cara kurir malas, lalu pulang ke Gudang, dan lihat apakah bensinnya cukup.');
         courier(wrap, ctx, { map: PETA, tank: 70, rule: 'nn', onEnd(e) {
           if (e.stalled) say(e.msg, 'bad', `Mogok! Rute ${fmtRoute(e.route)} butuh ${tourLen(PETA, e.route)} km. Bensin habis di ruas ${e.at}, ${e.short} km sebelum ${e.home}.`);
           next(4200);
         } });
       } else if (r === 1 || r === 7 || r === 9) {
         const m = r === 1 ? PETA : MAPS[r]; const tank = r === 1 ? 70 : tankFor(m); const best = shortest(m).best;
-        head(r === 1 ? 2 : r === 7 ? 6 : 8, 'Rute Hemat Bensin', `Susun rute sendiri. Tangki ${tank} km: pulang ke Gudang sebelum bensin habis.${r > 1 ? ' Peta baru!' : ''}`);
+        head(r === 1 ? 2 : r === 7 ? 6 : 8, 'Rute Hemat Bensin', `Susun rute sendiri yang mendatangi semua kota lalu kembali ke Gudang. Tangki ${tank} km, jadi total jarak rute tidak boleh melebihi ${tank} km.${r > 1 ? ' Peta baru!' : ''}`);
         courier(wrap, ctx, { map: m, tank, onEnd(e) {
           if (e.stalled) { ctx.mistake(); say(e.msg, 'bad', `Mogok di ruas ${e.at}! Coba rute lain.`); setTimeout(e.reset, 2200); return; }
           const n = e.len === best ? 3 : e.len - best <= 3 ? 2 : 1;
@@ -194,7 +194,7 @@ export default {
       } else if (r === 2 || r === 3) {
         const [a, z] = r === 2 ? ['A', 'E'] : ['D', 'E'];
         const best = r === 2 ? 65 : 68;
-        head(r + 1, 'Bagi Tugas', `Kelasmu mencoba semua 60 rute. Timmu memegang kantong (${a}, ${z}): 6 rute yang kota keduanya ${a} dan kota terakhirnya ${z}. Temukan yang terpendek.`);
+        head(r + 1, 'Bagi Tugas', `Untuk lima kota ada 60 rute berbeda, jadi kelasmu membagi tugas untuk mencoba semuanya. Timmu memegang kantong (${a}, ${z}): 6 rute yang kota keduanya ${a} dan kota terakhirnya ${z}. Temukan rute terpendek di kantongmu.`);
         const tried = new Map();
         const log = el('div', { class: 'kr-kantong' });
         const drawLog = () => log.replaceChildren(el('small', null, `Kantong (${a}, ${z}): ${tried.size} dari 6 rute dicoba`), ...[...tried].sort((p, q) => p[1] - q[1]).map(([k, v]) => el('span', { class: v === best ? 'terbaik' : '' }, `${k} = ${v} km`)));
@@ -206,7 +206,7 @@ export default {
         } });
       } else if (r === 4 || r === 5) {
         const s = r === 4 ? 'D' : 'E';
-        head(r + 1, 'Mulai dari Kota Lain', `Kurir malas kini berangkat dari ${PETA.kota[s][0]} (${s}). Tangki 70 km. Ketuk kota terdekat berikutnya sampai semua didatangi. Apakah lebih hemat daripada dari Gudang (86 km)?`);
+        head(r + 1, 'Mulai dari Kota Lain', `Hasil kurir malas bergantung pada kota tempat ia mulai. Kini ia berangkat dari ${PETA.kota[s][0]} (${s}), dengan tangki 70 km. Ketuk kota terdekat berikutnya sampai semua didatangi. Apakah rutenya lebih hemat daripada bila mulai dari Gudang (86 km)?`);
         courier(wrap, ctx, { map: PETA, tank: 70, rule: 'nn', start: s, onEnd(e) {
           const len = tourLen(PETA, e.route);
           if (e.stalled) say(e.msg, 'bad', `Mogok ${e.short} km sebelum ${e.home}: rute ini ${len} km. Mulai dari kota lain tidak selalu menolong.`);
@@ -216,7 +216,7 @@ export default {
       } else {
         const m = r === 6 ? PETA : MAPS[8];
         const route = nearest(m);
-        head(r === 6 ? 7 : 9, 'Urai Simpul', `Rute kurir malas ${tourLen(m, route)} km punya ruas yang bersilangan. Ketuk dua ruas yang bersilangan untuk mengurainya.`);
+        head(r === 6 ? 7 : 9, 'Urai Simpul', `Rute kurir malas ${tourLen(m, route)} km punya ruas jalan yang bersilangan. Rute yang bersilangan selalu bisa dipendekkan dengan menukar kedua ruas itu. Ketuk dua ruas yang bersilangan untuk mengurainya, lalu lihat jaraknya berkurang.`);
         untangle(wrap, ctx, m, route, (len, before) => next(4200));
       }
     }

@@ -72,16 +72,16 @@ function cardText(q) { return q[2].map(([c, t]) => (c ? `${c} ${t}` : t)).join('
 // ---------- Permainan: Basis Data Antikacau ----------
 // Every round is a mission against the Pengacau Data, who throws one chaos card.
 const HEAD34 = {
-  rina: ['Selidiki Tabel Besar', 'Hitung salinan Bu Rina, lalu temukan tiga baris yang bertentangan.', 'Catatan Nadia penuh salinan, dan ada yang tidak cocok!'],
-  uang: ['Uang yang Hilang', 'Hitung uang yang seharusnya diterima, lalu beri nama setiap anomali.', 'Kas toko kurang Rp10.000!'],
-  pecah: ['Pecah Tiga Tabel', 'Setiap fakta cukup disimpan di satu tabel.', 'Tabel besar terlalu kacau untuk ditambal.'],
-  kunci: ['Pasang Kunci', 'Kunci primer di setiap tabel, kunci asing di tabel pesanan.', 'Ada pelanggan bernama sama? Nama tidak bisa jadi kunci!'],
-  k12: ['Kueri Kartu K1 dan K2', 'Susun kartu; tabel antara muncul setelah setiap kartu.', 'Kartu kueri diacak dengan kartu jebakan.'],
-  k34: ['Kueri Kartu K3 dan K4', 'Gabungkan tabel bila kolomnya ada di tabel lain.', 'Kolom yang dicari tersebar di dua tabel.'],
-  k5: ['Kueri Kartu K5', 'Siapa pelanggan dengan belanja terbesar?', 'Pertanyaannya diganti di tengah jalan!'],
-  sql: ['Terjemahkan ke SQL', 'Rakit SQL dari ubin, satu klausa per baris.', 'Ubin SQL palsu diselipkan.'],
-  sabot: ['Kueri Disabotase', 'Temukan bagian yang salah, lalu perbaiki dengan ubin.', 'Satu baris kueri dihapus diam-diam!'],
-  bos: ['Pelanggan Setia', 'Atasi harga lilin naik, lalu cari pelanggan yang belanja di atas Rp100.000.', 'Harga lilin naik menjadi Rp18.000!'],
+  rina: ['Selidiki Tabel Besar', 'Toko kerajinan kelas mencatat semua pesanan dalam satu tabel besar, sehingga nama dan kontak pelanggan disalin berulang-ulang. Salinan seperti itu mudah tidak cocok satu sama lain. Hitung berapa kali data Bu Rina disalin, lalu temukan tiga baris yang bertentangan.', 'Catatan Nadia penuh salinan, dan ada yang tidak cocok!'],
+  uang: ['Uang yang Hilang', 'Kas toko kurang Rp10.000 karena tabel besar penuh kesalahan. Hitung uang yang seharusnya diterima, lalu beri nama setiap anomali, yaitu kesalahan yang muncul karena data disalin berulang.', 'Kas toko kurang Rp10.000!'],
+  pecah: ['Pecah Tiga Tabel', 'Supaya tidak ada salinan, tabel besar dipecah menjadi tiga tabel: pelanggan, produk, dan pesanan. Setiap fakta cukup disimpan di satu tabel saja, dan nilai yang bisa dihitung tidak perlu disimpan. Seret setiap kolom ke tabel yang tepat.', 'Tabel besar terlalu kacau untuk ditambal.'],
+  kunci: ['Pasang Kunci', 'Kunci primer adalah kolom yang nilainya unik untuk setiap baris, misalnya nomor pelanggan, karena nama bisa sama. Kunci asing di tabel pesanan menunjuk ke kunci primer tabel lain. Pasang kunci primer di setiap tabel dan kunci asing di tabel pesanan.', 'Ada pelanggan bernama sama? Nama tidak bisa jadi kunci!'],
+  k12: ['Kueri Kartu K1 dan K2', 'Kueri adalah pertanyaan untuk basis data, dijalankan langkah demi langkah: ambil tabel, saring baris, lalu pilih kolom. Susun kartu kueri dan buang kartu jebakan. Tabel antara muncul setelah setiap kartu sehingga kamu bisa memeriksanya.', 'Kartu kueri diacak dengan kartu jebakan.'],
+  k34: ['Kueri Kartu K3 dan K4', 'Kadang kolom yang dicari tersebar di dua tabel, misalnya nama produk di tabel produk dan jumlahnya di tabel pesanan. Gabungkan kedua tabel lewat kuncinya, lalu lanjutkan kuerinya.', 'Kolom yang dicari tersebar di dua tabel.'],
+  k5: ['Kueri Kartu K5', 'Pertanyaan terakhir: siapa pelanggan dengan belanja terbesar? Kamu perlu menggabungkan tabel, mengelompokkan pesanan per pelanggan, menjumlahkan, lalu mengurutkan.', 'Pertanyaannya diganti di tengah jalan!'],
+  sql: ['Terjemahkan ke SQL', 'Basis data sungguhan memakai bahasa SQL. Setiap kartu kueri punya padanan klausa SQL, misalnya SARING menjadi WHERE dan PILIH menjadi SELECT. Rakit SQL dari ubin, satu klausa per baris, dan hindari ubin palsu.', 'Ubin SQL palsu diselipkan.'],
+  sabot: ['Kueri Disabotase', 'Pengacau Data menghapus satu baris kueri, sehingga muncul galat. Temukan bagian yang salah, lalu perbaiki dengan ubin yang tepat.', 'Satu baris kueri dihapus diam-diam!'],
+  bos: ['Pelanggan Setia', 'Harga lilin naik. Dengan tabel terpisah, cukup ubah satu baris di tabel produk. Atasi kenaikan harganya, lalu cari pelanggan yang belanja di atas Rp100.000.', 'Harga lilin naik menjadi Rp18.000!'],
 };
 const msg34 = (t) => el('p', { class: 'reveal info' }, t);
 

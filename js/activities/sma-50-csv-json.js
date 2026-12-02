@@ -82,16 +82,16 @@ export function berkasAcak(rand) {
 // into column cards, converted, checked at the periksa gate, counted and packed
 // into JSON. Si Penyelundup Data sneaks broken rows past without an error.
 const HEAD50 = {
-  bongkar: ['Bongkar Baris CSV', 'Seret setiap baris ke kotak data atau rusak, lalu uji tiga ekspresi.', 'Baris rusakku menyamar!'],
-  tumbang: ['Program yang Tumbang', 'Jadilah program Rudi: ketuk kolom[2] di setiap baris.', 'Pak Joko lewat diam-diam, hehe.'],
-  gerbang: ['Rakit Gerbang Validasi', 'Lengkapi periksa dan perulangannya.', 'Gerbangmu bolong!'],
-  jaga: ['Jaga Gerbang', 'Setiap baris tiba di gerbang: ketuk lampu dan alasannya.', 'Aku datang bersepuluh!'],
-  hitung: ['Hitung Produktivitas', 'Masukkan kartu yang lolos ke kalkulator, lalu baca keluarannya.', 'Rata-rata saja, gampang!'],
-  json: ['Kemas ke JSON', 'Isi kartu JSON Bu Wati, lalu bandingkan ukuran berkasnya.', 'Angka jadi teks, teks jadi angka!'],
-  jelajah: ['Jelajah JSON', 'Ketuk jalan menuju nilai yang diminta.', 'Datamu kusembunyikan berlapis-lapis.'],
-  selundup: ['Penyelundup lawan Penjaga', 'Ramalkan hasil periksa untuk lima baris selundupan.', 'Kali ini barisku lebih licik!'],
-  subur: ['Berkas Tani Subur', 'Kelompok lain mengirim berkas baru. Jaga gerbangnya!', 'Berkas baru, penyamaran baru!'],
-  bos: ['Gerbang Super', 'Tambah aturan kewajaran dan nama ganda, lalu kenali csv.reader.', 'Panen 29 ton dari setengah hektare!'],
+  bongkar: ['Bongkar Baris CSV', 'Kelompok tani menyimpan laporan panen sebagai berkas CSV: setiap baris berisi nama, luas sawah dalam hektare, dan hasil gabah dalam kilogram, dipisahkan koma. Ada baris yang rusak. Seret setiap baris ke kotak data atau rusak, lalu uji tiga ekspresi Python untuk memecah baris.', 'Baris rusakku menyamar!'],
+  tumbang: ['Program yang Tumbang', 'Program Rudi menjumlahkan kolom hasil panen, tetapi berhenti di tengah jalan karena ada baris yang rusak. Jadilah program Rudi: ketuk kolom[2] di setiap baris sampai program tumbang.', 'Pak Joko lewat diam-diam, hehe.'],
+  gerbang: ['Rakit Gerbang Validasi', 'Supaya program tidak tumbang, setiap baris diperiksa dulu oleh fungsi validasi: jumlah kolom harus 3, luas dan hasil harus angka positif. Baris rusak dicatat alasannya, tidak dihitung. Lengkapi fungsi periksa dan perulangannya.', 'Gerbangmu bolong!'],
+  jaga: ['Jaga Gerbang', 'Setiap baris tiba di gerbang validasi. Ketuk lampu hijau bila baris boleh masuk data, atau lampu merah beserta alasannya.', 'Aku datang bersepuluh!'],
+  hitung: ['Hitung Produktivitas', 'Produktivitas adalah hasil panen dibagi luas sawah, dalam kg per hektare. Produktivitas kelompok dihitung dari total hasil dibagi total luas, bukan rata-rata produktivitas setiap petani. Masukkan kartu yang lolos ke kalkulator, lalu baca keluarannya.', 'Rata-rata saja, gampang!'],
+  json: ['Kemas ke JSON', 'Penyuluh meminta laporan dalam format JSON. Berbeda dengan CSV, JSON menyimpan nama kolom di setiap data dan membedakan angka dari teks. Isi kartu JSON Bu Wati, lalu bandingkan ukuran berkasnya dengan CSV.', 'Angka jadi teks, teks jadi angka!'],
+  jelajah: ['Jelajah JSON', 'JSON bisa berlapis: dictionary berisi list, dan list berisi dictionary. Untuk mengambil sebuah nilai, ikuti jalannya lapis demi lapis. Ketuk jalan menuju nilai yang diminta.', 'Datamu kusembunyikan berlapis-lapis.'],
+  selundup: ['Penyelundup lawan Penjaga', 'Si Penyelundup Data menyamarkan baris rusak dengan lebih licik, misalnya titik ribuan atau spasi di sekitar koma. Ramalkan hasil fungsi periksa untuk lima baris selundupan.', 'Kali ini barisku lebih licik!'],
+  subur: ['Berkas Tani Subur', 'Kelompok Tani Subur mengirim berkas baru dengan cara penulisan yang berbeda. Jaga gerbangnya: putuskan setiap baris masuk atau ditolak, beserta alasannya.', 'Berkas baru, penyamaran baru!'],
+  bos: ['Gerbang Super', 'Gerbang belum menangkap angka yang tidak masuk akal, seperti 29 ton dari setengah hektare, atau nama yang muncul dua kali. Tambahkan aturan kewajaran dan nama ganda, lalu kenali csv.reader dari pustaka Python.', 'Panen 29 ton dari setengah hektare!'],
 };
 const msg50 = (t) => el('p', { class: 'reveal info' }, t);
 const pyq = (s) => pyRepr(s);

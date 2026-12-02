@@ -72,16 +72,16 @@ export function kartu(S, { sorot = null, judul = true } = {}) {
 // rule words become classes, blanks in the blueprint are filled, the stock is
 // guarded from Hantu Stok Minus, and a busy day runs at the circulation desk.
 const HEAD47 = {
-  bedah: ['Bedah Aturan', 'Ketuk calon kelas dan calon metode, lalu seret atribut dan metode ke kartu kelasnya.', 'Aturannya panjang, pasti ada yang terlewat!'],
-  buku: ['Cetak Biru: Buku dan Guru', 'Isi bagian kosong pada keluar() dan kelas Guru.', 'Aku suka stok yang bisa minus…'],
-  pinjam: ['Cetak Biru: Peminjaman', 'Isi bagian kosong supaya setiap anggota memakai aturannya sendiri.', 'Tulis saja angka 7 dan 3, beres!'],
-  hantu: ['Usir Hantu Stok Minus', 'Jalankan kode Rudi baris demi baris, lalu pakai pintu keluar() dan masuk().', 'Ubah langsung saja _tersedia-nya!'],
-  panah: ['Adalah atau Punya?', 'Seret panah yang tepat ke setiap pasangan kelas.', 'Peminjaman adalah Buku, kan?'],
-  staf: ['Kelas Baru: Staf TU', 'Telusuri kelas yang menjawab, lalu susun kelas Staf.', 'Kelas baru pasti merusak semuanya!'],
-  sibuk1: ['Hari Sibuk: Perintah 1–6', 'Layani setiap perintah di meja sirkulasi.', 'Antreannya panjang hari ini!'],
-  sibuk2: ['Hari Sibuk: Perintah 7–12', 'Lanjutkan sampai perintah 12, lalu hitung dendanya.', 'Ada yang mengembalikan buku dua kali!'],
-  serang: ['Rancang dan Serang', 'Pilih tiga kartu uji di sekitar batas denda, lalu serang kode tim lain.', 'Kodeku sudah benar, coba saja!'],
-  bos: ['Daftar Tunggu', 'Setiap Buku punya Antrean. Susun perubahannya, lalu telusuri perintah 3 dan 9.', 'Stok habis? Pulang saja!'],
+  bedah: ['Bedah Aturan', 'Perpustakaan sekolah ingin program peminjaman supaya stok tidak minus dan denda dihitung seragam. Pada pemrograman berorientasi objek, kata benda dalam aturan menjadi calon kelas dan kata kerja menjadi calon metode. Ketuk calon kelas dan calon metode, lalu seret atribut dan metode ke kartu kelasnya.', 'Aturannya panjang, pasti ada yang terlewat!'],
+  buku: ['Cetak Biru: Buku dan Guru', 'Kelas adalah cetak biru. Metode keluar() di kelas Buku harus menolak peminjaman bila stok tersedia sudah habis. Guru adalah jenis Anggota dengan aturan sendiri. Isi bagian kosong pada keluar() dan kelas Guru.', 'Aku suka stok yang bisa minus…'],
+  pinjam: ['Cetak Biru: Peminjaman', 'Murid dan guru punya aturan berbeda untuk lama pinjam dan denda. Program yang baik menanyakan aturan itu kepada objek anggotanya, bukan menulis angka 7 dan 3 langsung di kode. Isi bagian kosong supaya setiap anggota memakai aturannya sendiri.', 'Tulis saja angka 7 dan 3, beres!'],
+  hantu: ['Usir Hantu Stok Minus', 'Atribut yang diawali garis bawah, seperti _tersedia, seharusnya hanya diubah lewat metode kelas itu. Kode Rudi mengubahnya langsung sehingga stok bisa minus. Jalankan kode Rudi baris demi baris, lalu pakai metode keluar() dan masuk() sebagai pintunya.', 'Ubah langsung saja _tersedia-nya!'],
+  panah: ['Adalah atau Punya?', 'Hubungan antarkelas ada dua jenis. Pewarisan berarti adalah, misalnya Guru adalah Anggota. Komposisi berarti punya, misalnya Peminjaman punya Buku. Seret panah yang tepat ke setiap pasangan kelas.', 'Peminjaman adalah Buku, kan?'],
+  staf: ['Kelas Baru: Staf TU', 'Staf TU juga boleh meminjam buku dengan aturannya sendiri. Telusuri kelas mana yang menjawab setiap pertanyaan aturan, lalu susun kelas Staf yang mewarisi Anggota tanpa merusak kelas lain.', 'Kelas baru pasti merusak semuanya!'],
+  sibuk1: ['Hari Sibuk: Perintah 1–6', 'Hari sibuk di meja sirkulasi. Setiap perintah pinjam atau kembalikan mengubah stok buku dan catatan peminjaman. Layani perintah 1 sampai 6 seperti program dan perhatikan perintah yang harus ditolak.', 'Antreannya panjang hari ini!'],
+  sibuk2: ['Hari Sibuk: Perintah 7–12', 'Lanjutkan sampai perintah 12. Ada yang mengembalikan buku dua kali, dan ada yang terlambat. Layani setiap perintah, lalu hitung dendanya.', 'Ada yang mengembalikan buku dua kali!'],
+  serang: ['Rancang dan Serang', 'Kartu uji terbaik ada di sekitar batas, misalnya tepat di hari denda mencapai batas tertinggi. Pilih tiga kartu uji di sekitar batas denda, lalu serang kode tim lain.', 'Kodeku sudah benar, coba saja!'],
+  bos: ['Daftar Tunggu', 'Bila stok habis, peminjam kini masuk daftar tunggu, sehingga setiap Buku punya Antrean. Susun perubahan kelasnya, lalu telusuri perintah 3 dan 9.', 'Stok habis? Pulang saja!'],
 };
 const msg47 = (t) => el('p', { class: 'reveal info' }, t);
 

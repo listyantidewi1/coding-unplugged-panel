@@ -54,16 +54,16 @@ export const POSISI = ['def posisi_sisip(a, x):', '    kiri = 0', '    kanan = l
 // Counter staff at a puskesmas sort queue numbers by insertion and find them
 // with left and right clips; Si Selisih Satu hides three off-by-one bugs.
 const HEAD44 = {
-  sisip: ['Sisipkan Kartu Antrean', 'Seret kartu kunci ke celah yang tepat. Setiap geseran satu token.', 'Nomor antrean datang acak!'],
-  pita: ['Pita Bagian Urut', 'Ketuk kartu terakhir yang sudah pasti urut.', 'Bagian mana yang sudah aman?'],
-  balap: ['Balap Data Hampir Urut', 'Ramalkan token dua deret, lalu lihat balapannya.', 'Data terbalik datang!'],
-  j114: ['Jepit Kiri dan Kanan', 'Buka kartu tengah, lalu geser jepit. Cari nomor 114.', 'Lima belas kartu tertutup!'],
-  j103: ['Nomor yang Tidak Ada', 'Cari nomor 103 dengan jepit kiri dan kanan.', 'Nomor 103 belum datang…'],
-  ab: ['Bongkar Bug A dan B', 'Pilih kartu uji yang membongkar bug, lalu ketuk baris yang diubah.', 'Dua baris pengurutan kuubah sedikit!'],
-  c: ['Bongkar Bug C', 'Pilih nomor uji yang membongkar bug pencarian biner, lalu perbaiki.', 'Pencarianku kadang melewatkan satu kartu!'],
-  sort: ['Kotak Peralatan Pustaka', 'Ramalkan sorted() dan sort(), lalu bongkar jebakan None.', 'masuk = masuk.sort() kelihatan benar…'],
-  bisect: ['Pakai bisect', 'Hitung bisect_left dan rakit fungsi ada().', 'bisect_left tidak pernah memberi -1!'],
-  bos: ['Penyisip Setengah Terbuka', 'Lengkapi posisi_sisip dengan rentang setengah terbuka.', 'kanan = len(a)? Berani?'],
+  sisip: ['Sisipkan Kartu Antrean', 'Nomor antrean puskesmas tiba di server tidak berurutan karena sinyal naik turun. Pengurutan sisip mengambil satu kartu kunci, lalu menggeser kartu yang lebih besar ke kanan sampai ada celah yang tepat untuk kunci itu. Seret kartu kunci ke celah yang tepat. Setiap geseran dihitung satu token.', 'Nomor antrean datang acak!'],
+  pita: ['Pita Bagian Urut', 'Invarian adalah hal yang selalu benar di setiap putaran. Pada pengurutan sisip, sebelum putaran ke-i, kartu nomor 0 sampai i − 1 sudah pasti urut. Ketuk kartu terakhir yang sudah pasti urut.', 'Bagian mana yang sudah aman?'],
+  balap: ['Balap Data Hampir Urut', 'Banyak geseran pengurutan sisip bergantung pada keadaan data. Data yang hampir urut butuh sedikit geseran, sedangkan data terbalik butuh sangat banyak. Ramalkan token untuk kedua deret, lalu lihat balapannya.', 'Data terbalik datang!'],
+  j114: ['Jepit Kiri dan Kanan', 'Setelah urut, petugas bisa mencari nomor dengan pencarian biner. Jepit kiri dan kanan menandai bagian yang masih mungkin berisi nomor itu. Buka kartu di tengah, lalu geser salah satu jepit sehingga separuh kartu dibuang. Cari nomor 114.', 'Lima belas kartu tertutup!'],
+  j103: ['Nomor yang Tidak Ada', 'Bagaimana pencarian biner tahu sebuah nomor tidak ada? Program berhenti ketika jepit kiri melewati jepit kanan. Cari nomor 103 dengan jepit kiri dan kanan sampai yakin nomor itu belum datang.', 'Nomor 103 belum datang…'],
+  ab: ['Bongkar Bug A dan B', 'Si Selisih Satu mengubah satu angka di dua versi pengurutan, misalnya batas range yang kurang satu. Kesalahan selisih satu sering hanya ketahuan dengan data tertentu. Pilih kartu uji yang membongkar bug, lalu ketuk baris yang diubah.', 'Dua baris pengurutan kuubah sedikit!'],
+  c: ['Bongkar Bug C', 'Versi C pencarian biner kadang melewatkan satu kartu. Pilih nomor uji yang membongkar bugnya, lalu perbaiki baris yang salah.', 'Pencarianku kadang melewatkan satu kartu!'],
+  sort: ['Kotak Peralatan Pustaka', 'Python sudah menyediakan pengurutan. sorted(a) membuat list baru yang urut, sedangkan a.sort() mengurutkan list itu sendiri dan mengembalikan None. Ramalkan hasil keduanya, lalu bongkar jebakan None.', 'masuk = masuk.sort() kelihatan benar…'],
+  bisect: ['Pakai bisect', 'Pustaka bisect menjalankan pencarian biner untuk kita. bisect_left memberi posisi tempat sebuah nomor seharusnya disisipkan, bukan −1 bila tidak ada. Hitung bisect_left, lalu rakit fungsi ada() yang memakai hasilnya dengan benar.', 'bisect_left tidak pernah memberi -1!'],
+  bos: ['Penyisip Setengah Terbuka', 'Rentang setengah terbuka berarti jepit kiri ikut dihitung, tetapi jepit kanan tidak. Cara ini mengurangi kesalahan selisih satu. Lengkapi fungsi posisi_sisip dengan rentang setengah terbuka.', 'kanan = len(a)? Berani?'],
 };
 const msg44 = (t) => el('p', { class: 'reveal info' }, t);
 const urutUrut = (a) => [...a].sort((x, y) => x - y);

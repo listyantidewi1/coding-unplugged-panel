@@ -460,12 +460,12 @@ function randomPlates(rand, n = 8) {
 }
 
 const HEAD17 = {
-  pion: ['Pion Keadaan', 'Geser pion mengikuti pita, lalu putuskan palangnya.'],
-  rakit: ['Rakit Mesin', 'Pasang panah dan keadaan terima sampai mesin lulus uji.'],
-  antre: ['Antrean Mobil', 'Buka atau tutup palang untuk setiap plat. Pion acuan membuktikannya.'],
-  pola: ['Rumus Pola', 'Isi lubang ekspresi reguler dengan ubin yang tepat.'],
-  surel: ['Gerbang Surel', 'Automata dengan putaran: nama boleh sepanjang apa pun.'],
-  boss: ['Mesin Jadi Program', 'Ubah automata menjadi program, lalu cari celahnya.'],
+  pion: ['Pion Keadaan', 'Kamera parkir kadang salah membaca plat nomor, jadi program harus memeriksa apakah tulisan yang terbaca berbentuk plat yang sah. Automata membaca pita karakter satu per satu dan memindahkan pion dari keadaan ke keadaan mengikuti panah. Bila tidak ada panah yang cocok, pion masuk MATI. Geser pion mengikuti pita, lalu putuskan apakah palang dibuka.'],
+  rakit: ['Rakit Mesin', 'Sekarang rakit sendiri automata pemeriksa plat. Setiap panah diberi label jenis karakter, misalnya huruf, spasi, atau angka 1–9. Keadaan terima adalah keadaan tempat pion boleh berhenti bila platnya sah. Pasang panah dan keadaan terima sampai mesin lulus uji 12 plat.'],
+  antre: ['Antrean Mobil', 'Mobil antre di gerbang parkir. Untuk setiap plat, putuskan apakah palang dibuka (plat sah) atau ditutup. Pion acuan menjalankan automata untuk membuktikan apakah keputusanmu benar.'],
+  pola: ['Rumus Pola', 'Programmer biasanya menulis aturan plat sebagai ekspresi reguler, yaitu rumus pola teks. [A-Z] berarti satu huruf kapital, [0-9] satu angka, dan {1,2} berarti muncul 1 sampai 2 kali. Isi lubang rumus dengan ubin yang tepat supaya polanya sama dengan aturan plat.'],
+  surel: ['Gerbang Surel', 'Gerbang yang sama dipakai untuk memeriksa alamat surel sekolah. Nama sebelum @ boleh sepanjang apa pun, jadi automata ini punya panah yang berputar kembali ke keadaan yang sama. Geser pion mengikuti pita dan putuskan apakah alamatnya sah.'],
+  boss: ['Mesin Jadi Program', 'Automata bisa ditulis sebagai program: tabel TRANSISI menyimpan semua panah, dan program memindahkan keadaan untuk setiap karakter. Lengkapi bagian program yang kosong, lalu cari celah, yaitu tulisan yang lolos padahal seharusnya ditolak.'],
 };
 
 export default {

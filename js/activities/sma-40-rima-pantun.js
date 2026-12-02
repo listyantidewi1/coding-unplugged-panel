@@ -63,16 +63,16 @@ const pantunView = (key, ver = null) => el('div', { class: 'ri-pantun' }, el('sm
 // Letter cards with positive and negative indexes; Si Pengecoh slips in
 // punctuation, capitals and invisible spaces.
 const HEAD40 = {
-  gunting: ['Gunting Kartu Huruf', 'Geser jendela potongan: ketuk kartu awal dan kartu akhir.', 'Menyembunyikan koma di ujung kata!'],
-  method: ['Mesin Pengubah Teks', 'Seret hasil setiap method ke tempatnya.', 'Menukar hasil mesin!'],
-  v1: ['Mesin Versi Pertama', 'Ambil dua kartu terakhir setiap baris, lalu jatuhkan putusan.', 'Tanda baca diselipkan di ujung baris!'],
-  untung: ['Lulus karena Untung?', 'Jalankan mesin pada pantun 3, lalu periksa alasannya.', '"Mesinnya pasti sudah benar!"'],
-  kapital: ['Serangan Huruf Kapital', 'Ramalkan bunyi baris kapital, lalu pasang perbaikannya.', 'Baris ketiga diubah jadi KAPITAL!'],
-  spasi: ['Spasi Tak Terlihat', 'Temukan karakter tersembunyi, lalu pasang pembersihnya.', 'Menyelipkan spasi setelah koma!'],
-  rakit: ['Rakit Mesin yang Lebih Baik', 'Susun baris 12 dan 18, lalu uji tiga pantun.', 'Menukar kartu baris!'],
-  kata: ['Hitung Kata', 'Ketuk setiap kata untuk menghitungnya.', 'Menyelipkan kata tambahan!'],
-  duel: ['Duel Pantun Pengecoh', 'Susun pantun yang lulus mesin padahal buruk.', 'Kini giliranmu menjadi pengecoh!'],
-  bos: ['Bunyi yang Sesungguhnya', 'Jadilah bunyi_vokal: mundur sampai bertemu vokal.', '"Pantun 3 pasti ditolak lagi!"'],
+  gunting: ['Gunting Kartu Huruf', 'Panitia lomba pantun ingin program yang memeriksa rima. Program mengambil potongan teks dengan indeks: s[-1] adalah huruf terakhir dan s[-2:] dua huruf terakhir. Geser jendela potongan dengan mengetuk kartu awal dan kartu akhir.', 'Menyembunyikan koma di ujung kata!'],
+  method: ['Mesin Pengubah Teks', 'Python punya method untuk mengubah teks, misalnya upper() menjadi huruf kapital, strip() membuang spasi di tepi, dan split() memecah kalimat menjadi kata. Seret hasil setiap method ke tempatnya.', 'Menukar hasil mesin!'],
+  v1: ['Mesin Versi Pertama', 'Pantun yang baik berima a-b-a-b: bunyi akhir baris 1 sama dengan baris 3, dan baris 2 sama dengan baris 4. Mesin versi pertama hanya mengambil dua huruf terakhir setiap baris. Ambil dua kartu terakhir setiap baris, lalu jatuhkan putusan.', 'Tanda baca diselipkan di ujung baris!'],
+  untung: ['Lulus karena Untung?', 'Sebuah pantun lulus pemeriksaan, tetapi belum tentu karena mesinnya benar. Jalankan mesin pada pantun 3, lalu periksa apakah pantun itu lulus karena alasan yang tepat.', '"Mesinnya pasti sudah benar!"'],
+  kapital: ['Serangan Huruf Kapital', 'Si Pengecoh mengubah baris ketiga menjadi huruf kapital. Bagi Python, "AH" dan "ah" berbeda, jadi mesin menolak pantun yang sebenarnya benar. Ramalkan bunyi baris kapital, lalu pasang perbaikannya dengan lower().', 'Baris ketiga diubah jadi KAPITAL!'],
+  spasi: ['Spasi Tak Terlihat', 'Spasi setelah koma tidak terlihat di layar, tetapi tetap karakter. Karena itu dua huruf terakhir menjadi koma dan spasi. Temukan karakter tersembunyi, lalu pasang pembersihnya dengan strip().', 'Menyelipkan spasi setelah koma!'],
+  rakit: ['Rakit Mesin yang Lebih Baik', 'Gabungkan semua perbaikan menjadi mesin yang lebih baik: bersihkan spasi dan tanda baca, ubah ke huruf kecil, lalu ambil bunyi akhir. Susun baris 12 dan 18, lalu uji tiga pantun.', 'Menukar kartu baris!'],
+  kata: ['Hitung Kata', 'Setiap baris pantun biasanya terdiri atas 4 sampai 5 kata. split() memecah baris menjadi daftar kata, dan len() menghitungnya. Ketuk setiap kata untuk menghitungnya, lalu periksa baris mana yang terlalu panjang.', 'Menyelipkan kata tambahan!'],
+  duel: ['Duel Pantun Pengecoh', 'Mesin hanya memeriksa bentuk, bukan makna. Kini giliranmu menjadi pengecoh: susun pantun yang lulus mesin padahal isinya buruk.', 'Kini giliranmu menjadi pengecoh!'],
+  bos: ['Bunyi yang Sesungguhnya', 'Dua huruf terakhir belum tentu bunyi yang sebenarnya. Fungsi bunyi_vokal mundur dari huruf terakhir sampai bertemu huruf vokal. Jadilah bunyi_vokal untuk setiap baris dan temukan bunyi yang sesungguhnya.', '"Pantun 3 pasti ditolak lagi!"'],
 };
 const msg40 = (t) => el('p', { class: 'reveal info' }, t);
 const S40 = 'menyerah,';

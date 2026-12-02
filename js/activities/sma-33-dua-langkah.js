@@ -124,16 +124,16 @@ export const PODIUM = ['3', '2', '1'];
 export const HABITS = [['h1', '🤐 Kode OTP, PIN, dan sandi tidak diberikan kepada siapa pun', true], ['h2', '🔐 Nyalakan dua langkah', true], ['h3', '🗝 Sandi berbeda untuk setiap akun, simpan di manajer kata sandi', true], ['h4', '🔍 Periksa alamat situs sebelum masuk', true], ['h5', '🔔 Pemberitahuan transaksi menyala', true], ['x1', '📝 Simpan PIN di catatan ponsel', false, 'Catatan biasa bisa dibaca siapa pun yang memegang ponsel.'], ['x2', '🎂 Pakai tanggal lahir sebagai PIN', false, 'Tanggal lahir mudah ditebak.'], ['x3', '🎁 Klik tautan hadiah untuk memastikan', false, 'Tautan hadiah adalah jalan masuk penipuan.']];
 export const GRANNY = [['tutup', '📵 Tutup telepon', 0], ['buka', '📱 Buka aplikasi resmi sendiri', 1], ['cek', '🔍 Periksa transaksi, lalu ganti sandi bila perlu', 2], ['sebut', '🔢 Sebutkan kode supaya cepat selesai', -1, 'Kode tidak boleh diberikan kepada siapa pun, termasuk "petugas".'], ['balik', '☎️ Telepon balik nomor si penelepon', -1, 'Nomor itu milik penipu; hubungi layanan lewat aplikasi resmi.']];
 const HEAD33 = {
-  hitung: ['Hitung Waktu Bobol', 'Setel kalkulator sesuai kartu sandi (tanpa mengetik sandi), lalu uji di mesin pembobol.'],
-  langsung: ['Tebakan Langsung', 'Di aplikasi penyerang hanya bisa 20 tebakan per jam. Seret angka ke rumus.'],
-  drama: ['Drama Pencurian Akun', 'Jalankan skenario A dan B, lalu tunjuk langkah tempat serangan B berhenti.'],
-  dramaC: ['Penelepon Misterius', 'Skenario C: apa yang dilakukan Sekar? Lalu hitung kode sekali pakai mainan.'],
-  telepon: ['Telepon Berdering', 'Lima pesan masuk. Asli atau penipuan? Penipuan yang dipercaya menguras saldo.'],
-  gembok: ['Pilih Gembok', 'Seret setiap moda ke penjelasannya, lalu susun podium yang paling tahan situs palsu.'],
-  benteng: ['Atur Benteng Akun', 'Setiap pengaturan yang tepat menambah satu bata benteng.'],
-  duel1: ['Duel Serangan I', 'Seret kartu pertahanan ke serangan sebelum waktunya habis.'],
-  duel2: ['Duel Serangan II', 'Tiga serangan lagi. Seret pertahanannya sebelum waktunya habis.'],
-  bos: ['Uji Nenek', 'Susun poster lima kebiasaan aman, lalu bantu Nenek menghadapi penelepon.'],
+  hitung: ['Hitung Waktu Bobol', 'Akun dompet digital Sekar dibobol karena ia memakai satu kata sandi di semua akun. Waktu menebak kata sandi bergantung pada banyak kemungkinan: banyak pilihan karakter dipangkatkan panjang sandi. Setel kalkulator sesuai kartu sandi, tanpa mengetik sandinya, lalu uji di mesin pembobol.'],
+  langsung: ['Tebakan Langsung', 'Bila penyerang menebak langsung di aplikasi, aplikasi membatasi hanya 20 tebakan per jam. Seret angka ke rumus untuk menghitung berapa tahun yang dibutuhkan untuk menebak PIN 6 angka.'],
+  drama: ['Drama Pencurian Akun', 'Kode sekali pakai (OTP) dikirim ke ponsel pemilik setiap kali ada yang masuk, jadi kata sandi saja tidak cukup. Jalankan skenario A tanpa OTP dan skenario B dengan OTP, lalu tunjuk langkah tempat serangan B berhenti.'],
+  dramaC: ['Penelepon Misterius', 'Skenario C: penyerang sudah punya kata sandi Sekar, lalu menelepon berpura-pura menjadi petugas dan meminta kode OTP. Tentukan apa yang harus dilakukan Sekar, lalu hitung kode sekali pakai mainan.'],
+  telepon: ['Telepon Berdering', 'Lima pesan masuk ke ponsel Sekar. Penipu sering memakai hadiah, ancaman, atau desakan waktu. Putuskan apakah setiap pesan asli atau penipuan. Penipuan yang dipercaya akan menguras saldo.'],
+  gembok: ['Pilih Gembok', 'Ada beberapa cara masuk akun: PIN, sidik jari, kode SMS, aplikasi autentikator, dan kunci keamanan fisik. Seret setiap cara ke penjelasannya, lalu susun podium dari yang paling tahan situs palsu.'],
+  benteng: ['Atur Benteng Akun', 'Akun dompet digital Sekar punya banyak pengaturan keamanan. Pilih pengaturan yang tepat untuk setiap baris. Setiap pengaturan yang tepat menambah satu bata benteng.'],
+  duel1: ['Duel Serangan I', 'Duel serangan: setiap serangan punya pertahanan yang tepat. Seret kartu pertahanan ke serangannya sebelum waktunya habis.'],
+  duel2: ['Duel Serangan II', 'Tiga serangan lagi datang. Seret pertahanan yang tepat ke setiap serangan sebelum waktunya habis.'],
+  bos: ['Uji Nenek', 'Nenek Sekar juga memakai dompet digital dan sering ditelepon orang asing. Susun poster lima kebiasaan aman yang mudah diingat, lalu bantu Nenek menghadapi penelepon.'],
 };
 const msg33 = (t) => el('p', { class: 'reveal info' }, t);
 function wallet() {

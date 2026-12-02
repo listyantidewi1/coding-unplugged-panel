@@ -362,15 +362,15 @@ function twoStackRound(wrap, ctx, done) {
 }
 
 const HEAD03 = {
-  piring: ['Meja Piring', 'Kalian mesin aplikasi puskesmas yang sedang diuji. Pemanasan di dapur hajatan: jalankan perintah tumpukan piring dengan tangan.'],
-  urutan: ['Tebak Urutan', 'Piring merah, biru, hijau, kuning datang berurutan. Bisakah pesanan urutan ambil ini dibuat dengan satu tumpukan?'],
-  loket: ['Loket', 'Loket pendaftaran puskesmas memakai antrean. Jalankan perintah DATANG dan LAYANI.'],
-  salah: ['Loket Salah Pasang', 'Programnya keliru memakai tumpukan untuk loket! Jalankan perintah yang sama dan lihat siapa yang dilayani.'],
-  kurung: ['Satpam Kurung', 'Aplikasi menghitung dosis obat dari rumus. Periksa pasangan kurungnya: untuk setiap kurung yang disorot, tekan Taruh di tumpukan, Pasangkan dengan puncak, atau tombol 🚨 bila ada masalah. Di akhir rumus, tentukan apakah rumusnya sah.'],
-  undo: ['Urungkan dan Ulangi', 'Petugas mengetik pengumuman. Jalankan aksi satu per satu dengan dua tumpukan.'],
-  triase: ['Triase', 'Satu dokter, 10 menit per pasien, mulai 08.00. Gelang merah dulu, lalu kuning, lalu hijau.'],
-  fifo: ['Triase: Antrean Biasa', 'Bandingkan: hari ini aplikasi memakai antrean biasa. Siapa datang dulu, dilayani dulu.'],
-  boss: ['Antrean dari Dua Tumpukan', 'Mesin puskesmas hanya punya dua tumpukan, MASUK dan KELUAR. Bisakah keduanya melayani pasien seperti antrean?'],
+  piring: ['Meja Piring', 'Sebelum menguji aplikasi puskesmas, kalian pemanasan di dapur hajatan. Tumpukan piring adalah contoh tumpukan (stack): piring yang terakhir ditaruh selalu diambil lebih dulu. Jalankan setiap perintah TARUH dan AMBIL dengan tangan. Berhasil bila semua perintah selesai tanpa salah.'],
+  urutan: ['Tebak Urutan', 'Piring merah, biru, hijau, dan kuning datang berurutan dari dapur. Dengan satu tumpukan, kamu boleh menaruh piring yang datang dan mengambil piring teratas kapan saja. Coba hasilkan urutan ambil sesuai pesanan. Bila pesanan itu mustahil dibuat, tekan Tidak mungkin.'],
+  loket: ['Loket', 'Loket pendaftaran puskesmas memakai antrean (queue): pasien yang datang lebih dulu dilayani lebih dulu. DATANG berarti pasien baru berdiri di belakang antrean. LAYANI berarti pasien paling depan dilayani. Jalankan perintahnya satu per satu.'],
+  salah: ['Loket Salah Pasang', 'Program loket ini keliru memakai tumpukan, bukan antrean. Jalankan perintah DATANG dan LAYANI yang sama dengan tumpukan, lalu lihat siapa yang dilayani lebih dulu. Inilah mengapa pilihan struktur data penting: pasien yang datang pertama bisa dilayani terakhir.'],
+  kurung: ['Satpam Kurung', 'Aplikasi menghitung dosis obat dari rumus. Rumus hanya sah bila setiap kurung buka punya kurung tutup yang cocok dengan urutan yang benar. Satpam memakai tumpukan: kurung buka ditaruh di tumpukan, kurung tutup dipasangkan dengan puncak tumpukan. Untuk setiap kurung yang disorot, tekan Taruh di tumpukan, Pasangkan dengan puncak, atau 🚨 bila ada masalah. Di akhir rumus, tentukan apakah rumusnya sah.'],
+  undo: ['Urungkan dan Ulangi', 'Formulir pasien punya tombol urungkan dan ulangi, dan keduanya memakai tumpukan. Setiap aksi baru ditaruh di tumpukan Urungkan. URUNGKAN memindahkan aksi teratas ke tumpukan Ulangi, dan ULANGI mengembalikannya. Jalankan aksi petugas satu per satu sambil memperhatikan teks pengumumannya.'],
+  triase: ['Triase', 'Pada triase, pasien yang lebih gawat didahulukan: gelang merah dilayani dulu, lalu kuning, lalu hijau. Puskesmas punya satu dokter, 10 menit per pasien, mulai pukul 08.00. Setiap kali dokter selesai, ketuk pasien berikutnya di ruang tunggu menurut warna gelangnya. Cara ini disebut antrean prioritas.'],
+  fifo: ['Triase: Antrean Biasa', 'Bandingkan dengan triase: hari ini aplikasi memakai antrean biasa, yaitu siapa datang dulu dilayani dulu tanpa melihat warna gelang. Pilih pasien berikutnya setiap kali dokter selesai, lalu lihat berapa lama pasien bergelang merah harus menunggu.'],
+  boss: ['Antrean dari Dua Tumpukan', 'Mesin puskesmas hanya punya dua tumpukan, MASUK dan KELUAR, padahal loket butuh antrean. Pasien yang datang ditaruh di MASUK. Tuang memindahkan isi MASUK ke KELUAR sehingga urutannya terbalik, dan pasien dilayani dari puncak KELUAR. Berhasil bila pasien dilayani sesuai urutan datangnya.'],
 };
 
 export default {

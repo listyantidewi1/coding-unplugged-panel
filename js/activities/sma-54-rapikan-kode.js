@@ -208,16 +208,16 @@ const BARIS54 = BAYU.flatMap((s, i) => {
   return i === 21 ? [{ no: 22, t: '  h = sorted(t.items(),' }, { no: 22, t: '    key=lambda x: x[1], reverse=True)', lanjut: true }] : [{ no: i + 1, t }];
 });
 const HEAD54 = {
-  telusur: ['Telusuri Papan Skor Lama', 'Geser token regu ke skor barunya, catatan demi catatan.', 'Kodenya jalan, kan? Buat apa dipahami?'],
-  ciri: ['Ciri Kode Warisan', 'Tempel stiker 🔢 di setiap baris angka poin, lalu namai cirinya.', 'Angka poinku tersebar. Temukan semuanya!'],
-  foto: ['Abadikan Perilaku Lama', 'Potret keluaran T1–T7 apa adanya, lalu tandai yang melanggar aturan.', 'Langsung perbaiki saja, tak perlu foto!'],
-  pugar: ['Pugar Langkah demi Langkah', 'Pasang nama baru dan tabel ATURAN. T1–T7 harus tetap hijau.', 'Satu langkah besar saja, lebih cepat!'],
-  rudi: ['Kembar Palsu Rudi', 'Susun catatan yang membuat kode Kak Bayu dan versi Rudi berbeda.', 'Aku lulus T1–T7. Kita kembar, kan?'],
-  bongkar: ['Bongkar Si Kembar Palsu', 'Tandai uji yang akan gagal, lalu jalankan T1–T7.', 'Versi Rina dan Dodi lebih baik, kok.'],
-  babak4: ['Babak 4 Salah Ketik', 'Ramalkan keluaran kedua versi untuk ("Melati", 4, "B").', 'Diam-diam saja, tak ada yang tahu.'],
-  perbaiki: ['Perbaiki Bug dengan Sengaja', 'Tambah poin lewat, perbarui harapan uji, lalu siapkan babak 4.', 'Bug lewat itu sudah tradisi!'],
-  kartu: ['Sama atau Beda?', 'Cap setiap kartu perubahan. Cap Beda harus disertai catatan pembeda.', 'Semua kartu ini kelihatan sama.'],
-  bos: ['Pengacak yang Rabun', 'Ramalkan versi yang lolos pengacak, lalu jadikan kasus langka uji T8.', 'Pengacakmu tak akan menemukanku!'],
+  telusur: ['Telusuri Papan Skor Lama', 'Program skor cerdas cermat buatan Kak Bayu menerima catatan (regu, babak, jawaban), dengan B benar, S salah, L lewat. Sebelum merapikan kode, pahami dulu perilakunya. Geser token regu ke skor barunya, catatan demi catatan.', 'Kodenya jalan, kan? Buat apa dipahami?'],
+  ciri: ['Ciri Kode Warisan', 'Kode warisan adalah kode lama yang masih dipakai tetapi sulit diubah. Salah satu cirinya angka ajaib: angka poin tersebar di banyak baris tanpa nama. Tempel stiker 🔢 di setiap baris angka poin, lalu namai cirinya.', 'Angka poinku tersebar. Temukan semuanya!'],
+  foto: ['Abadikan Perilaku Lama', 'Sebelum refaktor, potret dulu keluaran program apa adanya sebagai uji T1–T7. Uji ini menjaga agar perilaku lama tidak berubah tanpa sengaja. Catat keluaran setiap uji, lalu tandai yang melanggar aturan lomba.', 'Langsung perbaiki saja, tak perlu foto!'],
+  pugar: ['Pugar Langkah demi Langkah', 'Refaktor dilakukan selangkah demi selangkah: ganti nama yang samar dengan nama jelas, lalu kumpulkan angka poin di tabel ATURAN. Setelah setiap langkah, uji T1–T7 harus tetap hijau.', 'Satu langkah besar saja, lebih cepat!'],
+  rudi: ['Kembar Palsu Rudi', 'Versi Rudi lulus T1–T7, tetapi belum tentu sama dengan kode Kak Bayu untuk semua catatan. Susun deretan catatan yang membuat keluaran kode Kak Bayu dan versi Rudi berbeda. Itulah kembar palsu.', 'Aku lulus T1–T7. Kita kembar, kan?'],
+  bongkar: ['Bongkar Si Kembar Palsu', 'Rina dan Dodi juga merapikan kode dengan caranya sendiri. Ramalkan uji mana yang akan gagal pada versi mereka, lalu jalankan T1–T7 untuk membuktikannya.', 'Versi Rina dan Dodi lebih baik, kok.'],
+  babak4: ['Babak 4 Salah Ketik', 'Kode lama tidak punya aturan babak 4. Bila ada catatan babak 4 karena salah ketik, kode Kak Bayu dan versi rapi bisa bereaksi berbeda. Ramalkan keluaran kedua versi untuk ("Melati", 4, "B").', 'Diam-diam saja, tak ada yang tahu.'],
+  perbaiki: ['Perbaiki Bug dengan Sengaja', 'Refaktor tidak mengubah perilaku, sedangkan memperbaiki bug sengaja mengubahnya. Kode lama mengurangi skor regu yang lewat, padahal lewat seharusnya 0 poin. Perbaiki tabel ATURAN, perbarui harapan uji, lalu siapkan babak 4.', 'Bug lewat itu sudah tradisi!'],
+  kartu: ['Sama atau Beda?', 'Setiap kartu menawarkan satu perubahan kode. Cap Sama bila perilakunya tidak berubah untuk catatan apa pun, dan cap Beda bila ada catatan yang hasilnya berubah. Cap Beda harus disertai catatan pembeda sebagai buktinya.', 'Semua kartu ini kelihatan sama.'],
+  bos: ['Pengacak yang Rabun', 'Pengacak membuat banyak catatan acak dan membandingkan dua versi kode. Kasus langka bisa lolos dari pengacak. Ramalkan versi mana yang lolos, lalu jadikan kasus langkanya uji T8 supaya selalu diperiksa.', 'Pengacakmu tak akan menemukanku!'],
 };
 const msg54 = (t) => el('p', { class: 'reveal info' }, t);
 const dua54 = (...k) => el('div', { class: 'pk54-dua' }, ...k);

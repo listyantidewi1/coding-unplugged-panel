@@ -104,16 +104,16 @@ export const FIXES = [
 ];
 
 const HEAD26 = {
-  malas: ['Pertanyaan Pertama', 'Hitung kesalahan mesin malas, lalu pasang pertanyaan pertama yang paling sedikit salah.'],
-  cabang: ['Tumbuhkan Cabang', 'Bagi sepuluh pelamar berpenghasilan rendah dengan pertanyaan terbaik.'],
-  pohon: ['Pohon Lengkap', 'Isi setiap kotak pohon sampai kesalahan pada data tahun lalu 0.'],
-  uji: ['Uji Pelamar Baru', 'Turunkan setiap pelamar baru dari puncak pohon sampai ke daun.'],
-  matriks: ['Matriks dan Rapor Keadilan', 'Isi matriks kebingungan, lalu bandingkan pelamar rumah dekat dan jauh.'],
-  detektif: ['Detektif Bias', 'Temukan siapa yang salah ditolak, ciri bersamanya, dan asal biasnya.'],
-  duel: ['Pohon Tanpa Rumah Jauh', 'Bangun pohon tanpa pertanyaan "Rumah jauh?" sampai sama dengan syarat resmi.'],
-  label: ['Perbaiki Label', 'Perbaiki keputusan lama yang tidak adil dan lihat pohonnya berubah.'],
-  tugas: ['Mesin atau Manusia', 'Seret setiap tugas: boleh dibantu mesin, atau harus diputuskan manusia.'],
-  bos: ['Variabel Pengganti', 'Kolom "rumah jauh" dihapus, tetapi ada kolom "asal SMP". Bongkar biasnya.'],
+  malas: ['Pertanyaan Pertama', 'Yayasan beasiswa ingin mesin yang memilah pelamar dengan belajar dari keputusan panitia tahun lalu: D berarti diterima dan X ditolak. Mesin malas menolak semua pelamar, dan banyak yang salah. Pohon keputusan memilah pelamar dengan pertanyaan ya atau tidak. Hitung kesalahan mesin malas, lalu pasang pertanyaan pertama yang paling sedikit salah.'],
+  cabang: ['Tumbuhkan Cabang', 'Pertanyaan pertama sudah memisahkan pelamar berpenghasilan rendah. Sekarang bagi kesepuluh pelamar itu lagi dengan pertanyaan berikutnya. Tarik setiap tuas untuk mencoba pertanyaan, lalu pasang pertanyaan yang paling sedikit salah.'],
+  pohon: ['Pohon Lengkap', 'Lengkapi pohon keputusan: setiap kotak berisi pertanyaan, atau daun berisi keputusan diterima atau ditolak. Isi setiap kotak sampai pohon tidak membuat kesalahan pada data tahun lalu.'],
+  uji: ['Uji Pelamar Baru', 'Pohon sudah jadi. Sekarang uji pada pelamar tahun ini. Turunkan setiap pelamar baru dari puncak pohon, jawab pertanyaan di setiap kotak sesuai data pelamar, sampai tiba di daun keputusan.'],
+  matriks: ['Matriks dan Rapor Keadilan', 'Matriks kebingungan membandingkan keputusan pohon dengan keputusan panitia: berapa yang benar diterima, benar ditolak, salah diterima, dan salah ditolak. Isi matriksnya, lalu bandingkan hasil untuk pelamar yang rumahnya dekat dan yang jauh.'],
+  detektif: ['Detektif Bias', 'Pohon menolak beberapa pelamar yang seharusnya diterima. Bias adalah kesalahan yang selalu merugikan kelompok yang sama. Temukan siapa yang salah ditolak, ciri yang mereka miliki bersama, dan asal biasnya.'],
+  duel: ['Pohon Tanpa Rumah Jauh', 'Pertanyaan "Rumah jauh?" ikut terbawa dari keputusan panitia lama yang tidak adil. Bangun pohon baru tanpa pertanyaan itu, sampai keputusannya sama dengan syarat resmi beasiswa.'],
+  label: ['Perbaiki Label', 'Pohon belajar dari keputusan lama. Bila keputusan lama tidak adil, pohon ikut tidak adil. Perbaiki label keputusan lama yang tidak sesuai syarat resmi, lalu lihat bagaimana pohon yang dilatih ulang berubah.'],
+  tugas: ['Mesin atau Manusia', 'Tidak semua keputusan boleh diserahkan kepada mesin. Seret setiap tugas seleksi ke kotak yang tepat: boleh dibantu mesin, atau harus diputuskan manusia.'],
+  bos: ['Variabel Pengganti', 'Kolom "rumah jauh" sudah dihapus, tetapi pohon baru memakai kolom "asal SMP", padahal SMP pegunungan berarti rumahnya jauh. Kolom seperti ini disebut variabel pengganti. Telusuri pohonnya dan bongkar bias yang tersembunyi.'],
 };
 
 // --- game pieces ---

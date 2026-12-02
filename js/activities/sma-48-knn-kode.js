@@ -56,16 +56,16 @@ const legenda = () => el('p', { class: 'mg-legenda' }, el('span', { class: 'mg-t
 // the majority vote. Si Gram Raksasa (weight in grams) swamps the distance,
 // and Mangga Penyamar (M6) fools k = 1.
 const HEAD48 = {
-  peta: ['Peta Kebun', 'Tebak Q dan P dari gambar, temukan fitur pembeda, lalu tunjuk Mangga Penyamar.', 'Lihat beratku, ratusan gram!'],
-  rakit: ['Rakit Mesin Tebak', 'Seret kartu ke bagian kosong jarak, tetangga, dan tebak.', 'Mesinmu pasti macet!'],
-  sidang: ['Sidang Pertama untuk Q', 'Ukur jarak, dudukkan tiga tetangga terdekat, lalu ketuk putusannya.', 'Jarak ini milikku!'],
-  jinak: ['Jinakkan Si Gram Raksasa', 'Bagi berat dengan 50, lalu ketuk tiga tetangga terdekat Q.', 'Jangan kecilkan aku!'],
-  rudi: ['Rudi Lupa Menskalakan', 'Ketuk tetangga mangga baru Rudi, lalu perbaiki kodenya.', 'Mangga baru tetap pakai gram, hehe.'],
-  k: ['Berapa Tetangga yang Didengar?', 'Adili P dengan k = 1, 3, 5, dan 7.', 'Aku M6, matang tapi agak keras…'],
-  suara: ['Kotak Suara', 'Jatuhkan token setiap tetangga ke kotak suara, lalu ketuk putusan Hakim.', 'Kuncinya belum ada di dictionary!'],
-  seri: ['Suara Seri', 'Dengan k = 2 ada dua tetangga dan dua label. Seret dua token ke kotak suara. Siapa yang menang?', 'Seri! Hakim pasti bingung.'],
-  duel: ['Duel Tebak k', 'Mangga baru (340, 5): tebak putusan sebelum layar menghitung.', 'Tebakanmu pasti meleset!'],
-  bos: ['Ujian Tinggal Satu', 'Susun uji_tinggal_satu, lalu uji setiap mangga tanpa dirinya sendiri.', 'Ujiannya kubuat curang!'],
+  peta: ['Peta Kebun', 'Kelompok tani ingin mesin yang menebak apakah mangga sudah matang. Setiap mangga contoh digambar sebagai titik menurut dua fitur: berat dan kekerasan. Mangga baru Q dan P ditebak dari mangga contoh di dekatnya. Tebak Q dan P dari gambar, temukan fitur pembeda, lalu tunjuk Mangga Penyamar.', 'Lihat beratku, ratusan gram!'],
+  rakit: ['Rakit Mesin Tebak', 'Model k tetangga terdekat (k-NN) bekerja dalam tiga langkah: hitung jarak ke setiap mangga contoh, ambil k yang terdekat, lalu pilih label yang paling banyak di antara mereka. Seret kartu ke bagian kosong fungsi jarak, tetangga, dan tebak.', 'Mesinmu pasti macet!'],
+  sidang: ['Sidang Pertama untuk Q', 'Jalankan mesin untuk mangga Q. Hitung kuadrat jarak Q ke setiap mangga contoh, dudukkan tiga tetangga terdekat, lalu ketuk putusannya: matang atau belum.', 'Jarak ini milikku!'],
+  jinak: ['Jinakkan Si Gram Raksasa', 'Berat ditulis dalam ratusan gram, sedangkan kekerasan hanya 0 sampai 10. Akibatnya jarak hampir hanya ditentukan berat. Menskalakan berarti membuat ukuran fitur sebanding. Bagi berat dengan 50, lalu ketuk tiga tetangga terdekat Q.', 'Jangan kecilkan aku!'],
+  rudi: ['Rudi Lupa Menskalakan', 'Rudi menskalakan data contoh, tetapi lupa menskalakan mangga baru. Ketuk tetangga yang dipilih kode Rudi, lalu perbaiki kodenya.', 'Mangga baru tetap pakai gram, hehe.'],
+  k: ['Berapa Tetangga yang Didengar?', 'k adalah banyak tetangga yang didengar. Bila k terlalu kecil, satu mangga aneh bisa menyesatkan. Bila k terlalu besar, mangga yang jauh ikut bersuara. Adili mangga P dengan k = 1, 3, 5, dan 7.', 'Aku M6, matang tapi agak keras…'],
+  suara: ['Kotak Suara', 'Fungsi tebak menghitung suara dengan dictionary: setiap label punya kotak, dan setiap tetangga menjatuhkan satu token. Jatuhkan token setiap tetangga ke kotak suara, lalu ketuk putusan Hakim.', 'Kuncinya belum ada di dictionary!'],
+  seri: ['Suara Seri', 'Dengan k = 2, dua tetangga bisa punya dua label berbeda, sehingga suaranya seri. Seret dua token ke kotak suara dan lihat siapa yang menang. Itulah sebabnya k biasanya ganjil.', 'Seri! Hakim pasti bingung.'],
+  duel: ['Duel Tebak k', 'Uji pemahamanmu: untuk mangga baru (340, 5), tebak putusan mesin dengan k yang tertulis sebelum layar menghitung.', 'Tebakanmu pasti meleset!'],
+  bos: ['Ujian Tinggal Satu', 'Bagaimana mengukur ketepatan mesin dengan jujur? Uji tinggal satu: setiap mangga contoh ditebak oleh mangga lainnya, tanpa dirinya sendiri. Susun fungsi uji_tinggal_satu, lalu uji setiap mangga.', 'Ujiannya kubuat curang!'],
 };
 const msg48 = (t) => el('p', { class: 'reveal info' }, t);
 const D2_48 = skala(DATA); const Q2 = [6, 8]; const P2 = [6.5, 7];

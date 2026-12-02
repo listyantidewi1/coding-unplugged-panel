@@ -110,16 +110,16 @@ const FIXES = BUG.map((b) => b.fix);
 // the script tag, reloads, and fights Si Null, who is handed over silently by
 // getElementById and only explodes when used.
 const HEAD51 = {
-  pohon: ['Bangun Pohon DOM', 'Jadilah peramban: baca HTML dari atas dan tempelkan kartu elemen menjadi pohon.', 'Aku bersembunyi di balik id yang salah…'],
-  klik: ['Tiga Klik Pertama', 'Buka halaman, lalu klik Ambil nomor tiga kali.', 'getElementById menyerahkanku tanpa protes!'],
-  tangkap: ['Tangkap Si Null', 'Cari baris yang menghasilkan null, lalu perbaiki id-nya.', 'Garis bawah atau tanda hubung? Hihi.'],
-  petugas: ['Tombol Petugas', 'Pasang tombol Panggil, lalu jalankan kejadian 1–5.', 'Panggil terus, walau antrean kosong!'],
-  sisa: ['Antrean Habis', 'Jalankan kejadian 6–9, lalu uji versi Dodi.', 'Dodi menulis true, aku senang!'],
-  bangun: ['Kapan Kode Bangun?', 'Pindahkan script ke head, lalu muat ulang halaman.', 'Tombolnya belum lahir saat kode jalan!'],
-  ulang: ['Tombol Muat Ulang', 'Ambil nomor sampai A5, lalu muat ulang halaman.', 'Muat ulang, semua lupa!'],
-  uji: ['Penulis lawan Penguji', 'Susun penangan Ulangi panggilan, lalu ujilah.', 'Ulangi sebelum ada panggilan? Coba saja!'],
-  bug: ['Bug Tersembunyi', 'Halaman ini rusak. Temukan baris penyebabnya.', 'Satu huruf saja sudah cukup.'],
-  bos: ['Nomor yang Tak Terlupa', 'Simpan nomor di localStorage agar selamat dari muat ulang.', 'Muat ulang menghapus semuanya!'],
+  pohon: ['Bangun Pohon DOM', 'Peramban membaca HTML halaman antrean dari atas ke bawah dan menyusunnya menjadi pohon DOM, yaitu susunan elemen induk dan anak. JavaScript nanti mencari tombol dan layar lewat pohon ini. Seret setiap kartu elemen ke induknya sampai pohon lengkap.', 'Aku bersembunyi di balik id yang salah…'],
+  klik: ['Tiga Klik Pertama', 'Sekarang halaman sudah jadi. Setiap klik tombol Ambil nomor menambah variabel terakhir dan menampilkan nomor warga di layar. Klik Ambil nomor tiga kali dan amati nilai terakhir serta layarnya.', 'getElementById menyerahkanku tanpa protes!'],
+  tangkap: ['Tangkap Si Null', 'getElementById mencari elemen dengan id tertentu. Bila id di JavaScript berbeda satu huruf saja dengan id di HTML, hasilnya null, artinya tidak ada apa-apa, dan tombol tidak bekerja. Cari baris yang menghasilkan null, lalu perbaiki id-nya.', 'Garis bawah atau tanda hubung? Hihi.'],
+  petugas: ['Tombol Petugas', 'Petugas perlu tombol Panggil untuk memanggil nomor berikutnya. Penangan kejadian adalah fungsi yang dijalankan saat tombol diklik. Lengkapi id, jenis kejadian, dan syaratnya, lalu jalankan kejadian 1–5.', 'Panggil terus, walau antrean kosong!'],
+  sisa: ['Antrean Habis', 'Bagaimana kalau petugas memanggil terus padahal semua warga sudah dilayani? Syarat dipanggil < terakhir mencegah nomor hantu. Jalankan kejadian 6–9, lalu ramalkan apa yang terjadi kalau Dodi menggantinya menjadi if (true).', 'Dodi menulis true, aku senang!'],
+  bangun: ['Kapan Kode Bangun?', 'Urutan baca peramban penting. Kalau script ditaruh di head, kode berjalan sebelum tombol dibuat, sehingga getElementById mendapat null. Pindahkan script ke head, muat ulang, dan amati galatnya.', 'Tombolnya belum lahir saat kode jalan!'],
+  ulang: ['Tombol Muat Ulang', 'Variabel JavaScript hanya hidup selama halaman terbuka. Kalau tablet dimuat ulang, nomor kembali ke nol dan warga bisa mendapat nomor ganda. Ambil nomor sampai A5, lalu tekan Muat Ulang dan lihat akibatnya.', 'Muat ulang, semua lupa!'],
+  uji: ['Penulis lawan Penguji', 'Petugas ingin tombol Ulangi untuk memanggil nomor yang sama sekali lagi. Satu pemain menyusun penangannya, pemain lain menjadi penguji yang mencari kejadian yang membuatnya salah, misalnya Ulangi sebelum ada panggilan.', 'Ulangi sebelum ada panggilan? Coba saja!'],
+  bug: ['Bug Tersembunyi', 'Halaman antrean ini tidak bekerja dan konsol menunjukkan galat. Kesalahan satu huruf di HTML atau JavaScript sudah cukup untuk merusaknya. Ketuk baris penyebabnya.', 'Satu huruf saja sudah cukup.'],
+  bos: ['Nomor yang Tak Terlupa', 'localStorage adalah tempat simpan kecil di peramban yang tetap ada walau halaman dimuat ulang. Susun kode yang menyimpan dan membaca nomor terakhir di localStorage, supaya antrean tidak kembali ke nol.', 'Muat ulang menghapus semuanya!'],
 };
 const msg51 = (t) => el('p', { class: 'reveal info' }, t);
 const dua51 = (...k) => el('div', { class: 'tp51-dua' }, ...k);

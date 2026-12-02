@@ -47,16 +47,16 @@ const stackTracer = (lines, labels, o = {}) => pyTracer(lines, { cls: 'fl-jejak'
 // The team are code mechanics; Si Salin-Tempel copies blocks carelessly, drops
 // return lines and changes globals from inside functions.
 const HEAD38 = {
-  blok: ['Jalankan Lima Blok', 'Jadilah Python: ketuk setiap murid yang dicetak blok itu.', 'Blok Kamis disalin dari blok Rabu…'],
-  bug: ['Buru Bug Salin-Tempel', 'Cari murid yang terlewat, ketuk baris bugnya, lalu perbaiki.', 'Ada yang piket dua kali, ada yang tidak pernah!'],
-  sabtu: ['Tambah Sabtu Cara Lama', 'Ubah setiap % 5 menjadi % 6, lalu rakit blok Sabtu.', '"Sabtu? Tinggal salin satu blok lagi!"'],
-  mesin: ['Rakit Mesin Piket', 'Isi empat lubang mesin fungsi, lalu jalankan.', 'Mesinnya ditinggal bolong!'],
-  panggil: ['Panggilan Keempat', 'Isi parameter pemanggilan keempat, lalu tambah Sabtu.', '"Menambah Sabtu pasti mengubah banyak baris!"'],
-  kurir: ['Kurir Return', 'Isi bingkai petugas(3) dan antar nilai kembaliannya.', 'Diam-diam menghapus baris K6…'],
-  menara: ['Menara Bingkai', 'Naikkan bingkai saat fungsi dipanggil, ambil saat return.', 'Bingkai ditumpuk sembarangan!'],
-  global: ['Penjaga Global', 'Tentukan bingkai pemilik total_tugas, lalu pasang dua perbaikan.', 'Mengubah variabel global dari dalam fungsi!'],
-  tinjau: ['Tinjauan Kode', 'Isi tabel tinjauan dengan kartu nilai.', '"Kode panjang juga jalan, kok!"'],
-  bos: ['Mesin Penguji', 'Rakit buat_jadwal yang mengembalikan jadwal, lalu uji tiga jadwal.', '"Periksa jadwal dengan mata saja, tidak usah mesin!"'],
+  blok: ['Jalankan Lima Blok', 'Ketua kelas menulis program jadwal piket dengan menyalin blok yang sama untuk setiap hari. i % 5 adalah sisa bagi i oleh 5, yang menentukan hari piket murid nomor i. Jadilah Python: untuk setiap blok, ketuk murid yang dicetak.', 'Blok Kamis disalin dari blok Rabu…'],
+  bug: ['Buru Bug Salin-Tempel', 'Karena blok disalin lalu diubah sedikit, ada satu blok yang lupa diubah: satu murid piket dua kali dan satu tidak pernah. Cari murid yang terlewat, ketuk baris bugnya, lalu perbaiki.', 'Ada yang piket dua kali, ada yang tidak pernah!'],
+  sabtu: ['Tambah Sabtu Cara Lama', 'Kelas sepakat menambah piket hari Sabtu. Dengan kode salin-tempel, setiap % 5 harus diubah menjadi % 6, lalu satu blok baru disalin lagi. Lakukan perubahannya dan hitung berapa baris yang harus diubah dan ditambah.', '"Sabtu? Tinggal salin satu blok lagi!"'],
+  mesin: ['Rakit Mesin Piket', 'Fungsi adalah mesin yang ditulis sekali lalu dipanggil berulang. Parameter adalah lubang masukan mesin, misalnya hari dan urutannya. Isi empat lubang mesin fungsi piket, lalu jalankan untuk setiap hari.', 'Mesinnya ditinggal bolong!'],
+  panggil: ['Panggilan Keempat', 'Setiap pemanggilan fungsi mengisi parameternya dengan nilai yang berbeda. Isi parameter pemanggilan keempat, lalu tambahkan hari Sabtu dan bandingkan banyak baris yang berubah dengan cara lama.', '"Menambah Sabtu pasti mengubah banyak baris!"'],
+  kurir: ['Kurir Return', 'Fungsi bisa mengirim hasil kembali kepada pemanggilnya dengan return. Bingkai adalah catatan variabel milik satu pemanggilan fungsi. Isi bingkai petugas(3), lalu antar nilai kembaliannya ke tempat fungsi dipanggil.', 'Diam-diam menghapus baris K6…'],
+  menara: ['Menara Bingkai', 'Setiap kali fungsi dipanggil, bingkai baru ditumpuk di atas, dan saat return bingkai itu diambil. Fungsi yang memanggil fungsi lain membuat menara bingkai. Naikkan bingkai saat fungsi dipanggil dan ambil saat return.', 'Bingkai ditumpuk sembarangan!'],
+  global: ['Penjaga Global', 'Variabel yang dibuat di luar fungsi disebut global. Variabel yang dibuat di dalam fungsi disebut lokal dan hilang bersama bingkainya. Mengubah variabel global dari dalam fungsi menimbulkan galat. Tentukan bingkai pemilik total_tugas, lalu pasang dua perbaikan.', 'Mengubah variabel global dari dalam fungsi!'],
+  tinjau: ['Tinjauan Kode', 'Tinjauan kode membandingkan dua versi program dengan kriteria yang sama, seperti banyak baris, blok yang mirip, dan risiko salah salin. Isi tabel tinjauan untuk versi awal dan versi ringkas dengan kartu nilai.', '"Kode panjang juga jalan, kok!"'],
+  bos: ['Mesin Penguji', 'Fungsi yang mengembalikan jadwal, bukan hanya mencetaknya, bisa diuji otomatis oleh mesin penguji. Rakit fungsi buat_jadwal yang mengembalikan jadwal, lalu uji tiga jadwal.', '"Periksa jadwal dengan mata saja, tidak usah mesin!"'],
 };
 const msg38 = (t) => el('p', { class: 'reveal info' }, t);
 const LBL = (k) => [2, 3, 4, 5].map((x) => String(4 * k + x));

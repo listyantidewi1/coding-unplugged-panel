@@ -92,16 +92,16 @@ const legenda = () => el('p', { class: 'tx-ket' }, '🟥 ruang buntu · 🟧 tid
 // program in mini-py. Careless designers Dodi, Riska and Rudi leave bugs, trap
 // rooms and a key behind its own gate.
 const HEAD49 = {
-  peta: ['Peta dari Kode', 'Ketuk ruang tujuan yang ditulis dictionary transisi.', 'Petanya kusimpan di dalam kode, hihi.'],
-  jalan1: ['Jalan-Jalan di Hutan: 1–6', 'Ramalkan setiap perintah: ketuk ruang tujuan, atau tombol hasilnya.', 'Ayo tersesat!'],
-  jalan2: ['Jalan-Jalan di Hutan: 7–12', 'Lanjutkan sampai bibit tertanam di bukit.', 'Ada perintah berhuruf besar, lho.'],
-  dodi: ['Bug Dodi dan Kebun Kopi', 'Jalankan versi Dodi, tunjuk bugnya, lalu tambah kebun kopi lewat data saja.', 'Dodi: ruang = perintah, beres!'],
-  jebak: ['Ruang Jebakan', 'Masuk ke air terjun, lalu coba keluar.', 'Riska: air terjun tanpa pintu keluar!'],
-  buntu: ['Buru Ruang Buntu', 'Lengkapi ruang_buntu, lalu periksa peta Riska.', 'Rawa dan semakku lolos pemeriksaan!'],
-  gerbang: ['Gerbang Berkunci', 'Lengkapi pemeriksaan gerbang, lalu jalankan rute lama.', 'Gerbang bukit kukunci!'],
-  cepat: ['Rute Tercepat', 'Menangkan versi 2 dengan perintah sesedikit mungkin.', 'Kuncinya jauh di air terjun!'],
-  rudi: ['Taklukkan Peta Rudi', 'Temukan masalah peta Rudi, lalu pindahkan kuncinya.', 'Rudi: kunci di bukit, aman!'],
-  bos: ['Berlomba dengan Matahari', 'Susun pemeriksaan menang dan kalah, lalu jalankan 15 perintah.', 'Matahari terbenam setelah 15 perintah!'],
+  peta: ['Peta dari Kode', 'Klub Informatika membuat permainan petualangan teks tentang hutan. Tujuannya membawa bibit dari persemaian dan menanamnya di bukit. Peta hutan disimpan dalam dictionary transisi: untuk setiap ruang dan arah, tertulis ruang tujuannya. Ketuk ruang tujuan yang ditulis dictionary transisi.', 'Petanya kusimpan di dalam kode, hihi.'],
+  jalan1: ['Jalan-Jalan di Hutan: 1–6', 'Satu sesi permainan adalah deretan perintah pemain, seperti utara atau ambil bibit. Untuk setiap perintah, ramalkan hasilnya: ketuk ruang tujuan, atau tombol hasilnya bila pemain tidak berpindah.', 'Ayo tersesat!'],
+  jalan2: ['Jalan-Jalan di Hutan: 7–12', 'Lanjutkan sesi permainan dari perintah 7 sampai bibit tertanam di bukit. Perhatikan perintah yang ditulis dengan huruf besar.', 'Ada perintah berhuruf besar, lho.'],
+  dodi: ['Bug Dodi dan Kebun Kopi', 'Dodi menulis program dengan banyak if untuk setiap ruang, sehingga menambah ruang berarti mengubah kode. Jalankan versi Dodi, tunjuk bugnya, lalu tambahkan kebun kopi lewat dictionary transisi saja, tanpa mengubah kode.', 'Dodi: ruang = perintah, beres!'],
+  jebak: ['Ruang Jebakan', 'Riska menambahkan air terjun ke peta, tetapi lupa memberi jalan keluar. Ruang seperti ini membuat pemain terjebak. Masuk ke air terjun, lalu coba keluar.', 'Riska: air terjun tanpa pintu keluar!'],
+  buntu: ['Buru Ruang Buntu', 'Fungsi ruang_buntu mencari ruang yang tidak punya jalan keluar, kecuali ruang tujuan akhir. Lengkapi fungsi itu, lalu periksa peta Riska.', 'Rawa dan semakku lolos pemeriksaan!'],
+  gerbang: ['Gerbang Berkunci', 'Versi 2 menambahkan gerbang berkunci: ruang bukit hanya bisa dimasuki bila pemain membawa kunci. Lengkapi pemeriksaan gerbang, lalu jalankan rute lama dan lihat apa yang berubah.', 'Gerbang bukit kukunci!'],
+  cepat: ['Rute Tercepat', 'Di versi 2, kuncinya ada di air terjun. Menangkan permainan versi 2 dengan perintah sesedikit mungkin.', 'Kuncinya jauh di air terjun!'],
+  rudi: ['Taklukkan Peta Rudi', 'Rudi menaruh kunci di bukit, padahal bukit hanya bisa dimasuki dengan kunci. Temukan masalah peta Rudi, lalu pindahkan kuncinya ke ruang yang tepat.', 'Rudi: kunci di bukit, aman!'],
+  bos: ['Berlomba dengan Matahari', 'Versi akhir punya batas waktu: matahari terbenam setelah 15 perintah. Susun pemeriksaan menang dan kalah di dalam perulangan permainan, lalu jalankan 15 perintah.', 'Matahari terbenam setelah 15 perintah!'],
 };
 const msg49 = (t) => el('p', { class: 'reveal info' }, t);
 

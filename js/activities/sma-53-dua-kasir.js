@@ -135,16 +135,16 @@ const kunciTeks = (S) => kunciOf(S.v).map((L) => `${NAMA_KUNCI[L]}: ${S.pegang[L
 // worst order. Every state comes from langkah(), the same machine as the
 // extra modes.
 const HEAD53 = {
-  pertama: ['Pesanan Pertama', 'Jalankan Kasir A sampai selesai, lalu Kasir B.', 'Satu pesanan? Membosankan.'],
-  x: ['Urutan X', 'Tekan A dan B sesuai urutan penjadwal.', 'Sela di tengah, hehe!'],
-  y: ['Urutan Y', 'Tekan A dan B sesuai urutan penjadwal.', 'Kali ini kesalahanku tak terlihat.'],
-  buru: ['Berburu Urutan Celaka', 'Jadilah penjadwal: temukan urutan benar, stok −1, dan pembaruan hilang.', 'Ada 64 urutan, pilih yang terburuk!'],
-  kunci: ['Kartu KUNCI STOK', 'Seret kartu kunci ke kasir yang menjalankan ambil(kunci).', 'Kunci? Aku tetap menunjuk B!'],
-  dodi: ['Dodi Lupa Melepas', 'Jalankan A, lalu B, lalu C pada versi Dodi.', 'Kuncinya hilang di saku B!'],
-  buntu: ['Paket dan Si Buntu', 'Jadilah penjadwal jahil: buat kedua kasir saling menunggu.', 'Kain dan tas, saling kunci!'],
-  sama: ['Urutan Kunci yang Sama', 'Samakan urutan kunci, lalu coba buat buntu lagi.', 'Pasti masih bisa buntu…'],
-  adu: ['Kasir lawan Penjadwal Jahil', 'Ramalkan hasil urutan pilihan penjadwal, lalu jalankan.', 'Urutan rahasiaku!'],
-  bos: ['Balapan di Komputer Sungguhan', 'Susun program threading yang memakai kunci.', 'Di komputer, aku secepat kilat!'],
+  pertama: ['Pesanan Pertama', 'Toko tenun punya stok 1 kain dan dua kasir daring yang menjual bersamaan. Setiap kasir menjalankan 4 baris: cek stok, salin stok ke s, kurangi, kirim. Jalankan Kasir A sampai selesai, lalu Kasir B. Hasilnya benar karena tidak ada yang menyela.', 'Satu pesanan? Membosankan.'],
+  x: ['Urutan X', 'Penjadwal komputer boleh menyela kasir di tengah langkah. Tekan A dan B persis sesuai urutan penjadwal, lalu lihat stok dan jumlah kain yang dikirim. Bisakah satu kain terjual dua kali?', 'Sela di tengah, hehe!'],
+  y: ['Urutan Y', 'Urutan lain bisa memberi kesalahan yang tidak terlihat: kedua kasir membaca stok yang sama, lalu satu pengurangan hilang. Ini disebut pembaruan hilang. Tekan A dan B sesuai urutan penjadwal.', 'Kali ini kesalahanku tak terlihat.'],
+  buru: ['Berburu Urutan Celaka', 'Kondisi balapan adalah bug yang muncul hanya pada urutan sela tertentu, sehingga sulit ditemukan dengan sekali uji. Jadilah penjadwal: temukan urutan yang benar, urutan yang membuat stok −1, dan urutan pembaruan hilang.', 'Ada 64 urutan, pilih yang terburuk!'],
+  kunci: ['Kartu KUNCI STOK', 'Kunci membuat hanya satu kasir yang boleh menjalankan bagian penting (cek dan kurangi stok) pada satu waktu. Kasir lain menunggu sampai kunci dilepas. Seret kartu kunci ke kasir yang menjalankan ambil(kunci).', 'Kunci? Aku tetap menunjuk B!'],
+  dodi: ['Dodi Lupa Melepas', 'Dodi memasang kunci, tetapi lupa melepasnya ketika pesanan ditolak karena stok habis. Jalankan A, lalu B, lalu C pada versi Dodi, dan lihat apa yang terjadi pada kasir yang menunggu kunci.', 'Kuncinya hilang di saku B!'],
+  buntu: ['Paket dan Si Buntu', 'Paket kain dan tas butuh dua kunci. Kalau Kasir A memegang kunci kain sambil menunggu kunci tas, dan Kasir B sebaliknya, keduanya menunggu selamanya. Ini disebut buntu (deadlock). Jadilah penjadwal jahil dan buat buntu.', 'Kain dan tas, saling kunci!'],
+  sama: ['Urutan Kunci yang Sama', 'Cara mencegah buntu: semua kasir mengambil kunci dalam urutan yang sama. Samakan urutan kunci kedua kasir, lalu coba lagi membuat buntu. Kalau tidak bisa, perbaikanmu berhasil.', 'Pasti masih bisa buntu…'],
+  adu: ['Kasir lawan Penjadwal Jahil', 'Penjadwal jahil memilih urutan rahasia. Sebelum urutannya dijalankan, ramalkan hasilnya: berapa stok akhir dan berapa kain yang terkirim. Ramalan yang benar mendapat poin.', 'Urutan rahasiaku!'],
+  bos: ['Balapan di Komputer Sungguhan', 'Di komputer sungguhan, Python memakai modul threading untuk menjalankan kasir bersamaan dan threading.Lock() sebagai kunci. Susun program pesan yang mengambil kunci sebelum memeriksa stok dan melepasnya setelah selesai.', 'Di komputer, aku secepat kilat!'],
 };
 const msg53 = (t) => el('p', { class: 'reveal info' }, t);
 const dua53 = (...k) => el('div', { class: 'pm53-dua' }, ...k);

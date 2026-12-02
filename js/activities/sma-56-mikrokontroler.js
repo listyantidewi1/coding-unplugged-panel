@@ -91,16 +91,16 @@ const daftar = (xs) => (xs.length ? xs.join(', ') : 'tidak ada');
 // ---------- Penjaga Pengering: the hands-on missions ----------
 const PENIDUR = '😴 Si Penidur'; const MEMANTUL = '🏓 Si Tombol Memantul';
 const HEAD56 = {
-  bangun: ['Papan Bangun', 'Pasang kabel pin, lalu jalankan papan dan hitung putarannya.', PENIDUR, 'Papan cuma jalan sekali, kan?'],
-  sensor: ['Sensor dan Kipas', 'Hitung kelembapan lima putaran dan nyalakan kipas tepat waktu.', PENIDUR, 'Bagi dulu baru kali, sama saja!'],
-  batas: ['Dua Batas Kipas', 'Geser sensor ke bacaan terkecil yang menyalakan kipas, lalu yang mematikannya.', PENIDUR, 'Satu batas cukup, biar kipas joget!'],
-  tidur: ['Papan yang Tertidur', 'Tandai saat LAMPU menyala, lalu saat tombol benar-benar terbaca.', PENIDUR, 'Selama delay, aku menutup telinga papan.'],
-  tekan: ['Tekan Saat Papan Bangun', 'Tekan tombol 300 ms sepuluh kali. Berapa yang terbaca?', PENIDUR, 'Coba saja, kebanyakan kutelan!'],
-  millis: ['Bangunkan Papan', 'Ganti delay dengan millis(), lalu tekan tombol dengan rapi.', PENIDUR, 'Tanpa delay, tombolmu dibaca 300 kali!'],
-  dodi: ['Deteksi Perubahan', 'Pasang usulan Dodi, lalu hadapi tombol yang memantul.', MEMANTUL, 'Satu tekanan, empat pantulan!'],
-  lambat: ['Jinakkan Si Tombol Memantul', 'Perlambat waktu dan tangkap saat versi 3 menerima tekanan.', MEMANTUL, 'Coba tangkap aku dalam gerak lambat!'],
-  tebak: ['Tebak Keluaran Papan', 'Atur tebakan KIPAS, LAMPU, dan darurat, lalu jalankan papannya.', PENIDUR, 'Tebakanmu pasti meleset!'],
-  bos: ['Meteran Waktu', 'Bongkar cara Rudi, lalu uji dua cara menghitung waktu di meteran empat angka.', MEMANTUL, 'Waktu juga bisa berputar ke nol, lho!'],
+  bangun: ['Papan Bangun', 'Mikrokontroler adalah komputer kecil yang mengendalikan pengering gabah lewat pin. setup() berjalan sekali saat papan menyala, lalu loop() diulang terus. Pasang kabel tombol, kipas, lampu, dan sensor ke pin yang benar, lalu jalankan dan hitung putaran loop.', PENIDUR, 'Papan cuma jalan sekali, kan?'],
+  sensor: ['Sensor dan Kipas', 'Sensor kelembapan memberi bacaan 0 sampai 1023. Program mengubahnya menjadi persen: bacaan * 100 / 1023. Kipas menyala di atas 70 persen dan mati di bawah 60 persen. Hitung kelembapan lima putaran dan nyalakan kipas tepat waktu.', PENIDUR, 'Bagi dulu baru kali, sama saja!'],
+  batas: ['Dua Batas Kipas', 'Kenapa dua batas? Kalau hanya satu batas, kipas akan menyala dan mati terus saat kelembapan di sekitar batas itu. Geser sensor ke bacaan terkecil yang menyalakan kipas, lalu ke bacaan yang mematikannya.', PENIDUR, 'Satu batas cukup, biar kipas joget!'],
+  tidur: ['Papan yang Tertidur', 'Program pertama memakai delay() untuk mengedipkan LAMPU. Selama delay, papan seperti tidur dan tidak membaca tombol darurat. Tandai saat LAMPU menyala, lalu saat tombol benar-benar terbaca.', PENIDUR, 'Selama delay, aku menutup telinga papan.'],
+  tekan: ['Tekan Saat Papan Bangun', 'Akibat delay, tekanan singkat sering tidak terbaca. Tekan tombol darurat selama 300 ms sepuluh kali. Hitung berapa tekanan yang benar-benar terbaca oleh papan.', PENIDUR, 'Coba saja, kebanyakan kutelan!'],
+  millis: ['Bangunkan Papan', 'millis() memberi waktu sejak papan menyala dalam milidetik. Dengan millis, papan mengecek apakah waktu kedip sudah tiba tanpa tidur, jadi tombol selalu terbaca. Susun loop() tanpa delay, lalu tekan tombol.', PENIDUR, 'Tanpa delay, tombolmu dibaca 300 kali!'],
+  dodi: ['Deteksi Perubahan', 'Tanpa delay, loop berjalan ratusan kali selama tombol ditekan, sehingga darurat berganti berkali-kali. Dodi mengusulkan deteksi perubahan: hanya bereaksi saat tombol berubah dari LOW ke HIGH. Pasang usulannya, lalu hadapi tombol yang memantul.', MEMANTUL, 'Satu tekanan, empat pantulan!'],
+  lambat: ['Jinakkan Si Tombol Memantul', 'Tombol sungguhan memantul: satu tekanan terbaca sebagai beberapa naik turun singkat. Debounce menerima perubahan hanya bila keadaannya stabil lebih dari 50 ms. Perlambat waktu dan tangkap saat versi 3 menerima tekanan.', MEMANTUL, 'Coba tangkap aku dalam gerak lambat!'],
+  tebak: ['Tebak Keluaran Papan', 'Setiap kartu memberi versi program, bacaan sensor, dan pola tombol. Tebak keadaan KIPAS, LAMPU, dan darurat pada waktu yang ditanyakan, lalu jalankan papan untuk memeriksa tebakanmu.', PENIDUR, 'Tebakanmu pasti meleset!'],
+  bos: ['Meteran Waktu', 'Nilai millis() suatu saat kembali ke nol karena tempat simpannya terbatas. Meteran empat angka di sini kembali ke 0000 setelah 9999. Bongkar cara Rudi, lalu uji cara mana yang tetap benar saat meteran berputar.', MEMANTUL, 'Waktu juga bisa berputar ke nol, lho!'],
 };
 const msg56 = (t) => el('p', { class: 'reveal info' }, t);
 const dua56 = (...k) => el('div', { class: 'pg56-dua' }, ...k);

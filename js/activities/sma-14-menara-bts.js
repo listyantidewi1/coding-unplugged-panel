@@ -261,12 +261,12 @@ function proposals14(m, rand) {
 }
 
 const HEAD14 = {
-  jangkau: ['Peta Jangkauan', 'Coba menara di berbagai desa. Desa yang terlayani menyala.'],
-  verifikasi: ['Meja Verifikasi', 'Periksa usulan: desa mana yang masih gelap?'],
-  robot: ['Robot Rakus', 'Tebak desa tempat robot membangun menara berikutnya.'],
-  tiga: ['Tantangan Hemat', 'Ketuk desa untuk memasang atau mencabut menara. Nyalakan semua desa dengan menara sesedikit mungkin.'],
-  kejadian: ['Kartu Kejadian', 'Peta berubah di lapangan. Tebak arah perubahannya, lalu atur ulang menara.'],
-  boss: ['Menara Cadangan', 'Setiap desa harus dilayani paling sedikit dua menara.'],
+  jangkau: ['Peta Jangkauan', 'Dua belas desa belum mendapat sinyal. Menara BTS yang dibangun di sebuah desa melayani desa itu dan semua desa yang terhubung langsung dengannya. Coba pasang menara di berbagai desa dan lihat desa yang menyala karena terlayani.'],
+  verifikasi: ['Meja Verifikasi', 'Perusahaan mengusulkan letak menara. Usulan hanya bagus bila semua desa terlayani. Periksa usulan ini dan temukan desa yang masih gelap.'],
+  robot: ['Robot Rakus', 'Robot rakus selalu membangun menara di desa yang akan menyalakan paling banyak desa gelap. Tebak desa tempat robot membangun menara berikutnya.'],
+  tiga: ['Tantangan Hemat', 'Setiap menara sangat mahal, jadi menaranya harus sesedikit mungkin. Ketuk desa untuk memasang atau mencabut menara. Berhasil bila semua desa menyala dengan menara sesedikit mungkin.'],
+  kejadian: ['Kartu Kejadian', 'Peta berubah di lapangan, misalnya longsor memutus jalan, jalan baru dibuka, atau desa baru berdiri. Tebak apakah banyak menara yang dibutuhkan naik, turun, atau tetap, lalu atur ulang menaranya.'],
+  boss: ['Menara Cadangan', 'Supaya sinyal tidak hilang ketika satu menara rusak, setiap desa harus dilayani paling sedikit dua menara. Atur menara supaya syarat ini terpenuhi dengan menara sesedikit mungkin.'],
 };
 
 export default {
