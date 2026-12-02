@@ -102,7 +102,7 @@ function colourRound(wrap, ctx, house, next) {
     tools.querySelectorAll('.crayon').forEach((b) => b.classList.toggle('on', b === e.currentTarget));
   })));
   wrap.append(
-    el('p', { class: 'prompt' }, `${house.name} dari ${house.from}. Pilih warna, lalu ketuk setiap bangun datar yang cocok.`),
+    el('p', { class: 'prompt' }, `Ini ${house.name} dari ${house.from}. Rumah ini tersusun dari bangun datar. Pilih krayon salah satu bangun datar, lalu ketuk semua bangun datar yang bentuknya sama untuk mewarnainya. Tabel di samping menghitungnya.`),
     el('div', { class: 'house-layout' }, el('div', { class: 'house-frame' }, svg), el('div', { class: 'house-side' }, tools, tab.node)));
 }
 
@@ -120,7 +120,7 @@ function findRound(wrap, ctx, house, type, next) {
   });
   const counter = el('p', { class: 'reveal' }, '');
   wrap.append(
-    el('p', { class: 'prompt' }, `Temukan semua ${TYPES[type].label} ${TYPES[type].sign} di rumah ${house.name}!`),
+    el('p', { class: 'prompt' }, `Temukan semua ${TYPES[type].label} ${TYPES[type].sign} di ${house.name}. Ketuk setiap ${TYPES[type].label} yang kamu temukan sampai semuanya berwarna.`),
     el('div', { class: 'house-layout' }, el('div', { class: 'house-frame' }, svg)), counter);
 }
 
@@ -200,7 +200,7 @@ function buildRound(wrap, ctx, next) {
   done.disabled = true;
   const b = buildBoard(pieces, ctx, (placed) => { done.disabled = placed.length < pieces.length; });
   wrap.append(
-    el('p', { class: 'prompt' }, 'Susun kembali! Seret semua potongan ke bingkai untuk membuat sebuah rumah.'),
+    el('p', { class: 'prompt' }, 'Rumahnya dibongkar menjadi potongan bangun datar. Seret semua potongan ke dalam bingkai untuk menyusun sebuah rumah, lalu tekan Selesai.'),
     b.node, done);
 }
 
@@ -223,7 +223,7 @@ export default {
   rounds: 5,
   maxPlayers: 4,
   goal: 'Murid memecah gambar rumah adat menjadi bangun datar, menghitung setiap jenisnya, dan menyusun kembali bangun datar menjadi rumah.',
-  extraModes: [{ id: 'susun', icon: '🧩', label: 'Rumah Adat Daerahku', desc: 'Susun rumah dari bangun datar sebanyak yang kamu mau; tabel menghitung otomatis', create: createFree }],
+  extraModes: [{ id: 'susun', icon: '🧩', label: 'Rumah Adat Daerahku', desc: 'Susun rumah adat daerahmu dari bangun datar sebanyak yang kamu mau. Tabel menghitung setiap bangun datar secara otomatis.', create: createFree }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act rumah' });
     root.append(wrap);
@@ -260,6 +260,6 @@ function createFree(root, ctx) {
   // Pieces dragged out of the frame land in a hidden tray: they leave the drawing.
   b.tray.hidden = true;
   wrap.append(
-    el('p', { class: 'prompt' }, 'Gambar rumah adat daerahmu! Tambah bangun datar, lalu seret ke tempatnya. Seret ke luar bingkai untuk membuang.'),
+    el('p', { class: 'prompt' }, 'Gambar rumah adat daerahmu! Tekan bangun datar untuk menambahkannya, lalu seret ke tempatnya di dalam bingkai. Untuk membuang potongan, seret ke luar bingkai.'),
     el('div', { class: 'house-layout' }, b.node, el('div', { class: 'house-side' }, adders, tab)));
 }

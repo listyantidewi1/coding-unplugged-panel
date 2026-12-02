@@ -637,8 +637,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid mengenali perangkat dan model jaringan, menentukan alamat IP yang sah, menemukan kesalahan konfigurasi alamat, gateway, dan DNS, mendiagnosis gangguan dengan pohon diagnosis lima langkah, mengatur Wi-Fi supaya aman, dan membagi jaringan dengan subnet mask 255.255.255.128.',
   extraModes: [
-    { id: 'lab', icon: '🧪', label: 'Lab Jaringan Virtual', desc: 'Ketuk perangkat di denah, ubah konfigurasinya, jalankan ping atau buka situs, dan lihat pesannya berjalan; pasang masalah acak lalu temukan', create: createLab },
-    { id: 'giliran', icon: '🕵️', label: 'Masalah Tersembunyi', desc: 'Satu tim memasang masalah tersembunyi, tim lain menjalankan uji satu per satu; makin sedikit uji, makin besar poinnya', create: createTeams },
+    { id: 'lab', icon: '🧪', label: 'Lab Jaringan Virtual', desc: 'Ketuk perangkat di denah, ubah konfigurasinya, jalankan ping atau buka situs, dan lihat pesannya berjalan. Pasang masalah acak lalu temukan.', create: createLab },
+    { id: 'giliran', icon: '🕵️', label: 'Masalah Tersembunyi', desc: 'Satu tim memasang masalah tersembunyi, tim lain menjalankan uji satu per satu. Makin sedikit uji, makin besar poinnya.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act lab-jaringan lj19-main' });

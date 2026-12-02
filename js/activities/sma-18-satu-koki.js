@@ -312,8 +312,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid memetakan bagian warung ke model Input–Proses–Output dan komponen Von Neumann, menyusun diagram Gantt untuk tiga aturan penjadwalan, menghitung waktu tunggu dan waktu tanggap, membandingkan aturan, dan menjelaskan peran sistem operasi ketika sebuah proses menunggu.',
   extraModes: [
-    { id: 'sim', icon: '⏱️', label: 'Simulasi Penjadwal', desc: 'Jalankan yang datang dulu, yang tersingkat dulu, atau bergiliran langkah demi langkah; ubah panjang giliran dan ongkos pergantian; pakai pesanan acak', create: createSim },
-    { id: 'giliran', icon: '🔁', label: 'Pilih Pesanan', desc: 'Tim bergantian memilih pesanan berikutnya untuk dimasak; memilih pesanan tersingkat yang menunggu mendapat poin', create: createTeams },
+    { id: 'sim', icon: '⏱️', label: 'Simulasi Penjadwal', desc: 'Jalankan yang datang dulu, yang tersingkat dulu, atau bergiliran langkah demi langkah. Ubah panjang giliran dan ongkos pergantian. Pakai pesanan acak.', create: createSim },
+    { id: 'giliran', icon: '🔁', label: 'Pilih Pesanan', desc: 'Tim bergantian memilih pesanan berikutnya untuk dimasak. Memilih pesanan tersingkat yang menunggu mendapat poin.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act satu-koki dk18-main' });
@@ -369,7 +369,7 @@ function createSim(root, ctx) {
     const left = Object.fromEntries(jobs.map((j) => [j.id, j.dur - shown.filter((b) => b[0] === j.id).reduce((s, b) => s + b[2] - b[1], 0)]));
     const part = k >= r.blocks.length ? r : { ...r, finish: Object.fromEntries(Object.entries(r.finish).filter(([id]) => left[id] === 0)), start: Object.fromEntries(Object.entries(r.start).filter(([id]) => shown.some((b) => b[0] === id))) };
     tools.replaceChildren(...[['fcfs', 'Yang datang dulu'], ['sjf', 'Yang tersingkat dulu'], ['rr', 'Bergiliran']].map(([v, l]) => onTap(el('button', { class: `seg-btn ${rule === v ? 'on' : ''}`, type: 'button' }, l), () => { rule = v; k = 0; clearInterval(timer); draw(); })),
-      onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Pesanan lembar kerja'), () => { jobs = PESANAN; k = 0; draw(); }),
+      onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Pesanan contoh'), () => { jobs = PESANAN; k = 0; draw(); }),
       onTap(el('button', { class: 'seg-btn', type: 'button' }, '🎲 Pesanan acak'), () => { jobs = randomJobs(ctx.rand, ctx.rand.int(4, 6)); k = 0; draw(); }));
     opts.replaceChildren(el('span', { class: 'ko-n' }, 'Giliran:'), ...[1, 2, 3].map((x) => onTap(el('button', { class: `seg-btn ${q === x ? 'on' : ''}`, type: 'button' }, `${x} menit`), () => { q = x; k = 0; draw(); })),
       el('span', { class: 'ko-n' }, 'Cuci wajan:'), ...[0, 0.5].map((x) => onTap(el('button', { class: `seg-btn ${cost === x ? 'on' : ''}`, type: 'button' }, x ? '0,5 menit' : 'tanpa'), () => { cost = x; k = 0; draw(); })),

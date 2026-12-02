@@ -98,9 +98,10 @@ function receiveRound(wrap, ctx, word, kind, next) {
     if (++i === word.length) { lamp.stop(); next(); }
   });
   wrap.append(
-    el('p', { class: 'prompt' }, kind === 'morse' ? 'Baca pesan Morse ini. Ketik hurufnya satu per satu.' : 'Baca pesan 5 lampu (16 8 4 2 1). Ketik hurufnya.'),
+    el('p', { class: 'prompt' }, kind === 'morse' ? 'Ada pesan rahasia dalam sandi Morse: • kedipan pendek, — kedipan panjang. Tekan Kedipkan untuk melihat senternya. Cari setiap kelompok tanda di tabel Morse untuk menemukan hurufnya, lalu ketuk hurufnya satu per satu di papan huruf.' : 'Ada pesan rahasia dalam kode 5 lampu bernilai 16, 8, 4, 2, 1. Jumlahkan nilai lampu yang menyala untuk setiap huruf, lalu ubah angkanya menjadi huruf (A = 1, B = 2, dan seterusnya). Ketuk hurufnya satu per satu di papan huruf.'),
     el('div', { class: 'code-line' }, kind === 'morse' ? morseOf(word) : lampOf(word)),
     el('div', { class: 'senter-row' }, lamp.node, el('div', { class: 'senter-side' }, play, s.node, kind === 'lampu' ? numberHelp() : null)),
+    kind === 'morse' ? morseTable() : null,
     kb);
   return lamp.stop;
 }
@@ -138,7 +139,7 @@ function sendMorseRound(wrap, ctx, word, next) {
   };
   show();
   wrap.append(
-    el('p', { class: 'prompt' }, `Kirim kata ${word} dengan Morse. Ketuk • dan — untuk setiap huruf.`),
+    el('p', { class: 'prompt' }, `Kirim kata ${word} dengan sandi Morse. Lihat tabel Morse, lalu ketuk • pendek dan — panjang untuk setiap huruf. Huruf berikutnya muncul setelah satu huruf benar.`),
     el('div', { class: 'senter-row' }, lamp.node, el('div', { class: 'senter-side' }, letter, now, s.node)),
     el('div', { class: 'row' }, button('•  pendek', () => add('.'), 'primary big-key'), button('—  panjang', () => add('-'), 'primary big-key')),
     morseTable());
@@ -175,7 +176,7 @@ function sendLampRound(wrap, ctx, word, next) {
   }, 'primary');
   draw();
   wrap.append(
-    el('p', { class: 'prompt' }, `Kirim kata ${word} dengan kode 5 lampu.`),
+    el('p', { class: 'prompt' }, `Kirim kata ${word} dengan kode 5 lampu. Ubah setiap huruf menjadi angka (A = 1, B = 2, dan seterusnya), nyalakan lampu yang nilainya berjumlah angka itu, lalu tekan Kirim huruf.`),
     el('div', { class: 'senter-row' }, el('div', { class: 'senter-side' }, letter, s.node), el('div', { class: 'bitrow lamps', style: { '--k': 5 } }, lamps)),
     sum, send);
 }
@@ -196,8 +197,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid membaca dan menulis pesan dengan sandi Morse dan kode 5 lampu, lalu membandingkan panjang dan kemudahan kedua sandi.',
   extraModes: [
-    { id: 'pasangan', icon: '👫', label: 'Berpasangan', desc: 'Pengirim mengetuk sandi, penerima hanya melihat kedipan lalu menulis pesannya', create: createPair },
-    { id: 'kamus', icon: '⌨️', label: 'Ketik dan Kedipkan', desc: 'Ketik pesan, lihat dan kedipkan Morse serta kode 5 lampu beserta hitungannya', create: createDictionary },
+    { id: 'pasangan', icon: '👫', label: 'Berpasangan', desc: 'Pengirim mengetuk sandi dengan senter, penerima hanya melihat kedipannya lalu menulis pesannya.', create: createPair },
+    { id: 'kamus', icon: '⌨️', label: 'Ketik dan Kedipkan', desc: 'Ketik pesan sendiri, lalu lihat dan kedipkan sandi Morse serta kode 5 lampunya beserta hitungannya.', create: createDictionary },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act senter' });
@@ -215,13 +216,13 @@ export default {
       else if (r === 3) sendLampRound(wrap, ctx, 'KITA', next);
       else if (r === 4) {
         choice(wrap, {
-          prompt: `Kata SAYA: Morse butuh berapa kedipan? (5 lampu butuh 4 × 5 = 20 ketukan)`,
+          prompt: `Bandingkan dua sandi untuk kata SAYA. Kode 5 lampu butuh 4 × 5 = 20 ketukan. Kalau memakai Morse, berapa kedipan yang dibutuhkan? Setiap tanda • atau — pada sandi di bawah adalah satu kedipan. Hitung semuanya, lalu ketuk jawabanmu.`,
           subject: el('div', { class: 'code-line' }, morseOf('SAYA')), ctx, onRight: next, columns: 4,
           options: [9, 11, 13, 20].map((x) => ({ label: String(x), correct: x === morseFlashes('SAYA') })),
         });
       } else if (r === 5) {
         choice(wrap, {
-          prompt: 'Huruf A paling sering muncul dalam bahasa Indonesia. Kalau kamu merancang sandi, huruf apa yang sebaiknya paling pendek?',
+          prompt: 'Huruf A paling sering muncul dalam bahasa Indonesia. Kalau kamu merancang sandi sendiri, huruf apa yang sebaiknya diberi kode paling pendek supaya pesan cepat dikirim? Ketuk jawabanmu.',
           ctx, onRight: next, columns: 4,
           options: ctx.rand.shuffle(['A', 'E', 'Z', 'Q']).map((x) => ({ label: x, correct: x === 'A' })),
         });
@@ -253,7 +254,7 @@ function createDictionary(root) {
   }
   const kb = keyboard((ch) => { if (text.length < 16) { text += ch; draw(); } }, () => { text = text.slice(0, -1); draw(); }, true);
   wrap.append(
-    el('p', { class: 'prompt' }, 'Ketik pesan, lalu kedipkan dengan senter.'),
+    el('p', { class: 'prompt' }, 'Ketik pesanmu, lalu tekan ▶ Morse atau ▶ 5 lampu untuk melihat senter mengedipkannya.'),
     el('div', { class: 'senter-row' }, lamp.node, el('div', { class: 'senter-side' }, shown, morse, lamps, counts,
       el('div', { class: 'row' }, button('▶ Morse', () => text.trim() && lamp.playMorse(text), 'small'), button('▶ 5 lampu', () => text.trim() && lamp.playLamp(text), 'small')))),
     kb);
@@ -321,7 +322,7 @@ function createPair(root, ctx) {
     draw();
   }, 'small ghost');
   left.append(el('p', { class: 'prompt' }, 'Pengirim'), el('div', { class: 'row' }, wayBtns), secretEl, leftKb, lock, sendKeys);
-  right.append(el('p', { class: 'prompt' }, 'Penerima: amati senter, tulis pesannya'), lamp.node, gotEl, rightKb, el('div', { class: 'row' }, compare, again), result);
+  right.append(el('p', { class: 'prompt' }, 'Penerima: amati kedipan senter, lalu tulis pesannya'), lamp.node, gotEl, rightKb, el('div', { class: 'row' }, compare, again), result);
   setWay('morse');
   draw();
   return { destroy: lamp.stop };

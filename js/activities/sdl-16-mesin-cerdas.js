@@ -61,7 +61,7 @@ function sortMachines(wrap, ctx, done) {
     info.textContent = `${m.name}: ${m.why}`;
     if (--left === 0) done();
   });
-  wrap.append(el('p', { class: 'prompt' }, 'Pilah Mesin: seret atau ketuk setiap kartu, lalu taruh di kotak yang tepat.'), area, info);
+  wrap.append(el('p', { class: 'prompt' }, 'Ada mesin yang hanya menjalankan aturan tetap, dan ada mesin yang belajar dari banyak contoh. Seret setiap kartu mesin ke kotak yang tepat. Kamu juga bisa mengetuk kartu, lalu mengetuk kotaknya.'), area, info);
 }
 
 function matchSenses(wrap, ctx, done) {
@@ -80,7 +80,7 @@ function matchSenses(wrap, ctx, done) {
     ctx.sound.good();
     if (--left === 0) done();
   });
-  wrap.append(el('p', { class: 'prompt' }, 'Indra dan Sensor: jodohkan indra manusia dengan sensor mesin yang mirip.'), area);
+  wrap.append(el('p', { class: 'prompt' }, 'Manusia merasakan dunia dengan indra, mesin dengan sensor. Jodohkan setiap indra manusia dengan sensor mesin yang mirip: seret kartu sensor ke baris indranya.'), area);
 }
 
 // Pixel numbers: what a camera really hands the computer.
@@ -101,8 +101,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid membedakan mesin yang menjalankan aturan tetap dan mesin yang dilatih dengan banyak contoh, menjodohkan indra dengan sensor, dan menimbang cerita pemakaian KA yang membantu atau merugikan.',
   extraModes: [
-    { id: 'kelas', icon: '🗳️', label: 'Membantu atau Merugikan?', desc: 'Satu kartu cerita, kelas mengetuk B, R, atau H, lalu panel menampilkan jumlah pilihan untuk diskusi', create: createVote },
-    { id: 'debat', icon: '⭐', label: 'Debat Dua Tim', desc: 'Tim bergantian mengambil kartu mesin atau cerita dan menyampaikan alasannya; guru memberi bintang', create: createDebate },
+    { id: 'kelas', icon: '🗳️', label: 'Membantu atau Merugikan?', desc: 'Panel menampilkan satu cerita, murid mengetuk B (membantu), R (merugikan), atau H (perlu hati-hati), lalu jumlah pilihan tampil untuk diskusi.', create: createVote },
+    { id: 'debat', icon: '⭐', label: 'Debat Dua Tim', desc: 'Tim bergantian mengambil kartu mesin atau cerita dan menyampaikan alasannya, lalu guru memberi bintang.', create: createDebate },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act cerdas' });
@@ -115,24 +115,24 @@ export default {
       const next = () => { if (!solved) { solved = true; if (ctx.solved()) setTimeout(render, 2600); } };
       const ask = (prompt, opts, subject, columns = 1) => choice(wrap, { prompt, subject, ctx, onRight: next, columns, options: ctx.rand.shuffle(opts).map(([label, correct]) => ({ label, correct })) });
       if (r === 0) sortMachines(wrap, ctx, next);
-      else if (r === 1) ask('Lampu jalan otomatis punya sensor. Apakah punya sensor berarti cerdas?', [
+      else if (r === 1) ask('Lampu jalan otomatis punya sensor cahaya dan menyala sendiri saat gelap. Apakah mesin yang punya sensor berarti cerdas? Ketuk jawabanmu.', [
         ['Tidak: lampu jalan hanya menjalankan satu aturan tetap, "jika gelap, nyalakan"', true], ['Ya: semua mesin yang punya sensor pasti cerdas'], ['Ya: karena lampunya menyala sendiri'],
       ]);
       else if (r === 2) matchSenses(wrap, ctx, next);
-      else if (r === 3) ask('Ketika kamera "melihat" kucing, apa yang sebenarnya diterima komputer?', [
+      else if (r === 3) ask('Ketika kamera "melihat" seekor kucing, apa yang sebenarnya diterima komputer? Lihat gambar piksel di atas, lalu ketuk jawabanmu.', [
         ['Angka-angka, yaitu nilai warna setiap piksel', true], ['Seekor kucing kecil di dalam kamera'], ['Kata "kucing"'],
       ], pixelPicture());
-      else if (r === 4) ask('Mana yang bisa dirasakan sensor tetapi TIDAK bisa dirasakan manusia?', [
+      else if (r === 4) ask('Sensor kadang bisa merasakan hal yang tidak bisa dirasakan manusia. Mana contohnya? Ketuk jawabanmu.', [
         ['Panas tubuh di tempat gelap (kamera inframerah)', true], ['Warna baju teman'], ['Suara bel sekolah'],
       ]);
-      else if (r === 5) ask('Mana yang mudah bagi manusia tetapi sulit bagi mesin?', [
+      else if (r === 5) ask('Ada pekerjaan yang mudah bagi manusia tetapi sulit bagi mesin. Mana contohnya? Ketuk jawabanmu.', [
         ['Memahami perasaan teman dan mengerti lelucon', true], ['Menghitung 4.567 × 89 dengan cepat'], ['Menyimpan seribu foto tanpa lupa'],
       ]);
       else {
         const s = stories[(r - 6) % stories.length];
         const why = el('p', { class: 'reveal' });
         choice(wrap, {
-          prompt: `Cerita: ${s.text} Membantu, merugikan, atau perlu hati-hati?`, ctx, columns: 3,
+          prompt: `Baca ceritanya: ${s.text} Menurutmu, pemakaian KA ini membantu, merugikan, atau perlu hati-hati? Ketuk jawabanmu.`, ctx, columns: 3,
           onRight() { why.textContent = s.why; wrap.append(why); next(); },
           options: Object.entries(BRH).map(([k, label]) => ({ label, correct: k === s.key })),
         });
@@ -184,7 +184,7 @@ function createDebate(root, ctx) {
       : el('div', { class: 'cerita-kartu' }, c.s.text, el('p', { class: 'small-note' }, 'Membantu, merugikan, atau perlu hati-hati? Apa yang sebaiknya dilakukan?'));
     const hint = el('p', { class: 'reveal info', hidden: true }, c.m ? `${c.m.smart ? '🧠 Cerdas' : '⚙️ Non-cerdas'}: ${c.m.why}` : `${BRH[c.s.key]}: ${c.s.why}`);
     const score = el('div', { class: 'row' }, [0, 1].map((t) => el('span', { class: `tim-skor t${t} ${t === team ? 'giliran' : ''}` }, `Tim ${t + 1}: ${'⭐'.repeat(stars[t]) || '0'}`)));
-    wrap.replaceChildren(score, el('p', { class: 'prompt' }, `Giliran Tim ${team + 1}: sampaikan alasanmu. Tim lain boleh menanggapi.`), card,
+    wrap.replaceChildren(score, el('p', { class: 'prompt' }, `Giliran Tim ${team + 1}: baca kartunya, lalu sampaikan pendapat dan alasanmu. Tim lain boleh menanggapi, dan guru memberi bintang.`), card,
       el('div', { class: 'row wrap' }, button('⭐ Tim 1', () => { stars[0]++; ctx.sound.good(); show2(); }, 'small'), button('⭐ Tim 2', () => { stars[1]++; ctx.sound.good(); show2(); }, 'small'),
         button('Lihat pembahasan', () => { hint.hidden = false; }, 'small ghost'), button('Kartu berikutnya ➜', () => { team = 1 - team; show(); }, 'primary')), hint);
     function show2() { score.replaceChildren(...[0, 1].map((t) => el('span', { class: `tim-skor t${t} ${t === team ? 'giliran' : ''}` }, `Tim ${t + 1}: ${'⭐'.repeat(stars[t]) || '0'}`))); }

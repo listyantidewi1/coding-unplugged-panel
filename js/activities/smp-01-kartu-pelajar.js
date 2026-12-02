@@ -166,7 +166,7 @@ function writeRound(wrap, ctx, { target, done }) {
   const msg = el('p', { class: 'reveal info' }, 'Ketuk bit untuk mengubah 0 menjadi 1. Warna menunjukkan kolomnya.');
   const draw = () => stage.replaceChildren(bitStrip(bits, { gaps: new Set(CUTS), onBit: (i) => { bits = bits.slice(0, i) + (bits[i] === '1' ? '0' : '1') + bits.slice(i + 1); ctx.sound.tap(); draw(); } }), legend());
   draw();
-  wrap.append(el('p', { class: 'prompt' }, `Tulis kartu: ${describe(target)}.`), stage, msg, button('Periksa', () => {
+  wrap.append(el('p', { class: 'prompt' }, `Tulis kartu pelajar ini dalam bit: ${describe(target)}. Pilih isi setiap kolom sampai 23 bitnya terbentuk, lalu tekan Periksa.`), stage, msg, button('Periksa', () => {
     if (bits === encode(target)) { msg.className = 'reveal'; msg.textContent = `Tepat: ${bits}`; done(); return; }
     const got = decode(bits);
     const wrong = FIELDS.filter((f) => got[f.key] !== target[f.key]).map((f) => f.label);
@@ -189,10 +189,10 @@ export default {
   maxPlayers: 4,
   goal: 'Murid membaca dan menulis data 23 bit sesuai format, menolak kartu yang isinya tidak mungkin, menghitung bit paling sedikit, dan menyadari bahwa arti bit ditentukan formatnya.',
   extraModes: [
-    { id: 'tulis', icon: '✏️', label: 'Tulis Kartu', desc: 'Pilih isi setiap kolom; 23 bit di bawah kartu langsung berubah', create: createWrite },
-    { id: 'baca', icon: '🔍', label: 'Baca Kartu', desc: 'Kartu acak tanpa pemisah; sesekali kartu harus ditolak', create: createRead },
-    { id: 'arti', icon: '🔀', label: 'Satu Deret, Banyak Arti', desc: '8 sakelar bit dibaca sebagai bilangan, huruf, dan piksel', create: createMeaning },
-    { id: 'tim', icon: '🤝', label: 'Tim Menulis, Tim Membaca', desc: 'Tim A menulis kartu tokoh rekaan secara rahasia, tim B membacanya dari bit', create: createTeams },
+    { id: 'tulis', icon: '✏️', label: 'Tulis Kartu', desc: 'Pilih isi setiap kolom kartu pelajar. Ke-23 bit di bawah kartu langsung berubah mengikuti pilihanmu.', create: createWrite },
+    { id: 'baca', icon: '🔍', label: 'Baca Kartu', desc: 'Baca kartu acak yang belum diberi pemisah. Sesekali ada kartu yang isinya tidak mungkin dan harus ditolak.', create: createRead },
+    { id: 'arti', icon: '🔀', label: 'Satu Deret, Banyak Arti', desc: 'Nyalakan 8 sakelar bit dan lihat deret yang sama dibaca sebagai bilangan, huruf, dan piksel.', create: createMeaning },
+    { id: 'tim', icon: '🤝', label: 'Tim Menulis, Tim Membaca', desc: 'Tim A menulis kartu tokoh rekaan secara rahasia. Tim B membaca isinya hanya dari bit.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kartu-pelajar' });
@@ -203,9 +203,9 @@ export default {
       let solved = false;
       const next = () => { if (!solved) { solved = true; if (ctx.solved()) setTimeout(render, 2400); } };
       const ask = (prompt, opts, columns = 4) => choice(wrap, { prompt, ctx, shuffle: true, onRight: next, columns, options: opts.map(([label, correct]) => ({ label: String(label), correct })) });
-      if (r === 0) readRound(wrap, ctx, { bits: DIMAS, separated: true, prompt: 'Baca kartu Dimas. Bitnya sudah dipisah per kolom.', done: next });
-      else if (r === 1) readRound(wrap, ctx, { bits: WULAN, prompt: 'Baca kartu Wulan. Pasang pemisahnya sendiri.', done: next });
-      else if (r === 2) readRound(wrap, ctx, { bits: YOHANES, prompt: 'Baca kartu Yohanes.', done: next });
+      if (r === 0) readRound(wrap, ctx, { bits: DIMAS, separated: true, prompt: 'Mesin sekolah menyimpan kartu pelajar sebagai deretan 23 bit. Ini kartu Dimas, dan bitnya sudah dipisah per kolom. Ubah setiap kelompok bit menjadi isinya.', done: next });
+      else if (r === 1) readRound(wrap, ctx, { bits: WULAN, prompt: 'Ini kartu Wulan. Kali ini bitnya belum dipisah. Pasang dulu pemisahnya sesuai lebar setiap kolom, lalu baca isinya.', done: next });
+      else if (r === 2) readRound(wrap, ctx, { bits: YOHANES, prompt: 'Ini kartu Yohanes. Pasang pemisahnya sendiri, lalu baca isi setiap kolom.', done: next });
       else if (r === 3) {
         wrap.append(el('div', { class: 'baca-kartu' }, bitStrip(ANEH, { gaps: new Set(CUTS) })));
         ask('Kartu ini terbaca tanpa kesalahan: kelas 8, rombel H, absen 5, tanggal 31, bulan 4, jalan kaki, tidak ikut. Apa yang tidak mungkin?', [['Tanggal 31 April tidak ada', true], ['Rombel H tidak ada'], ['Absen 5 terlalu kecil'], ['Jalan kaki tidak boleh']], 1);
@@ -217,7 +217,7 @@ export default {
       else if (r === 9) ask('Deretan yang sama, 01001011, sebagai kode huruf (A = 65, B = 66, …) adalah huruf …', [['J'], ['K', true], ['L'], ['M']]);
       else {
         const bad = r % 3 === 1;
-        readRound(wrap, ctx, { bits: encode(randomCard(ctx.rand, { bad })), allowReject: true, prompt: 'Kartu acak. Baca isinya, atau tolak bila isinya tidak mungkin.', done: next });
+        readRound(wrap, ctx, { bits: encode(randomCard(ctx.rand, { bad })), allowReject: true, prompt: 'Ini kartu acak. Pasang pemisah dan baca isinya. Jika ada isi yang tidak mungkin, misalnya tanggal 31 April, tekan Tolak kartu.', done: next });
       }
     }
     render();
@@ -242,7 +242,7 @@ function createWrite(root, ctx) {
     info.textContent = p.length ? `Mesin bisa menulisnya, tetapi: ${p.join('; ')}.` : `${bits.length} bit: ${bits}`;
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Tulis kartu: pilih isi setiap kolom.'), stage, info, form.node);
+  wrap.append(el('p', { class: 'prompt' }, 'Pilih isi setiap kolom kartu. Perhatikan 23 bit di bawah kartu langsung berubah mengikuti pilihanmu.'), stage, info, form.node);
 }
 
 function createRead(root, ctx) {
@@ -253,7 +253,7 @@ function createRead(root, ctx) {
   let score = 0;
   function go() {
     wrap.replaceChildren(el('p', { class: 'small-note' }, `Kartu ke-${++n} · benar ${score}`));
-    readRound(wrap, ctx, { bits: encode(randomCard(rand, { bad: rand.int(1, 4) === 1 })), allowReject: true, prompt: 'Baca kartu, atau tolak bila isinya tidak mungkin.', done() { score++; ctx.sound.win(); wrap.append(button('Kartu berikutnya ➜', go, 'primary')); } });
+    readRound(wrap, ctx, { bits: encode(randomCard(rand, { bad: rand.int(1, 4) === 1 })), allowReject: true, prompt: 'Pasang pemisah dan baca isi kartu ini. Jika ada isi yang tidak mungkin, tekan Tolak kartu.', done() { score++; ctx.sound.win(); wrap.append(button('Kartu berikutnya ➜', go, 'primary')); } });
   }
   go();
 }
@@ -265,7 +265,7 @@ function createMeaning(root, ctx) {
   function draw() {
     const v = parseInt(bits.join(''), 2);
     const letter = v >= 65 && v <= 90 ? String.fromCharCode(v) : '—';
-    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Satu deret, banyak arti: ketuk sakelar bit.'),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Satu deret bit bisa punya banyak arti. Ketuk sakelar bit dan lihat deret yang sama dibaca sebagai bilangan, huruf, dan piksel.'),
       el('div', { class: 'saklar-row' }, bits.map((b, i) => onTap(el('button', { class: `saklar ${b ? 'on' : ''}`, type: 'button' }, el('small', null, 2 ** (7 - i)), b), () => { bits[i] = 1 - bits[i]; ctx.sound.tap(); draw(); }))),
       el('div', { class: 'arti-grid' },
         el('div', { class: 'arti' }, el('small', null, 'Bilangan'), el('b', null, v)),
@@ -297,7 +297,7 @@ function createTeams(root, ctx) {
     const form = cardForm(ctx);
     const msg = el('p', { class: 'reveal info' }, 'Isi kolom dari bit ini. Satu poin untuk setiap kolom yang benar.');
     let checked = false;
-    wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${reader + 1}: baca kartu ini.`), el('div', { class: 'baca-kartu' }, bitStrip(bits, { colored: false })), form.node, msg, button('Periksa', () => {
+    wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${reader + 1}: pasang pemisah dan baca isi kartu ini, lalu tekan Periksa.`), el('div', { class: 'baca-kartu' }, bitStrip(bits, { colored: false })), form.node, msg, button('Periksa', () => {
       if (checked) return;
       checked = true;
       const right = FIELDS.filter((f) => form.vals[f.key] === secret[f.key]);

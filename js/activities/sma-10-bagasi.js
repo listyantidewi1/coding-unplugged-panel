@@ -507,9 +507,9 @@ export default {
   maxPlayers: 4,
   goal: 'Murid mencoba dua cara rakus untuk mengisi bagasi 10 kg dan menemukan di mana keduanya gagal, menghitung banyak kemungkinan bila mencoba semua, mengisi tabel pemrograman dinamis dan menelusuri isinya, serta membandingkan ketiga cara.',
   extraModes: [
-    { id: 'koper', icon: '🧳', label: 'Koper Virtual', desc: 'Masukkan atau keluarkan oleh-oleh, jalankan cara rakus langkah demi langkah, dan bandingkan dengan nilai terbaik; daftar lembar kerja atau acak', create: createSuitcase },
-    { id: 'dp', icon: '📋', label: 'Tabel Pemrograman Dinamis', desc: 'Isi tabel baris demi baris; layar menyorot dua sel yang dibandingkan dan memeriksa jawabannya', create: createTable },
-    { id: 'giliran', icon: '🔁', label: 'Koper Bergiliran', desc: 'Setiap tim punya koper sendiri dan bergantian memasukkan atau mengeluarkan satu oleh-oleh; setelah enam putaran nilai koper dibandingkan', create: createTeams },
+    { id: 'koper', icon: '🧳', label: 'Koper Virtual', desc: 'Masukkan atau keluarkan oleh-oleh, jalankan cara rakus langkah demi langkah, dan bandingkan dengan nilai terbaik. Pakai daftar contoh atau daftar acak.', create: createSuitcase },
+    { id: 'dp', icon: '📋', label: 'Tabel Pemrograman Dinamis', desc: 'Isi tabel baris demi baris. Layar menyorot dua sel yang dibandingkan dan memeriksa jawabannya.', create: createTable },
+    { id: 'giliran', icon: '🔁', label: 'Koper Bergiliran', desc: 'Setiap tim punya koper sendiri dan bergantian memasukkan atau mengeluarkan satu oleh-oleh. Setelah enam putaran nilai koper dibandingkan.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act bagasi kb10-main' });
@@ -557,7 +557,7 @@ function createSuitcase(root, ctx) {
   }
   const showGreedy = (key, label) => { const g = greedy(items, CAP, key); s.set(g.take); out.textContent = `${label}: urutan ${g.order.map((i) => items[i][0]).join(', ')} → ${g.w} kg, nilai ${g.v}.`; };
   wrap.append(el('p', { class: 'prompt' }, 'Koper virtual (batas 10 kg)'),
-    el('div', { class: 'seg' }, onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Daftar lembar kerja'), () => { items = OLEH; reset(); }), onTap(el('button', { class: 'seg-btn', type: 'button' }, '🎲 Daftar acak'), () => { items = randomItems(ctx); reset(); }),
+    el('div', { class: 'seg' }, onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Daftar contoh'), () => { items = OLEH; reset(); }), onTap(el('button', { class: 'seg-btn', type: 'button' }, '🎲 Daftar acak'), () => { items = randomItems(ctx); reset(); }),
       onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Rakus: nilai terbesar'), () => showGreedy(byValue, 'Rakus nilai')), onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Rakus: nilai per kg'), () => showGreedy(byRatio, 'Rakus nilai per kg')),
       onTap(el('button', { class: 'seg-btn', type: 'button' }, '⭐ Terbaik'), () => { const d = dp(items, CAP); s.set(d.take); const b = brute(items, CAP); out.textContent = `Terbaik ${d.best} (pemrograman dinamis); dari ${b.total} kemungkinan ada ${b.valid} yang sah.`; })),
     host, out);

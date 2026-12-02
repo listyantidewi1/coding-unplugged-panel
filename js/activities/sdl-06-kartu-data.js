@@ -41,7 +41,7 @@ function groupRound(wrap, ctx, next) {
     ctx.sound.tap();
     if (--left === 0) next();
   });
-  wrap.append(el('p', { class: 'prompt' }, 'Kelompokkan kartu menurut cara ke sekolah.'), area);
+  wrap.append(el('p', { class: 'prompt' }, 'Setiap kartu berisi data seorang murid kelas 5B. Kelompokkan kartunya menurut cara murid itu ke sekolah: seret setiap kartu ke kelompok yang cocok.'), area);
 }
 
 // 2. Tap the cards from the nearest home to the farthest.
@@ -61,7 +61,7 @@ function sortRound(wrap, ctx, next) {
     ctx.sound.tap();
     if (!left.length) next();
   })));
-  wrap.append(el('p', { class: 'prompt' }, 'Urutkan menurut jarak rumah: ketuk kartu dari yang TERDEKAT.'), el('div', { class: 'sort-layout' }, tray, table));
+  wrap.append(el('p', { class: 'prompt' }, 'Sekarang urutkan kartu menurut jarak rumah ke sekolah. Ketuk kartu satu per satu, mulai dari rumah yang paling DEKAT sampai yang paling jauh.'), el('div', { class: 'sort-layout' }, tray, table));
 }
 
 // 3. Pick every card that meets both conditions.
@@ -96,8 +96,8 @@ function filterRound(wrap, ctx, q, next) {
 }
 
 const FILTERS = [
-  { text: 'Saring: siapa yang suka mangga DAN jalan kaki? Ketuk kartunya, lalu Periksa.', test: (c) => c.fruit === 'mangga' && c.way === 'jalan kaki' },
-  { text: 'Saring: siapa yang rumahnya LEBIH DARI 3 km DAN diantar motor?', test: (c) => c.km > 3 && c.way === 'diantar motor' },
+  { text: 'Saring datanya: cari murid yang suka mangga DAN berjalan kaki ke sekolah. Kedua syarat harus benar. Ketuk kartu yang cocok, lalu tekan Periksa.', test: (c) => c.fruit === 'mangga' && c.way === 'jalan kaki' },
+  { text: 'Saring datanya: cari murid yang rumahnya LEBIH DARI 3 km DAN diantar motor. Kedua syarat harus benar. Ketuk kartu yang cocok, lalu tekan Periksa.', test: (c) => c.km > 3 && c.way === 'diantar motor' },
 ];
 
 function randomFilter(rand) {
@@ -140,8 +140,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid mengelompokkan, mengurutkan, dan menyaring kartu data dengan dua syarat, menarik kesimpulan dari pola, dan menebak data baru.',
   extraModes: [
-    { id: 'tabel', icon: '🧮', label: 'Tabel Data', desc: 'Tombol Kelompokkan, Urutkan, Saring dua syarat, dan Tebak untuk murid baru', create: createTable },
-    { id: 'survei', icon: '📋', label: 'Survei Kelas', desc: 'Guru membuat tiga pertanyaan, murid bergiliran mengisi kartu; tabel dan diagram batang terbentuk langsung', create: createSurvey },
+    { id: 'tabel', icon: '🧮', label: 'Tabel Data', desc: 'Olah data kartu murid dengan tombol Kelompokkan, Urutkan, Saring dua syarat, dan Tebak untuk murid baru.', create: createTable },
+    { id: 'survei', icon: '📋', label: 'Survei Kelas', desc: 'Guru membuat tiga pertanyaan, lalu murid bergiliran mengisi kartunya. Tabel dan diagram batang langsung terbentuk.', create: createSurvey },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kartu' });
@@ -155,12 +155,12 @@ export default {
       else if (r === 2 || r === 3) filterRound(wrap, ctx, FILTERS[r - 2], next);
       else if (r === 4) {
         choice(wrap, {
-          prompt: 'Buah apa yang paling banyak disukai?', subject: miniTable(CARDS), ctx, onRight: next, columns: 4,
+          prompt: 'Baca tabel data kelas 5B. Hitung berapa murid yang menyukai setiap buah. Buah apa yang paling banyak disukai? Ketuk jawabanmu.', subject: miniTable(CARDS), ctx, onRight: next, columns: 4,
           options: FRUITS.map((f) => ({ label: f, correct: f === 'mangga' })),
         });
       } else if (r === 5) {
         choice(wrap, {
-          prompt: 'Setelah diurutkan menurut jarak, apa polanya?', subject: miniTable(sortedCards()), ctx, onRight: next, columns: 1,
+          prompt: 'Data ini sudah diurutkan menurut jarak rumah. Perhatikan cara ke sekolah dari atas ke bawah. Pola apa yang terlihat? Ketuk jawabanmu.', subject: miniTable(sortedCards()), ctx, onRight: next, columns: 1,
           options: ctx.rand.shuffle([
             { label: 'Makin jauh rumahnya, makin banyak yang naik kendaraan (motor atau angkot)', correct: true },
             { label: 'Makin jauh rumahnya, makin banyak yang jalan kaki' },
@@ -169,12 +169,12 @@ export default {
         });
       } else if (r === 6) {
         choice(wrap, {
-          prompt: 'Murid baru, Kiki, rumahnya 5 km. Menurut pola kelas 5B, Kiki kemungkinan ke sekolah dengan …', subject: miniTable(sortedCards()), ctx, onRight: next, columns: 4,
+          prompt: 'Ada murid baru bernama Kiki, dan rumahnya 5 km dari sekolah. Menurut pola data kelas 5B, Kiki kemungkinan pergi ke sekolah dengan cara apa? Ketuk jawabanmu.', subject: miniTable(sortedCards()), ctx, onRight: next, columns: 4,
           options: WAYS.map((w) => ({ icon: w.icon, label: w.key, correct: w.key === predict(5) })),
         });
       } else if (r === 7) {
         choice(wrap, {
-          prompt: 'Apakah tebakan dari data pasti benar?', ctx, onRight: next, columns: 1,
+          prompt: 'Tadi kita menebak cara Kiki ke sekolah dari pola data. Apakah tebakan dari data pasti benar? Ketuk jawabanmu.', ctx, onRight: next, columns: 1,
           options: ctx.rand.shuffle([
             { label: 'Belum tentu. Tebakan dari pola hanya perkiraan; bisa saja Kiki naik sepeda.', correct: true },
             { label: 'Pasti benar, karena datanya sudah diurutkan.' },
@@ -262,7 +262,7 @@ function createSurvey(root, ctx) {
   function setup() {
     const inputs = qs.map((x) => ({ q: el('input', { class: 'txt', value: x.q, 'aria-label': 'pertanyaan' }), o: el('input', { class: 'txt wide', value: x.opts, 'aria-label': 'pilihan jawaban' }) }));
     wrap.replaceChildren(
-      el('p', { class: 'prompt' }, 'Guru: tulis tiga pertanyaan dan pilihan jawabannya (pisahkan dengan koma).'),
+      el('p', { class: 'prompt' }, 'Guru: tulis tiga pertanyaan survei beserta pilihan jawabannya. Pisahkan setiap pilihan dengan koma, lalu tekan Mulai survei.'),
       el('div', { class: 'survey-setup' }, inputs.map((x, k) => el('div', { class: 'row' }, el('b', null, `${k + 1}.`), x.q, x.o))),
       el('p', { class: 'small-note' }, 'Data hanya ada di layar ini dan hilang saat halaman ditutup.'),
       button('Mulai survei ➜', () => {
@@ -288,7 +288,7 @@ function createSurvey(root, ctx) {
       fill();
     }, 'primary');
     wrap.replaceChildren(
-      el('p', { class: 'prompt' }, `Kartu ke-${rows.length + 1}: maju dan isi kartumu.`),
+      el('p', { class: 'prompt' }, `Kartu ke-${rows.length + 1}: satu murid maju, menulis nama, dan memilih jawaban untuk setiap pertanyaan, lalu menekan Simpan kartuku.`),
       el('div', { class: 'survey-layout' }, el('div', { class: 'survey-form' }, nameEl, groups, el('div', { class: 'row' }, save, button('Ubah pertanyaan', setup, 'small ghost'))), results()));
   }
   function results() {

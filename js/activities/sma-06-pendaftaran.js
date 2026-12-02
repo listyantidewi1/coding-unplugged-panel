@@ -302,9 +302,9 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menjadi tim server yang memburu kode kembar dengan tiga mesin (semua pasangan, urutkan lalu tetangga, laci hash) sambil memberi turus setiap langkah, memakai mesin waktu untuk melihat mesin mana yang lolos tenggat saat pendaftarnya sejuta, mengurutkan kartu pertumbuhan, dan memperbaiki aturan laci yang membuat semua kode masuk satu laci.',
   extraModes: [
-    { id: 'kalkulator', icon: '📈', label: 'Kalkulator Pertumbuhan', desc: 'Geser n dari 10 sampai 1.000.000; layar menghitung langkah dan waktu cara A, B, dan C serta menggambar grafiknya, dengan sumbu biasa atau logaritma', create: createCalc },
-    { id: 'laci', icon: '🗄️', label: 'Laci Hash', desc: 'Kartu pendaftar masuk ke laci menurut aturan yang dipilih (angka terakhir, dua angka pertama, atau rumus pengaduk) dengan penghitung perbandingan', create: createDrawers },
-    { id: 'giliran', icon: '🔁', label: 'Mana Lebih Besar?', desc: 'Setiap tim mendapat dua rumus dan menebak mana yang lebih besar untuk n yang disebut layar; grafiknya lalu ditampilkan', create: createTeams },
+    { id: 'kalkulator', icon: '📈', label: 'Kalkulator Pertumbuhan', desc: 'Geser n dari 10 sampai 1.000.000. Layar menghitung langkah dan waktu cara A, B, dan C serta menggambar grafiknya, dengan sumbu biasa atau logaritma.', create: createCalc },
+    { id: 'laci', icon: '🗄️', label: 'Laci Hash', desc: 'Kartu pendaftar masuk ke laci menurut aturan yang dipilih (angka terakhir, dua angka pertama, atau rumus pengaduk) dengan penghitung perbandingan.', create: createDrawers },
+    { id: 'giliran', icon: '🔁', label: 'Mana Lebih Besar?', desc: 'Setiap tim mendapat dua rumus dan menebak mana yang lebih besar untuk n yang disebut layar. Grafiknya lalu ditampilkan.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act pendaftaran pk6-main' });
@@ -390,7 +390,7 @@ function createDrawers(root, ctx) {
   }
   const play = () => { clearInterval(timer); shown = 0; draw(); timer = setInterval(() => { if (!wrap.isConnected || shown >= codes.length) { clearInterval(timer); return; } shown++; ctx.sound.tap(); draw(); }, 350); };
   wrap.append(el('p', { class: 'prompt' }, 'Laci hash: pilih data dan aturan laci.'),
-    el('div', { class: 'seg' }, [['lembar', '12 kode lembar kerja'], ['wilayah', '40 kode satu wilayah (diawali 32)']].map(([k, l]) => onTap(el('button', { class: 'seg-btn', type: 'button' }, l), () => { data = k; codes = k === 'lembar' ? KODE : region(); play(); }))),
+    el('div', { class: 'seg' }, [['lembar', '12 kode contoh'], ['wilayah', '40 kode satu wilayah (diawali 32)']].map(([k, l]) => onTap(el('button', { class: 'seg-btn', type: 'button' }, l), () => { data = k; codes = k === 'lembar' ? KODE : region(); play(); }))),
     el('div', { class: 'seg' }, Object.entries(RULES).map(([k, r]) => onTap(el('button', { class: 'seg-btn', type: 'button' }, r.label), () => { rule = k; play(); }))),
     stage, el('div', { class: 'kode-baris' }, button('▶ Masukkan lagi', play, 'primary'), button('Langsung semua', () => { clearInterval(timer); shown = codes.length; draw(); })));
   play();

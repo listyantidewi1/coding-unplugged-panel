@@ -30,7 +30,7 @@ function round(wrap, ctx, kind, next) {
   if (kind === 'jalankan') {
     const unit = ['m', 'k'];
     choice(wrap, {
-      prompt: 'Jalankan programnya. Kalung mana yang dibuat?',
+      prompt: 'Ini program untuk membuat kalung. Ikuti programnya: ronce manik di dalam kurung, ulangi sebanyak angkanya. Kalung mana yang jadi? Ketuk jawabanmu.',
       subject: programCard(unit, 3, 'besar'),
       ctx, onRight: next, columns: 1,
       options: ctx.rand.shuffle([
@@ -43,7 +43,7 @@ function round(wrap, ctx, kind, next) {
   }
   if (kind === 'hitung') {
     choice(wrap, {
-      prompt: 'Program ini membuat kalung. Ada berapa manik?',
+      prompt: 'Program ini membuat kalung di bawahnya. Hitung maniknya. Ada berapa manik di kalung itu? Ketuk angkanya.',
       subject: el('div', { class: 'km-col' }, programCard(['m', 'k'], 3, 'besar'), necklace(run(['m', 'k'], 3))),
       ctx, onRight: next, columns: 4,
       options: [4, 5, 6, 7].map((x) => ({ label: String(x), correct: x === 6 })),
@@ -52,7 +52,7 @@ function round(wrap, ctx, kind, next) {
   }
   if (kind === 'cocok') {
     choice(wrap, {
-      prompt: 'Program mana yang membuat kalung ini?',
+      prompt: 'Lihat kalung ini baik-baik. Program mana yang membuat kalung ini? Periksa manik di dalam kurung dan angka ulangannya, lalu ketuk program itu.',
       subject: necklace(run(['m', 'm', 'k'], 3)),
       ctx, onRight: next, columns: 1,
       options: [
@@ -65,7 +65,7 @@ function round(wrap, ctx, kind, next) {
   }
   if (kind === 'dika') {
     choice(wrap, {
-      prompt: 'Kalung Dika terlalu pendek! Angka ulangannya harus diganti berapa?',
+      prompt: 'Kalung Dika lebih pendek daripada contoh. Manik di dalam kurung sudah benar. Angka ulangannya harus diganti menjadi berapa supaya kalungnya sama dengan contoh?',
       subject: el('div', { class: 'km-col' },
         el('div', { class: 'km-cap' }, 'Contoh:'), necklace(run(['k', 'b'], 4)),
         el('div', { class: 'km-cap' }, 'Program Dika:'), programCard(['k', 'b'], 3),
@@ -77,7 +77,7 @@ function round(wrap, ctx, kind, next) {
   }
   if (kind === 'warna') {
     choice(wrap, {
-      prompt: 'Warnanya salah! Program mana yang benar untuk kalung contoh?',
+      prompt: 'Program ini membuat kalung dengan warna yang salah. Program mana yang membuat kalung persis seperti contoh? Ketuk program itu.',
       subject: el('div', { class: 'km-col' },
         el('div', { class: 'km-cap' }, 'Contoh:'), necklace(run(['m', 'b'], 3)),
         el('div', { class: 'km-cap' }, 'Program yang salah:'), programCard(['m', 'k'], 3)),
@@ -99,7 +99,7 @@ function round(wrap, ctx, kind, next) {
     out.replaceChildren(el('div', { class: 'km-cap' }, 'Kalung dari programmu:'), necklace(got, { marks: goal.map((c, i) => got[i] !== c).concat(got.slice(goal.length).map(() => true)) }));
     if (same(got, goal)) { ed.lock(); ctx.sound.good(); next(); } else { ctx.mistake(); shake(out); }
   } });
-  wrap.append(el('p', { class: 'prompt' }, 'Susun program yang membuat kalung ini, lalu tekan Ronce!'),
+  wrap.append(el('p', { class: 'prompt' }, 'Buat program untuk kalung ini. Ketuk manik untuk mengisi kurung, pilih angka ulangannya, lalu tekan Ronce! untuk mencoba.'),
     el('div', { class: 'km-target', 'data-unit': target.unit.join(''), 'data-n': target.n }, necklace(goal)),
     ed.node, out);
 }
@@ -182,9 +182,9 @@ export default {
   maxPlayers: 4,
   goal: 'Anak menjalankan program kalung dengan kartu "ulangi", memilih program yang cocok dengan kalung, memperbaiki program yang salah, dan membuat programnya sendiri.',
   extraModes: [
-    { id: 'ronce', icon: '🧵', label: 'Program Kalung', desc: 'Susun program, tekan Ronce!, dan hitung maniknya bersama', create: createRonce },
-    { id: 'cocokkan', icon: '🔍', label: 'Cocokkan Kalung', desc: 'Susun program untuk kalung contoh, manik yang berbeda ditandai', create: createMatch },
-    { id: 'teman', icon: '🤝', label: 'Kalung Teman', desc: 'Satu anak membuat kalung, teman menyusun programnya', create: createFriend },
+    { id: 'ronce', icon: '🧵', label: 'Program Kalung', desc: 'Susun program kalung, tekan Ronce!, lalu hitung maniknya bersama-sama.', create: createRonce },
+    { id: 'cocokkan', icon: '🔍', label: 'Cocokkan Kalung', desc: 'Susun program untuk kalung contoh. Manik yang berbeda dari contoh akan ditandai.', create: createMatch },
+    { id: 'teman', icon: '🤝', label: 'Kalung Teman', desc: 'Satu anak membuat kalung, lalu temannya menyusun program untuk kalung itu.', create: createFriend },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kalung-manik' });
@@ -203,7 +203,7 @@ function createRonce(root, ctx) {
   const stage = el('div', { class: 'km-panggung' }, el('span', { class: 'km-cap' }, 'Kalungnya muncul di sini.'));
   let stop = null;
   const ed = editor(ctx, { show: (unit, n) => { stop?.(); stop = roncePlay(stage, run(unit, n), ctx.sound); } });
-  wrap.append(el('p', { class: 'prompt' }, 'Ketuk manik untuk mengisi kurung, pilih angka ulangan, lalu tekan Ronce!'), ed.node, stage,
+  wrap.append(el('p', { class: 'prompt' }, 'Buat program kalungmu sendiri. Ketuk manik untuk mengisi kurung, pilih angka ulangannya, lalu tekan Ronce! untuk melihat kalungnya.'), ed.node, stage,
     el('p', { class: 'km-cap' }, 'Ketuk manik di dalam kurung untuk melepasnya. Setiap Ronce! membuat kalung baru dari awal.'));
   return { destroy() { stop?.(); } };
 }
@@ -233,7 +233,7 @@ function createMatch(root, ctx) {
               : '✗ Ada manik yang berbeda. Lihat tandanya.'));
       if (ok) ctx.sound.win(); else ctx.sound.bad();
     } });
-    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Susun program untuk kalung contoh ini.'),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Susun program untuk kalung contoh ini. Ketuk manik untuk mengisi kurung, pilih angka ulangannya, lalu tekan Ronce!'),
       el('div', { class: 'km-target' }, el('div', { class: 'km-cap' }, 'Kalung contoh:'), necklace(goal)), ed.node, out,
       button('Kalung lain ▶', () => { idx++; show(); }, 'small'));
   }
@@ -261,7 +261,7 @@ function createFriend(root, ctx) {
       writePhase();
     }, 'primary');
     draw();
-    wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${maker}: buat kalung dengan mengetuk manik satu per satu (sampai 12 manik).`),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${maker}: buat kalung dengan mengetuk manik satu per satu, paling banyak 12 manik. Coba buat kalung yang polanya berulang.`),
       palette, str, el('div', { class: 'row' }, undo, done));
     function writePhase() {
       const out = el('div', { class: 'km-hasil' });
@@ -272,7 +272,7 @@ function createFriend(root, ctx) {
           el('div', { class: `km-pesan ${ok ? 'ok' : 'beda'}` }, ok ? `✅ Tim ${writer} berhasil menulis program kalung ini!` : '✗ Belum cocok. Coba lagi.'));
         if (ok) { ed.lock(); ctx.sound.win(); out.append(button('🔁 Tukar peran', () => { turn++; start(); }, 'primary')); } else ctx.sound.bad();
       } });
-      wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${writer}: susun program dengan "ulangi" untuk kalung Tim ${maker}.`),
+      wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${writer}: susun program dengan "ulangi" yang membuat kalung Tim ${maker}. Ketuk manik untuk mengisi kurung dan pilih angka ulangannya.`),
         el('div', { class: 'km-target' }, necklace(beads)), ed.node, out,
         el('p', { class: 'km-cap' }, 'Ada kalung yang tidak bisa dibuat dengan satu "ulangi". Kalau begitu, bicarakan bersama mengapa.'),
         button('Lewati, tukar peran', () => { turn++; start(); }, 'small'));

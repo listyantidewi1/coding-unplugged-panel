@@ -426,10 +426,10 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menyandikan dan membaca pesan dengan sandi Vigenère, memecahkan sandi tanpa kunci dengan mencari deret berulang dan menghitung huruf per kolom, menjelaskan mengapa kunci sekali pakai tidak bisa dipecahkan, dan menghubungkan kelemahan sandi dengan kebiasaan kata sandi.',
   extraModes: [
-    { id: 'tabel', icon: '🔠', label: 'Tabel Vigenère', desc: 'Ketuk huruf kunci dan huruf pesan untuk melihat persilangannya; ketik pesan dan kunci untuk menyandikan atau membaca', create: createTable },
-    { id: 'pecah', icon: '📊', label: 'Penghitung per Kolom', desc: 'Pilih panjang kunci, lalu geser diagram setiap kolom sampai cocok dengan frekuensi huruf Bahasa Indonesia', create: createCracker },
-    { id: 'sekali', icon: '🔥', label: 'Kunci Sekali Pakai', desc: 'Ketik kata lima huruf dan lihat kunci yang membuat sandi KQJDF terbaca sebagai kata itu', create: createPad },
-    { id: 'giliran', icon: '🔁', label: 'Kirim dan Pecahkan', desc: 'Satu tim memilih pesan dan kunci, tim lain memecahkannya dengan penghitung per kolom; makin cepat makin besar poinnya', create: createTeams },
+    { id: 'tabel', icon: '🔠', label: 'Tabel Vigenère', desc: 'Ketuk huruf kunci dan huruf pesan untuk melihat persilangannya. Ketik pesan dan kunci untuk menyandikan atau membaca.', create: createTable },
+    { id: 'pecah', icon: '📊', label: 'Penghitung per Kolom', desc: 'Pilih panjang kunci, lalu geser diagram setiap kolom sampai cocok dengan frekuensi huruf Bahasa Indonesia.', create: createCracker },
+    { id: 'sekali', icon: '🔥', label: 'Kunci Sekali Pakai', desc: 'Ketik kata lima huruf dan lihat kunci yang membuat sandi KQJDF terbaca sebagai kata itu.', create: createPad },
+    { id: 'giliran', icon: '🔁', label: 'Kirim dan Pecahkan', desc: 'Satu tim memilih pesan dan kunci, tim lain memecahkannya dengan penghitung per kolom. Makin cepat makin besar poinnya.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act sandi-berkunci jm21-main' });

@@ -44,9 +44,9 @@ export default {
   maxPlayers: 4,
   goal: 'Tebak hasil dan tipe ekspresi Python, telusuri program kasir koperasi, hitung pecahan kembalian dengan // dan %, temukan bug "2" + "3", lalu hitung pajak dalam rupiah bulat.',
   extraModes: [
-    { id: 'jejak', icon: '🔍', label: 'Penelusur Variabel', desc: 'Ketik masukan pembeli lalu jalankan program kasir baris demi baris; panel variabel menampilkan nilai dan tipe. Coba juga program Rudi tanpa int()', create: createTrace },
-    { id: 'pajak', icon: '🧮', label: 'Pajak dan Pembulatan', desc: 'Geser nilai bayar: round() dan rumus bilangan bulat berdampingan, nilai yang berbeda disorot', create: createTax },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak Keluaran', desc: 'Satu tim memilih masukan pembeli, tim lain menebak nilai dan tipe keluaran print', create: createTeams },
+    { id: 'jejak', icon: '🔍', label: 'Penelusur Variabel', desc: 'Ketik masukan pembeli lalu jalankan program kasir baris demi baris. Panel variabel menampilkan nilai dan tipe. Coba juga program Rudi tanpa int()', create: createTrace },
+    { id: 'pajak', icon: '🧮', label: 'Pajak dan Pembulatan', desc: 'Geser nilai bayar: round() dan rumus bilangan bulat berdampingan, nilai yang berbeda disorot.', create: createTax },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak Keluaran', desc: 'Satu tim memilih masukan pembeli, tim lain menebak nilai dan tipe keluaran print.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act python-kasir jp-main' });

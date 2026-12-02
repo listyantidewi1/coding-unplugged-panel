@@ -97,8 +97,8 @@ export default {
   maxPlayers: 4,
   goal: 'Telusuri perulangan utama lampu kelas menit demi menit, temukan mengapa lampu berkedip, perbaiki dengan keadaan, lalu tambahkan sakelar manual tanpa merusak aturan otomatis.',
   extraModes: [
-    { id: 'kelas', icon: '🏫', label: 'Simulasi Kelas', desc: 'Geser langit dari terang ke gelap, beri gerakan, tekan sakelar, dan majukan jam menit demi menit untuk Versi 1, 2, 3 atau draf Bima. Baris program yang dijalankan menyala', create: createSim },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak Lampu', desc: 'Satu tim menyusun kejadian menit berikutnya, tim lain menebak keadaan lampu dan nilai diam sebelum program berjalan', create: createTeams },
+    { id: 'kelas', icon: '🏫', label: 'Simulasi Kelas', desc: 'Geser langit dari terang ke gelap, beri gerakan, tekan sakelar, dan majukan jam menit demi menit untuk Versi 1, 2, 3 atau draf Bima. Baris program yang dijalankan menyala.', create: createSim },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak Lampu', desc: 'Satu tim menyusun kejadian menit berikutnya, tim lain menebak keadaan lampu dan nilai diam sebelum program berjalan.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act lampu-otomatis' });
@@ -124,7 +124,7 @@ export default {
       else if (r === 5) { wrap.append(el('p', { class: 'lo-ket' }, 'Kelas 8A: bacaan = cahaya dari luar + 50 bila lampu NYALA pada menit sebelumnya. Murid terus bergerak; sebelum menit 1 lampu MATI.'));
         rowsChoose(wrap, ctx, { prompt: 'Versi 1 di kelas 8A: bacaan · lampu', cls: 'lo-tabel', rows: s1.map((x, i) => blRow(x, i, `Menit ${i + 1} · luar ${SENJA[i].luar}`)), done: then(() => ask('Mengapa lampu berkedip, dan seperti apa di alat sungguhan yang mengulang ratusan kali per detik?', [['Cahaya lampu menaikkan bacaan sensor 50, jadi ruangan "terlihat" terang dan lampu dimatikan; begitu mati bacaan turun lagi dan lampu dinyalakan lagi (umpan balik). Di alat sungguhan lampu berkedip sangat cepat', true], ['Sensor gerak rusak sehingga diam terus bertambah'], ['Lampu berkedip karena TUNGGU 1 MENIT terlalu lama; di alat sungguhan tidak berkedip'], ['Cahaya dari luar naik turun setiap menit']], 1, kelas({ lampu: 'NYALA' }, { luar: 30 }))) }); }
       else if (r === 6) { wrap.append(codeView(CODE.v2, { hl: [9, 10, 11, 12, 13, 14, 15] }));
-        rowsChoose(wrap, ctx, { prompt: 'Versi 2 di kelas 8A: bacaan · lampu', cls: 'lo-tabel', rows: s2.map((x, i) => blRow(x, i, `Menit ${i + 1} · luar ${SENJA[i].luar}`)), done: then(() => rowsChoose(wrap, ctx, { prompt: 'Diagram keadaan Versi 2', rows: [['p', 'Syarat panah NYALA → MATI', ['diam ≥ 10', 'cahaya ≥ 40', 'diam < 10', 'gerak = ADA'], 'diam ≥ 10'], ['b', 'Saat NYALA, bacaan sensor cahaya masih dipakai?', ['ya', 'tidak'], 'tidak', 'Cahaya lampu sendiri tidak bisa mematikan lampu. Versi 2 memakai keadaan lampu untuk memilih aturan.']], done: next })) }); }
+        rowsChoose(wrap, ctx, { prompt: 'Versi 2 di kelas 8A: bacaan · lampu', cls: 'lo-tabel', rows: s2.map((x, i) => blRow(x, i, `Menit ${i + 1} · luar ${SENJA[i].luar}`)), done: then(() => rowsChoose(wrap, ctx, { prompt: 'Lengkapi diagram keadaan Versi 2.', rows: [['p', 'Syarat panah NYALA → MATI', ['diam ≥ 10', 'cahaya ≥ 40', 'diam < 10', 'gerak = ADA'], 'diam ≥ 10'], ['b', 'Saat NYALA, bacaan sensor cahaya masih dipakai?', ['ya', 'tidak'], 'tidak', 'Cahaya lampu sendiri tidak bisa mematikan lampu. Versi 2 memakai keadaan lampu untuk memilih aturan.']], done: next })) }); }
       else if (r === 7) { wrap.append(codeView(CODE.bima, { hl: [9, 10, 11, 12, 13, 14] }));
         rowsChoose(wrap, ctx, { prompt: 'Draf Bima, malam (luar 20, murid bergerak, awal NYALA): bacaan · lampu', cls: 'lo-tabel', rows: bm.map((x, i) => blRow(x, i, `Menit ${i + 1} · tombol ${MALAM[i].tombol ? 'DITEKAN' : 'TIDAK'}`)), done: then(() => ask('Apa masalah draf Bima?', [['Lampu menyala lagi sendiri di menit 3: aturan otomatis melihat lampu MATI, gelap, dan ada gerakan, karena program tidak ingat bahwa lampu dimatikan oleh orang', true], ['Tombol tidak bisa mematikan lampu'], ['Lampu berkedip setiap menit seperti Versi 1'], ['Tidak ada masalah']])) }); }
       else if (r === 8) { wrap.append(codeView(v3(true), { hl: [12, 19, 20] }));
@@ -151,7 +151,7 @@ function createSim(root, ctx) {
   function draw() {
     const slider = el('input', { type: 'range', min: '0', max: '100', step: '5', value: String(luar), 'aria-label': 'cahaya dari luar' });
     slider.addEventListener('input', () => { luar = Number(slider.value); draw(); });
-    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Simulasi kelas'),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Simulasi kelas: pilih versi program dan geser cahaya dari luar, lalu lihat kapan lampu menyala dan mati.'),
       el('div', { class: 'lo-atur' }, seg([['v1', 'Versi 1'], ['v2', 'Versi 2'], ['bima', 'Draf Bima'], ['v3', 'Versi 3']], ver, (k) => { ver = k; reset(); }),
         onTap(el('button', { class: `seg-btn ${pantul ? 'on' : ''}`, type: 'button' }, `${pantul ? '☑' : '☐'} cahaya lampu mengenai sensor`), () => { pantul = !pantul; draw(); })),
       el('div', { class: 'lo-dua' },

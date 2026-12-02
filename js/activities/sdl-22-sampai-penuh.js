@@ -139,8 +139,8 @@ function play(steps, show, { done, speed = 380 } = {}) {
 }
 
 const code = (lines) => el('pre', { class: 'spn-kode' }, lines.join('\n'));
-const P = 'ULANGI 5 KALI [ TUANG 1 ember ]';
-const Q = 'ULANGI SAMPAI bak penuh [ TUANG 1 ember ]';
+const P = 'ULANGI 5 KALI [ TUANG 1 ember (10 liter) ]';
+const Q = 'ULANGI SAMPAI bak penuh [ TUANG 1 ember (10 liter) ]';
 const PEL = 'ULANGI SAMPAI menyentuh dinding [ PEL ubin ini, MAJU ]';
 const TAB = ['ATUR tabungan MENJADI 0', 'ULANGI SAMPAI tabungan = 25.000 [ TAMBAH tabungan 3.000 ]'];
 const opts = (right, wrongs) => [right, ...wrongs].map((t, i) => ({ label: String(t), correct: i === 0 }));
@@ -156,25 +156,25 @@ const tub = (cap, loop) => ({ kind: 'bak', cap, loop });
 
 // Worksheet questions in order; `show` is what plays after a right answer.
 const PLAN = [
-  { lines: [P], show: tub(50, 5), prompt: 'Soal 1. Bak A (50 liter) dengan Program P. Air di bak dan air tumpah?', opts: opts('50 liter, tumpah 0', ['40 liter, tumpah 10 liter', '50 liter, tumpah 10 liter']) },
-  { lines: [P], show: tub(80, 5), prompt: 'Bak B (80 liter) dengan Program P?', opts: opts('50 liter (belum penuh), tumpah 0', ['80 liter (penuh), tumpah 0', '80 liter, tumpah 30 liter']) },
-  { lines: [P], show: tub(35, 5), prompt: 'Bak C (35 liter) dengan Program P?', opts: opts('35 liter (penuh), tumpah 15 liter', ['35 liter (penuh), tumpah 5 liter', '50 liter, tumpah 0']) },
-  { lines: [Q], show: tub(80, 'sampai'), prompt: 'Bak B (80 liter) dengan Program Q. Berapa putaran?', nums: [5, 7, 8, 9], ans: 8 },
-  { lines: [Q], show: tub(35, 'sampai'), prompt: 'Bak C (35 liter) dengan Program Q. Putaran dan air tumpah?', opts: opts('4 putaran, tumpah 5 liter', ['3 putaran, tumpah 0', '4 putaran, tumpah 0', '5 putaran, tumpah 15 liter']) },
-  { lines: [`P: ${P}`, `Q: ${Q}`], prompt: 'Program mana yang mengisi penuh ketiga bak tanpa banyak tumpah?', opts: opts('Program Q', ['Program P', 'keduanya sama']) },
-  { lines: [Q], show: tub(70, 'sampai'), prompt: 'Soal 2a. Berhenti setelah 7 putaran, tidak ada yang tumpah. Isi bak?', nums: [60, 70, 75, 80], ans: 70 },
-  { lines: [Q], show: tub(26, 'sampai'), prompt: 'Soal 2b. Berhenti setelah 3 putaran, 4 liter tumpah. Isi bak?', nums: [26, 30, 34, 36], ans: 26 },
-  { lines: [Q], prompt: 'Soal 2c. Bak sudah penuh sebelum robot mulai. Berapa putaran?', nums: [0, 1, 2, 10], ans: 0 },
-  { lines: [PEL], show: { kind: 'pel', len: 7 }, prompt: 'Soal 3. Lorong 7 ubin. Berapa putaran yang dijalankan?', nums: [5, 6, 7, 8], ans: 6 },
-  { lines: [PEL], show: { kind: 'pel', len: 7 }, prompt: 'Ubin mana yang tidak dipel?', nums: [1, 6, 7], ans: 7 },
-  { lines: [PEL], show: { kind: 'pel', len: 7, after: true }, prompt: 'Bagaimana memperbaikinya?',
+  { lines: [P], show: tub(50, 5), prompt: 'Soal 1. Robot mengisi bak mandi dengan ember 10 liter memakai Program P. Bak A muat 50 liter. Air yang tidak muat akan tumpah. Berapa air di bak dan berapa yang tumpah? Ketuk jawabanmu.', opts: opts('50 liter, tumpah 0', ['40 liter, tumpah 10 liter', '50 liter, tumpah 10 liter']) },
+  { lines: [P], show: tub(80, 5), prompt: 'Sekarang Bak B yang muat 80 liter diisi dengan Program P. Berapa air di bak dan berapa yang tumpah? Ketuk jawabanmu.', opts: opts('50 liter (belum penuh), tumpah 0', ['80 liter (penuh), tumpah 0', '80 liter, tumpah 30 liter']) },
+  { lines: [P], show: tub(35, 5), prompt: 'Sekarang Bak C yang muat 35 liter diisi dengan Program P. Berapa air di bak dan berapa yang tumpah? Ketuk jawabanmu.', opts: opts('35 liter (penuh), tumpah 15 liter', ['35 liter (penuh), tumpah 5 liter', '50 liter, tumpah 0']) },
+  { lines: [Q], show: tub(80, 'sampai'), prompt: 'Program Q memeriksa dulu apakah bak sudah penuh sebelum setiap putaran. Bak B muat 80 liter. Berapa putaran sampai robot berhenti? Ketuk jawabanmu.', nums: [5, 7, 8, 9], ans: 8 },
+  { lines: [Q], show: tub(35, 'sampai'), prompt: 'Bak C muat 35 liter dan diisi dengan Program Q. Berapa putaran sampai robot berhenti, dan berapa liter yang tumpah? Ketuk jawabanmu.', opts: opts('4 putaran, tumpah 5 liter', ['3 putaran, tumpah 0', '4 putaran, tumpah 0', '5 putaran, tumpah 15 liter']) },
+  { lines: [`P: ${P}`, `Q: ${Q}`], prompt: 'Bandingkan hasil Program P dan Program Q pada ketiga bak. Program mana yang membuat semua bak penuh tanpa banyak air tumpah? Ketuk jawabanmu.', opts: opts('Program Q', ['Program P', 'keduanya sama']) },
+  { lines: [Q], show: tub(70, 'sampai'), prompt: 'Soal 2a. Robot memakai Program Q dan berhenti setelah 7 putaran. Tidak ada air yang tumpah. Berapa liter isi bak itu? Ketuk jawabanmu.', nums: [60, 70, 75, 80], ans: 70 },
+  { lines: [Q], show: tub(26, 'sampai'), prompt: 'Soal 2b. Robot memakai Program Q dan berhenti setelah 3 putaran. Ada 4 liter air yang tumpah. Berapa liter isi bak itu? Ketuk jawabanmu.', nums: [26, 30, 34, 36], ans: 26 },
+  { lines: [Q], prompt: 'Soal 2c. Baknya ternyata sudah penuh sebelum robot mulai. Dengan Program Q, berapa putaran yang dijalankan robot? Ketuk jawabanmu.', nums: [0, 1, 2, 10], ans: 0 },
+  { lines: [PEL], show: { kind: 'pel', len: 7 }, prompt: 'Soal 3. Robot pengepel berdiri di ubin 1 dari lorong 7 ubin. Di ujung lorong ada dinding. Robot menjalankan program ini. Berapa putaran yang dijalankan sampai robot berhenti? Ketuk jawabanmu.', nums: [5, 6, 7, 8], ans: 6 },
+  { lines: [PEL], show: { kind: 'pel', len: 7 }, prompt: 'Ada satu ubin yang tidak dipel oleh robot. Ubin nomor berapa? Ketuk jawabanmu.', nums: [1, 6, 7], ans: 7 },
+  { lines: [PEL], show: { kind: 'pel', len: 7, after: true }, prompt: 'Bagaimana cara memperbaiki program ini supaya semua ubin dipel? Ketuk jawabanmu.',
     opts: opts('tambah PEL ubin ini sesudah perulangan', ['tukar urutan menjadi MAJU, PEL ubin ini', 'ganti dengan ULANGI 6 KALI']) },
-  { lines: TAB, show: { kind: 'tab', op: '=' }, prompt: 'Soal 4a. Isi tabungan setelah 8 putaran dan setelah 9 putaran?', opts: opts('24.000 dan 27.000', ['24.000 dan 25.000', '25.000 dan 28.000', '21.000 dan 24.000']) },
-  { lines: TAB, show: { kind: 'tab', op: '≥' }, prompt: 'Tabungan tidak pernah tepat 25.000. Perbaikannya?',
+  { lines: TAB, show: { kind: 'tab', op: '=' }, prompt: 'Soal 4a. Program ini menambah tabungan 3.000 setiap putaran sampai tabungan sama dengan 25.000. Berapa isi tabungan setelah 8 putaran dan setelah 9 putaran? Ketuk jawabanmu.', opts: opts('24.000 dan 27.000', ['24.000 dan 25.000', '25.000 dan 28.000', '21.000 dan 24.000']) },
+  { lines: TAB, show: { kind: 'tab', op: '≥' }, prompt: 'Tabungan selalu kelipatan 3.000, jadi tidak pernah tepat 25.000 dan perulangannya tidak pernah berhenti. Bagaimana cara memperbaikinya? Ketuk jawabanmu.',
     opts: opts('ULANGI SAMPAI tabungan ≥ 25.000', ['ULANGI SAMPAI tabungan = 24.000', 'TAMBAH tabungan 2.000']) },
-  { lines: ['ULANGI SAMPAI menyentuh dinding [ PEL ubin ini ]'], prompt: 'Soal 4b. Mengapa program pengepel ini tidak pernah berhenti?',
+  { lines: ['ULANGI SAMPAI menyentuh dinding [ PEL ubin ini ]'], prompt: 'Soal 4b. Robot pengepel menjalankan program ini dan tidak pernah berhenti. Mengapa? Ketuk jawabanmu.',
     opts: opts('robot tidak pernah maju, jadi tidak pernah menyentuh dinding', ['lorongnya terlalu panjang', 'robot lupa mengepel ubin terakhir']) },
-  ...KS.map(([t, a]) => ({ prompt: `Soal 5. ${t}: lebih cocok K (ULANGI n KALI) atau S (ULANGI SAMPAI)?`, ks: a })),
+  ...KS.map(([t, a]) => ({ prompt: `Soal 5. ${t}. Pekerjaan ini lebih cocok ditulis dengan ULANGI n KALI (banyaknya sudah diketahui) atau ULANGI SAMPAI (berhenti saat syaratnya terpenuhi)? Ketuk jawabanmu.`, ks: a })),
 ];
 
 function round(wrap, ctx, p, next) {
@@ -208,10 +208,10 @@ export default {
   maxPlayers: 4,
   goal: 'Murid membandingkan ULANGI n KALI dengan ULANGI SAMPAI, menghitung putaran, menemukan kesalahan selisih satu, dan memperbaiki perulangan yang tidak pernah berhenti.',
   extraModes: [
-    { id: 'bak', icon: '🛁', label: 'Pengisi Bak', desc: 'Atur isi bak dan ember, pilih jenis perulangan, lalu jalankan', create: createTub },
-    { id: 'pel', icon: '🧹', label: 'Robot Pengepel', desc: 'Ubah panjang lorong dan programnya, lihat ubin yang terlewat', create: createMop },
-    { id: 'penjaga', icon: '🛑', label: 'Penjaga Perulangan', desc: 'Program tabungan dengan "=" atau "≥" dan penjaga 100 putaran', create: createGuard },
-    { id: 'rahasia', icon: '🤫', label: 'Bak Rahasia', desc: 'Satu tim memilih isi bak, tim lain menebak dari putaran dan tumpahan', create: createSecret },
+    { id: 'bak', icon: '🛁', label: 'Pengisi Bak', desc: 'Pilih ukuran bak dan ember serta jenis perulangannya, lalu lihat apakah baknya penuh dan berapa air yang tumpah.', create: createTub },
+    { id: 'pel', icon: '🧹', label: 'Robot Pengepel', desc: 'Ubah panjang lorong dan pilih program robot pengepel, lalu lihat ubin mana yang terlewat.', create: createMop },
+    { id: 'penjaga', icon: '🛑', label: 'Penjaga Perulangan', desc: 'Coba program tabungan dengan syarat "=" atau "≥". Penjaga menghentikan perulangan yang tidak pernah selesai setelah 100 putaran.', create: createGuard },
+    { id: 'rahasia', icon: '🤫', label: 'Bak Rahasia', desc: 'Satu tim memilih isi bak secara rahasia. Tim lain menebaknya dari banyak putaran dan air yang tumpah.', create: createSecret },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act sampai-penuh' });
@@ -267,7 +267,7 @@ function createTub(root, ctx) {
     });
   }, 'primary');
   fresh();
-  wrap.append(el('p', { class: 'prompt' }, 'Atur bak dan ember, pilih perulangannya, lalu jalankan robot pengisi.'),
+  wrap.append(el('p', { class: 'prompt' }, 'Pilih ukuran bak dan ukuran ember, lalu pilih jenis perulangannya: ULANGI n KALI atau ULANGI SAMPAI bak penuh. Tekan Jalankan dan lihat apakah baknya penuh dan berapa air yang tumpah.'),
     el('div', { class: 'row' }, cap.node, emberRow), loopRow, el('div', { class: 'spn-atas' }, holder, el('div', { class: 'spn-kolom' }, prog, go)), info);
   return { destroy() { stop?.(); } };
 }
@@ -305,7 +305,7 @@ function createMop(root, ctx) {
     });
   }, 'primary');
   fresh();
-  wrap.append(el('p', { class: 'prompt' }, 'Robot pengepel berhenti ketika menyentuh dinding. Apakah semua ubin dipel?'),
+  wrap.append(el('p', { class: 'prompt' }, 'Robot pengepel berhenti ketika menyentuh dinding. Ubah panjang lorong dan pilih salah satu program, lalu tekan Jalankan. Apakah semua ubin dipel?'),
     el('div', { class: 'row' }, len.node), row, prog, holder, go, info);
   return { destroy() { stop?.(); } };
 }
@@ -336,7 +336,7 @@ function createGuard(root, ctx) {
     });
   }, 'primary');
   fresh();
-  wrap.append(el('p', { class: 'prompt' }, 'Penjaga perulangan menghentikan program setelah 100 putaran.'), row, prog, holder, go, info);
+  wrap.append(el('p', { class: 'prompt' }, 'Pilih syarat berhentinya, tabungan = 25.000 atau tabungan ≥ 25.000, lalu tekan Jalankan. Jika perulangan tidak pernah berhenti, penjaga menghentikannya setelah 100 putaran.'), row, prog, holder, go, info);
   return { destroy() { stop?.(); } };
 }
 
@@ -351,12 +351,12 @@ function createSecret(root, ctx) {
     stop?.();
     const a = turn % 2, b = 1 - a;
     const secret = stepper('Isi bak rahasia', 50, { min: 10, max: 100, step: 1, fmt: (v) => `${v} liter` });
-    const head = el('p', { class: 'prompt' }, `Tim ${a + 1}: pilih isi bak rahasia. Tim ${b + 1} jangan melihat layar.`);
+    const head = el('p', { class: 'prompt' }, `Tim ${a + 1}: pilih isi bak secara rahasia. Tim ${b + 1} jangan melihat layar dulu.`);
     const info = el('p', { class: 'spn-info' });
     const ready = button('Rahasia siap ✓', () => {
       const cap = secret.get();
       const r = fill(cap, 10, 'sampai');
-      head.textContent = `Tim ${b + 1}: robot memakai ${Q} dengan ember 10 liter. Tebak isi baknya.`;
+      head.textContent = `Tim ${b + 1}: robot memakai program ${Q}. Lihat berapa putaran dan berapa air yang tumpah, lalu tebak isi baknya.`;
       const clue = el('div', { class: 'spn-petunjuk' }, el('b', null, `🔁 ${r.rounds} putaran`), el('b', null, `💦 tumpah ${r.spill} liter`));
       const guess = stepper('Tebakan', 50, { min: 10, max: 100, step: 1, fmt: (v) => `${v} liter` });
       const check = button('Buka bak', () => {

@@ -151,10 +151,10 @@ export default {
   maxPlayers: 4,
   goal: 'Telusuri diagram alir pendaftaran ekskul OSIS dengan lima formulir, temukan jalur yang tidak pernah berakhir, perbaiki diagramnya, lalu terjemahkan menjadi pseudocode.',
   extraModes: [
-    { id: 'jalankan', icon: '🔴', label: 'Jalankan dengan Data', desc: 'Pilih diagram lama atau yang sudah diperbaiki, lalu token berjalan mengikuti panah; kotak yang dilewati menyala dan jalur tak berakhir diberi peringatan', create: createRun },
-    { id: 'pseudocode', icon: '📝', label: 'Ke Pseudocode', desc: 'Diagram yang sudah diperbaiki berdampingan dengan pseudocode; ketuk kotak untuk menyorot baris yang sama', create: createPseudo },
-    { id: 'susun', icon: '✏️', label: 'Penyusun Diagram', desc: 'Susun kotak oval, persegi panjang, jajar genjang, dan belah ketupat, hubungkan dengan panah, lalu periksa dengan daftar periksa', create: createBuilder },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Formulir Pengecoh', desc: 'Satu tim membuat formulir pengecoh, tim lain menebak hasilnya sebelum token dijalankan', create: createTeams },
+    { id: 'jalankan', icon: '🔴', label: 'Jalankan dengan Data', desc: 'Pilih diagram lama atau yang sudah diperbaiki, lalu token berjalan mengikuti panah. Kotak yang dilewati menyala dan jalur tak berakhir diberi peringatan.', create: createRun },
+    { id: 'pseudocode', icon: '📝', label: 'Ke Pseudocode', desc: 'Diagram yang sudah diperbaiki berdampingan dengan pseudocode. Ketuk kotak untuk menyorot baris yang sama.', create: createPseudo },
+    { id: 'susun', icon: '✏️', label: 'Penyusun Diagram', desc: 'Susun kotak oval, persegi panjang, jajar genjang, dan belah ketupat, hubungkan dengan panah, lalu periksa dengan daftar periksa.', create: createBuilder },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Formulir Pengecoh', desc: 'Satu tim membuat formulir pengecoh, tim lain menebak hasilnya sebelum token dijalankan.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act diagram-alir' });
@@ -169,29 +169,29 @@ export default {
       const ask = (prompt, opts, columns = 1, subject = null, onRight = next) => choice(wrap, { prompt, subject, ctx, shuffle: true, onRight, columns, options: opts.map(([l, correct]) => ({ label: String(l), correct })) });
       const then = (fn) => () => { wrap.replaceChildren(); fn(); };
       const small = (fixed = false, opts = {}) => flowView(chart(fixed), { cls: 'kecil', ...opts });
-      if (r === 0) pairRound(wrap, ctx, { prompt: 'Pasangkan setiap bentuk dengan fungsinya', left: Object.keys(SHAPES).map((k) => [k, SHAPES[k], k]), texts: SHAPE_FN, finalMsg: 'Bentuk kotak memberi tahu jenis langkahnya sebelum isinya dibaca.', done: next });
+      if (r === 0) pairRound(wrap, ctx, { prompt: 'Setiap bentuk kotak di diagram alir punya arti sendiri. Pasangkan setiap bentuk dengan fungsinya.', left: Object.keys(SHAPES).map((k) => [k, SHAPES[k], k]), texts: SHAPE_FN, finalMsg: 'Bentuk kotak memberi tahu jenis langkahnya sebelum isinya dibaca.', done: next });
       else if (r === 1) pickSet(wrap, ctx, { prompt: 'Ketuk semua kotak keputusan (belah ketupat) di diagram OSIS', items: BASE.map(([n, , t]) => [n, `${n}. ${t}`]), right: [2, 4, 6, 8, 10], why: 'Kotak 2, 4, 6, 8, dan 10 adalah keputusan: masing-masing punya panah "ya" dan "tidak".', done: then(() => ask('Kotak mana saja yang berbentuk jajar genjang (masukan atau keluaran)?', [['3, 5, 7, 11, 13', true], ['9, 12'], ['1, 14'], ['3, 9, 12, 13']], 2, small())) });
       else if (r === 2) {
         const p = player(false, [FORMS[0]], { onEnd: () => setTimeout(then(() => ask('Setelah formulir Ayu diproses, Robotik terisi berapa dari 20?', [[18], [19, true], [20], [21]], 4, el('p', { class: 'fa-info' }, `Jalur Ayu: ${row(all, 'Ayu').path.join(', ')} → "Diterima"`))), 1400) });
-        wrap.append(el('p', { class: 'prompt' }, 'Telusuri formulir Ayu: ketuk Langkah sampai token berhenti'), el('p', { class: 'fa-form' }, formText(FORMS[0])), p);
+        wrap.append(el('p', { class: 'prompt' }, 'Ayu mengisi formulir pendaftaran ekskul. Telusuri jalannya di diagram: tekan Langkah berulang kali sampai token berhenti.'), el('p', { class: 'fa-form' }, formText(FORMS[0])), p);
       } else if (r === 3) ask('Formulir Bima: kotak mana yang dilewati dan apa yang ditampilkan?', [[`${row(all, 'Bima').path.join(', ')} → "Maksimal 2 ekskul"`, true], ['2, 3, 4, 6, 7 → "Jadwal bentrok, pilih ekskul lain"'], ['2, 3, 4, 6, 8, 10, 12, 13 → "Diterima"'], ['2, 3, 4, 6, 8, 9 → "Kuota penuh"']], 1, el('div', { class: 'fa-dua' }, small(), formsView(FORMS.slice(1, 2))),
         then(() => ask('Formulir Citra (Paduan Suara, sudah ikut Futsal): apa yang ditampilkan, dan mengapa?', [['"Jadwal bentrok, pilih ekskul lain": Futsal dan Paduan Suara sama-sama hari Senin', true], ['"Diterima": kuota Paduan Suara masih ada'], ['"Maksimal 2 ekskul"'], ['"Bawa surat izin orangtua dulu"']], 1, ekskulView(Object.fromEntries(Object.entries(EKSKUL).map(([k, v]) => [k, v[2]])), 'Paduan Suara'))));
       else if (r === 4) {
         const p = player(false, FORMS.slice(3), { onEnd: () => setTimeout(then(() => ask('Apa yang terjadi pada formulir Dodi dan Eka?', [['Dodi berputar di kotak 8 dan 9 tanpa henti, sehingga formulir Eka tidak pernah diperiksa', true], ['Dodi diterima, Eka diminta membawa surat izin'], ['Dodi masuk daftar tunggu, Eka diterima'], ['Keduanya ditolak karena jadwal bentrok']], 1, el('p', { class: 'fa-peringatan' }, 'Tari Tradisional: 25 dari 25'))), 1600) });
-        wrap.append(el('p', { class: 'prompt' }, 'Jalankan formulir Dodi lalu Eka dengan diagram OSIS (ketuk Otomatis)'), p);
+        wrap.append(el('p', { class: 'prompt' }, 'Formulir Dodi lalu Eka diproses dengan diagram OSIS. Tekan Otomatis, lalu perhatikan ke mana token bergerak.'), p);
       } else if (r === 5) ask('Mengapa jalur 8 → 9 → 8 tidak pernah berakhir?', [['Di dalam jalur itu tidak ada yang mengubah kuota atau isi ekskul, sehingga jawaban kotak 8 selalu "tidak"', true], ['Karena kotak 9 berbentuk persegi panjang'], ['Karena Dodi sudah ikut 2 ekskul'], ['Karena komputer terlalu lambat']], 1, small(false, { bad: [8, 9] }),
         then(() => ask('Perbaikan kotak 9 mana yang membuat pendaftaran tetap berjalan?', [['Jajar genjang: Tampilkan "Kuota penuh, masuk daftar tunggu", lalu panah ke kotak 2', true], ['Persegi panjang: Tunggu 1 menit, lalu panah ke kotak 8'], ['Tampilkan "Kuota penuh", lalu panah ke kotak 9'], ['Hapus kotak 9 dan biarkan "tidak" dari kotak 8 tanpa panah']])));
       else if (r === 6) {
         const p = player(true, FORMS, { onEnd: () => setTimeout(then(() => ask('Dengan diagram yang sudah diperbaiki, apa hasil Dodi dan Eka?', [['Dodi: "Kuota penuh, masuk daftar tunggu" · Eka: "Bawa surat izin orangtua dulu"', true], ['Dodi: "Diterima" · Eka: "Diterima"'], ['Dodi masih berputar · Eka tidak diperiksa'], ['Dodi: "Jadwal bentrok" · Eka: "Bawa surat izin orangtua dulu"']])), 1400) });
-        wrap.append(el('p', { class: 'prompt' }, 'Jalankan kelima formulir dengan diagram yang sudah diperbaiki'), p);
+        wrap.append(el('p', { class: 'prompt' }, 'Kotak 9 sudah diperbaiki. Jalankan kelima formulir dengan diagram yang baru (tekan Otomatis), lalu perhatikan hasilnya.'), p);
       } else if (r === 7) ask('Datang Fajar (Robotik, belum ikut ekskul, surat izin ada) lalu Gita (Robotik, ikut PMR, surat izin ada). Apa hasilnya?', [['Fajar: "Diterima" (Robotik 20 dari 20) · Gita: "Kuota penuh, masuk daftar tunggu"', true], ['Fajar: "Diterima" · Gita: "Diterima"'], ['Fajar: "Kuota penuh" · Gita: "Diterima"'], ['Fajar: "Diterima" · Gita: "Jadwal bentrok, pilih ekskul lain"']], 1, el('div', { class: 'fa-dua' }, ekskulView({ ...fix.terisi }, 'Robotik'), formsView(MORE)));
-      else if (r === 8) rowsChoose(wrap, ctx, { prompt: 'Lengkapi pseudocode untuk diagram yang sudah diperbaiki', info: 'Setiap keputusan menjadi JIKA … SELAIN ITU JIKA.', rows: [
+      else if (r === 8) rowsChoose(wrap, ctx, { prompt: 'Diagram yang sudah diperbaiki akan ditulis sebagai pseudocode. Lengkapi bagian yang masih kosong.', info: 'Setiap keputusan menjadi JIKA … SELAIN ITU JIKA.', rows: [
         ['a', 'SELAIN ITU JIKA … MAKA  (sebelum "Jadwal bentrok")', ['hari[pilihan] sama dengan hari salah satu ekskul di diikuti', 'banyak(diikuti) = 2', 'izin = "ada"'], 'hari[pilihan] sama dengan hari salah satu ekskul di diikuti'],
         ['b', 'SELAIN ITU JIKA terisi[pilihan] … kuota[pilihan] MAKA', ['<', '≥', '='], '≥'],
         ['c', 'SELAIN ITU JIKA … MAKA  (sebelum "Bawa surat izin")', ['izin = "belum ada"', 'izin = "ada"', 'terisi[pilihan] < kuota[pilihan]'], 'izin = "belum ada"'],
         ['d', 'SELAIN ITU: baris sebelum TAMPILKAN "Diterima"', ['terisi[pilihan] ← terisi[pilihan] + 1', 'kuota[pilihan] ← kuota[pilihan] + 1', 'TUNGGU'], 'terisi[pilihan] ← terisi[pilihan] + 1'],
       ], done: next });
-      else rowsChoose(wrap, ctx, { prompt: 'Kotak mana menjadi apa di pseudocode?', info: 'Kotak 8 pada diagram yang diperbaiki tidak lagi berputar.', rows: [
+      else rowsChoose(wrap, ctx, { prompt: 'Kotak keputusan bisa menjadi JIKA (memilih jalan) atau SELAMA (mengulang). Kotak mana menjadi apa di pseudocode?', info: 'Kotak 8 pada diagram yang diperbaiki tidak lagi berputar.', rows: [
         ['2', 'Kotak 2 "Masih ada formulir?"', ['SELAMA', 'JIKA'], 'SELAMA'], ['4', 'Kotak 4 "Sudah ikut 2 ekskul?"', ['SELAMA', 'JIKA'], 'JIKA'],
         ['6', 'Kotak 6 "Hari latihan sama?"', ['SELAMA', 'JIKA'], 'JIKA'], ['8', 'Kotak 8 "Kuota masih ada?" (sudah diperbaiki)', ['SELAMA', 'JIKA'], 'JIKA'], ['10', 'Kotak 10 "Ada surat izin?"', ['SELAMA', 'JIKA'], 'JIKA'],
       ], done: then(() => ask('Diagram lama sama dengan SELAMA terisi[pilihan] ≥ kuota[pilihan] lalu TUNGGU. Mengapa berbahaya di program pendaftaran?', [['Syaratnya tidak pernah berubah selama menunggu, sehingga program macet selamanya dan pendaftar berikutnya tidak dilayani', true], ['Program menjadi terlalu cepat'], ['Kuota otomatis bertambah'], ['Tidak berbahaya, karena nanti pasti ada yang keluar']], 1, codeView(['SELAMA terisi[pilihan] ≥ kuota[pilihan]', '    TUNGGU'], { warn: [0, 1] }))) });
@@ -210,7 +210,7 @@ function createRun(root, ctx) {
     p?.stop?.();
     const forms = pool.filter((f) => chosen.has(f[0]));
     p = player(fixed, forms);
-    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Jalankan dengan data'),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Pilih diagram lama atau diagram yang diperbaiki, ketuk nama formulir yang ingin dicoba, lalu jalankan.'),
       el('div', { class: 'fa-baris-tombol' }, el('div', { class: 'seg' }, [[false, 'Diagram lama'], [true, 'Diagram diperbaiki']].map(([v, l]) => onTap(el('button', { class: `seg-btn ${fixed === v ? 'on' : ''}`, type: 'button' }, l), () => { fixed = v; draw(); }))),
         el('div', { class: 'seg' }, pool.map((f) => onTap(el('button', { class: `seg-btn ${chosen.has(f[0]) ? 'on' : ''}`, type: 'button' }, f[0]), () => { chosen.has(f[0]) ? chosen.delete(f[0]) : chosen.add(f[0]); draw(); })))),
       p);
@@ -287,7 +287,7 @@ function createBuilder(root, ctx) {
       return el('tr', null, el('td', { class: 'n' }, String(i + 1)), el('td', null, c), cell);
     }));
     const notes = [res.dead.length ? `Jalan buntu di kotak ${res.dead.join(', ')}.` : '', res.stuck.length ? `Dari kotak ${res.stuck.join(', ')} tidak ada jalan ke Selesai.` : '', res.unreached.length ? `Kotak ${res.unreached.join(', ')} tidak bisa dicapai dari Mulai.` : ''].filter(Boolean).join(' ');
-    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Penyusun diagram alir'),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Susun diagram alirmu sendiri, atau buka salah satu contoh. Pemeriksa di samping menunjukkan jalan buntu dan kotak yang tidak bisa dicapai.'),
       el('div', { class: 'fa-baris-tombol' }, button('Contoh perpustakaan', () => load(LIB)), button('Diagram OSIS lama', () => load(chart(false))), button('Mulai kosong', () => load([[1, 'oval', 'Mulai', {}], [2, 'oval', 'Selesai', {}]]))),
       el('div', { class: 'fa-main susun' }, el('div', { class: 'fa-kiri' }, list, add), el('div', { class: 'fa-samping' }, ...[checks, notes ? el('p', { class: 'fa-peringatan' }, notes) : null, flowView(boxes, { cls: 'mini', bad: [...res.dead, ...res.stuck] })].filter(Boolean))));
   }

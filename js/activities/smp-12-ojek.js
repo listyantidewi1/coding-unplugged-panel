@@ -280,7 +280,7 @@ function degreeRound(wrap, ctx, { edges, done }) {
     focus = NODES[(NODES.indexOf(focus) + 1) % NODES.length];
     draw();
   })));
-  wrap.append(el('p', { class: 'prompt' }, 'Derajat tempat = banyak jalan yang terhubung dengannya.'), mapView(edges, {}), row, el('div', { class: 'kode-baris' }, pad, button('Periksa', () => {
+  wrap.append(el('p', { class: 'prompt' }, 'Derajat sebuah tempat adalah banyak jalan yang terhubung dengannya. Hitung derajat setiap tempat di peta.'), mapView(edges, {}), row, el('div', { class: 'kode-baris' }, pad, button('Periksa', () => {
     if (finished) return;
     const wrong = NODES.filter((n) => vals[n] !== want[n]);
     if (wrong.length) { draw(wrong); msg.className = 'reveal bad'; msg.textContent = `${wrong.length} kotak belum tepat.`; ctx.mistake(); return; }
@@ -303,9 +303,9 @@ export default {
   maxPlayers: 4,
   goal: 'Murid memodelkan peta sebagai graf, menjalankan algoritma Dijkstra, menelusuri rute tercepat, menghitung ulang saat jalan ditutup, dan memakai derajat simpul untuk mencari lintasan yang melewati setiap jalan tepat sekali.',
   extraModes: [
-    { id: 'dijkstra', icon: '🗺️', label: 'Peta Dijkstra', desc: 'Pilih tempat awal, tutup atau buka jalan, lalu jalankan Dijkstra langkah demi langkah', create: createExplorer },
-    { id: 'truk', icon: '🚛', label: 'Truk Sampah', desc: 'Gambar lintasan truk; tutup jalan dan lihat derajat ganjil berubah', create: createTruck },
-    { id: 'tim', icon: '🎯', label: 'Dijkstra Bergiliran', desc: 'Dua tim bergantian memilih langkah Dijkstra di peta acak; salah pilih memberi poin ke lawan', create: createTeams },
+    { id: 'dijkstra', icon: '🗺️', label: 'Peta Dijkstra', desc: 'Pilih tempat awal, tutup atau buka jalan, lalu jalankan Dijkstra langkah demi langkah.', create: createExplorer },
+    { id: 'truk', icon: '🚛', label: 'Truk Sampah', desc: 'Gambar lintasan truk sampah, lalu tutup sebuah jalan dan lihat tempat berderajat ganjil berubah.', create: createTruck },
+    { id: 'tim', icon: '🎯', label: 'Dijkstra Bergiliran', desc: 'Dua tim bergantian memilih langkah Dijkstra di peta acak. Salah pilih memberi poin ke lawan.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act ojek' });
@@ -316,15 +316,15 @@ export default {
       let solved = false;
       const next = () => { if (!solved) { solved = true; if (ctx.solved()) setTimeout(render, 2400); } };
       const ask = (prompt, opts, columns = 1, subject = null) => choice(wrap, { prompt, subject, ctx, shuffle: true, onRight: next, columns, options: opts.map(([l, correct]) => ({ label: String(l), correct })) });
-      if (r === 0) { wrap.append(el('p', { class: 'prompt' }, 'Jalankan Dijkstra dari Pangkalan (P).')); dijkstraRound(wrap, ctx, { edges: EDGES, done: next }); }
-      else if (r === 1) { const to = ctx.rand.pick(['L', 'T', 'K', 'O']); routeRound(wrap, ctx, { edges: EDGES, to, labels: true, prompt: `Telusuri balik "lewat mana": rute tercepat P ke ${to} (${NAMA[to]}).`, done: next }); }
+      if (r === 0) { wrap.append(el('p', { class: 'prompt' }, 'Ojek berangkat dari Pangkalan (P). Angka di jalan adalah waktu tempuh dalam menit. Jalankan algoritma Dijkstra: setiap langkah, pilih tempat yang belum selesai dengan waktu terkecil, lalu perbarui waktu tetangganya.')); dijkstraRound(wrap, ctx, { edges: EDGES, done: next }); }
+      else if (r === 1) { const to = ctx.rand.pick(['L', 'T', 'K', 'O']); routeRound(wrap, ctx, { edges: EDGES, to, labels: true, prompt: `Cari rute tercepat dari P ke ${to} (${NAMA[to]}). Mulai dari ${to}, telusuri balik catatan "lewat mana" sampai tiba di P, lalu ketuk tempatnya satu per satu.`, done: next }); }
       else if (r === 2) ask('Ada jalan langsung P–A (4 menit) dan P–B (7 menit). Mengapa keduanya tidak dipakai?', [['Lewat Sekolah lebih cepat: P–S–A 3 menit, P–S–B 5 menit', true], ['Jalan langsung selalu lebih lambat'], ['Dijkstra tidak boleh memakai jalan panjang'], ['Karena P–A dan P–B ditutup']], 1, mapView(EDGES, { path: ['P', 'S', 'A'] }));
       else if (r === 3) routeRound(wrap, ctx, { edges: EDGES, to: 'L', closed: new Set(['BS']), prompt: 'Jembatan S–B diperbaiki, jalannya ditutup. Cari rute tercepat P ke L sekarang.', done: next });
       else if (r === 4) degreeRound(wrap, ctx, { edges: EDGES, done: next });
       else if (r === 5) ask('Tempat berderajat ganjil hanya P dan A. Jadi truk yang melewati setiap jalan tepat sekali harus …', [['Mulai di P dan berakhir di A (atau sebaliknya)', true], ['Mulai dan berakhir di P'], ['Mulai di tempat mana saja'], ['Tidak mungkin ada lintasannya']], 1, mapView(EDGES, { deg: degrees(EDGES) }));
-      else if (r === 6) { wrap.append(el('p', { class: 'prompt' }, 'Truk sampah: lewati setiap jalan tepat satu kali.')); truckRound(wrap, ctx, { edges: EDGES, done: next }); }
+      else if (r === 6) { wrap.append(el('p', { class: 'prompt' }, 'Truk sampah harus melewati setiap jalan tepat satu kali. Ketuk tempat satu per satu untuk menggambar lintasannya. Perhatikan derajat setiap tempat.')); truckRound(wrap, ctx, { edges: EDGES, done: next }); }
       else if (r === 7) ask(`Pool truk ada di P, jadi truk harus kembali dari A ke P. Total semua jalan ${total(EDGES)} menit. Jalan mana yang dilewati dua kali, dan berapa totalnya?`, [['A–S–P (3 menit), total 59 menit', true], ['A–P langsung (4 menit), total 60 menit'], ['A–K–B–P (14 menit), total 70 menit'], ['Tidak ada, total 56 menit']], 1);
-      else { const edges = randomEdges(ctx.rand); const to = ctx.rand.pick(['L', 'T', 'O', 'K', 'B']); routeRound(wrap, ctx, { edges, to, prompt: `Peta acak: waktu tempuh berubah karena macet. Rute tercepat P ke ${to}?`, done: next }); }
+      else { const edges = randomEdges(ctx.rand); const to = ctx.rand.pick(['L', 'T', 'O', 'K', 'B']); routeRound(wrap, ctx, { edges, to, prompt: `Waktu tempuh berubah karena macet. Cari rute tercepat dari P ke ${to} di peta baru ini.`, done: next }); }
     }
     render();
   },

@@ -113,7 +113,7 @@ function bitSum({ values, skin, opening, prompt, readPrompt, freePrompt, extraMo
     maxPlayers: 4,
     extraModes: [
       ...extraModes.map((m) => ({ ...m, create: practice(m.values || values, m.kind, m.min) })),
-      { id: 'kreasi', icon: '🔎', label: 'Jelajah Bebas', desc: 'Coba sendiri, atau tekan Hitung dan amati polanya', create: createFree },
+      { id: 'kreasi', icon: '🔎', label: 'Jelajah Bebas', desc: 'Coba sendiri sesukamu, atau tekan Hitung dan amati polanya saat bilangan naik satu per satu.', create: createFree },
     ],
     create(root, ctx) {
       const wrap = el('div', { class: 'act bitsum' });
@@ -213,12 +213,12 @@ export const sdaTimbangan = bitSum({
   // The worksheet: weigh 3, 6, 9, 12, 15 kg, then read Pak Darto's notes.
   opening: [3, 6, 9, 12, 15, { baca: 10 }, { baca: 7 }, { baca: 8 }],
   rounds: 8,
-  prompt: 'Pembeli minta ditimbang. Pilih anak timbangan sampai seimbang:',
-  readPrompt: 'Baca catatan Pak Darto. Berapa berat berasnya?',
-  freePrompt: 'Letakkan anak timbangan. Berapa kilogram jumlahnya?',
+  prompt: 'Pembeli minta beras seberat angka di bawah ini. Pak Darto hanya punya anak timbangan 8, 4, 2, dan 1 kg. Ketuk anak timbangan untuk menaruhnya di timbangan sampai jumlahnya tepat dan timbangannya seimbang:',
+  readPrompt: 'Pak Darto mencatat anak timbangan yang dipakai dengan 1, dan yang tidak dipakai dengan 0. Baca catatannya. Berapa kilogram berat berasnya? Ketuk jawabanmu.',
+  freePrompt: 'Ketuk anak timbangan untuk menaruh atau mengambilnya, lalu lihat jumlah kilogramnya. Tekan Hitung untuk melihat berat naik satu per satu dan amati polanya.',
   extraModes: [
-    { id: 'kebalikan', icon: '🔁', label: 'Baca Catatan', desc: 'Catatan 1 dan 0 tampil, tebak berat berasnya', kind: 'baca' },
-    { id: 'tantangan', icon: '🏋️', label: 'Tantangan 16 kg', desc: 'Tambah anak timbangan 16 kg untuk berat 16 sampai 31 kg', values: [16, 8, 4, 2, 1], min: 16 },
+    { id: 'kebalikan', icon: '🔁', label: 'Baca Catatan', desc: 'Catatan 1 dan 0 dari Pak Darto tampil di layar, lalu anak menebak berat berasnya.', kind: 'baca' },
+    { id: 'tantangan', icon: '🏋️', label: 'Tantangan 16 kg', desc: 'Ada anak timbangan baru 16 kg. Timbang beras seberat 16 sampai 31 kg.', values: [16, 8, 4, 2, 1], min: 16 },
   ],
   goal: 'Pedagang hanya punya anak timbangan 1, 2, 4, dan 8 kg. Anak menimbang 1–15 kg dan mencatat timbangan yang dipakai (1) atau tidak (0).',
 });
@@ -236,12 +236,12 @@ export const sdlLampuGapura = bitSum({
   // The worksheet: 17 and 8, then 5, 12, 20, 31, then read three codes.
   opening: [17, 8, 5, 12, 20, 31, { baca: 0b01011 }, { baca: 0b10110 }, { baca: 0b11001 }],
   rounds: 9,
-  prompt: 'Nyalakan lampu gapura sampai jumlah nilainya tepat:',
-  readPrompt: 'Lampu mana yang menyala? Angka berapa yang tampil?',
+  prompt: 'Gapura 17-an punya lima lampu dengan nilai 16, 8, 4, 2, dan 1. Ketuk lampu untuk menyalakan atau mematikannya. Nyalakan lampu sampai jumlah nilai lampu yang menyala sama dengan angka ini:',
+  readPrompt: 'Lihat lampu gapura yang menyala. Jumlahkan nilai semua lampu yang menyala. Angka berapa yang ditampilkan gapura? Ketuk jawabanmu.',
   freePrompt: 'Nyalakan dan matikan lampu, atau tekan Hitung dan amati lampu mana yang paling sering berganti.',
   extraModes: [
-    { id: 'kebalikan', icon: '🔁', label: 'Baca Kode', desc: 'Lampu sudah menyala, tebak bilangannya', kind: 'baca' },
-    { id: 'tantangan', icon: '➕', label: 'Lampu Keenam', desc: 'Pak RT menambah lampu 32: tampilkan 32 sampai 63', values: [32, 16, 8, 4, 2, 1], min: 32 },
+    { id: 'kebalikan', icon: '🔁', label: 'Baca Kode', desc: 'Beberapa lampu sudah menyala, lalu anak menebak bilangan yang ditampilkan.', kind: 'baca' },
+    { id: 'tantangan', icon: '➕', label: 'Lampu Keenam', desc: 'Pak RT menambah lampu keenam bernilai 32. Tampilkan bilangan 32 sampai 63.', values: [32, 16, 8, 4, 2, 1], min: 32 },
   ],
   goal: 'Lima lampu gapura bernilai 16, 8, 4, 2, 1. Anak menyalakan lampu untuk menampilkan tanggal 17 dan bulan 8, lalu menulis kodenya dengan 0 dan 1.',
 });

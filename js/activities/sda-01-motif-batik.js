@@ -27,8 +27,8 @@ export function ruleOf(unit) {
 
 // The worksheet's puzzles first: torn cells are the `holes` indices.
 const WORKSHEET = [
-  { prompt: 'Kainnya sobek! Tambal dengan bentuk yang hilang.', seq: ['kawung', 'kawung', 'wajik', 'kawung', 'kawung', 'wajik', 'kawung', 'kawung', 'wajik'], holes: [7, 8], palette: ['kawung', 'wajik', 'tumpal'] },
-  { prompt: 'Kainnya sobek di dua tempat! Gambar bentuk yang hilang.', seq: ['tumpal', 'kotak', 'kotak', 'tumpal', 'kotak', 'kotak', 'tumpal', 'kotak', 'kotak', 'tumpal'], holes: [7, 8], palette: ['tumpal', 'kotak', 'kawung'] },
+  { prompt: 'Kain batik ini sobek di bagian ujung. Motifnya berulang dengan aturan yang sama. Bentuk apa yang hilang? Ketuk bentuk di bawah untuk menambal kotak yang kosong.', seq: ['kawung', 'kawung', 'wajik', 'kawung', 'kawung', 'wajik', 'kawung', 'kawung', 'wajik'], holes: [7, 8], palette: ['kawung', 'wajik', 'tumpal'] },
+  { prompt: 'Kain ini sobek di dua tempat. Lihat aturan motifnya dari bagian yang masih utuh, lalu ketuk bentuk di bawah untuk menambal kedua kotak yang kosong.', seq: ['tumpal', 'kotak', 'kotak', 'tumpal', 'kotak', 'kotak', 'tumpal', 'kotak', 'kotak', 'tumpal'], holes: [7, 8], palette: ['tumpal', 'kotak', 'kawung'] },
   { type: 'sama' },
   { type: 'tingkat' },
 ];
@@ -39,7 +39,7 @@ function randomPuzzle(rand) {
   const unit = rule.split(' ').map((l) => shapes['ABC'.indexOf(l)]);
   const seq = [...unit, ...unit, ...unit];
   const a = rand.int(3, 7);
-  return { prompt: 'Kainnya sobek! Tambal dengan bentuk yang hilang.', seq, holes: [a, a + 1], palette: rand.shuffle([...new Set(unit), rand.pick(NAMES.filter((n) => !unit.includes(n)))]) };
+  return { prompt: 'Kain batik ini sobek. Motifnya berulang dengan aturan yang sama. Bentuk apa yang hilang? Ketuk bentuk di bawah untuk menambal kotak yang kosong.', seq, holes: [a, a + 1], palette: rand.shuffle([...new Set(unit), rand.pick(NAMES.filter((n) => !unit.includes(n)))]) };
 }
 
 // Cloth strip with holes; palette shapes are dragged (or tapped, then the
@@ -76,7 +76,7 @@ function patchRound(wrap, ctx, p, next) {
     }
     strip.palette.remove();
     choice(after, {
-      prompt: 'Kainnya utuh lagi! Tulis aturannya dengan huruf. Bentuk pertama = A.',
+      prompt: 'Kainnya utuh lagi! Sekarang tulis aturannya dengan huruf. Bentuk pertama diberi huruf A, bentuk berbeda diberi huruf B, lalu C. Aturan mana yang cocok? Ketuk jawabanmu.',
       ctx, onRight: next, columns: 3,
       options: ['A A B', 'A B B', 'A B C'].map((r) => ({ label: r, correct: r === ruleOf(unit) })),
     });
@@ -87,7 +87,7 @@ function patchRound(wrap, ctx, p, next) {
 function sameRound(wrap, ctx, next) {
   const row = (label, icons) => el('div', { class: 'kain-row' }, el('span', { class: 'kain-name' }, label), el('span', { class: 'kain-emoji' }, icons));
   choice(wrap, {
-    prompt: 'Bentuknya berbeda. Apakah aturannya sama? Pilih jawabanmu.',
+    prompt: 'Kain Ibu dan kain Nenek memakai bentuk yang berbeda. Coba tulis aturan keduanya dengan huruf A dan B. Apakah aturannya sama? Ketuk jawabanmu.',
     subject: el('div', { class: 'kain-two' }, row('Kain Ibu', '🌸 🍃 🍃 🌸 🍃 🍃'), row('Kain Nenek', '🔴 🔵 🔵 🔴 🔵 🔵')),
     ctx, onRight: next, columns: 3,
     options: ctx.rand.shuffle([
@@ -111,7 +111,7 @@ function levelRound(wrap, ctx, next) {
     next();
   });
   wrap.append(
-    el('p', { class: 'prompt' }, 'Motif bertingkat! Lengkapi baris ketiga.'),
+    el('p', { class: 'prompt' }, 'Ini motif bertingkat: setiap baris punya aturan, dan barisnya juga berganti dengan aturan. Lihat baris pertama dan kedua, lalu ketuk bentuk di bawah untuk mengisi baris ketiga.'),
     el('div', { class: 'kain', style: { '--count': 6 } }, r1.map((n) => motif(n))),
     el('div', { class: 'kain', style: { '--count': 6 } }, r2.map((n) => motif(n))),
     strip.node);
@@ -128,7 +128,7 @@ export default {
   rounds: 6,
   maxPlayers: 4,
   goal: 'Murid menambal motif yang sobek, menuliskan aturannya dengan huruf, dan mengenali aturan yang sama pada bentuk yang berbeda.',
-  extraModes: [{ id: 'rancang', icon: '🎨', label: 'Rancang Motif', desc: 'Satu tim menyusun sembilan bentuk, tim lain menebak aturannya', create: createDesign }],
+  extraModes: [{ id: 'rancang', icon: '🎨', label: 'Rancang Motif', desc: 'Satu tim menyusun motif sembilan bentuk secara diam-diam, lalu tim lain menebak aturannya.', create: createDesign }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act batik' });
     root.append(wrap);
@@ -171,7 +171,7 @@ function createDesign(root, ctx) {
       guess(picked);
     }, 'primary');
     wrap.replaceChildren(
-      el('p', { class: 'prompt' }, 'Tim lain menutup mata! Susun sembilan bentuk yang berulang. Ketuk bentuk di kain untuk menghapusnya.'),
+      el('p', { class: 'prompt' }, 'Tim lain menutup mata dulu! Susun motif sembilan bentuk yang berulang dengan mengetuk bentuk di bawah. Kalau salah, ketuk bentuk di kain untuk menghapusnya.'),
       cloth, pal, el('div', { class: 'row' }, done, button('Hapus semua', () => { picked.length = 0; draw(); msg.textContent = ''; }, 'ghost')), msg);
     draw();
   }
@@ -180,7 +180,7 @@ function createDesign(root, ctx) {
     const result = el('p', { class: 'reveal' });
     const rule = ruleOf(picked.slice(0, 3));
     choice(wrap, {
-      prompt: 'Buka mata! Apa aturan motif ini?',
+      prompt: 'Buka mata! Lihat motif buatan tim temanmu. Apa aturannya jika ditulis dengan huruf A, B, dan C? Ketuk jawabanmu.',
       subject: el('div', { class: 'kain', style: { '--count': 9 } }, picked.map((n) => motif(n))),
       ctx, columns: 4,
       onRight() { ctx.sound.win(); result.textContent = `Benar! Aturannya ${rule}.`; },

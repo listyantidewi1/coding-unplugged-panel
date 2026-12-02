@@ -277,9 +277,9 @@ export default {
   maxPlayers: 4,
   goal: 'Baca data panen Kelompok Tani Makmur dari berkas CSV, temukan baris yang rusak beserta alasannya, hitung produktivitas dari data yang sah, lalu simpan hasilnya sebagai JSON.',
   extraModes: [
-    { id: 'pengurai', icon: '🧾', label: 'Pengurai CSV', desc: 'Sunting isi berkas dan lihat setiap baris dipecah menjadi kolom, baris rusak disorot, serta total, produktivitas, dan JSON yang terbentuk', create: createParser },
-    { id: 'telusur', icon: '🔎', label: 'Penelusur Kode', desc: 'Jalankan program Rudi dan program validasi baris demi baris, dengan isi kolom, total, data, dan rusak di samping kode', create: createTrace },
-    { id: 'giliran', icon: '🪤', label: 'Baris Jebakan', desc: 'Satu tim menyusun baris jebakan, tim lain memilih aturan validasi yang menangkapnya', create: createTeams },
+    { id: 'pengurai', icon: '🧾', label: 'Pengurai CSV', desc: 'Sunting isi berkas dan lihat setiap baris dipecah menjadi kolom, baris rusak disorot, serta total, produktivitas, dan JSON yang terbentuk.', create: createParser },
+    { id: 'telusur', icon: '🔎', label: 'Penelusur Kode', desc: 'Jalankan program Rudi dan program validasi baris demi baris, dengan isi kolom, total, data, dan rusak di samping kode.', create: createTrace },
+    { id: 'giliran', icon: '🪤', label: 'Baris Jebakan', desc: 'Satu tim menyusun baris jebakan, tim lain memilih aturan validasi yang menangkapnya.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act pd50-main' }); root.append(wrap);
@@ -338,7 +338,7 @@ function createParser(root, ctx) {
     panel.replaceChildren(berkas(teks, { rusak: A.rusak, cls: 'kecil' }), tabs, isi);
   }
   wrap.append(el('p', { class: 'prompt' }, 'Pengurai CSV: panen.csv'),
-    el('div', { class: 'cj-atur' }, button('Berkas lembar kerja', () => muat(CSV)), button('Hanya baris sah', () => muat(BERSIH)), button('+ baris Pak Edi,0.5,2.900', () => muat(teks.replace(/\n?$/, '\nPak Edi,0.5,2.900\n'))), button('+ baris Pak Darto lagi', () => muat(teks.replace(/\n?$/, '\nPak Darto,0.5,2900\n')))),
+    el('div', { class: 'cj-atur' }, button('Berkas contoh', () => muat(CSV)), button('Hanya baris sah', () => muat(BERSIH)), button('+ baris Pak Edi,0.5,2.900', () => muat(teks.replace(/\n?$/, '\nPak Edi,0.5,2.900\n'))), button('+ baris Pak Darto lagi', () => muat(teks.replace(/\n?$/, '\nPak Darto,0.5,2900\n')))),
     el('div', { class: 'cj-dua lebar' }, el('div', { class: 'cj-sunting' }, area, el('p', { class: 'cj-ket' }, 'Ketikan hanya tampil di layar ini dan tidak disimpan. Pakai nama rekaan.')), panel));
   hasil();
 }

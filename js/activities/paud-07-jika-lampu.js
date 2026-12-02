@@ -50,7 +50,7 @@ function lightRound(wrap, ctx, color, next) {
     }
   }));
   wrap.append(
-    el('p', { class: 'prompt' }, 'Jika lampu merah, maka berhenti. Jika lampu hijau, maka jalan!'),
+    el('p', { class: 'prompt' }, 'Aturannya: jika lampu merah, maka berhenti. Jika lampu hijau, maka jalan. Tunggu lampunya menyala, lalu ketuk tindakan yang benar.'),
     tl.node,
     el('div', { class: 'row big-actions' }, buttons));
 }
@@ -66,7 +66,7 @@ export default {
   rounds: 8,
   maxPlayers: 4,
   goal: 'Anak menjalankan aturan "jika … maka …": lampu merah berarti berhenti, lampu hijau berarti jalan, dan keadaan lain dengan tindakannya.',
-  extraModes: [{ id: 'aturan', icon: '✋', label: 'Buat Aturan', desc: 'Pilih tanda dan tindakan, lalu kelas bermain', create: createRules }],
+  extraModes: [{ id: 'aturan', icon: '✋', label: 'Buat Aturan', desc: 'Guru atau anak memilih tanda dan tindakan, lalu seluruh kelas bermain mengikuti aturannya.', create: createRules }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act lampu' });
     root.append(wrap);
@@ -78,7 +78,7 @@ export default {
       if (r % 3 === 2) {
         const p = PAIRS[Math.floor(r / 3) % PAIRS.length];
         choice(wrap, {
-          prompt: `Jika ${p.when[1]}, maka …?`,
+          prompt: `Jika ${p.when[1]}, maka apa yang harus kita lakukan? Ketuk jawabanmu.`,
           subject: el('div', { class: 'when' }, el('span', { class: 'opt-icon' }, p.when[0]), el('span', null, `Jika ${p.when[1]}`)),
           ctx, onRight: next, columns: 3,
           options: ctx.rand.shuffle(p.then.map(([icon, label], i) => ({ icon, label, correct: i === 0 }))),
@@ -144,7 +144,7 @@ function createRules(root, ctx) {
   }, 'primary');
   drawList();
   wrap.append(
-    el('p', { class: 'prompt' }, 'Buat sampai tiga aturan "Jika … maka …". Pilih tanda, lalu tindakan.'),
+    el('p', { class: 'prompt' }, 'Buat aturanmu sendiri, paling banyak tiga, dengan kalimat "Jika … maka …". Untuk setiap aturan, pilih tandanya dulu, lalu pilih tindakannya. Tekan Main untuk bermain bersama kelas.'),
     el('div', { class: 'rules-layout' },
       el('div', null, el('div', { class: 'label' }, 'Tanda'), signRow, el('div', { class: 'label' }, 'Tindakan'), doRow, list),
       el('div', { class: 'rules-play' }, show, speedRow, play)));

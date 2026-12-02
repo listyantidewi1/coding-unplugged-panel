@@ -149,7 +149,7 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menemukan kejanggalan pada gambar buatan KA, menyadari bahwa gambar tanpa kejanggalan belum tentu asli, mengenali tanda bahaya telepon suara tiruan, menyusun langkah yang benar, memilih kata rahasia keluarga, dan menimbang etika berkarya dengan KA.',
   extraModes: [
-    { id: 'giliran', icon: '🔁', label: 'Tandai Bergiliran', desc: 'Tim bergantian menandai satu kejanggalan di gambar B dan D atau satu tanda bahaya di naskah telepon', create: createTeams },
+    { id: 'giliran', icon: '🔁', label: 'Tandai Bergiliran', desc: 'Tim bergantian menandai satu kejanggalan di gambar B dan D atau satu tanda bahaya di naskah telepon.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act deepfake' });
@@ -233,7 +233,7 @@ function callRound(wrap, ctx, { done }) {
     draw();
   } }));
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Telepon suara tiruan (naskah tertulis)'), stage, msg);
+  wrap.append(el('p', { class: 'prompt' }, 'Bacalah naskah telepon ini. Suara penelepon dibuat dengan KA supaya mirip suara Kak Dimas. Ketuk kalimat yang menjadi tanda bahaya.'), stage, msg);
 }
 
 function stepsRound(wrap, ctx, { done }) {
@@ -254,7 +254,7 @@ function stepsRound(wrap, ctx, { done }) {
     ctx.sound.tap(); draw();
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Langkah yang benar menghadapi telepon itu'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
+  wrap.append(el('p', { class: 'prompt' }, 'Apa yang sebaiknya dilakukan Ibu setelah menerima telepon itu? Ketuk kartu langkah yang benar sesuai urutannya, buang langkah yang salah dengan 🗑, lalu tekan Periksa.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
     if (finished) return;
     const okTrash = trash.length === 2 && TRASH.every((k) => trash.includes(k));
     if (!okTrash) { msg.className = 'reveal bad'; msg.textContent = 'Periksa lagi langkah mana yang berbahaya dan harus dibuang.'; ctx.mistake(); return; }

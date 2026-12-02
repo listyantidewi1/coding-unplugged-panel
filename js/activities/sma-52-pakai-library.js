@@ -274,9 +274,9 @@ export default {
   maxPlayers: 4,
   goal: 'Hitung weton dengan siklus lima hari pasaran, baca dokumentasi datetime, telusuri programnya, temukan kesalahan kode buatan Rudi, lalu nilai kapan sebaiknya memakai pustaka.',
   extraModes: [
-    { id: 'kalkulator', icon: '🧮', label: 'Kalkulator Pasaran', desc: 'Pilih tanggal dan lihat weton beserta langkah hitungnya, lengkap dengan kalender satu bulan', create: createCalc },
-    { id: 'telusur', icon: '🔎', label: 'Pustaka atau Rudi', desc: 'Jalankan program datetime dan program Rudi berdampingan, lalu cari tanggal yang hasilnya berbeda', create: createTrace },
-    { id: 'giliran', icon: '🎲', label: 'Adu Tebak Weton', desc: 'Layar memilih tanggal acak di 2026, tim bergantian menebak hari dan pasarannya dari Kamis Pon, 1 Januari 2026', create: createTeams },
+    { id: 'kalkulator', icon: '🧮', label: 'Kalkulator Pasaran', desc: 'Pilih tanggal dan lihat weton beserta langkah hitungnya, lengkap dengan kalender satu bulan.', create: createCalc },
+    { id: 'telusur', icon: '🔎', label: 'Pustaka atau Rudi', desc: 'Jalankan program datetime dan program Rudi berdampingan, lalu cari tanggal yang hasilnya berbeda.', create: createTrace },
+    { id: 'giliran', icon: '🎲', label: 'Adu Tebak Weton', desc: 'Layar memilih tanggal acak di 2026, tim bergantian menebak hari dan pasarannya dari Kamis Pon, 1 Januari 2026.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act pasaran rw52-main' }); root.append(wrap);

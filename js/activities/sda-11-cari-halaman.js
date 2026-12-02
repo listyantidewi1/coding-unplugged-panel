@@ -59,7 +59,7 @@ function searchRound(wrap, ctx, target, next) {
     open(p);
   });
   wrap.append(
-    el('p', { class: 'prompt' }, `Cari halaman ${target} dengan membuka buku sesedikit mungkin!`),
+    el('p', { class: 'prompt' }, `Cari halaman ${target}. Ketuk pita buku di atas untuk membuka halaman mana saja. Setiap kali dibuka, kamu tahu halaman yang dicari ada di kiri atau kanan. Temukan dengan bukaan sesedikit mungkin!`),
     el('div', { class: 'book' }, strip, ticks),
     el('div', { class: 'book-row' }, page, el('div', { class: 'book-side' }, counter, log)), msg);
 }
@@ -86,7 +86,7 @@ export default {
       const next = () => { if (ctx.solved()) setTimeout(render, 2600); };
       if (r === 3) {
         choice(wrap, {
-          prompt: 'Mengapa membuka di tengah lebih cepat daripada membalik satu per satu?',
+          prompt: 'Mengapa membuka buku di tengah lebih cepat daripada membalik halaman satu per satu? Ketuk alasan yang benar.',
           ctx, onRight: next, columns: 1,
           options: ctx.rand.shuffle([
             { icon: '✂️', label: 'Setiap bukaan membuang separuh buku yang tidak perlu dicari lagi', correct: true },

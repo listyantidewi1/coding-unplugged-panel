@@ -282,9 +282,9 @@ export default {
   maxPlayers: 4,
   goal: 'Hitung hasil yang diharapkan dari aturan tarif museum, pilih kelas ekuivalensi dan nilai batas, temukan dua bug fungsi tarif dengan uji, lalu tulis uji lebih dulu untuk potongan anggota.',
   extraModes: [
-    { id: 'penguji', icon: '🧾', label: 'Penguji Otomatis', desc: 'Isi tabel kasus uji, pilih versi fungsi, lalu lihat kasus mana yang lulus dan gagal', create: createTester },
-    { id: 'garis', icon: '📏', label: 'Garis Bilangan Umur', desc: 'Kelas ekuivalensi sebagai pita berwarna. Ketuk umur untuk menambah kasus uji dan lihat batas yang belum diuji', create: createLine },
-    { id: 'giliran', icon: '🧬', label: 'Berburu Mutan', desc: 'Satu tim memilih fungsi mutan secara diam-diam, tim lain menulis kasus uji sampai ada yang gagal', create: createTeams },
+    { id: 'penguji', icon: '🧾', label: 'Penguji Otomatis', desc: 'Isi tabel kasus uji, pilih versi fungsi, lalu lihat kasus mana yang lulus dan gagal.', create: createTester },
+    { id: 'garis', icon: '📏', label: 'Garis Bilangan Umur', desc: 'Kelas ekuivalensi sebagai pita berwarna. Ketuk umur untuk menambah kasus uji dan lihat batas yang belum diuji.', create: createLine },
+    { id: 'giliran', icon: '🧬', label: 'Berburu Mutan', desc: 'Satu tim memilih fungsi mutan secara diam-diam, tim lain menulis kasus uji sampai ada yang gagal.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act pb41-main' });

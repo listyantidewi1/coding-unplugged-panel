@@ -127,7 +127,7 @@ function spotRound(wrap, ctx, { done }) {
     drawSide();
   }
   drawSide();
-  wrap.append(el('p', { class: 'prompt' }, 'Desain A: temukan tujuh masalah kegunaan.'), el('div', { class: 'aj-samping' }, el('div', { class: 'aj-dua' }, el('div', null, el('small', null, 'Layar 1, Beranda'), p1.el), el('div', null, el('small', null, 'Layar 2, Ubah Jadwal'), p2.el)), side), msg);
+  wrap.append(el('p', { class: 'prompt' }, 'Ini desain A aplikasi jadwal pelajaran. Desainnya membuat pengguna bingung. Ketuk bagian layar yang bermasalah sampai kamu menemukan tujuh masalah kegunaan.'), el('div', { class: 'aj-samping' }, el('div', { class: 'aj-dua' }, el('div', null, el('small', null, 'Layar 1, Beranda'), p1.el), el('div', null, el('small', null, 'Layar 2, Ubah Jadwal'), p2.el)), side), msg);
 }
 
 // Run one task on a prototype with a stopwatch and a mistake counter.
@@ -155,9 +155,9 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menemukan masalah kegunaan beserta prinsip yang dilanggar, menentukan prioritas perbaikan, membaca data uji pengguna, dan menjalankan uji tugas pada dua desain.',
   extraModes: [
-    { id: 'prototipe', icon: '⏱️', label: 'Dua Prototipe', desc: 'Kerjakan tugas T1–T3 pada desain A dan B; waktu dan kesalahan dicatat selama sesi saja', create: createPrototypes },
-    { id: 'butawarna', icon: '👓', label: 'Simulasi Buta Warna', desc: 'Lihat desain A dan B seperti orang dengan buta warna merah-hijau', create: createColour },
-    { id: 'susun', icon: '🧩', label: 'Susun Layar', desc: 'Tim A memilih komponen layar, tim B mengerjakan tugas dengan layar itu', create: createBuild },
+    { id: 'prototipe', icon: '⏱️', label: 'Dua Prototipe', desc: 'Kerjakan tugas T1–T3 pada desain A dan B. Waktu dan kesalahan dicatat selama sesi saja.', create: createPrototypes },
+    { id: 'butawarna', icon: '👓', label: 'Simulasi Buta Warna', desc: 'Lihat desain A dan B seperti yang dilihat orang dengan buta warna merah-hijau.', create: createColour },
+    { id: 'susun', icon: '🧩', label: 'Susun Layar', desc: 'Tim A memilih komponen layar. Tim B mengerjakan tugas dengan layar itu dan menilai kemudahannya.', create: createBuild },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act jadwal' });
@@ -197,7 +197,7 @@ function fixRound(wrap, ctx, { done }) {
       el('div', { class: 'seg' }, PRINCIPLES.map((p, j) => onTap(el('button', { class: `seg-btn ${pick[i] === j + 1 ? 'on' : ''}`, type: 'button', title: p, 'data-i': i, 'data-p': j + 1 }, j + 1), () => { if (!finished) { pick[i] = j + 1; draw(); } })))))));
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Desain B memperbaiki desain A. Prinsip mana yang diperbaiki?'), el('p', { class: 'small-note aj-legenda' }, PRINCIPLES.map((p, i) => `${i + 1} ${p}`).join(' · ')), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
+  wrap.append(el('p', { class: 'prompt' }, 'Desain B memperbaiki desain A. Untuk setiap perbaikan, ketuk nomor prinsip desain yang diperbaiki, lalu tekan Periksa.'), el('p', { class: 'small-note aj-legenda' }, PRINCIPLES.map((p, i) => `${i + 1} ${p}`).join(' · ')), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
     if (finished) return;
     const bad = FIXES.map(([, p], i) => (pick[i] !== p && !(i === 5 && pick[i] === 6) && !(i === 0 && pick[i] === 1) ? i : -1)).filter((i) => i >= 0);
     if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `${bad.length} perubahan belum tepat.`; ctx.mistake(); return; }
@@ -220,7 +220,7 @@ function tryRound(wrap, ctx, { done }) {
     result.textContent = `Desain A: ${dec(res[0].sec)} detik, ${res[0].mistakes} kesalahan. Desain B: ${dec(res[1].sec)} detik, ${res[1].mistakes} kesalahan.`;
     done();
   } });
-  wrap.append(el('p', { class: 'prompt' }, 'Uji sendiri: kerjakan tugas yang sama di dua desain.'), box, result);
+  wrap.append(el('p', { class: 'prompt' }, 'Uji sendiri: kerjakan tugas yang sama di desain A dan desain B. Bandingkan waktu dan banyak kesalahanmu.'), box, result);
   runOne(DESIGN_A, 'Desain A');
 }
 
@@ -269,7 +269,7 @@ function createBuild(root, ctx) {
   const d = { ...DESIGN_A };
   const results = [];
   function build() {
-    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Tim A: susun layar dari komponen.'), el('div', { class: 'aj-samping' }, el('div', { class: 'ab-lapisan' }, PARTS.map(([k, l, a, b]) => el('div', { class: 'ab-lap-baris' }, el('span', null, l),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Tim A: susun layar aplikasi dengan mengetuk komponen yang ingin dipakai. Buat layar yang mudah dipakai.'), el('div', { class: 'aj-samping' }, el('div', { class: 'ab-lapisan' }, PARTS.map(([k, l, a, b]) => el('div', { class: 'ab-lap-baris' }, el('span', null, l),
       el('div', { class: 'seg' }, [[false, a], [true, b]].map(([v, t]) => onTap(el('button', { class: `seg-btn ${d[k] === v ? 'on' : ''}`, type: 'button' }, t), () => { d[k] = v; build(); })))))), phone(d, { still: true }).el),
       el('div', { class: 'kode-baris' }, el('div', { class: 'seg' }, Object.keys(TASKS).map((t) => button(`Tim B: ${t}`, () => test(t), 'primary')))),
       results.length ? el('div', { class: 'small-note' }, ...results.map((r) => el('div', null, `${r.task}: ${dec(r.sec)} detik, ${r.mistakes} kesalahan (${Object.values(r.d).filter(Boolean).length}/7 komponen baik)`))) : el('span'));

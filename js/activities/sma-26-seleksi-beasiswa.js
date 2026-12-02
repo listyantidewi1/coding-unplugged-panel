@@ -379,8 +379,8 @@ export default {
   maxPlayers: 4,
   goal: 'Mesin Penyaring Beasiswa: bangun pohon keputusan dari keputusan tahun lalu, uji pada pelamar baru, bongkar bias yang terbawa dari data, perbaiki labelnya, lalu tentukan bagian yang harus diputuskan manusia.',
   extraModes: [
-    { id: 'pohon', icon: '🌳', label: 'Pembangun Pohon', desc: 'Bangun pohon sendiri atau otomatis, uji pada pelamar baru, perbaiki label data lama, dan bandingkan kelompok rumah dekat dan jauh', create: createBuilder },
-    { id: 'giliran', icon: '⚖️', label: 'Duel Dua Pohon', desc: 'Tim bergiliran membangun pohon dengan pertanyaan pilihannya; skor dari akurasi pada pelamar baru dan keadilan antarkelompok', create: createTeams },
+    { id: 'pohon', icon: '🌳', label: 'Pembangun Pohon', desc: 'Bangun pohon sendiri atau otomatis, uji pada pelamar baru, perbaiki label data lama, dan bandingkan kelompok rumah dekat dan jauh.', create: createBuilder },
+    { id: 'giliran', icon: '⚖️', label: 'Duel Dua Pohon', desc: 'Tim bergiliran membangun pohon dengan pertanyaan pilihannya. Skor dari akurasi pada pelamar baru dan keadilan antarkelompok.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act sb26-main' });

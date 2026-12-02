@@ -440,8 +440,8 @@ export default {
   maxPlayers: 4,
   goal: 'Kebun Tetap Hijau: kenali perangkat IoT, jalankan aturan pengendali untuk sepuluh kejadian sambil menjaga daun kebun, buru bug sensor dan pesan hilang, uji nilai batas, lalu rancang dan uji pemantau sungai.',
   extraModes: [
-    { id: 'simulasi', icon: '📮', label: 'Simulasi Perantara', desc: 'Jalankan K1–K10 satu per satu: amplop pesan bergerak lewat perantara, baris program disorot, lalu ubah ke versi 2 dan uji nilai batas', create: createSim },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Kejadian Antartim', desc: 'Tim bergiliran mengisi kotak keluar pengendali untuk setiap kejadian; jawaban benar 2 poin', create: createTeams },
+    { id: 'simulasi', icon: '📮', label: 'Simulasi Perantara', desc: 'Jalankan K1–K10 satu per satu: amplop pesan bergerak lewat perantara, baris program disorot, lalu ubah ke versi 2 dan uji nilai batas.', create: createSim },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Kejadian Antartim', desc: 'Tim bergiliran mengisi kotak keluar pengendali untuk setiap kejadian. Jawaban benar 2 poin.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act hk30-main' });

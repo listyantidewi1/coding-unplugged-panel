@@ -455,8 +455,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid membedakan kelas dan objek, atribut dan metode, menjelaskan pewarisan dan metode yang ditimpa, melacak keadaan objek setelah pemanggilan metode, menjelaskan polimorfisme, serta menemukan dan memperbaiki bug, termasuk bug karena pewarisan.',
   extraModes: [
-    { id: 'lab', icon: '🧪', label: 'Lab Objek', desc: 'Pilih versi kelas, buat objek Angkot dan Ojek, panggil metode, dan lihat baris kode yang dijalankan serta atribut yang berubah', create: createLab },
-    { id: 'giliran', icon: '🔁', label: 'Tebak Keadaan', desc: 'Satu tim menyusun tiga pemanggilan metode, tim lain menebak keadaan akhir objek; tebakan benar mendapat poin, lalu peran ditukar', create: createTeams },
+    { id: 'lab', icon: '🧪', label: 'Lab Objek', desc: 'Pilih versi kelas, buat objek Angkot dan Ojek, panggil metode, dan lihat baris kode yang dijalankan serta atribut yang berubah.', create: createLab },
+    { id: 'giliran', icon: '🔁', label: 'Tebak Keadaan', desc: 'Satu tim menyusun tiga pemanggilan metode, tim lain menebak keadaan akhir objek. Tebakan benar mendapat poin, lalu peran ditukar.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kelas-objek ka16-main' });

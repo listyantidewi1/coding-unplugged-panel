@@ -408,9 +408,9 @@ export default {
   maxPlayers: 4,
   goal: 'Murid mengurutkan perjalanan sebuah halaman web, memilih kode status yang tepat, memerankan server yang mengikuti buku aturan termasuk cookie sesi, membandingkan yang terlihat oleh penyadap pada HTTP dan HTTPS, menghitung waktu memuat halaman, dan menguraikan bagian-bagian alamat web.',
   extraModes: [
-    { id: 'lab', icon: '🧪', label: 'Peramban, Server, dan Penyadap', desc: 'Susun permintaan sendiri, lihat balasan server dan cookie yang tersimpan, lalu nyalakan HTTP atau HTTPS untuk melihat layar penyadap', create: createLab },
-    { id: 'kode', icon: '🔢', label: 'Tebak Kode Balasan', desc: 'Kejadian acak muncul satu per satu; pilih kode 200, 301, 403, 404, atau 500 secepatnya', create: createQuiz },
-    { id: 'giliran', icon: '🔁', label: 'Peramban lawan Server', desc: 'Satu tim menjadi peramban yang memilih permintaan, tim lain menjadi server yang memilih balasan; balasan benar mendapat poin, lalu peran bertukar', create: createTeams },
+    { id: 'lab', icon: '🧪', label: 'Peramban, Server, dan Penyadap', desc: 'Susun permintaan sendiri, lihat balasan server dan cookie yang tersimpan, lalu nyalakan HTTP atau HTTPS untuk melihat layar penyadap.', create: createLab },
+    { id: 'kode', icon: '🔢', label: 'Tebak Kode Balasan', desc: 'Kejadian acak muncul satu per satu. Pilih kode 200, 301, 403, 404, atau 500 secepatnya.', create: createQuiz },
+    { id: 'giliran', icon: '🔁', label: 'Peramban lawan Server', desc: 'Satu tim menjadi peramban yang memilih permintaan, tim lain menjadi server yang memilih balasan. Balasan benar mendapat poin, lalu peran bertukar.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kode-http wb20-main' });

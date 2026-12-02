@@ -286,8 +286,8 @@ export default {
   maxPlayers: 4,
   goal: 'Baca traceback dari bawah, ketuk baris yang ditunjuk dan baris penyebabnya untuk enam program yang gagal, lalu temukan bug program iuran yang tidak memunculkan pesan galat dengan titik periksa.',
   extraModes: [
-    { id: 'periksa', icon: '📍', label: 'Titik Periksa', desc: 'Ketuk baris program iuran untuk memasang titik periksa, bandingkan nilainya dengan catatan bendahara, dan persempit bagian yang dicurigai', create: createCheck },
-    { id: 'giliran', icon: '🧯', label: 'Bank Program Bergalat', desc: 'Satu tim memilih program, tim lain menebak jenis galat, baris yang ditunjuk, dan baris penyebabnya sebelum traceback dibuka', create: createTeams },
+    { id: 'periksa', icon: '📍', label: 'Titik Periksa', desc: 'Ketuk baris program iuran untuk memasang titik periksa, bandingkan nilainya dengan catatan bendahara, dan persempit bagian yang dicurigai.', create: createCheck },
+    { id: 'giliran', icon: '🧯', label: 'Bank Program Bergalat', desc: 'Satu tim memilih program, tim lain menebak jenis galat, baris yang ditunjuk, dan baris penyebabnya sebelum traceback dibuka.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act ug42-main' });

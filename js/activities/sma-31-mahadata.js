@@ -352,8 +352,8 @@ export default {
   maxPlayers: 4,
   goal: 'Pusat Data Trending: jadilah server yang menghitung 60 unggahan Festival Budaya Wanasari dengan map–reduce, seimbangkan beban, tangkap akun siluman, balapan melawan Komputer Tunggal, dan jaga privasi warga.',
   extraModes: [
-    { id: 'simulasi', icon: '🗂', label: 'Simulasi Map–Reduce', desc: 'Empat pekerja memproses 60 kartu bersamaan; nyalakan atau matikan "Samakan huruf" dan "Buang akun palsu", atur pembagian tagar, dan bandingkan waktunya', create: createSim },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Map Antartim', desc: 'Tim bergiliran memetakan satu kartu: tulis tagarnya dengan huruf kecil dan kirim ke kelompok yang benar; setiap tagar benar 1 poin', create: createTeams },
+    { id: 'simulasi', icon: '🗂', label: 'Simulasi Map–Reduce', desc: 'Empat pekerja memproses 60 kartu bersamaan. Nyalakan atau matikan "Samakan huruf" dan "Buang akun palsu", atur pembagian tagar, dan bandingkan waktunya.', create: createSim },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Map Antartim', desc: 'Tim bergiliran memetakan satu kartu: tulis tagarnya dengan huruf kecil dan kirim ke kelompok yang benar. Setiap tagar benar 1 poin.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act md31-main' });

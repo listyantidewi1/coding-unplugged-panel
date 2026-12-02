@@ -408,9 +408,9 @@ export default {
   maxPlayers: 4,
   goal: 'Telusuri aplikasi nomor antrean kantor desa klik demi klik, temukan mengapa nomornya tidak tampil, tambahkan tombol untuk petugas, lalu selidiki kapan kode JavaScript dijalankan.',
   extraModes: [
-    { id: 'tiruan', icon: '🖥️', label: 'Halaman Tiruan', desc: 'Sunting HTML dan JavaScript, tekan Jalankan, lalu klik tombol di halaman; konsol dan pohon DOM menunjukkan apa yang terjadi', create: createSandbox },
-    { id: 'telusur', icon: '🔎', label: 'Penelusur Kejadian', desc: 'Setiap klik menyorot baris penangan yang dijalankan, lengkap dengan nilai terakhir dan dipanggil', create: createTrace },
-    { id: 'giliran', icon: '🧪', label: 'Penulis dan Penguji', desc: 'Satu tim menyusun penangan tombol baru, tim lain menyusun urutan klik untuk mengujinya', create: createTeams },
+    { id: 'tiruan', icon: '🖥️', label: 'Halaman Tiruan', desc: 'Sunting HTML dan JavaScript, tekan Jalankan, lalu klik tombol di halaman. Konsol dan pohon DOM menunjukkan apa yang terjadi.', create: createSandbox },
+    { id: 'telusur', icon: '🔎', label: 'Penelusur Kejadian', desc: 'Setiap klik menyorot baris penangan yang dijalankan, lengkap dengan nilai terakhir dan dipanggil.', create: createTrace },
+    { id: 'giliran', icon: '🧪', label: 'Penulis dan Penguji', desc: 'Satu tim menyusun penangan tombol baru, tim lain menyusun urutan klik untuk mengujinya.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act web-antrean tp51-main' }); root.append(wrap);
@@ -495,7 +495,7 @@ export function srcdoc(html, js) {
   if (at >= 0) { const before = doc.slice(0, at); mulai = before.split('\n').length + 1; doc = `${before}<script>\n${js}\n</script>${doc.slice(at + 4)}`; }
   return { doc, mulai, dimuat: !!utama, hilang };
 }
-const CONTOH = { 'lembar kerja': [HTML1, JS1], 'id diperbaiki': [HTML1, JS2], 'tombol Panggil': [HTML2, JS3], 'Dodi (true)': [HTML2, JS_DODI], '<script> di head': [HTML_HEAD, JS2], 'head + defer': [HTML_DEFER, JS2], 'Sari': [HTML1, JS_SARI] };
+const CONTOH = { 'contoh awal': [HTML1, JS1], 'id diperbaiki': [HTML1, JS2], 'tombol Panggil': [HTML2, JS3], 'Dodi (true)': [HTML2, JS_DODI], '<script> di head': [HTML_HEAD, JS2], 'head + defer': [HTML_DEFER, JS2], 'Sari': [HTML1, JS_SARI] };
 function createSandbox(root, ctx) {
   const wrap = el('div', { class: 'act web-antrean' });
   root.append(wrap);
@@ -525,7 +525,7 @@ function createSandbox(root, ctx) {
     el('div', { class: 'wa-tiga lebar' }, el('div', { class: 'wa-sunting' }, el('small', null, 'antrean.html'), taH, el('small', null, 'antrean.js'), taJ),
       el('div', { class: 'wa-kanan' }, host, kon), tree),
     el('p', { class: 'wa-ket' }, 'Kode berjalan di bingkai terkunci yang tidak bisa menyentuh aplikasi ini dan tidak menyimpan apa pun.'));
-  pakai(CONTOH['lembar kerja']);
+  pakai(CONTOH['contoh awal']);
   return () => window.removeEventListener('message', onMsg);
 }
 
@@ -533,7 +533,7 @@ function createSandbox(root, ctx) {
 function createTrace(root, ctx) {
   const wrap = el('div', { class: 'act web-antrean' });
   root.append(wrap);
-  const VERSI = { v1: ['lembar kerja (id salah)', HTML1, JS1], v2: ['id diperbaiki', HTML1, JS2], v3: ['dengan tombol Panggil', HTML2, JS3], dodi: ['Dodi (true)', HTML2, JS_DODI], head: ['<script> di head', HTML_HEAD, JS2] };
+  const VERSI = { v1: ['versi awal (id salah)', HTML1, JS1], v2: ['id diperbaiki', HTML1, JS2], v3: ['dengan tombol Panggil', HTML2, JS3], dodi: ['Dodi (true)', HTML2, JS_DODI], head: ['<script> di head', HTML_HEAD, JS2] };
   let v = 'v1'; let S = null; let k = null; let i = 0; let timer = null;
   const reset = () => { S = muat(VERSI[v][1], VERSI[v][2]); k = S.kejadian[0] || null; i = 0; play(); };
   const play = () => { clearInterval(timer); i = 0; draw(); if (!k) return; timer = setInterval(() => { if (i >= k.langkah.length) { clearInterval(timer); return; } i++; draw(); }, 550); };
@@ -592,7 +592,7 @@ function createTeams(root, ctx) {
         wrap.replaceChildren(scoreBar(pts, penulis), el('p', { class: 'prompt' }, `Tim ${penulis + 1}: susun penangan tombol baru (tim lain jangan melihat)`),
           el('div', { class: 'seg' }, Object.entries(TUGAS).map(([k2, x]) => onTap(el('button', { class: `seg-btn ${key === k2 ? 'on' : ''}`, type: 'button' }, x.nama), () => { key = k2; pilih = []; draw(); }))),
           el('div', { class: 'wa-susun' }, T.baris.map((opts, i) => (opts.length === 1 ? el('pre', { class: 'wa-tetap' }, opts[0]) : el('div', { class: 'seg wa-seg' }, opts.map((o, j) => onTap(el('button', { class: `seg-btn ${(pilih[i] || 0) === j ? 'on' : ''}`, type: 'button' }, o.trim()), () => { pilih[i] = j; draw(); })))))),
-          el('p', { class: 'wa-ket' }, key === 'baru' ? 'Di layar ini petugas selalu menjawab "ya" pada confirm.' : 'Variabel terakhir, dipanggil, layarNomor, dan layarPanggil dari kode lembar kerja sudah ada.'),
+          el('p', { class: 'wa-ket' }, key === 'baru' ? 'Di layar ini petugas selalu menjawab "ya" pada confirm.' : 'Variabel terakhir, dipanggil, layarNomor, dan layarPanggil dari kode contoh sudah ada.'),
           button('Selesai ➜ tim lain menguji', () => uji(penulis, key, [...pilih]), 'primary'));
       };
       draw();

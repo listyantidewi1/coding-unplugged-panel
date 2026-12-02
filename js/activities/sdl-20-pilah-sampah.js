@@ -93,35 +93,37 @@ const PLAN = [
   ...[3, 6, 9].map((no) => {
     const row = A.rows[no - 1];
     const fake = ['tidak, tidak → ABU-ABU', 'tidak, ya → KUNING', 'ya, – → HIJAU', 'tidak, – → ABU-ABU'].filter((t) => t !== traceLabel(row)).slice(0, 3);
-    return { prog: PROG_A, item: row.item, prompt: `Soal 1. Tabel jejak sampah nomor ${no}: Organik? Plastik? Keranjang?`, opts: tallyOpts(traceLabel(row), fake) };
+    return { prog: PROG_A, item: row.item, prompt: `Soal 1. Robot memeriksa sampah nomor ${no} dengan program di samping. Apa jawaban robot untuk "organik?" lalu "plastik?", dan ke keranjang mana sampah itu masuk? Tanda – berarti pertanyaan itu tidak ditanyakan. Ketuk jawabanmu.`, opts: tallyOpts(traceLabel(row), fake) };
   }),
-  { prog: PROG_A, prompt: 'Isi keranjang setelah 12 sampah lewat?', opts: tallyOpts(tally(A), ['HIJAU 4, KUNING 4, ABU-ABU 4', 'HIJAU 4, KUNING 3, ABU-ABU 2', 'HIJAU 5, KUNING 3, ABU-ABU 4']) },
-  { prog: PROG_A, prompt: 'Berapa kali pemeriksaan "Organik?" dijalankan?', nums: [4, 8, 12, 20], ans: A.checks[0] },
-  { prog: PROG_A, prompt: 'Berapa kali pemeriksaan "Plastik?" dijalankan?', nums: [3, 8, 12, 20], ans: A.checks[1] },
-  { prog: PROG_A, prompt: 'Mengapa jumlah pemeriksaan "Plastik?" lebih sedikit?',
+  { prog: PROG_A, all: true, prompt: 'Ke-12 sampah di gambar lewat satu per satu di ban berjalan. Setelah semuanya dipilah dengan program ini, berapa isi setiap keranjang? Ketuk jawabanmu.', opts: tallyOpts(tally(A), ['HIJAU 4, KUNING 4, ABU-ABU 4', 'HIJAU 4, KUNING 3, ABU-ABU 2', 'HIJAU 5, KUNING 3, ABU-ABU 4']) },
+  { prog: PROG_A, all: true, prompt: 'Untuk ke-12 sampah ini, berapa kali robot menanyakan "organik?"? Ketuk jawabanmu.', nums: [4, 8, 12, 20], ans: A.checks[0] },
+  { prog: PROG_A, all: true, prompt: 'Untuk ke-12 sampah ini, berapa kali robot menanyakan "plastik?"? Ketuk jawabanmu.', nums: [3, 8, 12, 20], ans: A.checks[1] },
+  { prog: PROG_A, prompt: 'Robot lebih jarang menanyakan "plastik?" daripada "organik?". Mengapa begitu? Ketuk jawabanmu.',
     opts: tallyOpts('"Plastik?" ada di JIKA TIDAK, jadi hanya diperiksa untuk sampah yang bukan organik', ['robot lupa memeriksa sebagian sampah', 'sampah plastik hanya 3 buah']) },
-  { prog: PROG_DIKA, item: ITEMS[1], prompt: 'Soal 2. Program Dika: botol plastik masuk keranjang apa?', opts: tallyOpts(DIKA.rows[1].bin, ['KUNING', 'HIJAU']) },
-  { prog: PROG_DIKA, prompt: 'Isi keranjang program Dika untuk 12 sampah?', opts: tallyOpts(tally(DIKA), ['HIJAU 4, KUNING 3, ABU-ABU 5', 'HIJAU 0, KUNING 3, ABU-ABU 9', 'HIJAU 4, KUNING 8, ABU-ABU 0']) },
-  { prog: PROG_DIKA, prompt: 'Mengapa keranjang KUNING tidak pernah terisi?',
+  { prog: PROG_DIKA, item: ITEMS[1], prompt: 'Soal 2. Dika menulis program yang berbeda, lihat di samping. Dengan program Dika, botol plastik masuk ke keranjang apa? Ketuk jawabanmu.', opts: tallyOpts(DIKA.rows[1].bin, ['KUNING', 'HIJAU']) },
+  { prog: PROG_DIKA, all: true, prompt: 'Jika ke-12 sampah ini dipilah dengan program Dika, berapa isi setiap keranjang? Ketuk jawabanmu.', opts: tallyOpts(tally(DIKA), ['HIJAU 4, KUNING 3, ABU-ABU 5', 'HIJAU 0, KUNING 3, ABU-ABU 9', 'HIJAU 4, KUNING 8, ABU-ABU 0']) },
+  { prog: PROG_DIKA, prompt: 'Dengan program Dika, keranjang KUNING untuk plastik tidak pernah terisi. Mengapa? Ketuk jawabanmu.',
     opts: tallyOpts('plastik juga anorganik, jadi sudah masuk ABU-ABU pada pemeriksaan pertama', ['tidak ada sampah plastik di ban berjalan', 'keranjang KUNING terlalu jauh']) },
-  { prompt: 'Soal 3. Program mana yang tetap memakai "anorganik" dan hasilnya sama dengan Program A?',
+  { prompt: 'Soal 3. Program A memeriksa organik dulu, lalu plastik. Program mana yang tetap memakai pemeriksaan "anorganik" tetapi hasil pemilahannya sama dengan Program A? Ketuk program yang benar.',
     progs: [PROG_FIX, PROG_DIKA,
       { rules: [{ cond: 'anorganik', bin: 'KUNING' }, { cond: 'plastik', bin: 'ABU-ABU' }], last: 'HIJAU' },
       { rules: [{ cond: 'plastik', bin: 'KUNING' }, { cond: 'anorganik', bin: 'HIJAU' }], last: 'ABU-ABU' }] },
-  { prog: PROG_KERTAS, prompt: 'Soal 4. Dengan keranjang BIRU untuk kertas, isi keranjangnya?',
+  { prog: PROG_KERTAS, all: true, prompt: 'Soal 4. Sekarang ada keranjang BIRU untuk kertas, dan programnya ditambah satu pemeriksaan. Setelah ke-12 sampah dipilah, berapa isi setiap keranjang? Ketuk jawabanmu.',
     opts: tallyOpts(tally(sortAll(PROG_KERTAS)), ['HIJAU 4, KUNING 3, BIRU 3, ABU-ABU 5', 'HIJAU 4, KUNING 3, BIRU 5, ABU-ABU 0', 'HIJAU 4, KUNING 0, BIRU 3, ABU-ABU 5']) },
-  { prog: PROG_KERTAS, prompt: 'Sampah nomor berapa saja yang masuk keranjang BIRU?',
+  { prog: PROG_KERTAS, all: true, prompt: 'Dengan program ini, sampah nomor berapa saja yang masuk keranjang BIRU? Ketuk jawabanmu.',
     opts: tallyOpts(sortAll(PROG_KERTAS).bins.BIRU.map((i) => i.no).join(', '), ['3, 8', '2, 6, 10', '4, 7']) },
-  { prog: PROG_A, prompt: 'Tantangan. Setengah sampah bulan depan adalah plastik. Periksa apa lebih dulu supaya pemeriksaannya lebih sedikit?',
+  { prog: PROG_A, prompt: 'Tantangan. Bulan depan, setengah dari semua sampah adalah plastik. Pertanyaan apa yang sebaiknya ditanyakan robot paling dulu supaya jumlah pemeriksaannya paling sedikit? Ketuk jawabanmu.',
     opts: tallyOpts('plastik', ['organik', 'anorganik', 'logam']) },
 ];
 
 function round(wrap, ctx, p, next) {
-  const subject = p.progs ? null : el('div', { class: 'pls-soal' }, progNode(p.prog), p.item ? itemCard(p.item) : null);
+  // Questions about all 12 items show the whole belt, so nothing depends on the book.
+  const belt = p.all ? el('div', { class: 'pls-deret', 'aria-label': '12 sampah di ban berjalan' }, ITEMS.map(itemCard)) : null;
+  const subject = p.progs ? null : el('div', { class: 'pls-soal' }, progNode(p.prog), p.item ? itemCard(p.item) : null, belt);
   let options, columns;
   if (p.nums) { options = p.nums.map((v) => ({ label: String(v), correct: v === p.ans })); columns = 4; }
   else if (p.progs) { options = ctx.rand.shuffle(p.progs.map((pr, i) => ({ icon: progNode(pr), correct: i === 0 }))); columns = 2; }
-  else { options = ctx.rand.shuffle(p.opts); columns = p.opts.some((o) => o.label.length > 30) ? 1 : 2; }
+  else { options = ctx.rand.shuffle(p.opts); columns = p.opts.some((o) => o.label.length > 40) ? 1 : 2; }
   choice(wrap, { prompt: p.prompt, subject, ctx, onRight: () => setTimeout(next, 600), columns, options });
 }
 
@@ -137,8 +139,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menjalankan program JIKA … MAKA … JIKA TIDAK di dalam perulangan dengan tabel jejak, menemukan urutan syarat yang salah, memperbaikinya, dan menambah cabang baru.',
   extraModes: [
-    { id: 'pemilah', icon: '🤖', label: 'Pemilah Robot', desc: 'Susun aturan pemilah, jalankan ban berjalan, dan lihat tabel jejaknya', create: createSorter },
-    { id: 'uji', icon: '🧪', label: 'Uji Pengecoh', desc: 'Satu tim menyusun program, tim lain mengujinya dengan sampah pengecoh', create: createTest },
+    { id: 'pemilah', icon: '🤖', label: 'Pemilah Robot', desc: 'Susun sendiri aturan robot pemilah, jalankan ban berjalan, lalu lihat ke keranjang mana setiap sampah masuk dan berapa kali robot memeriksa.', create: createSorter },
+    { id: 'uji', icon: '🧪', label: 'Uji Pengecoh', desc: 'Satu tim menyusun program pemilah untuk 4 keranjang. Tim lain mencoba mengecohnya dengan sampah yang sulit dipilah.', create: createTest },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act pilah-sampah' });
@@ -278,7 +280,7 @@ function createSorter(root, ctx) {
     },
   });
   wrap.append(
-    el('p', { class: 'prompt' }, 'Ketuk syarat dan keranjang untuk mengubahnya, lalu jalankan ban berjalan.'),
+    el('p', { class: 'prompt' }, 'Ketuk nama pemeriksaan atau warna keranjang di program untuk mengubahnya. Tekan + JIKA untuk menambah pemeriksaan. Lalu tekan Jalankan untuk melihat ke-12 sampah dipilah.'),
     el('div', { class: 'row' }, el('span', { class: 'label' }, 'Contoh'),
       button('Program A', () => board.set(PROG_A), 'small'), button('Program Dika', () => board.set(PROG_DIKA), 'small'),
       button('+ JIKA', () => board.add(), 'small')),
@@ -298,7 +300,7 @@ function createTest(root, ctx) {
     stop?.();
     const a = turn % 2, b = 1 - a;
     const board = ruleEditor(ctx, PROG_A);
-    const head = el('p', { class: 'prompt' }, `Tim ${a + 1}: susun program untuk aturan 4 keranjang. Tim ${b + 1} akan mengujinya.`);
+    const head = el('p', { class: 'prompt' }, `Tim ${a + 1}: susun program yang memilah sampah ke 4 keranjang sesuai aturan. Tim ${b + 1} akan mengujinya dengan sampah pengecoh.`);
     const info = el('p', { class: 'pls-info' });
     const ready = button('Program siap ✓', () => {
       board.lock(true); ready.remove(); addBtn.remove();

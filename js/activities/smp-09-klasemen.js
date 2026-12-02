@@ -62,10 +62,10 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menyusun tabel klasemen, mengurutkan dengan aturan bertingkat, menjalankan pengurutan gelembung dan menghitung perbandingan, serta memakai pengurutan stabil berulang dengan urutan kolom yang benar.',
   extraModes: [
-    { id: 'penghitung', icon: '🧮', label: 'Penghitung Klasemen', desc: 'Isi baris tim dari hasil pertandingan; tombol Turnamen baru membuat hasil acak', create: createCounter },
-    { id: 'gelembung', icon: '🫧', label: 'Kartu Gelembung', desc: 'Putuskan tukar atau biarkan untuk setiap dua kartu yang menyala', create: createBubble },
-    { id: 'kolom', icon: '↕️', label: 'Urutkan menurut Kolom', desc: 'Ketuk judul kolom untuk mengurutkan secara stabil; coba GM → SG → Poin dan sebaliknya', create: createColumns },
-    { id: 'tim', icon: '🤝', label: 'Gelembung Bergiliran', desc: 'Tim bergantian memutuskan satu perbandingan; keputusan salah mengurangi skor', create: createTeams },
+    { id: 'penghitung', icon: '🧮', label: 'Penghitung Klasemen', desc: 'Isi baris tim dari hasil pertandingan. Tombol Turnamen baru membuat hasil acak.', create: createCounter },
+    { id: 'gelembung', icon: '🫧', label: 'Kartu Gelembung', desc: 'Untuk setiap dua kartu yang menyala, putuskan apakah keduanya ditukar atau dibiarkan.', create: createBubble },
+    { id: 'kolom', icon: '↕️', label: 'Urutkan menurut Kolom', desc: 'Ketuk judul kolom untuk mengurutkan secara stabil. Coba GM → SG → Poin dan sebaliknya.', create: createColumns },
+    { id: 'tim', icon: '🤝', label: 'Gelembung Bergiliran', desc: 'Tim bergantian memutuskan satu perbandingan. Keputusan salah mengurangi skor.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act klasemen' });
@@ -124,7 +124,7 @@ function rowRound(wrap, ctx, { team, matches, done }) {
   const pad = el('div', { class: 'keys keypad' }, [...'1234567890'].map((d) => onTap(el('button', { class: 'key', type: 'button' }, d), () => type(d))),
     onTap(el('button', { class: 'key', type: 'button', 'aria-label': 'minus' }, '±'), () => type('−')),
     onTap(el('button', { class: 'key wide', type: 'button', 'aria-label': 'hapus' }, '⌫'), () => { vals[focus] = undefined; draw(); }));
-  wrap.append(el('p', { class: 'prompt' }, `Lengkapi baris ${team} dari hasil pertandingan.`), matchList(matches, team), row,
+  wrap.append(el('p', { class: 'prompt' }, `Ini hasil semua pertandingan futsal antarkelas. Menang 3 poin, seri 1 poin, kalah 0. Lengkapi baris ${team} di tabel klasemen: main, menang, seri, kalah, gol, dan poin. Lalu tekan Periksa.`), matchList(matches, team), row,
     el('div', { class: 'kode-baris' }, pad, button('Periksa', () => {
       if (finished) return;
       const wrong = COLS.map(([k]) => k).filter((k) => vals[k] !== want[k]);
@@ -157,7 +157,7 @@ function rankRound(wrap, ctx, { table, done }) {
     done();
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Susun klasemen: ketuk tim dari peringkat 1 sampai 6.'), stage, msg);
+  wrap.append(el('p', { class: 'prompt' }, 'Susun klasemen. Urutkan menurut poin. Jika poinnya sama, lihat selisih gol (SG), lalu gol memasukkan (GM). Ketuk tim dari peringkat 1 sampai 6.'), stage, msg);
 }
 
 const card = (table, x, cls = '') => el('div', { class: `kls-kartu t${TEAMS.indexOf(x)} ${cls}` }, el('b', null, x), el('small', null, `${table[x].P} poin`), el('small', null, `SG ${sg(table[x].SG)}`), el('small', null, `GM ${table[x].GM}`));
@@ -199,7 +199,7 @@ function bubbleRound(wrap, ctx, { table, start, done, decide }) {
     draw();
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Pengurutan gelembung: mulai dari urutan abjad.'), info, stage, msg);
+  wrap.append(el('p', { class: 'prompt' }, 'Pengurutan gelembung: kartu tim mula-mula urut abjad. Bandingkan dua kartu yang menyala. Tekan Tukar jika kartu kiri seharusnya di bawah kartu kanan, atau Biarkan jika tidak.'), info, stage, msg);
 }
 
 // Sort by columns (stable) until the table matches the ranking.
@@ -230,7 +230,7 @@ function columnRound(wrap, ctx, { table, done, free }) {
     } else if (!ok && hist.length >= 3 && !free) { msg.className = 'reveal bad'; msg.textContent = `${order.join(', ')}: belum sama dengan klasemen. Pengurutan terakhir paling menentukan. Mulai ulang.`; ctx.mistake(); }
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Urutkan tabel tiga kali sampai sama dengan klasemen.'), stage, msg);
+  wrap.append(el('p', { class: 'prompt' }, 'Urutkan tabel tiga kali dengan mengetuk judul kolom yang bertanda ↓, sampai urutannya sama dengan klasemen. Pikirkan kolom mana yang harus diurutkan lebih dulu.'), stage, msg);
 }
 
 function createCounter(root, ctx) {
@@ -240,7 +240,7 @@ function createCounter(root, ctx) {
   let matches = MATCHES;
   let team = '7B';
   function go() {
-    wrap.replaceChildren(el('div', { class: 'kode-baris' }, ...TEAMS.map((x) => button(x, () => { team = x; go(); }, x === team ? 'primary small' : 'small')), button('Turnamen baru', () => { matches = randomTournament(rand); go(); }, 'small'), button('Turnamen lembar kerja', () => { matches = MATCHES; go(); }, 'small')));
+    wrap.replaceChildren(el('div', { class: 'kode-baris' }, ...TEAMS.map((x) => button(x, () => { team = x; go(); }, x === team ? 'primary small' : 'small')), button('Turnamen baru', () => { matches = randomTournament(rand); go(); }, 'small'), button('Turnamen contoh', () => { matches = MATCHES; go(); }, 'small')));
     rowRound(wrap, ctx, { team, matches, done() { ctx.sound.win(); } });
   }
   go();
@@ -253,7 +253,7 @@ function createBubble(root, ctx) {
   function go(random) {
     const matches = random ? randomTournament(rand) : MATCHES;
     const table = standings(matches);
-    wrap.replaceChildren(el('div', { class: 'kode-baris' }, button('Turnamen lembar kerja', () => go(false), 'small'), button('Turnamen acak', () => go(true), 'small')));
+    wrap.replaceChildren(el('div', { class: 'kode-baris' }, button('Turnamen contoh', () => go(false), 'small'), button('Turnamen acak', () => go(true), 'small')));
     bubbleRound(wrap, ctx, { table, start: TEAMS, done() { ctx.sound.win(); } });
   }
   go(false);

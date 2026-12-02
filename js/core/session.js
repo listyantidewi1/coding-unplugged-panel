@@ -11,6 +11,36 @@ import { sound } from './sound.js';
 export const PLAYER_COLORS = ['#2563eb', '#ea580c', '#16a34a', '#9333ea'];
 const MEDALS = ['🥇', '🥈', '🥉', '🏅'];
 
+// Long instructions get a smaller type size so the board below them still fits
+// in the pane. Prompts are re-checked whenever an activity rewrites them.
+function fitPrompts(body) {
+  const mark = () => body.querySelectorAll('.prompt').forEach((p) => {
+    const n = p.textContent.length;
+    p.classList.toggle('panjang', n > 70 && n <= 150);
+    p.classList.toggle('sangat-panjang', n > 150);
+  });
+  // If the round still needs scrolling, shrink prompts (and gaps) a step or two.
+  const fit = () => {
+    mark();
+    const act = body.firstElementChild;
+    body.classList.remove('rapat', 'rapat-2');
+    if (!act || !act.querySelector('.prompt')) return;
+    for (const c of ['rapat', 'rapat-2']) {
+      if (act.scrollHeight <= act.clientHeight + 4) break;
+      body.classList.add(c);
+    }
+  };
+  fit();
+  let queued = false;
+  const obs = new MutationObserver(() => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; fit(); });
+  });
+  obs.observe(body, { childList: true, subtree: true, characterData: true });
+  return () => obs.disconnect();
+}
+
 export function runSession(root, activity, { mode, players, extra, first = 0, seed, onExit, onReplay }) {
   const paneCount = mode === 'race' ? players : 1;
   const teams = mode === 'turns' ? players : 0;
@@ -113,13 +143,14 @@ export function runSession(root, activity, { mode, players, extra, first = 0, se
     }
 
     const handle = (extra ? extra.create : activity.create)(body, ctx);
+    const stopFit = fitPrompts(body);
 
     return {
       state,
       tick() {
         if (!state.doneAt && !extra) timeEl.textContent = formatTime(performance.now() - startedAt);
       },
-      destroy() { handle?.destroy?.(); },
+      destroy() { stopFit(); handle?.destroy?.(); },
     };
   }
 

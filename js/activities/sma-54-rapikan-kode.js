@@ -560,10 +560,10 @@ export default {
   maxPlayers: 4,
   goal: 'Telusuri kode skor lomba Kak Bayu, catat perilakunya dengan uji karakterisasi, rapikan langkah demi langkah, temukan versi teman yang diam-diam mengubah perilaku, lalu perbaiki bugnya sebagai langkah terpisah.',
   extraModes: [
-    { id: 'dua', icon: '🪞', label: 'Dua Versi Berdampingan', desc: 'Kode Kak Bayu di samping versi rapi, Rudi, Rina, Dodi, atau setelah perbaikan. Jalankan uji T1–T7 pada keduanya', create: createDua },
-    { id: 'papan', icon: '🏆', label: 'Papan Skor', desc: 'Jalankan catatan jawaban satu per satu dan lihat skor setiap regu berubah', create: createPapan },
-    { id: 'pembeda', icon: '🔎', label: 'Pencari Pembeda', desc: 'Susun catatan sendiri atau jalankan pengacak, lalu bandingkan keluaran dua versi', create: createPembeda },
-    { id: 'giliran', icon: '🃏', label: 'Sama atau Beda?', desc: 'Tim bergantian mengambil kartu K1–K6. Jawaban Beda harus disertai catatan pembeda yang diperiksa layar', create: createTeams },
+    { id: 'dua', icon: '🪞', label: 'Dua Versi Berdampingan', desc: 'Kode Kak Bayu di samping versi rapi, Rudi, Rina, Dodi, atau setelah perbaikan. Jalankan uji T1–T7 pada keduanya.', create: createDua },
+    { id: 'papan', icon: '🏆', label: 'Papan Skor', desc: 'Jalankan catatan jawaban satu per satu dan lihat skor setiap regu berubah.', create: createPapan },
+    { id: 'pembeda', icon: '🔎', label: 'Pencari Pembeda', desc: 'Susun catatan sendiri atau jalankan pengacak, lalu bandingkan keluaran dua versi.', create: createPembeda },
+    { id: 'giliran', icon: '🃏', label: 'Sama atau Beda?', desc: 'Tim bergantian mengambil kartu K1–K6. Jawaban Beda harus disertai catatan pembeda yang diperiksa layar.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act rapikan-kode pk54-main' }); root.append(wrap);
@@ -650,7 +650,7 @@ function createPembeda(root, ctx) {
       el('div', { class: 'kode-baris' }, button(`▶ Jalankan pengacak (benih ${seed})`, runAcak, 'primary'), button('Benih lain', () => { seed++; runAcak(); })),
       acakHasil ? el('div', { class: 'rk-acak' }, acakHasil.map(([x, h]) => el('div', { class: h.beda ? 'beda' : 'sama' }, el('small', null, VERSI[x].nama), el('b', null, `${h.beda} beda`),
         h.contohBeda ? onTap(el('button', { class: 'rk-contoh', type: 'button' }, 'pakai contoh'), () => { a = 'bayu'; b = x; ed.set(h.contohBeda); draw(); }) : null))) : null,
-      acakHasil ? el('p', { class: 'rk-catatan' }, 'Angka di lembar kerja (0, 0, 478, 128) berasal dari pengacak Python dengan random.seed(1). Pengacak layar ini memakai bilangan acak lain, jadi hitungan Rina dan Dodi sedikit berbeda, tetapi versi rapi dan Rudi tetap 0.') : null));
+      acakHasil ? el('p', { class: 'rk-catatan' }, 'Angka contoh (0, 0, 478, 128) berasal dari pengacak Python dengan random.seed(1). Pengacak layar ini memakai bilangan acak lain, jadi hitungan Rina dan Dodi sedikit berbeda, tetapi versi rapi dan Rudi tetap 0.') : null));
   draw(); showOut();
 }
 

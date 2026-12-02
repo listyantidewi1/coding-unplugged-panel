@@ -74,10 +74,10 @@ export default {
   maxPlayers: 4,
   goal: 'Murid membongkar dan membuat teks mampat dengan penunjuk [mundur, panjang], menghitung penghematannya, dan membedakan kompresi tanpa kehilangan dan dengan kehilangan.',
   extraModes: [
-    { id: 'pemampat', icon: '🗜️', label: 'Pemampat', desc: 'Pilih kata yang berulang; penunjuk dan biaya muncul langsung', create: createCompressor },
-    { id: 'pembongkar', icon: '📦', label: 'Pembongkar', desc: 'Ketuk tempat setiap penunjuk mulai menyalin dan lihat kata-katanya disalin', create: createUnpacker },
-    { id: 'foto', icon: '🖼️', label: 'Kompresi Foto', desc: 'Geser kualitas foto batik dari 100% sampai 5% dan lihat ukuran berkasnya', create: createPhoto },
-    { id: 'tim', icon: '🤝', label: 'Berebut Hemat', desc: 'Tim bergiliran menambah satu penunjuk pada bait yang sama; huruf yang dihemat menjadi skor', create: createTeams },
+    { id: 'pemampat', icon: '🗜️', label: 'Pemampat', desc: 'Pilih kata-kata yang berulang. Penunjuk dan banyak huruf yang dihemat langsung muncul.', create: createCompressor },
+    { id: 'pembongkar', icon: '📦', label: 'Pembongkar', desc: 'Ketuk tempat setiap penunjuk mulai menyalin, lalu lihat kata-katanya disalin kembali.', create: createUnpacker },
+    { id: 'foto', icon: '🖼️', label: 'Kompresi Foto', desc: 'Geser kualitas foto batik dari 100% sampai 5%, lalu lihat ukuran berkas dan gambarnya berubah.', create: createPhoto },
+    { id: 'tim', icon: '🤝', label: 'Berebut Hemat', desc: 'Tim bergiliran menambah satu penunjuk pada bait lagu yang sama. Banyak huruf yang dihemat menjadi skor.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act lagu-mampat' });
@@ -91,7 +91,7 @@ export default {
       if (r === 0) unpackRound(wrap, ctx, { text: SOAL1, prompt: 'Bongkar pesan teman: ketuk kata tempat setiap penunjuk mulai menyalin.', done: next });
       else if (r === 1) compressRound(wrap, ctx, { lines: BAIT1, title: 'Kentongan Pagi, bait 1', done: next });
       else if (r === 2) ask('Bait 1 sebelum dimampatkan 118 huruf, sesudahnya 51. Berapa yang dihemat?', [['67 huruf, sekitar 57%', true], ['51 huruf, sekitar 43%'], ['67 huruf, sekitar 67%'], ['118 huruf, 100%']]);
-      else if (r === 3) unpackRound(wrap, ctx, { text: 'ha [1,5]', prompt: 'Penunjuk yang menyalin dirinya sendiri: bongkar "ha [1,5]".', done: next });
+      else if (r === 3) unpackRound(wrap, ctx, { text: 'ha [1,5]', prompt: 'Penunjuk [1,5] berarti: mundur 1 kata, lalu salin 5 kata. Penunjuk bisa menyalin kata yang baru saja ia tulis sendiri. Bongkar "ha [1,5]" dengan mengetuk kata tempat mulai menyalin.', done: next });
       else if (r === 4) ask('"la [1,7]" berisi berapa kata "la"?', [[7], [8, true], [2], [14]], 4);
       else if (r === 5) compressRound(wrap, ctx, { lines: ['dor dor dor dor dor dor dor dor dor dor'], title: 'Sepuluh kali dor', done: next });
       else if (r === 6) compressRound(wrap, ctx, { lines: BAIT2, prefix: BAIT1, title: 'Bait 2 (boleh menunjuk ke bait 1)', done: next });
@@ -321,7 +321,7 @@ function createUnpacker(root, ctx) {
     if (!order.length) order = rand.shuffle([...UNPACK]);
     const text = order.pop();
     wrap.replaceChildren(el('p', { class: 'small-note' }, `Pesan ke-${++n}`));
-    unpackRound(wrap, ctx, { text, prompt: `Bongkar: ${text}`, done() { ctx.sound.win(); wrap.append(button('Pesan berikutnya ➜', go, 'primary')); } });
+    unpackRound(wrap, ctx, { text, prompt: `Bongkar pesan ini. Untuk setiap penunjuk, hitung mundur lalu ketuk kata tempat mulai menyalin: ${text}`, done() { ctx.sound.win(); wrap.append(button('Pesan berikutnya ➜', go, 'primary')); } });
   }
   go();
 }
@@ -332,7 +332,7 @@ function createPhoto(root, ctx) {
   const photo = photoView(100);
   const range = el('input', { type: 'range', min: 5, max: 100, value: 100, class: 'geser foto-geser', 'aria-label': 'kualitas' });
   range.addEventListener('input', () => photo.set(Number(range.value)));
-  wrap.append(el('p', { class: 'prompt' }, 'Kompresi dengan kehilangan: geser kualitas foto batik.'), photo.node, range,
+  wrap.append(el('p', { class: 'prompt' }, 'Kompresi dengan kehilangan membuang sebagian detail supaya berkas kecil. Geser kualitas foto batik dan lihat ukuran serta gambarnya berubah.'), photo.node, range,
     el('div', { class: 'kode-baris' }, ...[100, 30, 5].map((q) => button(`${q}%`, () => { range.value = q; photo.set(q); }, 'small'))),
     el('p', { class: 'small-note' }, 'Detail yang dibuang tidak bisa dikembalikan. Teks dan angka tidak boleh dimampatkan dengan cara ini.'));
 }

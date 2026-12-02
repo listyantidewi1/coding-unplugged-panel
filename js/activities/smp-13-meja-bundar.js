@@ -182,9 +182,9 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menjalankan simulasi giliran, mengenali kebuntuan sebagai lingkaran saling menunggu, dan menjelaskan mengapa aturan urutan sumber daya mencegahnya.',
   extraModes: [
-    { id: 'simulasi', icon: '▶️', label: 'Simulasi Meja', desc: 'Pilih aturan A, B, atau C dan giliran mulai setiap orang, lalu jalankan giliran demi giliran', create: createSim },
-    { id: 'semua', icon: '🔁', label: 'Coba Semua Urutan', desc: 'Jalankan semua kombinasi giliran mulai dan urutan prioritas; berapa persen yang buntu?', create: createAll },
-    { id: 'empat', icon: '👥', label: 'Empat Pemain', desc: 'Empat murid di empat sisi panel, masing-masing mengendalikan satu tokoh; usahakan semua bisa makan', create: createFour },
+    { id: 'simulasi', icon: '▶️', label: 'Simulasi Meja', desc: 'Pilih aturan A, B, atau C dan giliran mulai setiap orang, lalu jalankan giliran demi giliran.', create: createSim },
+    { id: 'semua', icon: '🔁', label: 'Coba Semua Urutan', desc: 'Jalankan semua kombinasi giliran mulai dan urutan prioritas. Berapa persen yang buntu?', create: createAll },
+    { id: 'empat', icon: '👥', label: 'Empat Pemain', desc: 'Empat murid di empat sisi panel, masing-masing mengendalikan satu tokoh. Usahakan semua bisa makan.', create: createFour },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act mejabundar' });
@@ -195,11 +195,11 @@ export default {
       let solved = false;
       const next = () => { if (!solved) { solved = true; if (ctx.solved()) setTimeout(render, 2400); } };
       const ask = (prompt, opts, columns = 1, subject = null) => choice(wrap, { prompt, subject, ctx, shuffle: true, onRight: next, columns, options: opts.map(([l, correct]) => ({ label: String(l), correct })) });
-      if (r === 0) fillRound(wrap, ctx, { rule: 'A', turns: 3, prompt: `Aturan A: "${RULES.A}". Semua mulai pada giliran 1.`, done: next });
+      if (r === 0) fillRound(wrap, ctx, { rule: 'A', turns: 3, prompt: `Empat sahabat makan di meja bundar, tetapi hanya ada 2 sendok dan 2 garpu. Setiap orang butuh sendok dan garpu di sebelahnya untuk makan. Aturan A: "${RULES.A}". Semua mulai pada giliran 1. Tentukan apa yang dilakukan setiap orang di setiap giliran.`, done: next });
       else if (r === 1) { const st = run('A'); ask('Panah menunjuk ke orang yang memegang alat yang ditunggu. Bentuk apa yang terbentuk?', [['Lingkaran: Ani → Bayu → Citra → Dedi → Ani, semua menunggu selamanya', true], ['Garis lurus: Ani menunggu, yang lain makan'], ['Tidak ada panah, semua makan'], ['Dua pasangan yang saling menunggu']], 1, tableView(st)); }
       else if (r === 2) fillRound(wrap, ctx, { rule: 'A', starts: { Dedi: 2 }, given: 1, prompt: 'Aturan A, tetapi Dedi datang terlambat (mulai giliran 2). Lanjutkan sampai semua makan.', done: next });
       else if (r === 3) ask('Aturan yang sama bisa buntu (semua mulai bersamaan) atau lancar (Dedi terlambat). Apa pelajarannya tentang menguji program?', [['Kebuntuan hanya muncul pada urutan waktu tertentu, jadi program bisa lolos uji lalu buntu di lain waktu', true], ['Bila sekali lolos uji, program pasti benar'], ['Kebuntuan selalu terjadi pada percobaan pertama'], ['Program yang buntu cukup dijalankan ulang']]);
-      else if (r === 4) fillRound(wrap, ctx, { rule: 'B', prompt: `Aturan B: "${RULES.B}". Semua mulai pada giliran 1.`, done: next });
+      else if (r === 4) fillRound(wrap, ctx, { rule: 'B', prompt: `Sekarang pakai Aturan B: "${RULES.B}". Semua mulai pada giliran 1. Tentukan apa yang dilakukan setiap orang di setiap giliran.`, done: next });
       else if (r === 5) ask('Mengapa aturan B tidak pernah buntu? Orang yang memegang garpu pasti sudah memegang …', [['sendok, jadi ia segera makan dan mengembalikan alatnya; lingkaran menunggu tidak terbentuk', true], ['garpu lain, jadi ia bisa makan dengan dua garpu'], ['tidak ada apa-apa, jadi ia menunggu'], ['piring, jadi pelayan membantunya']]);
       else if (r === 6) ask('Aturan C (pelayan): 3 orang masing-masing memegang satu alat. Berapa alat yang masih di meja, dan paling banyak berapa orang bisa makan bersamaan?', [['1 alat tersisa, jadi seseorang bisa melengkapi alatnya; paling banyak 2 orang makan bersamaan', true], ['Tidak ada alat tersisa; 4 orang bisa makan bersamaan'], ['2 alat tersisa; 3 orang makan bersamaan'], ['1 alat tersisa; tetapi tetap buntu']]);
       else if (r === 7) ask('Komputer TU memakai printer dan menunggu pemindai. Komputer Perpustakaan memakai pemindai dan menunggu printer. Aturan apa yang mencegah kebuntuan ini?', [['Semua komputer meminta printer dulu, baru pemindai (urutan yang sama untuk semua)', true], ['Setiap komputer memakai alat yang paling dekat dulu'], ['Komputer yang menunggu cukup menunggu lebih lama'], ['Tambah satu komputer lagi']]);

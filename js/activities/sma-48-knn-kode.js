@@ -302,9 +302,9 @@ export default {
   maxPlayers: 4,
   goal: 'Tebak kematangan mangga dari data Pak Darman dengan k-tetangga terdekat, telusuri kodenya, lalu selidiki mengapa skala dan nilai k mengubah tebakan.',
   extraModes: [
-    { id: 'bidang', icon: '📈', label: 'Bidang Data', desc: 'Taruh mangga baru, pilih k, dan nyalakan skala atau kesalahan Rudi untuk melihat tetangga terdekat berubah', create: createField },
-    { id: 'telusur', icon: '🔎', label: 'Penelusur Kode', desc: 'Jalankan tetangga dan tebak baris demi baris, lengkap dengan isi urut dan suara', create: createTrace },
-    { id: 'giliran', icon: '🎯', label: 'Tim Memilih k', desc: 'Satu tim memilih mangga baru dan k, tim lain menebak hasilnya sebelum layar menghitung', create: createTeams },
+    { id: 'bidang', icon: '📈', label: 'Bidang Data', desc: 'Taruh mangga baru, pilih k, dan nyalakan skala atau kesalahan Rudi untuk melihat tetangga terdekat berubah.', create: createField },
+    { id: 'telusur', icon: '🔎', label: 'Penelusur Kode', desc: 'Jalankan tetangga dan tebak baris demi baris, lengkap dengan isi urut dan suara.', create: createTrace },
+    { id: 'giliran', icon: '🎯', label: 'Tim Memilih k', desc: 'Satu tim memilih mangga baru dan k, tim lain menebak hasilnya sebelum layar menghitung.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act knn-kode sn48-main' });

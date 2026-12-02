@@ -166,7 +166,7 @@ function blanksRound(wrap, ctx, { done }) {
         el('div', { class: 'seg' }, opts.map((o) => onTap(el('button', { class: `seg-btn ${pick[i] === o ? 'on' : ''}`, type: 'button', 'data-i': i, 'data-o': o }, o), () => { if (!finished) { pick[i] = o; draw(); } })))))));
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Bu Wati ingin tampilan "20000 × 2". Lengkapi pseudocode.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
+  wrap.append(el('p', { class: 'prompt' }, 'Bu Wati ingin kembalian ditampilkan ringkas, misalnya "20000 × 2", bukan "20000" dua kali. Lengkapi titik-titik di pseudocode supaya program menghitung banyak setiap pecahan.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
     if (finished) return;
     const bad = BLANKS.map(([, , w], i) => (pick[i] !== w ? i : -1)).filter((i) => i >= 0);
     if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `${bad.length} isian belum tepat.`; ctx.mistake(); return; }
@@ -189,9 +189,9 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menjalankan pseudocode dengan tabel jejak, menemukan bug dengan data uji yang tepat, menangani uang kurang, menghitung banyak lembar, dan melihat kapan algoritma rakus gagal.',
   extraModes: [
-    { id: 'penjejak', icon: '👣', label: 'Penjejak Pseudocode', desc: 'Masukkan harga dan bayar, lalu jalankan baris demi baris; ganti program dengan versi teman yang berbug', create: createTracer },
-    { id: 'khayalan', icon: '🪙', label: 'Negeri Khayalan', desc: 'Atur nilai koin sendiri dan bandingkan cara rakus dengan jawaban terbaik', create: createCoins },
-    { id: 'tim', icon: '🎯', label: 'Tebak Keluaran', desc: 'Tim A memilih harga dan bayar, tim B menebak keluarannya; lalu bertukar', create: createTeams },
+    { id: 'penjejak', icon: '👣', label: 'Penjejak Pseudocode', desc: 'Masukkan harga dan bayar, lalu jalankan baris demi baris. Ganti program dengan versi teman yang berbug.', create: createTracer },
+    { id: 'khayalan', icon: '🪙', label: 'Negeri Khayalan', desc: 'Atur nilai koin sendiri, lalu bandingkan hasil cara rakus dengan jawaban terbaik.', create: createCoins },
+    { id: 'tim', icon: '🎯', label: 'Tebak Keluaran', desc: 'Tim A memilih harga dan uang yang dibayar. Tim B menebak keluaran program kembalian. Lalu peran ditukar.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kembalian' });
@@ -275,7 +275,7 @@ function createCoins(root, ctx) {
     const o = optimal(k, c);
     const fails = [];
     for (let v = 1; v <= 60 && fails.length < 12; v++) { const gv = greedy(v, c); const ov = optimal(v, c); if (ov && (sum(gv) !== v || gv.length > ov.length)) fails.push(v); }
-    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Negeri khayalan: atur nilai koin dan kembaliannya.'),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Di negeri khayalan, kamu bebas menentukan nilai koin. Atur nilai koin dan kembaliannya, lalu bandingkan hasil cara rakus dengan jawaban terbaik.'),
       el('div', { class: 'kb-koin-atur' }, ...coins.map((v, i) => el('div', { class: 'kb-koin-satu' }, button('−', () => { coins[i] = Math.max(1, v - 1); draw(); }, 'small'), el('span', { class: 'kb-uang koin' }, String(v)), button('+', () => { coins[i] = Math.min(25, v + 1); draw(); }, 'small'))),
         el('div', { class: 'kb-koin-satu' }, el('b', null, 'Kembalian'), button('−', () => { k = Math.max(1, k - 1); draw(); }, 'small'), el('b', { class: 'kb-k' }, String(k)), button('+', () => { k = Math.min(60, k + 1); draw(); }, 'small'))),
       el('div', { class: 'salam-dua' },

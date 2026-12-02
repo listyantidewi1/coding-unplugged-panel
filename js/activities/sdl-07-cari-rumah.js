@@ -69,7 +69,7 @@ function street(wrap, ctx, { numbers, target, sorted, name, next }) {
     finish(`Benar, nomor ${target} tidak ada. Yakin setelah ${knocks} ketukan.`);
   }, 'small');
   wrap.append(
-    el('p', { class: 'prompt' }, `${name}: cari rumah nomor ${target}. Ketuk sesedikit mungkin!`),
+    el('p', { class: 'prompt' }, `${name}: cari rumah nomor ${target}. Papan nomor rumah tertutup. Ketuk sebuah rumah untuk membuka papan nomornya. Usahakan ketukanmu sesedikit mungkin! Jika yakin nomornya tidak ada, tekan Nomor ini tidak ada.`),
     el('div', { class: `street ${n > 15 ? 'long' : ''}`, style: { '--n': Math.min(n, n > 31 ? 21 : n > 15 ? 16 : n) } }, houses),
     el('div', { class: 'row' }, counter, none, sorted ? el('small', { class: 'small-note' }, 'Nomor rumah urut dari kecil ke besar') : el('small', { class: 'small-note' }, 'Nomor rumah acak')),
     msg);
@@ -98,7 +98,7 @@ export default {
   rounds: 7,
   maxPlayers: 4,
   goal: 'Murid mencari rumah satu per satu pada nomor acak, lalu mulai dari tengah pada nomor yang urut, dan menemukan pola banyaknya ketukan.',
-  extraModes: [{ id: 'jalan', icon: '🛣️', label: 'Pilih Jalan', desc: 'Pilih 7, 15, 31, atau 63 rumah, acak atau urut, lalu cari nomor yang ditentukan layar', create: createStreet }],
+  extraModes: [{ id: 'jalan', icon: '🛣️', label: 'Pilih Jalan', desc: 'Pilih jalan dengan 7, 15, 31, atau 63 rumah, bernomor acak atau urut, lalu cari nomor rumah yang ditentukan layar.', create: createStreet }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act rumah' });
     root.append(wrap);
@@ -108,10 +108,10 @@ export default {
       const next = () => { if (ctx.solved()) setTimeout(render, 2400); };
       if (r === 0) street(wrap, ctx, { numbers: LAMA, target: 26, sorted: false, name: 'Jalan Kampung Lama', next });
       else if (r === 1) street(wrap, ctx, { numbers: BARU, target: 33, sorted: true, name: 'Jalan Perumahan Baru', next });
-      else if (r === 2) street(wrap, ctx, { numbers: BARU, target: 7, sorted: true, name: 'Perumahan Baru. Kalau nomornya tidak ada, tekan "tidak ada"', next });
+      else if (r === 2) street(wrap, ctx, { numbers: BARU, target: 7, sorted: true, name: 'Jalan Perumahan Baru', next });
       else if (r === 3) {
         choice(wrap, {
-          prompt: 'Mengapa cara "mulai dari tengah" tidak bisa dipakai di Kampung Lama?', ctx, onRight: next, columns: 1,
+          prompt: 'Di Perumahan Baru, kita bisa mulai dari rumah di tengah lalu membuang separuh jalan. Mengapa cara "mulai dari tengah" tidak bisa dipakai di Kampung Lama? Ketuk jawabanmu.', ctx, onRight: next, columns: 1,
           options: ctx.rand.shuffle([
             { label: 'Nomornya acak, jadi satu nomor tidak memberi tahu harus ke kiri atau ke kanan', correct: true },
             { label: 'Rumahnya terlalu banyak' },
@@ -120,7 +120,7 @@ export default {
         });
       } else if (r === 4) {
         choice(wrap, {
-          prompt: '1 rumah: 1 ketukan · 3: 2 · 7: 3 · 15: 4. Dengan cara "mulai dari tengah", 31 rumah paling banyak berapa ketukan?', ctx, onRight: next, columns: 4,
+          prompt: 'Dengan cara "mulai dari tengah", jalan dengan 1 rumah butuh paling banyak 1 ketukan, 3 rumah butuh 2, 7 rumah butuh 3, dan 15 rumah butuh 4. Kalau ada 31 rumah, paling banyak berapa ketukan? Ketuk jawabanmu.', ctx, onRight: next, columns: 4,
           options: [5, 8, 16, 31].map((x) => ({ label: String(x), correct: x === maxKnocks(31) })),
         });
       } else {

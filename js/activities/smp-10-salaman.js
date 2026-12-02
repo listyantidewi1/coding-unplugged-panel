@@ -43,10 +43,10 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menemukan rumus n(n − 1)/2, membandingkan pertumbuhannya dengan n, menjalankan dua algoritma pencari ulang tahun yang sama, dan menghitung banyak langkahnya.',
   extraModes: [
-    { id: 'simulasi', icon: '🔵', label: 'Simulasi Salaman', desc: 'Pilih n; garis salaman digambar satu per satu dan grafiknya terbentuk', create: createSim },
-    { id: 'penjejak', icon: '📜', label: 'Penjejak Pseudocode', desc: 'Jalankan Cara 1 dan Cara 2 berdampingan langkah demi langkah', create: createTracer },
-    { id: 'kalender', icon: '📅', label: 'Papan Kalender', desc: 'Isi acak 36 murid berkali-kali; berapa persen yang menemukan tanggal sama?', create: createCalendar },
-    { id: 'tim', icon: '🎯', label: 'Tebak Banyak Langkah', desc: 'Tim menebak banyak perbandingan Cara 1 untuk n tertentu; tebakan terdekat menang', create: createTeams },
+    { id: 'simulasi', icon: '🔵', label: 'Simulasi Salaman', desc: 'Pilih banyak orang n. Garis salaman digambar satu per satu dan grafiknya terbentuk.', create: createSim },
+    { id: 'penjejak', icon: '📜', label: 'Penjejak Pseudocode', desc: 'Jalankan Cara 1 dan Cara 2 berdampingan, langkah demi langkah, lalu bandingkan banyak langkahnya.', create: createTracer },
+    { id: 'kalender', icon: '📅', label: 'Papan Kalender', desc: 'Isi acak 36 murid berkali-kali. Berapa persen yang menemukan tanggal sama?', create: createCalendar },
+    { id: 'tim', icon: '🎯', label: 'Tebak Banyak Langkah', desc: 'Tim menebak banyak perbandingan Cara 1 untuk n tertentu. Tebakan terdekat menang.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act salaman' });
@@ -58,12 +58,12 @@ export default {
       const next = () => { if (!solved) { solved = true; if (ctx.solved()) setTimeout(render, 2400); } };
       const ask = (prompt, opts, columns = 1, subject = null) => choice(wrap, { prompt, subject, ctx, shuffle: true, onRight: next, columns, options: opts.map(([label, correct]) => ({ label: String(label), correct })) });
       if (r === 0) shakeRound(wrap, ctx, { n: ctx.rand.int(4, 6), done: next });
-      else if (r === 1) fillNumbers(wrap, ctx, { prompt: 'Berapa salaman untuk n orang?', heads: [3, 4, 5, 6, 10, 36].map(String), want: [3, 4, 5, 6, 10, 36].map(pairs), label: 'Salaman', done: next });
+      else if (r === 1) fillNumbers(wrap, ctx, { prompt: 'Jika n orang saling bersalaman dan setiap pasangan cukup sekali, berapa salamannya? Ketuk kotak dan ketik jawabannya untuk setiap n, lalu tekan Periksa.', heads: [3, 4, 5, 6, 10, 36].map(String), want: [3, 4, 5, 6, 10, 36].map(pairs), label: 'Salaman', done: next });
       else if (r === 2) ask('Setiap orang bersalaman dengan n − 1 orang, dan setiap salaman terhitung dua kali. Jadi banyak salaman = …', [['n(n − 1)/2', true], ['n(n − 1)'], ['2n − 1'], ['n²']], 2);
       else if (r === 3) ask('Apa perbedaan bentuk kedua grafik?', [['"Hanya dengan kakak OSIS" garis lurus; "semua bersalaman" melengkung ke atas makin curam', true], ['Keduanya garis lurus'], ['"Semua bersalaman" garis lurus, yang lain melengkung'], ['Keduanya melengkung ke bawah']], 1, graph(10));
       else if (r === 4) pairRound(wrap, ctx, { data: DATA, done: next });
       else if (r === 5) calendarRound(wrap, ctx, { data: DATA, done: next });
-      else if (r === 6) fillNumbers(wrap, ctx, { prompt: 'Banyak langkah bila tidak ada tanggal yang sama.', heads: ['10', '36', '100', '1.000'], rows: [['Cara 1', [10, 36, 100, 1000].map(pairs)], ['Cara 2', [10, 36, 100, 1000]]], done: next });
+      else if (r === 6) fillNumbers(wrap, ctx, { prompt: 'Hitung banyak langkah Cara 1 dan Cara 2 jika tidak ada dua murid yang tanggal lahirnya sama. Isi tabelnya, lalu tekan Periksa.', heads: ['10', '36', '100', '1.000'], rows: [['Cara 1', [10, 36, 100, 1000].map(pairs)], ['Cara 2', [10, 36, 100, 1000]]], done: next });
       else if (r === 7) ask('Satu langkah 1 detik. Untuk 1.000 murid, Cara 1 butuh sekitar … , Cara 2 sekitar …', [['139 jam; 17 menit', true], ['17 menit; 139 jam'], ['1.000 detik; 1.000 detik'], ['8 jam; 17 menit']], 2);
       else ask('Cara 3: urutkan dulu menurut tanggal lahir, lalu bandingkan yang bersebelahan. Berapa perbandingan sesudah pengurutan?', [['n − 1', true], ['n(n − 1)/2'], ['366'], ['2n']], 2);
     }
@@ -126,7 +126,7 @@ function shakeRound(wrap, ctx, { n, done }) {
     }
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, `${n} murid baru: semua bersalaman sekali.`), stage, msg);
+  wrap.append(el('p', { class: 'prompt' }, `Ada ${n} murid baru. Setiap dua murid harus bersalaman tepat sekali. Ketuk dua orang untuk membuat mereka bersalaman, sampai semua pasangan sudah bersalaman.`), stage, msg);
 }
 
 // Number boxes (one row, or several labelled rows) typed with a keypad.
@@ -196,7 +196,7 @@ function pairRound(wrap, ctx, { data, done }) {
     draw();
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Jalankan Cara 1: bandingkan setiap pasangan.'), stage, msg);
+  wrap.append(el('p', { class: 'prompt' }, 'Kita ingin tahu apakah ada dua murid yang tanggal lahirnya sama. Cara 1 membandingkan setiap pasangan murid. Tekan Langkah untuk menjalankan algoritmanya satu langkah.'), stage, msg);
 }
 
 function calendarBoard(marks, { hi = [], onCell } = {}) {
@@ -240,7 +240,7 @@ function calendarRound(wrap, ctx, { data, done }) {
     draw();
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Jalankan Cara 2: tulis nama di papan kalender.'), msg, stage);
+  wrap.append(el('p', { class: 'prompt' }, 'Cara 2 menulis setiap nama di papan kalender pada tanggal lahirnya. Jika kotaknya sudah berisi nama, berarti ada tanggal yang sama. Ketuk kotak tanggal yang tepat untuk setiap murid.'), msg, stage);
 }
 
 function createSim(root, ctx) {
@@ -313,7 +313,7 @@ function createCalendar(root, ctx) {
     if (found) hits++;
   }
   function draw() {
-    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Papan kalender: 36 murid dengan tanggal lahir acak.'), calendarBoard(marks, { hi }),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Papan kalender untuk 36 murid dengan tanggal lahir acak. Jalankan berkali-kali dan lihat seberapa sering ada dua murid yang tanggal lahirnya sama.'), calendarBoard(marks, { hi }),
       el('p', { class: 'reveal info' }, trials ? `${hi.length ? `Ada tanggal yang sama (${hi.length} kotak menyala).` : 'Tidak ada tanggal yang sama.'} Percobaan: ${trials}, menemukan tanggal sama: ${hits} (${Math.round((100 * hits) / trials)}%).` : 'Tekan Isi acak.'),
       el('div', { class: 'kode-baris' }, button('Isi acak 36 murid', () => { once(); ctx.sound.tap(); draw(); }, 'primary'), button('Ulangi 100 kali', () => { for (let k = 0; k < 100; k++) once(); draw(); }, 'small'), button('Reset', () => { trials = 0; hits = 0; marks = new Map(); hi = []; draw(); }, 'small')));
   }

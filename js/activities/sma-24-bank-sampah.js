@@ -591,9 +591,9 @@ export default {
   maxPlayers: 4,
   goal: 'Sayembara aplikasi bank sampah dusun: kunjungi pengguna, susun peta empati, nilai rumusan masalah, pilih ide, audit kamera KA, susun prototipe, uji silang, pilah kebutuhan, dan presentasikan di depan juri.',
   extraModes: [
-    { id: 'prototipe', icon: '📱', label: 'Pembuat Prototipe', desc: 'Susun tiga layar ponsel dari komponen, periksa dengan daftar prinsip, lalu uji dengan menghitung ketukan', create: createBuilder },
-    { id: 'kamera', icon: '📷', label: 'Simulasi Kamera KA', desc: 'Atur batas keyakinan dan lihat foto yang meminta konfirmasi, ketepatan per jenis, dan selisih uang akibat salah tebak', create: createCamera },
-    { id: 'giliran', icon: '🎭', label: 'Uji Silang', desc: 'Tim bergiliran memerankan pengguna pada prototipe rancangan awal; aplikasi menghitung ketukan dan waktu, lalu tim menemukan bagian yang membingungkan', create: createTeams },
+    { id: 'prototipe', icon: '📱', label: 'Pembuat Prototipe', desc: 'Susun tiga layar ponsel dari komponen, periksa dengan daftar prinsip, lalu uji dengan menghitung ketukan.', create: createBuilder },
+    { id: 'kamera', icon: '📷', label: 'Simulasi Kamera KA', desc: 'Atur batas keyakinan dan lihat foto yang meminta konfirmasi, ketepatan per jenis, dan selisih uang akibat salah tebak.', create: createCamera },
+    { id: 'giliran', icon: '🎭', label: 'Uji Silang', desc: 'Tim bergiliran memerankan pengguna pada prototipe rancangan awal. Aplikasi menghitung ketukan dan waktu, lalu tim menemukan bagian yang membingungkan.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act bs24-main' });

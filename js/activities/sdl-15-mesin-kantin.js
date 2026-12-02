@@ -152,7 +152,7 @@ function spotRound(wrap, ctx, next) {
   }
   show();
   count.textContent = 'Masalah: 0 dari 5';
-  wrap.append(el('p', { class: 'prompt' }, 'Layar Versi 1 dibuat terburu-buru. Ketuk bagian layar yang bermasalah sampai kamu menemukan 5 masalah.'),
+  wrap.append(el('p', { class: 'prompt' }, 'Kantin sekolah memasang mesin pemesanan, tetapi Layar Versi 1 dibuat terburu-buru sehingga membingungkan. Ketuk bagian layar yang menurutmu bermasalah. Temukan 5 masalah.'),
     el('div', { class: 'kantin-layout' }, frame, el('div', { class: 'kantin-side' }, count, list, button('Coba tekan OK', () => frame.querySelector('.l-tombol')?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })), 'small ghost'))));
 }
 
@@ -184,8 +184,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menemukan masalah pada layar yang buruk, menguji layar yang lebih baik sebagai pembeli, memikirkan pengguna yang beragam, dan memeriksa rancangan dengan daftar periksa.',
   extraModes: [
-    { id: 'bengkel', icon: '🛠️', label: 'Bengkel Layar', desc: 'Susun sampai tiga layar, hubungkan tombolnya, lalu uji dan lihat lewat Kacamata Pengguna', create: (root, ctx) => workshop(root, ctx, {}) },
-    { id: 'penguji', icon: '🧪', label: 'Perancang dan Penguji', desc: 'Satu tim merancang, tim lain menguji tanpa melihat prosesnya; lalu bertukar peran', create: (root, ctx) => workshop(root, ctx, { handoff: true }) },
+    { id: 'bengkel', icon: '🛠️', label: 'Bengkel Layar', desc: 'Rancang sampai tiga layar mesin kantin, hubungkan tombolnya, lalu uji dan lihat lewat Kacamata Pengguna.', create: (root, ctx) => workshop(root, ctx, {}) },
+    { id: 'penguji', icon: '🧪', label: 'Perancang dan Penguji', desc: 'Satu tim merancang layar, tim lain mengujinya tanpa melihat proses merancang, lalu bertukar peran.', create: (root, ctx) => workshop(root, ctx, { handoff: true }) },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kantin' });
@@ -207,14 +207,14 @@ export default {
         const retry = button('Coba lagi', () => { res.textContent = ''; retry.hidden = true; test.restart(); }, 'small');
         retry.hidden = true;
         test = runTest(host, V2, ctx, {
-          prompt: `Kamu pembeli. ${TASK}`,
+          prompt: `Kamu pembeli di kantin. Tugasmu: ${TASK} Ketuk tombol di layar mesin seperti pembeli sungguhan.`,
           onDone(x) {
             res.className = x.ok ? 'reveal' : 'reveal bad';
             res.textContent = x.ok ? `Pesanan benar! ${x.taps} sentuhan, ${x.misses} meleset, ${Math.round(x.ms / 1000)} detik.` : `Pesananmu: ${orderText(x)}. Belum sesuai tugas.`;
             if (x.ok) next(); else { ctx.mistake(); retry.hidden = false; }
           },
         });
-        wrap.append(el('p', { class: 'prompt' }, 'Layar Versi 2: uji sebagai pembeli.'), el('div', { class: 'kantin-layout' }, host, el('div', { class: 'kantin-side' }, res, retry)));
+        wrap.append(el('p', { class: 'prompt' }, 'Layar Versi 2 sudah diperbaiki. Ujilah sebagai pembeli: kerjakan tugasnya dengan mengetuk tombol di layar mesin.'), el('div', { class: 'kantin-layout' }, host, el('div', { class: 'kantin-side' }, res, retry)));
       } else if (r <= 6) {
         const p = PERSONAS[r - 3];
         const sub = el('div', { class: `persona-view ${p.lens === 'tinggi' ? 'tinggi' : ''}` }, renderScreen(V1[0], { lens: p.lens === 'tinggi' ? '' : p.lens }), p.lens === 'tinggi' ? el('span', { class: 'kursi' }, '🧑‍🦽') : null);
@@ -291,7 +291,7 @@ function workshop(root, ctx, { handoff = false }) {
     wrap.replaceChildren(top, el('div', { class: 'kantin-layout' }, el('div', { class: 'layar-bingkai' }, preview), el('div', { class: 'kantin-side' }, tabs, palette, props, testBtn, results.length ? resultsTable() : null)));
   }
   function cover() {
-    wrap.replaceChildren(el('div', { class: 'tutup-layar' }, el('p', { class: 'prompt' }, `Tim ${3 - team}, giliranmu menguji.`), el('p', { class: 'reveal info' }, `Tugas: ${TASK} Tim ${team} tidak boleh memberi petunjuk!`), button('Mulai uji', test, 'primary')));
+    wrap.replaceChildren(el('div', { class: 'tutup-layar' }, el('p', { class: 'prompt' }, `Tim ${3 - team}, giliranmu menguji layar buatan Tim ${team}.`), el('p', { class: 'reveal info' }, `Tugas: ${TASK} Tim ${team} tidak boleh memberi petunjuk!`), button('Mulai uji', test, 'primary')));
   }
   function test() {
     const host = el('div', { class: 'kantin-uji' });

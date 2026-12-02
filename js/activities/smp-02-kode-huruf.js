@@ -46,11 +46,11 @@ export default {
   maxPlayers: 4,
   goal: 'Murid mengubah huruf menjadi kode angka, 8 bit, dan heksadesimal, menjumlahkan bilangan biner dengan simpanan, menjelaskan luapan pada papan skor 8 bit, dan menemukan bit pembeda huruf besar dan kecil.',
   extraModes: [
-    { id: 'pengubah', icon: '🔀', label: 'Pengubah Kode', desc: '8 sakelar bit: lihat bilangan, heksadesimal, dan huruf; atau ketik huruf untuk melihat bitnya', create: createConverter },
-    { id: 'kuis', icon: '💬', label: 'Kuis Pesan', desc: 'Pesan acak dalam kode angka, biner, atau heksadesimal; ketik terjemahannya', create: createQuiz },
-    { id: 'penjumlah', icon: '➕', label: 'Penjumlah Biner', desc: 'Jumlahkan dua bilangan 8 bit dari kanan; lihat papan skor meluap setelah 255', create: createAdderFree },
-    { id: 'besar-kecil', icon: '🔠', label: 'Huruf Besar–Kecil', desc: 'Ketuk satu bit pada setiap huruf kecil agar menjadi huruf besar', create: createCase },
-    { id: 'tim', icon: '🤝', label: 'Tim Menyandi, Tim Menerjemah', desc: 'Satu tim menyandikan kata rahasia ke 8 bit, tim lain menerjemahkannya', create: createTeams },
+    { id: 'pengubah', icon: '🔀', label: 'Pengubah Kode', desc: 'Nyalakan 8 sakelar bit dan lihat bilangan, heksadesimal, dan hurufnya. Kamu juga bisa mengetik huruf untuk melihat bitnya.', create: createConverter },
+    { id: 'kuis', icon: '💬', label: 'Kuis Pesan', desc: 'Pesan acak muncul dalam kode angka, biner, atau heksadesimal. Ketik terjemahannya.', create: createQuiz },
+    { id: 'penjumlah', icon: '➕', label: 'Penjumlah Biner', desc: 'Jumlahkan dua bilangan 8 bit mulai dari kolom kanan, dan lihat papan skor meluap setelah 255.', create: createAdderFree },
+    { id: 'besar-kecil', icon: '🔠', label: 'Huruf Besar–Kecil', desc: 'Ketuk satu bit pada setiap huruf kecil supaya berubah menjadi huruf besar.', create: createCase },
+    { id: 'tim', icon: '🤝', label: 'Tim Menyandi, Tim Menerjemah', desc: 'Satu tim menyandikan kata rahasia menjadi bit. Tim lain menerjemahkannya kembali.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kode-huruf' });
@@ -135,7 +135,7 @@ function encodeRound(wrap, ctx, { letter, done }) {
   let finished = false;
   const draw = () => stage.replaceChildren(switches(bits, finished ? null : (i) => { bits[i] = 1 - bits[i]; ctx.sound.tap(); draw(); }), readout(parseInt(bits.join(''), 2)));
   draw();
-  wrap.append(el('p', { class: 'prompt' }, `Tulis huruf ${letter} sebagai 8 bit.`), stage, msg, button('Periksa', () => {
+  wrap.append(el('p', { class: 'prompt' }, `Tulis huruf ${letter} sebagai 8 bit. Nyalakan sakelar yang nilainya berjumlah kode huruf itu, lalu tekan Periksa.`), stage, msg, button('Periksa', () => {
     if (finished) return;
     if (bits.join('') !== bin8(code(letter))) { msg.className = 'reveal bad'; msg.textContent = `Sakelar ini bernilai ${parseInt(bits.join(''), 2)}, bukan ${code(letter)}.`; shake(stage); ctx.mistake(); return; }
     finished = true;
@@ -243,7 +243,7 @@ function createConverter(root, ctx) {
   root.append(wrap);
   let bits = bin8(65).split('').map(Number);
   function draw() {
-    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Ketuk sakelar bit, atau ketik huruf untuk melihat bitnya.'),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Ketuk sakelar bit untuk melihat bilangan, heksadesimal, dan hurufnya. Kamu juga bisa mengetik huruf untuk melihat bitnya.'),
       switches(bits, (i) => { bits[i] = 1 - bits[i]; ctx.sound.tap(); draw(); }), readout(parseInt(bits.join(''), 2)),
       keyboard((ch) => { bits = bin8(code(ch)).split('').map(Number); ctx.sound.tap(); draw(); }, () => { bits = Array(8).fill(0); draw(); }));
   }
@@ -311,7 +311,7 @@ function createTeams(root, ctx) {
     const reader = 1 - writer;
     wrap.replaceChildren();
     messageRound(wrap, ctx, {
-      word: secret, format: 'biner', prompt: `Tim ${reader + 1}: terjemahkan kata rahasia ini.`,
+      word: secret, format: 'biner', prompt: `Tim ${reader + 1}: terjemahkan bit ini menjadi kata rahasia, lalu tekan Periksa.`,
       done() {
         score[reader]++;
         ctx.sound.win();

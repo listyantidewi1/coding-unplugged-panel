@@ -158,8 +158,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menghitung banyak rute dengan aturan perkalian, menjalankan heuristik tetangga terdekat, mencari rute terpendek, membandingkan hasil heuristik dengan rute terpendek, memperbaiki rute dengan membalik ruas yang bersilangan, dan menjelaskan pertumbuhan (n − 1)! : 2.',
   extraModes: [
-    { id: 'peta', icon: '🗺️', label: 'Peta Rute', desc: 'Gambar rute sendiri, jalankan tetangga terdekat dari kota mana pun, perbaiki dengan 2-opt, tunjukkan rute terpendek, dan buat peta acak 5–10 kota', create: createMap },
-    { id: 'giliran', icon: '🔁', label: 'Rute Bergiliran', desc: 'Tim bergantian menambah satu kota ke rute bersama; panjang ruas yang ditambahkan menjadi skor tim, skor terkecil menang', create: createTeams },
+    { id: 'peta', icon: '🗺️', label: 'Peta Rute', desc: 'Gambar rute sendiri, jalankan tetangga terdekat dari kota mana pun, perbaiki dengan 2-opt, tunjukkan rute terpendek, dan buat peta acak 5–10 kota.', create: createMap },
+    { id: 'giliran', icon: '🔁', label: 'Rute Bergiliran', desc: 'Tim bergantian menambah satu kota ke rute bersama. Panjang ruas yang ditambahkan menjadi skor tim, skor terkecil menang.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kurir-keliling kr-main' });
@@ -354,7 +354,7 @@ function createMap(root, ctx) {
     starts.replaceChildren('Tetangga terdekat dari: ', ...m.ids.map((c) => onTap(el('button', { class: 'seg-btn', type: 'button' }, c), () => { const r = rotateTo(nearest(m, c)); b.set(r); say(out, '', `Tetangga terdekat dari ${c}: ${tourLen(m, r)} km (ditulis dari gudang).`); })));
   }
   tools.append(
-    onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Peta lembar kerja'), () => { m = PETA; reset(); }),
+    onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Peta contoh'), () => { m = PETA; reset(); }),
     onTap(el('button', { class: 'seg-btn', type: 'button' }, '🎲 Peta acak'), () => { m = randomMap(ctx.rand, k); reset(); }),
     onTap(el('button', { class: 'seg-btn', type: 'button' }, '−'), () => { k = Math.max(4, k - 1); m = randomMap(ctx.rand, k); reset(); }),
     onTap(el('button', { class: 'seg-btn', type: 'button' }, '+'), () => { k = Math.min(9, k + 1); m = randomMap(ctx.rand, k); reset(); }),

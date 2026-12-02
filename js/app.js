@@ -130,14 +130,14 @@ function renderStart(a) {
   const modes = [
     onTap(el('button', { class: 'mode', type: 'button' }, dots(1),
       el('b', null, 'Sendiri / Kelas'),
-      el('small', null, 'Satu papan besar, dipandu guru')), () => open('sendiri')),
+      el('small', null, 'Semua soal dikerjakan di satu layar. Cocok untuk satu anak, atau satu kelas yang dipandu guru.')), () => open('sendiri')),
     el('div', { class: 'mode' }, dots(4),
       el('b', null, 'Bergiliran'),
-      el('small', null, 'Pilih jumlah tim:'),
+      el('small', null, 'Tim-tim bergantian menjawab di layar yang sama dan mengumpulkan poin. Pilih jumlah tim:'),
       pick('giliran', 'tim')),
     el('div', { class: 'mode' }, el('span', { class: 'mode-dots split' }, '◧'),
       el('b', null, 'Berlomba'),
-      el('small', null, 'Layar dibagi. Jumlah pemain:'),
+      el('small', null, 'Layar dibagi. Setiap pemain mengerjakan soal yang sama di bagiannya, yang paling cepat selesai menang. Pilih jumlah pemain:'),
       pick('lomba', 'pemain')),
     ...(a.extraModes || []).map((x) => onTap(el('button', { class: 'mode free', type: 'button' },
       el('span', { class: 'mode-dots' }, x.icon),
@@ -175,6 +175,14 @@ function renderPlay(a, { mode, players, extra, start: first = 0 }) {
   const storyBtn = PENGANTAR[a.id] ? button('📖', () => showStory(a), 'icon') : null;
   storyBtn?.setAttribute('aria-label', 'Baca pengantar');
   app.append(toolbar(a.title, back, storyBtn));
+  // Free-play modes open with a short "how to use" line, so the screen explains itself.
+  if (extra?.desc) {
+    const tip = el('p', { class: 'cara-main' }, el('span', null, `${extra.icon || 'ℹ️'} ${extra.label}: ${extra.desc}`));
+    const hide = button('✕', () => tip.remove(), 'icon kecil');
+    hide.setAttribute('aria-label', 'Tutup petunjuk');
+    tip.append(hide);
+    app.append(tip);
+  }
   const holder = el('div', { class: 'play' });
   app.append(holder);
   const start = (from = first) => {

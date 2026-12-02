@@ -130,7 +130,7 @@ function balapRound(area, ctx, { oops, done }) {
     tick();
   }
   function finish() {
-    say(msg, 'info', 'Tabel waktu lembar kerja (ms). Bila n digandakan, waktunya kira-kira dikali berapa?');
+    say(msg, 'info', 'Tabel waktu hasil percobaan (ms). Bila n digandakan, waktunya kira-kira dikali berapa?');
     area.insertBefore(fillBoard(ctx, { oops, msg, view: rowsView([['data acak 26 → 81 → 415: kira-kira × ', '_'], ['hampir urut 0,12 → 0,25 → 0,56: kira-kira × ', '_']]), chips: ['4', '2', '1', '8'], want: ['4', '2'],
       hints: ['Seperti versi bersarang: kuadrat.', 'Hampir tidak ada geseran: linear.'], done: () => { say(msg, '', 'Sisip cocok untuk nomor yang tiba hampir urut: hampir tidak ada yang digeser, dan nomor baru bisa disisipkan satu per satu.'); done(); } }), msg);
   }
@@ -287,9 +287,9 @@ export default {
   maxPlayers: 4,
   goal: 'Telusuri pengurutan sisip dan pencarian biner pada nomor antrean puskesmas, tuliskan invariannya, temukan tiga kesalahan selisih satu dengan masukan yang tepat, lalu pakai sorted() dan bisect.',
   extraModes: [
-    { id: 'telusur', icon: '🔎', label: 'Penelusur dengan Sorotan List', desc: 'Jalankan urut_sisip atau cari_biner langkah demi langkah: kunci, penunjuk j, kiri, kanan, tengah, dan bagian yang sudah urut terlihat di list', create: createTracer },
-    { id: 'versi', icon: '🆚', label: 'Versi Kode Berdampingan', desc: 'Jalankan masukan yang sama pada versi benar dan versi A, B, atau C, lalu bandingkan keluarannya', create: createCompare },
-    { id: 'giliran', icon: '🐞', label: 'Bongkar Selisih Satu', desc: 'Satu tim memilih perubahan selisih satu secara diam-diam, tim lain mengetik masukan uji sampai keluarannya berbeda', create: createTeams },
+    { id: 'telusur', icon: '🔎', label: 'Penelusur dengan Sorotan List', desc: 'Jalankan urut_sisip atau cari_biner langkah demi langkah: kunci, penunjuk j, kiri, kanan, tengah, dan bagian yang sudah urut terlihat di list.', create: createTracer },
+    { id: 'versi', icon: '🆚', label: 'Versi Kode Berdampingan', desc: 'Jalankan masukan yang sama pada versi benar dan versi A, B, atau C, lalu bandingkan keluarannya.', create: createCompare },
+    { id: 'giliran', icon: '🐞', label: 'Bongkar Selisih Satu', desc: 'Satu tim memilih perubahan selisih satu secara diam-diam, tim lain mengetik masukan uji sampai keluarannya berbeda.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act lk44-main' });

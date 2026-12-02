@@ -335,10 +335,10 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menjelaskan gagasan kotak dua gembok dan kunci publik, menghitung sisa bagi pangkat dengan kuadrat berulang, menyepakati kunci rahasia di depan umum, menyandikan dan membuka pesan dengan RSA mini, memeriksa tanda tangan digital, dan menjelaskan mengapa bilangannya harus sangat besar serta bahaya penyusup di tengah.',
   extraModes: [
-    { id: 'kalkulator', icon: '🧮', label: 'Kalkulator Pangkat Modular', desc: 'Masukkan bilangan pokok, pangkat, dan pembagi; lihat langkah kuadrat berulang dan sisa bagi setiap langkah', create: createCalc },
-    { id: 'tukar', icon: '🤝', label: 'Pertukaran Kunci', desc: 'Dua pemain memilih angka rahasia di sisi masing-masing; papan umum hanya menampilkan p, g, dan angka yang ditukar', create: createSwap },
-    { id: 'rsa', icon: '✍️', label: 'RSA Mini', desc: 'Kirim angka dengan kunci publik, buka dengan kunci privat, buat dan periksa tanda tangan digital', create: createRsa },
-    { id: 'giliran', icon: '🕵️', label: 'Rudi Menebak', desc: 'Satu tim memilih angka rahasia, tim lain menjadi Rudi yang menebaknya dari papan umum; dengan p = 23 mudah, dengan p 12 digit tidak mungkin', create: createTeams },
+    { id: 'kalkulator', icon: '🧮', label: 'Kalkulator Pangkat Modular', desc: 'Masukkan bilangan pokok, pangkat, dan pembagi. Lihat langkah kuadrat berulang dan sisa bagi setiap langkah.', create: createCalc },
+    { id: 'tukar', icon: '🤝', label: 'Pertukaran Kunci', desc: 'Dua pemain memilih angka rahasia di sisi masing-masing. Papan umum hanya menampilkan p, g, dan angka yang ditukar.', create: createSwap },
+    { id: 'rsa', icon: '✍️', label: 'RSA Mini', desc: 'Kirim angka dengan kunci publik, buka dengan kunci privat, buat dan periksa tanda tangan digital.', create: createRsa },
+    { id: 'giliran', icon: '🕵️', label: 'Rudi Menebak', desc: 'Satu tim memilih angka rahasia, tim lain menjadi Rudi yang menebaknya dari papan umum. Dengan p = 23 mudah, dengan p 12 digit tidak mungkin.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kunci-publik gp23-main' });

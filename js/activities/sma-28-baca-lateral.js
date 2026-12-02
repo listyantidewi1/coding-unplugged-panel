@@ -465,8 +465,8 @@ export default {
   maxPlayers: 4,
   goal: 'Tahan Hoaks Sebelum Pemilihan: baca vertikal lalu buka tab untuk membaca lateral, selidiki foto dan video, kenali ekosistem periksa fakta, tahan sebaran di grup kelas, lalu rakit kartu cek fakta sebelum meteran sebaran makin tinggi.',
   extraModes: [
-    { id: 'peramban', icon: '🗂', label: 'Simulasi Peramban', desc: 'Artikel di tab utama; buka tab baru untuk data domain, nama situs, profil, pengumuman, rekap kas, akun penyebar, gambar, dan video lengkap', create: createBrowser },
-    { id: 'giliran', icon: '🕵️', label: 'Tim Pemeriksa', desc: 'Tim bergiliran membuka satu tab dan menilainya; penilaian benar mendapat poin, dan menekan "Bagikan" sebelum pemeriksaan selesai mengurangi poin', create: createTeams },
+    { id: 'peramban', icon: '🗂', label: 'Simulasi Peramban', desc: 'Artikel di tab utama. Buka tab baru untuk data domain, nama situs, profil, pengumuman, rekap kas, akun penyebar, gambar, dan video lengkap.', create: createBrowser },
+    { id: 'giliran', icon: '🕵️', label: 'Tim Pemeriksa', desc: 'Tim bergiliran membuka satu tab dan menilainya. Penilaian benar mendapat poin, dan menekan "Bagikan" sebelum pemeriksaan selesai mengurangi poin.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act bl28-main' });

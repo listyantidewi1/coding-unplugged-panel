@@ -22,7 +22,7 @@ function tabletRound(wrap, ctx, b, next) {
   });
   const others = ctx.rand.shuffle(BUTTONS.filter((x) => x !== b)).slice(0, 3);
   choice(wrap, {
-    prompt: 'Tekan tombolnya dan lihat yang terjadi. Apa arti tombol ini?',
+    prompt: 'Tekan tombol di tablet, lalu lihat apa yang terjadi di layarnya. Apa arti tombol ini? Ketuk jawabanmu.',
     subject: el('div', { class: 'tablet' }, screen, press),
     ctx, onRight: next, columns: 2,
     options: ctx.rand.shuffle([b, ...others].map((x) => ({ icon: x.meaning[0], label: x.meaning[1], correct: x === b }))),
@@ -48,7 +48,7 @@ export default {
   rounds: 5,
   maxPlayers: 4,
   goal: 'Anak mengenali arti ikon tombol, memilih tampilan yang mudah dipakai, dan merancang tombol yang bisa ditebak temannya.',
-  extraModes: [{ id: 'rancang', icon: '✏️', label: 'Rancang Tombol', desc: 'Gambar tombol untuk tugas rahasia, tim lain menebak', create: createDesign }],
+  extraModes: [{ id: 'rancang', icon: '✏️', label: 'Rancang Tombol', desc: 'Satu tim menggambar tombol untuk tugas rahasia, lalu tim lain menebak tombol itu untuk apa.', create: createDesign }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act tombol' });
     root.append(wrap);
@@ -60,7 +60,7 @@ export default {
       const next = () => { if (ctx.solved()) setTimeout(render, 1100); };
       if (r === 4) {
         choice(wrap, {
-          prompt: 'Mana remote yang lebih mudah dipakai?',
+          prompt: 'Ada dua remote televisi. Remote mana yang lebih mudah dipakai oleh semua orang? Ketuk remote itu.',
           ctx, onRight: next, columns: 2,
           options: [
             { icon: remote(false), label: 'A: tombol kecil abu-abu tanpa gambar' },
@@ -84,7 +84,7 @@ function createDesign(root, ctx) {
   root.append(wrap);
   function pickTask() {
     wrap.replaceChildren(
-      el('p', { class: 'prompt' }, 'Tim lain menutup mata! Pilih tugas rahasia untuk tombolmu.'),
+      el('p', { class: 'prompt' }, 'Tim lain menutup mata dulu! Pilih satu tugas rahasia. Nanti kamu menggambar tombol untuk tugas itu.'),
       el('div', { class: 'opts', style: { '--cols': 3 } }, TASKS.map((t) => onTap(el('button', { class: 'opt', type: 'button' },
         el('span', { class: 'opt-icon' }, t[0]), el('span', { class: 'opt-label' }, t[1])), () => draw(t)))));
   }
@@ -115,7 +115,7 @@ function createDesign(root, ctx) {
     const colors = el('div', { class: 'row' }, ['#0f172a', '#dc2626', '#2563eb', '#16a34a', '#eab308'].map((c) =>
       onTap(el('button', { class: 'swatch', type: 'button', style: { background: c }, 'aria-label': 'warna' }), () => { color = c; })));
     wrap.replaceChildren(
-      el('p', { class: 'prompt' }, `Gambar tombol untuk: ${task[1]}. Jangan beri tahu tim lain!`),
+      el('p', { class: 'prompt' }, `Gambar tombol untuk tugas ini: ${task[1]}. Buat gambarnya mudah ditebak, tetapi jangan beri tahu tim lain!`),
       el('div', { class: 'draw-layout' }, el('div', { class: 'draw-frame' }, canvas),
         el('div', { class: 'draw-side' }, colors,
           button('Hapus', () => g.clearRect(0, 0, canvas.width, canvas.height), 'ghost'),
@@ -126,7 +126,7 @@ function createDesign(root, ctx) {
     const result = el('p', { class: 'reveal' });
     const img = el('img', { class: 'drawn', src: canvas.toDataURL(), alt: 'tombol buatan teman' });
     choice(wrap, {
-      prompt: 'Tombol ini untuk apa?',
+      prompt: 'Lihat tombol buatan tim temanmu. Menurutmu, tombol ini untuk apa? Ketuk jawabanmu.',
       subject: img, ctx, columns: 3,
       onRight() { ctx.sound.win(); result.textContent = 'Tebakan benar! Tombolnya mudah dimengerti.'; },
       options: TASKS.map((t) => ({ icon: t[0], label: t[1], correct: t === task })),

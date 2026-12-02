@@ -281,8 +281,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menentukan daerah layanan menara, memeriksa usulan dengan cepat, menjalankan cara rakus, membuktikan batas bawah dan menemukan susunan terbaik, menghitung banyak pilihan, serta menjelaskan sifat mudah diperiksa, sulit dicari.',
   extraModes: [
-    { id: 'peta', icon: '🗺️', label: 'Peta Menara', desc: 'Bangun dan bongkar menara bebas, jalankan cara rakus langkah demi langkah, nyalakan mode cadangan, tunjukkan susunan terbaik, dan buat peta acak 12–20 desa', create: createMap },
-    { id: 'giliran', icon: '🔁', label: 'Menara Bergiliran', desc: 'Tim bergantian membangun satu menara; setiap desa baru yang menyala menjadi poin tim, menara yang tidak menyalakan desa baru −1', create: createTeams },
+    { id: 'peta', icon: '🗺️', label: 'Peta Menara', desc: 'Bangun dan bongkar menara bebas, jalankan cara rakus langkah demi langkah, nyalakan mode cadangan, tunjukkan susunan terbaik, dan buat peta acak 12–20 desa.', create: createMap },
+    { id: 'giliran', icon: '🔁', label: 'Menara Bergiliran', desc: 'Tim bergantian membangun satu menara. Setiap desa baru yang menyala menjadi poin tim, menara yang tidak menyalakan desa baru −1.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act menara-bts nd14-main' });
@@ -337,7 +337,7 @@ function createMap(root, ctx) {
   }
   function drawTools() {
     tools.replaceChildren(
-      onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Peta lembar kerja'), () => { m = PETA; reset(); }),
+      onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Peta contoh'), () => { m = PETA; reset(); }),
       onTap(el('button', { class: 'seg-btn', type: 'button' }, `🎲 Peta acak (${n} desa)`), () => { m = randomMap(ctx.rand, n); reset(); }),
       onTap(el('button', { class: 'seg-btn', type: 'button' }, '−'), () => { n = Math.max(12, n - 2); drawTools(); }),
       onTap(el('button', { class: 'seg-btn', type: 'button' }, '+'), () => { n = Math.min(20, n + 2); drawTools(); }),

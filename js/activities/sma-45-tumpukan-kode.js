@@ -248,7 +248,7 @@ function waktuRound(area, ctx, { oops, done }) {
     if (depan >= 3) return; if (i !== depan) { oops(); say(msg, 'bad', 'popleft() mengambil yang paling depan.'); return; }
     depan++; ctx.sound.tap(); draw();
     if (depan < 3) { say(msg, 'info', 'Tidak ada yang bergeser: hanya penanda depan yang pindah.'); return; }
-    say(msg, 'info', 'Tabel waktu lembar kerja (ms). Bila n digandakan, waktunya kira-kira dikali berapa?');
+    say(msg, 'info', 'Tabel waktu hasil percobaan (ms). Bila n digandakan, waktunya kira-kira dikali berapa?');
     box.append(fillBoard(ctx, { oops, msg, view: rowsView([['list.pop(0): 214 → 874 → 3.585, × ', '_', ' (', '_', ')'], ['deque.popleft(): 1,8 → 3,7 → 8,0, × ', '_', ' (', '_', ')']]), chips: ['4', 'kuadrat', '2', 'linear', '8', 'tetap'], want: ['4', 'kuadrat', '2', 'linear'],
       hints: ['874 / 214 ≈ 4.', 'n(n − 1)/2 geseran.', '3,7 / 1,8 ≈ 2.', 'Satu langkah per pasien.'], done: () => { say(msg, '', 'Untuk antrean raksasa, deque jauh lebih cepat karena tidak ada geseran.'); done(); } }));
   }
@@ -317,10 +317,10 @@ export default {
   maxPlayers: 4,
   goal: 'Telusuri kelas Tumpukan pada fitur urungkan catatan rapat, tambahkan fitur ulangi, layani antrean puskesmas, periksa tanda kurung, lalu bandingkan list.pop(0) dengan deque.',
   extraModes: [
-    { id: 'catatan', icon: '📝', label: 'Aplikasi Catatan', desc: 'Ketik, hapus, urungkan, dan ulangi, sambil melihat tumpukan riwayat dan ulang', create: createNotes },
-    { id: 'kurung', icon: '🧮', label: 'Pemeriksa Tanda Kurung', desc: 'Ketik rumus dan lihat setiap tanda kurung masuk atau keluar dari tumpukan, juga pada versi Dodi', create: createBrackets },
-    { id: 'geser', icon: '🚶', label: 'pop(0) dan popleft()', desc: 'Lihat semua pasien bergeser setiap kali pop(0) dijalankan, sedangkan popleft() hanya memindahkan penanda depan', create: createShift },
-    { id: 'giliran', icon: '🔮', label: 'Tebak Isi Akhir', desc: 'Satu tim menyusun delapan operasi pada tumpukan atau antrean, tim lain menebak isi akhirnya', create: createTeams },
+    { id: 'catatan', icon: '📝', label: 'Aplikasi Catatan', desc: 'Ketik, hapus, urungkan, dan ulangi, sambil melihat tumpukan riwayat dan ulang.', create: createNotes },
+    { id: 'kurung', icon: '🧮', label: 'Pemeriksa Tanda Kurung', desc: 'Ketik rumus dan lihat setiap tanda kurung masuk atau keluar dari tumpukan, juga pada versi Dodi.', create: createBrackets },
+    { id: 'geser', icon: '🚶', label: 'pop(0) dan popleft()', desc: 'Lihat semua pasien bergeser setiap kali pop(0) dijalankan, sedangkan popleft() hanya memindahkan penanda depan.', create: createShift },
+    { id: 'giliran', icon: '🔮', label: 'Tebak Isi Akhir', desc: 'Satu tim menyusun delapan operasi pada tumpukan atau antrean, tim lain menebak isi akhirnya.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act pw45-main' });

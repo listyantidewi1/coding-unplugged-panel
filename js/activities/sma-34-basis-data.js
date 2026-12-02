@@ -474,9 +474,9 @@ export default {
   maxPlayers: 4,
   goal: 'Rapikan catatan toko kerajinan kelas 11-2: temukan masalah tabel besar, pecah menjadi tabel pelanggan, produk, dan pesanan, jalankan kueri dengan kartu, lalu tulis dan perbaiki kueri SQL.',
   extraModes: [
-    { id: 'kartu', icon: '🃏', label: 'Penyusun Kueri Visual', desc: 'Susun kartu SARING, PILIH, GABUNG, KELOMPOKKAN, dan URUTKAN; tabel antara tampil setelah setiap kartu, dan SQL setara muncul di sampingnya', create: createBuilder },
-    { id: 'sql', icon: '⌨️', label: 'Penyunting SQL', desc: 'Ketik kueri SQL untuk tabel pelanggan, produk, dan pesanan; kueri dijalankan di dalam peramban, dan data bisa dikembalikan kapan saja', create: createEditor },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak Hasil Kueri', desc: 'Satu tim memilih kueri kartu, tim lain menebak tabel hasilnya sebelum dijalankan; tebakan benar 2 poin, lalu peran bertukar', create: createTeams },
+    { id: 'kartu', icon: '🃏', label: 'Penyusun Kueri Visual', desc: 'Susun kartu SARING, PILIH, GABUNG, KELOMPOKKAN, dan URUTKAN. Tabel antara tampil setelah setiap kartu, dan SQL setara muncul di sampingnya.', create: createBuilder },
+    { id: 'sql', icon: '⌨️', label: 'Penyunting SQL', desc: 'Ketik kueri SQL untuk tabel pelanggan, produk, dan pesanan. Kueri dijalankan di dalam peramban, dan data bisa dikembalikan kapan saja.', create: createEditor },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak Hasil Kueri', desc: 'Satu tim memilih kueri kartu, tim lain menebak tabel hasilnya sebelum dijalankan. Tebakan benar 2 poin, lalu peran bertukar.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act sq34-main' });

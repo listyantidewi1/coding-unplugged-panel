@@ -375,10 +375,10 @@ export default {
   maxPlayers: 4,
   goal: 'Ramal isi range, telusuri perulangan bersarang pada data penjualan bazar, cari hari dan stan terlaris, perbaiki perulangan while Sari, lalu lengkapi program target donasi.',
   extraModes: [
-    { id: 'jejak', icon: '🔁', label: 'Penelusur Perulangan', desc: 'Kode dan tabel penjualan berdampingan: sel yang dibaca menyala dan setiap baris punya penghitung. Coba program Dodi dan Sari', create: createTrace },
-    { id: 'range', icon: '🔢', label: 'Peramal range', desc: 'Atur a, b, dan langkah, tebak isinya, lalu lihat bilangannya sebagai kotak', create: createRange },
-    { id: 'donasi', icon: '💝', label: 'Target Donasi', desc: 'Geser target dan persen donasi; grafik batang terkumpul bertambah setiap hari', create: createDonasi },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak print Berikutnya', desc: 'Sebelum layar maju, tim yang mendapat giliran menebak keluaran print berikutnya', create: createTeams },
+    { id: 'jejak', icon: '🔁', label: 'Penelusur Perulangan', desc: 'Kode dan tabel penjualan berdampingan: sel yang dibaca menyala dan setiap baris punya penghitung. Coba program Dodi dan Sari.', create: createTrace },
+    { id: 'range', icon: '🔢', label: 'Peramal range', desc: 'Atur a, b, dan langkah, tebak isinya, lalu lihat bilangannya sebagai kotak.', create: createRange },
+    { id: 'donasi', icon: '💝', label: 'Target Donasi', desc: 'Geser target dan persen donasi. Grafik batang terkumpul bertambah setiap hari.', create: createDonasi },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak print Berikutnya', desc: 'Sebelum layar maju, tim yang mendapat giliran menebak keluaran print berikutnya.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act rb36-main' });

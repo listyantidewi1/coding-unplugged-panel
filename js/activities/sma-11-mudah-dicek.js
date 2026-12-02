@@ -335,8 +335,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid memeriksa usulan pembagian karung ke dua truk, mencari pembagian yang adil, menghitung 2ⁿ kemungkinan dan waktunya, mencoba cara rakus, dan membandingkan memeriksa dengan mencari pada sudoku dan PIN sebagai pengantar P dan NP.',
   extraModes: [
-    { id: 'truk', icon: '🚚', label: 'Dua Truk', desc: 'Pindahkan karung antartruk dengan pemeriksaan seketika dan penghitung percobaan; tombol cara rakus, pencarian komputer, dan kalkulator 2ⁿ', create: createTrucks },
-    { id: 'giliran', icon: '🔁', label: 'Teka-teki Rahasia', desc: 'Satu tim diam-diam membagi karung; layar menambah karung penyeimbang. Tim berikutnya mencari pembagian adil dengan percobaan terbatas', create: createTeams },
+    { id: 'truk', icon: '🚚', label: 'Dua Truk', desc: 'Pindahkan karung antartruk dengan pemeriksaan seketika dan penghitung percobaan. Tombol cara rakus, pencarian komputer, dan kalkulator 2ⁿ.', create: createTrucks },
+    { id: 'giliran', icon: '🔁', label: 'Teka-teki Rahasia', desc: 'Satu tim diam-diam membagi karung. Layar menambah karung penyeimbang. Tim berikutnya mencari pembagian adil dengan percobaan terbatas.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act mudah-dicek gk11-main' });
@@ -379,7 +379,7 @@ function createTrucks(root, ctx) {
   function reset() { host.replaceChildren(); t = trucks(host, ctx, { ws, onFair: () => { ctx.sound.win(); out.textContent = 'Adil!'; } }); out.textContent = `Total ${sum(ws)} kg.`; }
   const random = () => { const k = ctx.rand.int(10, 12); for (;;) { const w = Array.from({ length: k }, () => ctx.rand.int(30, 80)); if (sum(w) % 2 === 0 && search(w).fair.length) return w; } };
   wrap.append(el('p', { class: 'prompt' }, 'Dua truk kopi'),
-    el('div', { class: 'seg' }, onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Karung lembar kerja'), () => { ws = KARUNG; reset(); }), onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Karung tantangan'), () => { ws = TANPA; reset(); }), onTap(el('button', { class: 'seg-btn', type: 'button' }, '🎲 Karung acak'), () => { ws = random(); reset(); }),
+    el('div', { class: 'seg' }, onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Karung contoh'), () => { ws = KARUNG; reset(); }), onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Karung tantangan'), () => { ws = TANPA; reset(); }), onTap(el('button', { class: 'seg-btn', type: 'button' }, '🎲 Karung acak'), () => { ws = random(); reset(); }),
       onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Cara rakus'), () => { const g = greedySplit(ws); t.set(g.steps.filter((s) => s.truck === 'A').map((s) => s.i)); out.textContent = `Cara rakus: A ${g.A} kg, B ${g.B} kg.`; }),
       onTap(el('button', { class: 'seg-btn', type: 'button' }, '💻 Cari semua'), () => { const s = search(ws); if (s.fair.length) t.set(s.fair[0]); out.textContent = `Komputer mencoba ${s.tried} pembagian: ${s.fair.length ? `${s.fair.length} pembagian adil` : `tidak ada yang adil, selisih terkecil ${s.best} kg`}.`; })),
     host, out, calc);

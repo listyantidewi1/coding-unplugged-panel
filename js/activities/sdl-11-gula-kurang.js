@@ -119,8 +119,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menemukan kantong yang lebih ringan dengan menimbang sesedikit mungkin, membandingkan cara dua kelompok dan tiga kelompok, dan menemukan pola kelipatan tiga.',
   extraModes: [
-    { id: 'timbangan', icon: '⚖️', label: 'Timbangan Virtual', desc: 'Pilih 8, 9, 12, atau 27 kantong; nyalakan Mode Licik untuk menguji rencana terbaik', create: createFree },
-    { id: 'rencana', icon: '📝', label: 'Rencana Jika–Maka', desc: 'Satu tim menyusun rencana 9 kantong, tim lain diam-diam memilih kantong yang kurang; layar menjalankan rencananya', create: createPlan },
+    { id: 'timbangan', icon: '⚖️', label: 'Timbangan Virtual', desc: 'Pilih 8, 9, 12, atau 27 kantong dan cari yang kurang. Nyalakan Mode Licik untuk menguji apakah rencanamu benar-benar terbaik.', create: createFree },
+    { id: 'rencana', icon: '📝', label: 'Rencana Jika–Maka', desc: 'Satu tim menyusun rencana penimbangan untuk 9 kantong, tim lain diam-diam memilih kantong yang kurang, lalu layar menjalankan rencananya.', create: createPlan },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act gula' });
@@ -129,27 +129,27 @@ export default {
       wrap.replaceChildren();
       const r = ctx.round;
       const next = () => { if (ctx.solved()) setTimeout(render, 2600); };
-      if (r === 0) balance(wrap, ctx, { n: 3, light: ctx.rand.int(0, 2), limit: 1, prompt: 'Tiga kantong A, B, C. Temukan yang kurang dengan sekali menimbang.', next });
-      else if (r === 1) balance(wrap, ctx, { n: 9, light: ctx.rand.int(0, 8), prompt: 'Cara Dua Kelompok: taruh A B C D di kiri dan E F G H di kanan, I di luar. Lanjutkan sampai ketemu.', next });
-      else if (r === 2) balance(wrap, ctx, { n: 9, sly: true, limit: 2, prompt: 'Cara Tiga Kelompok: tiga kelompok sama banyak (kiri, kanan, luar). Penjaga rahasia licik! Bisakah kamu selesai dalam 2 kali?', next });
+      if (r === 0) balance(wrap, ctx, { n: 3, light: ctx.rand.int(0, 2), limit: 1, prompt: 'Ada tiga kantong gula A, B, dan C. Satu kantong isinya kurang sehingga lebih ringan. Seret kantong ke lengan kiri dan kanan timbangan, lalu tekan Timbang. Temukan kantong yang kurang dengan sekali menimbang, lalu tekan Ini yang kurang dan ketuk kantongnya.', next });
+      else if (r === 1) balance(wrap, ctx, { n: 9, light: ctx.rand.int(0, 8), prompt: 'Sekarang ada 9 kantong. Coba Cara Dua Kelompok: taruh A, B, C, D di lengan kiri dan E, F, G, H di lengan kanan, I di luar. Tekan Timbang, lalu terus bagi dua kelompok yang lebih ringan sampai kantong yang kurang ketemu.', next });
+      else if (r === 2) balance(wrap, ctx, { n: 9, sly: true, limit: 2, prompt: 'Coba Cara Tiga Kelompok: bagi kantong menjadi tiga kelompok sama banyak, yaitu di lengan kiri, lengan kanan, dan di luar timbangan. Hati-hati, penjaga rahasia licik dan memilih jawaban yang paling menyulitkan! Bisakah kamu menemukannya dalam 2 kali menimbang?', next });
       else if (r === 3) {
         choice(wrap, {
-          prompt: 'Gudang besar: 27 kantong. Paling sedikit berapa kali menimbang?', ctx, onRight: next, columns: 4,
+          prompt: 'Gudang besar punya 27 kantong, dan satu kantong kurang. Dengan Cara Tiga Kelompok, paling sedikit berapa kali menimbang supaya kantong itu pasti ketemu? Ketuk jawabanmu.', ctx, onRight: next, columns: 4,
           options: [2, 3, 9, 13].map((x) => ({ label: String(x), correct: x === minWeighings(27) })),
         });
       } else if (r === 4) {
         choice(wrap, {
-          prompt: '3 kantong → 1 kali, 9 → 2, 27 → 3. Berapa kali untuk 81 kantong?', ctx, onRight: next, columns: 4,
+          prompt: 'Perhatikan polanya: 3 kantong butuh 1 kali menimbang, 9 kantong 2 kali, dan 27 kantong 3 kali. Berapa kali menimbang untuk 81 kantong? Ketuk jawabanmu.', ctx, onRight: next, columns: 4,
           options: [4, 5, 9, 27].map((x) => ({ label: String(x), correct: x === minWeighings(81) })),
         });
       } else if (r === 5) {
         choice(wrap, {
-          prompt: 'Bagaimana kalau kantongnya 8? Paling sedikit berapa kali menimbang?', ctx, onRight: next, columns: 4,
+          prompt: 'Bagaimana kalau kantongnya 8? Kelompoknya tidak bisa dibagi tiga sama banyak. Paling sedikit berapa kali menimbang supaya kantong yang kurang pasti ketemu? Ketuk jawabanmu.', ctx, onRight: next, columns: 4,
           options: [2, 3, 4, 8].map((x) => ({ label: String(x), correct: x === minWeighings(8) })),
         });
       } else {
         const n = ctx.rand.pick([9, 12, 27]);
-        balance(wrap, ctx, { n, sly: true, limit: minWeighings(n), prompt: `${n} kantong, penjaga licik. Selesaikan dalam ${minWeighings(n)} kali menimbang!`, next });
+        balance(wrap, ctx, { n, sly: true, limit: minWeighings(n), prompt: `Ada ${n} kantong, dan penjaga rahasia licik. Bagi kantong dengan cerdik, seret ke lengan timbangan, lalu tekan Timbang. Temukan kantong yang kurang dalam ${minWeighings(n)} kali menimbang!`, next });
       }
     }
     render();
@@ -169,7 +169,7 @@ function createFree(root, ctx) {
       el('small', { class: 'small-note' }, `Paling sedikit ${minWeighings(n)} kali`)));
     const inner = el('div', { class: 'gula-inner' });
     wrap.append(inner);
-    balance(inner, ctx, { n, sly, light: Math.floor(Math.random() * n), prompt: 'Seret kantong ke lengan kiri dan kanan, lalu Timbang.', next: () => { ctx.sound.win(); inner.append(button('Main lagi', go, 'primary')); } });
+    balance(inner, ctx, { n, sly, light: Math.floor(Math.random() * n), prompt: 'Seret kantong ke lengan kiri dan kanan timbangan, lalu tekan Timbang. Setelah yakin, tekan Ini yang kurang dan ketuk kantongnya.', next: () => { ctx.sound.win(); inner.append(button('Main lagi', go, 'primary')); } });
   }
   go();
 }
@@ -190,7 +190,7 @@ function createPlan(root, ctx) {
   };
   function edit() {
     wrap.replaceChildren(
-      el('p', { class: 'prompt' }, 'Tim perencana: penimbangan pertama A B C (kiri) dengan D E F (kanan). Lengkapi penimbangan kedua.'),
+      el('p', { class: 'prompt' }, 'Tim perencana: penimbangan pertama sudah ditentukan, yaitu A B C di kiri dan D E F di kanan. Untuk setiap kemungkinan hasilnya, pilih dua kantong yang akan ditimbang pada penimbangan kedua.'),
       el('div', { class: 'plan-cards' }, OUTCOMES.map(([key, label]) => el('div', { class: 'plan-card' }, el('b', null, label),
         el('div', { class: 'row' }, 'timbang', sel(plan[key][0], (v) => { plan[key][0] = v; }), 'dengan', sel(plan[key][1], (v) => { plan[key][1] = v; })),
         el('small', null, 'Jika seimbang: kantong yang tidak ditimbang dari kelompok itu. Jika tidak: yang lebih ringan.')))),
@@ -198,7 +198,7 @@ function createPlan(root, ctx) {
   }
   function pick() {
     const cells = Array.from({ length: n }, (_, i) => onTap(el('button', { class: 'bag big', type: 'button' }, NAMES[i]), () => runPlan(i)));
-    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Tim penjaga: tim perencana tutup mata! Ketuk kantong yang kurang.'), el('div', { class: 'row' }, cells));
+    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Tim penjaga: tim perencana tutup mata dulu! Ketuk satu kantong yang akan menjadi kantong yang kurang.'), el('div', { class: 'row' }, cells));
   }
   function runPlan(light) {
     const steps = [];
@@ -215,7 +215,7 @@ function createPlan(root, ctx) {
     const ok = answer === light && a !== b && group.includes(a) && group.includes(b);
     if (ok) ctx.sound.win(); else ctx.sound.bad();
     wrap.replaceChildren(
-      el('p', { class: 'prompt' }, 'Rencana dijalankan:'),
+      el('p', { class: 'prompt' }, 'Layar menjalankan rencana tim perencana:'),
       el('ol', { class: 'why-list' }, steps.map((s) => el('li', null, s.replace(/^\d\. /, '')))),
       el('p', { class: ok ? 'reveal' : 'reveal bad' }, ok ? `Rencana berhasil: kantong ${NAMES[light]} ketemu dalam 2 kali menimbang!` : `Rencana gagal: kantong yang kurang ${NAMES[light]}, rencana menunjuk ${answer == null ? 'tidak ada' : NAMES[answer]}.`),
       el('div', { class: 'row' }, button('Coba kantong lain', pick, 'primary'), button('Ubah rencana', edit)));

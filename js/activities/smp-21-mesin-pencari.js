@@ -114,8 +114,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid membuat indeks kata, menjawab pencarian dengan DAN, ATAU, dan tanda kutip, menghitung peringkat dari kecocokan kata dan tautan, memilih kata kunci yang jitu, dan menjelaskan mengapa hasil teratas belum tentu benar.',
   extraModes: [
-    { id: 'mesin', icon: '🔎', label: 'Mesin Pencari Mini', desc: 'Ketik pencarian dengan DAN, ATAU, TANPA, dan tanda kutip; atur bobot tautan dan nyalakan halaman kosong buatan Dodo', create: createEngine },
-    { id: 'sasaran', icon: '🎯', label: 'Kata Kunci Jitu', desc: 'Tim bergiliran menulis pencarian yang menemukan halaman sasaran dengan hasil sesedikit mungkin', create: createTarget },
+    { id: 'mesin', icon: '🔎', label: 'Mesin Pencari Mini', desc: 'Ketik pencarian dengan DAN, ATAU, TANPA, dan tanda kutip. Atur bobot tautan dan nyalakan halaman kosong buatan Dodo.', create: createEngine },
+    { id: 'sasaran', icon: '🎯', label: 'Kata Kunci Jitu', desc: 'Tim bergiliran menulis pencarian yang menemukan halaman sasaran dengan hasil sesedikit mungkin.', create: createTarget },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act mesinpencari' });
@@ -132,7 +132,7 @@ export default {
       if (r === 0) pickRound(wrap, ctx, { prompt: `Perayap membuat indeks. Ketuk semua halaman yang memuat kata "${word}" (hanya kata yang persis sama).`, want: results(word), done: next,
         after: (w) => { const p = PAGES.find((x) => x.id === results(word)[0]); const n = count(p, [word]); choice(w, { prompt: `Berapa kali "${word}" muncul di ${p.id} (judul dan isi)?`, ctx, columns: 4, onRight: next, options: [1, 2, 3, 4].map((k) => ({ label: String(k), correct: k === n })) }); } });
       else if (r === 1) ask('Mengapa mesin pencari membuat indeks lebih dulu, bukan membaca semua halaman setiap kali ada yang mencari?', [['Membaca miliaran halaman setiap pencarian terlalu lama; indeks cukup dibuka seperti indeks buku', true], ['Supaya halaman web tidak rusak'], ['Karena halaman web tidak boleh dibaca'], ['Supaya hasilnya selalu benar']]);
-      else if (r === 2) pickRound(wrap, ctx, { prompt: `Ketuk semua halaman hasil pencarian ${op[0]}`, want: op[1], done: next, legend: true });
+      else if (r === 2) pickRound(wrap, ctx, { prompt: `Mesin pencari mencari ${op[0]}. Ketuk semua halaman yang muncul sebagai hasilnya.`, want: op[1], done: next, legend: true });
       else if (r === 3) ask('Pencarian air DAN terjun memberi H2, H7, H8, tetapi "air terjun" hanya H2, H8. Mengapa H7 hilang?', [['H7 memuat "terjun dari bukit" dan "air minum": kedua kata ada, tetapi tidak berurutan', true], ['H7 tidak memuat kata air'], ['Tanda kutip membuang halaman yang panjang'], ['H7 tidak punya tautan masuk']], 1, cards({ mark: [['air'], ['terjun']], small: true }));
       else if (r === 4) ask('Dibandingkan pencarian satu kata, hasil DAN selalu … dan hasil ATAU selalu …', [['DAN lebih sedikit atau sama; ATAU lebih banyak atau sama', true], ['DAN lebih banyak; ATAU lebih sedikit'], ['Keduanya selalu sama banyak'], ['DAN selalu kosong; ATAU selalu semua halaman']]);
       else if (r === 5) linksRound(wrap, ctx, { done: next });
@@ -188,7 +188,7 @@ function linksRound(wrap, ctx, { done }) {
   }
   draw();
   const pad = el('div', { class: 'keys keypad' }, [...'0123456789'].map((d) => onTap(el('button', { class: 'key', type: 'button' }, d), () => { if (finished) return; vals[focus] = Number(d); focus = Math.min(focus + 1, 7); draw(); })));
-  wrap.append(el('p', { class: 'prompt' }, 'Tautan bekerja seperti "suara" dari halaman lain.'), stage, el('div', { class: 'kode-baris' }, pad, button('Periksa', () => {
+  wrap.append(el('p', { class: 'prompt' }, 'Setiap tautan seperti satu "suara" dari halaman lain. Ketuk kotak di bawah setiap halaman, ketuk angka banyak tautan yang masuk ke halaman itu, lalu tekan Periksa.'), stage, el('div', { class: 'kode-baris' }, pad, button('Periksa', () => {
     if (finished) return;
     const bad = IDS.map((id, i) => (vals[i] !== want[id] ? i : -1)).filter((i) => i >= 0);
     if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `${bad.length} isian belum tepat.`; ctx.mistake(); return; }
@@ -236,7 +236,7 @@ function targetRound(wrap, ctx, { target, done }) {
   const draw = () => stage.replaceChildren(cards({ lit: q ? results(q) : [], small: true }));
   const qb = queryBuilder((t) => { q = t; if (!finished) draw(); });
   draw();
-  wrap.append(el('p', { class: 'prompt' }, `Tulis pencarian yang hasilnya hanya ${target}.`), qb, stage, el('div', { class: 'kode-baris' }, button('Cari', () => {
+  wrap.append(el('p', { class: 'prompt' }, `Susun kata pencarian yang hasilnya hanya ${target}. Ketuk kata dan operator untuk menyusunnya, lalu tekan Cari.`), qb, stage, el('div', { class: 'kode-baris' }, button('Cari', () => {
     if (finished) return;
     const res = results(q);
     if (!same(res, [target])) { msg.className = 'reveal bad'; msg.textContent = res.length ? `Hasilnya ${res.join(', ')}. Harus hanya ${target}.` : 'Tidak ada hasil.'; ctx.mistake(); return; }
@@ -318,7 +318,7 @@ function createTarget(root, ctx) {
     const draw = () => stage.replaceChildren(cards({ lit: q ? results(q) : [], picked: [target], small: true }));
     const qb = queryBuilder((t) => { q = t; draw(); }, { extra: ['tiket', 'anak', 'hutan', 'bukit', 'kuliner', 'resmi', 'ditutup', 'kampung', 'parasut'] });
     draw();
-    wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${turn + 1}: temukan ${target} (bingkai biru).`), qb, stage, el('div', { class: 'kode-baris' }, button('Cari', () => {
+    wrap.replaceChildren(el('p', { class: 'prompt' }, `Giliran Tim ${turn + 1}: susun pencarian yang menemukan ${target} (berbingkai biru), lalu tekan Cari.`), qb, stage, el('div', { class: 'kode-baris' }, button('Cari', () => {
       const res = results(q);
       if (!res.includes(target)) { msg.className = 'reveal bad'; msg.textContent = res.length ? `Hasil ${res.join(', ')} tidak memuat ${target}.` : 'Tidak ada hasil.'; ctx.mistake(); return; }
       best[turn] = { q, n: res.length };
@@ -331,7 +331,7 @@ function createTarget(root, ctx) {
     const min = Math.min(...best.map((b) => b.n));
     best.forEach((b, i) => { if (b.n === min) pts[i]++; });
     ctx.sound.win();
-    wrap.replaceChildren(el('p', { class: 'prompt' }, `Sasaran ${target}: hasil paling sedikit ${min}.`),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, `Sasarannya ${target}. Pencarian terbaik menghasilkan ${min} halaman saja.`),
       el('div', { class: 'ab-lapisan' }, best.map((b, i) => el('div', { class: `ab-lap-baris ${b.n === min ? 'menang' : ''}` }, el('span', null, `Tim ${i + 1}: ${b.q}`), el('b', null, `${b.n} hasil · poin ${pts[i]}${b.n === min ? ' 🏆' : ''}`)))),
       el('div', { class: 'kode-baris' }, button('Sasaran berikutnya ➜', newTarget, 'primary'), button('Selesai', setup)));
   }

@@ -379,10 +379,10 @@ export default {
   maxPlayers: 4,
   goal: 'Jaga Dompet Sekar: saldo Rp300.000 diincar penipu dari segala arah. Hitung waktu bobol sandi, peragakan pencurian akun, tangkis pesan penipuan, pilih gembok, bangun benteng akun, dan menangkan duel serangan.',
   extraModes: [
-    { id: 'kalkulator', icon: '🧮', label: 'Kalkulator Kekuatan Sandi', desc: 'Pilih jenis karakter dan panjang (tanpa mengetik kata sandi) untuk melihat banyak kemungkinan dan waktu menebaknya', create: createCalc },
-    { id: 'simulasi', icon: '📲', label: 'Simulasi Masuk Akun', desc: 'Jalankan skenario A, B, dan C langkah demi langkah; di skenario C pilih apakah Sekar menyebutkan kodenya', create: createSim },
-    { id: 'pengaturan', icon: '⚙️', label: 'Pengaturan Akun', desc: 'Layar pengaturan dompet digital rekaan dengan delapan pengaturan dan skor keamanan', create: createSettings },
-    { id: 'giliran', icon: '⚔️', label: 'Serangan dan Pertahanan', desc: 'Tim penyerang memilih kartu serangan, tim pembela memilih pertahanan dalam 20 detik; peran bergantian', create: createTeams },
+    { id: 'kalkulator', icon: '🧮', label: 'Kalkulator Kekuatan Sandi', desc: 'Pilih jenis karakter dan panjang (tanpa mengetik kata sandi) untuk melihat banyak kemungkinan dan waktu menebaknya.', create: createCalc },
+    { id: 'simulasi', icon: '📲', label: 'Simulasi Masuk Akun', desc: 'Jalankan skenario A, B, dan C langkah demi langkah. Di skenario C pilih apakah Sekar menyebutkan kodenya.', create: createSim },
+    { id: 'pengaturan', icon: '⚙️', label: 'Pengaturan Akun', desc: 'Layar pengaturan dompet digital rekaan dengan delapan pengaturan dan skor keamanan.', create: createSettings },
+    { id: 'giliran', icon: '⚔️', label: 'Serangan dan Pertahanan', desc: 'Tim penyerang memilih kartu serangan, tim pembela memilih pertahanan dalam 20 detik. Peran bergantian.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act dl33-main' });
