@@ -10010,3 +10010,4 @@ button.pw45-kotak { cursor: pointer; }
   .tu25-dadu-baris { gap: 0.25em; }
   .tu25-dadu-kelompok i { font-size: 1.2em; }
 }
+.kls-tabel.kg-klasemen { font-size: clamp(0.5rem, 2.2cqmin, 1rem); flex-shrink: 0; }
