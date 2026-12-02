@@ -48,7 +48,7 @@ export default {
   rounds: 5,
   maxPlayers: 4,
   goal: 'Anak mengenali arti ikon tombol, memilih tampilan yang mudah dipakai, dan merancang tombol yang bisa ditebak temannya.',
-  extraModes: [{ id: 'rancang', icon: '✏️', label: 'Rancang Tombol', desc: 'Satu tim menggambar tombol untuk tugas rahasia, lalu tim lain menebak tombol itu untuk apa', create: createDesign }],
+  extraModes: [{ id: 'rancang', icon: '✏️', label: 'Rancang Tombol', desc: 'Satu tim menggambar tombol untuk tugas rahasia, lalu tim lain menebak tombol itu untuk apa.', create: createDesign }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act tombol' });
     root.append(wrap);

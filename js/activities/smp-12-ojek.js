@@ -303,9 +303,9 @@ export default {
   maxPlayers: 4,
   goal: 'Murid memodelkan peta sebagai graf, menjalankan algoritma Dijkstra, menelusuri rute tercepat, menghitung ulang saat jalan ditutup, dan memakai derajat simpul untuk mencari lintasan yang melewati setiap jalan tepat sekali.',
   extraModes: [
-    { id: 'dijkstra', icon: '🗺️', label: 'Peta Dijkstra', desc: 'Pilih tempat awal, tutup atau buka jalan, lalu jalankan Dijkstra langkah demi langkah', create: createExplorer },
+    { id: 'dijkstra', icon: '🗺️', label: 'Peta Dijkstra', desc: 'Pilih tempat awal, tutup atau buka jalan, lalu jalankan Dijkstra langkah demi langkah.', create: createExplorer },
     { id: 'truk', icon: '🚛', label: 'Truk Sampah', desc: 'Gambar lintasan truk sampah, lalu tutup sebuah jalan dan lihat tempat berderajat ganjil berubah.', create: createTruck },
-    { id: 'tim', icon: '🎯', label: 'Dijkstra Bergiliran', desc: 'Dua tim bergantian memilih langkah Dijkstra di peta acak; salah pilih memberi poin ke lawan', create: createTeams },
+    { id: 'tim', icon: '🎯', label: 'Dijkstra Bergiliran', desc: 'Dua tim bergantian memilih langkah Dijkstra di peta acak. Salah pilih memberi poin ke lawan.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act ojek' });

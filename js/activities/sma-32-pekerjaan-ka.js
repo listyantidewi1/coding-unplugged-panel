@@ -234,8 +234,8 @@ export default {
   maxPlayers: 4,
   goal: 'Bursa Kerja 2035: jadilah biro konsultan karier. Tebak tugas yang disapu Gelombang KA, ubah kartu kerja Pak Joko, baca papan bursa kerja, kenali profesi KA, susun piagam pengembang, dan jadilah juri debat.',
   extraModes: [
-    { id: 'pilah', icon: '🗃', label: 'Pilah 24 Tugas', desc: 'Tandai P, E, dan T untuk 24 tugas dari enam pekerjaan, lalu pilah ke Tinggi, Sedang, dan Rendah; perbedaan dengan penilaian yang disarankan ditandai untuk didiskusikan', create: createSort },
-    { id: 'debat', icon: '🎤', label: 'Papan Skor Debat', desc: 'Debat tim pro dan kontra: moderator mengetuk poin setiap argumen, dan pengatur waktu membatasi giliran bicara satu menit', create: createDebate },
+    { id: 'pilah', icon: '🗃', label: 'Pilah 24 Tugas', desc: 'Tandai P, E, dan T untuk 24 tugas dari enam pekerjaan, lalu pilah ke Tinggi, Sedang, dan Rendah. Perbedaan dengan penilaian yang disarankan ditandai untuk didiskusikan.', create: createSort },
+    { id: 'debat', icon: '🎤', label: 'Papan Skor Debat', desc: 'Debat tim pro dan kontra: moderator mengetuk poin setiap argumen, dan pengatur waktu membatasi giliran bicara satu menit.', create: createDebate },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kj32-main' });

@@ -128,7 +128,7 @@ export default {
   rounds: 6,
   maxPlayers: 4,
   goal: 'Murid menambal motif yang sobek, menuliskan aturannya dengan huruf, dan mengenali aturan yang sama pada bentuk yang berbeda.',
-  extraModes: [{ id: 'rancang', icon: '🎨', label: 'Rancang Motif', desc: 'Satu tim menyusun motif sembilan bentuk secara diam-diam, lalu tim lain menebak aturannya', create: createDesign }],
+  extraModes: [{ id: 'rancang', icon: '🎨', label: 'Rancang Motif', desc: 'Satu tim menyusun motif sembilan bentuk secara diam-diam, lalu tim lain menebak aturannya.', create: createDesign }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act batik' });
     root.append(wrap);

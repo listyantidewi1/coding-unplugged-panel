@@ -408,9 +408,9 @@ export default {
   maxPlayers: 4,
   goal: 'Telusuri aplikasi nomor antrean kantor desa klik demi klik, temukan mengapa nomornya tidak tampil, tambahkan tombol untuk petugas, lalu selidiki kapan kode JavaScript dijalankan.',
   extraModes: [
-    { id: 'tiruan', icon: '🖥️', label: 'Halaman Tiruan', desc: 'Sunting HTML dan JavaScript, tekan Jalankan, lalu klik tombol di halaman; konsol dan pohon DOM menunjukkan apa yang terjadi', create: createSandbox },
-    { id: 'telusur', icon: '🔎', label: 'Penelusur Kejadian', desc: 'Setiap klik menyorot baris penangan yang dijalankan, lengkap dengan nilai terakhir dan dipanggil', create: createTrace },
-    { id: 'giliran', icon: '🧪', label: 'Penulis dan Penguji', desc: 'Satu tim menyusun penangan tombol baru, tim lain menyusun urutan klik untuk mengujinya', create: createTeams },
+    { id: 'tiruan', icon: '🖥️', label: 'Halaman Tiruan', desc: 'Sunting HTML dan JavaScript, tekan Jalankan, lalu klik tombol di halaman. Konsol dan pohon DOM menunjukkan apa yang terjadi.', create: createSandbox },
+    { id: 'telusur', icon: '🔎', label: 'Penelusur Kejadian', desc: 'Setiap klik menyorot baris penangan yang dijalankan, lengkap dengan nilai terakhir dan dipanggil.', create: createTrace },
+    { id: 'giliran', icon: '🧪', label: 'Penulis dan Penguji', desc: 'Satu tim menyusun penangan tombol baru, tim lain menyusun urutan klik untuk mengujinya.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act web-antrean tp51-main' }); root.append(wrap);

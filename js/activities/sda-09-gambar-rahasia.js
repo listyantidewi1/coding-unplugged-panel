@@ -227,8 +227,8 @@ export default {
   maxPlayers: 4,
   goal: 'Anak mewarnai kisi sesuai kode biner per baris dan memahami bahwa gambar disimpan komputer sebagai angka.',
   extraModes: [
-    { id: 'pasangan', icon: '👫', label: 'Berpasangan', desc: 'Satu anak menggambar dan mengirim kodenya saja, lalu temannya menggambar ulang dari kode itu', create: createPair },
-    { id: 'kreasi', icon: '✏️', label: 'Buat Gambar', desc: 'Anak menggambar sendiri dan melihat kode angka setiap baris', create: createOwn },
+    { id: 'pasangan', icon: '👫', label: 'Berpasangan', desc: 'Satu anak menggambar dan mengirim kodenya saja, lalu temannya menggambar ulang dari kode itu.', create: createPair },
+    { id: 'kreasi', icon: '✏️', label: 'Buat Gambar', desc: 'Anak menggambar sendiri dan melihat kode angka setiap baris.', create: createOwn },
   ],
   create: createPuzzles,
 };

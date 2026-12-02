@@ -157,9 +157,9 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menjalankan perintah arah dengan angka di kisi titik, memakai kartu angkat dan turunkan pensil, dan menulis program untuk sebuah gambar.',
   extraModes: [
-    { id: 'kisi', icon: '✏️', label: 'Kisi Pensil Robot', desc: 'Susun kartu arah dan angka sendiri, lalu lihat pensil robot menggambarnya di kisi', create: createGrid },
-    { id: 'target', icon: '🎯', label: 'Tiru Gambar', desc: 'Tulis program yang membuat gambar sama persis dengan gambar target', create: createTarget },
-    { id: 'dikte', icon: '🗣️', label: 'Program Dibacakan', desc: 'Satu tim membacakan programnya, tim lain menyusun kartu dari yang didengar, lalu kedua gambar dibandingkan', create: createDictate },
+    { id: 'kisi', icon: '✏️', label: 'Kisi Pensil Robot', desc: 'Susun kartu arah dan angka sendiri, lalu lihat pensil robot menggambarnya di kisi.', create: createGrid },
+    { id: 'target', icon: '🎯', label: 'Tiru Gambar', desc: 'Tulis program yang membuat gambar sama persis dengan gambar target.', create: createTarget },
+    { id: 'dikte', icon: '🗣️', label: 'Program Dibacakan', desc: 'Satu tim membacakan programnya, tim lain menyusun kartu dari yang didengar, lalu kedua gambar dibandingkan.', create: createDictate },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act gambar-perintah' });

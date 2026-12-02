@@ -507,9 +507,9 @@ export default {
   maxPlayers: 4,
   goal: 'Murid mencoba dua cara rakus untuk mengisi bagasi 10 kg dan menemukan di mana keduanya gagal, menghitung banyak kemungkinan bila mencoba semua, mengisi tabel pemrograman dinamis dan menelusuri isinya, serta membandingkan ketiga cara.',
   extraModes: [
-    { id: 'koper', icon: '🧳', label: 'Koper Virtual', desc: 'Masukkan atau keluarkan oleh-oleh, jalankan cara rakus langkah demi langkah, dan bandingkan dengan nilai terbaik; pakai daftar contoh atau daftar acak', create: createSuitcase },
-    { id: 'dp', icon: '📋', label: 'Tabel Pemrograman Dinamis', desc: 'Isi tabel baris demi baris; layar menyorot dua sel yang dibandingkan dan memeriksa jawabannya', create: createTable },
-    { id: 'giliran', icon: '🔁', label: 'Koper Bergiliran', desc: 'Setiap tim punya koper sendiri dan bergantian memasukkan atau mengeluarkan satu oleh-oleh; setelah enam putaran nilai koper dibandingkan', create: createTeams },
+    { id: 'koper', icon: '🧳', label: 'Koper Virtual', desc: 'Masukkan atau keluarkan oleh-oleh, jalankan cara rakus langkah demi langkah, dan bandingkan dengan nilai terbaik. Pakai daftar contoh atau daftar acak.', create: createSuitcase },
+    { id: 'dp', icon: '📋', label: 'Tabel Pemrograman Dinamis', desc: 'Isi tabel baris demi baris. Layar menyorot dua sel yang dibandingkan dan memeriksa jawabannya.', create: createTable },
+    { id: 'giliran', icon: '🔁', label: 'Koper Bergiliran', desc: 'Setiap tim punya koper sendiri dan bergantian memasukkan atau mengeluarkan satu oleh-oleh. Setelah enam putaran nilai koper dibandingkan.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act bagasi kb10-main' });

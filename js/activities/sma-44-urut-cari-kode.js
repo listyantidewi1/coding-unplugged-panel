@@ -287,9 +287,9 @@ export default {
   maxPlayers: 4,
   goal: 'Telusuri pengurutan sisip dan pencarian biner pada nomor antrean puskesmas, tuliskan invariannya, temukan tiga kesalahan selisih satu dengan masukan yang tepat, lalu pakai sorted() dan bisect.',
   extraModes: [
-    { id: 'telusur', icon: '🔎', label: 'Penelusur dengan Sorotan List', desc: 'Jalankan urut_sisip atau cari_biner langkah demi langkah: kunci, penunjuk j, kiri, kanan, tengah, dan bagian yang sudah urut terlihat di list', create: createTracer },
-    { id: 'versi', icon: '🆚', label: 'Versi Kode Berdampingan', desc: 'Jalankan masukan yang sama pada versi benar dan versi A, B, atau C, lalu bandingkan keluarannya', create: createCompare },
-    { id: 'giliran', icon: '🐞', label: 'Bongkar Selisih Satu', desc: 'Satu tim memilih perubahan selisih satu secara diam-diam, tim lain mengetik masukan uji sampai keluarannya berbeda', create: createTeams },
+    { id: 'telusur', icon: '🔎', label: 'Penelusur dengan Sorotan List', desc: 'Jalankan urut_sisip atau cari_biner langkah demi langkah: kunci, penunjuk j, kiri, kanan, tengah, dan bagian yang sudah urut terlihat di list.', create: createTracer },
+    { id: 'versi', icon: '🆚', label: 'Versi Kode Berdampingan', desc: 'Jalankan masukan yang sama pada versi benar dan versi A, B, atau C, lalu bandingkan keluarannya.', create: createCompare },
+    { id: 'giliran', icon: '🐞', label: 'Bongkar Selisih Satu', desc: 'Satu tim memilih perubahan selisih satu secara diam-diam, tim lain mengetik masukan uji sampai keluarannya berbeda.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act lk44-main' });

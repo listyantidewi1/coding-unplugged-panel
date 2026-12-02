@@ -357,8 +357,8 @@ export default {
   maxPlayers: 4,
   goal: 'Telusuri program pengering gabah dengan garis waktu, hitung bacaan sensor, temukan mengapa delay membuat tombol tidak terdengar, lalu buat satu tekanan tombol terhitung tepat satu kali.',
   extraModes: [
-    { id: 'simulator', icon: '🔌', label: 'Simulator Papan', desc: 'Jalankan versi 1, 2, 3, usulan Dodi, Rina, atau Rudi; geser sensor, tekan tombol rapi atau memantul, dan lihat garis waktunya sampai per milidetik', create: createSim },
-    { id: 'giliran', icon: '🎯', label: 'Tebak Keluaran Papan', desc: 'Satu tim menyusun kejadian sensor dan tombol, tim lain menebak KIPAS, LAMPU, dan darurat sebelum simulasi dijalankan', create: createTeams },
+    { id: 'simulator', icon: '🔌', label: 'Simulator Papan', desc: 'Jalankan versi 1, 2, 3, usulan Dodi, Rina, atau Rudi. Geser sensor, tekan tombol rapi atau memantul, dan lihat garis waktunya sampai per milidetik.', create: createSim },
+    { id: 'giliran', icon: '🎯', label: 'Tebak Keluaran Papan', desc: 'Satu tim menyusun kejadian sensor dan tombol, tim lain menebak KIPAS, LAMPU, dan darurat sebelum simulasi dijalankan.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act mikrokontroler pg56-main' }); root.append(wrap);

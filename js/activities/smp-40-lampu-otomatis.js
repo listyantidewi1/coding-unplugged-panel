@@ -97,8 +97,8 @@ export default {
   maxPlayers: 4,
   goal: 'Telusuri perulangan utama lampu kelas menit demi menit, temukan mengapa lampu berkedip, perbaiki dengan keadaan, lalu tambahkan sakelar manual tanpa merusak aturan otomatis.',
   extraModes: [
-    { id: 'kelas', icon: '🏫', label: 'Simulasi Kelas', desc: 'Geser langit dari terang ke gelap, beri gerakan, tekan sakelar, dan majukan jam menit demi menit untuk Versi 1, 2, 3 atau draf Bima. Baris program yang dijalankan menyala', create: createSim },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak Lampu', desc: 'Satu tim menyusun kejadian menit berikutnya, tim lain menebak keadaan lampu dan nilai diam sebelum program berjalan', create: createTeams },
+    { id: 'kelas', icon: '🏫', label: 'Simulasi Kelas', desc: 'Geser langit dari terang ke gelap, beri gerakan, tekan sakelar, dan majukan jam menit demi menit untuk Versi 1, 2, 3 atau draf Bima. Baris program yang dijalankan menyala.', create: createSim },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak Lampu', desc: 'Satu tim menyusun kejadian menit berikutnya, tim lain menebak keadaan lampu dan nilai diam sebelum program berjalan.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act lampu-otomatis' });

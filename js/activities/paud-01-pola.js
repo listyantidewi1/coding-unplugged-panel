@@ -186,7 +186,7 @@ export default {
   rounds: 6,
   maxPlayers: 4,
   goal: 'Anak melanjutkan pola berulang, menemukan bentuk yang tidak sesuai, dan membuat pola sendiri.',
-  extraModes: [{ id: 'kreasi', icon: '✏️', label: 'Buat Pola', desc: 'Anak menyusun enam bentuk menjadi pola berulang buatannya sendiri', create: createOwn }],
+  extraModes: [{ id: 'kreasi', icon: '✏️', label: 'Buat Pola', desc: 'Anak menyusun enam bentuk menjadi pola berulang buatannya sendiri.', create: createOwn }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act pola' });
     root.append(wrap);

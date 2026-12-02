@@ -335,8 +335,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid memeriksa usulan pembagian karung ke dua truk, mencari pembagian yang adil, menghitung 2ⁿ kemungkinan dan waktunya, mencoba cara rakus, dan membandingkan memeriksa dengan mencari pada sudoku dan PIN sebagai pengantar P dan NP.',
   extraModes: [
-    { id: 'truk', icon: '🚚', label: 'Dua Truk', desc: 'Pindahkan karung antartruk dengan pemeriksaan seketika dan penghitung percobaan; tombol cara rakus, pencarian komputer, dan kalkulator 2ⁿ', create: createTrucks },
-    { id: 'giliran', icon: '🔁', label: 'Teka-teki Rahasia', desc: 'Satu tim diam-diam membagi karung; layar menambah karung penyeimbang. Tim berikutnya mencari pembagian adil dengan percobaan terbatas', create: createTeams },
+    { id: 'truk', icon: '🚚', label: 'Dua Truk', desc: 'Pindahkan karung antartruk dengan pemeriksaan seketika dan penghitung percobaan. Tombol cara rakus, pencarian komputer, dan kalkulator 2ⁿ.', create: createTrucks },
+    { id: 'giliran', icon: '🔁', label: 'Teka-teki Rahasia', desc: 'Satu tim diam-diam membagi karung. Layar menambah karung penyeimbang. Tim berikutnya mencari pembagian adil dengan percobaan terbatas.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act mudah-dicek gk11-main' });

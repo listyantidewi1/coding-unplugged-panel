@@ -113,7 +113,7 @@ function bitSum({ values, skin, opening, prompt, readPrompt, freePrompt, extraMo
     maxPlayers: 4,
     extraModes: [
       ...extraModes.map((m) => ({ ...m, create: practice(m.values || values, m.kind, m.min) })),
-      { id: 'kreasi', icon: '🔎', label: 'Jelajah Bebas', desc: 'Coba sendiri sesukamu, atau tekan Hitung dan amati polanya saat bilangan naik satu per satu', create: createFree },
+      { id: 'kreasi', icon: '🔎', label: 'Jelajah Bebas', desc: 'Coba sendiri sesukamu, atau tekan Hitung dan amati polanya saat bilangan naik satu per satu.', create: createFree },
     ],
     create(root, ctx) {
       const wrap = el('div', { class: 'act bitsum' });
@@ -217,8 +217,8 @@ export const sdaTimbangan = bitSum({
   readPrompt: 'Pak Darto mencatat anak timbangan yang dipakai dengan 1, dan yang tidak dipakai dengan 0. Baca catatannya. Berapa kilogram berat berasnya? Ketuk jawabanmu.',
   freePrompt: 'Ketuk anak timbangan untuk menaruh atau mengambilnya, lalu lihat jumlah kilogramnya. Tekan Hitung untuk melihat berat naik satu per satu dan amati polanya.',
   extraModes: [
-    { id: 'kebalikan', icon: '🔁', label: 'Baca Catatan', desc: 'Catatan 1 dan 0 dari Pak Darto tampil di layar, lalu anak menebak berat berasnya', kind: 'baca' },
-    { id: 'tantangan', icon: '🏋️', label: 'Tantangan 16 kg', desc: 'Ada anak timbangan baru 16 kg. Timbang beras seberat 16 sampai 31 kg', values: [16, 8, 4, 2, 1], min: 16 },
+    { id: 'kebalikan', icon: '🔁', label: 'Baca Catatan', desc: 'Catatan 1 dan 0 dari Pak Darto tampil di layar, lalu anak menebak berat berasnya.', kind: 'baca' },
+    { id: 'tantangan', icon: '🏋️', label: 'Tantangan 16 kg', desc: 'Ada anak timbangan baru 16 kg. Timbang beras seberat 16 sampai 31 kg.', values: [16, 8, 4, 2, 1], min: 16 },
   ],
   goal: 'Pedagang hanya punya anak timbangan 1, 2, 4, dan 8 kg. Anak menimbang 1–15 kg dan mencatat timbangan yang dipakai (1) atau tidak (0).',
 });
@@ -240,8 +240,8 @@ export const sdlLampuGapura = bitSum({
   readPrompt: 'Lihat lampu gapura yang menyala. Jumlahkan nilai semua lampu yang menyala. Angka berapa yang ditampilkan gapura? Ketuk jawabanmu.',
   freePrompt: 'Nyalakan dan matikan lampu, atau tekan Hitung dan amati lampu mana yang paling sering berganti.',
   extraModes: [
-    { id: 'kebalikan', icon: '🔁', label: 'Baca Kode', desc: 'Beberapa lampu sudah menyala, lalu anak menebak bilangan yang ditampilkan', kind: 'baca' },
-    { id: 'tantangan', icon: '➕', label: 'Lampu Keenam', desc: 'Pak RT menambah lampu keenam bernilai 32. Tampilkan bilangan 32 sampai 63', values: [32, 16, 8, 4, 2, 1], min: 32 },
+    { id: 'kebalikan', icon: '🔁', label: 'Baca Kode', desc: 'Beberapa lampu sudah menyala, lalu anak menebak bilangan yang ditampilkan.', kind: 'baca' },
+    { id: 'tantangan', icon: '➕', label: 'Lampu Keenam', desc: 'Pak RT menambah lampu keenam bernilai 32. Tampilkan bilangan 32 sampai 63.', values: [32, 16, 8, 4, 2, 1], min: 32 },
   ],
   goal: 'Lima lampu gapura bernilai 16, 8, 4, 2, 1. Anak menyalakan lampu untuk menampilkan tanggal 17 dan bulan 8, lalu menulis kodenya dengan 0 dan 1.',
 });

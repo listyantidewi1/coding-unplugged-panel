@@ -131,8 +131,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid mewarnai gambar dari kode warna, menghitung piksel, membandingkan resolusi, dan menghitung bit yang dibutuhkan sebuah gambar.',
   extraModes: [
-    { id: 'pasangan', icon: '👫', label: 'Berpasangan', desc: 'Satu anak menggambar dan hanya mengirim kodenya, lalu temannya menggambar ulang dari kode itu', create: createPair },
-    { id: 'kreasi', icon: '✏️', label: 'Karyaku', desc: 'Buat gambar 6 × 6 dengan empat warna dan lihat kode angkanya muncul langsung', create: createOwn },
+    { id: 'pasangan', icon: '👫', label: 'Berpasangan', desc: 'Satu anak menggambar dan hanya mengirim kodenya, lalu temannya menggambar ulang dari kode itu.', create: createPair },
+    { id: 'kreasi', icon: '✏️', label: 'Karyaku', desc: 'Buat gambar 6 × 6 dengan empat warna dan lihat kode angkanya muncul langsung.', create: createOwn },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act piksel' });

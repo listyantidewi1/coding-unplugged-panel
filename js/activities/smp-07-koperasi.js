@@ -44,10 +44,10 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menemukan masalah catatan yang tidak rapi, menyaring dan menjumlah data dengan syarat, menghubungkan dua tabel lewat kode unik, dan membaca rumus SUMIF dan COUNTIF.',
   extraModes: [
-    { id: 'saringan', icon: '🔎', label: 'Saringan dan Penjumlah', desc: 'Pilih syarat, hitung baris atau jumlahkan kolom; rumus lembar kerjanya ikut tampil', create: createFilter },
-    { id: 'harga', icon: '🏷️', label: 'Uji Perubahan Harga', desc: 'Ubah satu harga di tabel Barang dan lihat semua pendapatan ikut berubah', create: createPrices },
+    { id: 'saringan', icon: '🔎', label: 'Saringan dan Penjumlah', desc: 'Pilih syarat, hitung baris atau jumlahkan kolom. Rumus lembar kerjanya ikut tampil.', create: createFilter },
+    { id: 'harga', icon: '🏷️', label: 'Uji Perubahan Harga', desc: 'Ubah satu harga di tabel Barang dan lihat semua pendapatan ikut berubah.', create: createPrices },
     { id: 'masalah', icon: '🕵️', label: 'Pemburu Masalah', desc: 'Ketuk baris catatan lama yang bermasalah dan lihat jenis masalahnya.', create: createHunt },
-    { id: 'tim', icon: '🤝', label: 'Tim Bertanya, Tim Menjawab', desc: 'Tim A menyusun pertanyaan dari templat, tim B menjawab dengan saringan', create: createTeams },
+    { id: 'tim', icon: '🤝', label: 'Tim Bertanya, Tim Menjawab', desc: 'Tim A menyusun pertanyaan dari templat, tim B menjawab dengan saringan.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act koperasi' });

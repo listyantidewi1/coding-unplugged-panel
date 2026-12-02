@@ -6,7 +6,7 @@
 import { el, onTap, button, shake } from '../core/util.js';
 import { choice, dnd } from '../core/kit.js';
 
-const LIGHTS = { H: { icon: '🟢', name: 'Hijau', desc: 'boleh dibagikan' }, K: { icon: '🟡', name: 'Kuning', desc: 'tanya orang tua dulu' }, M: { icon: '🔴', name: 'Merah', desc: 'rahasia, jangan dibagikan' } };
+const LIGHTS = { H: { icon: '🟢', name: 'Hijau', desc: 'boleh dibagikan.' }, K: { icon: '🟡', name: 'Kuning', desc: 'tanya orang tua dulu.' }, M: { icon: '🔴', name: 'Merah', desc: 'rahasia, jangan dibagikan.' } };
 export const INFO = [
   { no: 1, icon: '🏷️', text: 'Nama panggilan', key: 'H', why: 'Nama panggilan saja tidak cukup untuk menemukanmu.' },
   { no: 2, icon: '⚽', text: 'Hobi, misalnya bermain bola', key: 'H', why: 'Hobi aman dibagikan dan bisa jadi bahan obrolan.' },

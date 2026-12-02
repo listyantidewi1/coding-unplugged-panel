@@ -481,9 +481,9 @@ export default {
   maxPlayers: 4,
   goal: 'Redaksi Hemat Air: bedah prompt kampanye OSIS, cap jawaban KA dengan rubrik dan Kartu Fakta, rakit prompt dari kartu, lacak kartu pengecoh, perbaiki berulang, pilah data yang boleh dimasukkan ke KA, lalu duel Jadilah KA.',
   extraModes: [
-    { id: 'perakit', icon: '🧩', label: 'Perakit Prompt', desc: 'Rakit prompt dari tiga belas kartu; jawaban bernaskah berubah sesuai kartu pengecoh, lalu nilai dengan rubrik', create: createAssembler },
-    { id: 'penilai', icon: '📋', label: 'Penilai Rubrik', desc: 'Beri kode AK, SU, BI, RE, atau ✓ pada Jawaban A, B, dan D, lalu lihat skor rubrik dan Kartu Fakta terkait', create: createGrader },
-    { id: 'giliran', icon: '🎴', label: 'Prompt Antartim', desc: 'Tim bergiliran mengisi satu slot prompt-nya; skor tim adalah skor rubrik jawaban rakitannya. Kartu X membuat giliran hangus', create: createTeams },
+    { id: 'perakit', icon: '🧩', label: 'Perakit Prompt', desc: 'Rakit prompt dari tiga belas kartu. Jawaban bernaskah berubah sesuai kartu pengecoh, lalu nilai dengan rubrik.', create: createAssembler },
+    { id: 'penilai', icon: '📋', label: 'Penilai Rubrik', desc: 'Beri kode AK, SU, BI, RE, atau ✓ pada Jawaban A, B, dan D, lalu lihat skor rubrik dan Kartu Fakta terkait.', create: createGrader },
+    { id: 'giliran', icon: '🎴', label: 'Prompt Antartim', desc: 'Tim bergiliran mengisi satu slot prompt-nya. Skor tim adalah skor rubrik jawaban rakitannya. Kartu X membuat giliran hangus.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act rd27-main' });

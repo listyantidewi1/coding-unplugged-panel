@@ -119,8 +119,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menemukan kantong yang lebih ringan dengan menimbang sesedikit mungkin, membandingkan cara dua kelompok dan tiga kelompok, dan menemukan pola kelipatan tiga.',
   extraModes: [
-    { id: 'timbangan', icon: '⚖️', label: 'Timbangan Virtual', desc: 'Pilih 8, 9, 12, atau 27 kantong dan cari yang kurang. Nyalakan Mode Licik untuk menguji apakah rencanamu benar-benar terbaik', create: createFree },
-    { id: 'rencana', icon: '📝', label: 'Rencana Jika–Maka', desc: 'Satu tim menyusun rencana penimbangan untuk 9 kantong, tim lain diam-diam memilih kantong yang kurang, lalu layar menjalankan rencananya', create: createPlan },
+    { id: 'timbangan', icon: '⚖️', label: 'Timbangan Virtual', desc: 'Pilih 8, 9, 12, atau 27 kantong dan cari yang kurang. Nyalakan Mode Licik untuk menguji apakah rencanamu benar-benar terbaik.', create: createFree },
+    { id: 'rencana', icon: '📝', label: 'Rencana Jika–Maka', desc: 'Satu tim menyusun rencana penimbangan untuk 9 kantong, tim lain diam-diam memilih kantong yang kurang, lalu layar menjalankan rencananya.', create: createPlan },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act gula' });

@@ -161,6 +161,9 @@ button:focus-visible, a:focus-visible { outline: 4px solid #f59e0b; outline-offs
 
 /* ---------- play stage ---------- */
 .play { flex: 1; min-height: 0; position: relative; }
+.cara-main { display: flex; align-items: center; gap: 0.6rem; margin: 0; padding: 0.35rem 0.8rem; background: #fef9c3; border-bottom: 1px solid #fde68a; font-size: clamp(0.8rem, 1.6vmin, 1.1rem); line-height: 1.3; }
+.cara-main > span { flex: 1; }
+.cara-main .btn.icon.kecil { width: 2rem; height: 2rem; min-height: 0; font-size: 0.9rem; flex-shrink: 0; }
 .stage { position: absolute; inset: 0; display: grid; gap: 6px; padding: 6px; background: #cbd5e1; }
 .players-1 { grid-template-columns: 1fr; }
 .players-2 { grid-template-columns: 1fr 1fr; }

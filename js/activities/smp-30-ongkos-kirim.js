@@ -48,10 +48,10 @@ export default {
   maxPlayers: 4,
   goal: 'Ubah papan tarif loket paket menjadi pseudocode, temukan bug yang hanya muncul tepat di batas 1 kg dan 5 kg, susun kasus uji nilai batas, dan perbaiki urutan pemeriksaan.',
   extraModes: [
-    { id: 'kalkulator', icon: '🧾', label: 'Kalkulator dari Pseudocode', desc: 'Pilih tanda dan rumus di program, kirim paket, lihat cabang yang menyala; cabang yang belum pernah dijalankan tampil abu-abu', create: createCalc },
-    { id: 'uji', icon: '🧪', label: 'Tabel Kasus Uji', desc: 'Tambahkan kasus uji dan hasil yang diharapkan; semua kasus dijalankan pada program benar, program Bayu, dan program Dewa', create: createTests },
-    { id: 'garis', icon: '📏', label: 'Garis Bilangan Berat', desc: 'Berat 0–10 kg diwarnai menurut tarif; lihat batasnya bergeser saat tanda < diganti ≤', create: createLine },
-    { id: 'giliran', icon: '🕵️', label: 'Tebak Program Rahasia', desc: 'Satu tim memilih program rahasia, tim lain mengirim paket pengecoh dan menebak programnya dengan kasus uji sesedikit mungkin', create: createTeams },
+    { id: 'kalkulator', icon: '🧾', label: 'Kalkulator dari Pseudocode', desc: 'Pilih tanda dan rumus di program, kirim paket, lihat cabang yang menyala. Cabang yang belum pernah dijalankan tampil abu-abu.', create: createCalc },
+    { id: 'uji', icon: '🧪', label: 'Tabel Kasus Uji', desc: 'Tambahkan kasus uji dan hasil yang diharapkan. Semua kasus dijalankan pada program benar, program Bayu, dan program Dewa.', create: createTests },
+    { id: 'garis', icon: '📏', label: 'Garis Bilangan Berat', desc: 'Berat 0–10 kg diwarnai menurut tarif. Lihat batasnya bergeser saat tanda < diganti ≤.', create: createLine },
+    { id: 'giliran', icon: '🕵️', label: 'Tebak Program Rahasia', desc: 'Satu tim memilih program rahasia, tim lain mengirim paket pengecoh dan menebak programnya dengan kasus uji sesedikit mungkin.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act ongkos-kirim' });

@@ -444,11 +444,11 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menemukan celah pada undian yang bergantung pada satu orang atau orang terakhir, menghitung undian amplop terkunci dan menunjukkan bahwa persekongkolan tidak berguna selama satu anggota jujur, merumuskan sifat menyembunyikan dan mengikat, memakai sidik dengan garam sebagai amplop digital, menghitung rata-rata rahasia, dan membedakan apa yang bisa dan tidak bisa dilindungi sebuah protokol.',
   extraModes: [
-    { id: 'undian', icon: '✉️', label: 'Undian Amplop', desc: '4–6 pemain bergiliran memasukkan angka rahasia; amplop terkunci, lalu dibuka bersama dan pemenang dihitung', create: createDraw },
-    { id: 'curang', icon: '🎭', label: 'Coba Curang', desc: 'Atur angka para pencurang dan lihat peluang setiap anggota menang, dengan cara "orang terakhir" dan dengan amplop terkunci', create: createCheat },
-    { id: 'sidik', icon: '🔏', label: 'Sidik Digital', desc: 'Mesin sidik rekaan: tebak angka dari sidik tanpa garam dan dengan garam, lalu periksa pembukaan', create: createHash },
-    { id: 'rata', icon: '⭕', label: 'Rata-rata Rahasia', desc: 'Simulasi duduk melingkar: lihat kertas yang diterima setiap pemain dan apa yang terbongkar bila dua pemain bersekongkol', create: createRing },
-    { id: 'giliran', icon: '🕵️', label: 'Tim Pencurang', desc: 'Satu tim diam-diam memakai satu celah; tim lain menebak celah dan aturan penutupnya', create: createTeams },
+    { id: 'undian', icon: '✉️', label: 'Undian Amplop', desc: '4–6 pemain bergiliran memasukkan angka rahasia. Amplop terkunci, lalu dibuka bersama dan pemenang dihitung.', create: createDraw },
+    { id: 'curang', icon: '🎭', label: 'Coba Curang', desc: 'Atur angka para pencurang dan lihat peluang setiap anggota menang, dengan cara "orang terakhir" dan dengan amplop terkunci.', create: createCheat },
+    { id: 'sidik', icon: '🔏', label: 'Sidik Digital', desc: 'Mesin sidik rekaan: tebak angka dari sidik tanpa garam dan dengan garam, lalu periksa pembukaan.', create: createHash },
+    { id: 'rata', icon: '⭕', label: 'Rata-rata Rahasia', desc: 'Simulasi duduk melingkar: lihat kertas yang diterima setiap pemain dan apa yang terbongkar bila dua pemain bersekongkol.', create: createRing },
+    { id: 'giliran', icon: '🕵️', label: 'Tim Pencurang', desc: 'Satu tim diam-diam memakai satu celah. Tim lain menebak celah dan aturan penutupnya.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act arisan-jujur aj22-main' });

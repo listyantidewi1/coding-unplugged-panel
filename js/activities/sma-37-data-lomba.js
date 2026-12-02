@@ -364,10 +364,10 @@ export default {
   maxPlayers: 4,
   goal: 'Ambil data nilai lomba dari list dan dictionary, susun peringkat dengan tuple, cari juara setiap mata lomba, hitung frekuensi juara umum, lalu temukan dan perbaiki bug alias.',
   extraModes: [
-    { id: 'struktur', icon: '🗃️', label: 'Kotak Struktur Data', desc: 'List tampil sebagai kotak bernomor indeks dan dictionary sebagai kartu kunci–nilai; kotak yang dibaca atau diubah menyala', create: createStruktur },
+    { id: 'struktur', icon: '🗃️', label: 'Kotak Struktur Data', desc: 'List tampil sebagai kotak bernomor indeks dan dictionary sebagai kartu kunci–nilai. Kotak yang dibaca atau diubah menyala.', create: createStruktur },
     { id: 'alias', icon: '🏷️', label: 'Panah Alias', desc: 'Setiap variabel adalah label dengan panah ke objeknya. Bandingkan b = a dengan .copy()', create: createAlias },
-    { id: 'peringkat', icon: '🏆', label: 'Pengurut Peringkat', desc: 'Tuple setiap regu sebelum dan sesudah diurutkan. Ubah nilai P3K Melati dan nyalakan P3K sebagai penentu', create: createPeringkat },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Perintah dan Tebakan', desc: 'Satu tim memilih perintah, tim berikutnya menebak isi struktur data sesudahnya', create: createTeams },
+    { id: 'peringkat', icon: '🏆', label: 'Pengurut Peringkat', desc: 'Tuple setiap regu sebelum dan sesudah diurutkan. Ubah nilai P3K Melati dan nyalakan P3K sebagai penentu.', create: createPeringkat },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Perintah dan Tebakan', desc: 'Satu tim memilih perintah, tim berikutnya menebak isi struktur data sesudahnya.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act pr37-main' });

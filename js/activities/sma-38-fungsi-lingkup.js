@@ -417,10 +417,10 @@ export default {
   maxPlayers: 4,
   goal: 'Temukan bug salin-tempel di program jadwal piket, ringkas menjadi fungsi, bedakan menampilkan dan mengembalikan, telusuri tumpukan bingkai fungsi, lalu perbaiki galat variabel lokal dan global.',
   extraModes: [
-    { id: 'tumpukan', icon: '📚', label: 'Tumpukan Pemanggilan', desc: 'Setiap pemanggilan fungsi menambah bingkai berisi parameter dan variabel lokal, dan bingkai hilang saat return', create: createStack },
-    { id: 'ringkas', icon: '✂️', label: 'Peringkas Kode', desc: 'Warnai blok yang berulang, susun versi ringkas, lalu bandingkan keluaran dan banyak barisnya', create: createRingkas },
-    { id: 'bug', icon: '🐞', label: 'Sakelar Bug', desc: 'Nyalakan bug Kamis, hapus K6, atau jalankan program lokal-global, dan lihat galat beserta barisnya', create: createBug },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Ringkas Program', desc: 'Setiap tim mendapat program berulang dan memilih versi ringkasnya. Poin untuk keluaran yang sama dan baris paling sedikit', create: createTeams },
+    { id: 'tumpukan', icon: '📚', label: 'Tumpukan Pemanggilan', desc: 'Setiap pemanggilan fungsi menambah bingkai berisi parameter dan variabel lokal, dan bingkai hilang saat return.', create: createStack },
+    { id: 'ringkas', icon: '✂️', label: 'Peringkas Kode', desc: 'Warnai blok yang berulang, susun versi ringkas, lalu bandingkan keluaran dan banyak barisnya.', create: createRingkas },
+    { id: 'bug', icon: '🐞', label: 'Sakelar Bug', desc: 'Nyalakan bug Kamis, hapus K6, atau jalankan program lokal-global, dan lihat galat beserta barisnya.', create: createBug },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Ringkas Program', desc: 'Setiap tim mendapat program berulang dan memilih versi ringkasnya. Poin untuk keluaran yang sama dan baris paling sedikit.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act bf38-main' });

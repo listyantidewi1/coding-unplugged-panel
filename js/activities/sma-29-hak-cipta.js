@@ -361,10 +361,10 @@ export default {
   maxPlayers: 4,
   goal: 'Stan Bazar Lolos Inspeksi: pilah mitos dan fakta hak cipta, jalankan mesin lisensi Creative Commons, sidangkan sepuluh kasus bazar, rakit label pameran, kenali tiga meja hukum, lalu lolos inspeksi stan.',
   extraModes: [
-    { id: 'kasus', icon: '🗂', label: 'Kuis Kasus', desc: 'Sepuluh kartu kasus bazar dipilah ke boleh, boleh dengan syarat, atau tidak boleh, lengkap dengan pembahasan, undang-undang, dan cara lain', create: createCases },
-    { id: 'lisensi', icon: '🎛', label: 'Perakit Lisensi', desc: 'Nyalakan lambang BY, SA, NC, dan ND; lihat nama lisensinya dan apakah karya boleh dijual dan diubah', create: createLicense },
-    { id: 'atribusi', icon: '🏷', label: 'Penyusun Atribusi', desc: 'Susun atribusi lengkap dari potongan judul, pencipta, sumber, lisensi, dan keterangan perubahan', create: createAttrib },
-    { id: 'giliran', icon: '⚖️', label: 'Kasus Antartim', desc: 'Tim bergiliran memilah satu kartu kasus: jawaban benar 2 poin, alasan yang tepat 1 poin tambahan', create: createTeams },
+    { id: 'kasus', icon: '🗂', label: 'Kuis Kasus', desc: 'Sepuluh kartu kasus bazar dipilah ke boleh, boleh dengan syarat, atau tidak boleh, lengkap dengan pembahasan, undang-undang, dan cara lain.', create: createCases },
+    { id: 'lisensi', icon: '🎛', label: 'Perakit Lisensi', desc: 'Nyalakan lambang BY, SA, NC, dan ND. Lihat nama lisensinya dan apakah karya boleh dijual dan diubah.', create: createLicense },
+    { id: 'atribusi', icon: '🏷', label: 'Penyusun Atribusi', desc: 'Susun atribusi lengkap dari potongan judul, pencipta, sumber, lisensi, dan keterangan perubahan.', create: createAttrib },
+    { id: 'giliran', icon: '⚖️', label: 'Kasus Antartim', desc: 'Tim bergiliran memilah satu kartu kasus: jawaban benar 2 poin, alasan yang tepat 1 poin tambahan.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act hc29-main' });

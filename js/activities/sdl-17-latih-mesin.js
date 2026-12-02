@@ -123,8 +123,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid melatih mesin dengan kartu contoh, menebak seperti mesin dengan menghitung poin ciri, dan melihat bahwa contoh yang berat sebelah atau buah yang belum pernah dicontohkan membuat tebakan salah.',
   extraModes: [
-    { id: 'lab', icon: '🧪', label: 'Lab Latih dan Uji', desc: 'Tambah atau buang kartu contoh kapan saja, lalu lihat tebakan mesin langsung berubah', create: createLab },
-    { id: 'tim', icon: '🕵️', label: 'Melatih dan Menguji', desc: 'Satu tim diam-diam memilih kartu contoh untuk melatih mesin, lalu tim lain mengujinya dan menebak apa yang salah dengan contohnya', create: createTeams },
+    { id: 'lab', icon: '🧪', label: 'Lab Latih dan Uji', desc: 'Tambah atau buang kartu contoh kapan saja, lalu lihat tebakan mesin langsung berubah.', create: createLab },
+    { id: 'tim', icon: '🕵️', label: 'Melatih dan Menguji', desc: 'Satu tim diam-diam memilih kartu contoh untuk melatih mesin, lalu tim lain mengujinya dan menebak apa yang salah dengan contohnya.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act latih' });

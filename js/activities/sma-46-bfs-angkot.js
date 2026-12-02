@@ -98,9 +98,9 @@ export default {
   maxPlayers: 4,
   goal: 'Bangun graf trayek angkot Wanasari, telusuri BFS dari Terminal ke Desa, susun rutenya, lalu selidiki versi tumpukan Dodi dan versi Rudi tanpa pemeriksaan asal.',
   extraModes: [
-    { id: 'bfs', icon: '🌊', label: 'BFS Langkah demi Langkah', desc: 'Pilih halte awal dan tujuan, matikan trayek, lalu lihat antrean, asal, dan lapisan setiap halte', create: createSteps },
-    { id: 'versi', icon: '🧪', label: 'Versi Kode', desc: 'Bandingkan BFS dengan antrean, versi tumpukan Dodi, dan versi Rudi tanpa pemeriksaan asal', create: createVersions },
-    { id: 'giliran', icon: '🗺️', label: 'Tim Memilih Tujuan', desc: 'Satu tim memilih awal dan tujuan, tim lain mengetuk rute dengan pindah paling sedikit', create: createTeams },
+    { id: 'bfs', icon: '🌊', label: 'BFS Langkah demi Langkah', desc: 'Pilih halte awal dan tujuan, matikan trayek, lalu lihat antrean, asal, dan lapisan setiap halte.', create: createSteps },
+    { id: 'versi', icon: '🧪', label: 'Versi Kode', desc: 'Bandingkan BFS dengan antrean, versi tumpukan Dodi, dan versi Rudi tanpa pemeriksaan asal.', create: createVersions },
+    { id: 'giliran', icon: '🗺️', label: 'Tim Memilih Tujuan', desc: 'Satu tim memilih awal dan tujuan, tim lain mengetuk rute dengan pindah paling sedikit.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act bfs-angkot ba-utama bm-main' });

@@ -184,8 +184,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menemukan masalah pada layar yang buruk, menguji layar yang lebih baik sebagai pembeli, memikirkan pengguna yang beragam, dan memeriksa rancangan dengan daftar periksa.',
   extraModes: [
-    { id: 'bengkel', icon: '🛠️', label: 'Bengkel Layar', desc: 'Rancang sampai tiga layar mesin kantin, hubungkan tombolnya, lalu uji dan lihat lewat Kacamata Pengguna', create: (root, ctx) => workshop(root, ctx, {}) },
-    { id: 'penguji', icon: '🧪', label: 'Perancang dan Penguji', desc: 'Satu tim merancang layar, tim lain mengujinya tanpa melihat proses merancang, lalu bertukar peran', create: (root, ctx) => workshop(root, ctx, { handoff: true }) },
+    { id: 'bengkel', icon: '🛠️', label: 'Bengkel Layar', desc: 'Rancang sampai tiga layar mesin kantin, hubungkan tombolnya, lalu uji dan lihat lewat Kacamata Pengguna.', create: (root, ctx) => workshop(root, ctx, {}) },
+    { id: 'penguji', icon: '🧪', label: 'Perancang dan Penguji', desc: 'Satu tim merancang layar, tim lain mengujinya tanpa melihat proses merancang, lalu bertukar peran.', create: (root, ctx) => workshop(root, ctx, { handoff: true }) },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kantin' });

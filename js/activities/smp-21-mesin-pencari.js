@@ -114,8 +114,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid membuat indeks kata, menjawab pencarian dengan DAN, ATAU, dan tanda kutip, menghitung peringkat dari kecocokan kata dan tautan, memilih kata kunci yang jitu, dan menjelaskan mengapa hasil teratas belum tentu benar.',
   extraModes: [
-    { id: 'mesin', icon: '🔎', label: 'Mesin Pencari Mini', desc: 'Ketik pencarian dengan DAN, ATAU, TANPA, dan tanda kutip; atur bobot tautan dan nyalakan halaman kosong buatan Dodo', create: createEngine },
-    { id: 'sasaran', icon: '🎯', label: 'Kata Kunci Jitu', desc: 'Tim bergiliran menulis pencarian yang menemukan halaman sasaran dengan hasil sesedikit mungkin', create: createTarget },
+    { id: 'mesin', icon: '🔎', label: 'Mesin Pencari Mini', desc: 'Ketik pencarian dengan DAN, ATAU, TANPA, dan tanda kutip. Atur bobot tautan dan nyalakan halaman kosong buatan Dodo.', create: createEngine },
+    { id: 'sasaran', icon: '🎯', label: 'Kata Kunci Jitu', desc: 'Tim bergiliran menulis pencarian yang menemukan halaman sasaran dengan hasil sesedikit mungkin.', create: createTarget },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act mesinpencari' });

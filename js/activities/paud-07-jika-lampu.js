@@ -66,7 +66,7 @@ export default {
   rounds: 8,
   maxPlayers: 4,
   goal: 'Anak menjalankan aturan "jika … maka …": lampu merah berarti berhenti, lampu hijau berarti jalan, dan keadaan lain dengan tindakannya.',
-  extraModes: [{ id: 'aturan', icon: '✋', label: 'Buat Aturan', desc: 'Guru atau anak memilih tanda dan tindakan, lalu seluruh kelas bermain mengikuti aturannya', create: createRules }],
+  extraModes: [{ id: 'aturan', icon: '✋', label: 'Buat Aturan', desc: 'Guru atau anak memilih tanda dan tindakan, lalu seluruh kelas bermain mengikuti aturannya.', create: createRules }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act lampu' });
     root.append(wrap);

@@ -347,8 +347,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid mencari rute tercepat di peta berbobot, mengisi dan memperbarui papan petunjuk seperti router, serta menguji aturan masuk bundaran untuk mencegah kebuntuan.',
   extraModes: [
-    { id: 'papan', icon: '🪧', label: 'Papan Petunjuk', desc: 'Isi papan petunjuk setiap kampung, kirim paket dari kampung mana pun, lalu buat banjir dan lihat apakah paket tetap sampai', create: createSigns },
-    { id: 'bundaran', icon: '🚗', label: 'Bundaran', desc: 'Uji aturan masuk bundaran A, B, atau C, atau susun aturanmu sendiri, lalu lihat apakah mobil bisa macet', create: createRoundabout },
+    { id: 'papan', icon: '🪧', label: 'Papan Petunjuk', desc: 'Isi papan petunjuk setiap kampung, kirim paket dari kampung mana pun, lalu buat banjir dan lihat apakah paket tetap sampai.', create: createSigns },
+    { id: 'bundaran', icon: '🚗', label: 'Bundaran', desc: 'Uji aturan masuk bundaran A, B, atau C, atau susun aturanmu sendiri, lalu lihat apakah mobil bisa macet.', create: createRoundabout },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kurir' });

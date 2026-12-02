@@ -182,9 +182,9 @@ export default {
   maxPlayers: 4,
   goal: 'Anak menjalankan program kalung dengan kartu "ulangi", memilih program yang cocok dengan kalung, memperbaiki program yang salah, dan membuat programnya sendiri.',
   extraModes: [
-    { id: 'ronce', icon: '🧵', label: 'Program Kalung', desc: 'Susun program kalung, tekan Ronce!, lalu hitung maniknya bersama-sama', create: createRonce },
-    { id: 'cocokkan', icon: '🔍', label: 'Cocokkan Kalung', desc: 'Susun program untuk kalung contoh. Manik yang berbeda dari contoh akan ditandai', create: createMatch },
-    { id: 'teman', icon: '🤝', label: 'Kalung Teman', desc: 'Satu anak membuat kalung, lalu temannya menyusun program untuk kalung itu', create: createFriend },
+    { id: 'ronce', icon: '🧵', label: 'Program Kalung', desc: 'Susun program kalung, tekan Ronce!, lalu hitung maniknya bersama-sama.', create: createRonce },
+    { id: 'cocokkan', icon: '🔍', label: 'Cocokkan Kalung', desc: 'Susun program untuk kalung contoh. Manik yang berbeda dari contoh akan ditandai.', create: createMatch },
+    { id: 'teman', icon: '🤝', label: 'Kalung Teman', desc: 'Satu anak membuat kalung, lalu temannya menyusun program untuk kalung itu.', create: createFriend },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kalung-manik' });

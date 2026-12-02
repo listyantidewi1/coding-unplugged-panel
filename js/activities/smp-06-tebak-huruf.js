@@ -34,9 +34,9 @@ export default {
   goal: 'Murid memilih pertanyaan ya/tidak yang membagi dua, menghitung banyak bit untuk sejumlah pilihan, dan menyadari bahwa teks punya bagian yang bisa ditebak.',
   extraModes: [
     { id: 'provinsi', icon: '🗺️', label: 'Tebak Provinsi', desc: 'Komputer menyimpan provinsi rahasia. Tanyakan pertanyaan ya/tidak sampai kamu menemukannya.', create: (r, c) => freeProvince(r, c) },
-    { id: 'komputer', icon: '🤖', label: 'Lawan Komputer', desc: 'Pilih provinsi; komputer menebak dengan membagi dua, paling banyak 6 pertanyaan', create: (r, c) => freeComputer(r, c) },
+    { id: 'komputer', icon: '🤖', label: 'Lawan Komputer', desc: 'Pilih provinsi. Komputer menebak dengan membagi dua, paling banyak 6 pertanyaan.', create: (r, c) => freeComputer(r, c) },
     { id: 'huruf', icon: '🔤', label: 'Tebak Huruf', desc: 'Tebak kalimat huruf demi huruf. Huruf yang mudah ditebak menjadi hijau, yang sulit menjadi merah.', create: (r, c) => freeLetters(r, c) },
-    { id: 'tim', icon: '🤝', label: 'Paling Sedikit Bertanya', desc: 'Tim bergantian menebak provinsi rahasia; pertanyaan paling sedikit menang', create: createTeams },
+    { id: 'tim', icon: '🤝', label: 'Paling Sedikit Bertanya', desc: 'Tim bergantian menebak provinsi rahasia. Pertanyaan paling sedikit menang.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act tebak-huruf' });

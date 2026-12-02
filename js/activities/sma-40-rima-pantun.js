@@ -284,10 +284,10 @@ export default {
   maxPlayers: 4,
   goal: 'Telusuri potongan teks, jalankan pemeriksa rima pantun versi pertama, temukan bug tanda baca dan huruf kapital, lengkapi pemeriksa yang lebih baik, lalu buat pantun pengecoh.',
   extraModes: [
-    { id: 'pemeriksa', icon: '🔎', label: 'Pemeriksa Pantun', desc: 'Ketik pantun: layar memecahnya menjadi baris dan kata, menyorot bunyi akhir, dan menampilkan pola serta banyak kata', create: createChecker },
-    { id: 'string', icon: '🔤', label: 'Penelusur String', desc: 'Setiap karakter dalam kotak dengan indeks positif dan negatif; potongan yang diambil menyala', create: createString },
-    { id: 'versi', icon: '🧪', label: 'Versi Program', desc: 'Bandingkan hasil versi pertama, versi Rina, bunyi_akhir, dan bunyi_vokal untuk pantun yang sama', create: createVersions },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Pantun Pengecoh', desc: 'Satu tim membuat pantun pengecoh, tim lain menebak hasil pemeriksa sebelum dijalankan', create: createTeams },
+    { id: 'pemeriksa', icon: '🔎', label: 'Pemeriksa Pantun', desc: 'Ketik pantun: layar memecahnya menjadi baris dan kata, menyorot bunyi akhir, dan menampilkan pola serta banyak kata.', create: createChecker },
+    { id: 'string', icon: '🔤', label: 'Penelusur String', desc: 'Setiap karakter dalam kotak dengan indeks positif dan negatif. Potongan yang diambil menyala.', create: createString },
+    { id: 'versi', icon: '🧪', label: 'Versi Program', desc: 'Bandingkan hasil versi pertama, versi Rina, bunyi_akhir, dan bunyi_vokal untuk pantun yang sama.', create: createVersions },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Pantun Pengecoh', desc: 'Satu tim membuat pantun pengecoh, tim lain menebak hasil pemeriksa sebelum dijalankan.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act rp40-main' });

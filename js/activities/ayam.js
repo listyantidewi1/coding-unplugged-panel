@@ -206,7 +206,7 @@ export const paudAntarAyam = {
   rounds: 4,
   maxPlayers: 4,
   goal: 'Anak mengikuti dan menyusun urutan panah agar anak ayam sampai ke kandang tanpa melewati kucing.',
-  extraModes: [{ id: 'pasangan', icon: '👫', label: 'Berpasangan', desc: 'Satu anak menyusun panah, temannya menekan Satu Langkah untuk menjalankannya, lalu bertukar. Ketuk kotak di halaman untuk menaruh atau memindah kucing', create: createPair }],
+  extraModes: [{ id: 'pasangan', icon: '👫', label: 'Berpasangan', desc: 'Satu anak menyusun panah, temannya menekan Satu Langkah untuk menjalankannya, lalu bertukar. Ketuk kotak di halaman untuk menaruh atau memindah kucing.', create: createPair }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act ayam' });
     root.append(wrap);

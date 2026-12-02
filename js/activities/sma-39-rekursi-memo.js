@@ -355,9 +355,9 @@ export default {
   maxPlayers: 4,
   goal: 'Telusuri faktorial dan jumlah digit, tumbuhkan pohon pemanggilan tangga perpustakaan, hemat pemanggilan dengan memo, lalu gambar pohon fraktal sebagai kura-kura.',
   extraModes: [
-    { id: 'pohon', icon: '🌲', label: 'Pohon Pemanggilan', desc: 'Pilih fungsi dan n: setiap pemanggilan menambah kotak, nilai kembalian naik, dan memo terisi', create: createTree },
-    { id: 'kura', icon: '🐢', label: 'Kura-kura Fraktal', desc: 'Kura-kura menggambar pohon langkah demi langkah. Geser kedalaman 1–7 dan coba tanpa baris 32', create: createTurtle },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak Banyak Pemanggilan', desc: 'Satu tim memilih fungsi dan n, tim lain menebak banyak pemanggilannya. Tebakan terdekat mendapat poin', create: createTeams },
+    { id: 'pohon', icon: '🌲', label: 'Pohon Pemanggilan', desc: 'Pilih fungsi dan n: setiap pemanggilan menambah kotak, nilai kembalian naik, dan memo terisi.', create: createTree },
+    { id: 'kura', icon: '🐢', label: 'Kura-kura Fraktal', desc: 'Kura-kura menggambar pohon langkah demi langkah. Geser kedalaman 1–7 dan coba tanpa baris 32.', create: createTurtle },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak Banyak Pemanggilan', desc: 'Satu tim memilih fungsi dan n, tim lain menebak banyak pemanggilannya. Tebakan terdekat mendapat poin.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kl39-main' });

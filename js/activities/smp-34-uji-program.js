@@ -64,9 +64,9 @@ export default {
   maxPlayers: 4,
   goal: 'Golongkan kesalahan program, susun kasus uji batas dan tidak wajar untuk program predikat Fikri, jalankan semuanya, tulis laporan bug, lalu perbaiki dan uji ulang.',
   extraModes: [
-    { id: 'uji', icon: '🧪', label: 'Jalankan Kasus Uji', desc: 'Tambahkan kasus uji dan harapannya, lalu jalankan semuanya sekaligus; kasus lolos hijau, gagal merah', create: createRunner },
-    { id: 'laporan', icon: '📝', label: 'Formulir Laporan Bug', desc: 'Isi laporan bug untuk kasus yang gagal dan tampilkan di layar untuk dibahas bersama', create: createReport },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Bug Tersembunyi', desc: 'Satu tim memilih program dengan bug tersembunyi, tim lain mencari bug itu dengan kasus uji sesedikit mungkin', create: createTeams },
+    { id: 'uji', icon: '🧪', label: 'Jalankan Kasus Uji', desc: 'Tambahkan kasus uji dan harapannya, lalu jalankan semuanya sekaligus. Kasus lolos hijau, gagal merah.', create: createRunner },
+    { id: 'laporan', icon: '📝', label: 'Formulir Laporan Bug', desc: 'Isi laporan bug untuk kasus yang gagal dan tampilkan di layar untuk dibahas bersama.', create: createReport },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Bug Tersembunyi', desc: 'Satu tim memilih program dengan bug tersembunyi, tim lain mencari bug itu dengan kasus uji sesedikit mungkin.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act uji-program' });

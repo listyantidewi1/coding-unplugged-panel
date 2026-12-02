@@ -173,7 +173,7 @@ export default {
   rounds: 5,
   maxPlayers: 4,
   goal: 'Murid meringkas gerakan berulang dengan blok "ulangi … kali", menulis versi panjangnya, dan menghitung jumlah gerakan.',
-  extraModes: [{ id: 'kreasi', icon: '💪', label: 'Buat Senam', desc: 'Tulis senammu sendiri dengan blok ulangi, lalu tokoh di layar memimpin seluruh kelas bersenam', create: createFree }],
+  extraModes: [{ id: 'kreasi', icon: '💪', label: 'Buat Senam', desc: 'Tulis senammu sendiri dengan blok ulangi, lalu tokoh di layar memimpin seluruh kelas bersenam.', create: createFree }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act senam' });
     root.append(wrap);

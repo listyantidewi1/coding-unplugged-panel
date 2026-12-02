@@ -179,8 +179,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menjalankan gerbong melalui pos wesel, melihat bahwa semua urutan keluar terurut, mencoba rel yang rusak, dan merancang rel 3 jalur.',
   extraModes: [
-    { id: 'jelajah', icon: '🛤️', label: 'Peta Rel', desc: 'Susun urutan gerbong sendiri atau tekan Acak, pilih muatan angka, huruf, atau kota, lalu tekan Jalan. Coba juga hapus pos dan lihat akibatnya', create: createExplore },
-    { id: 'rancang', icon: '🛠️', label: 'Rancang Rel', desc: 'Rancang rel 3 atau 4 jalur sendiri: pasang pos, lalu uji apakah semua urutan gerbong keluar urut', create: createDesign },
+    { id: 'jelajah', icon: '🛤️', label: 'Peta Rel', desc: 'Susun urutan gerbong sendiri atau tekan Acak, pilih muatan angka, huruf, atau kota, lalu tekan Jalan. Coba juga hapus pos dan lihat akibatnya.', create: createExplore },
+    { id: 'rancang', icon: '🛠️', label: 'Rancang Rel', desc: 'Rancang rel 3 atau 4 jalur sendiri: pasang pos, lalu uji apakah semua urutan gerbong keluar urut.', create: createDesign },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act rel' });

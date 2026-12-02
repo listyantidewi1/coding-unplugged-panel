@@ -234,7 +234,7 @@ export default {
   extraModes: [
     { id: 'bungkus', icon: '📦', label: 'Pembungkus Amplop', desc: 'Ketik pesan dan pilih tujuannya, lalu lihat DNS mencari alamatnya dan pesan dibungkus amplop berlapis.', create: createWrapper },
     { id: 'jaringan', icon: '🛠️', label: 'Gangguan Jaringan', desc: 'Kirim pesan, lalu coba acak urutan tiba, hilangkan satu amplop, atau matikan router, dan lihat apa yang terjadi.', create: createNetwork },
-    { id: 'tim', icon: '🎯', label: 'Tim Router', desc: 'Tim menjadi R1, R2, R3, dan server; setiap tim memutuskan langkah untuk perangkatnya', create: createTeams },
+    { id: 'tim', icon: '🎯', label: 'Tim Router', desc: 'Tim menjadi R1, R2, R3, dan server. Setiap tim memutuskan langkah untuk perangkatnya.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act amplop' });

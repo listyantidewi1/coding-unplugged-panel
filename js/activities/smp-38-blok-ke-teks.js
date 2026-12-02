@@ -73,9 +73,9 @@ export default {
   maxPlayers: 4,
   goal: 'Terjemahkan program blok Kancil ke Python, lihat bagaimana indentasi mengubah gerakan, jalankan Python di atas kertas, dan perbaiki program Rani sampai Kancil maju 4 kali, menampilkan "Sampai", lalu berbelok.',
   extraModes: [
-    { id: 'pasang', icon: '🧩', label: 'Blok dan Baris Kode', desc: 'Program blok dan Python berdampingan; ketuk blok untuk menyorot baris Python yang sama artinya. Susun juga blok sendiri dan lihat Python-nya berubah', create: createPair },
-    { id: 'jalan', icon: '▶️', label: 'Penjalan Python', desc: 'Jalankan Python langkah demi langkah sambil menggerakkan Kancil; geser baris ke kiri atau kanan dan lihat gerakannya berubah', create: createRunner },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Terjemahkan', desc: 'Tim bergiliran menerjemahkan program blok ke Python atau sebaliknya dan memeriksa apakah gerakan Kancil sama', create: createTeams },
+    { id: 'pasang', icon: '🧩', label: 'Blok dan Baris Kode', desc: 'Program blok dan Python berdampingan. Ketuk blok untuk menyorot baris Python yang sama artinya. Susun juga blok sendiri dan lihat Python-nya berubah.', create: createPair },
+    { id: 'jalan', icon: '▶️', label: 'Penjalan Python', desc: 'Jalankan Python langkah demi langkah sambil menggerakkan Kancil. Geser baris ke kiri atau kanan dan lihat gerakannya berubah.', create: createRunner },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Terjemahkan', desc: 'Tim bergiliran menerjemahkan program blok ke Python atau sebaliknya dan memeriksa apakah gerakan Kancil sama.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act blok-ke-teks' });

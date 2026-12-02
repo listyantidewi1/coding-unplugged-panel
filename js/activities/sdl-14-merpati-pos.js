@@ -97,8 +97,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid melihat masalah kata hilang dan urutan tertukar, memakai nomor urut, balasan, dan kirim ulang sampai pesan utuh, lalu merumuskan protokolnya.',
   extraModes: [
-    { id: 'simulasi', icon: '⛰️', label: 'Simulasi Dua Desa', desc: 'Atur sendiri peluang merpati tersesat, urutan tiba yang acak, nomor urut, balasan, dan kirim ulang otomatis, lalu amati hasilnya', create: createSim },
-    { id: 'dua-sisi', icon: '🤝', label: 'Pengirim dan Penerima', desc: 'Dua tim di dua sisi panel: satu tim mengirim pesan, tim lain membalas, sementara layar diam-diam menyesatkan beberapa merpati', create: createTwoSides },
+    { id: 'simulasi', icon: '⛰️', label: 'Simulasi Dua Desa', desc: 'Atur sendiri peluang merpati tersesat, urutan tiba yang acak, nomor urut, balasan, dan kirim ulang otomatis, lalu amati hasilnya.', create: createSim },
+    { id: 'dua-sisi', icon: '🤝', label: 'Pengirim dan Penerima', desc: 'Dua tim di dua sisi panel: satu tim mengirim pesan, tim lain membalas, sementara layar diam-diam menyesatkan beberapa merpati.', create: createTwoSides },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act merpati-act' });

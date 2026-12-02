@@ -62,10 +62,10 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menyusun tabel klasemen, mengurutkan dengan aturan bertingkat, menjalankan pengurutan gelembung dan menghitung perbandingan, serta memakai pengurutan stabil berulang dengan urutan kolom yang benar.',
   extraModes: [
-    { id: 'penghitung', icon: '🧮', label: 'Penghitung Klasemen', desc: 'Isi baris tim dari hasil pertandingan; tombol Turnamen baru membuat hasil acak', create: createCounter },
+    { id: 'penghitung', icon: '🧮', label: 'Penghitung Klasemen', desc: 'Isi baris tim dari hasil pertandingan. Tombol Turnamen baru membuat hasil acak.', create: createCounter },
     { id: 'gelembung', icon: '🫧', label: 'Kartu Gelembung', desc: 'Untuk setiap dua kartu yang menyala, putuskan apakah keduanya ditukar atau dibiarkan.', create: createBubble },
-    { id: 'kolom', icon: '↕️', label: 'Urutkan menurut Kolom', desc: 'Ketuk judul kolom untuk mengurutkan secara stabil; coba GM → SG → Poin dan sebaliknya', create: createColumns },
-    { id: 'tim', icon: '🤝', label: 'Gelembung Bergiliran', desc: 'Tim bergantian memutuskan satu perbandingan; keputusan salah mengurangi skor', create: createTeams },
+    { id: 'kolom', icon: '↕️', label: 'Urutkan menurut Kolom', desc: 'Ketuk judul kolom untuk mengurutkan secara stabil. Coba GM → SG → Poin dan sebaliknya.', create: createColumns },
+    { id: 'tim', icon: '🤝', label: 'Gelembung Bergiliran', desc: 'Tim bergantian memutuskan satu perbandingan. Keputusan salah mengurangi skor.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act klasemen' });

@@ -64,10 +64,10 @@ export default {
   maxPlayers: 4,
   goal: 'Telusuri program iuran kas Laras dengan dua perulangan bersarang, hitung berapa kali setiap baris dijalankan, temukan akibat nilai awal di tempat yang salah, lalu buat rekap per murid.',
   extraModes: [
-    { id: 'jejak', icon: '🔎', label: 'Tabel Jejak Otomatis', desc: 'Program berjalan langkah demi langkah; sel iuran yang dibaca menyala, tabel jejak terisi, dan setiap baris program punya penghitung', create: createTrace },
-    { id: 'pindah', icon: '↕️', label: 'Pindahkan Baris', desc: 'Pindahkan baris semua ← 0 atau belum ← 0, jalankan ulang, lalu bandingkan keluarannya dengan yang benar', create: createMove },
+    { id: 'jejak', icon: '🔎', label: 'Tabel Jejak Otomatis', desc: 'Program berjalan langkah demi langkah. Sel iuran yang dibaca menyala, tabel jejak terisi, dan setiap baris program punya penghitung.', create: createTrace },
+    { id: 'pindah', icon: '↕️', label: 'Pindahkan Baris', desc: 'Pindahkan baris semua ← 0 atau belum ← 0, jalankan ulang, lalu bandingkan keluarannya dengan yang benar.', create: createMove },
     { id: 'data', icon: '✏️', label: 'Ubah Data', desc: 'Ganti isi tabel iuran, tebak keluaran programnya, lalu jalankan program untuk memeriksa tebakanmu.', create: createData },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Ubah dan Tebak', desc: 'Satu tim mengubah satu sel iuran, tim lain menebak total "Seluruhnya" sebelum program dijalankan', create: createTeams },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Ubah dan Tebak', desc: 'Satu tim mengubah satu sel iuran, tim lain menebak total "Seluruhnya" sebelum program dijalankan.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act iuran-kas' });

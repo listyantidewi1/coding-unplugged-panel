@@ -110,7 +110,7 @@ export default {
   rounds: 6,
   maxPlayers: 4,
   goal: 'Murid mengelompokkan hewan, mencatatnya dalam tabel dan piktogram, menjawab pertanyaan dari data, dan menaruh hewan yang cocok untuk dua kelompok di irisan diagram.',
-  extraModes: [{ id: 'tanya', icon: '❓', label: 'Buat Pertanyaan', desc: 'Satu tim menyusun pertanyaan dari data kebun binatang, lalu tim lain menjawabnya dengan membaca piktogram', create: createAsk }],
+  extraModes: [{ id: 'tanya', icon: '❓', label: 'Buat Pertanyaan', desc: 'Satu tim menyusun pertanyaan dari data kebun binatang, lalu tim lain menjawabnya dengan membaca piktogram.', create: createAsk }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act hewan' });
     root.append(wrap);

@@ -367,8 +367,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menanam kata ke pohon pencarian biner melewati gerbang kiri–kanan, menemukan kata rahasia dengan tebakan sesedikit mungkin, mencetak kamus urut abjad dengan penelusuran kiri–simpul–kanan, membandingkan pohon miring dengan pohon terpendek, dan mencabut kata yang punya dua cabang.',
   extraModes: [
-    { id: 'kamus', icon: '📖', label: 'Kamus Sendiri', desc: 'Ketik kata-kata bahasa daerah setempat dan artinya; pohon dibangun menurut urutan datang, lalu cari kata dan telusuri pohonnya', create: createOwn },
-    { id: 'giliran', icon: '🔁', label: 'Pendek lawan Tinggi', desc: 'Dua tim bergantian memilih kata berikutnya: satu tim berusaha membuat pohon terpendek, tim lain tertinggi, lalu peran ditukar', create: createTeams },
+    { id: 'kamus', icon: '📖', label: 'Kamus Sendiri', desc: 'Ketik kata-kata bahasa daerah setempat dan artinya. Pohon dibangun menurut urutan datang, lalu cari kata dan telusuri pohonnya.', create: createOwn },
+    { id: 'giliran', icon: '🔁', label: 'Pendek lawan Tinggi', desc: 'Dua tim bergantian memilih kata berikutnya: satu tim berusaha membuat pohon terpendek, tim lain tertinggi, lalu peran ditukar.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act pohon-cari kk-main' });

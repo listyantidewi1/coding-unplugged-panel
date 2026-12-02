@@ -309,9 +309,9 @@ export default {
   maxPlayers: 4,
   goal: 'Gali kebutuhan Bu Wartini, tulis cerita pengguna, telusuri fungsi total dan belum_lunas, uji nilai batas grosir, tinjau kode Rudi, lalu pilah masukan setelah rilis 1.0.0.',
   extraModes: [
-    { id: 'kanban', icon: '🗂️', label: 'Papan Kanban', desc: 'Tulis cerita pengguna, beri prioritas, dan geser kartunya antarkolom; kartu Harus menjadi isi versi 1.0.0. Kartu tidak disimpan', create: createKanban },
-    { id: 'penguji', icon: '🧪', label: 'Penguji Fungsi', desc: 'Susun pesanan uji dan harapannya, lalu jalankan total yang benar, total Rudi, dan total Rudi yang baris 6-nya diperbaiki', create: createPenguji },
-    { id: 'giliran', icon: '🔍', label: 'Tinjauan Kode', desc: 'Setiap tim mendapat kode dengan bug tersembunyi, menunjuk baris yang salah, lalu memilih uji yang membuktikannya', create: createTeams },
+    { id: 'kanban', icon: '🗂️', label: 'Papan Kanban', desc: 'Tulis cerita pengguna, beri prioritas, dan geser kartunya antarkolom. Kartu Harus menjadi isi versi 1.0.0. Kartu tidak disimpan.', create: createKanban },
+    { id: 'penguji', icon: '🧪', label: 'Penguji Fungsi', desc: 'Susun pesanan uji dan harapannya, lalu jalankan total yang benar, total Rudi, dan total Rudi yang baris 6-nya diperbaiki.', create: createPenguji },
+    { id: 'giliran', icon: '🔍', label: 'Tinjauan Kode', desc: 'Setiap tim mendapat kode dengan bug tersembunyi, menunjuk baris yang salah, lalu memilih uji yang membuktikannya.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act proyek-umkm dr57-main' }); root.append(wrap);

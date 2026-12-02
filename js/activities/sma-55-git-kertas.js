@@ -344,10 +344,10 @@ export default {
   maxPlayers: 4,
   goal: 'Tulis commit, gambar graf dan label cabang, gabungkan cabang dari leluhur bersamanya, selesaikan konflik sesuai maksud Dodi dan Rina, lalu temukan commit yang memunculkan bug di kuis.',
   extraModes: [
-    { id: 'graf', icon: '🌿', label: 'Graf Commit', desc: 'Putar ulang riwayat kuis commit demi commit; sentuh kartu commit untuk melihat isi, perubahan, dan perbandingan tiga kolom saat penggabungan', create: createGraf },
-    { id: 'konflik', icon: '🧩', label: 'Penyelesai Konflik', desc: 'Sunting hasil gabungan yang berkonflik; layar menolak bila penanda konflik masih tertinggal, lalu menjalankan kuisnya', create: createKonflik },
-    { id: 'uji', icon: '🧪', label: 'Penguji Versi', desc: 'Jalankan kuis versi mana pun dengan jawabanmu sendiri, dan cari commit pertama yang mengandung bug dari 100 commit dengan membagi dua', create: createUji },
-    { id: 'giliran', icon: '🤝', label: 'Cabang Tim', desc: 'Setiap tim memilih fitur di cabangnya sendiri dari c5, lalu cabang digabungkan satu per satu; penggabungan yang lolos uji mendapat poin', create: createTeams },
+    { id: 'graf', icon: '🌿', label: 'Graf Commit', desc: 'Putar ulang riwayat kuis commit demi commit. Sentuh kartu commit untuk melihat isi, perubahan, dan perbandingan tiga kolom saat penggabungan.', create: createGraf },
+    { id: 'konflik', icon: '🧩', label: 'Penyelesai Konflik', desc: 'Sunting hasil gabungan yang berkonflik. Layar menolak bila penanda konflik masih tertinggal, lalu menjalankan kuisnya.', create: createKonflik },
+    { id: 'uji', icon: '🧪', label: 'Penguji Versi', desc: 'Jalankan kuis versi mana pun dengan jawabanmu sendiri, dan cari commit pertama yang mengandung bug dari 100 commit dengan membagi dua.', create: createUji },
+    { id: 'giliran', icon: '🤝', label: 'Cabang Tim', desc: 'Setiap tim memilih fitur di cabangnya sendiri dari c5, lalu cabang digabungkan satu per satu. Penggabungan yang lolos uji mendapat poin.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act git-kertas pr55-main' }); root.append(wrap);

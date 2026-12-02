@@ -51,10 +51,10 @@ export default {
   maxPlayers: 4,
   goal: 'Telusuri pseudocode nilai rapor Bayu baris demi baris, temukan tanda kurung yang membuat nilai Rina 114, kenali tipe data, lalu bagi jadwal piket dengan MOD dan DIV.',
   extraModes: [
-    { id: 'jejak', icon: '🔎', label: 'Penelusur Variabel', desc: 'Jalankan pseudocode satu baris demi satu baris; kotak variabel yang berubah menyala dan tipe datanya diberi warna', create: createTrace },
-    { id: 'urutan', icon: '🌳', label: 'Urutan Operasi', desc: 'Ketik ekspresi, lalu lihat bagian mana yang dihitung lebih dulu langkah demi langkah; tambah atau hapus tanda kurung', create: createOps },
-    { id: 'bayu', icon: '🐞', label: 'Program Bayu yang Pertama', desc: 'Pasang tanda kurung yang terlupa di baris 2 dan 5, lalu bandingkan nilai 114, 4.773, dan 8.173 dengan nilai yang benar', create: createBayu },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak Nilai Akhir', desc: 'Satu tim memilih nilai tugas, ulangan, dan ujian; tim lain menebak nilai akhir dan status tuntas sebelum program dijalankan', create: createTeams },
+    { id: 'jejak', icon: '🔎', label: 'Penelusur Variabel', desc: 'Jalankan pseudocode satu baris demi satu baris. Kotak variabel yang berubah menyala dan tipe datanya diberi warna.', create: createTrace },
+    { id: 'urutan', icon: '🌳', label: 'Urutan Operasi', desc: 'Ketik ekspresi, lalu lihat bagian mana yang dihitung lebih dulu langkah demi langkah. Tambah atau hapus tanda kurung.', create: createOps },
+    { id: 'bayu', icon: '🐞', label: 'Program Bayu yang Pertama', desc: 'Pasang tanda kurung yang terlupa di baris 2 dan 5, lalu bandingkan nilai 114, 4.773, dan 8.173 dengan nilai yang benar.', create: createBayu },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak Nilai Akhir', desc: 'Satu tim memilih nilai tugas, ulangan, dan ujian. Tim lain menebak nilai akhir dan status tuntas sebelum program dijalankan.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act nilai-rapor' });

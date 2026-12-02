@@ -118,9 +118,9 @@ export default {
   maxPlayers: 4,
   goal: 'Mainkan Menara Hanoi, temukan pola rekursifnya, telusuri prosedur PINDAH dan pohon pemanggilannya, temukan bug Sari dan Bayu, lalu hitung banyak langkah untuk 5, 10, dan 64 cakram.',
   extraModes: [
-    { id: 'menara', icon: '🗼', label: 'Menara Hanoi', desc: 'Seret cakram antartiang untuk 1 sampai 7 cakram. Layar menolak langkah yang melanggar aturan; coba juga aturan tiang sebelah', create: createGame },
-    { id: 'pohon', icon: '🌳', label: 'Pohon Pemanggilan', desc: '"Selesaikan dengan rekursi" menjalankan PINDAH langkah demi langkah: kotak pemanggilan tumbuh dan cakram bergerak. Coba program Sari dan Bayu', create: createTree },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Menara Bersama', desc: 'Tim bergiliran memindahkan satu cakram; poin bila menara selesai dengan langkah paling sedikit', create: createTeams },
+    { id: 'menara', icon: '🗼', label: 'Menara Hanoi', desc: 'Seret cakram antartiang untuk 1 sampai 7 cakram. Layar menolak langkah yang melanggar aturan. Coba juga aturan tiang sebelah.', create: createGame },
+    { id: 'pohon', icon: '🌳', label: 'Pohon Pemanggilan', desc: '"Selesaikan dengan rekursi" menjalankan PINDAH langkah demi langkah: kotak pemanggilan tumbuh dan cakram bergerak. Coba program Sari dan Bayu.', create: createTree },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Menara Bersama', desc: 'Tim bergiliran memindahkan satu cakram. Poin bila menara selesai dengan langkah paling sedikit.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act menara-hanoi' });

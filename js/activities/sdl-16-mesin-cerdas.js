@@ -101,8 +101,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid membedakan mesin yang menjalankan aturan tetap dan mesin yang dilatih dengan banyak contoh, menjodohkan indra dengan sensor, dan menimbang cerita pemakaian KA yang membantu atau merugikan.',
   extraModes: [
-    { id: 'kelas', icon: '🗳️', label: 'Membantu atau Merugikan?', desc: 'Panel menampilkan satu cerita, murid mengetuk B (membantu), R (merugikan), atau H (perlu hati-hati), lalu jumlah pilihan tampil untuk diskusi', create: createVote },
-    { id: 'debat', icon: '⭐', label: 'Debat Dua Tim', desc: 'Tim bergantian mengambil kartu mesin atau cerita dan menyampaikan alasannya, lalu guru memberi bintang', create: createDebate },
+    { id: 'kelas', icon: '🗳️', label: 'Membantu atau Merugikan?', desc: 'Panel menampilkan satu cerita, murid mengetuk B (membantu), R (merugikan), atau H (perlu hati-hati), lalu jumlah pilihan tampil untuk diskusi.', create: createVote },
+    { id: 'debat', icon: '⭐', label: 'Debat Dua Tim', desc: 'Tim bergantian mengambil kartu mesin atau cerita dan menyampaikan alasannya, lalu guru memberi bintang.', create: createDebate },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act cerdas' });

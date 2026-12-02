@@ -409,10 +409,10 @@ export default {
   maxPlayers: 4,
   goal: 'Buka stan Manusia atau Mesin?: jalankan buku aturan Sekar, bongkar mesin lewat uji Turing, tambal buku aturan, buat pantun dengan dadu, temukan mengapa kalimat yang lancar bisa salah, dan putuskan siapa yang bertanggung jawab.',
   extraModes: [
-    { id: 'chatbot', icon: '💬', label: 'Chatbot Aturan', desc: 'Kirim pesan dari bank pesan dan lihat aturan Sekar yang cocok; tambah aturan dari kartu, naikkan, turunkan, atau hapus', create: createChatbot },
-    { id: 'bigram', icon: '🎲', label: 'Pembuat Kalimat', desc: 'Pilih korpus, lihat tabel kata berikutnya, dan buat kalimat dengan dadu digital', create: createBigram },
-    { id: 'lancar', icon: '⚖️', label: 'Lancar tetapi Salah', desc: 'Hitung berapa persen kalimat tentang dua guru yang benar dengan model bigram, trigram, dan empat kata', create: createFluent },
-    { id: 'giliran', icon: '🎭', label: 'Uji Turing Dua Tim', desc: 'Satu tim bertanya dari bank pertanyaan; tim lain memilih balasan manusia, Sekar menjawab di jendela lain; tebak mana mesinnya', create: createTeams },
+    { id: 'chatbot', icon: '💬', label: 'Chatbot Aturan', desc: 'Kirim pesan dari bank pesan dan lihat aturan Sekar yang cocok. Tambah aturan dari kartu, naikkan, turunkan, atau hapus.', create: createChatbot },
+    { id: 'bigram', icon: '🎲', label: 'Pembuat Kalimat', desc: 'Pilih korpus, lihat tabel kata berikutnya, dan buat kalimat dengan dadu digital.', create: createBigram },
+    { id: 'lancar', icon: '⚖️', label: 'Lancar tetapi Salah', desc: 'Hitung berapa persen kalimat tentang dua guru yang benar dengan model bigram, trigram, dan empat kata.', create: createFluent },
+    { id: 'giliran', icon: '🎭', label: 'Uji Turing Dua Tim', desc: 'Satu tim bertanya dari bank pertanyaan. Tim lain memilih balasan manusia, Sekar menjawab di jendela lain. Tebak mana mesinnya.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act tu25-main' });

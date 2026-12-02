@@ -189,7 +189,7 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menjalankan pseudocode dengan tabel jejak, menemukan bug dengan data uji yang tepat, menangani uang kurang, menghitung banyak lembar, dan melihat kapan algoritma rakus gagal.',
   extraModes: [
-    { id: 'penjejak', icon: '👣', label: 'Penjejak Pseudocode', desc: 'Masukkan harga dan bayar, lalu jalankan baris demi baris; ganti program dengan versi teman yang berbug', create: createTracer },
+    { id: 'penjejak', icon: '👣', label: 'Penjejak Pseudocode', desc: 'Masukkan harga dan bayar, lalu jalankan baris demi baris. Ganti program dengan versi teman yang berbug.', create: createTracer },
     { id: 'khayalan', icon: '🪙', label: 'Negeri Khayalan', desc: 'Atur nilai koin sendiri, lalu bandingkan hasil cara rakus dengan jawaban terbaik.', create: createCoins },
     { id: 'tim', icon: '🎯', label: 'Tebak Keluaran', desc: 'Tim A memilih harga dan uang yang dibayar. Tim B menebak keluaran program kembalian. Lalu peran ditukar.', create: createTeams },
   ],

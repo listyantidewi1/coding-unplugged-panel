@@ -56,10 +56,10 @@ export default {
   maxPlayers: 4,
   goal: 'Baca teks sebagai deretan kotak bernomor, telusuri fungsi nama pengguna, penghitung vokal, dan pembalik teks, lalu temukan masukan yang membuat fungsinya salah.',
   extraModes: [
-    { id: 'teks', icon: '🔍', label: 'Penelusur Teks', desc: 'Ketik sebuah teks, pilih fungsi, lalu jalankan langkah demi langkah; kotak yang sedang dibaca disorot dan spasi diberi tanda khusus', create: createTrace },
-    { id: 'nama', icon: '🪪', label: 'Pembuat Nama Pengguna', desc: 'Ketik nama rekaan dan nomor absen; daftar kelas rekaan menandai nama pengguna yang sama atau mirip', create: createNames },
-    { id: 'palindrom', icon: '🔁', label: 'Pemeriksa Palindrom', desc: 'Nyalakan atau matikan aturan "abaikan huruf kapital" dan "abaikan spasi" dan lihat pengaruhnya', create: createPalin },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak Keluaran', desc: 'Satu tim memilih fungsi teks dan masukannya, tim lain menebak keluarannya sebelum fungsi dijalankan', create: createTeams },
+    { id: 'teks', icon: '🔍', label: 'Penelusur Teks', desc: 'Ketik sebuah teks, pilih fungsi, lalu jalankan langkah demi langkah. Kotak yang sedang dibaca disorot dan spasi diberi tanda khusus.', create: createTrace },
+    { id: 'nama', icon: '🪪', label: 'Pembuat Nama Pengguna', desc: 'Ketik nama rekaan dan nomor absen. Daftar kelas rekaan menandai nama pengguna yang sama atau mirip.', create: createNames },
+    { id: 'palindrom', icon: '🔁', label: 'Pemeriksa Palindrom', desc: 'Nyalakan atau matikan aturan "abaikan huruf kapital" dan "abaikan spasi" dan lihat pengaruhnya.', create: createPalin },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak Keluaran', desc: 'Satu tim memilih fungsi teks dan masukannya, tim lain menebak keluarannya sebelum fungsi dijalankan.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act olah-teks' });

@@ -65,9 +65,9 @@ export default {
   maxPlayers: 4,
   goal: 'Tukar dua nilai dengan benar, telusuri pengurutan gelembung pada poin tim voli, hitung perbandingannya, temukan bug batas perulangan, dan hemat langkah dengan tanda sudah urut.',
   extraModes: [
-    { id: 'jejak', icon: '🥛', label: 'Gelas dan Kode', desc: 'Pseudocode berjalan langkah demi langkah; dua gelas yang dibandingkan terangkat, gelas bantu dipakai saat menukar, dan perbandingan serta pertukaran dihitung', create: createTrace },
-    { id: 'urut', icon: '📊', label: 'Tanda Sudah Urut', desc: 'Bandingkan banyak perbandingan dengan dan tanpa tanda sudah urut untuk larik acak, hampir urut, dan terbalik', create: createFlag },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak Putaran', desc: 'Satu tim memilih larik awal dan nomor putaran, tim lain menebak isi larik setelah putaran itu', create: createTeams },
+    { id: 'jejak', icon: '🥛', label: 'Gelas dan Kode', desc: 'Pseudocode berjalan langkah demi langkah. Dua gelas yang dibandingkan terangkat, gelas bantu dipakai saat menukar, dan perbandingan serta pertukaran dihitung.', create: createTrace },
+    { id: 'urut', icon: '📊', label: 'Tanda Sudah Urut', desc: 'Bandingkan banyak perbandingan dengan dan tanpa tanda sudah urut untuk larik acak, hampir urut, dan terbalik.', create: createFlag },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak Putaran', desc: 'Satu tim memilih larik awal dan nomor putaran, tim lain menebak isi larik setelah putaran itu.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kode-gelembung' });

@@ -131,8 +131,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid mengikuti aturan "jika … maka …, jika tidak …" di tiga gerbang keputusan dan menebak keadaan dari hasil akhirnya.',
   extraModes: [
-    { id: 'koin', icon: '🪙', label: 'Lempar Koin', desc: 'Tim bergiliran melempar koin di setiap gerbang untuk menentukan ya atau tidak, lalu membandingkan perjalanan Dimas', create: createCoin },
-    { id: 'gerbang', icon: '🛠️', label: 'Buat Gerbang', desc: 'Ganti pertanyaan di setiap gerbang untuk membuat aturan jika–maka yang baru', create: createGates },
+    { id: 'koin', icon: '🪙', label: 'Lempar Koin', desc: 'Tim bergiliran melempar koin di setiap gerbang untuk menentukan ya atau tidak, lalu membandingkan perjalanan Dimas.', create: createCoin },
+    { id: 'gerbang', icon: '🛠️', label: 'Buat Gerbang', desc: 'Ganti pertanyaan di setiap gerbang untuk membuat aturan jika–maka yang baru.', create: createGates },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act hujan' });

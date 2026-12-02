@@ -160,8 +160,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid meringkas motif dengan menulis banyak kotak lalu warnanya, menghitung kuota, menemukan baris yang justru lebih boros, dan memilih cara paling hemat untuk setiap baris.',
   extraModes: [
-    { id: 'motif', icon: '🧵', label: 'Motif dan Kuota', desc: 'Warnai motif 10 × 5 sendiri, lihat pesan biasa dan ringkas setiap baris, lalu tekan Paling Hemat untuk cara termurah', create: createExplore },
-    { id: 'nenek', icon: '📨', label: 'Kirim ke Nenek', desc: 'Tulis pesan ringkas untuk 3 baris motif, lalu layar menguraikannya kembali menjadi motif untuk diperiksa', create: createSend },
+    { id: 'motif', icon: '🧵', label: 'Motif dan Kuota', desc: 'Warnai motif 10 × 5 sendiri, lihat pesan biasa dan ringkas setiap baris, lalu tekan Paling Hemat untuk cara termurah.', create: createExplore },
+    { id: 'nenek', icon: '📨', label: 'Kirim ke Nenek', desc: 'Tulis pesan ringkas untuk 3 baris motif, lalu layar menguraikannya kembali menjadi motif untuk diperiksa.', create: createSend },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kuota' });

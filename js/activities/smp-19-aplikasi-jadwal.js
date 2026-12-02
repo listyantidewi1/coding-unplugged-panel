@@ -155,7 +155,7 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menemukan masalah kegunaan beserta prinsip yang dilanggar, menentukan prioritas perbaikan, membaca data uji pengguna, dan menjalankan uji tugas pada dua desain.',
   extraModes: [
-    { id: 'prototipe', icon: '⏱️', label: 'Dua Prototipe', desc: 'Kerjakan tugas T1–T3 pada desain A dan B; waktu dan kesalahan dicatat selama sesi saja', create: createPrototypes },
+    { id: 'prototipe', icon: '⏱️', label: 'Dua Prototipe', desc: 'Kerjakan tugas T1–T3 pada desain A dan B. Waktu dan kesalahan dicatat selama sesi saja.', create: createPrototypes },
     { id: 'butawarna', icon: '👓', label: 'Simulasi Buta Warna', desc: 'Lihat desain A dan B seperti yang dilihat orang dengan buta warna merah-hijau.', create: createColour },
     { id: 'susun', icon: '🧩', label: 'Susun Layar', desc: 'Tim A memilih komponen layar. Tim B mengerjakan tugas dengan layar itu dan menilai kemudahannya.', create: createBuild },
   ],

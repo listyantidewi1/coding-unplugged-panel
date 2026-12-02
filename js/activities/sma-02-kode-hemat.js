@@ -364,9 +364,9 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menghitung frekuensi huruf, membangun pohon Huffman dengan menggabungkan dua kartu terkecil, menghitung total bit dan penghematannya, menguraikan kode prefiks, serta menilai kode Huffman dibandingkan kode tetap dan sandi Morse.',
   extraModes: [
-    { id: 'teks', icon: '🧮', label: 'Penghitung Frekuensi', desc: 'Tempelkan pantun atau teks sendiri; layar menghitung frekuensi, membangun pohon Huffman, dan membandingkan total bit dengan kode tetap dan batas Shannon', create: createCounter },
-    { id: 'pengurai', icon: '🔍', label: 'Pengurai Bit', desc: 'Ketuk bit satu per satu dan lihat jalannya menuruni pohon sampai sebuah huruf ditemukan', create: createDecoder },
-    { id: 'giliran', icon: '🔁', label: 'Gabung Bergiliran', desc: 'Tim bergantian memilih dua simpul untuk digabung; pilihan yang salah menambah bit tim itu, bit paling sedikit menang', create: createTeams },
+    { id: 'teks', icon: '🧮', label: 'Penghitung Frekuensi', desc: 'Tempelkan pantun atau teks sendiri. Layar menghitung frekuensi, membangun pohon Huffman, dan membandingkan total bit dengan kode tetap dan batas Shannon.', create: createCounter },
+    { id: 'pengurai', icon: '🔍', label: 'Pengurai Bit', desc: 'Ketuk bit satu per satu dan lihat jalannya menuruni pohon sampai sebuah huruf ditemukan.', create: createDecoder },
+    { id: 'giliran', icon: '🔁', label: 'Gabung Bergiliran', desc: 'Tim bergantian memilih dua simpul untuk digabung. Pilihan yang salah menambah bit tim itu, bit paling sedikit menang.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kode-hemat kh-main' });

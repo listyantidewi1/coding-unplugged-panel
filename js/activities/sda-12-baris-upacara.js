@@ -113,7 +113,7 @@ export default {
   rounds: 4,
   maxPlayers: 4,
   goal: 'Murid mengurutkan barisan dengan aturan "bandingkan dua yang bersebelahan, tukar bila salah urutan", mencatat setiap putaran, dan tahu kapan berhenti.',
-  extraModes: [{ id: 'kelas', icon: '🙋', label: 'Kelas Bersama', desc: 'Delapan tokoh berbaris. Seluruh kelas menukar dua tokoh yang bersebelahan sambil menyebut aturannya bersama-sama', create: createClass }],
+  extraModes: [{ id: 'kelas', icon: '🙋', label: 'Kelas Bersama', desc: 'Delapan tokoh berbaris. Seluruh kelas menukar dua tokoh yang bersebelahan sambil menyebut aturannya bersama-sama.', create: createClass }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act baris' });
     root.append(wrap);

@@ -71,9 +71,9 @@ export default {
   maxPlayers: 4,
   goal: 'Telusuri pencarian biner di kamus bahasa Jawa dengan tabel kiri–kanan–tengah, temukan mengapa program Dimas berputar terus, lalu bandingkan dengan pencarian berurutan.',
   extraModes: [
-    { id: 'jejak', icon: '🔎', label: 'Kiri–Kanan–Tengah', desc: 'Lima belas kartu kata dengan penanda KIRI, TENGAH, dan KANAN; bagian yang dibuang menjadi abu-abu dan tabel terisi otomatis. Coba juga baris 9 program Dimas', create: createTrace },
-    { id: 'lomba', icon: '🏁', label: 'Lomba Langkah', desc: 'Pencarian biner dan berurutan berdampingan dengan penghitung perbandingan untuk kamus 15, 31, dan 1.023 kata', create: createRace },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Kata Rahasia', desc: 'Satu tim memilih kata rahasia, tim lain menebaknya dari keputusan "ke kiri" dan "ke kanan" yang diumumkan', create: createTeams },
+    { id: 'jejak', icon: '🔎', label: 'Kiri–Kanan–Tengah', desc: 'Lima belas kartu kata dengan penanda KIRI, TENGAH, dan KANAN. Bagian yang dibuang menjadi abu-abu dan tabel terisi otomatis. Coba juga baris 9 program Dimas.', create: createTrace },
+    { id: 'lomba', icon: '🏁', label: 'Lomba Langkah', desc: 'Pencarian biner dan berurutan berdampingan dengan penghitung perbandingan untuk kamus 15, 31, dan 1.023 kata.', create: createRace },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Kata Rahasia', desc: 'Satu tim memilih kata rahasia, tim lain menebaknya dari keputusan "ke kiri" dan "ke kanan" yang diumumkan.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act cari-biner-kode' });

@@ -140,8 +140,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid mengelompokkan, mengurutkan, dan menyaring kartu data dengan dua syarat, menarik kesimpulan dari pola, dan menebak data baru.',
   extraModes: [
-    { id: 'tabel', icon: '🧮', label: 'Tabel Data', desc: 'Olah data kartu murid dengan tombol Kelompokkan, Urutkan, Saring dua syarat, dan Tebak untuk murid baru', create: createTable },
-    { id: 'survei', icon: '📋', label: 'Survei Kelas', desc: 'Guru membuat tiga pertanyaan, lalu murid bergiliran mengisi kartunya. Tabel dan diagram batang langsung terbentuk', create: createSurvey },
+    { id: 'tabel', icon: '🧮', label: 'Tabel Data', desc: 'Olah data kartu murid dengan tombol Kelompokkan, Urutkan, Saring dua syarat, dan Tebak untuk murid baru.', create: createTable },
+    { id: 'survei', icon: '📋', label: 'Survei Kelas', desc: 'Guru membuat tiga pertanyaan, lalu murid bergiliran mengisi kartunya. Tabel dan diagram batang langsung terbentuk.', create: createSurvey },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kartu' });

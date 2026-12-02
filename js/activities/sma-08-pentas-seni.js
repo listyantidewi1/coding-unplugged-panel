@@ -310,9 +310,9 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menjadi panitia pentas yang menempel kartu tugas di papan panah: menyusun dan memeriksa urutan kerja yang sah, meletakkan tugas di garis waktu, menandai jalur kritis, menghadapi kartu kejadian yang mengubah lama tugas, membongkar rencana yang mengandung siklus, dan menjadwalkan panitia dua orang.',
   extraModes: [
-    { id: 'jadwal', icon: '🗓️', label: 'Garis Waktu', desc: 'Pilih banyak panitia (1, 2, 3, atau cukup banyak), lalu letakkan kartu tugas di garis waktu; pemeriksa menolak tugas yang mendahului prasyaratnya atau bentrok pada satu orang', create: createTimeline },
-    { id: 'kritis', icon: '🔥', label: 'Jalur Kritis dan Siklus', desc: 'Ubah lama tugas dan lihat jalur kritis serta kelonggaran berpindah; tambah aturan E menunggu H untuk melihat siklus', create: createCritical },
-    { id: 'giliran', icon: '🔁', label: 'Jadwal Bergiliran', desc: 'Tim bergantian meletakkan satu kartu tugas di garis waktu dua orang; peletakan yang melanggar membuat tim kehilangan giliran', create: createTeams },
+    { id: 'jadwal', icon: '🗓️', label: 'Garis Waktu', desc: 'Pilih banyak panitia (1, 2, 3, atau cukup banyak), lalu letakkan kartu tugas di garis waktu. Pemeriksa menolak tugas yang mendahului prasyaratnya atau bentrok pada satu orang.', create: createTimeline },
+    { id: 'kritis', icon: '🔥', label: 'Jalur Kritis dan Siklus', desc: 'Ubah lama tugas dan lihat jalur kritis serta kelonggaran berpindah. Tambah aturan E menunggu H untuk melihat siklus.', create: createCritical },
+    { id: 'giliran', icon: '🔁', label: 'Jadwal Bergiliran', desc: 'Tim bergantian meletakkan satu kartu tugas di garis waktu dua orang. Peletakan yang melanggar membuat tim kehilangan giliran.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act pentas-seni pp8-main' });

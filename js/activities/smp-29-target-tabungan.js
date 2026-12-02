@@ -55,9 +55,9 @@ export default {
   maxPlayers: 4,
   goal: 'Telusuri program tabungan Dimas sampai berhenti, temukan syarat yang membuat perulangan tidak pernah berhenti atau berhenti terlalu cepat, lalu pilih UNTUK atau SELAMA dengan tepat.',
   extraModes: [
-    { id: 'jejak', icon: '🐷', label: 'Penelusur Perulangan', desc: 'Program berjalan langkah demi langkah; celengan terisi, grafik tabungan tergambar dengan garis harga, dan setiap pemeriksaan syarat ditandai', create: createTrace },
-    { id: 'untuk', icon: '⚖️', label: 'UNTUK dan SELAMA', desc: 'Dua versi program berdampingan; ubah target dan banyak minggu lalu bandingkan hasilnya', create: createCompare },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Harga Rahasia', desc: 'Satu tim memilih harga rahasia, tim lain hanya melihat minggu dan tabungan saat program berhenti lalu menebak rentang harganya', create: createTeams },
+    { id: 'jejak', icon: '🐷', label: 'Penelusur Perulangan', desc: 'Program berjalan langkah demi langkah. Celengan terisi, grafik tabungan tergambar dengan garis harga, dan setiap pemeriksaan syarat ditandai.', create: createTrace },
+    { id: 'untuk', icon: '⚖️', label: 'UNTUK dan SELAMA', desc: 'Dua versi program berdampingan. Ubah target dan banyak minggu lalu bandingkan hasilnya.', create: createCompare },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Harga Rahasia', desc: 'Satu tim memilih harga rahasia, tim lain hanya melihat minggu dan tabungan saat program berhenti lalu menebak rentang harganya.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act target-tabungan' });

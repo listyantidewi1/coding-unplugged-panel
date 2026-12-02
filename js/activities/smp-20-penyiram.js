@@ -78,8 +78,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid memaknai bacaan sensor, mencari ambang yang paling cocok dengan contoh, menambah syarat dari sensor kedua, menguji aturan pada data baru, menemukan bacaan sensor yang rusak, dan membandingkan cara manusia dan mesin memutuskan.',
   extraModes: [
-    { id: 'ambang', icon: '🎚️', label: 'Penggeser Ambang', desc: 'Geser T, tambah syarat kedua, lalu uji pada minggu ketiga dengan atau tanpa pemeriksaan rentang', create: createLab },
-    { id: 'tim', icon: '🏆', label: 'Lomba Aturan', desc: 'Setiap tim membuat aturan dari 14 hari; pemenangnya ditentukan oleh skor pada data baru yang disembunyikan', create: createTeams },
+    { id: 'ambang', icon: '🎚️', label: 'Penggeser Ambang', desc: 'Geser T, tambah syarat kedua, lalu uji pada minggu ketiga dengan atau tanpa pemeriksaan rentang.', create: createLab },
+    { id: 'tim', icon: '🏆', label: 'Lomba Aturan', desc: 'Setiap tim membuat aturan dari 14 hari. Pemenangnya ditentukan oleh skor pada data baru yang disembunyikan.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act penyiram' });

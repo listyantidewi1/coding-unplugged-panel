@@ -126,7 +126,7 @@ export default {
   rounds: 4,
   maxPlayers: 4,
   goal: 'Murid mengenali tampilan yang membingungkan, memilih rancangan yang lebih mudah dipakai, lalu merancang, menguji, dan memperbaiki panel lift.',
-  extraModes: [{ id: 'rancang', icon: '✏️', label: 'Rancang dan Uji', desc: 'Satu tim merancang panel lift, tim lain mengujinya dengan tugas berwaktu, lalu panel diperbaiki bersama', create: createDesign }],
+  extraModes: [{ id: 'rancang', icon: '✏️', label: 'Rancang dan Uji', desc: 'Satu tim merancang panel lift, tim lain mengujinya dengan tugas berwaktu, lalu panel diperbaiki bersama.', create: createDesign }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act lift-act' });
     root.append(wrap);

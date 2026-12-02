@@ -123,8 +123,8 @@ export default {
   goal: 'Murid menyandikan dan membaca pesan dengan sandi geser, memecahkan sandi dengan frekuensi huruf, menghitung banyak kemungkinan kata sandi, menjelaskan kata sandi yang aman, dan membedakan kriptografi dari steganografi.',
   extraModes: [
     { id: 'roda', icon: '🎡', label: 'Roda Sandi', desc: 'Putar cakram dalam untuk memilih kunci, lalu ketik pesan dan lihat sandinya langsung.', create: createWheel },
-    { id: 'frekuensi', icon: '📊', label: 'Penghitung Huruf', desc: 'Diagram frekuensi pesan di samping frekuensi Bahasa Indonesia; geser sampai puncaknya cocok', create: createFreq },
-    { id: 'katasandi', icon: '🔑', label: 'Penghitung Kemungkinan', desc: 'Pilih panjang dan jenis karakter; lihat banyak kemungkinan dan waktu menebak (tanpa memasukkan kata sandi)', create: createPassword },
+    { id: 'frekuensi', icon: '📊', label: 'Penghitung Huruf', desc: 'Diagram frekuensi pesan di samping frekuensi Bahasa Indonesia. Geser sampai puncaknya cocok.', create: createFreq },
+    { id: 'katasandi', icon: '🔑', label: 'Penghitung Kemungkinan', desc: 'Pilih panjang dan jenis karakter. Lihat banyak kemungkinan dan waktu menebak (tanpa memasukkan kata sandi)', create: createPassword },
     { id: 'tim', icon: '🎯', label: 'Pecahkan Sandi Lawan', desc: 'Tim A menulis pesan dan memilih kunci. Tim B memecahkan sandinya secepat mungkin.', create: createTeams },
   ],
   create(root, ctx) {

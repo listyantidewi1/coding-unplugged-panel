@@ -480,8 +480,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menelusuri teks pada automata, melengkapi tabel transisi dan keadaan terima automata plat nomor, menguji plat, membaca dan menulis ekspresi reguler sederhana, merancang automata dengan putaran, dan menjelaskan mengapa pemeriksaan automata cepat.',
   extraModes: [
-    { id: 'lab', icon: '🧪', label: 'Lab Automata', desc: 'Pilih kode rombel, plat nomor, atau alamat surel; ketik teks dan jalankan langkah demi langkah; tampilkan ekspresi reguler; buat tabel plat sendiri dan bandingkan dengan acuan', create: createLab },
-    { id: 'giliran', icon: '🔁', label: 'Teks Pengecoh', desc: 'Setiap giliran mendapat automata plat yang punya satu bug tersembunyi; tim menulis teks pengecoh dan mendapat poin bila automata itu menjawab salah', create: createTeams },
+    { id: 'lab', icon: '🧪', label: 'Lab Automata', desc: 'Pilih kode rombel, plat nomor, atau alamat surel. Ketik teks dan jalankan langkah demi langkah. Tampilkan ekspresi reguler. Buat tabel plat sendiri dan bandingkan dengan acuan.', create: createLab },
+    { id: 'giliran', icon: '🔁', label: 'Teks Pengecoh', desc: 'Setiap giliran mendapat automata plat yang punya satu bug tersembunyi. Tim menulis teks pengecoh dan mendapat poin bila automata itu menjawab salah.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act plat-nomor pl17-main' });

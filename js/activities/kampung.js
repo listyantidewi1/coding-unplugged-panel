@@ -63,7 +63,7 @@ export const sdaRumahNenek = {
   rounds: 5,
   maxPlayers: 4,
   goal: 'Murid menulis urutan panah agar Sari sampai tanpa menginjak sawah atau sungai, menghitung langkahnya, dan mencari jalan terpendek.',
-  extraModes: [{ id: 'pasangan', icon: '👫', label: 'Berpasangan', desc: 'Satu anak menulis program panah, temannya menjalankannya dengan "Satu Langkah", lalu mereka bertukar tugas', create: createPair }],
+  extraModes: [{ id: 'pasangan', icon: '👫', label: 'Berpasangan', desc: 'Satu anak menulis program panah, temannya menjalankannya dengan "Satu Langkah", lalu mereka bertukar tugas.', create: createPair }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kampung' });
     root.append(wrap);
@@ -254,7 +254,7 @@ export const sdaRuteSalah = {
   rounds: 4,
   maxPlayers: 4,
   goal: 'Murid menjalankan program langkah demi langkah, menemukan panah yang salah (yang kadang terletak sebelum masalahnya terlihat), memperbaikinya, dan menguji ulang dari awal.',
-  extraModes: [{ id: 'tukar', icon: '🔀', label: 'Tukar Teka-teki', desc: 'Satu tim menulis program yang benar lalu diam-diam menyelipkan satu kesalahan, tim lain mencari dan memperbaikinya', create: createSwap }],
+  extraModes: [{ id: 'tukar', icon: '🔀', label: 'Tukar Teka-teki', desc: 'Satu tim menulis program yang benar lalu diam-diam menyelipkan satu kesalahan, tim lain mencari dan memperbaikinya.', create: createSwap }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kampung' });
     root.append(wrap);

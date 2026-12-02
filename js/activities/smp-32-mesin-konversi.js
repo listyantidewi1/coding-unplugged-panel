@@ -55,9 +55,9 @@ export default {
   maxPlayers: 4,
   goal: 'Jalankan mesin-mesin fungsi Klub Sains, telusuri fungsi yang memanggil fungsi lain, perbaiki fungsi Raka yang hanya menampilkan, ringkas program Pak Darmo, dan tebak aturan fungsi rahasia.',
   extraModes: [
-    { id: 'mesin', icon: '⚙️', label: 'Mesin Fungsi', desc: 'Masukkan angka ke corong mesin; mesin yang memanggil mesin lain menampilkan mesin kecil di dalamnya. Coba juga fungsi Raka dengan TAMPILKAN atau KEMBALIKAN', create: createMachine },
-    { id: 'ringkas', icon: '✂️', label: 'Ringkas Program', desc: 'Program Pak Darmo dan program dengan fungsi berdampingan; ubah rumus di dalam fungsi dan lihat semua petak ikut berubah', create: createShort },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Fungsi Rahasia', desc: 'Satu tim membuat fungsi rahasia, tim lain memasukkan angka sesedikit mungkin lalu menebak aturannya', create: createTeams },
+    { id: 'mesin', icon: '⚙️', label: 'Mesin Fungsi', desc: 'Masukkan angka ke corong mesin. Mesin yang memanggil mesin lain menampilkan mesin kecil di dalamnya. Coba juga fungsi Raka dengan TAMPILKAN atau KEMBALIKAN.', create: createMachine },
+    { id: 'ringkas', icon: '✂️', label: 'Ringkas Program', desc: 'Program Pak Darmo dan program dengan fungsi berdampingan. Ubah rumus di dalam fungsi dan lihat semua petak ikut berubah.', create: createShort },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Fungsi Rahasia', desc: 'Satu tim membuat fungsi rahasia, tim lain memasukkan angka sesedikit mungkin lalu menebak aturannya.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act mesin-konversi' });

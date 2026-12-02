@@ -255,8 +255,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid mengurutkan buku dengan dua cara (cari yang terkecil dan sisipkan satu per satu), menghitung perbandingan, dan memilih cara yang cocok untuk rak yang hampir rapi.',
   extraModes: [
-    { id: 'bebas', icon: '📖', label: 'Rak Bebas', desc: 'Rapikan rak dengan caramu sendiri: buku tertutup, bandingkan dua sekaligus lalu seret ke rak. Pilih urutan datang, hampir rapi, atau terbalik', create: createFree },
-    { id: 'duel', icon: '⚖️', label: 'Cara A lawan Cara B', desc: 'Dua tim merapikan rak yang sama, satu dengan Cara A dan satu dengan Cara B, lalu membandingkan banyak perbandingannya', create: createDuel },
+    { id: 'bebas', icon: '📖', label: 'Rak Bebas', desc: 'Rapikan rak dengan caramu sendiri: buku tertutup, bandingkan dua sekaligus lalu seret ke rak. Pilih urutan datang, hampir rapi, atau terbalik.', create: createFree },
+    { id: 'duel', icon: '⚖️', label: 'Cara A lawan Cara B', desc: 'Dua tim merapikan rak yang sama, satu dengan Cara A dan satu dengan Cara B, lalu membandingkan banyak perbandingannya.', create: createDuel },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act rak' });

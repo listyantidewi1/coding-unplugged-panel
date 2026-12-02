@@ -357,8 +357,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menggambar graf bentrok dari daftar murid, mewarnainya dengan cara rakus menurut urutan daftar dan menurut derajat, membuktikan banyak sesi paling sedikit dengan kelompok yang saling bentrok, dan menyesuaikan jadwal ketika data atau batas ruang berubah.',
   extraModes: [
-    { id: 'papan', icon: '🗂️', label: 'Papan Jadwal', desc: 'Warnai bebas dengan pemeriksa bentrok, ubah data ujian setiap murid, jalankan cara rakus langkah demi langkah, dan batasi dua ruang per sesi', create: createBoard },
-    { id: 'giliran', icon: '🔁', label: 'Warna Bergiliran', desc: 'Tim bergantian mewarnai satu mata pelajaran; warna yang bentrok ditolak dan mengurangi poin tim', create: createTeams },
+    { id: 'papan', icon: '🗂️', label: 'Papan Jadwal', desc: 'Warnai bebas dengan pemeriksa bentrok, ubah data ujian setiap murid, jalankan cara rakus langkah demi langkah, dan batasi dua ruang per sesi.', create: createBoard },
+    { id: 'giliran', icon: '🔁', label: 'Warna Bergiliran', desc: 'Tim bergantian mewarnai satu mata pelajaran. Warna yang bentrok ditolak dan mengurangi poin tim.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act jadwal-ujian rk13-main' });

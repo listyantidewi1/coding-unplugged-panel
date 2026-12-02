@@ -44,8 +44,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menggabungkan dua tumpukan urut sambil menghitung perbandingan, menjalankan pengurutan gabung tahap demi tahap, membandingkannya dengan pengurutan gelembung, dan menghitung waktu bila dikerjakan bersama.',
   extraModes: [
-    { id: 'penggabung', icon: '🔀', label: 'Penggabung', desc: 'Dua tumpukan urut acak; ketuk tumpukan dengan lembar teratas yang lebih kecil', create: createMerger },
-    { id: 'pohon', icon: '🌳', label: 'Pohon Bagi-dan-Taklukkan', desc: '16 kartu acak digabung tahap demi tahap; bandingkan dengan pengurutan gelembung', create: createTree },
+    { id: 'penggabung', icon: '🔀', label: 'Penggabung', desc: 'Dua tumpukan urut acak. Ketuk tumpukan dengan lembar teratas yang lebih kecil.', create: createMerger },
+    { id: 'pohon', icon: '🌳', label: 'Pohon Bagi-dan-Taklukkan', desc: '16 kartu acak digabung tahap demi tahap. Bandingkan dengan pengurutan gelembung.', create: createTree },
     { id: 'gotong', icon: '⏱️', label: 'Gotong Royong', desc: 'Bandingkan lamanya setiap tahap pengurutan gabung jika dikerjakan 1, 2, 4, atau 8 pekerja bersamaan.', create: createWorkers },
     { id: 'tim', icon: '🤝', label: 'Gabung Bergiliran', desc: 'Tim bergantian mengerjakan satu penggabungan. Setiap kesalahan menambah waktu tim.', create: createTeams },
   ],

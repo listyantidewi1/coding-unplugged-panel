@@ -103,9 +103,9 @@ export default {
   maxPlayers: 4,
   goal: 'Uraikan kebutuhan Bu Sari menjadi fungsi, lengkapi PESAN, BATAL, dan HITUNG_TOTAL, susun kasus uji, lalu temukan empat bug di program Kelompok Kenanga.',
   extraModes: [
-    { id: 'aplikasi', icon: '🍜', label: 'Kerangka dan Aplikasi', desc: 'Isi baris yang kosong dengan memilih, lalu "Coba aplikasi" seperti di komputer kantin, lengkap dengan tabel stok dan pesanan', create: createApp },
-    { id: 'penguji', icon: '🧪', label: 'Penguji', desc: 'Kasus uji 1–10 dan kasus tambahan; "Uji semua" dari aplikasi yang baru dibuka. Muat program Kenanga, tandai baris yang dicurigai, perbaiki, uji ulang', create: createTester },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Buat dan Uji', desc: 'Satu tim menyusun program dari kerangka, tim lain memilih kasus uji; penguji mendapat poin untuk bug yang ditemukan, pembuat untuk kasus yang lulus', create: createTeams },
+    { id: 'aplikasi', icon: '🍜', label: 'Kerangka dan Aplikasi', desc: 'Isi baris yang kosong dengan memilih, lalu "Coba aplikasi" seperti di komputer kantin, lengkap dengan tabel stok dan pesanan.', create: createApp },
+    { id: 'penguji', icon: '🧪', label: 'Penguji', desc: 'Kasus uji 1–10 dan kasus tambahan; "Uji semua" dari aplikasi yang baru dibuka. Muat program Kenanga, tandai baris yang dicurigai, perbaiki, uji ulang.', create: createTester },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Buat dan Uji', desc: 'Satu tim menyusun program dari kerangka, tim lain memilih kasus uji. Penguji mendapat poin untuk bug yang ditemukan, pembuat untuk kasus yang lulus.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act aplikasi-kantin' });

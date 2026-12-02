@@ -98,7 +98,7 @@ export default {
   rounds: 7,
   maxPlayers: 4,
   goal: 'Murid mencari rumah satu per satu pada nomor acak, lalu mulai dari tengah pada nomor yang urut, dan menemukan pola banyaknya ketukan.',
-  extraModes: [{ id: 'jalan', icon: '🛣️', label: 'Pilih Jalan', desc: 'Pilih jalan dengan 7, 15, 31, atau 63 rumah, bernomor acak atau urut, lalu cari nomor rumah yang ditentukan layar', create: createStreet }],
+  extraModes: [{ id: 'jalan', icon: '🛣️', label: 'Pilih Jalan', desc: 'Pilih jalan dengan 7, 15, 31, atau 63 rumah, bernomor acak atau urut, lalu cari nomor rumah yang ditentukan layar.', create: createStreet }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act rumah' });
     root.append(wrap);

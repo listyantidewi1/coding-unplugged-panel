@@ -45,8 +45,8 @@ export default {
   extraModes: [
     { id: 'simulasi', icon: '🔵', label: 'Simulasi Salaman', desc: 'Pilih banyak orang n. Garis salaman digambar satu per satu dan grafiknya terbentuk.', create: createSim },
     { id: 'penjejak', icon: '📜', label: 'Penjejak Pseudocode', desc: 'Jalankan Cara 1 dan Cara 2 berdampingan, langkah demi langkah, lalu bandingkan banyak langkahnya.', create: createTracer },
-    { id: 'kalender', icon: '📅', label: 'Papan Kalender', desc: 'Isi acak 36 murid berkali-kali; berapa persen yang menemukan tanggal sama?', create: createCalendar },
-    { id: 'tim', icon: '🎯', label: 'Tebak Banyak Langkah', desc: 'Tim menebak banyak perbandingan Cara 1 untuk n tertentu; tebakan terdekat menang', create: createTeams },
+    { id: 'kalender', icon: '📅', label: 'Papan Kalender', desc: 'Isi acak 36 murid berkali-kali. Berapa persen yang menemukan tanggal sama?', create: createCalendar },
+    { id: 'tim', icon: '🎯', label: 'Tebak Banyak Langkah', desc: 'Tim menebak banyak perbandingan Cara 1 untuk n tertentu. Tebakan terdekat menang.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act salaman' });

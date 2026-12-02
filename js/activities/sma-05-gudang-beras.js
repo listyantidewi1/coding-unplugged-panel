@@ -382,8 +382,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menjalankan quicksort sebagai regu gudang yang membayar satu kupon per penimbangan: memilah karung dengan pivot pertama, mengalami kasus terburuk pada kiriman urut, memakai nilai tengah dari tiga, memilih pivot sendiri menuju kasus terbaik T(n), membuktikan batas bawah log₂(n!) dengan timbangan tersembunyi, dan menyusun kiriman penyabot.',
   extraModes: [
-    { id: 'gudang', icon: '🏭', label: 'Lantai Gudang', desc: 'Pilih susunan karung (acak, urut, terbalik, contoh, atau ketik sendiri), lalu pilih pivot sendiri atau jalankan otomatis; total dibandingkan dengan kasus terbaik dan batas bawah', create: createFloor },
-    { id: 'giliran', icon: '🔁', label: 'Pivot Bergiliran', desc: 'Setiap tim mengurutkan susunan karung yang sama dengan memilih pivot sendiri; perbandingan paling sedikit menang', create: createTeams },
+    { id: 'gudang', icon: '🏭', label: 'Lantai Gudang', desc: 'Pilih susunan karung (acak, urut, terbalik, contoh, atau ketik sendiri), lalu pilih pivot sendiri atau jalankan otomatis. Total dibandingkan dengan kasus terbaik dan batas bawah.', create: createFloor },
+    { id: 'giliran', icon: '🔁', label: 'Pivot Bergiliran', desc: 'Setiap tim mengurutkan susunan karung yang sama dengan memilih pivot sendiri. Perbandingan paling sedikit menang.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act gudang-beras rh-main' });
@@ -445,7 +445,7 @@ function createFloor(root, ctx) {
     if (mode !== 'bebas') b.start(mode);
   }
   wrap.append(el('p', { class: 'prompt' }, 'Lantai gudang: urutkan karung dengan quicksort.'),
-    el('div', { class: 'seg' }, [['lembar', 'Lembar kerja'], ['acak', '🎲 Acak'], ['urut', 'Sudah urut'], ['terbalik', 'Urut terbalik']].map(([k, l]) => onTap(el('button', { class: 'seg-btn', type: 'button' }, l), () => { arr = arrangement(k, ctx); reset(); })), input),
+    el('div', { class: 'seg' }, [['lembar', 'Contoh'], ['acak', '🎲 Acak'], ['urut', 'Sudah urut'], ['terbalik', 'Urut terbalik']].map(([k, l]) => onTap(el('button', { class: 'seg-btn', type: 'button' }, l), () => { arr = arrangement(k, ctx); reset(); })), input),
     el('div', { class: 'seg' }, [['bebas', 'Pilih pivot sendiri'], ['pertama', '▶ Pivot pertama'], ['tengah3', '▶ Nilai tengah dari tiga']].map(([k, l]) => onTap(el('button', { class: 'seg-btn', type: 'button' }, l), () => { mode = k; reset(); }))),
     host, sum);
   reset();

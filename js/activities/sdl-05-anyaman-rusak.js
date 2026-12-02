@@ -151,8 +151,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid melengkapi kotak penyeimbang agar setiap baris dan kolom genap, menemukan satu kotak yang rusak, dan memeriksa nomor ISBN dengan digit cek.',
   extraModes: [
-    { id: 'kirim', icon: '📦', label: 'Tikar Sendiri', desc: 'Susun motif 5 × 5 dan lengkapi kotak penyeimbangnya. Setelah dikirim, layar atau tim perajin merusak satu kotak, dan tim pemeriksa mencarinya', create: createOwn },
-    { id: 'isbn', icon: '📚', label: 'Cek ISBN', desc: 'Ketik ISBN 13 angka dari buku sungguhan. Layar menunjukkan perkalian 1 dan 3, jumlahnya, dan apakah nomornya benar', create: createIsbn },
+    { id: 'kirim', icon: '📦', label: 'Tikar Sendiri', desc: 'Susun motif 5 × 5 dan lengkapi kotak penyeimbangnya. Setelah dikirim, layar atau tim perajin merusak satu kotak, dan tim pemeriksa mencarinya.', create: createOwn },
+    { id: 'isbn', icon: '📚', label: 'Cek ISBN', desc: 'Ketik ISBN 13 angka dari buku sungguhan. Layar menunjukkan perkalian 1 dan 3, jumlahnya, dan apakah nomornya benar.', create: createIsbn },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act anyaman' });

@@ -312,8 +312,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid memetakan bagian warung ke model Input–Proses–Output dan komponen Von Neumann, menyusun diagram Gantt untuk tiga aturan penjadwalan, menghitung waktu tunggu dan waktu tanggap, membandingkan aturan, dan menjelaskan peran sistem operasi ketika sebuah proses menunggu.',
   extraModes: [
-    { id: 'sim', icon: '⏱️', label: 'Simulasi Penjadwal', desc: 'Jalankan yang datang dulu, yang tersingkat dulu, atau bergiliran langkah demi langkah; ubah panjang giliran dan ongkos pergantian; pakai pesanan acak', create: createSim },
-    { id: 'giliran', icon: '🔁', label: 'Pilih Pesanan', desc: 'Tim bergantian memilih pesanan berikutnya untuk dimasak; memilih pesanan tersingkat yang menunggu mendapat poin', create: createTeams },
+    { id: 'sim', icon: '⏱️', label: 'Simulasi Penjadwal', desc: 'Jalankan yang datang dulu, yang tersingkat dulu, atau bergiliran langkah demi langkah. Ubah panjang giliran dan ongkos pergantian. Pakai pesanan acak.', create: createSim },
+    { id: 'giliran', icon: '🔁', label: 'Pilih Pesanan', desc: 'Tim bergantian memilih pesanan berikutnya untuk dimasak. Memilih pesanan tersingkat yang menunggu mendapat poin.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act satu-koki dk18-main' });

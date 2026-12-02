@@ -76,8 +76,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid memeriksa jawaban chatbot dengan sumber tepercaya, mengenali halusinasi dan bias, menyusun pertanyaan dengan Peran, Tugas, Konteks, dan Batasan, menjaga data pribadi, dan memakai chatbot dengan jujur.',
   extraModes: [
-    { id: 'chatbot', icon: '💬', label: 'Chatbot Bernaskah', desc: 'Susun pertanyaan dari kartu, lihat jawaban yang sudah disiapkan, cocokkan dengan sumber, dan coba pemeriksa data pribadi', create: createLab },
-    { id: 'giliran', icon: '🔁', label: 'Susun Bergiliran', desc: 'Tim bergantian menyusun pertanyaan dari kartu; skor dihitung dari banyak kalimat jawaban yang sesuai sumber', create: createTeams },
+    { id: 'chatbot', icon: '💬', label: 'Chatbot Bernaskah', desc: 'Susun pertanyaan dari kartu, lihat jawaban yang sudah disiapkan, cocokkan dengan sumber, dan coba pemeriksa data pribadi.', create: createLab },
+    { id: 'giliran', icon: '🔁', label: 'Susun Bergiliran', desc: 'Tim bergantian menyusun pertanyaan dari kartu. Skor dihitung dari banyak kalimat jawaban yang sesuai sumber.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act chatbot' });

@@ -223,7 +223,7 @@ export default {
   rounds: 5,
   maxPlayers: 4,
   goal: 'Murid memecah gambar rumah adat menjadi bangun datar, menghitung setiap jenisnya, dan menyusun kembali bangun datar menjadi rumah.',
-  extraModes: [{ id: 'susun', icon: '🧩', label: 'Rumah Adat Daerahku', desc: 'Susun rumah adat daerahmu dari bangun datar sebanyak yang kamu mau. Tabel menghitung setiap bangun datar secara otomatis', create: createFree }],
+  extraModes: [{ id: 'susun', icon: '🧩', label: 'Rumah Adat Daerahku', desc: 'Susun rumah adat daerahmu dari bangun datar sebanyak yang kamu mau. Tabel menghitung setiap bangun datar secara otomatis.', create: createFree }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act rumah' });
     root.append(wrap);

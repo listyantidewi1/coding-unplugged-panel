@@ -149,7 +149,7 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menemukan kejanggalan pada gambar buatan KA, menyadari bahwa gambar tanpa kejanggalan belum tentu asli, mengenali tanda bahaya telepon suara tiruan, menyusun langkah yang benar, memilih kata rahasia keluarga, dan menimbang etika berkarya dengan KA.',
   extraModes: [
-    { id: 'giliran', icon: '🔁', label: 'Tandai Bergiliran', desc: 'Tim bergantian menandai satu kejanggalan di gambar B dan D atau satu tanda bahaya di naskah telepon', create: createTeams },
+    { id: 'giliran', icon: '🔁', label: 'Tandai Bergiliran', desc: 'Tim bergantian menandai satu kejanggalan di gambar B dan D atau satu tanda bahaya di naskah telepon.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act deepfake' });

@@ -105,7 +105,7 @@ export default {
   rounds: 4,
   maxPlayers: 4,
   goal: 'Anak menemukan bagian gerakan yang diulang dan menuliskannya sebagai "ulangi … sebanyak … kali".',
-  extraModes: [{ id: 'kreasi', icon: '💃', label: 'Buat Tarian', desc: 'Anak menyusun gerakan sendiri, tokoh di layar menari, dan seluruh kelas ikut bergerak', create: createDance }],
+  extraModes: [{ id: 'kreasi', icon: '💃', label: 'Buat Tarian', desc: 'Anak menyusun gerakan sendiri, tokoh di layar menari, dan seluruh kelas ikut bergerak.', create: createDance }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act gerak' });
     root.append(wrap);

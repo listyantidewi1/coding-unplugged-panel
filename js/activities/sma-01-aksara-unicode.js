@@ -468,8 +468,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid mengubah titik kode Unicode ke byte UTF-8 dan sebaliknya, menghitung ukuran teks campuran aksara dan emoji, menyimpan bilangan negatif dengan komplemen dua dan mengenali luapan, serta menjelaskan mengapa 0,1 + 0,2 tidak tepat 0,3.',
   extraModes: [
-    { id: 'pengurai', icon: '🔤', label: 'Pengurai UTF-8', desc: 'Pilih atau ketik karakter untuk melihat titik kode, bit, dan byte; atau masukkan byte heksadesimal untuk dibaca balik, lengkap dengan penanda byte tidak sah', create: createParser },
-    { id: 'jam', icon: '🕛', label: 'Jam Komplemen Dua', desc: 'Lingkaran 256 posisi: nilai tanpa tanda dan bertanda untuk setiap pola 8 bit, dan penjumlahan sebagai langkah berputar', create: createClock },
+    { id: 'pengurai', icon: '🔤', label: 'Pengurai UTF-8', desc: 'Pilih atau ketik karakter untuk melihat titik kode, bit, dan byte. Atau masukkan byte heksadesimal untuk dibaca balik, lengkap dengan penanda byte tidak sah.', create: createParser },
+    { id: 'jam', icon: '🕛', label: 'Jam Komplemen Dua', desc: 'Lingkaran 256 posisi: nilai tanpa tanda dan bertanda untuk setiap pola 8 bit, dan penjumlahan sebagai langkah berputar.', create: createClock },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act aksara-unicode kpb-main' });

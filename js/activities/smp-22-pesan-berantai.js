@@ -73,8 +73,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid membedakan fakta, opini, dan hoaks dengan menunjuk petunjuknya, memeriksa pesan dengan lima pertanyaan, menghitung penyebaran pesan berantai, dan memilih cara menegur yang santun dengan sumber tepercaya.',
   extraModes: [
-    { id: 'sebaran', icon: '🌳', label: 'Penghitung Penyebaran', desc: 'Atur diteruskan ke berapa orang dan berapa putaran; lihat pohon penyebaran dan bandingkan dengan penduduk Indonesia', create: createSpread },
-    { id: 'giliran', icon: '🔁', label: 'Pilah Bergiliran', desc: 'Tim bergantian memilah 16 pesan tambahan; label benar beserta petunjuk yang tepat mendapat poin', create: createTeams },
+    { id: 'sebaran', icon: '🌳', label: 'Penghitung Penyebaran', desc: 'Atur diteruskan ke berapa orang dan berapa putaran. Lihat pohon penyebaran dan bandingkan dengan penduduk Indonesia.', create: createSpread },
+    { id: 'giliran', icon: '🔁', label: 'Pilah Bergiliran', desc: 'Tim bergantian memilah 16 pesan tambahan. Label benar beserta petunjuk yang tepat mendapat poin.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act pesanberantai' });

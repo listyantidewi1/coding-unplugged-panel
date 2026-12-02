@@ -385,10 +385,10 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menjalankan operasi tumpukan dan antrean, memeriksa pasangan kurung dan urungkan–ulangi dengan tumpukan, menjadwalkan pasien dengan antrean prioritas dan membandingkannya dengan antrean biasa, serta membangun antrean dari dua tumpukan.',
   extraModes: [
-    { id: 'meja', icon: '🍽️', label: 'Meja Piring dan Loket', desc: 'Tekan TARUH, AMBIL, DATANG, dan LAYANI; piring dan orang bergerak di layar', create: createTable },
-    { id: 'kurung', icon: '🧮', label: 'Pemeriksa Kurung', desc: 'Ketik rumus, lalu jalankan pemeriksaan langkah demi langkah dengan tumpukan yang tampak', create: createBrackets },
-    { id: 'puskesmas', icon: '🏥', label: 'Simulasi Puskesmas', desc: 'Pasien acak berdatangan; pilih pasien berikutnya dengan aturan prioritas atau antrean biasa, lalu bandingkan lama menunggu', create: createClinic },
-    { id: 'giliran', icon: '🔁', label: 'Tebak Isi Akhir', desc: 'Satu tim menyusun urutan perintah, tim berikutnya menebak isi akhir tumpukan atau antrean sebelum perintah dijalankan', create: createTeams },
+    { id: 'meja', icon: '🍽️', label: 'Meja Piring dan Loket', desc: 'Tekan TARUH, AMBIL, DATANG, dan LAYANI. Piring dan orang bergerak di layar.', create: createTable },
+    { id: 'kurung', icon: '🧮', label: 'Pemeriksa Kurung', desc: 'Ketik rumus, lalu jalankan pemeriksaan langkah demi langkah dengan tumpukan yang tampak.', create: createBrackets },
+    { id: 'puskesmas', icon: '🏥', label: 'Simulasi Puskesmas', desc: 'Pasien acak berdatangan. Pilih pasien berikutnya dengan aturan prioritas atau antrean biasa, lalu bandingkan lama menunggu.', create: createClinic },
+    { id: 'giliran', icon: '🔁', label: 'Tebak Isi Akhir', desc: 'Satu tim menyusun urutan perintah, tim berikutnya menebak isi akhir tumpukan atau antrean sebelum perintah dijalankan.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act antrean-tumpukan at-main' });

@@ -311,10 +311,10 @@ export default {
   maxPlayers: 4,
   goal: 'Hitung perbandingan pada pemeriksa NIK ganda yang bersarang, perbaiki bug Rudi, tulis ulang dengan set, baca tabel waktu, buru perulangan tersembunyi, lalu percepat fungsi dua sekolah.',
   extraModes: [
-    { id: 'penghitung', icon: '🔢', label: 'Penghitung Operasi', desc: 'Pilih versi kode dan ukuran data. Untuk 12 kode, jalankan langkah demi langkah dan lihat penghitungnya', create: createCounter },
-    { id: 'grafik', icon: '📈', label: 'Grafik Pertumbuhan', desc: 'Banyak langkah setiap versi untuk 1.000 sampai 8.000 kode: garis kuadrat dan garis lurus', create: createChart },
-    { id: 'giliran', icon: '🕵️', label: 'Tebak Versi', desc: 'Satu tim diam-diam memilih versi kode, tim lain menebak pola dan versinya dari banyak langkah untuk 1.000 dan 2.000 kode', create: createTeams },
-    { id: 'susun', icon: '🧩', label: 'Susun Fungsi Dua Sekolah', desc: 'Susun fungsi dari potongan kode, lalu layar memeriksa hasilnya dan menghitung langkahnya. Hasil benar dengan langkah paling sedikit menang', create: createBuild },
+    { id: 'penghitung', icon: '🔢', label: 'Penghitung Operasi', desc: 'Pilih versi kode dan ukuran data. Untuk 12 kode, jalankan langkah demi langkah dan lihat penghitungnya.', create: createCounter },
+    { id: 'grafik', icon: '📈', label: 'Grafik Pertumbuhan', desc: 'Banyak langkah setiap versi untuk 1.000 sampai 8.000 kode: garis kuadrat dan garis lurus.', create: createChart },
+    { id: 'giliran', icon: '🕵️', label: 'Tebak Versi', desc: 'Satu tim diam-diam memilih versi kode, tim lain menebak pola dan versinya dari banyak langkah untuk 1.000 dan 2.000 kode.', create: createTeams },
+    { id: 'susun', icon: '🧩', label: 'Susun Fungsi Dua Sekolah', desc: 'Susun fungsi dari potongan kode, lalu layar memeriksa hasilnya dan menghitung langkahnya. Hasil benar dengan langkah paling sedikit menang.', create: createBuild },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act bk43-main' });

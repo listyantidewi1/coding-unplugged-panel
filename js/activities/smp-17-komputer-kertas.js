@@ -162,7 +162,7 @@ export default {
   maxPlayers: 4,
   goal: 'Murid memasangkan komponen komputer dengan fungsinya, menjalankan siklus ambil–jalankan, membedakan nomor kotak dan isi kotak, menulis program yang lolos uji, dan menjelaskan akibat data yang menimpa program.',
   extraModes: [
-    { id: 'simulator', icon: '🧮', label: 'Simulator 16 Kotak', desc: 'Ketik program dan bilangan, lalu jalankan langkah demi langkah atau sampai berhenti', create: createSim },
+    { id: 'simulator', icon: '🧮', label: 'Simulator 16 Kotak', desc: 'Ketik program dan bilangan, lalu jalankan langkah demi langkah atau sampai berhenti.', create: createSim },
     { id: 'tim', icon: '🎯', label: 'Tebak Keluaran', desc: 'Tim A menulis program di komputer kertas. Tim B menebak keluarannya sebelum program dijalankan.', create: createTeams },
   ],
   create(root, ctx) {

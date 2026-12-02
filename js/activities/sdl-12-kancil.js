@@ -257,8 +257,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menyusun program dengan kartu MAJU, BELOK, dan LOMPAT, meringkasnya dengan ULANGI, memakai JIKA agar program berhasil di peta yang berubah, dan memperbaiki program yang salah.',
   extraModes: [
-    { id: 'editor', icon: '🧩', label: 'Editor Kartu', desc: 'Pilih Peta A, B, C1, C2, atau C Acak dengan 1 sampai 3 buaya, lalu susun program sendiri. Kartu ULANGI SAMPAI tiba bisa dinyalakan', create: createEditor },
-    { id: 'penguji', icon: '🐊', label: 'Pemrogram dan Penguji', desc: 'Satu tim menyusun program untuk Peta C, lalu tim lain meletakkan buaya di mana saja untuk menguji program itu', create: createTester },
+    { id: 'editor', icon: '🧩', label: 'Editor Kartu', desc: 'Pilih Peta A, B, C1, C2, atau C Acak dengan 1 sampai 3 buaya, lalu susun program sendiri. Kartu ULANGI SAMPAI tiba bisa dinyalakan.', create: createEditor },
+    { id: 'penguji', icon: '🐊', label: 'Pemrogram dan Penguji', desc: 'Satu tim menyusun program untuk Peta C, lalu tim lain meletakkan buaya di mana saja untuk menguji program itu.', create: createTester },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kancil-act' });

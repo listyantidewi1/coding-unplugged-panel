@@ -148,9 +148,9 @@ export default {
   maxPlayers: 4,
   goal: 'Murid mengisi tabel transisi, menjalankan mesin keadaan untuk urutan kejadian, merancang mesin kunci loker, menemukan bug dengan uji yang tepat, dan menebak mesin rahasia dari percobaan.',
   extraModes: [
-    { id: 'gerbang', icon: '🚗', label: 'Gerbang Hidup', desc: 'Tekan tombol kejadian; keadaan menyala, palang bergerak, dan saldo dipotong dihitung', create: createGate },
-    { id: 'loker', icon: '🔐', label: 'Pembuat Mesin Loker', desc: 'Susun tabel transisi kunci 2-7-1 (atau pakai tabel Sari), lalu uji dengan urutan angka', create: createLocker },
-    { id: 'rahasia', icon: '🕵️', label: 'Mesin Rahasia', desc: 'Tim A membuat mesin tombol A/B, tim B bereksperimen dan menyusun tebakan; layar memeriksa semua urutan sampai panjang 8', create: createSecret },
+    { id: 'gerbang', icon: '🚗', label: 'Gerbang Hidup', desc: 'Tekan tombol kejadian. Keadaan menyala, palang bergerak, dan saldo dipotong dihitung.', create: createGate },
+    { id: 'loker', icon: '🔐', label: 'Pembuat Mesin Loker', desc: 'Susun tabel transisi kunci 2-7-1 (atau pakai tabel Sari), lalu uji dengan urutan angka.', create: createLocker },
+    { id: 'rahasia', icon: '🕵️', label: 'Mesin Rahasia', desc: 'Tim A membuat mesin tombol A/B, tim B bereksperimen dan menyusun tebakan. Layar memeriksa semua urutan sampai panjang 8.', create: createSecret },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act gerbang' });

@@ -120,9 +120,9 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menjalankan tarian yang memakai gerakan bernama, menghitung kartu yang dihemat, mengubah arti sebuah gerakan, dan membuat gerakan bernamanya sendiri.',
   extraModes: [
-    { id: 'studio', icon: '💃', label: 'Studio Tari', desc: 'Buat gerakan bernama dari beberapa kartu gerak, susun tarian dengan gerakan itu, lalu menari bersama', create: (r, c) => createStudio(r, c, 'studio') },
-    { id: 'tim', icon: '🤝', label: 'Gerakan Tim', desc: 'Satu tim membuat gerakan bernama, lalu tim lain menyusun tarian dengan gerakan itu', create: (r, c) => createStudio(r, c, 'tim') },
-    { id: 'ringkas', icon: '✂️', label: 'Ringkas Tarian', desc: 'Ringkas tarian panjang yang ditulis satu per satu dengan memakai gerakan bernama', create: createSummary },
+    { id: 'studio', icon: '💃', label: 'Studio Tari', desc: 'Buat gerakan bernama dari beberapa kartu gerak, susun tarian dengan gerakan itu, lalu menari bersama.', create: (r, c) => createStudio(r, c, 'studio') },
+    { id: 'tim', icon: '🤝', label: 'Gerakan Tim', desc: 'Satu tim membuat gerakan bernama, lalu tim lain menyusun tarian dengan gerakan itu.', create: (r, c) => createStudio(r, c, 'tim') },
+    { id: 'ringkas', icon: '✂️', label: 'Ringkas Tarian', desc: 'Ringkas tarian panjang yang ditulis satu per satu dengan memakai gerakan bernama.', create: createSummary },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act gerak-bernama' });

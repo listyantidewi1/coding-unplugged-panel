@@ -175,6 +175,14 @@ function renderPlay(a, { mode, players, extra, start: first = 0 }) {
   const storyBtn = PENGANTAR[a.id] ? button('📖', () => showStory(a), 'icon') : null;
   storyBtn?.setAttribute('aria-label', 'Baca pengantar');
   app.append(toolbar(a.title, back, storyBtn));
+  // Free-play modes open with a short "how to use" line, so the screen explains itself.
+  if (extra?.desc) {
+    const tip = el('p', { class: 'cara-main' }, el('span', null, `${extra.icon || 'ℹ️'} ${extra.label}: ${extra.desc}`));
+    const hide = button('✕', () => tip.remove(), 'icon kecil');
+    hide.setAttribute('aria-label', 'Tutup petunjuk');
+    tip.append(hide);
+    app.append(tip);
+  }
   const holder = el('div', { class: 'play' });
   app.append(holder);
   const start = (from = first) => {

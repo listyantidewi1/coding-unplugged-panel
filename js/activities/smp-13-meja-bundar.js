@@ -182,9 +182,9 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menjalankan simulasi giliran, mengenali kebuntuan sebagai lingkaran saling menunggu, dan menjelaskan mengapa aturan urutan sumber daya mencegahnya.',
   extraModes: [
-    { id: 'simulasi', icon: '▶️', label: 'Simulasi Meja', desc: 'Pilih aturan A, B, atau C dan giliran mulai setiap orang, lalu jalankan giliran demi giliran', create: createSim },
-    { id: 'semua', icon: '🔁', label: 'Coba Semua Urutan', desc: 'Jalankan semua kombinasi giliran mulai dan urutan prioritas; berapa persen yang buntu?', create: createAll },
-    { id: 'empat', icon: '👥', label: 'Empat Pemain', desc: 'Empat murid di empat sisi panel, masing-masing mengendalikan satu tokoh; usahakan semua bisa makan', create: createFour },
+    { id: 'simulasi', icon: '▶️', label: 'Simulasi Meja', desc: 'Pilih aturan A, B, atau C dan giliran mulai setiap orang, lalu jalankan giliran demi giliran.', create: createSim },
+    { id: 'semua', icon: '🔁', label: 'Coba Semua Urutan', desc: 'Jalankan semua kombinasi giliran mulai dan urutan prioritas. Berapa persen yang buntu?', create: createAll },
+    { id: 'empat', icon: '👥', label: 'Empat Pemain', desc: 'Empat murid di empat sisi panel, masing-masing mengendalikan satu tokoh. Usahakan semua bisa makan.', create: createFour },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act mejabundar' });

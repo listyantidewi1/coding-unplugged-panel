@@ -159,7 +159,7 @@ export default {
   rounds: 5,
   maxPlayers: 4,
   goal: 'Murid mengurutkan langkah resep, melihat akibat urutan yang salah, dan membedakan langkah yang boleh ditukar dengan yang tidak.',
-  extraModes: [{ id: 'tukar', icon: '🔀', label: 'Tukar Kartu', desc: 'Satu tim diam-diam menukar dua kartu resep, lalu tim lain mencari dua kartu itu dan memperbaikinya', create: createSwap }],
+  extraModes: [{ id: 'tukar', icon: '🔀', label: 'Tukar Kartu', desc: 'Satu tim diam-diam menukar dua kartu resep, lalu tim lain mencari dua kartu itu dan memperbaikinya.', create: createSwap }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act resep' });
     root.append(wrap);

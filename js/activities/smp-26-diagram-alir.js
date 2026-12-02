@@ -151,10 +151,10 @@ export default {
   maxPlayers: 4,
   goal: 'Telusuri diagram alir pendaftaran ekskul OSIS dengan lima formulir, temukan jalur yang tidak pernah berakhir, perbaiki diagramnya, lalu terjemahkan menjadi pseudocode.',
   extraModes: [
-    { id: 'jalankan', icon: '🔴', label: 'Jalankan dengan Data', desc: 'Pilih diagram lama atau yang sudah diperbaiki, lalu token berjalan mengikuti panah; kotak yang dilewati menyala dan jalur tak berakhir diberi peringatan', create: createRun },
-    { id: 'pseudocode', icon: '📝', label: 'Ke Pseudocode', desc: 'Diagram yang sudah diperbaiki berdampingan dengan pseudocode; ketuk kotak untuk menyorot baris yang sama', create: createPseudo },
-    { id: 'susun', icon: '✏️', label: 'Penyusun Diagram', desc: 'Susun kotak oval, persegi panjang, jajar genjang, dan belah ketupat, hubungkan dengan panah, lalu periksa dengan daftar periksa', create: createBuilder },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Formulir Pengecoh', desc: 'Satu tim membuat formulir pengecoh, tim lain menebak hasilnya sebelum token dijalankan', create: createTeams },
+    { id: 'jalankan', icon: '🔴', label: 'Jalankan dengan Data', desc: 'Pilih diagram lama atau yang sudah diperbaiki, lalu token berjalan mengikuti panah. Kotak yang dilewati menyala dan jalur tak berakhir diberi peringatan.', create: createRun },
+    { id: 'pseudocode', icon: '📝', label: 'Ke Pseudocode', desc: 'Diagram yang sudah diperbaiki berdampingan dengan pseudocode. Ketuk kotak untuk menyorot baris yang sama.', create: createPseudo },
+    { id: 'susun', icon: '✏️', label: 'Penyusun Diagram', desc: 'Susun kotak oval, persegi panjang, jajar genjang, dan belah ketupat, hubungkan dengan panah, lalu periksa dengan daftar periksa.', create: createBuilder },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Formulir Pengecoh', desc: 'Satu tim membuat formulir pengecoh, tim lain menebak hasilnya sebelum token dijalankan.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act diagram-alir' });

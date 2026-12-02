@@ -77,8 +77,8 @@ export default {
   maxPlayers: 4,
   goal: 'Isi larik penanda dari papan, telusuri program ular tangga dengan urutan dadu tetap, temukan bug Dodi, lalu lihat bagaimana aturan "dapat 6, lempar lagi" mengubah pemenang.',
   extraModes: [
-    { id: 'papan', icon: '🎲', label: 'Papan dan Program', desc: 'Papan 30 kotak dan program berjalan bersama. Pilih urutan dadu contoh atau acak, program Dodi, aturan baru, dan ubah letak ular serta tangga', create: createBoard },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak Kotak', desc: '2–4 tim menjadi pemain (giliran MOD n + 1). Sebelum bidak bergerak, tim menyebut kotak tujuannya menurut program', create: createTeams },
+    { id: 'papan', icon: '🎲', label: 'Papan dan Program', desc: 'Papan 30 kotak dan program berjalan bersama. Pilih urutan dadu contoh atau acak, program Dodi, aturan baru, dan ubah letak ular serta tangga.', create: createBoard },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak Kotak', desc: '2–4 tim menjadi pemain (giliran MOD n + 1). Sebelum bidak bergerak, tim menyebut kotak tujuannya menurut program.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act ular-tangga' });

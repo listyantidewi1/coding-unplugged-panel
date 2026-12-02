@@ -45,9 +45,9 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menulis warna sebagai RGB dan #RRGGBB, menghitung ukuran gambar dan video tanpa pemampatan, mengubah grafik bunyi menjadi sampel dan sebaliknya, serta menjelaskan akibat sampel yang terlalu jarang.',
   extraModes: [
-    { id: 'pencampur', icon: '🔦', label: 'Pencampur Cahaya', desc: 'Tiga penggeser R, G, B dengan lingkaran cahaya bertumpuk dan kaca pembesar', create: createMixer },
+    { id: 'pencampur', icon: '🔦', label: 'Pencampur Cahaya', desc: 'Tiga penggeser R, G, B dengan lingkaran cahaya bertumpuk dan kaca pembesar.', create: createMixer },
     { id: 'tebak', icon: '🎨', label: 'Tebak Warna', desc: 'Tebak warna dari kodenya, atau geser R, G, dan B sampai warnanya cocok.', create: createGuess },
-    { id: 'kalkulator', icon: '🧮', label: 'Kalkulator Ukuran', desc: 'Hitung ukuran gambar dan video videotron langkah demi langkah', create: createCalc },
+    { id: 'kalkulator', icon: '🧮', label: 'Kalkulator Ukuran', desc: 'Hitung ukuran gambar dan video videotron langkah demi langkah.', create: createCalc },
     { id: 'sampel', icon: '🎵', label: 'Sampel Bunyi', desc: 'Taruh 12 sampel bunyi, ambil hanya setiap 2 sampel, lalu dengarkan bagaimana nadanya berubah.', create: createSamples },
     { id: 'pengumuman', icon: '📢', label: 'Rancang Pengumuman', desc: 'Pilih warna latar dan warna tulisan, lalu lihat rasio kontrasnya untuk menilai apakah mudah dibaca.', create: createPoster },
     { id: 'tim', icon: '🤝', label: 'Warna Rahasia', desc: 'Tim A memilih warna rahasia. Tim B menirunya dengan penggeser. Makin kecil selisihnya, makin tinggi skornya.', create: createTeams },

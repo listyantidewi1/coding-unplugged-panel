@@ -316,9 +316,9 @@ export default {
   maxPlayers: 4,
   goal: 'Baca peta Hutan Pendidikan Wanasari dari kode, telusuri satu sesi permainan, temukan ruang jebakan, tambahkan gerbang berkunci, lalu rancang petualanganmu sendiri.',
   extraModes: [
-    { id: 'main', icon: '🗺️', label: 'Permainan dari Tabel', desc: 'Isi tabel ruang, arah, barang, dan gerbang, lalu mainkan permainannya; ruang buntu dan jebakan diberi tanda', create: createPlay },
-    { id: 'telusur', icon: '🔎', label: 'Penelusur', desc: 'Setiap perintah menyorot baris kode yang dijalankan beserta isi ruang, tas, dan barang', create: createTrace },
-    { id: 'giliran', icon: '🎲', label: 'Main Peta Tim Lain', desc: 'Satu tim merancang peta, tim lain memainkannya dengan perintah sesedikit mungkin', create: createTeams },
+    { id: 'main', icon: '🗺️', label: 'Permainan dari Tabel', desc: 'Isi tabel ruang, arah, barang, dan gerbang, lalu mainkan permainannya. Ruang buntu dan jebakan diberi tanda.', create: createPlay },
+    { id: 'telusur', icon: '🔎', label: 'Penelusur', desc: 'Setiap perintah menyorot baris kode yang dijalankan beserta isi ruang, tas, dan barang.', create: createTrace },
+    { id: 'giliran', icon: '🎲', label: 'Main Peta Tim Lain', desc: 'Satu tim merancang peta, tim lain memainkannya dengan perintah sesedikit mungkin.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act petualangan ek49-main' });

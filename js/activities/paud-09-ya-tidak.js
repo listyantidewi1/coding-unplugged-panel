@@ -80,7 +80,7 @@ export default {
   rounds: 6,
   maxPlayers: 4,
   goal: 'Anak menuliskan benda sebagai kode tiga tanda (☀️ ya, 🌙 tidak) dan menebak benda dari kodenya.',
-  extraModes: [{ id: 'rahasia', icon: '🤫', label: 'Benda Rahasia', desc: 'Satu tim memilih benda secara diam-diam, lalu tim lain menebak bendanya hanya dari kode', create: createSecret }],
+  extraModes: [{ id: 'rahasia', icon: '🤫', label: 'Benda Rahasia', desc: 'Satu tim memilih benda secara diam-diam, lalu tim lain menebak bendanya hanya dari kode.', create: createSecret }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act yatidak' });
     root.append(wrap);

@@ -426,8 +426,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menjadi tim teknis tender kabel desa: memasang kabel termurah dengan kartu warna kelompok (Kruskal) dan zona sinyal (Prim), membongkar tawaran kontraktor lain, menghadapi kartu kejadian yang mengubah biaya, memasang cadangan saat badai, dan menjalankan rapat serentak (Borůvka).',
   extraModes: [
-    { id: 'peta', icon: '🗺️', label: 'Peta Kabel', desc: 'Pasang kabel bebas atau dengan aturan Kruskal atau Prim; ubah biaya sebuah kabel dan putuskan kabel untuk melihat dusun yang terputus', create: createMap },
-    { id: 'giliran', icon: '🔁', label: 'Kabel Bergiliran', desc: 'Tim bergantian memilih satu kabel; kabel yang membuat putaran atau lebih mahal dari pilihan terbaik menambah biaya tim itu', create: createTeams },
+    { id: 'peta', icon: '🗺️', label: 'Peta Kabel', desc: 'Pasang kabel bebas atau dengan aturan Kruskal atau Prim. Ubah biaya sebuah kabel dan putuskan kabel untuk melihat dusun yang terputus.', create: createMap },
+    { id: 'giliran', icon: '🔁', label: 'Kabel Bergiliran', desc: 'Tim bergantian memilih satu kabel. Kabel yang membuat putaran atau lebih mahal dari pilihan terbaik menambah biaya tim itu.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kabel-dusun tk9-main' });

@@ -197,8 +197,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid membaca dan menulis pesan dengan sandi Morse dan kode 5 lampu, lalu membandingkan panjang dan kemudahan kedua sandi.',
   extraModes: [
-    { id: 'pasangan', icon: '👫', label: 'Berpasangan', desc: 'Pengirim mengetuk sandi dengan senter, penerima hanya melihat kedipannya lalu menulis pesannya', create: createPair },
-    { id: 'kamus', icon: '⌨️', label: 'Ketik dan Kedipkan', desc: 'Ketik pesan sendiri, lalu lihat dan kedipkan sandi Morse serta kode 5 lampunya beserta hitungannya', create: createDictionary },
+    { id: 'pasangan', icon: '👫', label: 'Berpasangan', desc: 'Pengirim mengetuk sandi dengan senter, penerima hanya melihat kedipannya lalu menulis pesannya.', create: createPair },
+    { id: 'kamus', icon: '⌨️', label: 'Ketik dan Kedipkan', desc: 'Ketik pesan sendiri, lalu lihat dan kedipkan sandi Morse serta kode 5 lampunya beserta hitungannya.', create: createDictionary },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act senter' });

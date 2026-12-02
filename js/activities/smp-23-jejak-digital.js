@@ -103,8 +103,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menemukan informasi pribadi yang bocor dari unggahan, membedakan informasi privat dan publik, mengatur privasi yang aman, memilih tindakan saksi yang membantu saat perundungan siber, dan mengenali pesan berisi malware.',
   extraModes: [
-    { id: 'asing', icon: '👤', label: 'Lihat sebagai Orang Asing', desc: 'Ubah pengaturan privasi, sembunyikan unggahan, lalu lihat apa yang masih terlihat oleh orang asing', create: createStranger },
-    { id: 'giliran', icon: '🔁', label: 'Cari Kebocoran Bergiliran', desc: 'Tim bergantian mengetuk satu kebocoran di lini masa Raka; temuan baru yang benar mendapat poin', create: createTeams },
+    { id: 'asing', icon: '👤', label: 'Lihat sebagai Orang Asing', desc: 'Ubah pengaturan privasi, sembunyikan unggahan, lalu lihat apa yang masih terlihat oleh orang asing.', create: createStranger },
+    { id: 'giliran', icon: '🔁', label: 'Cari Kebocoran Bergiliran', desc: 'Tim bergantian mengetuk satu kebocoran di lini masa Raka. Temuan baru yang benar mendapat poin.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act jejakdigital' });

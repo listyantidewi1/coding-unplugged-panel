@@ -161,8 +161,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menulis program robot dengan kartu MAJU, TANAM, dan BELOK KANAN, meringkasnya dengan ULANGI, menghitung bibit, dan memperbaiki program yang melewatkan petak.',
   extraModes: [
-    { id: 'program', icon: '🤖', label: 'Papan Program', desc: 'Pilih sawah, susun kartu program sendiri, lalu jalankan robotnya dan lihat petak mana yang ditanami', create: createBoard },
-    { id: 'tebak', icon: '🔎', label: 'Tebak Petak Terlewat', desc: 'Satu tim mengubah program supaya ada satu kesalahan, lalu tim lain menebak petak mana yang akan kosong', create: createGuess },
+    { id: 'program', icon: '🤖', label: 'Papan Program', desc: 'Pilih sawah, susun kartu program sendiri, lalu jalankan robotnya dan lihat petak mana yang ditanami.', create: createBoard },
+    { id: 'tebak', icon: '🔎', label: 'Tebak Petak Terlewat', desc: 'Satu tim mengubah program supaya ada satu kesalahan, lalu tim lain menebak petak mana yang akan kosong.', create: createGuess },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act tanam-padi' });

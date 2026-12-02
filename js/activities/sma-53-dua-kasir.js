@@ -327,9 +327,9 @@ export default {
   maxPlayers: 4,
   goal: 'Jalankan dua program kasir bergantian baris demi baris, temukan urutan yang menjual satu kain kepada dua pembeli, perbaiki dengan kunci, lalu temukan dan cegah kebuntuan.',
   extraModes: [
-    { id: 'penjadwal', icon: '🎛️', label: 'Penjadwal Langkah', desc: 'Dua program kasir berdampingan: tekan A atau B untuk menjalankan satu baris dan lihat stok, s, kunci, dan pengiriman berubah', create: createJadwal },
-    { id: 'jelajah', icon: '🌳', label: 'Penjelajah Urutan', desc: 'Telusuri pohon semua urutan yang mungkin, dengan warna untuk hasil benar, stok -1, pembaruan hilang, dan kebuntuan', create: createJelajah },
-    { id: 'giliran', icon: '😈', label: 'Penjadwal Jahat', desc: 'Satu tim memilih versi program dan urutan kunci, tim berikutnya menjadi penjadwal yang berusaha mengacaukannya', create: createTeams },
+    { id: 'penjadwal', icon: '🎛️', label: 'Penjadwal Langkah', desc: 'Dua program kasir berdampingan: tekan A atau B untuk menjalankan satu baris dan lihat stok, s, kunci, dan pengiriman berubah.', create: createJadwal },
+    { id: 'jelajah', icon: '🌳', label: 'Penjelajah Urutan', desc: 'Telusuri pohon semua urutan yang mungkin, dengan warna untuk hasil benar, stok -1, pembaruan hilang, dan kebuntuan.', create: createJelajah },
+    { id: 'giliran', icon: '😈', label: 'Penjadwal Jahat', desc: 'Satu tim memilih versi program dan urutan kunci, tim berikutnya menjadi penjadwal yang berusaha mengacaukannya.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act dua-kasir pm53-main' }); root.append(wrap);

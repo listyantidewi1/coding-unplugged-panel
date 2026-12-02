@@ -108,8 +108,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid membandingkan Cara Urut dan Cara Tengah, menemukan tangga gandakan, dan menebak bilangan 1–1.000 dalam 10 tebakan atau kurang.',
   extraModes: [
-    { id: 'kamus', icon: '📗', label: 'Kamus Virtual', desc: 'Pilih kamus 31, 100, atau 1.000 kata, cari kata rahasianya, lalu bandingkan banyak pertanyaanmu di grafik', create: createDictionary },
-    { id: 'angka', icon: '🔢', label: 'Tebak Angka 1–1.000', desc: 'Layar memikirkan bilangan 1 sampai 1.000. Tebak bilangannya dengan petunjuk lebih besar atau lebih kecil', create: createNumber },
+    { id: 'kamus', icon: '📗', label: 'Kamus Virtual', desc: 'Pilih kamus 31, 100, atau 1.000 kata, cari kata rahasianya, lalu bandingkan banyak pertanyaanmu di grafik.', create: createDictionary },
+    { id: 'angka', icon: '🔢', label: 'Tebak Angka 1–1.000', desc: 'Layar memikirkan bilangan 1 sampai 1.000. Tebak bilangannya dengan petunjuk lebih besar atau lebih kecil.', create: createNumber },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kata' });

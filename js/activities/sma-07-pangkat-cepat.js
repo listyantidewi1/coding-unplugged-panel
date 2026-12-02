@@ -268,9 +268,9 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menjalankan mesin penggabung kartu pangkat untuk mencapai pangkat sasaran dengan perkalian sesedikit mungkin, memutar jam sisa untuk menghitung sisa bagi pangkat besar dan membuka gembok angka, serta memburu akar dengan dua penjepit yang membagi dua selang.',
   extraModes: [
-    { id: 'pangkat', icon: '✖️', label: 'Penghitung Langkah Pangkat', desc: 'Pilih bilangan pokok, pangkat sasaran, dan sisa bagi; bangun pangkatnya dengan mengalikan pangkat yang sudah ada dan bandingkan dengan cara biasa dan cara paling hemat', create: createPower },
-    { id: 'akar', icon: '📏', label: 'Tebak Akar', desc: 'Garis bilangan dengan selang yang menyempit setiap kali memilih lebih atau kurang', create: createRoot },
-    { id: 'giliran', icon: '🔁', label: 'Menuju Sasaran', desc: 'Tim bergantian menambah satu perkalian menuju pangkat sasaran; tim yang sampai tepat di sasaran mendapat poin', create: createTeams },
+    { id: 'pangkat', icon: '✖️', label: 'Penghitung Langkah Pangkat', desc: 'Pilih bilangan pokok, pangkat sasaran, dan sisa bagi. Bangun pangkatnya dengan mengalikan pangkat yang sudah ada dan bandingkan dengan cara biasa dan cara paling hemat.', create: createPower },
+    { id: 'akar', icon: '📏', label: 'Tebak Akar', desc: 'Garis bilangan dengan selang yang menyempit setiap kali memilih lebih atau kurang.', create: createRoot },
+    { id: 'giliran', icon: '🔁', label: 'Menuju Sasaran', desc: 'Tim bergantian menambah satu perkalian menuju pangkat sasaran. Tim yang sampai tepat di sasaran mendapat poin.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act pangkat-cepat mph-main' });

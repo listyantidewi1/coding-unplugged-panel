@@ -258,8 +258,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menghitung panjang jaringan dengan teorema Pythagoras, menunjukkan bahwa titik cabang bisa memperpendek jaringan, mengenali aturan tiga pipa bersudut 120°, membandingkan pohon Steiner dengan pohon merentang minimum, dan menjelaskan mengapa persoalan ini sulit untuk banyak titik.',
   extraModes: [
-    { id: 'peta', icon: '🗺️', label: 'Papan Pipa', desc: 'Pilih segitiga, persegi, persegi panjang, atau peta acak 5 dusun; tambah titik cabang, sambung pipa dengan mengetuk, seret, dan bandingkan dengan pohon merentang minimum', create: createBoard },
-    { id: 'giliran', icon: '🔁', label: 'Geser Bergiliran', desc: 'Tim bergantian menggeser titik cabang sekali; geseran yang memperpendek jaringan mendapat poin', create: createTeams },
+    { id: 'peta', icon: '🗺️', label: 'Papan Pipa', desc: 'Pilih segitiga, persegi, persegi panjang, atau peta acak 5 dusun. Tambah titik cabang, sambung pipa dengan mengetuk, seret, dan bandingkan dengan pohon merentang minimum.', create: createBoard },
+    { id: 'giliran', icon: '🔁', label: 'Geser Bergiliran', desc: 'Tim bergantian menggeser titik cabang sekali. Geseran yang memperpendek jaringan mendapat poin.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act pipa-air tp15-main' });

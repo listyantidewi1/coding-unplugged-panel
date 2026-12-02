@@ -61,9 +61,9 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menghitung nomor loker dengan fungsi hash, menangani tabrakan dengan loker kosong berikutnya, mencari tas dengan sedikit bukaan, dan membandingkan hash dengan pencarian berurutan dan biner.',
   extraModes: [
-    { id: 'mesin', icon: '🧮', label: 'Mesin Hash', desc: 'Ketik nama; lihat nilai huruf, jumlah, dan sisanya. Ganti banyak loker atau pakai bobot posisi', create: createMachine },
+    { id: 'mesin', icon: '🧮', label: 'Mesin Hash', desc: 'Ketik nama. Lihat nilai huruf, jumlah, dan sisanya. Ganti banyak loker atau pakai bobot posisi.', create: createMachine },
     { id: 'lorong', icon: '🚪', label: 'Lorong Loker', desc: 'Masukkan nama-nama ke loker, lihat tabrakan, cari tas, dan bandingkan cara A, B, dan C.', create: createHallway },
-    { id: 'tim', icon: '🤝', label: 'Loker Tertutup', desc: 'Tim A menyimpan nama secara rahasia, tim B mencari dengan bukaan sesedikit mungkin', create: createTeams },
+    { id: 'tim', icon: '🤝', label: 'Loker Tertutup', desc: 'Tim A menyimpan nama secara rahasia, tim B mencari dengan bukaan sesedikit mungkin.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act loker' });

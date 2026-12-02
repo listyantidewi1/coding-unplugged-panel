@@ -56,9 +56,9 @@ export default {
   maxPlayers: 4,
   goal: 'Hitung peluang jumlah dua dadu, telusuri program simulasi dengan deret acak tetap, temukan bug ukuran larik, dan bandingkan simulasi yang mirip dadu dengan yang tidak.',
   extraModes: [
-    { id: 'simulasi', icon: '🎲', label: 'Simulator Dadu', desc: 'Lempar dua dadu 1, 36, 360, atau 3.600 kali; diagram batang tumbuh dengan garis peluang sebagai pembanding. Coba benih, deret sendiri, dan program Rudi', create: createSim },
-    { id: 'jejak', icon: '🔢', label: 'Deret Tetap', desc: 'Program berjalan langkah demi langkah dengan deret acak tetap yang bisa diketik sendiri; coba juga larik 11 kotak milik Andi', create: createTrace },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak Terbanyak', desc: 'Sebelum 36 lemparan, setiap tim menebak jumlah yang paling sering muncul dan banyaknya', create: createTeams },
+    { id: 'simulasi', icon: '🎲', label: 'Simulator Dadu', desc: 'Lempar dua dadu 1, 36, 360, atau 3.600 kali. Diagram batang tumbuh dengan garis peluang sebagai pembanding. Coba benih, deret sendiri, dan program Rudi.', create: createSim },
+    { id: 'jejak', icon: '🔢', label: 'Deret Tetap', desc: 'Program berjalan langkah demi langkah dengan deret acak tetap yang bisa diketik sendiri. Coba juga larik 11 kotak milik Andi.', create: createTrace },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak Terbanyak', desc: 'Sebelum 36 lemparan, setiap tim menebak jumlah yang paling sering muncul dan banyaknya.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act simulasi-dadu' });

@@ -23,9 +23,9 @@ export const ANGGOTA = [['sari', 'Sari'], ['dodi', 'Dodi'], ['ratna', 'Bu Ratna'
 
 // New rules of soal 6 as patches to the worksheet classes.
 export const ATURAN = [
-  { id: 'panjang', label: 'Perpanjang sekali, 7 hari', desc: 'peminjaman boleh diperpanjang satu kali selama 7 hari bila belum terlambat' },
-  { id: 'baru', label: 'Buku baru 3 hari', desc: 'buku baru (B02 Dasar Hidroponik) hanya boleh dipinjam 3 hari' },
-  { id: 'maks', label: 'Denda maks Rp10.000', desc: 'denda paling banyak Rp10.000 per buku' },
+  { id: 'panjang', label: 'Perpanjang sekali, 7 hari', desc: 'peminjaman boleh diperpanjang satu kali selama 7 hari bila belum terlambat.' },
+  { id: 'baru', label: 'Buku baru 3 hari', desc: 'buku baru (B02 Dasar Hidroponik) hanya boleh dipinjam 3 hari.' },
+  { id: 'maks', label: 'Denda maks Rp10.000', desc: 'denda paling banyak Rp10.000 per buku.' },
 ];
 export function program(aturan = []) {
   const on = (a) => aturan.includes(a); const out = [];
@@ -410,9 +410,9 @@ export default {
   maxPlayers: 4,
   goal: 'Rancang kelas perpustakaan sekolah dari aturannya, lengkapi kerangka kelas Python, lindungi stok buku, bedakan "adalah" dan "punya", lalu uji rancangan dengan skenario peminjaman dan denda.',
   extraModes: [
-    { id: 'diagram', icon: '🧩', label: 'Penyusun Diagram Kelas', desc: 'Isi atribut dan metode setiap kelas, lalu hubungkan kelas dengan panah "adalah" atau "punya"', create: createDiagram },
+    { id: 'diagram', icon: '🧩', label: 'Penyusun Diagram Kelas', desc: 'Isi atribut dan metode setiap kelas, lalu hubungkan kelas dengan panah "adalah" atau "punya".', create: createDiagram },
     { id: 'simulasi', icon: '🗂️', label: 'Simulasi Objek', desc: 'Jalankan pinjam dan kembalikan, lihat kartu objek berubah, dan lihat kelas mana yang menjawab batas_buku()', create: createSim },
-    { id: 'giliran', icon: '🎯', label: 'Tim Merancang, Tim Menguji', desc: 'Satu tim menyalakan aturan baru, tim lain menyusun tiga perintah dan meramal hasilnya', create: createTeams },
+    { id: 'giliran', icon: '🎯', label: 'Tim Merancang, Tim Menguji', desc: 'Satu tim menyalakan aturan baru, tim lain menyusun tiga perintah dan meramal hasilnya.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act ap47-main' });

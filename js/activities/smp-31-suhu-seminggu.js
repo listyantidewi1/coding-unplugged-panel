@@ -65,8 +65,8 @@ export default {
   maxPlayers: 4,
   goal: 'Baca larik suhu dengan indeks, telusuri program suhu tertinggi dan rata-rata, temukan bug kotak yang tidak ada dan bug nilai awal 0, lalu cari suhu terendah dan banyak hari panas.',
   extraModes: [
-    { id: 'jejak', icon: '🗃️', label: 'Kotak Larik', desc: 'Program berjalan langkah demi langkah di atas tujuh kotak bernomor; ganti program dan data, atau ketik larik sendiri', create: createTrace },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Larik Pengecoh', desc: 'Satu tim mengisi larik pengecoh, tim lain menebak apakah program memberi hasil yang benar', create: createTeams },
+    { id: 'jejak', icon: '🗃️', label: 'Kotak Larik', desc: 'Program berjalan langkah demi langkah di atas tujuh kotak bernomor. Ganti program dan data, atau ketik larik sendiri.', create: createTrace },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Larik Pengecoh', desc: 'Satu tim mengisi larik pengecoh, tim lain menebak apakah program memberi hasil yang benar.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act suhu-seminggu' });

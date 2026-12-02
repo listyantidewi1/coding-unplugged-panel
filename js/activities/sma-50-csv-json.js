@@ -277,9 +277,9 @@ export default {
   maxPlayers: 4,
   goal: 'Baca data panen Kelompok Tani Makmur dari berkas CSV, temukan baris yang rusak beserta alasannya, hitung produktivitas dari data yang sah, lalu simpan hasilnya sebagai JSON.',
   extraModes: [
-    { id: 'pengurai', icon: '🧾', label: 'Pengurai CSV', desc: 'Sunting isi berkas dan lihat setiap baris dipecah menjadi kolom, baris rusak disorot, serta total, produktivitas, dan JSON yang terbentuk', create: createParser },
-    { id: 'telusur', icon: '🔎', label: 'Penelusur Kode', desc: 'Jalankan program Rudi dan program validasi baris demi baris, dengan isi kolom, total, data, dan rusak di samping kode', create: createTrace },
-    { id: 'giliran', icon: '🪤', label: 'Baris Jebakan', desc: 'Satu tim menyusun baris jebakan, tim lain memilih aturan validasi yang menangkapnya', create: createTeams },
+    { id: 'pengurai', icon: '🧾', label: 'Pengurai CSV', desc: 'Sunting isi berkas dan lihat setiap baris dipecah menjadi kolom, baris rusak disorot, serta total, produktivitas, dan JSON yang terbentuk.', create: createParser },
+    { id: 'telusur', icon: '🔎', label: 'Penelusur Kode', desc: 'Jalankan program Rudi dan program validasi baris demi baris, dengan isi kolom, total, data, dan rusak di samping kode.', create: createTrace },
+    { id: 'giliran', icon: '🪤', label: 'Baris Jebakan', desc: 'Satu tim menyusun baris jebakan, tim lain memilih aturan validasi yang menangkapnya.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act pd50-main' }); root.append(wrap);
