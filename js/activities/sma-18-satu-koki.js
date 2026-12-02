@@ -297,7 +297,7 @@ const HEAD18 = {
   giliran: ['Bergiliran', 'Setiap pesanan paling lama satu giliran, lalu kembali ke belakang papan.'],
   kejadian: ['Kartu Kejadian Dapur', 'Tebak arah perubahannya, lalu dapur memutar ulang.'],
   soto: ['Kuah Soto', 'Kuah direbus sendiri. Jangan biarkan kompor menganggur.'],
-  boss: ['Nasi Goreng yang Terlupa', 'Es jeruk datang terus. Selamatkan nasi goreng.'],
+  boss: ['Nasi Goreng yang Terlupa', 'Es jeruk datang terus. Ketuk pesanan yang dimasak lebih dulu, lalu tekan Menit berikutnya. Selamatkan nasi goreng.'],
 };
 
 export default {

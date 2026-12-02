@@ -206,7 +206,7 @@ export default {
         } });
       } else if (r === 4 || r === 5) {
         const s = r === 4 ? 'D' : 'E';
-        head(r + 1, 'Mulai dari Kota Lain', `Kurir malas kini berangkat dari ${PETA.kota[s][0]} (${s}). Tangki 70 km. Apakah lebih hemat daripada dari Gudang (86 km)?`);
+        head(r + 1, 'Mulai dari Kota Lain', `Kurir malas kini berangkat dari ${PETA.kota[s][0]} (${s}). Tangki 70 km. Ketuk kota terdekat berikutnya sampai semua didatangi. Apakah lebih hemat daripada dari Gudang (86 km)?`);
         courier(wrap, ctx, { map: PETA, tank: 70, rule: 'nn', start: s, onEnd(e) {
           const len = tourLen(PETA, e.route);
           if (e.stalled) say(e.msg, 'bad', `Mogok ${e.short} km sebelum ${e.home}: rute ini ${len} km. Mulai dari kota lain tidak selalu menolong.`);

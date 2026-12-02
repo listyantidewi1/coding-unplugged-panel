@@ -51,8 +51,8 @@ export const ARGS = [
   ['a4', 'Pro', '"Kasir tidak hilang: Pak Joko tetap membantu pelanggan lansia (K4). Tim Kontra lupa bahwa tugas berubah, bukan hilang. Mereka memang selalu pesimis."', ['jelas', 'contoh', 'tanggap', 'pribadi']],
 ];
 const HEAD32 = {
-  gel1: ['Tebak Gelombang KA I', 'Tandai P, E, T pada tugas kasir, penerjemah, dan perawat, lalu lepaskan gelombang.'],
-  gel2: ['Tebak Gelombang KA II', 'Tandai P, E, T pada tugas petani, desainer, dan montir, lalu lepaskan gelombang.'],
+  gel1: ['Tebak Gelombang KA I', 'Ketuk P, E, atau T pada setiap tugas kasir, penerjemah, dan perawat, lalu lepaskan gelombang.'],
+  gel2: ['Tebak Gelombang KA II', 'Ketuk P, E, atau T pada setiap tugas petani, desainer, dan montir, lalu lepaskan gelombang.'],
   joko: ['Kartu Kerja Baru Pak Joko', 'Seret setiap tugas: diambil mesin, tetap, atau tugas baru.'],
   papan: ['Papan Bursa Kerja', 'Seret persentase perubahan yang tepat ke setiap pekerjaan.'],
   neraca: ['Neraca Pekerjaan', 'Seret setiap perubahan ke piring Hilang atau Baru, lalu baca neracanya.'],

@@ -63,7 +63,7 @@ const HEAD48 = {
   rudi: ['Rudi Lupa Menskalakan', 'Ketuk tetangga mangga baru Rudi, lalu perbaiki kodenya.', 'Mangga baru tetap pakai gram, hehe.'],
   k: ['Berapa Tetangga yang Didengar?', 'Adili P dengan k = 1, 3, 5, dan 7.', 'Aku M6, matang tapi agak keras…'],
   suara: ['Kotak Suara', 'Jatuhkan token setiap tetangga ke kotak suara, lalu ketuk putusan Hakim.', 'Kuncinya belum ada di dictionary!'],
-  seri: ['Suara Seri', 'k = 2: dua tetangga, dua label. Siapa yang menang?', 'Seri! Hakim pasti bingung.'],
+  seri: ['Suara Seri', 'Dengan k = 2 ada dua tetangga dan dua label. Seret dua token ke kotak suara. Siapa yang menang?', 'Seri! Hakim pasti bingung.'],
   duel: ['Duel Tebak k', 'Mangga baru (340, 5): tebak putusan sebelum layar menghitung.', 'Tebakanmu pasti meleset!'],
   bos: ['Ujian Tinggal Satu', 'Susun uji_tinggal_satu, lalu uji setiap mangga tanpa dirinya sendiri.', 'Ujiannya kubuat curang!'],
 };

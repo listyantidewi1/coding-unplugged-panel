@@ -392,8 +392,8 @@ const HEAD20 = {
   sesi: ['Cap Tangan Digital', 'Tim Rudi menebak kode sesi. Seberapa sulit?'],
   sadap: ['Penyadap di Taman', 'Kartu pos atau amplop bersandi: apa yang terbaca penyadap?'],
   galeri: ['Balapan Galeri', 'Bawa semua berkas galeri secepat mungkin.'],
-  alamat: ['Bedah Alamat', 'Tempelkan label pada bagian alamat web.'],
-  boss: ['Alamat Aktivitas Ini', 'Apa yang diterima server saat halaman ini dibuka?'],
+  alamat: ['Bedah Alamat', 'Ketuk label di bawah, lalu ketuk bagian alamat web yang cocok.'],
+  boss: ['Alamat Aktivitas Ini', 'Apa yang diterima server saat halaman ini dibuka? Ketuk label, lalu ketuk bagian alamatnya.'],
 };
 
 export default {

@@ -346,12 +346,12 @@ function bossRound(wrap, ctx, done) {
 }
 
 const HEAD04 = {
-  tanam: ['Tanam Daun', 'Antar setiap kartu kata dari akar melewati gerbang sampai mendarat.'],
+  tanam: ['Tanam Daun', 'Antar setiap kartu kata dari akar sampai mendarat. Di setiap gerbang, ketuk ◀ sebelum atau sesudah ▶ menurut urutan abjad.'],
   rahasia: ['Kata Rahasia', 'Temukan kata yang disembunyikan mesin dengan tebakan sesedikit mungkin.'],
-  segara: ['Kata yang Hilang', 'Kata segara (laut) belum dikenal. Buktikan tidak ada, lalu tanam di tempatnya.'],
+  segara: ['Kata yang Hilang', 'Kata segara (laut) belum dikenal. Ketuk kata di pohon untuk menebak. Bila sudah pasti tidak ada, tekan Tidak ada di kamus, lalu tanam segara di tempatnya.'],
   cetak: ['Mesin Cetak', 'Cetak kamus: ketuk kata sesuai aturan kiri, simpul, kanan.'],
-  miring: ['Kiriman Urut Abjad', 'Hari ini kartu datang sudah urut abjad. Tanam dan lihat bentuk pohonnya.'],
-  pendek: ['Pohon Terpendek', 'Atur urutan datang supaya pohon serendah mungkin.'],
+  miring: ['Kiriman Urut Abjad', 'Hari ini kartu datang sudah urut abjad. Tanam setiap kartu dengan mengetuk ◀ sebelum atau sesudah ▶, lalu lihat bentuk pohonnya.'],
+  pendek: ['Pohon Terpendek', 'Ketuk kata satu per satu untuk menentukan urutan datangnya. Buat pohon serendah mungkin.'],
   boss: ['Cabut Kata Bercabang Dua', 'Dua kata harus dicabut tanpa merusak urutan kamus.'],
 };
 

@@ -411,7 +411,7 @@ const HEAD09 = {
   tawaran: ['Periksa Tawaran', 'Kontraktor lain mengajukan tawaran. Bongkar kelemahannya.'],
   kejadian: ['Kartu Kejadian', 'Harga satu kabel berubah. Apakah jaringan termurah ikut berubah?'],
   badai: ['Tim Badai', 'Badai memutus kabel. Pasang cadangan, lalu uji jaringan sebagai Tim Badai.'],
-  boss: ['Rapat Serentak', 'Semua dusun memilih bersamaan, lalu kelompok-kelompok disatukan.'],
+  boss: ['Rapat Serentak', 'Semua dusun memilih bersamaan, lalu kelompok-kelompok disatukan. Ketuk angka biaya pada kabel yang dipilih.'],
 };
 
 export default {

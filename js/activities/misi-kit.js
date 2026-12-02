@@ -71,6 +71,7 @@ export function fillBoard(ctx, { oops, msg, view, chips, want, hints, done, cls 
   const mk = () => { const b = el('span', { class: 'mk-celah', 'data-drop': String(blanks.length) }, '?'); blanks.push(b); return b; };
   const body = view(mk);
   const tray = el('div', { class: 'mk-chip-chip' }, ctx.rand.shuffle(chips.slice()).map((c) => el('div', { class: 'mk-chip', 'data-drag': c }, c)));
+  tray.append(el('p', { class: 'mk-cara' }, 'Seret kartu ke kotak ? yang pertama, atau ketuk kartu lalu ketuk kotaknya.'));
   const host = el('div', { class: `mk-papan ${cls}` }, body, tray);
   dnd(host, (chip, blank) => {
     if (k >= want.length || !blank.classList.contains('mk-celah')) return;
@@ -92,6 +93,7 @@ export function tileSlots(ctx, { oops, msg, build, tiles, onFull, order = 'Kartu
     slots.push(s); return s;
   });
   const tray = el('div', { class: 'mk-ubin-baki' }, ctx.rand.shuffle(tiles.slice()).map(([id, t]) => el('div', { class: 'mk-ubin', 'data-drag': id }, t)));
+  tray.append(el('p', { class: 'mk-cara' }, 'Seret ubin ke baris ? paling atas, atau ketuk ubin lalu ketuk barisnya.'));
   const host = el('div', { class: 'mk-susun' }, el('div', { class: 'mk-kode' }, rows), tray);
   dnd(host, (tile, slot) => {
     if (!slot.classList.contains('mk-slot') || slot.classList.contains('isi')) return;
@@ -123,7 +125,7 @@ export function play(screen, lines, { gap = 260, end = null, err = null } = {}) 
 export function adeganDulu(ctx, area, { judul, isi, ket = '', tombol = '📋 Tampilkan tabel' }) {
   const simpan = document.createDocumentFragment(); simpan.append(...area.childNodes);
   const node = el('div', { class: 'mk-adegan' }, el('b', { class: 'mk-adegan-judul' }, `👀 ${judul}`), el('div', { class: 'mk-adegan-panggung' }, isi),
-    ket ? el('p', { class: 'mk-adegan-ket' }, ket) : null,
+    el('p', { class: 'mk-adegan-ket' }, ket ? `${ket} ` : '', `Amati gambarnya, lalu tekan ${tombol.replace(/^\S+\s/, '')} untuk mulai.`),
     onTap(el('button', { class: 'btn primary mk-adegan-lanjut', type: 'button' }, tombol), () => { ctx.sound.tap(); node.remove(); area.append(simpan); }));
   area.append(node);
   return node;

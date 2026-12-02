@@ -282,12 +282,12 @@ const digitSum = (c) => [...String(c)].reduce((t, d) => t + Number(d), 0);
 const HEAD06 = {
   mesinA: ['Mesin A: Semua Pasangan', 'Pendaftar ke-1 dibandingkan dengan semua, lalu ke-2 dengan sisanya, dan seterusnya. Tangkap kode kembar!'],
   mesinB: ['Mesin B: Urutkan, Lalu Tetangga', 'Jajarkan kartu dari kode terkecil, lalu mesin hanya membandingkan tetangga.'],
-  laci: ['Laci Hash', 'Kartu masuk laci menurut aturan. Kode hanya dibandingkan dengan isi laci yang sama.'],
+  laci: ['Laci Hash', 'Kartu masuk laci menurut aturan. Ketuk nomor laci untuk setiap kartu yang datang. Kode hanya dibandingkan dengan isi laci yang sama.'],
   waktu: ['Mesin Waktu', 'Pendaftar se-provinsi: 1.000.000. Data ganda harus diperiksa setiap 10 menit.'],
   batas: ['Batas Mesin A', 'Seberapa besar n yang masih sanggup dilayani Mesin A?'],
   tumbuh: ['Kartu Pertumbuhan', 'Susun enam kartu dari yang tumbuh paling lambat. Bayangkan n = 1.000.000.'],
   duel: ['Duel Kartu', 'Dua rumus beradu. Mana yang lebih besar?'],
-  boss: ['Laci Macet', 'Pendaftar dari satu wilayah. Aturan laci memakai dua angka pertama…'],
+  boss: ['Laci Macet', 'Semua pendaftar datang dari satu wilayah, dan aturan laci memakai dua angka pertama kode. Ketuk laci untuk setiap kartu yang datang, lalu lihat apa yang terjadi.'],
 };
 
 export default {

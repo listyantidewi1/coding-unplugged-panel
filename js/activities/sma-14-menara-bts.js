@@ -264,7 +264,7 @@ const HEAD14 = {
   jangkau: ['Peta Jangkauan', 'Coba menara di berbagai desa. Desa yang terlayani menyala.'],
   verifikasi: ['Meja Verifikasi', 'Periksa usulan: desa mana yang masih gelap?'],
   robot: ['Robot Rakus', 'Tebak desa tempat robot membangun menara berikutnya.'],
-  tiga: ['Tantangan Hemat', 'Nyalakan semua desa dengan menara sesedikit mungkin.'],
+  tiga: ['Tantangan Hemat', 'Ketuk desa untuk memasang atau mencabut menara. Nyalakan semua desa dengan menara sesedikit mungkin.'],
   kejadian: ['Kartu Kejadian', 'Peta berubah di lapangan. Tebak arah perubahannya, lalu atur ulang menara.'],
   boss: ['Menara Cadangan', 'Setiap desa harus dilayani paling sedikit dua menara.'],
 };

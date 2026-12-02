@@ -338,11 +338,11 @@ const KEJADIAN13 = {
 
 const HEAD13 = {
   benang: ['Benang Bentrok', 'Setiap dua ujian dari satu murid tidak boleh satu sesi: hubungkan dengan benang.'],
-  robot: ['Robot Penjadwal', 'Tebak sesi yang dipilih robot: nomor terkecil yang belum dipakai tetangga.'],
+  robot: ['Robot Penjadwal', 'Robot memilih sesi bernomor terkecil yang belum dipakai tetangga. Ketuk sesi yang akan dipilih robot.'],
   warnai: ['Warnai Jadwal', 'Tempel kartu mata pelajaran di papan sesi. Jadwal harus lolos uji protes dengan sesi paling sedikit.'],
   bukti: ['Bukti Hemat', 'Buktikan bahwa jadwal tidak bisa lebih hemat dari 4 sesi.'],
   kejadian: ['Kartu Kejadian', 'Data berubah. Tebak arah perubahannya, lalu perbaiki jadwal.'],
-  boss: ['Dua Ruang', 'Hanya ada dua ruang: setiap sesi paling banyak 2 ujian.'],
+  boss: ['Dua Ruang', 'Hanya ada dua ruang, jadi setiap sesi paling banyak 2 ujian. Ketuk kartu ujian, lalu ketuk sesinya.'],
 };
 
 export default {
