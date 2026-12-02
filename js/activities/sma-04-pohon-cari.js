@@ -346,13 +346,13 @@ function bossRound(wrap, ctx, done) {
 }
 
 const HEAD04 = {
-  tanam: ['Tanam Daun', 'Antar setiap kartu kata dari akar sampai mendarat. Di setiap gerbang, ketuk ◀ sebelum atau sesudah ▶ menurut urutan abjad.'],
-  rahasia: ['Kata Rahasia', 'Temukan kata yang disembunyikan mesin dengan tebakan sesedikit mungkin.'],
-  segara: ['Kata yang Hilang', 'Kata segara (laut) belum dikenal. Ketuk kata di pohon untuk menebak. Bila sudah pasti tidak ada, tekan Tidak ada di kamus, lalu tanam segara di tempatnya.'],
-  cetak: ['Mesin Cetak', 'Cetak kamus: ketuk kata sesuai aturan kiri, simpul, kanan.'],
-  miring: ['Kiriman Urut Abjad', 'Hari ini kartu datang sudah urut abjad. Tanam setiap kartu dengan mengetuk ◀ sebelum atau sesudah ▶, lalu lihat bentuk pohonnya.'],
-  pendek: ['Pohon Terpendek', 'Ketuk kata satu per satu untuk menentukan urutan datangnya. Buat pohon serendah mungkin.'],
-  boss: ['Cabut Kata Bercabang Dua', 'Dua kata harus dicabut tanpa merusak urutan kamus.'],
+  tanam: ['Tanam Daun', 'Kamus saku menyimpan kata di pohon pencarian supaya kata cepat ditemukan. Setiap kata yang sudah tertanam menjadi gerbang. Di setiap gerbang, kata yang lebih dulu menurut abjad belok kiri (◀ sebelum) dan kata yang sesudahnya belok kanan (▶ sesudah), sampai menemukan tempat kosong. Antar setiap kartu kata dari akar sampai mendarat.'],
+  rahasia: ['Kata Rahasia', 'Mesin menyembunyikan satu kata dari kamus. Setiap kali kamu mengetuk sebuah kata, mesin menjawab apakah kata rahasianya sebelum atau sesudah kata itu menurut abjad. Mulailah dari akar pohon dan turun mengikuti jawabannya. Berhasil bila kata ditemukan dalam batas hemat.'],
+  segara: ['Kata yang Hilang', 'Kata segara (laut) belum ada di kamus. Cari dulu di pohon seperti biasa dengan mengetuk kata untuk dibandingkan. Bila jalannya sampai di tempat kosong, berarti kata itu memang tidak ada. Tekan Tidak ada di kamus, lalu tanam segara di tempat kosong itu.'],
+  cetak: ['Mesin Cetak', 'Kamus harus dicetak urut abjad. Mesin cetak memakai aturan kiri, simpul, kanan: cetak seluruh cabang kiri lebih dulu, lalu kata di simpul itu, lalu seluruh cabang kanan. Ketuk kata sesuai aturan ini. Berhasil bila kertas berisi semua kata dengan urutan abjad.'],
+  miring: ['Kiriman Urut Abjad', 'Hari ini kartu kata datang sudah urut abjad. Tanam setiap kartu dengan mengetuk ◀ sebelum atau sesudah ▶ seperti biasa, lalu perhatikan bentuk pohonnya. Bandingkan banyak tingkatnya dengan pohon di Misi 1.'],
+  pendek: ['Pohon Terpendek', 'Bentuk pohon bergantung pada urutan kata ditanam: kata yang ditanam lebih dulu duduk lebih tinggi. Pohon yang rendah membuat pencarian cepat. Ketuk kata satu per satu untuk menentukan urutan tanamnya, dan buat pohon serendah mungkin.'],
+  boss: ['Cabut Kata Bercabang Dua', 'Dua kata harus dicabut dari kamus tanpa merusak urutan abjad. Kata yang punya dua cabang tidak bisa dicabut begitu saja, karena cabangnya akan terlepas. Gantikan dengan kata terkecil di cabang kanannya. Berhasil bila cetakan kamus tetap urut abjad.'],
 };
 
 export default {

@@ -386,14 +386,14 @@ function bossUrl(wrap, ctx, { done }) {
 }
 
 const HEAD20 = {
-  urut: ['Perjalanan Halaman', 'Urutkan perjalanan halaman dari Enter sampai tampil.'],
-  kode: ['Tebak Kode Balasan', 'Server menjawab dengan cap kode. Pilih capnya.'],
-  estafet: ['Estafet Peramban dan Server', 'Susun kartu permintaan, kirim lewat kurir, tebak cap balasannya.'],
-  sesi: ['Cap Tangan Digital', 'Tim Rudi menebak kode sesi. Seberapa sulit?'],
-  sadap: ['Penyadap di Taman', 'Kartu pos atau amplop bersandi: apa yang terbaca penyadap?'],
-  galeri: ['Balapan Galeri', 'Bawa semua berkas galeri secepat mungkin.'],
-  alamat: ['Bedah Alamat', 'Ketuk label di bawah, lalu ketuk bagian alamat web yang cocok.'],
-  boss: ['Alamat Aktivitas Ini', 'Apa yang diterima server saat halaman ini dibuka? Ketuk label, lalu ketuk bagian alamatnya.'],
+  urut: ['Perjalanan Halaman', 'Dina membuka halaman jadwal di situs OSIS. Dalam sedetik, peramban menanyakan alamat server ke DNS, mengirim permintaan, menerima HTML, lalu meminta gambar dan gaya halaman. Urutkan kartu perjalanan halaman dari Dina menekan Enter sampai halaman tampil.'],
+  kode: ['Tebak Kode Balasan', 'Server menjawab setiap permintaan dengan kode tiga angka. 2xx berarti berhasil, 3xx halaman pindah, 4xx permintaannya bermasalah, dan 5xx servernya bermasalah. Baca setiap kejadian, lalu pilih cap kode yang akan dikirim server.'],
+  estafet: ['Estafet Peramban dan Server', 'Peramban meminta halaman dengan kartu permintaan: metode (GET untuk membaca, POST untuk mengirim data), jalur halaman, dan cookie bila ada. Susun kartu permintaan sesuai tugas, kirim lewat kurir, lalu tebak cap balasan dari buku aturan server.'],
+  sesi: ['Cap Tangan Digital', 'Setelah Dina masuk, server memberinya cookie berisi kode sesi, seperti cap tangan di acara konser. Siapa pun yang tahu kode itu bisa berpura-pura menjadi Dina. Tim Rudi mencoba menebak kode sesi. Lihat seberapa sulit tebakannya bila kodenya pendek atau panjang.'],
+  sadap: ['Penyadap di Taman', 'Wi-Fi di taman bisa disadap. Dengan HTTP, permintaan seperti kartu pos: siapa pun di jalan bisa membacanya. Dengan HTTPS, isinya masuk amplop bersandi. Tentukan bagian mana yang tetap terbaca oleh penyadap untuk HTTP dan untuk HTTPS.'],
+  galeri: ['Balapan Galeri', 'Halaman galeri terdiri atas beberapa berkas: HTML, gaya, dan foto. Setiap tanya-jawab dengan server butuh waktu, dan sebuah berkas baru bisa diminta setelah peramban tahu bahwa berkas itu dibutuhkan. Atur kurir untuk membawa semua berkas galeri secepat mungkin.'],
+  alamat: ['Bedah Alamat', 'Alamat web terdiri atas beberapa bagian: protokol, nama situs, jalur halaman, kueri, dan fragmen. Setiap bagian punya tugasnya sendiri. Ketuk label di bawah, lalu ketuk bagian alamat web yang cocok.'],
+  boss: ['Alamat Aktivitas Ini', 'Sekarang bedah alamat halaman yang sedang kamu buka ini. Ingat, fragmen (bagian setelah #) tidak dikirim ke server. Ketuk label, lalu ketuk bagian alamatnya, dan tentukan apa yang diterima server saat halaman ini dibuka.'],
 };
 
 export default {

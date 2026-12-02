@@ -61,16 +61,16 @@ const lab = (n) => Array.from({ length: n }, (_, i) => String(i + 1));
 // ---------- Dari Dapur ke Rilis: the hands-on missions ----------
 const KUTU = '🐜 Si Kutu Batas'; const ALAMAT = '📮 Si Salah Alamat';
 const HEAD57 = {
-  wartini: ['Wawancara Bu Wartini', 'Ajukan pertanyaan terbuka, lalu pilah jawabannya.', KUTU, 'Tanya saja "mau aplikasi?", pasti dijawab ya!'],
-  dua: ['Wawancara Rahmat dan Bu Lina', 'Gali masalah, kebutuhan, dan batasan dua persona lain.', KUTU, 'Pengguna lain tidak penting.'],
-  cerita: ['Kartu Cerita', 'Susun cerita pengguna, lalu tempel prioritas rilisnya.', KUTU, 'Kerjakan semua fitur sekaligus!'],
-  grosir: ['Keanehan Grosir', 'Cari dua pesanan berurutan: yang lebih banyak justru lebih murah.', KUTU, 'Aku tinggal tepat di angka 10.'],
-  cetak: ['Cetak Biru Data', 'Pasang kartu fungsi ke cerita Harus, lalu buktikan mengapa perlu nomor.', ALAMAT, 'Nama pelanggan sudah cukup sebagai alamat.'],
-  program: ['Pemrogram lawan Penguji', 'Susun fungsi total, lalu tulis harapan U1–U6 tanpa melihat kode.', KUTU, 'Satu tanda > sudah cukup, kan?'],
-  lunas: ['Siapa Belum Lunas?', 'Ketuk pesanan yang belum lunas, lalu hitung tagihannya.', ALAMAT, 'Tagihan Bu Lina kukirim ke orang lain!'],
-  buru: ['Buru Si Kutu Batas', 'Jalankan U1–U6 pada kode Rudi dan tunjuk baris yang salah.', KUTU, 'Rudi bilang kodenya sudah dicoba.'],
-  rilis: ['Rilis 1.0.0', 'Pilah masukan pengguna, lalu tentukan nomor versi berikutnya.', ALAMAT, 'Semua masukan itu bug, perbaiki semua!'],
-  bos: ['Tangkap Si Salah Alamat', 'Ramalkan pesanan yang ditandai versi 1.0.0, lalu uji perbaikannya.', ALAMAT, 'Nomor 3? Kutandai yang keempat!'],
+  wartini: ['Wawancara Bu Wartini', 'Bu Wartini pemilik usaha keripik yang mencatat pesanan di buku tulis. Sebelum membuat aplikasi, tim pengembang harus memahami masalahnya. Ajukan pertanyaan terbuka, lalu pilah jawabannya menjadi masalah, kebutuhan, dan batasan.', KUTU, 'Tanya saja "mau aplikasi?", pasti dijawab ya!'],
+  dua: ['Wawancara Rahmat dan Bu Lina', 'Persona adalah gambaran pengguna nyata. Selain pemilik usaha, ada Rahmat si pengantar dan Bu Lina pemilik warung pelanggan. Gali masalah, kebutuhan, dan batasan mereka lewat pertanyaan yang tepat.', KUTU, 'Pengguna lain tidak penting.'],
+  cerita: ['Kartu Cerita', 'Cerita pengguna menulis kebutuhan dengan pola: sebagai siapa, saya ingin apa, supaya apa. Prioritas menentukan mana yang Harus ada di rilis pertama dan mana yang bisa menunggu. Susun ceritanya, lalu tempel prioritasnya.', KUTU, 'Kerjakan semua fitur sekaligus!'],
+  grosir: ['Keanehan Grosir', 'Aturan Bu Wartini: pesanan 10 bungkus atau lebih dipotong Rp2.000 per bungkus. Aturan ini membuat keanehan di batas 10. Cari dua pesanan berurutan, yaitu yang lebih banyak justru lebih murah.', KUTU, 'Aku tinggal tepat di angka 10.'],
+  cetak: ['Cetak Biru Data', 'Cetak biru data menentukan fungsi dan data yang dibutuhkan setiap cerita Harus. Pasang kartu fungsi ke cerita yang dilayaninya, lalu buktikan mengapa setiap pesanan perlu nomor, bukan hanya nama pelanggan.', ALAMAT, 'Nama pelanggan sudah cukup sebagai alamat.'],
+  program: ['Pemrogram lawan Penguji', 'Satu pemain menjadi pemrogram yang menyusun fungsi total untuk menghitung harga pesanan. Pemain lain menjadi penguji yang menulis harapan uji U1–U6 dari aturan harga saja, tanpa melihat kode.', KUTU, 'Satu tanda > sudah cukup, kan?'],
+  lunas: ['Siapa Belum Lunas?', 'Bu Wartini perlu tahu siapa yang belum membayar. Ketuk setiap pesanan yang belum lunas, lalu hitung tagihannya dengan harga dan aturan grosir.', ALAMAT, 'Tagihan Bu Lina kukirim ke orang lain!'],
+  buru: ['Buru Si Kutu Batas', 'Rudi bilang kodenya sudah dicoba, tetapi belum diuji di batas grosir. Jalankan uji U1–U6 pada fungsi total buatan Rudi, lalu tunjuk baris yang membuatnya salah.', KUTU, 'Rudi bilang kodenya sudah dicoba.'],
+  rilis: ['Rilis 1.0.0', 'Setelah rilis 1.0.0, pengguna mengirim masukan. Ada yang bug, ada yang fitur baru. Angka terakhir versi naik untuk perbaikan bug (1.0.1), angka tengah untuk fitur baru (1.1.0), dan angka pertama untuk perubahan besar (2.0.0). Pilah masukannya, lalu tentukan nomor versi berikutnya.', ALAMAT, 'Semua masukan itu bug, perbaiki semua!'],
+  bos: ['Tangkap Si Salah Alamat', 'Rahmat menandai pesanan nomor 3 sebagai dikirim, tetapi yang berubah pesanan nomor 4. Fungsi tandai_dikirim memakai posisi di daftar, bukan nomor pesanan. Ramalkan pesanan yang ditandai versi 1.0.0, lalu uji perbaikannya.', ALAMAT, 'Nomor 3? Kutandai yang keempat!'],
 };
 const msg57 = (t) => el('p', { class: 'reveal info' }, t);
 const dua57 = (...k) => el('div', { class: 'dr57-dua' }, ...k);

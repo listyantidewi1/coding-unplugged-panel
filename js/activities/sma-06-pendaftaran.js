@@ -280,14 +280,14 @@ function duelRound(wrap, ctx, { a, b, ns, done }) {
 
 const digitSum = (c) => [...String(c)].reduce((t, d) => t + Number(d), 0);
 const HEAD06 = {
-  mesinA: ['Mesin A: Semua Pasangan', 'Pendaftar ke-1 dibandingkan dengan semua, lalu ke-2 dengan sisanya, dan seterusnya. Tangkap kode kembar!'],
-  mesinB: ['Mesin B: Urutkan, Lalu Tetangga', 'Jajarkan kartu dari kode terkecil, lalu mesin hanya membandingkan tetangga.'],
-  laci: ['Laci Hash', 'Kartu masuk laci menurut aturan. Ketuk nomor laci untuk setiap kartu yang datang. Kode hanya dibandingkan dengan isi laci yang sama.'],
-  waktu: ['Mesin Waktu', 'Pendaftar se-provinsi: 1.000.000. Data ganda harus diperiksa setiap 10 menit.'],
-  batas: ['Batas Mesin A', 'Seberapa besar n yang masih sanggup dilayani Mesin A?'],
-  tumbuh: ['Kartu Pertumbuhan', 'Susun enam kartu dari yang tumbuh paling lambat. Bayangkan n = 1.000.000.'],
-  duel: ['Duel Kartu', 'Dua rumus beradu. Mana yang lebih besar?'],
-  boss: ['Laci Macet', 'Semua pendaftar datang dari satu wilayah, dan aturan laci memakai dua angka pertama kode. Ketuk laci untuk setiap kartu yang datang, lalu lihat apa yang terjadi.'],
+  mesinA: ['Mesin A: Semua Pasangan', 'Server harus menemukan pendaftar yang terdaftar dua kali, yaitu dua kartu dengan kode yang sama (kode kembar). Mesin A membandingkan pendaftar ke-1 dengan semua yang lain, lalu ke-2 dengan sisanya, dan seterusnya. Setiap perbandingan dicatat dengan satu turus. Tekan Bandingkan bila kodenya beda, atau Kembar bila sama.'],
+  mesinB: ['Mesin B: Urutkan, Lalu Tetangga', 'Mesin B lebih cerdik: kartu dijajarkan dulu dari kode terkecil, sehingga kode kembar pasti bersebelahan. Setelah itu mesin hanya membandingkan kartu yang bertetangga. Ketuk kartu dari kode terkecil untuk menjajarkannya.'],
+  laci: ['Laci Hash', 'Mesin C memakai laci hash. Setiap kartu dimasukkan ke laci menurut aturan, misalnya angka terakhir kodenya. Kode kembar pasti masuk laci yang sama, jadi kartu hanya perlu dibandingkan dengan isi lacinya sendiri. Ketuk nomor laci untuk setiap kartu yang datang.'],
+  waktu: ['Mesin Waktu', 'Bayangkan pendaftar se-provinsi, yaitu 1.000.000 orang, dan data ganda harus diperiksa setiap 10 menit. Server mengerjakan 10⁸ langkah per detik. Lihat berapa langkah dan berapa detik yang dibutuhkan setiap mesin, lalu tentukan mesin mana yang selesai sebelum tenggat.'],
+  batas: ['Batas Mesin A', 'Mesin A paling sederhana, tetapi langkahnya tumbuh sangat cepat. Ubah n dengan tombol − dan +, lalu cari n terbesar yang masih selesai dalam tenggat 10 menit. Tekan Kunci n bila sudah yakin.'],
+  tumbuh: ['Kartu Pertumbuhan', 'Rumus seperti n, n², dan 2ⁿ menyatakan berapa langkah yang dibutuhkan untuk n data. Bila datanya sangat banyak, yang menentukan adalah seberapa cepat langkahnya tumbuh. Bayangkan n = 1.000.000, lalu susun enam kartu dari yang tumbuh paling lambat.'],
+  duel: ['Duel Kartu', 'Dua rumus langkah beradu untuk nilai n yang tertulis. Hitung keduanya, lalu ketuk kartu rumus yang hasilnya lebih besar, atau sama. Perhatikan bahwa pemenangnya bisa berubah ketika n makin besar.'],
+  boss: ['Laci Macet', 'Laci hash hanya cepat bila kartu tersebar rata ke semua laci. Di sini semua pendaftar datang dari satu wilayah, dan aturan laci memakai dua angka pertama kode. Ketuk laci untuk setiap kartu yang datang, lalu lihat apa yang terjadi pada isi laci dan banyak perbandingannya.'],
 };
 
 export default {

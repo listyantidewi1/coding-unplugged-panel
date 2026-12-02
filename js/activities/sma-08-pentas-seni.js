@@ -289,13 +289,13 @@ function cycleRound(wrap, ctx, { extra, done }) {
 }
 
 const HEAD08 = {
-  urut: ['Urutan Sah', 'Satu orang mengerjakan semua tugas. Ketuk tugas yang sudah siap, satu per satu.'],
-  usul: ['Periksa Usulan', 'Dua anggota panitia mengusulkan urutan kerja. Mainkan kartunya dan putuskan.'],
-  waktu: ['Garis Waktu', 'Letakkan setiap tugas di garis waktu tanpa mendahului prasyaratnya.'],
-  kritis: ['Spidol Jalur Kritis', 'Tandai rangkaian tugas yang menentukan hari pentas.'],
-  kejadian: ['Kartu Kejadian', 'Lama satu tugas berubah. Apakah hari pentas aman, maju, atau mundur?'],
-  siklus: ['Rencana Mustahil', 'Satu aturan baru membuat rencana macet total.'],
-  boss: ['Panitia Dua Orang', 'Hanya dua orang yang bekerja. Pentas paling cepat hari ke-19.'],
+  urut: ['Urutan Sah', 'Panitia pentas seni punya dua belas tugas, dari rapat tema sampai gladi resik. Panah di graf berarti sebuah tugas harus menunggu tugas lain selesai (prasyarat). Di misi ini satu orang mengerjakan semua tugas. Ketuk tugas yang sudah siap satu per satu sampai semua selesai, tanpa mendahului prasyaratnya.'],
+  usul: ['Periksa Usulan', 'Dua anggota panitia mengusulkan urutan kerja. Urutan hanya sah bila setiap tugas dikerjakan setelah semua prasyaratnya selesai. Mainkan kartu usulan satu per satu dan tandai setiap tugas siap atau belum siap, lalu putuskan apakah usulannya sah.'],
+  waktu: ['Garis Waktu', 'Panitia ingin tahu kapan pentas paling cepat bisa digelar. Setiap tugas punya lama pengerjaan dalam hari. Letakkan setiap tugas di garis waktu dengan mengetuk hari mulainya. Tugas baru boleh mulai setelah semua prasyaratnya selesai.'],
+  kritis: ['Spidol Jalur Kritis', 'Jalur kritis adalah rangkaian tugas dari awal sampai akhir yang jumlah harinya terbesar. Tugas di jalur ini tidak boleh terlambat sehari pun, karena hari pentas ikut mundur. Tandai tugas-tugas jalur kritis dari A sampai L.'],
+  kejadian: ['Kartu Kejadian', 'Di lapangan, lama sebuah tugas bisa berubah. Bila tugas itu di jalur kritis, hari pentas ikut bergeser. Bila tugas itu punya hari longgar, pentas bisa tetap aman. Baca kartu kejadian, lalu tentukan apakah hari pentas aman, maju, atau mundur.'],
+  siklus: ['Rencana Mustahil', 'Sebuah aturan baru membuat beberapa tugas saling menunggu melingkar, sehingga tidak ada yang bisa mulai dan rencana macet total. Temukan tugas-tugas yang membentuk lingkaran itu, lalu tekan Periksa lingkaran.'],
+  boss: ['Panitia Dua Orang', 'Kali ini hanya dua orang panitia yang bekerja, dan setiap orang hanya bisa mengerjakan satu tugas dalam satu waktu. Atur tugas di baris kedua panitia tanpa mendahului prasyarat. Pentas paling cepat bisa digelar hari ke-19. Bisakah kamu mencapainya?'],
 };
 
 export default {

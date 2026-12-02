@@ -297,16 +297,16 @@ function mitmRound(host, ctx, { done }) {
 }
 
 const HEAD23 = {
-  kotak: ['Kotak Dua Gembok', 'Kirim surat rahasia tanpa pernah mengirim anak kunci.'],
-  tabel: ['Kunci di Papan Umum', 'Lengkapi tabel 5ᵏ mod 23, lalu tempel angka di papan.'],
-  bersama: ['Kunci Bersama', 'Nadia dan Fajar menghitung kunci yang sama tanpa menempelnya. Ketuk angka hasil setiap langkah, lalu tekan OK.'],
-  rudi: ['Tim Rudi Mengintip', 'Hanya melihat papan: bisakah Rudi menemukan rahasia?'],
-  rsa: ['RSA Mini: Kirim', 'Sandikan angka dengan kunci publik Nadia. Tekan × 14 untuk mengalikan, dan sisa bagi 55 bila angkanya 55 atau lebih.'],
-  buka: ['RSA Mini: Buka', 'Nadia membuka sandi 17 dengan kunci privatnya. Ketuk angka hasil setiap langkah, lalu tekan OK.'],
-  bongkar: ['Rudi Membongkar 55', 'Faktorkan n dengan mengetuk bilangan prima pembaginya, lalu cari kunci privat d.'],
-  ttd: ['Asli atau Palsu?', 'Periksa tanda tangan, lalu pilah tugas kunci publik dan privat.'],
-  faktor: ['Lomba Faktor', 'Ketuk bilangan prima berurutan untuk membagi 2.491 sampai ketemu faktornya, lalu bayangkan n yang panjangnya 617 digit.'],
-  boss: ['Rudi di Tengah', 'Rudi menukar tempelan di papan. Apa akibatnya, dan apa penangkalnya?'],
+  kotak: ['Kotak Dua Gembok', 'Nadia dan Fajar ingin bertukar surat rahasia lewat kurir yang bisa mengintip, padahal mereka belum pernah bertukar anak kunci. Caranya memakai dua gembok: setiap orang hanya membuka gemboknya sendiri. Jalankan langkah-langkahnya dan pastikan kotak tidak pernah terbuka di tangan kurir.'],
+  tabel: ['Kunci di Papan Umum', 'Nadia dan Fajar ingin menyepakati kunci rahasia di papan pengumuman yang dibaca semua orang. Mereka memakai jam 23 angka: setiap lompatan, kalikan dengan 5 lalu ambil sisa bagi 23. Lengkapi tabel 5ᵏ mod 23, lalu tempel angka masing-masing di papan.'],
+  bersama: ['Kunci Bersama', 'Nadia dan Fajar masing-masing punya angka rahasia yang tidak pernah ditempel. Setiap orang memangkatkan tempelan temannya dengan rahasianya sendiri, lalu mengambil sisa bagi 23. Hasil keduanya ternyata sama, dan itulah kunci bersama mereka. Ketuk angka hasil setiap langkah, lalu tekan OK.'],
+  rudi: ['Tim Rudi Mengintip', 'Tim Rudi hanya bisa melihat papan umum. Untuk menemukan kunci, Rudi harus menebak rahasia Nadia atau Fajar dari tempelannya. Dengan tabel kecil ini masih mungkin, tetapi dengan bilangan ratusan digit hampir mustahil. Cari rahasia mereka dari tabel.'],
+  rsa: ['RSA Mini: Kirim', 'RSA memakai dua kunci: kunci publik untuk menyandikan dan kunci privat untuk membuka. Kunci publik Nadia (n = 55, e = 3) boleh diketahui siapa saja. Sandikan angka dengan mengalikan 14 sebanyak 3 kali. Setiap kali hasilnya 55 atau lebih, ambil sisa baginya.'],
+  buka: ['RSA Mini: Buka', 'Hanya Nadia yang punya kunci privat d = 27. Untuk membuka sandi 17, pangkatkan dengan 27 dan ambil sisa bagi 55. Karena 27 = 16 + 8 + 2 + 1, kuadratkan berulang lalu kalikan. Ketuk angka hasil setiap langkah, lalu tekan OK.'],
+  bongkar: ['Rudi Membongkar 55', 'Keamanan RSA bergantung pada sulitnya memfaktorkan n. Rudi tahu kunci publik n = 55. Bila Rudi bisa menemukan dua bilangan prima yang hasil kalinya 55, ia bisa menghitung kunci privat. Ketuk bilangan prima pembaginya, lalu cari kunci privat d.'],
+  ttd: ['Asli atau Palsu?', 'Tanda tangan digital kebalikan dari menyandikan: Nadia menandatangani dengan kunci privat, dan siapa saja memeriksa dengan kunci publiknya. Bila tanda tangan³ mod 55 sama dengan isi pengumuman, tanda tangannya sah. Periksa kedua pengumuman, lalu pilah tugas kunci publik dan privat.'],
+  faktor: ['Lomba Faktor', 'Memfaktorkan bilangan kecil masih mudah, tetapi makin lama ketika bilangannya makin panjang. Ketuk bilangan prima berurutan untuk membagi 2.491 sampai ketemu faktornya, lalu bayangkan n sepanjang 617 digit yang dipakai bank.'],
+  boss: ['Rudi di Tengah', 'Rudi menukar tempelan Nadia dan Fajar di papan dengan angkanya sendiri. Kini Nadia dan Fajar tanpa sadar menyepakati kunci dengan Rudi, bukan satu sama lain. Ketuk tempelan untuk menukarnya, lihat akibatnya, lalu pilih penangkalnya.'],
 };
 
 // A clock with 23 numbers: each hop multiplies by 5 and wraps around, before the table.

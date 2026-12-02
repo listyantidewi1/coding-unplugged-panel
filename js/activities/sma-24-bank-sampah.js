@@ -189,16 +189,16 @@ export const BETTER = {
 };
 
 const HEAD24 = {
-  dusun: ['Kunjungan ke Dusun', 'Antar kartu kebutuhan ke rumah pemiliknya, lalu cari kebutuhan yang bisa bentrok.'],
-  teras: ['Wawancara di Teras', 'Taruh catatan wawancara Mbah Sumi di peta empati, lalu temukan kebutuhan tersembunyi.'],
-  juri: ['Meja Juri Rumusan', 'Nilai rumusan masalah, lalu rakit rumusan untuk Mas Arif.'],
-  ide: ['Papan Ide', 'Taruh ide di matriks, tempel 3 stiker suara, lalu tandai risikonya.'],
-  audit: ['Audit Kamera KA', 'Temukan tebakan yang salah dan hitung siapa yang rugi.'],
-  batas: ['Batas Keyakinan', 'Atur kapan KA harus bertanya, lalu jadilah pengelola.'],
-  rakit: ['Prototipe Kertas', 'Susun layar saldo Mbah Sumi yang memenuhi semua prinsip.'],
-  uji: ['Uji Silang', 'Jalankan kartu skenario pada rancangan awal, tandai masalahnya, lalu coba perbaikannya.'],
-  fn: ['Mesin Pemilah Kebutuhan', 'Pilah kartu kebutuhan: fungsional atau nonfungsional.'],
-  bos: ['Presentasi Sayembara', 'Susun presentasi dua menit untuk juri Karang Taruna.'],
+  dusun: ['Kunjungan ke Dusun', 'Bank sampah desa ingin aplikasi pencatat tabungan sampah. Aplikasi yang baik dimulai dari mengenali penggunanya: nasabah lansia, pengelola relawan, dan pengepul. Antar setiap kartu kebutuhan ke rumah pemiliknya, lalu cari kebutuhan yang bisa saling bentrok.'],
+  teras: ['Wawancara di Teras', 'Peta empati membantu memahami pengguna dari empat sisi: apa yang ia katakan, pikirkan, lakukan, dan rasakan. Seret setiap catatan wawancara Mbah Sumi ke bagian peta yang tepat, lalu temukan kebutuhan tersembunyi yang tidak ia ucapkan.'],
+  juri: ['Meja Juri Rumusan', 'Rumusan masalah yang baik menyebut siapa penggunanya, apa kebutuhannya, dan mengapa penting, tanpa langsung menyebut solusinya. Nilai setiap rumusan: terlalu luas, tepat, atau terlalu sempit. Lalu rakit rumusan untuk Mas Arif.'],
+  ide: ['Papan Ide', 'Banyak ide muncul, tetapi waktu terbatas. Taruh setiap ide di matriks menurut dampaknya bagi pengguna dan kemudahan membuatnya, tempel 3 stiker suara untuk ide terbaik, lalu tandai risikonya.'],
+  audit: ['Audit Kamera KA', 'Salah satu ide adalah kamera KA yang menebak jenis sampah dari foto. Tebakan KA bisa salah, dan salah tebak berarti saldo nasabah keliru. Bandingkan foto asli dengan tebakan KA, temukan tebakan yang salah, lalu hitung siapa yang rugi.'],
+  batas: ['Batas Keyakinan', 'KA memberi persentase keyakinan pada setiap tebakannya. Bila keyakinannya di bawah batas, KA harus bertanya kepada pengelola. Atur batas keyakinan supaya tebakan salah sedikit tetapi pengelola tidak terlalu sering ditanya, lalu jadilah pengelola.'],
+  rakit: ['Prototipe Kertas', 'Prototipe kertas adalah gambar sederhana layar aplikasi yang bisa diuji sebelum diprogram. Susun layar saldo untuk Mbah Sumi yang penglihatannya kurang dan tidak suka mengetik, sehingga memenuhi semua prinsip rancangan.'],
+  uji: ['Uji Silang', 'Rancangan diuji dengan memerankan pengguna. Jalankan kartu skenario pada rancangan awal tim lain sebagai Mbah Sumi, hitung ketukannya, tandai masalahnya, lalu coba rancangan yang sudah diperbaiki.'],
+  fn: ['Mesin Pemilah Kebutuhan', 'Daftar kebutuhan sistem ditulis untuk tim pemrogram. Kebutuhan fungsional menyebut apa yang dapat dilakukan sistem. Kebutuhan nonfungsional menyebut seberapa baik sistem bekerja, misalnya tetap jalan tanpa sinyal. Pilah setiap kartu kebutuhan.'],
+  bos: ['Presentasi Sayembara', 'Saatnya mempresentasikan rancangan di sayembara Karang Taruna dalam dua menit. Juri menilai masalah yang jelas, prototipe yang menjawab rumusan, hasil uji, dan peran manusia pada KA. Susun kartu presentasi supaya semua penilaian juri terjawab.'],
 };
 
 // --- game pieces ---

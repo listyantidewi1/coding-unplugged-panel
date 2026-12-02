@@ -47,16 +47,16 @@ export function testTable(id, cases, { anggota = false, harapan = null } = {}) {
 // Test cards are shot at the cunning ticket machine; expectations always come
 // from the rule board, never from the code.
 const HEAD41 = {
-  harapan: ['Kartu Harapan', 'Tulis harga yang benar menurut papan tarif untuk setiap pengunjung.', 'Mesin menunggu tanpa diuji…'],
-  pita: ['Pita Kelas Umur', 'Taruh kartu wakil di pita kelasnya, lalu hitung kombinasinya.', '"Uji semua umur satu per satu saja!"'],
-  batas: ['Jaga Perbatasan', 'Tancapkan bendera di kedua sisi setiap batas kelas.', 'Bug suka bersembunyi di perbatasan!'],
-  tembak: ['Tembak Mesin Tiket', 'Tembakkan kartu batas, cap LULUS atau GAGAL, lalu bongkar bugnya.', 'Bug pertama bersembunyi di satu umur saja!'],
-  kombi: ['Kombinasi Hari Libur', 'Uji gabungan kelas dan hari libur, lalu bongkar bug kedua.', 'Bug kedua menunggu hari libur…'],
-  rudi: ['Uji Gaya Rudi', 'Ramalkan apa yang tampil saat assert gagal.', 'assert berhenti di kegagalan pertama!'],
-  rina: ['Uji Gaya Rina', 'Ketuk kasus yang gagal di tabel Rina.', 'Menyembunyikan kegagalan kedua…'],
-  dulu: ['Uji Lebih Dulu', 'Ajukan pertanyaan yang tepat, lalu tulis empat assert sebelum kodenya ada.', 'Aturan baru: anggota setengah harga!'],
-  mutan: ['Berburu Mutan', 'Tembakkan kartu uji sampai mutan ketahuan, makin sedikit makin baik.', 'Satu karakter di mesin diam-diam diubah!'],
-  bos: ['Umur Pecahan', 'Uji umur pecahan, lalu perbaiki kondisi batasnya.', 'Petugas mengetik umur 12.5!'],
+  harapan: ['Kartu Harapan', 'Museum akan memasang mesin tiket dengan fungsi Python tarif(umur, pelajar, libur). Sebelum dipasang, fungsi itu harus diuji. Hasil yang diharapkan dihitung dari papan tarif, bukan dari program. Tulis harga yang benar untuk setiap pengunjung.', 'Mesin menunggu tanpa diuji…'],
+  pita: ['Pita Kelas Umur', 'Menguji semua umur satu per satu terlalu lama. Kelas ekuivalensi adalah kelompok umur yang diperlakukan sama oleh aturan, jadi cukup satu wakil dari setiap kelas. Taruh kartu wakil di pita kelasnya, lalu hitung banyak kombinasi uji.', '"Uji semua umur satu per satu saja!"'],
+  batas: ['Jaga Perbatasan', 'Bug paling sering bersembunyi di batas kelas, misalnya umur 4 dan 5. Nilai batas adalah umur tepat di kedua sisi setiap batas. Tancapkan bendera di kedua sisi setiap batas kelas.', 'Bug suka bersembunyi di perbatasan!'],
+  tembak: ['Tembak Mesin Tiket', 'Jalankan fungsi tarif dengan kartu nilai batas, bandingkan dengan harga yang diharapkan, lalu cap LULUS atau GAGAL. Kartu yang GAGAL menunjukkan bug. Bongkar bugnya.', 'Bug pertama bersembunyi di satu umur saja!'],
+  kombi: ['Kombinasi Hari Libur', 'Hari libur menambah harga, jadi kelas umur juga harus diuji bersama hari libur. Uji gabungan kelas umur dan hari libur, lalu bongkar bug kedua.', 'Bug kedua menunggu hari libur…'],
+  rudi: ['Uji Gaya Rudi', 'Rudi menulis uji dengan assert. assert berhenti di kegagalan pertama dan menampilkan pesannya, sehingga kegagalan berikutnya tidak terlihat. Ramalkan apa yang tampil saat assert gagal.', 'assert berhenti di kegagalan pertama!'],
+  rina: ['Uji Gaya Rina', 'Rina menulis semua kasus uji dalam tabel, lalu memeriksa semuanya dan melaporkan setiap yang gagal. Ketuk kasus yang gagal di tabel Rina, lalu bandingkan dengan cara Rudi.', 'Menyembunyikan kegagalan kedua…'],
+  dulu: ['Uji Lebih Dulu', 'Ada aturan baru: anggota museum mendapat setengah harga. Pada uji lebih dulu, uji ditulis sebelum kodenya ada, jadi aturan yang belum jelas harus ditanyakan dulu. Ajukan pertanyaan yang tepat, lalu tulis empat assert.', 'Aturan baru: anggota setengah harga!'],
+  mutan: ['Berburu Mutan', 'Mutan adalah versi program yang satu karakternya diubah diam-diam, misalnya < menjadi <=. Uji yang baik bisa menangkap mutan. Tembakkan kartu uji sampai mutan ketahuan, dengan tembakan sesedikit mungkin.', 'Satu karakter di mesin diam-diam diubah!'],
+  bos: ['Umur Pecahan', 'Petugas mengetik umur 12.5. Umur pecahan bisa jatuh di celah antara dua kelas bila syaratnya ditulis kurang hati-hati. Uji umur pecahan, lalu perbaiki kondisi batasnya.', 'Petugas mengetik umur 12.5!'],
 };
 const msg41 = (t) => el('p', { class: 'reveal info' }, t);
 const papanTarif = () => el('table', { class: 'pb41-papan' }, el('tr', null, el('th', { colspan: '2' }, '🏛️ Papan tarif')), [['0–4 tahun', 'gratis'], ['5–12 tahun', 'Rp5.000'], ['13–59 tahun', 'Rp15.000'], ['13–59, kartu pelajar', 'Rp8.000'], ['60 tahun ke atas', 'Rp7.500'], ['hari libur, berbayar', '+ Rp2.000'], ['umur < 0 atau > 120', 'None']].map(([a, b]) => el('tr', null, el('td', null, a), el('td', null, b))));

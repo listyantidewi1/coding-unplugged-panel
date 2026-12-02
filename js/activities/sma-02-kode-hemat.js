@@ -201,7 +201,7 @@ function chipRound(wrap, ctx, { freq, long, done }) {
     ? chipMeter(420, [[300, '🔴 batas chip 300', 'batas'], [336, 'kode 4 bit: 336'], [420, 'kode 5 bit: 420']], 300)
     : chipMeter(n * fb, [[n * fb, `kode ${fb} bit: ${n * fb}`]]);
   meter.set(0);
-  const msg = el('p', { class: 'reveal info' }, 'Ketuk dua kartu dengan nilai terkecil. Nilai kartu gabungan masuk ke meteran chip.');
+  const msg = el('p', { class: 'reveal info' }, 'Ketuk dua kartu dengan nilai terkecil. Keduanya menjadi satu kartu baru bernilai jumlahnya. Setiap gabungan menambah satu bit pada kode semua huruf di dalamnya, jadi meteran naik sebanyak nilai kartu baru.');
   const host = el('div', { class: 'kh-papan' });
   wrap.append(...[long ? null : el('div', { class: 'au-status' }, SHORT), meter.node, host, msg].filter(Boolean));
   const board = mergeBoard(host, {
@@ -343,13 +343,13 @@ function fixRound(wrap, ctx, done) {
 }
 
 const HEAD02 = {
-  chip: ['Gabung Kartu', 'Kalian teknisi papan tulisan berjalan sekolah. Chipnya hanya muat 300 bit untuk satu pantun. Bangun pohon Huffman sambil mengawasi meteran chip.'],
-  chipShort: ['Gabung Kartu', 'Bangun pohon Huffman untuk tulisan pendek ini sambil mengawasi meteran chip.'],
-  down: ['Turuni Pohon', 'Bu Guru mengirim pesan berbit dengan pohon kodenya. Baca pita bit dari kiri: untuk setiap bit, ketuk ⬋ 0 kiri atau kanan 1 ⬊ sampai token bertemu huruf.'],
-  compose: ['Susun Surat', 'Balas Bu Guru dalam bit memakai tabel kode yang sama.'],
-  raka: ['Banyak Cara Baca', 'Raka membuat kode sendiri: A = 0, N = 1, L = 01. Pesannya 0101 dikirim tanpa jeda.'],
-  morse: ['Banyak Cara Baca: Morse', 'Sandi Morse untuk 8 huruf, dikirim tanpa jeda: • • • —'],
-  boss: ['Perbaiki Kode Raka', 'Ubah satu kode saja supaya setiap pesan Raka hanya punya satu cara baca.'],
+  chip: ['Gabung Kartu', 'Chip papan berjalan hanya muat 300 bit (satu bit = satu angka 0 atau 1). Setiap kartu adalah satu huruf pantun, dan angkanya adalah berapa kali huruf itu muncul. Kalau semua huruf diberi kode sama panjang, pantun butuh 336 atau 420 bit dan tidak muat. Gabungkan kartu untuk membangun pohon Huffman, yang memberi kode pendek kepada huruf yang sering muncul. Berhasil bila meteran chip berhenti sebelum garis merah 300.'],
+  chipShort: ['Gabung Kartu', 'Latihan dengan tulisan pendek. Setiap kartu adalah satu huruf, dan angkanya adalah berapa kali huruf itu muncul. Gabungkan kartu sampai tinggal satu untuk membangun pohon Huffman. Meteran chip menunjukkan total bit tulisan ini, dan targetnya lebih hemat daripada kode yang sama panjang.'],
+  down: ['Turuni Pohon', 'Bu Guru mengirim pesan sebagai deretan bit tanpa jeda, bersama pohon kodenya. Setiap huruf ada di ujung cabang pohon, jadi bit bisa dibaca tanpa jeda. Baca pita bit dari kiri: untuk setiap bit, ketuk ⬋ 0 kiri atau kanan 1 ⬊. Saat token sampai di sebuah huruf, catat hurufnya dan token kembali ke puncak. Berhasil bila seluruh pesan terbaca.'],
+  compose: ['Susun Surat', 'Sekarang giliranmu membalas Bu Guru. Tabel di bawah adalah kode Huffman dari pohon yang sama: huruf yang sering muncul, seperti A, punya kode pendek. Tulis kata yang diminta dengan menyambung kode setiap hurufnya. Berhasil bila semua huruf tersusun tanpa salah.'],
+  raka: ['Banyak Cara Baca', 'Raka membuat kode sendiri yang lebih pendek: A = 0, N = 1, L = 01. Pesannya 0101 dikirim tanpa jeda. Kode yang baik hanya bisa dibaca dengan satu cara. Potong pesan ini dengan berbagai cara untuk menguji apakah kode Raka bisa dipakai.'],
+  morse: ['Banyak Cara Baca: Morse', 'Sandi Morse juga memberi kode pendek untuk huruf yang sering muncul. Pesan • • • — dikirim tanpa jeda. Potong dengan berbagai cara untuk melihat berapa banyak arti yang mungkin bila Morse dikirim tanpa jeda.'],
+  boss: ['Perbaiki Kode Raka', 'Kode Raka bisa dibaca dengan banyak cara karena kode A (0) adalah awal kode L (01). Ubah kode A saja supaya tidak ada kode yang menjadi awal kode lain. Kode seperti itu disebut kode prefiks, dan pesannya hanya bisa dibaca dengan satu cara.'],
 };
 
 export default {

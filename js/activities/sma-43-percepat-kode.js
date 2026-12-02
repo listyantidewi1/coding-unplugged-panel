@@ -91,16 +91,16 @@ export function duaSekolah() {
 // The team is the code-racing machine and pays one token per step; the
 // opponent is the announcement clock: 512.000 codes in one minute.
 const HEAD43 = {
-  jalan: ['Jalankan Si Bersarang', 'Jadilah mesinnya: bandingkan setiap pasangan kode, satu token per perbandingan.', '512.000 kode harus beres dalam 1 menit!'],
-  menara: ['Menara Token', 'Hitung token untuk data yang makin besar.', 'Datanya akan jauh lebih besar…'],
-  rudi: ['Bug Rudi', 'Temukan baris yang salah, ramalkan hasilnya, lalu jalankan versi Rudi.', 'Rudi mengetik ulang terburu-buru!'],
-  laci: ['Laci Ajaib set', 'Masukkan setiap kode ke laci angka terakhirnya. Satu laci, satu token.', 'Masih membuka semua kartu?'],
-  jam: ['Lawan Jam Pengumuman', 'Isi perkiraan waktu, lalu adu dengan Jam Pengumuman.', 'Waktu hanya 1 menit (60.000 ms)!'],
-  cepat: ['Komputer 10 Kali Lebih Cepat', 'Bandingkan membeli komputer baru dengan mengganti algoritma.', '"Beli komputer baru saja!"'],
-  buru: ['Buru Perulangan Tersembunyi', 'Ketuk bagian kode yang diam-diam memeriksa seluruh list.', 'Perulangan bisa bersembunyi di satu kata!'],
-  urut: ['Urutan Balapan', 'Hitung langkah potongan C dan D, lalu urutkan dari yang tercepat.', 'Siapa juara untuk 512.000 kode?'],
-  adu: ['Adu Versi Tercepat', 'Susun fungsi dua sekolah yang paling sedikit langkahnya.', 'SMA A 3.000 dan SMA B 4.000 pendaftar!'],
-  bos: ['Penghitung Kemunculan', 'Jadilah dictionary hitung: catat setiap kode dalam sekali jalan.', 'Berapa kali setiap kode muncul?'],
+  jalan: ['Jalankan Si Bersarang', 'Server pendaftaran harus menemukan kode kembar di antara 512.000 kode dalam 1 menit. Program pertama memakai perulangan bersarang: setiap kode dibandingkan dengan semua kode sesudahnya. Satu token berarti satu perbandingan. Jadilah mesinnya dan bayar satu token untuk setiap perbandingan.', '512.000 kode harus beres dalam 1 menit!'],
+  menara: ['Menara Token', 'Pada perulangan bersarang, banyak token naik hampir empat kali lipat setiap kali datanya dua kali lebih banyak. Hitung token untuk data yang makin besar.', 'Datanya akan jauh lebih besar…'],
+  rudi: ['Bug Rudi', 'Rudi mengetik ulang programnya dengan terburu-buru dan mengubah satu baris, sehingga setiap kode juga dibandingkan dengan dirinya sendiri. Temukan baris yang salah, ramalkan hasilnya, lalu jalankan versi Rudi.', 'Rudi mengetik ulang terburu-buru!'],
+  laci: ['Laci Ajaib set', 'set di Python bekerja seperti laci ajaib: kode langsung disimpan di lacinya, dan memeriksa apakah kode sudah ada cukup membuka satu laci. Masukkan setiap kode ke laci angka terakhirnya. Satu laci berarti satu token.', 'Masih membuka semua kartu?'],
+  jam: ['Lawan Jam Pengumuman', 'Waktu pengumuman hanya 1 menit. Perkirakan waktu kedua program untuk 1.000 sampai 8.000 kode, lalu adu dengan Jam Pengumuman.', 'Waktu hanya 1 menit (60.000 ms)!'],
+  cepat: ['Komputer 10 Kali Lebih Cepat', 'Ada yang mengusulkan membeli komputer 10 kali lebih cepat. Bandingkan hasilnya dengan mengganti algoritma bersarang menjadi set.', '"Beli komputer baru saja!"'],
+  buru: ['Buru Perulangan Tersembunyi', 'Perulangan bisa bersembunyi di satu kata. Misalnya, k in sudah pada list diam-diam memeriksa seluruh list satu per satu. Ketuk bagian kode yang diam-diam memeriksa seluruh list.', 'Perulangan bisa bersembunyi di satu kata!'],
+  urut: ['Urutan Balapan', 'Ada beberapa cara lain untuk mencari kode kembar, misalnya mengurutkan dulu lalu membandingkan tetangga. Hitung langkah potongan C dan D, lalu urutkan semua potongan dari yang tercepat.', 'Siapa juara untuk 512.000 kode?'],
+  adu: ['Adu Versi Tercepat', 'Dua sekolah ingin tahu pendaftar yang mendaftar di keduanya. Susun fungsi di_dua_sekolah yang paling sedikit langkahnya dengan memakai set.', 'SMA A 3.000 dan SMA B 4.000 pendaftar!'],
+  bos: ['Penghitung Kemunculan', 'Dictionary bisa menghitung berapa kali setiap kode muncul dalam sekali jalan. Jadilah dictionary hitung: catat setiap kode yang datang.', 'Berapa kali setiap kode muncul?'],
 };
 const msg43 = (t) => el('p', { class: 'reveal info' }, t);
 const bodyView = (id, o = {}) => codeView(BODY[id], { labels: verOf(id)[2].slice(1), ...o });

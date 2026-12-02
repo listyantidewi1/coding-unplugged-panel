@@ -103,16 +103,16 @@ export function treePlayer(fn, n, { lokal = false, onEnd = null, speed = 350 } =
 // Every recursive call is a clone card; Si Pengulang scores whenever an
 // answer that was already known gets computed again.
 const HEAD39 = {
-  fak: ['Klon Faktorial', 'Tumpuk klon sampai kasus dasar, lalu antar nilai kembalian naik.', 'Ingin klon menumpuk tanpa henti!'],
-  runtuh: ['Menara Runtuh', 'Hitung urutan tampil, lalu cari mengapa faktorial(-1) runtuh.', 'Menyelinapkan faktorial(-1)…'],
-  digit: ['Klon Pemecah Digit', 'Setiap klon melepas satu digit. Tumpuk, lalu antar nilainya naik.', 'Mengacak digit 2026!'],
-  banyak: ['Rakit banyak_digit', 'Susun kasus dasar dan langkah rekursif dari kartu baris.', 'Menukar kartu baris!'],
-  tangga: ['Naik Tangga', 'Temukan semua cara menaiki 4 anak tangga dengan langkah 1 atau 2.', '"Pasti cuma ada dua cara!"'],
-  pohon: ['Pohon Klon', 'Tumbuhkan pohon cara(6), lalu hitung klon yang kembar.', 'Siap menghitung ulang cara(2)…'],
-  memo: ['Papan Memo', 'Sebelum klon menghitung, periksa papan memo.', 'Menunggu klon yang lupa melihat memo!'],
-  dodi: ['Memo Dodi', 'Bandingkan memo bersama dengan memo di dalam fungsi.', '"Taruh saja memo di dalam fungsi!"'],
-  kura: ['Kura-Kura Fraktal', 'Jadilah kura-kura: ketuk perintah sesuai kode.', 'Mengacak arah kura-kura!'],
-  bos: ['Tabel dari Bawah', 'Rakit cara_tabel tanpa rekursi, lalu isi tabelnya.', '"Tanpa klon, mana bisa?"'],
+  fak: ['Klon Faktorial', 'Fungsi rekursif memanggil dirinya sendiri untuk masalah yang lebih kecil. Setiap pemanggilan seperti klon baru yang ditumpuk di menara. Kasus dasar adalah saat fungsi berhenti memanggil dirinya, di sini n == 0. Tumpuk klon sampai kasus dasar, lalu antar nilai kembaliannya naik satu per satu.', 'Ingin klon menumpuk tanpa henti!'],
+  runtuh: ['Menara Runtuh', 'Tanpa kasus dasar yang tercapai, klon menumpuk tanpa henti sampai Python menyerah. Hitung urutan tampil untuk faktorial yang benar, lalu cari mengapa faktorial(-1) membuat menara runtuh.', 'Menyelinapkan faktorial(-1)…'],
+  digit: ['Klon Pemecah Digit', 'Fungsi jumlah_digit melepas satu digit terakhir dengan n % 10 dan sisanya dikirim ke klon berikutnya dengan n // 10. Tumpuk klon sampai tinggal satu digit, lalu antar nilainya naik sambil dijumlahkan.', 'Mengacak digit 2026!'],
+  banyak: ['Rakit banyak_digit', 'Setiap fungsi rekursif butuh dua bagian: kasus dasar yang berhenti, dan langkah rekursif yang memanggil masalah lebih kecil. Susun fungsi banyak_digit dari kartu baris yang tepat, dan buang kartu yang salah.', 'Menukar kartu baris!'],
+  tangga: ['Naik Tangga', 'Berapa cara menaiki anak tangga bila setiap langkah naik 1 atau 2? Cara menaiki n anak tangga sama dengan cara(n − 1) ditambah cara(n − 2). Temukan semua cara menaiki 4 anak tangga dengan menekan naik 1 dan naik 2.', '"Pasti cuma ada dua cara!"'],
+  pohon: ['Pohon Klon', 'Setiap klon cara(n) memanggil dua klon anak, sehingga pemanggilannya bercabang seperti pohon. Banyak klon menghitung hal yang sama berulang-ulang. Tumbuhkan pohon cara(6), lalu hitung klon yang kembar.', 'Siap menghitung ulang cara(2)…'],
+  memo: ['Papan Memo', 'Memo adalah papan catatan hasil yang sudah dihitung. Sebelum menghitung, klon memeriksa papan memo. Bila hasilnya sudah ada, klon langsung memakainya. Jalankan cara_memo dan hitung berapa klon yang dihemat.', 'Menunggu klon yang lupa melihat memo!'],
+  dodi: ['Memo Dodi', 'Dodi menaruh memo di dalam fungsi, sehingga setiap klon membuat papan memo baru yang kosong. Bandingkan memo bersama dengan memo milik Dodi, lalu lihat apakah masih ada penghematan.', '"Taruh saja memo di dalam fungsi!"'],
+  kura: ['Kura-Kura Fraktal', 'Rekursi juga bisa menggambar. Kura-kura menggambar pohon fraktal: setiap cabang menumbuhkan dua cabang yang lebih kecil sampai kedalaman 0. Jadilah kura-kura: ketuk perintah maju dan belok sesuai kode.', 'Mengacak arah kura-kura!'],
+  bos: ['Tabel dari Bawah', 'Hasil yang sama bisa dihitung tanpa rekursi, dengan mengisi tabel dari anak tangga terkecil ke atas. Rakit fungsi cara_tabel tanpa rekursi, lalu isi tabelnya.', '"Tanpa klon, mana bisa?"'],
 };
 const msg39 = (t) => el('p', { class: 'reveal info' }, t);
 const DIGIT_SCREEN = ['def jumlah_digit(n):', '    if n < 10:', '        return n', '    return (n % 10', '            + jumlah_digit(n // 10))'];

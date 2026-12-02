@@ -104,16 +104,16 @@ const lab = (n, from = 1) => Array.from({ length: n }, (_, i) => String(from + i
 // ---------- Penjaga Riwayat: the hands-on missions ----------
 const PENIMPA = '🧨 Si Penimpa'; const BUG55 = '🐛 Si Bug Penyusup';
 const HEAD55 = {
-  commit: ['Kartu Commit', 'Susun isi c2 buatan Dodi, lalu lengkapi kartunya.', PENIMPA, 'Untuk apa mencatat induk? Timpa saja!'],
-  pesan: ['Pesan Commit', 'Urutkan pesan commit dari yang paling jelas sampai yang paling buruk.', PENIMPA, '"asdfgh" juga pesan, kan?'],
-  label: ['Tempel Label Cabang', 'Tempel tiga label pada commit yang tepat, lalu buat c4.', PENIMPA, 'Pindahkan semua label sekaligus!'],
-  gabung: ['Gabung Tanpa Bentrok', 'Cari leluhur bersama, gabungkan soal-tiga ke main, buat c5.', PENIMPA, 'Pilih saja yang lebih panjang.'],
-  konflik: ['Anatomi Konflik', 'Bandingkan tiga kolom, lalu baca penanda konfliknya.', PENIMPA, 'Konflik? Hapus saja salah satu!'],
-  selesai: ['Kalahkan Si Penimpa', 'Susun bagian akhir c6 yang menjaga maksud Dodi dan Rina.', PENIMPA, 'Pakai versi jawaban-rapi saja, cepat!'],
-  buru: ['Buru Si Bug Penyusup', 'Uji commit dengan jawaban 56, Jupiter, H2O. Temukan tempat bug masuk.', BUG55, 'Aku masuk lewat satu commit kecil.'],
-  revert: ['Revert atau Perbaiki Maju', 'Batalkan c3 dengan revert, lalu coba perbaikan maju.', BUG55, 'Hapus saja riwayatnya!'],
-  tim: ['Tim dan Cabang', 'Gabungkan tiga cabang fitur ke main. Selesaikan konflik yang muncul.', PENIMPA, 'Cabang terakhir menimpa semuanya!'],
-  bos: ['Pencarian Kilat', 'Temukan commit pertama yang rusak dari 16 commit dengan paling banyak 4 uji.', BUG55, '16 commit? Kau harus menguji semuanya!'],
+  commit: ['Kartu Commit', 'Klub membuat program kuis bersama. Git mencatat setiap perubahan sebagai commit: kartu berisi nama pembuat, pesan, perubahan, dan induk, yaitu commit sebelumnya. Susun isi c2 buatan Dodi, lalu lengkapi kartunya.', PENIMPA, 'Untuk apa mencatat induk? Timpa saja!'],
+  pesan: ['Pesan Commit', 'Pesan commit membantu tim memahami riwayat tanpa membuka kode. Pesan yang baik singkat dan menyebut apa yang berubah. Urutkan pesan commit dari yang paling jelas sampai yang paling buruk.', PENIMPA, '"asdfgh" juga pesan, kan?'],
+  label: ['Tempel Label Cabang', 'Cabang adalah label yang menunjuk commit terakhir sebuah jalur kerja, sehingga Dodi dan Rina bisa bekerja tanpa saling mengganggu. Tempel label main, soal-tiga, dan jawaban-rapi pada commit yang tepat, lalu buat c4.', PENIMPA, 'Pindahkan semua label sekaligus!'],
+  gabung: ['Gabung Tanpa Bentrok', 'Menggabungkan (merge) mempertemukan dua cabang. Git mencari leluhur bersama, yaitu commit terakhir yang dimiliki kedua cabang, lalu menyatukan perubahannya. Ketuk leluhur bersama, gabungkan soal-tiga ke main, lalu buat c5.', PENIMPA, 'Pilih saja yang lebih panjang.'],
+  konflik: ['Anatomi Konflik', 'Konflik terjadi kalau dua cabang mengubah baris yang sama dengan cara berbeda. Git menandainya dengan <<<<<<<, =======, dan >>>>>>>. Bandingkan kolom leluhur, main, dan cabang, lalu baca arti setiap penanda.', PENIMPA, 'Konflik? Hapus saja salah satu!'],
+  selesai: ['Kalahkan Si Penimpa', 'Menyelesaikan konflik bukan memilih salah satu versi, tetapi menyusun hasil yang menjaga maksud kedua orang. Susun bagian akhir c6 yang memuat perubahan Dodi dan Rina sekaligus.', PENIMPA, 'Pakai versi jawaban-rapi saja, cepat!'],
+  buru: ['Buru Si Bug Penyusup', 'Pak Guru menemukan bug: jawaban yang benar dinilai salah. Uji setiap commit dengan jawaban 56, Jupiter, dan H2O. Commit pertama yang gagal adalah tempat bug masuk.', BUG55, 'Aku masuk lewat satu commit kecil.'],
+  revert: ['Revert atau Perbaiki Maju', 'Revert membuat commit baru yang membatalkan perubahan sebuah commit lama tanpa menghapus riwayat. Perbaikan maju menulis commit baru yang memperbaiki bug. Batalkan c3 dengan revert, lalu bandingkan dengan perbaikan maju.', BUG55, 'Hapus saja riwayatnya!'],
+  tim: ['Tim dan Cabang', 'Tiga anggota tim menyelesaikan fitur di cabang masing-masing. Gabungkan ketiga cabang ke main satu per satu. Bila muncul konflik, susun hasil yang menjaga semua fitur.', PENIMPA, 'Cabang terakhir menimpa semuanya!'],
+  bos: ['Pencarian Kilat', 'Ada 16 commit, c1 sehat dan c16 rusak. Seperti pencarian biner, uji commit di tengah untuk membuang separuh kemungkinan (git bisect). Temukan commit pertama yang rusak dengan paling banyak 4 uji.', BUG55, '16 commit? Kau harus menguji semuanya!'],
 };
 const msg55 = (t) => el('p', { class: 'reveal info' }, t);
 const dua55 = (...k) => el('div', { class: 'pr55-dua' }, ...k);

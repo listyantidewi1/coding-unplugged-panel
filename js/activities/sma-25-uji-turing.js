@@ -180,16 +180,16 @@ export const VERDICTS = [
 ];
 
 const HEAD25 = {
-  jalan: ['Jalankan Sekar', 'Kamu Mesin di stan: cari aturan pertama yang cocok untuk setiap pesan.'],
-  bongkar: ['Rekaman Stan', 'Jalankan pesan e–g, lalu tempel cap 🤖 pada balasan yang membongkar mesin.'],
-  turing: ['Stan Uji Turing', 'Kirim tiga pertanyaan ke jendela A dan B, lalu tebak mana mesinnya.'],
-  tambal: ['Tambal Buku Aturan', 'Seret kartu aturan baru ke celah yang membuat Sekar menjawab benar.'],
-  hitung: ['Tabel Kata Berikutnya', 'Ketuk setiap kemunculan kata di pantun; tabelnya terisi sendiri.'],
-  dadu: ['Mesin Pantun Berdadu', 'Lempar dadu dan sambung kata menurut tabel.'],
-  pohon: ['Pohon Peluang', 'Telusuri jalur setiap kalimat; peluangnya dikalikan di setiap cabang.'],
-  lancar: ['Lancar tetapi Salah', 'Cap setiap kalimat buatan model: benar atau salah menurut korpus.'],
-  sidang: ['Sidang Tanggung Jawab', 'Seret kartu putusan ke kasus yang tepat.'],
-  bos: ['Labirin Kata', 'Mulai dari "ke", cari jalan yang kembali ke "ke": kalimat tanpa akhir.'],
+  jalan: ['Jalankan Sekar', 'Di stan "Manusia atau Mesin?", kamu memerankan Sekar, mesin yang hanya menjawab dari buku aturan. Untuk setiap pesan, cari aturan pertama dari atas yang kata kuncinya ada di pesan, lalu pakai jawabannya. Mesin tidak benar-benar mengerti isi pesan.'],
+  bongkar: ['Rekaman Stan', 'Pengunjung yang cerdik bisa membongkar mesin dengan pesan yang tidak terduga. Jalankan pesan e sampai g dengan buku aturan, lalu tempel cap 🤖 pada balasan yang membuat Sekar ketahuan sebagai mesin.'],
+  turing: ['Stan Uji Turing', 'Uji Turing: penanya bercakap dengan dua lawan bicara tanpa melihat mereka, lalu menebak mana yang mesin. Kirim tiga pertanyaan ke jendela A dan B, lalu tebak mana mesinnya.'],
+  tambal: ['Tambal Buku Aturan', 'Buku aturan Sekar punya celah, sehingga ada pesan yang dijawab aneh. Aturan dibaca dari atas, jadi letak aturan baru menentukan hasilnya. Seret kartu aturan baru ke celah yang membuat Sekar menjawab benar.'],
+  hitung: ['Tabel Kata Berikutnya', 'Model bahasa sederhana menebak kata berikutnya dari kata sebelumnya. Bahannya adalah korpus, yaitu kumpulan teks, di sini pantun. Ketuk setiap kemunculan kata di pantun, dan tabel kata berikutnya terisi sendiri.'],
+  dadu: ['Mesin Pantun Berdadu', 'Dengan tabel kata berikutnya, mesin bisa membuat pantun baru. Dadu menentukan kata berikutnya: kata yang lebih sering muncul di korpus mendapat lebih banyak mata dadu. Lempar dadu dan sambung kata menurut tabel sampai kalimat selesai.'],
+  pohon: ['Pohon Peluang', 'Peluang sebuah kalimat dibuat mesin adalah hasil kali peluang setiap pilihan katanya. Telusuri jalur setiap kalimat di pohon peluang, dan kalikan peluangnya di setiap cabang.'],
+  lancar: ['Lancar tetapi Salah', 'Kalimat buatan model bisa terdengar lancar karena setiap pasangan katanya pernah muncul, padahal isinya salah. Cap setiap kalimat buatan model: benar atau salah menurut korpus.'],
+  sidang: ['Sidang Tanggung Jawab', 'Bila jawaban KA salah dan merugikan, siapa yang bertanggung jawab? Baca setiap kasus, lalu seret kartu putusan ke kasus yang tepat.'],
+  bos: ['Labirin Kata', 'Model pantun bisa membuat kalimat tanpa akhir bila jalannya berputar kembali ke kata yang sama. Mulai dari kata "ke", pilih kata berikutnya sampai kamu kembali ke "ke". Jalan buntu (SELESAI) mengulang dari awal.'],
 };
 
 // --- game pieces ---

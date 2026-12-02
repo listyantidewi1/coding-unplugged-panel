@@ -55,16 +55,16 @@ export const WAKTU = [[50000, 214, 1.8], [100000, 874, 3.7], [200000, 3585, 8.0]
 // a level queue for the puskesmas, a bracket machine; Si Tangan Kosong keeps
 // taking from empty containers.
 const HEAD45 = {
-  urung: ['Tumpukan Urungkan', 'Jadilah kelas Catatan: taruh teks lama di riwayat, ambil puncaknya saat urungkan.', 'Aplikasi catatan OSIS butuh tombol urungkan!'],
-  kosong: ['Serangan Tangan Kosong', 'Baris 23 dihapus. Layani setiap urungkan, lalu pasang lagi penjaganya.', 'Aku tekan urungkan enam kali!'],
-  ulangi: ['Tombol Ulangi', 'Dua tumpukan: riwayat dan ulang. Jalankan urungkan, ulangi, dan ketik.', 'Bolak-balik urungkan dan ulangi!'],
-  loket: ['Loket Antrean', 'Seret nomor yang datang ke belakang antrean, ketuk yang depan saat layani.', 'Aku layani terus sampai habis!'],
-  kurung: ['Mesin Kurung', 'Kurung buka ditaruh, kurung tutup mengambil pasangannya.', 'Kurungnya kucampur aduk!'],
-  tabel: ['Tabel Kurung', 'Cap hasil kurung_seimbang, lalu uji versi Dodi.', 'Dodi lupa memeriksa kosong()!'],
-  raksasa: ['Antrean Raksasa', 'Layani dengan pop(0): setiap pasien sisanya harus bergeser.', 'Pasiennya ratusan ribu!'],
-  waktu: ['Geser atau Tidak', 'Bandingkan pop(0) dengan popleft() dari deque.', 'Antreanku makin panjang…'],
-  ganti: ['Ganti Mesin Diam-Diam', 'Ganti isi kelas Antrean dengan deque tanpa mengubah program loket.', 'Program loket jangan sampai rusak!'],
-  bos: ['Dua Tumpukan Jadi Antrean', 'Jadilah AntreanDuaTumpukan: masuk dan keluar.', 'Antrean dari dua tumpukan? Mustahil!'],
+  urung: ['Tumpukan Urungkan', 'Aplikasi catatan rapat OSIS butuh tombol urungkan. Kelas Catatan menyimpan teks lama di tumpukan riwayat setiap kali ada ketikan baru. Saat urungkan, teks diambil dari puncak tumpukan. Jadilah kelas Catatan dan jalankan setiap perintah.', 'Aplikasi catatan OSIS butuh tombol urungkan!'],
+  kosong: ['Serangan Tangan Kosong', 'Baris 23 adalah penjaga yang memeriksa apakah tumpukan riwayat kosong. Tanpa penjaga itu, menekan urungkan terlalu sering membuat program mengambil dari tumpukan kosong dan berhenti dengan galat. Layani setiap urungkan, lalu pasang lagi penjaganya.', 'Aku tekan urungkan enam kali!'],
+  ulangi: ['Tombol Ulangi', 'Tombol ulangi butuh tumpukan kedua. Saat urungkan, teks sekarang ditaruh di tumpukan ulang. Saat ulangi, teks diambil kembali dari sana. Ketikan baru mengosongkan tumpukan ulang. Jalankan urungkan, ulangi, dan ketik.', 'Bolak-balik urungkan dan ulangi!'],
+  loket: ['Loket Antrean', 'Loket pendaftaran puskesmas butuh antrean: nomor yang datang ditaruh di belakang, dan yang dilayani diambil dari depan. Seret nomor yang datang ke belakang antrean, dan ketuk nomor paling depan saat layani.', 'Aku layani terus sampai habis!'],
+  kurung: ['Mesin Kurung', 'Tumpukan juga bisa memeriksa tanda kurung pada rumus. Kurung buka ditaruh di tumpukan, dan kurung tutup harus cocok dengan kurung buka di puncak. Jalankan mesin kurung untuk setiap tanda.', 'Kurungnya kucampur aduk!'],
+  tabel: ['Tabel Kurung', 'Fungsi kurung_seimbang mengembalikan True bila semua kurung berpasangan dengan benar, dan False bila tidak. Cap hasil setiap rumus, lalu uji versi Dodi yang lupa memeriksa apakah tumpukan kosong.', 'Dodi lupa memeriksa kosong()!'],
+  raksasa: ['Antrean Raksasa', 'Antrean yang dibuat dengan list memakai pop(0) untuk melayani. Setelah pasien terdepan diambil, semua pasien lain harus bergeser satu tempat. Layani dengan pop(0) dan hitung geserannya bila pasiennya ratusan ribu.', 'Pasiennya ratusan ribu!'],
+  waktu: ['Geser atau Tidak', 'deque dari pustaka collections dibuat khusus untuk antrean. popleft() hanya memindahkan penanda depan, sehingga tidak ada yang bergeser. Bandingkan banyak geseran pop(0) dengan popleft().', 'Antreanku makin panjang…'],
+  ganti: ['Ganti Mesin Diam-Diam', 'Program loket memakai kelas Antrean lewat metodenya saja. Karena itu, isi kelas bisa diganti dengan deque tanpa mengubah program loket. Ganti isi kelas Antrean dengan deque.', 'Program loket jangan sampai rusak!'],
+  bos: ['Dua Tumpukan Jadi Antrean', 'Antrean juga bisa dibuat dari dua tumpukan, masuk dan keluar. Bila tumpukan keluar kosong, semua isi tumpukan masuk dituang ke sana sehingga urutannya terbalik. Jadilah AntreanDuaTumpukan untuk setiap perintah datang dan layani.', 'Antrean dari dua tumpukan? Mustahil!'],
 };
 const msg45 = (t) => el('p', { class: 'reveal info' }, t);
 const tq = (s) => pyRepr(s, true);

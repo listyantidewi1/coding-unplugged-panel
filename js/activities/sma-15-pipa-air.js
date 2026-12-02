@@ -238,12 +238,12 @@ function randomRect(rand) {
 const LEBAR = { label: 'Segitiga lebar', best: 2 * Math.hypot(1.5, 0.35), dusun: { K: ['Krajan', 0, 0], N: ['Ngasem', 3, 0], T: ['Tegal', 1.5, 0.35] }, cabang: { S: [1.5, 0.05] }, pipa: [['S', 'K'], ['S', 'N'], ['S', 'T']] };
 
 const HEAD15 = {
-  segitiga: ['Segitiga Tiga Dusun', 'Benang anggaran ketat. Seret titik cabang sampai jaringan muat.'],
-  persegi: ['Persegi Empat Dusun', 'Ada dua titik cabang. Seret keduanya sampai total pipa muat di benang anggaran.'],
-  saingan: ['Tim Saingan', 'Tim lain memasang jaringan yang hampir tepat. Tebak: lebih pendek, sama, atau lebih panjang?'],
-  sudut: ['Aturan 120°', 'Di jaringan terpendek, tiga pipa bertemu dengan sudut sama besar.'],
-  panjang: ['Persegi Panjang', 'Satu titik cabang di pusat justru lebih buruk dari pohon merentang minimum. Seret titik cabang untuk mencari jaringan yang lebih pendek.'],
-  boss: ['Segitiga Lebar', 'Dusun Tegal hampir segaris dengan dua dusun lain. Di mana titik cabang terbaik?'],
+  segitiga: ['Segitiga Tiga Dusun', 'Desa membangun pipa air bersih dengan biaya sekitar Rp80 juta per kilometer, jadi pipanya harus sependek mungkin. Benang anggaran menunjukkan panjang pipa yang sanggup dibayar. Menambah titik cabang di tengah bisa membuat jaringan lebih pendek. Seret titik cabang sampai total pipa muat di benang anggaran.'],
+  persegi: ['Persegi Empat Dusun', 'Untuk empat dusun di sudut persegi, jaringan terpendek memakai dua titik cabang. Seret keduanya sampai total pipa muat di benang anggaran.'],
+  saingan: ['Tim Saingan', 'Tim lain memasang jaringan yang hampir tepat. Bandingkan dengan jaringan terpendek, lalu tebak apakah jaringan mereka lebih pendek, sama, atau lebih panjang.'],
+  sudut: ['Aturan 120°', 'Di jaringan pipa terpendek, setiap titik cabang mempertemukan tiga pipa dengan sudut yang sama besar, yaitu 120°. Gunakan aturan ini untuk memeriksa dan memperbaiki jaringan.'],
+  panjang: ['Persegi Panjang', 'Untuk dusun di sudut persegi panjang, satu titik cabang di pusat justru lebih panjang daripada pohon merentang minimum, yaitu jaringan termurah tanpa titik cabang tambahan. Seret titik cabang untuk mencari jaringan yang lebih pendek.'],
+  boss: ['Segitiga Lebar', 'Dusun Tegal hampir segaris dengan dua dusun lain, sehingga sudut di Tegal lebih dari 120°. Tentukan di mana titik cabang terbaik, atau apakah titik cabang tidak dibutuhkan sama sekali.'],
 };
 
 export default {

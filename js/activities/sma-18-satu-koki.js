@@ -292,12 +292,12 @@ function distinctJobs(rand) {
 }
 
 const HEAD18 = {
-  peta: ['Peta Dapur', 'Pasangkan bagian warung dengan bagian komputer.'],
-  kompor: ['Dapur Satu Kompor', 'Pilih pesanan menurut aturan, tepuk setiap menit, isi pita waktu.'],
-  giliran: ['Bergiliran', 'Setiap pesanan paling lama satu giliran, lalu kembali ke belakang papan.'],
-  kejadian: ['Kartu Kejadian Dapur', 'Tebak arah perubahannya, lalu dapur memutar ulang.'],
-  soto: ['Kuah Soto', 'Kuah direbus sendiri. Jangan biarkan kompor menganggur.'],
-  boss: ['Nasi Goreng yang Terlupa', 'Es jeruk datang terus. Ketuk pesanan yang dimasak lebih dulu, lalu tekan Menit berikutnya. Selamatkan nasi goreng.'],
+  peta: ['Peta Dapur', 'Warung Bu Sri hanya punya satu koki, sama seperti prosesor yang harus melayani banyak program bergantian. Setiap bagian warung mirip satu bagian komputer, misalnya koki mirip prosesor. Pasangkan setiap bagian warung dengan bagian komputer yang cocok.'],
+  kompor: ['Dapur Satu Kompor', 'Lima pesanan masuk hampir bersamaan, dan Bu Sri hanya bisa memasak satu pesanan dalam satu waktu. Aturan giliran menentukan pesanan mana yang dimasak lebih dulu. Pilih pesanan menurut aturan yang tertulis, tepuk setiap menit, dan isi pita waktu. Di akhir, lihat rata-rata waktu tunggu pelanggan.'],
+  giliran: ['Bergiliran', 'Aturan bergiliran: setiap pesanan dimasak paling lama satu giliran, misalnya 2 menit. Bila belum selesai, pesanan kembali ke belakang papan antrean. Dengan cara ini tidak ada pelanggan yang menunggu terlalu lama sebelum pesanannya mulai dimasak.'],
+  kejadian: ['Kartu Kejadian Dapur', 'Keadaan dapur berubah, misalnya Bu Sri harus mencuci wajan setiap kali berganti pesanan. Tebak apakah waktu selesai semua pesanan naik, turun, atau tetap, lalu dapur memutar ulang untuk membuktikannya.'],
+  soto: ['Kuah Soto', 'Kuah soto direbus sendiri di panci tanpa perlu ditunggui, seperti program yang menunggu data dari diska. Selama kuah mendidih, kompor bisa dipakai untuk pesanan lain. Atur urutan pekerjaan supaya kompor tidak pernah menganggur.'],
+  boss: ['Nasi Goreng yang Terlupa', 'Dengan aturan yang tersingkat dulu, pesanan pendek seperti es jeruk selalu didahulukan. Bila es jeruk datang terus, nasi goreng bisa tidak pernah dimasak. Ketuk pesanan yang dimasak lebih dulu, lalu tekan Menit berikutnya. Selamatkan nasi goreng supaya pelanggannya tidak menunggu selamanya.'],
 };
 
 export default {

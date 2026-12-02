@@ -159,16 +159,16 @@ export const SPOTS = [
   ['suasana', '📸', 'Foto suasana bazar', 'Wajah pengunjung disamarkan.', 'Wajah anak-anak SD tampak jelas, tanpa izin orang tua.', 10],
 ];
 const HEAD29 = {
-  mitos: ['Mitos atau Fakta', 'Seret enam kartu pernyataan ke kotak Fakta atau Mitos.'],
-  lambang: ['Lambang Lisensi', 'Tempelkan setiap lambang Creative Commons pada artinya.'],
-  mesin: ['Mesin Lisensi', 'Nyalakan sakelar lambang untuk mencetak empat label lisensi yang dipesan.'],
-  sidang1: ['Sidang Kasus I', 'Seret kasus 1–5 ke kotak putusan, lalu jawab keberatan Inspektur.'],
-  sidang2: ['Sidang Kasus II', 'Seret kasus 6–10 ke kotak putusan, lalu jawab keberatan Inspektur.'],
-  label: ['Label Pameran', 'Temukan label yang lengkap, lalu rakit label foto dari potongan.'],
-  meja: ['Tiga Meja Hukum', 'Seret setiap perbuatan dan kasus ke meja undang-undangnya.'],
-  pesanan: ['Lisensi Pesanan', 'Dua pemesan datang. Nyalakan lambang yang sesuai keinginan mereka.'],
-  periksa: ['Daftar Periksa', 'Isi daftar periksa "Sebelum Memakai dan Mengunggah" dengan pertanyaan yang penting.'],
-  bos: ['Inspeksi Stan', 'Inspektur datang. Periksa delapan titik stan: lolos atau melanggar?'],
+  mitos: ['Mitos atau Fakta', 'Kelas 11-2 menyiapkan bazar dengan kaos, katalog, poster, dan video promosi. Mereka harus tahu karya orang lain mana yang boleh dipakai. Hak cipta melindungi karya sejak dibuat, tanpa didaftarkan. Seret enam kartu pernyataan ke kotak Fakta atau Mitos.'],
+  lambang: ['Lambang Lisensi', 'Lisensi Creative Commons memberi izin memakai karya dengan syarat tertentu, yang ditunjukkan lambangnya: BY, NC, ND, dan SA. Tempelkan setiap lambang pada artinya.'],
+  mesin: ['Mesin Lisensi', 'Pencipta memilih lisensi dengan menggabungkan lambang. Nyalakan sakelar lambang yang tepat untuk mencetak empat label lisensi sesuai pesanan pencipta.'],
+  sidang1: ['Sidang Kasus I', 'Inspektur bazar memeriksa cara kelas memakai karya orang lain. Untuk setiap kasus, lihat lisensinya dan cara pemakaiannya. Seret kasus 1–5 ke kotak putusan: boleh, boleh dengan syarat, atau tidak boleh. Lalu jawab keberatan Inspektur.'],
+  sidang2: ['Sidang Kasus II', 'Lanjutkan sidang dengan kasus 6–10, termasuk perangkat lunak bajakan dan data pembeli. Seret setiap kasus ke kotak putusan, lalu jawab keberatan Inspektur.'],
+  label: ['Label Pameran', 'Atribusi yang lengkap menyebut judul karya, nama pencipta, sumber, lisensi, dan perubahan yang dibuat. Temukan label pameran yang lengkap, lalu rakit label foto dari potongan-potongannya.'],
+  meja: ['Tiga Meja Hukum', 'Indonesia punya beberapa undang-undang untuk dunia digital: UU Hak Cipta, UU ITE, dan UU Pelindungan Data Pribadi. Seret setiap perbuatan dan kasus ke meja undang-undang yang mengaturnya.'],
+  pesanan: ['Lisensi Pesanan', 'Kini kelas menjadi pencipta. Dua pemesan ingin karyanya dibagikan dengan syarat tertentu. Baca keinginan mereka, lalu nyalakan lambang lisensi yang sesuai.'],
+  periksa: ['Daftar Periksa', 'Sebelum memakai atau mengunggah karya, ada pertanyaan yang penting dan ada yang tidak berhubungan dengan hukum. Isi daftar periksa "Sebelum Memakai dan Mengunggah" dengan pertanyaan yang penting saja.'],
+  bos: ['Inspeksi Stan', 'Inspektur datang ke stan kelas. Periksa delapan titik stan, dari musik video sampai sampul katalog, dan tentukan apakah setiap titik lolos atau melanggar.'],
 };
 const msg29 = (t) => el('p', { class: 'reveal info' }, t);
 const bin = (k, label, cls = '') => el('div', { class: `hc29-kotak ${cls}`, 'data-drop': k }, el('b', null, label), el('div', { class: 'hc29-kotak-isi' }));

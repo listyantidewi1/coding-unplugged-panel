@@ -204,16 +204,16 @@ export const QUOTA = [[3, 'sensor'], [6, 'pesan per jam'], [24, 'jam'], [50, 'by
 export const QUOTA_CHIPS = [3, 6, 24, 50, 30, 10, 60, 12];
 export const SAVERS = [['ubah', 'Kirim hanya bila nilai berubah cukup banyak, ditambah pesan rutin setiap 30 menit', true, 'Pesan jauh berkurang, dan pengawas tetap tahu sensor masih hidup.'], ['pengawas', 'Matikan pengawas supaya pesan rutin tidak perlu', false, 'Tanpa pengawas, sensor yang mati tidak ketahuan.'], ['jarang', 'Kirim setiap 6 jam saja', false, 'Air bisa habis dalam 6 jam tanpa ada yang tahu.']];
 const HEAD30 = {
-  perangkat: ['Kenali Perangkat', 'Seret setiap perangkat ke jenisnya, lalu langgankan dasbor kedua.'],
-  hari1: ['Hari Pertama: Pagi', 'K1–K3: isi kotak keluar pengendali sesuai aturan, lalu jalankan.'],
-  hari2: ['Hari Pertama: Siang', 'K4–K6: isi kotak keluar pengendali sesuai aturan, lalu jalankan.'],
-  hari3: ['Hari Pertama: Sore', 'K7–K10: jalankan, lalu tunjuk kejadian yang membuat daun layu.'],
-  bug: ['Buru Bug Sensor', 'Pasang batas validasi supaya nilai −127 tidak mematikan kipas.'],
-  hilang: ['Pesan yang Hilang', 'Nyalakan pesan rutin dan pengawas, lalu pasang pengaman tanpa jaringan.'],
-  batas: ['Uji Nilai Batas', 'Seret tujuh nilai uji ke hasil aturan suhu versi 2.'],
-  sungai: ['Rancang Pemantau Sungai', 'Rakit pemantau banjir Desa Sukamakmur dari kartu blok.'],
-  badai: ['Uji Badai', 'Seret setiap kartu badai ke hasil yang akan terjadi pada rakitanmu.'],
-  bos: ['Hemat Kuota', 'Hitung pesan dan byte sebulan, lalu pilih cara hemat yang tetap aman.'],
+  perangkat: ['Kenali Perangkat', 'Kebun hidroponik dijaga perangkat IoT: sensor membaca keadaan, pengendali menjalankan aturan, aktuator seperti pompa dan kipas bergerak, perantara pesan meneruskan data, dan dasbor menampilkannya. Seret setiap perangkat ke jenisnya, lalu langgankan dasbor kedua ke perantara pesan.'],
+  hari1: ['Hari Pertama: Pagi', 'Hari pertama kebun dimulai. Setiap kejadian (K1, K2, dan seterusnya) adalah pesan dari sensor. Pengendali membaca pesan, mencocokkannya dengan aturan, lalu mengirim perintah ke pompa atau kipas. Isi kotak keluar pengendali sesuai aturan untuk K1–K3, lalu jalankan.'],
+  hari2: ['Hari Pertama: Siang', 'Siang hari, suhu dan air berubah. Isi kotak keluar pengendali sesuai aturan untuk kejadian K4–K6, lalu jalankan dan perhatikan daun kebun.'],
+  hari3: ['Hari Pertama: Sore', 'Sore hari ada daun yang layu, padahal pengendali selalu mengikuti aturan. Jalankan kejadian K7–K10, lalu tunjuk kejadian yang membuat daun layu.'],
+  bug: ['Buru Bug Sensor', 'Sensor suhu yang kabelnya lepas mengirim nilai −127, dan aturan lama mematikan kipas karena mengira udaranya dingin. Validasi berarti menolak nilai yang tidak masuk akal. Pasang batas validasi supaya nilai −127 dianggap sensor rusak, bukan suhu sungguhan.'],
+  hilang: ['Pesan yang Hilang', 'Bila jaringan putus, pesan sensor tidak sampai dan pengendali tidak tahu ada masalah. Pesan rutin dan pengawas membuat diamnya sensor ketahuan. Nyalakan pesan rutin dan pengawas, lalu pasang pengaman yang tetap bekerja tanpa jaringan.'],
+  batas: ['Uji Nilai Batas', 'Nilai batas adalah nilai tepat di tepi aturan, misalnya 30 atau 28, tempat bug paling sering bersembunyi. Seret tujuh nilai uji ke hasil yang akan diberikan aturan suhu versi 2.'],
+  sungai: ['Rancang Pemantau Sungai', 'Sekarang rancang perangkat IoT sendiri: pemantau banjir sungai Desa Sukamakmur. Rakit dari kartu blok, mulai dari sensor, ambang peringatan, ambang sirene, sampai pengaman yang sudah kamu pelajari.'],
+  badai: ['Uji Badai', 'Uji rancangan pemantau sungai dengan keadaan buruk, seperti listrik padam atau sensor salah baca. Seret setiap kartu badai ke hasil yang akan terjadi pada rakitanmu.'],
+  bos: ['Hemat Kuota', 'Pemantau sungai mengirim pesan lewat kartu SIM yang kuotanya terbatas. Hitung banyak pesan dan byte dalam sebulan, lalu pilih cara hemat kuota yang tetap aman bagi warga.'],
 };
 const msg30 = (t) => el('p', { class: 'reveal info' }, t);
 function leafPot(start = 10) {

@@ -38,16 +38,16 @@ const loopTracer = (lines, o = {}) => pyTracer(lines, { counts: true, cls: 'rb-j
 // ---------- Permainan: Manusia Python ----------
 // The players are the interpreter; the Bug Bazar slips one bug into every mission.
 const HEAD36 = {
-  ramal: ['Ramal range', 'Ketuk bilangan yang dihasilkan range, lalu tutup list-nya.', 'range-nya disamarkan!'],
-  setel: ['Setel Mesin range', 'Atur a, b, dan langkah sampai hasilnya sama dengan target.', 'Targetnya diacak!'],
-  jalan: ['Jalankan Perulangan Bersarang', 'Tunjuk sel yang dibaca, lalu hitung jumlah berikutnya.', 'Penunjuk h dan s hilang!'],
-  hitung: ['Hitung Eksekusi', 'Berapa kali setiap baris dijalankan?', 'Penghitung baris rusak!'],
-  dodi: ['Bug Dodi', 'Ramal keluaran program Dodi, lalu pindahkan baris yang salah tempat.', 'jumlah = 0 dipindah diam-diam!'],
-  terlaris: ['Cari Hari Terlaris', 'Pindahkan mahkota ke calon terlaris di setiap putaran.', 'Mahkotanya tertukar!'],
-  stan: ['Total Setiap Stan', 'Susun baris program dari kartu, lalu cari stan terlaris.', 'Baris program berserakan!'],
-  henti: ['Putaran Tak Berujung', 'Jalankan program Sari, temukan baris yang lupa dijorokkan.', 'Satu jorokan dicuri!'],
-  batas: ['Lewat Batas', 'Tunjuk kotak yang dibaca di setiap pemeriksaan, lalu perbaiki syaratnya.', 'Ambang dinaikkan ke 500!'],
-  bos: ['Target Donasi dan Stan Naik Terus', 'Hitung donasi terkumpul, lalu cari stan yang penjualannya naik setiap hari.', 'Bug terakhir menunggu!'],
+  ramal: ['Ramal range', 'Bendahara OSIS merekap penjualan bazar dengan program Python, dan program itu memakai range untuk menghitung urutan. range(a, b) menghasilkan bilangan dari a sampai sebelum b. Ketuk bilangan yang dihasilkan range satu per satu, lalu tutup list-nya.', 'range-nya disamarkan!'],
+  setel: ['Setel Mesin range', 'range(a, b, langkah) menghasilkan bilangan dari a, naik sebesar langkah, sampai sebelum b. Atur a, b, dan langkah sampai hasilnya sama dengan target, lalu jalankan.', 'Targetnya diacak!'],
+  jalan: ['Jalankan Perulangan Bersarang', 'Program rekap memakai perulangan bersarang: perulangan luar menelusuri hari, dan perulangan dalam menelusuri stan. Tunjuk sel tabel penjualan yang dibaca di setiap langkah, lalu hitung jumlah berikutnya.', 'Penunjuk h dan s hilang!'],
+  hitung: ['Hitung Eksekusi', 'Pada perulangan bersarang, baris di dalam perulangan dalam dijalankan jauh lebih sering daripada baris di luar. Hitung berapa kali setiap baris program dijalankan.', 'Penghitung baris rusak!'],
+  dodi: ['Bug Dodi', 'Program Dodi memberi total yang salah karena satu baris diletakkan di tempat yang keliru. Ramal keluaran program Dodi, lalu pindahkan baris yang salah tempat.', 'jumlah = 0 dipindah diam-diam!'],
+  terlaris: ['Cari Hari Terlaris', 'Untuk mencari hari terlaris, program menyimpan calon terlaris dan menggantinya bila menemukan total yang lebih besar. Pindahkan mahkota ke calon terlaris di setiap putaran.', 'Mahkotanya tertukar!'],
+  stan: ['Total Setiap Stan', 'Sekarang hitung total setiap stan selama tiga hari. Urutan perulangannya terbalik: stan di luar, hari di dalam. Susun baris program dari kartu, lalu cari stan terlaris.', 'Baris program berserakan!'],
+  henti: ['Putaran Tak Berujung', 'Perulangan while berjalan selama syaratnya benar. Bila baris yang mengubah syarat lupa dijorokkan ke dalam perulangan, program tidak pernah berhenti. Jalankan program Sari dan temukan baris yang lupa dijorokkan.', 'Satu jorokan dicuri!'],
+  batas: ['Lewat Batas', 'Syarat while yang kurang lengkap bisa membuat program membaca kotak di luar list dan berhenti dengan galat. Tunjuk kotak yang dibaca di setiap pemeriksaan, lalu perbaiki syaratnya.', 'Ambang dinaikkan ke 500!'],
+  bos: ['Target Donasi dan Stan Naik Terus', 'Sebagian hasil bazar disumbangkan. Program menghitung donasi sampai target tercapai, lalu mencari stan yang penjualannya naik setiap hari. Hitung donasi terkumpul, lalu temukan stan itu.', 'Bug terakhir menunggu!'],
 };
 const msg36 = (t) => el('p', { class: 'reveal info' }, t);
 const pyList = (lines) => runPy([`x = ${lines}`]).vars.x;

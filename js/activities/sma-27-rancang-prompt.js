@@ -105,16 +105,16 @@ const CRIT = { AK: 'Akurasi', SU: 'Sumber', BI: 'Bias', RE: 'Relevansi' };
 const COMP_N = Object.fromEntries(COMPONENTS.map(([c, n]) => [c, n]));
 const COMP_Q = Object.fromEntries(COMPONENTS.map(([c, , q]) => [c, q]));
 const HEAD27 = {
-  bedah: ['Bedah Prompt', 'Cap setiap kalimat Prompt B dengan komponennya, lalu temukan yang hilang dari Prompt A.'],
-  buru: ['Buru Masalah Jawaban A', 'Cap kedelapan kalimat. Untuk cap AK, tunjukkan Kartu Fakta buktinya.'],
-  rapor: ['Rapor Rubrik', 'Hitung skor rubrik Jawaban A, lalu putuskan: cetak atau kembalikan ke redaksi.'],
-  cetak: ['Siap Cetak?', 'Periksa Jawaban B dengan Kartu Fakta, putuskan, lalu perbaiki sebelum dicetak.'],
-  rakit: ['Rakit Prompt', 'Isi enam slot dengan kartu sampai jawaban mesin mendapat skor 8.'],
-  lacak: ['Lacak Kartu Pengecoh', 'Seret setiap kartu pengecoh ke kalimat bermasalah yang ditimbulkannya.'],
-  ulang: ['Perbaiki Berulang', 'Temukan dua masalah Jawaban C, lalu rakit prompt lanjutan.'],
-  periksa: ['Periksa Jawaban D', 'Pasang Kartu Fakta pada setiap angka, lalu isi lembar persetujuan.'],
-  data: ['Boleh atau Jangan', 'Pilah delapan kartu data: boleh dimasukkan ke chatbot KA, atau jangan.'],
-  bos: ['Duel Jadilah KA', 'Lacak setiap tebakan KA ke komponen yang lupa ditulis, lalu temukan yang paling sering terlupa.'],
+  bedah: ['Bedah Prompt', 'OSIS meminta bantuan KA untuk kampanye hemat air. Prompt yang kuat punya enam komponen: peran (PR), konteks (KO), tugas (TU), format (FO), batasan (BA), dan contoh (CO). Cap setiap kalimat Prompt B dengan komponennya, lalu temukan komponen yang hilang dari Prompt A.'],
+  buru: ['Buru Masalah Jawaban A', 'Jawaban KA dari prompt yang lemah sering bermasalah: tidak akurat (AK), menyebut sumber karangan (SU), bias (BI), atau tidak relevan (RE). Kartu Fakta berisi data sekolah yang benar. Cap kedelapan kalimat Jawaban A, dan untuk cap AK tunjukkan Kartu Fakta buktinya.'],
+  rapor: ['Rapor Rubrik', 'Rubrik mengubah cap masalah menjadi skor. Setiap kriteria mendapat 2 bila tidak ada masalah, 1 bila ada satu masalah, dan 0 bila dua atau lebih. Hitung skor Jawaban A, lalu putuskan apakah layak dicetak atau dikembalikan ke redaksi.'],
+  cetak: ['Siap Cetak?', 'Jawaban B datang dari prompt yang lebih baik, tetapi tetap harus diperiksa sebelum dicetak. Cocokkan setiap kalimat dengan Kartu Fakta, putuskan, lalu perbaiki kalimat yang bermasalah.'],
+  rakit: ['Rakit Prompt', 'Sekarang rakit prompt sendiri. Isi enam slot komponen dengan kartu yang tepat, dan buang kartu yang tidak boleh masuk, seperti data pribadi murid. Berhasil bila jawaban mesin mendapat skor rubrik 8.'],
+  lacak: ['Lacak Kartu Pengecoh', 'Kartu pengecoh yang salah dimasukkan ke prompt membuat jawaban KA bermasalah, misalnya angka tandon yang keliru. Seret setiap kartu pengecoh ke kalimat bermasalah yang ditimbulkannya.'],
+  ulang: ['Perbaiki Berulang', 'Jawaban pertama jarang langsung sempurna, jadi prompt diperbaiki berulang. Temukan dua masalah di Jawaban C, lalu rakit prompt lanjutan yang meminta perbaikannya.'],
+  periksa: ['Periksa Jawaban D', 'Sebelum naskah dibacakan di upacara, setiap angka harus punya bukti. Pasang Kartu Fakta pada setiap angka di Jawaban D, lalu isi lembar persetujuan.'],
+  data: ['Boleh atau Jangan', 'Apa pun yang dimasukkan ke chatbot KA bisa tersimpan di server penyedianya. Data pribadi, seperti foto kartu pelajar atau nomor ponsel, tidak boleh dimasukkan. Pilah delapan kartu data: boleh dimasukkan atau jangan.'],
+  bos: ['Duel Jadilah KA', 'Duel Jadilah KA: satu tim menulis prompt, tim lain berperan sebagai KA yang harus menebak bagian yang tidak ditulis. Lacak setiap tebakan KA ke komponen prompt yang lupa ditulis, lalu temukan komponen yang paling sering terlupa.'],
 };
 
 const ck = (c) => (c === '✓' ? 'ok' : c);

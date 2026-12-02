@@ -614,15 +614,15 @@ function subnetBoss(wrap, ctx, { done }) {
 }
 
 const HEAD19 = {
-  medan: ['Kenali Medan', 'Tempelkan kartu tugas ke perangkat di denah.'],
-  model: ['Kenali Medan', 'Sortir jaringan menurut luasnya, lalu tebak akibat gangguan.'],
-  alamat: ['Jatah Alamat', 'Alamat mana yang boleh dipakai komputer baru di lab?'],
-  dhcp: ['Jatah Alamat', 'Mesin DHCP membagikan alamat sampai habis.'],
-  razia: ['Razia Kartu', 'Temukan isian yang salah, lalu pasang perbaikannya.'],
-  pohon: ['Pohon Diagnosis', 'Buka kartu uji seperlunya; berhenti di langkah pertama yang gagal.'],
-  acak: ['Pohon Diagnosis', 'Laporan gangguan acak. Kartu sesedikit mungkin.'],
-  wifi: ['Benteng Wi-Fi', 'Tutup celah titik akses sampai nilai keamanan penuh.'],
-  boss: ['Lab dan Kantor', 'Bagi jaringan sekolah menjadi dua dengan mask 255.255.255.128.'],
+  medan: ['Kenali Medan', 'Besok pagi ada ujian berbasis komputer, padahal jaringan lab bermasalah. Sebelum memperbaiki, kenali dulu perangkatnya: modem, router, switch, titik akses, kabel, dan server ujian. Tempelkan setiap kartu tugas ke perangkat yang tepat di denah.'],
+  model: ['Kenali Medan', 'Jaringan dibedakan menurut luasnya: PAN untuk perangkat satu orang, LAN untuk satu gedung, MAN untuk satu kota, dan WAN untuk antarwilayah. Sortir setiap contoh jaringan menurut luasnya, lalu tebak akibat bila terjadi gangguan.'],
+  alamat: ['Jatah Alamat', 'Setiap komputer di jaringan butuh alamat IP yang unik. Pada jaringan 192.168.10.0 dengan subnet mask 255.255.255.0, alamat yang boleh dipakai adalah .1 sampai .254. Alamat .0 adalah alamat jaringan, .255 alamat siaran, dan .1 sudah dipakai router. Pilih alamat yang boleh dipakai komputer baru di lab.'],
+  dhcp: ['Jatah Alamat', 'Mengisi alamat IP satu per satu merepotkan, jadi router punya mesin DHCP yang membagikan alamat secara otomatis dari sebuah rentang. Bila alamatnya habis, perangkat baru tidak bisa tersambung. Tebak berapa perangkat yang bisa mendapat alamat otomatis, lalu tekan Pasang.'],
+  razia: ['Razia Kartu', 'Setiap komputer punya kartu konfigurasi: alamat IP, subnet mask, gateway, dan DNS. Satu isian yang salah saja membuat komputer tidak bisa terhubung. Periksa setiap kartu, temukan isian yang salah, lalu pasang perbaikannya.'],
+  pohon: ['Pohon Diagnosis', 'Laporan gangguan masuk. Pohon diagnosis memeriksa jaringan langkah demi langkah dari perangkat terdekat sampai internet. Buka kartu uji seperlunya dan berhentilah di langkah pertama yang gagal, karena di situlah masalahnya.'],
+  acak: ['Pohon Diagnosis', 'Laporan gangguan datang acak. Pakai pohon diagnosis yang sama: periksa langkah demi langkah dan berhenti di langkah pertama yang gagal. Temukan penyebabnya dengan membuka kartu sesedikit mungkin.'],
+  wifi: ['Benteng Wi-Fi', 'Wi-Fi sekolah dipakai banyak murid, jadi harus aman dari penyusup. Setiap pengaturan titik akses bisa menjadi celah, misalnya pengamanan lama atau kata sandi yang mudah ditebak. Pilih pengaturan yang aman untuk setiap baris sampai nilai keamanan penuh.'],
+  boss: ['Lab dan Kantor', 'Lab dan kantor sekolah harus dipisah menjadi dua jaringan supaya ujian tidak terganggu. Subnet mask 255.255.255.128 membagi 256 alamat menjadi dua bagian yang sama besar. Ketuk tempat garis pemisahnya pada rak alamat, lalu tentukan alamat setiap bagian.'],
 };
 
 export default {

@@ -315,12 +315,12 @@ function proofRound(wrap, ctx, { done }) {
 }
 
 const HEAD11 = {
-  timbang: ['Meja Timbang', 'Periksa setiap usulan pembagian karung secepatnya. Jam mencatat waktumu.'],
-  cari: ['Lomba Cari', 'Pindahkan karung sampai kedua truk sama berat. Penghitung mencatat percobaanmu.'],
-  robot: ['Robot Penyeimbang', 'Tebak truk tujuan setiap karung sebelum robot bergerak.'],
-  semesta: ['Kalkulator Alam Semesta', 'Mencoba semua pembagian: berapa lama untuk gudang yang besar?'],
-  sudoku: ['Periksa Sudoku', 'Memeriksa jawaban sudoku itu cepat. Temukan kelompok yang salah.'],
-  boss: ['Buktikan Tidak Ada', 'Ketua yakin karung ini tidak bisa dibagi adil. Ketuk karung untuk memindahkannya antartruk dan cari pembagian paling dekat, lalu tekan Nyatakan.'],
+  timbang: ['Meja Timbang', 'Sepuluh karung kopi harus dibagi ke dua truk dengan muatan sama berat, karena kedua sopir dibayar sama. Memeriksa usulan pembagian itu cepat: cukup jumlahkan berat setiap truk. Periksa setiap usulan, lalu tekan Adil atau Tidak adil. Jam mencatat waktumu.'],
+  cari: ['Lomba Cari', 'Sekarang cari pembagianmu sendiri. Menemukan pembagian yang adil jauh lebih lama daripada memeriksanya. Pindahkan karung sampai kedua truk sama berat. Penghitung mencatat berapa pembagian yang sudah kamu coba.'],
+  robot: ['Robot Penyeimbang', 'Robot penyeimbang memakai cara rakus: ambil karung terberat yang tersisa, lalu taruh di truk yang sedang lebih ringan. Tebak truk tujuan setiap karung sebelum robot bergerak, lalu lihat apakah hasilnya benar-benar adil.'],
+  semesta: ['Kalkulator Alam Semesta', 'Mencoba semua pembagian pasti menemukan jawaban, tetapi setiap karung baru menggandakan banyak pembagian. Komputer memeriksa 10⁸ pembagian per detik. Perkirakan berapa lama untuk gudang yang lebih besar.'],
+  sudoku: ['Periksa Sudoku', 'Masalah yang mudah diperiksa tetapi sulit dicari ada di mana-mana, termasuk sudoku. Jawaban sudoku 4 × 4 benar bila setiap baris, kolom, dan kotak berisi 1, 2, 3, dan 4 tepat satu kali. Periksa jawaban ini dan ketuk kelompok yang salah.'],
+  boss: ['Buktikan Tidak Ada', 'Ketua kelompok tani yakin karung ini tidak bisa dibagi adil. Membuktikan bahwa pembagian adil tidak ada jauh lebih sulit daripada memeriksa sebuah usulan. Pindahkan karung antartruk, cari pembagian dengan selisih paling kecil, lalu tekan Nyatakan.'],
 };
 
 export default {

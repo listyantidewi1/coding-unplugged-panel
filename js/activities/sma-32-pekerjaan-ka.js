@@ -51,16 +51,16 @@ export const ARGS = [
   ['a4', 'Pro', '"Kasir tidak hilang: Pak Joko tetap membantu pelanggan lansia (K4). Tim Kontra lupa bahwa tugas berubah, bukan hilang. Mereka memang selalu pesimis."', ['jelas', 'contoh', 'tanggap', 'pribadi']],
 ];
 const HEAD32 = {
-  gel1: ['Tebak Gelombang KA I', 'Ketuk P, E, atau T pada setiap tugas kasir, penerjemah, dan perawat, lalu lepaskan gelombang.'],
-  gel2: ['Tebak Gelombang KA II', 'Ketuk P, E, atau T pada setiap tugas petani, desainer, dan montir, lalu lepaskan gelombang.'],
-  joko: ['Kartu Kerja Baru Pak Joko', 'Seret setiap tugas: diambil mesin, tetap, atau tugas baru.'],
-  papan: ['Papan Bursa Kerja', 'Seret persentase perubahan yang tepat ke setiap pekerjaan.'],
-  neraca: ['Neraca Pekerjaan', 'Seret setiap perubahan ke piring Hilang atau Baru, lalu baca neracanya.'],
-  profesi: ['Bursa Profesi KA', 'Seret setiap profesi ke tugasnya.'],
-  prinsip: ['Sidang Atur Shift', 'Seret prinsip yang dilanggar ke setiap masukan pegawai.'],
-  janji: ['Piagam Pengembang', 'Seret janji yang menjawab setiap masukan pegawai.'],
-  pers: ['Konferensi Pers', 'Wartawan bertanya tentang tugas guru: seret setiap tugas ke peluangnya.'],
-  bos: ['Debat Besar', 'Jadilah juri: ketuk kriteria yang dipenuhi setiap argumen, lalu ketok palu.'],
+  gel1: ['Tebak Gelombang KA I', 'Sebuah pekerjaan terdiri atas banyak tugas, dan KA hanya mengubah sebagian. Tugas yang berpola mudah dikerjakan mesin, sedangkan tugas yang perlu empati atau keterampilan tangan sulit. Tandai setiap tugas kasir, penerjemah, dan perawat dengan P (berpola), E (perlu empati), atau T (perlu tangan), lalu lepaskan gelombang KA untuk melihat tugas mana yang tersapu.'],
+  gel2: ['Tebak Gelombang KA II', 'Lanjutkan dengan pekerjaan lain. Tandai setiap tugas petani, desainer, dan montir dengan P (berpola), E (perlu empati), atau T (perlu tangan), lalu lepaskan gelombang KA.'],
+  joko: ['Kartu Kerja Baru Pak Joko', 'Toko tempat Pak Joko bekerja memasang mesin bayar mandiri dan KA pencatat stok. Pekerjaannya berubah: ada tugas yang diambil mesin, ada yang tetap, dan ada tugas baru. Seret setiap tugas ke kotak yang tepat.'],
+  papan: ['Papan Bursa Kerja', 'Papan bursa kerja menunjukkan banyak lowongan setiap pekerjaan pada 2024 dan 2026. Hitung persentase perubahannya, lalu seret angka yang tepat ke setiap pekerjaan.'],
+  neraca: ['Neraca Pekerjaan', 'KA menghapus sebagian pekerjaan tetapi juga menciptakan pekerjaan baru. Seret setiap perubahan ke piring Hilang atau Baru, lalu baca neracanya: lebih banyak yang hilang atau yang baru?'],
+  profesi: ['Bursa Profesi KA', 'KA juga membuka profesi baru, seperti ilmuwan data atau perancang interaksi KA. Seret setiap profesi ke tugasnya.'],
+  prinsip: ['Sidang Atur Shift', 'Toko memakai aplikasi KA untuk mengatur jadwal shift, dan pegawai mengirim keluhan. KA yang berpusat pada manusia harus memenuhi prinsip seperti transparansi dan kesejahteraan pengguna. Seret prinsip yang dilanggar ke setiap keluhan pegawai.'],
+  janji: ['Piagam Pengembang', 'Pengembang aplikasi shift menyusun piagam berisi janji kepada pengguna. Seret janji yang menjawab setiap keluhan pegawai.'],
+  pers: ['Konferensi Pers', 'Wartawan bertanya apakah KA akan menggantikan guru. Pecah pekerjaan guru menjadi tugas-tugas, lalu seret setiap tugas ke peluang dibantu KA: tinggi, sedang, atau rendah.'],
+  bos: ['Debat Besar', 'Debat besar: apakah KA lebih banyak menciptakan atau menghapus pekerjaan? Argumen yang kuat memakai data, contoh nyata, dan memikirkan pihak lain. Jadilah juri: ketuk kriteria yang dipenuhi setiap argumen, lalu ketok palu.'],
 };
 const msg32 = (t) => el('p', { class: 'reveal info' }, t);
 const MARK_NAME = { P: 'berpola', E: 'perlu empati', T: 'perlu tangan' };
@@ -68,7 +68,7 @@ const MARK_NAME = { P: 'berpola', E: 'perlu empati', T: 'perlu tangan' };
 // Misi 1: mark P, E, T on twelve task cards, then release the AI wave.
 function waveRound(area, ctx, { jobs, done }) {
   const tasks = TASKS.filter((t) => jobs.includes(t[0][0])); const marks = Object.fromEntries(tasks.map((t) => [t[0], [0, 0, 0]])); let over = false;
-  const msg = msg32('P berpola · E perlu empati · T perlu keterampilan tangan. Tinggi bila hanya P, Rendah bila ada E atau T, Sedang bila tidak ada tanda.');
+  const msg = msg32('P berarti berpola, E perlu empati, dan T perlu keterampilan tangan. Peluang dikerjakan KA tinggi bila hanya ada tanda P, rendah bila ada E atau T, dan sedang bila tidak ada tanda.');
   const cards = {};
   const card = (t) => (cards[t[0]] = el('div', { class: 'kj32-tugas' }, el('div', { class: 'kj32-tugas-teks' }, el('b', null, t[0]), el('span', null, t[1])), el('div', { class: 'kj32-tanda' }, ['P', 'E', 'T'].map((L, i) => onTap(el('button', { class: 'kj32-cek', type: 'button', 'data-t': `${t[0]}${L}`, title: MARK_NAME[L] }, L), (e) => {
     if (over) return; const m = marks[t[0]]; m[i] = m[i] ? 0 : 1; e.currentTarget.classList.toggle('on', !!m[i]); ctx.sound.tap();

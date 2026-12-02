@@ -10,7 +10,7 @@ export function misiHead(no, judul, tujuan, ikon = '🎯') {
   return el('div', { class: 'misi-kepala' },
     el('span', { class: 'misi-no' }, `${ikon} Misi ${no}`),
     el('b', { class: 'misi-judul' }, judul),
-    tujuan ? el('span', { class: 'misi-tujuan' }, tujuan) : null);
+    tujuan ? onTap(el('span', { class: 'misi-tujuan', title: 'Ketuk untuk membaca seluruh tujuan' }, tujuan), (e) => e.currentTarget.classList.toggle('buka')) : null);
 }
 
 // A vertical gauge (fuel tank, budget). set(left) redraws; unit is shown after the number.

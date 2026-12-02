@@ -432,12 +432,12 @@ function randomCommands(rand) {
 }
 
 const HEAD16 = {
-  objek: ['Kartu Objek', 'Buat objek dari kelasnya dan isi kartu objek seperti komputer.'],
-  perintah: ['Jalankan Perintah', 'Ikuti penunjuk baris dan perbarui kartu objek.'],
-  dua: ['Satu Perintah, Dua Perilaku', 'Perintah yang sama untuk objek berbeda. Kelas mana yang bekerja?'],
-  penguji: ['Tim Penguji', 'Susun kartu perintah sampai muncul tiga keadaan mustahil.'],
-  warisan: ['Bug Warisan', 'Jadilah penunjuk baris, lalu perbaiki baris yang salah.'],
-  boss: ['Ojek Hantu', 'Ojek kosong mengantar penumpang. Pasang pengaman di tempat yang tepat.'],
+  objek: ['Kartu Objek', 'Aplikasi Dinas Perhubungan mencatat ratusan angkot dan ojek. Kelas adalah cetakan, misalnya Angkot, dan setiap kendaraan adalah objek yang dibuat dari cetakan itu dengan datanya sendiri. Kartu objek mencatat isi setiap objek, seperti nomor, kapasitas, dan penumpang. Ketuk kartu kelas untuk membuat objek, lalu isi kartu objeknya seperti yang dilakukan komputer.'],
+  perintah: ['Jalankan Perintah', 'Perintah seperti a.naik(5) menjalankan metode naik milik objek a. Penunjuk baris menunjukkan baris kode yang sedang dijalankan. Ikuti penunjuk baris satu per satu dan perbarui kartu objek setiap kali isinya berubah.'],
+  dua: ['Satu Perintah, Dua Perilaku', 'Angkot dan Ojek sama-sama mewarisi kelas Kendaraan, tetapi Angkot menulis ulang metode naik dengan caranya sendiri. Perintah yang sama, misalnya k.naik(1), bisa berperilaku berbeda untuk objek yang berbeda. Untuk setiap objek, tentukan metode naik dari kelas mana yang dijalankan.'],
+  penguji: ['Tim Penguji', 'Tim penguji mencoba merusak program sebelum dipakai. Keadaan mustahil adalah isi objek yang tidak mungkin terjadi di dunia nyata, misalnya penumpang negatif atau melebihi kapasitas. Susun kartu perintah sampai muncul tiga keadaan mustahil.'],
+  warisan: ['Bug Warisan', 'Ada bug di kelas turunan, sehingga pendapatan angkot dihitung salah. Jadilah penunjuk baris: jalankan perintah baris demi baris dan lihat isi kartu objek. Temukan baris yang salah, lalu pilih perbaikannya.'],
+  boss: ['Ojek Hantu', 'Ada laporan aneh: ojek yang tidak membawa penumpang tetap tercatat mengantar penumpang. Telusuri metode antar untuk menemukan penyebabnya, lalu pasang pengaman, yaitu pemeriksaan sebelum perubahan, di tempat yang tepat.'],
 };
 
 const NEW = (o, cls, x) => ({ o, m: 'new', cls, x });

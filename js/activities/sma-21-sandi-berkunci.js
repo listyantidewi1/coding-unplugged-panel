@@ -402,16 +402,16 @@ function repeats(text) {
 const uniqTop = (c) => c.filter((v) => v === Math.max(...c)).length === 1;
 
 const HEAD21 = {
-  tabel: ['Tabel dan Pita Geser', 'Geser pita ke huruf kunci, lalu sandikan pesan untuk Pos 1.'],
-  baca: ['Petunjuk Kak Laras', 'Baca sandi dengan pita geser, mundur dari huruf kunci.'],
-  jejak: ['Pencari Jejak', 'Temukan deret yang berulang, lalu tebak panjang kuncinya.'],
-  kolom: ['Penghitung Kolom', 'Geser diagram setiap kolom sampai pesannya terbaca.'],
-  peta: ['Ikuti Petunjuk Pos Lima', 'Jalankan isi pesan di peta perkemahan.'],
-  sekali: ['Kunci Sekali Pakai', 'Baca sandi KQJDF, lalu lihat penyadap mencoba.'],
-  ulang: ['Kunci Dipakai Lagi', 'Satu lembar kunci untuk dua pesan: apa akibatnya?'],
-  regu: ['Duel Pemecah Sandi', 'Pesan sadapan dari regu lain. Panjang kunci pun belum tahu.'],
-  jebakan: ['Pesan Pendek', 'Huruf tersering belum tentu A. Tetap pecahkan!'],
-  boss: ['Sandi Dua Lapis', 'REGU lalu PELUIT: seberapa panjang kunci gabungannya?'],
+  tabel: ['Tabel dan Pita Geser', 'Petunjuk jelajah malam tahun lalu mudah dipecahkan karena semua huruf digeser sama jauh. Sandi berkunci memakai kata kunci, misalnya TUNAS, yang ditulis berulang di bawah pesan. Setiap huruf pesan digeser sejauh huruf kunci di bawahnya. Geser pita ke huruf kunci, lalu sandikan pesan untuk Pos 1.'],
+  baca: ['Petunjuk Kak Laras', 'Kak Laras, penjaga pos, mengirim petunjuk bersandi dengan kunci TUNAS. Untuk membaca sandi, lakukan kebalikannya: geser pita ke huruf kunci, cari huruf sandi di pita, lalu baca huruf aslinya di atasnya.'],
+  jejak: ['Pencari Jejak', 'Tim Rudi menyadap sandi tanpa tahu kuncinya. Bila deret huruf yang sama muncul dua kali di sandi, jaraknya biasanya kelipatan panjang kunci. Temukan deret yang berulang, catat jaraknya, lalu tebak panjang kuncinya.'],
+  kolom: ['Penghitung Kolom', 'Setelah panjang kunci diketahui, setiap kolom sandi digeser dengan satu huruf kunci yang sama, seperti sandi geser biasa. Huruf yang paling sering muncul di bahasa Indonesia adalah A. Geser diagram setiap kolom sampai batang tertingginya jatuh di A dan pesannya terbaca.'],
+  peta: ['Ikuti Petunjuk Pos Lima', 'Sandi Pos Lima sudah terbuka. Sekarang jalankan isi pesannya di peta perkemahan: ikuti arah dan tempat yang disebut di pesan sampai menemukan barang yang dicari.'],
+  sekali: ['Kunci Sekali Pakai', 'Kunci sekali pakai sama panjang dengan pesannya, dibuat acak dengan dadu, dan hanya dipakai satu kali. Sandi seperti ini tidak bisa dipecahkan, karena setiap pesan sepanjang itu sama mungkinnya. Baca sandi KQJDF dengan kuncinya, lalu lihat penyadap mencoba memecahkannya.'],
+  ulang: ['Kunci Dipakai Lagi', 'Regu Merpati malas membuat kunci baru dan memakai lembar kunci sekali pakai yang sama untuk dua pesan. Begitu satu pesan tertebak, kuncinya terbongkar dan pesan lain ikut terbaca. Ketuk tebakan Tim Rudi untuk pesan Senin, lalu lihat akibatnya.'],
+  regu: ['Duel Pemecah Sandi', 'Duel pemecah sandi: kalian menyadap pesan regu lain dan belum tahu panjang kuncinya. Pakai jejak deret berulang untuk memilih panjang kunci, lalu geser setiap kolom sampai batang tertingginya jatuh di A.'],
+  jebakan: ['Pesan Pendek', 'Pada pesan pendek, huruf yang paling sering muncul belum tentu A, karena hurufnya terlalu sedikit untuk mengikuti pola bahasa. Coba beberapa geseran untuk setiap kolom dan periksa apakah pesannya masuk akal.'],
+  boss: ['Sandi Dua Lapis', 'Pesan disandikan dua kali: dengan kunci REGU (4 huruf), lalu dengan kunci PELUIT (6 huruf). Hasilnya sama dengan memakai satu kunci gabungan. Cari setelah berapa huruf pola kedua kunci berulang bersama, yaitu panjang kunci gabungannya.'],
 };
 
 export default {

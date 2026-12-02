@@ -249,11 +249,11 @@ function rootRound(wrap, ctx, { N, done }) {
 }
 
 const HEAD07 = {
-  kartu: ['Kartu Pangkat', 'Mesin mulai dengan kartu 3¹. Capai pangkat sasaran dengan kartu baru sesedikit mungkin.'],
-  jam: ['Jam Sisa', 'Angka pangkatnya terlalu besar. Simpan hanya sisa baginya: putar jarum untuk setiap kartu baru.'],
-  buka: ['Gembok Angka', 'Rahasia dikunci dengan pangkat 27 (sisa bagi 55). Buka dengan pangkat 3.'],
-  akar: ['Pemburu Akar', 'Tanpa tombol √. Jepit akarnya di antara dua penjepit sampai tiga angka desimal sama.'],
-  boss: ['Lebih Hemat dari Biner', 'Kuadrat berulang butuh 6 perkalian untuk 3¹⁵. Temukan cara dengan 5.'],
+  kartu: ['Kartu Pangkat', 'Ponsel menghitung pangkat bilangan raksasa untuk mengamankan koneksi, jadi perkaliannya harus sesedikit mungkin. Mesin mulai dengan kartu 3¹. Setiap kali dua kartu dikalikan, pangkatnya dijumlahkan dan lahir kartu baru, misalnya 3¹ × 3¹ = 3². Capai pangkat sasaran dengan perkalian sesedikit mungkin.'],
+  jam: ['Jam Sisa', 'Pada perhitungan sungguhan, hasil pangkat terlalu besar untuk disimpan, jadi yang disimpan hanya sisa baginya. Setiap kali lahir kartu baru, putar jarum jam sisa ke sisa bagi hasil perkaliannya. Berhasil bila pangkat sasaran tercapai dengan sisa yang benar.'],
+  buka: ['Gembok Angka', 'Sebuah rahasia dikunci dengan memangkatkannya dengan 27, lalu mengambil sisa bagi 55. Untuk membukanya, pangkatkan pesan terkunci dengan 3 dan ambil sisa bagi 55 lagi. Beginilah cara kerja sandi RSA mini. Pakai kartu pangkat dan jam sisa untuk membuka gemboknya.'],
+  akar: ['Pemburu Akar', 'Kalkulator ini tidak punya tombol √, tetapi akar tetap bisa dicari. Akar ada di antara dua penjepit. Ambil t di tengah keduanya. Bila t² lebih dari sasaran, pindahkan penjepit atas ke t. Bila kurang, pindahkan penjepit bawah ke t. Ulangi sampai kedua penjepit sama sampai tiga angka desimal.'],
+  boss: ['Lebih Hemat dari Biner', 'Kuadrat berulang membutuhkan 6 perkalian untuk mencapai 3¹⁵. Ternyata ada cara yang lebih hemat. Gabungkan kartu dengan cerdik untuk mencapai 3¹⁵ hanya dengan 5 perkalian.'],
 };
 
 export default {

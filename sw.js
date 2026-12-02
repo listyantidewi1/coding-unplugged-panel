@@ -1,6 +1,6 @@
 // Offline support: cache the app shell so a panel keeps working when the
 // school network drops. Bump VERSION whenever files change.
-const VERSION = 'cu-v24';
+const VERSION = 'cu-v25';
 const FILES = [
   './',
   'index.html',
@@ -16,6 +16,7 @@ const FILES = [
   'js/core/kisi.js',
   'js/activities/registry.js',
   'js/activities/meta.js',
+  'js/activities/konteks.js',
   'fonts/noto-sans-javanese.woff2',
   'fonts/noto-sans-sundanese.woff2',
   'fonts/noto-sans-balinese.woff2',
