@@ -19,12 +19,23 @@ function fitPrompts(body) {
     p.classList.toggle('panjang', n > 70 && n <= 150);
     p.classList.toggle('sangat-panjang', n > 150);
   });
-  mark();
+  // If the round still needs scrolling, shrink prompts (and gaps) a step or two.
+  const fit = () => {
+    mark();
+    const act = body.firstElementChild;
+    body.classList.remove('rapat', 'rapat-2');
+    if (!act || !act.querySelector('.prompt')) return;
+    for (const c of ['rapat', 'rapat-2']) {
+      if (act.scrollHeight <= act.clientHeight + 4) break;
+      body.classList.add(c);
+    }
+  };
+  fit();
   let queued = false;
   const obs = new MutationObserver(() => {
     if (queued) return;
     queued = true;
-    requestAnimationFrame(() => { queued = false; mark(); });
+    requestAnimationFrame(() => { queued = false; fit(); });
   });
   obs.observe(body, { childList: true, subtree: true, characterData: true });
   return () => obs.disconnect();

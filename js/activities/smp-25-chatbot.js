@@ -132,7 +132,7 @@ function partsRound(wrap, ctx, { done }) {
   const draw = (bad = []) => stage.replaceChildren(el('div', { class: 'ab-lapisan' }, PARTS.map(([t], i) => el('div', { class: `ab-lap-baris ${bad.includes(i) ? 'salah' : ''}` }, el('span', null, el('b', null, `${'i ii iii iv'.split(' ')[i]}. `), t),
     el('div', { class: 'seg' }, ['Peran', 'Tugas', 'Konteks', 'Batasan'].map((x) => onTap(el('button', { class: `seg-btn ${pick[i] === x ? 'on' : ''}`, type: 'button', 'data-i': i, 'data-p': x }, x), () => { if (!finished) { pick[i] = x; draw(); } })))))));
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Pertanyaan baru Nadia punya empat bagian. Beri label setiap bagian.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
+  wrap.append(el('p', { class: 'prompt' }, 'Pertanyaan baru Nadia untuk chatbot punya empat bagian. Untuk setiap bagian, ketuk labelnya (Peran, Tugas, Konteks, atau Batasan), lalu tekan Periksa.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
     if (finished) return;
     const bad = PARTS.map(([, p], i) => (pick[i] !== p ? i : -1)).filter((i) => i >= 0);
     if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `${bad.length} label belum tepat.`; ctx.mistake(); return; }
@@ -178,7 +178,7 @@ function piiRound(wrap, ctx, { done }) {
   const draw = (bad = []) => stage.replaceChildren(el('div', { class: 'ab-lapisan' }, PII.map(([t], i) => el('div', { class: `ab-lap-baris ${bad.includes(i) ? 'salah' : ''}` }, el('span', null, t),
     el('div', { class: 'seg' }, [['A', 'Aman'], ['J', 'Jangan']].map(([k, l]) => onTap(el('button', { class: `seg-btn ${pick[i] === k ? 'on' : ''}`, type: 'button', 'data-i': i, 'data-k': k }, l), () => { if (!finished) { pick[i] = k; draw(); } })))))));
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Jaga data pribadi. Mana yang aman diketik ke chatbot?'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
+  wrap.append(el('p', { class: 'prompt' }, 'Jaga data pribadi. Untuk setiap kalimat, ketuk Aman bila boleh diketik ke chatbot atau Jangan bila tidak boleh, lalu tekan Periksa.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
     if (finished) return;
     const bad = PII.map(([, k], i) => (pick[i] !== k ? i : -1)).filter((i) => i >= 0);
     if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `${bad.length} belum tepat.`; ctx.mistake(); return; }
@@ -235,7 +235,7 @@ function createTeams(root, ctx) {
     const key = (x) => x.s * 10 - x.bad;
     const best = Math.max(...res.map(key));
     ctx.sound.win();
-    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Hasil: banyak kalimat yang sesuai sumber (yang salah mengurangi).'),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Hasilnya: tim yang jawabannya paling banyak berisi kalimat sesuai sumber menang. Setiap kalimat yang keliru mengurangi nilai.'),
       el('div', { class: 'ab-lapisan' }, res.map((x, i) => el('div', { class: `ab-lap-baris ${key(x) === best ? 'menang' : ''}` }, el('span', null, `Tim ${i + 1}: ${promptText(x.c)}`), el('b', null, `${x.s} sesuai · ${x.bad} keliru${key(x) === best ? ' 🏆' : ''}`)))),
       el('div', { class: 'kode-baris' }, button('Main lagi', setup, 'primary')));
   }

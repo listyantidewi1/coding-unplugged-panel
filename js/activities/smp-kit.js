@@ -9,6 +9,9 @@ import { say } from './sma-kit.js';
 
 // rows: [key, label, options[], right, explain]; every row must be answered.
 export function rowsChoose(wrap, ctx, { prompt, rows, done, info = '', cls = '' }) {
+  // Every table round says what to do, even when its title is short.
+  const ask = typeof prompt === 'string' && !/\b(Ketuk|Tekan|Pilih|Seret)\b/.test(prompt)
+    ? `${prompt.trim().replace(/:$/, '.').replace(/([^.?!])$/, '$1.')} Ketuk jawaban yang tepat di setiap baris.` : prompt;
   const res = {};
   // Mixed order so the right answer is not always in the same place; numbers stay in counting order.
   const isInt = (v) => /^-?\d+$/.test(String(v));
@@ -21,7 +24,7 @@ export function rowsChoose(wrap, ctx, { prompt, rows, done, info = '', cls = '' 
     if (Object.keys(res).length === rows.length) setTimeout(done, 1600);
   }))))));
   draw();
-  wrap.append(el('p', { class: 'prompt' }, prompt), box, msg);
+  wrap.append(el('p', { class: 'prompt' }, ask), box, msg);
 }
 
 // left: [key, text, rightKey]; texts: {rightKey: text}. Tap left, then right.
@@ -42,7 +45,7 @@ export function pairRound(wrap, ctx, { prompt, left, texts, done, finalMsg = 'Se
 }
 
 // Multi-select: tap every right item, then Periksa.
-export function pickSet(wrap, ctx, { prompt, items, right, done, info = 'Ketuk semua yang benar, lalu Periksa.', subject = null, why = '' }) {
+export function pickSet(wrap, ctx, { prompt, items, right, done, info = 'Ketuk semua pilihan yang benar, lalu tekan Periksa.', subject = null, why = '' }) {
   const on = new Set(); let fin = false;
   const msg = el('p', { class: 'reveal info' }, info);
   const box = el('div', { class: 'sk-set' });

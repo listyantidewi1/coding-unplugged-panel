@@ -112,7 +112,7 @@ function sortRound(wrap, ctx, { done }) {
     el('div', { class: 'seg pb-label' }, Object.entries(LABELS).map(([k, l]) => onTap(el('button', { class: `seg-btn ${pick[m.id] === k ? 'on' : ''}`, type: 'button', 'data-m': m.id, 'data-l': k }, l), () => { if (!finished) { pick[m.id] = k; ctx.sound.tap(); draw(); } }))),
     finished ? el('small', { class: 'pb-alasan' }, m.why) : null))));
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Pilah delapan pesan di grup "Keluarga Besar Mbah Harjo".'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
+  wrap.append(el('p', { class: 'prompt' }, 'Ada delapan pesan di grup "Keluarga Besar Mbah Harjo". Untuk setiap pesan, ketuk Fakta, Opini, atau Hoaks, lalu tekan Periksa.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
     if (finished) return;
     const bad = MSGS.filter((m) => pick[m.id] !== m.label).map((m) => m.id);
     if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `${bad.length} pesan belum tepat: ${bad.join(', ')}.`; ctx.mistake(); return; }
@@ -130,7 +130,7 @@ function clueRound(wrap, ctx, { m, done }) {
   const msg = el('p', { class: 'reveal info' }, `Ketuk paling sedikit ${need} bagian yang mencurigakan.`);
   const draw = () => stage.replaceChildren(bubble(m, { onSeg: (i) => { if (finished) return; const k = picked.indexOf(i); if (k >= 0) picked.splice(k, 1); else picked.push(i); ctx.sound.tap(); draw(); }, picked, reveal: finished }));
   draw();
-  wrap.append(el('p', { class: 'prompt' }, `${m.id} adalah hoaks. Bagian mana yang menjadi tanda bahayanya?`), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
+  wrap.append(el('p', { class: 'prompt' }, `${m.id} adalah hoaks. Ketuk bagian pesan yang menjadi tanda bahayanya, lalu tekan Periksa.`), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
     if (finished) return;
     const wrong = picked.filter((i) => !clues.includes(i));
     if (wrong.length) { msg.className = 'reveal bad'; msg.textContent = `"${m.segs[wrong[0]][0].trim()}" sendiri bukan tanda bahaya.`; ctx.mistake(); return; }
@@ -153,7 +153,7 @@ function fiveRound(wrap, ctx, { done }) {
       el('tbody', null, ...QUESTIONS.map(([q, d], i) => el('tr', null, el('td', null, el('b', null, q), el('small', null, ` ${d}`)),
         ...['P3', 'P7'].map((p) => el('td', null, onTap(el('button', { class: `ck-isi ${bad.includes(`${p}-${i}`) ? 'salah' : ''}`, type: 'button', 'data-p': p, 'data-i': i }, val[p][i] == null ? '…' : val[p][i] ? '✓' : '✗'), () => { if (finished) return; val[p][i] = val[p][i] == null ? true : !val[p][i]; ctx.sound.tap(); draw(); })))))))));
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Lima pertanyaan sebelum meneruskan: periksa P3 dan P7.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
+  wrap.append(el('p', { class: 'prompt' }, 'Sebelum meneruskan pesan, ajukan lima pertanyaan ini untuk P3 dan P7. Ketuk setiap kotak sampai berisi ✓ (meyakinkan) atau ✗ (mencurigakan), lalu tekan Periksa.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
     if (finished) return;
     const bad = [];
     for (const p of ['P3', 'P7']) FIVE[p].forEach((v, i) => { if (val[p][i] !== v) bad.push(`${p}-${i}`); });
@@ -204,7 +204,7 @@ function halfRound(wrap, ctx, { done, ask }) {
   const draw = () => stage.replaceChildren(el('div', { class: 'pb-gelembung' }, el('div', { class: 'pb-dari' }, el('b', null, 'Pesan'), ' · Tante Rina'),
     el('p', null, parts.map(([t], i) => onTap(el('span', { class: `pb-seg ${mark[i] || ''}`, 'data-s': i }, t, ' '), () => { if (finished) return; mark[i] = mark[i] === 'fakta' ? 'sesat' : 'fakta'; ctx.sound.tap(); draw(); })))));
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Tantangan: pesan setengah benar.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
+  wrap.append(el('p', { class: 'prompt' }, 'Tantangan: pesan ini setengah benar. Tandai kalimat yang fakta dan kalimat yang menyesatkan, lalu tekan Periksa.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
     if (finished) return;
     if (parts.some(([, k], i) => mark[i] !== k)) { msg.className = 'reveal bad'; msg.textContent = 'Belum tepat. Bagian mana yang benar-benar disarankan Kementerian Kesehatan?'; ctx.mistake(); return; }
     finished = true;
@@ -252,7 +252,7 @@ function createSpread(root, ctx) {
       el('div', { class: 'pb-batang' }, el('div', { style: { width: `${frac * 100}%` } }), el('span', null, `${fmt(last.total)} dari ±280 juta penduduk (skala log)`)),
       el('p', { class: 'reveal info' }, over ? `Diteruskan ke ${k} orang: melewati penduduk Indonesia pada putaran ${over.r} (${over.r * 10} menit).` : `Dengan ${k} orang per putaran, ${R} putaran belum melewati penduduk Indonesia. Putaran ke-${firstOver(k, PENDUDUK).r} akan melewatinya.`));
   }
-  wrap.append(el('p', { class: 'prompt' }, 'Penghitung penyebaran pesan berantai'),
+  wrap.append(el('p', { class: 'prompt' }, 'Penghitung penyebaran pesan berantai. Geser pengatur untuk mengubah jumlah orang yang menerima terusan dan jumlah putaran, lalu lihat berapa banyak orang yang menerima pesan.'),
     el('div', { class: 'ps-atur' }, slider('Diteruskan ke ', 2, 10, () => k, (v) => { k = v; }), slider('Putaran ', 1, 12, () => R, (v) => { R = v; })), out);
   draw();
 }

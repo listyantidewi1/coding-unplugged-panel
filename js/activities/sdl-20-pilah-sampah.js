@@ -123,7 +123,7 @@ function round(wrap, ctx, p, next) {
   let options, columns;
   if (p.nums) { options = p.nums.map((v) => ({ label: String(v), correct: v === p.ans })); columns = 4; }
   else if (p.progs) { options = ctx.rand.shuffle(p.progs.map((pr, i) => ({ icon: progNode(pr), correct: i === 0 }))); columns = 2; }
-  else { options = ctx.rand.shuffle(p.opts); columns = p.opts.some((o) => o.label.length > 30) ? 1 : 2; }
+  else { options = ctx.rand.shuffle(p.opts); columns = p.opts.some((o) => o.label.length > 40) ? 1 : 2; }
   choice(wrap, { prompt: p.prompt, subject, ctx, onRight: () => setTimeout(next, 600), columns, options });
 }
 

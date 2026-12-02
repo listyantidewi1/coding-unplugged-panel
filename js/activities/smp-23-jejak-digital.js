@@ -157,7 +157,7 @@ function leakRound(wrap, ctx, { done }) {
     draw();
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Lini masa publik Raka (14 tahun). Apa yang bisa dirangkai orang asing?'), stage, msg);
+  wrap.append(el('p', { class: 'prompt' }, 'Ini lini masa publik Raka (14 tahun). Orang asing bisa merangkai informasi dari unggahannya. Ketuk setiap bagian yang membocorkan informasi tentang Raka.'), stage, msg);
 }
 
 function pbRound(wrap, ctx, { done }) {
@@ -168,7 +168,7 @@ function pbRound(wrap, ctx, { done }) {
   const draw = (bad = []) => stage.replaceChildren(el('div', { class: 'ab-lapisan' }, PB.map(([t], i) => el('div', { class: `ab-lap-baris ${bad.includes(i) ? 'salah' : ''}` }, el('span', null, t),
     el('div', { class: 'seg' }, [['P', 'Privat'], ['B', 'Boleh publik']].map(([k, l]) => onTap(el('button', { class: `seg-btn ${pick[i] === k ? 'on' : ''}`, type: 'button', 'data-i': i, 'data-k': k }, l), () => { if (!finished) { pick[i] = k; draw(); } })))))));
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Privat atau boleh publik?'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
+  wrap.append(el('p', { class: 'prompt' }, 'Informasi mana yang harus privat dan mana yang boleh dibagikan secara publik? Ketuk Privat atau Boleh publik untuk setiap informasi, lalu tekan Periksa.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
     if (finished) return;
     const bad = PB.map(([, k], i) => (pick[i] !== k ? i : -1)).filter((i) => i >= 0);
     if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `${bad.length} belum tepat.`; ctx.mistake(); return; }
@@ -189,7 +189,7 @@ function settingsRound(wrap, ctx, { done }) {
   const msg = el('p', { class: 'reveal info' }, 'Semua pengaturan masih terbuka. Pilih yang paling aman.');
   const draw = () => stage.replaceChildren(el('div', { class: 'jd-samping' }, settingsPanel(S, () => { if (!finished) draw(); }, bad), strangerView(S)));
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Atur ulang privasi Raka. Di kanan: apa yang terlihat oleh orang asing.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
+  wrap.append(el('p', { class: 'prompt' }, 'Atur ulang privasi akun Raka. Ketuk pilihan yang paling aman untuk setiap pengaturan, lalu tekan Periksa. Bagian kanan menunjukkan apa yang masih terlihat oleh orang asing.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
     if (finished) return;
     bad = SETTINGS.filter(([k, , , ok]) => !ok.includes(S[k])).map(([k]) => k);
     if (bad.length) { draw(); msg.className = 'reveal bad'; msg.textContent = `${bad.length} pengaturan belum aman.`; ctx.mistake(); return; }
@@ -253,7 +253,7 @@ function apkRound(wrap, ctx, { done }) {
     draw();
   }))));
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Ibu Raka menerima pesan ini. Apa yang mencurigakan?'), stage, msg);
+  wrap.append(el('p', { class: 'prompt' }, 'Ibu Raka menerima pesan ini dari nomor yang tidak dikenal. Ketuk bagian-bagian pesan yang mencurigakan.'), stage, msg);
 }
 
 function malwareRound(wrap, ctx, { done }) {
@@ -266,7 +266,7 @@ function malwareRound(wrap, ctx, { done }) {
     el('div', { class: 'ab-lapisan' }, MALWARE.map(([m], i) => el('div', { class: `ab-lap-baris ${bad.includes(i) ? 'salah' : ''}` }, el('span', null, m),
       el('div', { class: 'seg' }, Object.keys(TRAITS).map((k) => onTap(el('button', { class: `seg-btn ${pick[i] === k ? 'on' : ''}`, type: 'button', 'data-i': i, 'data-k': k }, k), () => { if (!finished) { pick[i] = k; draw(); } }))))))));
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Jenis-jenis malware'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
+  wrap.append(el('p', { class: 'prompt' }, 'Ada beberapa jenis malware (program jahat). Pasangkan setiap jenis dengan cirinya, lalu tekan Periksa.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
     if (finished) return;
     const bad = MALWARE.map(([, k], i) => (pick[i] !== k ? i : -1)).filter((i) => i >= 0);
     if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `${bad.length} belum tepat.`; ctx.mistake(); return; }

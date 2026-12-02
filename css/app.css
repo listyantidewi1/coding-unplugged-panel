@@ -250,6 +250,8 @@ button:focus-visible, a:focus-visible { outline: 4px solid #f59e0b; outline-offs
 /* Longer instructions (marked by session.js) step down in size so the board still fits. */
 .prompt.panjang { font-size: clamp(0.75rem, 3.5cqmin, 1.7rem); line-height: 1.3; text-wrap: pretty; }
 .prompt.sangat-panjang { font-size: clamp(0.7rem, 2.9cqmin, 1.45rem); line-height: 1.3; font-weight: 600; text-wrap: pretty; }
+.pane-body.rapat .prompt { font-size: clamp(0.62rem, 2.6cqmin, 1.3rem) !important; line-height: 1.2; }
+.pane-body.rapat-2 .prompt { font-size: clamp(0.56rem, 2.2cqmin, 1.1rem) !important; line-height: 1.15; font-weight: 600; }
 .act .btn { font-size: clamp(0.8rem, 4.5cqmin, 1.6rem); min-height: max(2.2rem, 9cqmin); }
 
 /* Lanjutkan Polanya */
@@ -5428,6 +5430,7 @@ button.pls-chip, .pls-pilih { cursor: pointer; }
 .pls-deret .pls-sampah { padding: 0.2cqmin 0.6cqmin; gap: 0; }
 .pls-deret .pls-sampah span { font-size: clamp(0.9rem, 3.6cqmin, 1.8rem); }
 .pls-deret .pls-sampah small { font-size: clamp(0.5rem, 1.6cqmin, 0.8rem); }
+@container (max-aspect-ratio: 6/5) { .pls-deret { grid-template-columns: repeat(6, auto); max-width: 96cqw; } }
 .pls-sampah.pilih.on { border-color: #1d4ed8; background: #dbeafe; }
 .pls-pool { display: flex; flex-wrap: wrap; justify-content: center; gap: 1cqmin; }
 .pls-pool.kunci { pointer-events: none; }
