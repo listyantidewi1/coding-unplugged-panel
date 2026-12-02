@@ -118,7 +118,8 @@ button:focus-visible, a:focus-visible { outline: 4px solid #f59e0b; outline-offs
 .pengantar p:last-child { margin-bottom: 0; }
 .start-isi { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: flex-start; justify-content: center; width: 100%; }
 .start-isi > .pengantar { flex: 1 1 30rem; min-width: 0; }
-.start-isi > .modes { flex: 1 1 26rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); margin: 0.4rem 0; }
+.start-isi > .modes-kolom { flex: 1 1 26rem; min-width: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.start-isi .modes { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); margin: 0.4rem 0; }
 .start-isi .mode { width: auto; }
 .pengantar-layar { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); background: #0f172acc; }
 .pengantar-kartu { max-width: 52rem; max-height: 100%; overflow: auto; padding: 1.2rem 1.4rem; border-radius: 1.2rem; background: #fff; box-shadow: 0 1rem 3rem #0006; text-align: left; }
@@ -171,7 +172,7 @@ button:focus-visible, a:focus-visible { outline: 4px solid #f59e0b; outline-offs
 .konteks.dilipat .konteks-isi p + p { display: none; }
 .konteks-tombol { display: flex; gap: 0.4rem; flex-shrink: 0; }
 .konteks-tombol .btn { min-height: 0; padding: 0.25rem 0.6rem; font-size: 0.85em; white-space: nowrap; }
-@media (max-width: 700px) { .konteks { flex-wrap: wrap; } .konteks-tombol { margin-left: auto; } }
+@media (max-width: 700px) { .konteks { flex-wrap: wrap; } .konteks-isi { flex-basis: 100%; } .konteks-tombol { margin-left: auto; } }
 .stage { position: absolute; inset: 0; display: grid; gap: 6px; padding: 6px; background: #cbd5e1; }
 .players-1 { grid-template-columns: 1fr; }
 .players-2 { grid-template-columns: 1fr 1fr; }
@@ -10031,3 +10032,22 @@ button.pw45-kotak { cursor: pointer; }
 .ak-butuh li { margin: 1px 0; }
 .ak-butuh summary { cursor: pointer; }
 @container (max-height: 520px) { .ak-butuh { font-size: .8em; padding: 4px 8px; } }
+
+/* Clock choice on the start screen */
+.pilih-waktu { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem; font-weight: 700; }
+.pilih-waktu small { flex-basis: 100%; text-align: center; font-weight: 400; color: var(--muted); }
+.alokasi { font-weight: 600; }
+
+/* Mulai / Jeda / Lanjutkan in the toolbar */
+.btn.kendali { width: auto; min-width: 9rem; font-size: 1.15rem; font-weight: 800; }
+.btn.kendali.primary { background: #16a34a; border-color: #16a34a; }
+.btn.kendali.colek { animation: colek 0.5s ease 2; }
+@keyframes colek { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); box-shadow: 0 0 0 6px #bbf7d0; } }
+@media (max-width: 700px) { .btn.kendali { min-width: 0; font-size: 1rem; } .toolbar:has(.kendali) .btn.cerita-ikon { display: none; } .toolbar:has(.kendali) { gap: 0.4rem; padding-inline: 0.5rem; } }
+
+/* Before Mulai and during Jeda the boards are readable but still */
+.pane-tunggu:empty { display: none; }
+.pane-tunggu { flex: none; font-size: 0.85em; background: rgba(255, 255, 255, 0.25); border-radius: 999px; padding: 0.05em 0.7em; white-space: nowrap; }
+.stage.siap .pane-progress, .stage.jeda .pane-progress { display: none; }
+.stage.siap .pane-tunggu, .stage.jeda .pane-tunggu { flex: 1; text-align: center; background: none; }
+.stage.jeda .pane-body { filter: grayscale(0.6); opacity: 0.75; }

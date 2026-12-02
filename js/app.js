@@ -6,6 +6,7 @@
 //   #/<id>?mode=giliran-3       3 tim bergiliran di satu papan
 //   #/<id>?mode=lomba-2         2 pemain berlomba, layar dibagi
 //   #/<id>?mode=<extra>         mode khusus aktivitas (kreasi, pasangan, …)
+//   …&waktu=tanpa               main tanpa jam (lomba dinilai dari jumlah salah)
 //   #/tentang                   tentang & lisensi
 
 import { activities, findActivity, JENJANG } from './activities/registry.js';
@@ -14,6 +15,13 @@ import { runSession, PLAYER_COLORS } from './core/session.js';
 import { sound } from './core/sound.js';
 import { PENGANTAR, KATEGORI, PENGAYAAN } from './activities/meta.js';
 import { KONTEKS } from './activities/konteks.js';
+import { ALOKASI } from './activities/alokasi.js';
+
+// The teacher's last choice of clock or no clock is remembered on this panel.
+const simpanWaktu = {
+  get() { try { return localStorage.getItem('cu-waktu') !== 'tanpa'; } catch { return true; } },
+  set(v) { try { localStorage.setItem('cu-waktu', v ? 'dengan' : 'tanpa'); } catch { /* storage blocked */ } },
+};
 
 // Book categories; the third label is shown only once an activity uses it.
 const KATS = [
@@ -55,6 +63,7 @@ function route() {
     const mode = parseMode(a, params.get('mode'));
     // ?soal=N opens at question N, so a teacher can go straight to it.
     if (mode) mode.start = Math.max(0, (parseInt(params.get('soal'), 10) || 1) - 1);
+    if (mode) mode.timed = params.get('waktu') !== 'tanpa';
     return mode ? renderPlay(a, mode) : renderStart(a);
   }
   renderHome(params.get('jenjang'), params.get('kategori'));
@@ -118,7 +127,13 @@ function renderHome(filter, kat) {
 }
 
 function renderStart(a) {
-  const open = (value) => go(`#/${a.id}?mode=${value}`);
+  let timed = simpanWaktu.get();
+  const open = (value) => go(`#/${a.id}?mode=${value}${timed || a.extraModes?.some((x) => x.id === value) ? '' : '&waktu=tanpa'}`);
+  // Learning first: the clock is optional. Without it a race is won by the fewest mistakes.
+  const waktuBtn = (v, label) => button(label, () => { timed = v; simpanWaktu.set(v); pilihWaktu.replaceChildren(...opsiWaktu()); }, timed === v ? 'small on' : 'small');
+  const opsiWaktu = () => [el('span', null, '⏱️ Waktu:'), waktuBtn(true, 'Dengan waktu'), waktuBtn(false, 'Tanpa waktu'),
+    el('small', null, timed ? 'Jam berjalan setelah tombol Mulai ditekan. Dalam lomba, yang paling cepat selesai menjadi juara.' : 'Tidak ada jam. Dalam lomba, yang paling sedikit salah menjadi juara.')];
+  const pilihWaktu = el('div', { class: 'pilih-waktu' }, opsiWaktu());
   const counts = [2, 3, 4].filter((n) => n <= a.maxPlayers);
   const dots = (n) => el('span', { class: 'mode-dots' }, PLAYER_COLORS.slice(0, n).map((c) => el('i', { style: { background: c } })));
   const pick = (prefix, unit) => el('div', { class: 'mode-pick' },
@@ -138,7 +153,7 @@ function renderStart(a) {
       pick('giliran', 'tim')),
     el('div', { class: 'mode' }, el('span', { class: 'mode-dots split' }, '◧'),
       el('b', null, 'Berlomba'),
-      el('small', null, 'Layar dibagi. Setiap pemain mengerjakan soal yang sama di bagiannya, yang paling cepat selesai menang. Pilih jumlah pemain:'),
+      el('small', null, 'Layar dibagi. Setiap pemain mengerjakan soal yang sama di bagiannya. Dengan waktu, yang paling cepat selesai menang. Tanpa waktu, yang paling sedikit salah menang. Pilih jumlah pemain:'),
       pick('lomba', 'pemain')),
     ...(a.extraModes || []).map((x) => onTap(el('button', { class: 'mode free', type: 'button' },
       el('span', { class: 'mode-dots' }, x.icon),
@@ -150,8 +165,9 @@ function renderStart(a) {
     el('div', { class: 'page start' },
       el('div', { class: 'start-icon' }, a.icon),
       el('p', { class: 'meta' }, `${a.id} · ${jenjangOf(a).label} · ${a.age} · ${a.topic}`, ' ', katBadge(a)),
-      PENGANTAR[a.id] ? el('div', { class: 'start-isi' }, story(a), el('div', { class: 'modes' }, modes))
-        : [el('p', { class: 'goal' }, a.goal), el('div', { class: 'modes' }, modes)],
+      ALOKASI[a.id] && el('p', { class: 'meta alokasi' }, `🕘 Di kelas: ${ALOKASI[a.id]} · di layar: ${a.rounds} soal`),
+      PENGANTAR[a.id] ? el('div', { class: 'start-isi' }, story(a), el('div', { class: 'modes-kolom' }, pilihWaktu, el('div', { class: 'modes' }, modes)))
+        : [el('p', { class: 'goal' }, a.goal), pilihWaktu, el('div', { class: 'modes' }, modes)],
       a.source && el('p', { class: 'credit' }, 'Konsep terinspirasi dari ',
         el('a', { href: a.source.url, target: '_blank', rel: 'noopener' }, a.source.name), '.')));
 }
@@ -171,11 +187,25 @@ function showStory(a) {
   document.body.append(box);
 }
 
-function renderPlay(a, { mode, players, extra, start: first = 0 }) {
+function renderPlay(a, { mode, players, extra, start: first = 0, timed = true }) {
   const back = `#/${a.id}`;
-  const storyBtn = PENGANTAR[a.id] ? button('📖', () => showStory(a), 'icon') : null;
+  const storyBtn = PENGANTAR[a.id] ? button('📖', () => showStory(a), 'icon cerita-ikon') : null;
   storyBtn?.setAttribute('aria-label', 'Baca pengantar');
-  app.append(toolbar(a.title, back, storyBtn));
+  // Mulai / Jeda / Lanjutkan: the clock and the boards wait for the teacher.
+  const kendali = extra ? null : button('▶ Mulai', () => {
+    if (!current) return;
+    if (current.phase === 'siap') current.mulai();
+    else if (current.phase === 'main') current.jeda();
+    else if (current.phase === 'jeda') current.lanjut();
+  }, 'primary kendali');
+  const onPhase = (p) => {
+    if (!kendali) return;
+    if (p === 'colek') { kendali.classList.remove('colek'); void kendali.offsetWidth; kendali.classList.add('colek'); return; }
+    kendali.hidden = p === 'selesai';
+    kendali.textContent = p === 'siap' ? '▶ Mulai' : p === 'main' ? '⏸ Jeda' : '▶ Lanjutkan';
+    kendali.classList.toggle('primary', p !== 'main');
+  };
+  app.append(toolbar(a.title, back, [kendali, storyBtn]));
   // The story stays on screen while playing: who, what the problem is, and what counts as done.
   // Free-play modes add a "how to use" line. Both can be folded away to a single line.
   const k = KONTEKS[a.id];
@@ -197,14 +227,23 @@ function renderPlay(a, { mode, players, extra, start: first = 0 }) {
   }
   const holder = el('div', { class: 'play' });
   app.append(holder);
+  // Replays are fair: "soal yang sama" reuses the seed so every player and team
+  // meets the same questions again, and in turn mode the first turn moves on.
+  let seed = newSeed();
+  let teamOffset = 0;
   const start = (from = first) => {
     current?.destroy?.();
     holder.replaceChildren();
     current = runSession(holder, a, {
-      mode, players, extra, first: from, seed: newSeed(),
+      mode, players, extra, first: from, seed, timed, teamOffset, onPhase,
       onExit: () => go(back),
-      onReplay: () => start(0),
+      onReplay: (sama) => {
+        if (!sama) seed = newSeed();
+        if (mode === 'turns') teamOffset = (teamOffset + 1) % players;
+        start(0);
+      },
     });
+    onPhase(current.phase);
   };
   start();
 }

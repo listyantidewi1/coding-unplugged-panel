@@ -1,6 +1,6 @@
 // Offline support: cache the app shell so a panel keeps working when the
 // school network drops. Bump VERSION whenever files change.
-const VERSION = 'cu-v25';
+const VERSION = 'cu-v26';
 const FILES = [
   './',
   'index.html',
@@ -17,6 +17,7 @@ const FILES = [
   'js/activities/registry.js',
   'js/activities/meta.js',
   'js/activities/konteks.js',
+  'js/activities/alokasi.js',
   'fonts/noto-sans-javanese.woff2',
   'fonts/noto-sans-sundanese.woff2',
   'fonts/noto-sans-balinese.woff2',
