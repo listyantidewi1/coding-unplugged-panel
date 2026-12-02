@@ -320,7 +320,7 @@ const HEAD11 = {
   robot: ['Robot Penyeimbang', 'Tebak truk tujuan setiap karung sebelum robot bergerak.'],
   semesta: ['Kalkulator Alam Semesta', 'Mencoba semua pembagian: berapa lama untuk gudang yang besar?'],
   sudoku: ['Periksa Sudoku', 'Memeriksa jawaban sudoku itu cepat. Temukan kelompok yang salah.'],
-  boss: ['Buktikan Tidak Ada', 'Ketua yakin karung ini tidak bisa dibagi adil. Buktikan.'],
+  boss: ['Buktikan Tidak Ada', 'Ketua yakin karung ini tidak bisa dibagi adil. Ketuk karung untuk memindahkannya antartruk dan cari pembagian paling dekat, lalu tekan Nyatakan.'],
 };
 
 export default {

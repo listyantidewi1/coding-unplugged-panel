@@ -8582,6 +8582,7 @@ button.rd27-fakta { cursor: pointer; }
 /* misi-kit: kode, papan isian, ubin, layar (warna dari --mk, --mk-muda, --mk-tua) */
 :root { --mk: #4d7c0f; --mk-muda: #f7fee7; --mk-tua: #1a2e05; }
 .mk-papan { display: flex; flex-direction: column; align-items: center; gap: 0.6em; min-width: 0; }
+.mk-cara { flex-basis: 100%; width: 100%; margin: 0; font-size: clamp(0.55rem, 1.9cqmin, 0.95rem); font-weight: 600; color: #475569; text-align: center; }
 .mk-kode { display: flex; flex-direction: column; gap: 0.1em; padding: 0.45em 0.6em; border-radius: 0.7em; background: #1e293b; color: #e2e8f0; font-family: ui-monospace, Menlo, Consolas, monospace; text-align: left; min-width: 0; }
 .mk-kode.kecil { font-size: 0.85em; }
 .mk-baris { display: flex; align-items: center; gap: 0.6em; padding: 0.05em 0.3em; border-radius: 0.3em; }

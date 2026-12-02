@@ -62,7 +62,7 @@ const HEAD52 = {
   mesin: ['Mesin Weton', 'Ketuk tanggal, hitung sisa bagi, lalu baca wetonnya.', 'Tanggal sebelum patokan pasti rusak!'],
   buru: ['Buru Si Kabisat Palsu', 'Ramalkan tanggal mana yang dihitung benar oleh kode Rudi.', 'Aku 29 Februari 1900!'],
   perbaiki: ['Usir Si Kabisat Palsu', 'Perbaiki aturan kabisat Rudi.', 'Tahun abad selalu kabisat, kan?'],
-  pustaka: ['Pustaka Mana yang Dipercaya?', 'Tempelkan setiap risiko pada baris Pustaka A yang menimbulkannya.', 'Pustaka gratis, ambil saja!'],
+  pustaka: ['Pustaka Mana yang Dipercaya?', 'Seret setiap kartu risiko ke baris Pustaka A yang menimbulkannya, atau ketuk kartu lalu ketuk barisnya.', 'Pustaka gratis, ambil saja!'],
   adu: ['Adu Tebak Weton', 'Dari Kamis Pon, 1 Januari 2026, tebak weton tanggal ini.', 'Tanggalnya kuambil acak!'],
   bos: ['Pasar Pon Berikutnya', 'Susun pencari pasar, lalu jalankan dengan roda.', 'Pasar hewan tutup hari ini!'],
 };

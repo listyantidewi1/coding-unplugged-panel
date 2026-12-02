@@ -345,7 +345,7 @@ function fixRound(wrap, ctx, done) {
 const HEAD02 = {
   chip: ['Gabung Kartu', 'Kalian teknisi papan tulisan berjalan sekolah. Chipnya hanya muat 300 bit untuk satu pantun. Bangun pohon Huffman sambil mengawasi meteran chip.'],
   chipShort: ['Gabung Kartu', 'Bangun pohon Huffman untuk tulisan pendek ini sambil mengawasi meteran chip.'],
-  down: ['Turuni Pohon', 'Bu Guru mengirim pesan berbit dengan pohon kodenya. Gerakkan token mengikuti bit sampai bertemu huruf.'],
+  down: ['Turuni Pohon', 'Bu Guru mengirim pesan berbit dengan pohon kodenya. Baca pita bit dari kiri: untuk setiap bit, ketuk ⬋ 0 kiri atau kanan 1 ⬊ sampai token bertemu huruf.'],
   compose: ['Susun Surat', 'Balas Bu Guru dalam bit memakai tabel kode yang sama.'],
   raka: ['Banyak Cara Baca', 'Raka membuat kode sendiri: A = 0, N = 1, L = 01. Pesannya 0101 dikirim tanpa jeda.'],
   morse: ['Banyak Cara Baca: Morse', 'Sandi Morse untuk 8 huruf, dikirim tanpa jeda: • • • —'],

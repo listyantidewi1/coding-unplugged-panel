@@ -239,10 +239,10 @@ const LEBAR = { label: 'Segitiga lebar', best: 2 * Math.hypot(1.5, 0.35), dusun:
 
 const HEAD15 = {
   segitiga: ['Segitiga Tiga Dusun', 'Benang anggaran ketat. Seret titik cabang sampai jaringan muat.'],
-  persegi: ['Persegi Empat Dusun', 'Dua titik cabang. Hanya letak yang tepat muat di benang anggaran.'],
+  persegi: ['Persegi Empat Dusun', 'Ada dua titik cabang. Seret keduanya sampai total pipa muat di benang anggaran.'],
   saingan: ['Tim Saingan', 'Tim lain memasang jaringan yang hampir tepat. Tebak: lebih pendek, sama, atau lebih panjang?'],
   sudut: ['Aturan 120°', 'Di jaringan terpendek, tiga pipa bertemu dengan sudut sama besar.'],
-  panjang: ['Persegi Panjang', 'Satu titik cabang di pusat justru lebih buruk dari pohon merentang minimum. Cari yang lebih baik.'],
+  panjang: ['Persegi Panjang', 'Satu titik cabang di pusat justru lebih buruk dari pohon merentang minimum. Seret titik cabang untuk mencari jaringan yang lebih pendek.'],
   boss: ['Segitiga Lebar', 'Dusun Tegal hampir segaris dengan dua dusun lain. Di mana titik cabang terbaik?'],
 };
 

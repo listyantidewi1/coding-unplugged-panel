@@ -421,7 +421,7 @@ function bossRound(host, ctx, { done }) {
 
 const HEAD22 = {
   akhir: ['Undian Curang', 'Pak Darto bicara paling akhir. Bisakah ia memilih pemenang?'],
-  amplop: ['Undian Amplop', 'Kunci semua angka di amplop, buka bersama, hitung pemenangnya.'],
+  amplop: ['Undian Amplop', 'Angka setiap anggota terkunci di amplop. Tekan Buka bersama, lalu hitung pemenangnya.'],
   sekongkol: ['Persekongkolan', 'Lima orang bersekongkol, satu orang jujur. Siapa yang menang?'],
   tangkap: ['Tangkap Pencurang', 'Buka petunjuk, tunjuk pencurang dan triknya.'],
   celah: ['Tutup Celahnya', 'Pasangkan kejadian dengan aturan penutup, lalu pilah sifatnya.'],

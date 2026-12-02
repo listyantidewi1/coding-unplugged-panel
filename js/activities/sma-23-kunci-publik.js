@@ -299,13 +299,13 @@ function mitmRound(host, ctx, { done }) {
 const HEAD23 = {
   kotak: ['Kotak Dua Gembok', 'Kirim surat rahasia tanpa pernah mengirim anak kunci.'],
   tabel: ['Kunci di Papan Umum', 'Lengkapi tabel 5ᵏ mod 23, lalu tempel angka di papan.'],
-  bersama: ['Kunci Bersama', 'Nadia dan Fajar menghitung kunci yang sama tanpa menempelnya.'],
+  bersama: ['Kunci Bersama', 'Nadia dan Fajar menghitung kunci yang sama tanpa menempelnya. Ketuk angka hasil setiap langkah, lalu tekan OK.'],
   rudi: ['Tim Rudi Mengintip', 'Hanya melihat papan: bisakah Rudi menemukan rahasia?'],
-  rsa: ['RSA Mini: Kirim', 'Sandikan angka dengan kunci publik Nadia.'],
-  buka: ['RSA Mini: Buka', 'Nadia membuka sandi 17 dengan kunci privatnya.'],
-  bongkar: ['Rudi Membongkar 55', 'Faktorkan n, lalu cari kunci privat d.'],
+  rsa: ['RSA Mini: Kirim', 'Sandikan angka dengan kunci publik Nadia. Tekan × 14 untuk mengalikan, dan sisa bagi 55 bila angkanya 55 atau lebih.'],
+  buka: ['RSA Mini: Buka', 'Nadia membuka sandi 17 dengan kunci privatnya. Ketuk angka hasil setiap langkah, lalu tekan OK.'],
+  bongkar: ['Rudi Membongkar 55', 'Faktorkan n dengan mengetuk bilangan prima pembaginya, lalu cari kunci privat d.'],
   ttd: ['Asli atau Palsu?', 'Periksa tanda tangan, lalu pilah tugas kunci publik dan privat.'],
-  faktor: ['Lomba Faktor', 'Faktorkan 2.491, lalu bayangkan n 617 digit.'],
+  faktor: ['Lomba Faktor', 'Ketuk bilangan prima berurutan untuk membagi 2.491 sampai ketemu faktornya, lalu bayangkan n yang panjangnya 617 digit.'],
   boss: ['Rudi di Tengah', 'Rudi menukar tempelan di papan. Apa akibatnya, dan apa penangkalnya?'],
 };
 

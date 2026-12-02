@@ -489,8 +489,8 @@ const HEAD10 = {
   lawan: ['Kalahkan Robot', 'Isi koper tanpa melewati batas dengan nilai lebih tinggi dari kedua robot. Cari yang terbaik.'],
   semua: ['Periksa Semua', 'Setiap anggota tim memeriksa 16 kode. Coret yang terlalu berat, lalu ketuk yang terbaik.'],
   mesin: ['Mesin Pemeriksa', 'Mencoba semua kode: berapa oleh-oleh sampai mesin bekerja lebih dari setahun?'],
-  papan: ['Papan Ingatan', 'Setiap sel memilih yang lebih besar: tidak bawa (sel biru) atau bawa (sel hijau ditambah nilainya).'],
-  jejak: ['Papan Ingatan', 'Isi baris terakhir, lalu telusuri dari sel kanan bawah untuk menemukan isi koper.'],
+  papan: ['Papan Ingatan', 'Untuk sel kuning, pilih yang lebih besar: ketuk sel biru (tidak bawa) atau sel hijau (bawa, ditambah nilainya).'],
+  jejak: ['Papan Ingatan', 'Isi baris terakhir dengan mengetuk sel biru atau hijau, lalu telusuri dari sel kanan bawah untuk menemukan isi koper.'],
   kejadian: ['Kartu Kejadian', 'Jawab setiap kartu dengan mengetuk satu sel papan, atau nyatakan tidak bisa dibaca.'],
   boss: ['Boleh Dipotong', 'Jika oleh-oleh boleh dipotong, berapa nilai tertinggi? Apa artinya bagi koper utuh?'],
 };

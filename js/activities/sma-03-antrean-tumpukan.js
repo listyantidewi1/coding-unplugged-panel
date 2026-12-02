@@ -366,7 +366,7 @@ const HEAD03 = {
   urutan: ['Tebak Urutan', 'Piring merah, biru, hijau, kuning datang berurutan. Bisakah pesanan urutan ambil ini dibuat dengan satu tumpukan?'],
   loket: ['Loket', 'Loket pendaftaran puskesmas memakai antrean. Jalankan perintah DATANG dan LAYANI.'],
   salah: ['Loket Salah Pasang', 'Programnya keliru memakai tumpukan untuk loket! Jalankan perintah yang sama dan lihat siapa yang dilayani.'],
-  kurung: ['Satpam Kurung', 'Aplikasi menghitung dosis obat dari rumus. Periksa pasangan kurung dengan tumpukan sebelum rumus dipakai.'],
+  kurung: ['Satpam Kurung', 'Aplikasi menghitung dosis obat dari rumus. Periksa pasangan kurungnya: untuk setiap kurung yang disorot, tekan Taruh di tumpukan, Pasangkan dengan puncak, atau tombol 🚨 bila ada masalah. Di akhir rumus, tentukan apakah rumusnya sah.'],
   undo: ['Urungkan dan Ulangi', 'Petugas mengetik pengumuman. Jalankan aksi satu per satu dengan dua tumpukan.'],
   triase: ['Triase', 'Satu dokter, 10 menit per pasien, mulai 08.00. Gelang merah dulu, lalu kuning, lalu hijau.'],
   fifo: ['Triase: Antrean Biasa', 'Bandingkan: hari ini aplikasi memakai antrean biasa. Siapa datang dulu, dilayani dulu.'],
