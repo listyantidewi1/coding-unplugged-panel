@@ -21,7 +21,7 @@ Situs ini tidak membutuhkan basis data, PHP, Node.js, proses *build*, atau atura
 
 - Pastikan server mengirim jenis berkas yang benar, yaitu `text/javascript` untuk `.js`, `text/css` untuk `.css`, `font/woff2` untuk `.woff2`, dan `application/manifest+json` untuk `.webmanifest`. IIS biasanya memerlukan tambahan untuk `.woff2` dan `.webmanifest`.
 - Kirim `sw.js` dan `index.html` dengan header `Cache-Control: no-cache`, supaya pembaruan situs segera terlihat.
-- Bila server memakai *Content Security Policy*, izinkan skrip, gaya, huruf, dan gambar dari alamat situs sendiri (`'self'`), serta gaya sebaris (`style-src 'self' 'unsafe-inline'`) dan gambar `data:`.
+- Bila server memakai *Content Security Policy*, izinkan skrip, gaya, huruf, dan gambar dari alamat situs sendiri (`'self'`), serta gaya sebaris (`style-src 'self' 'unsafe-inline'`) dan gambar `data:`. Mode Halaman Tiruan di aktivitas `sma-51-web-antrean` menjalankan kode JavaScript buatan murid di dalam *iframe* yang terisolasi, sehingga mode itu juga memerlukan `'unsafe-inline'` dan `'unsafe-eval'` di `script-src`. Aktivitas lain tetap berjalan tanpa izin tersebut.
 
 ## Memeriksa hasil pemasangan
 
