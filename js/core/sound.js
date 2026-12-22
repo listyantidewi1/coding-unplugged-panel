@@ -76,6 +76,10 @@ export const sound = {
     if (muted) return;
     for (let i = 0; i < 8; i++) tone(i % 2 ? 2350 : 2150, i * 0.06, 0.07, 'sine', 0.1);
   },
+  // Tambourine beat, shaken bottle and a small hop for the PAUD activities.
+  dug() { if (!muted) { tone(165, 0, 0.22, 'sine', 0.5); noise(0.05, 0.25); } },
+  cik() { if (!muted) { noise(0.09, 0.22); setTimeout(() => { if (!muted) noise(0.07, 0.16); }, 90); } },
+  hop() { if (!muted) { tone(392, 0, 0.08, 'triangle', 0.12); tone(587, 0.07, 0.1, 'triangle', 0.12); } },
   win() {
     if (muted) return;
     [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.12, 0.25, 'triangle', 0.12));

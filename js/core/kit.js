@@ -4,8 +4,8 @@
 import { el, onTap, button, shake } from './util.js';
 
 // One question with big answer buttons. A wrong answer counts a mistake and
-// greys that option out; the right one calls `onRight`.
-export function choice(root, { prompt, subject, options, ctx, onRight, columns, shuffle = false }) {
+// greys that option out and shows `hint`; the right one calls `onRight`.
+export function choice(root, { prompt, subject, options, ctx, onRight, columns, shuffle = false, hint }) {
   let done = false;
   // Mixed order so the right answer is not always on top; numbers stay in counting order.
   if (shuffle && ctx.rand && !options.every((o) => /^-?[\d.,]+$/.test(o.label ?? ''))) options = ctx.rand.shuffle(options);
@@ -17,22 +17,37 @@ export function choice(root, { prompt, subject, options, ctx, onRight, columns, 
       if (o.correct) {
         done = true;
         b.classList.add('right');
+        help?.classList.add('kosong');
         onRight();
       } else {
         b.disabled = true;
         b.classList.add('wrong');
         shake(b);
         ctx.mistake();
+        if (help) { help.textContent = hint; help.classList.remove('kosong'); }
       }
     });
     return b;
   });
+  const help = hint ? el('p', { class: 'reveal bad pk-kabar kosong' }) : null;
   // Every question also says what to do, even when its text only asks.
-  const ask = typeof prompt === 'string' && prompt && !/\b(Ketuk|Tekan|Pilih|Seret|Sentuh)\b/.test(prompt) ? `${prompt} Ketuk jawabanmu.` : prompt;
+  const ask = typeof prompt === 'string' && prompt && !/\b(Ketuk|Tekan|Pilih|Seret|Sentuh)\b/i.test(prompt) ? `${prompt} Ketuk jawabanmu.` : prompt;
   root.append(...[
     el('p', { class: 'prompt' }, ask),
     subject ? el('div', { class: 'subject' }, subject) : null,
-    el('div', { class: 'opts', style: columns ? { '--cols': columns } : null }, buttons)].filter(Boolean));
+    el('div', { class: 'opts', style: columns ? { '--cols': columns } : null }, buttons), help].filter(Boolean));
+}
+
+// The dragged copy lives outside the pane, where pane-relative units would give
+// other sizes, so text and drawings keep the pixel sizes they have now.
+function freezeSizes(from, to) {
+  const a = [from, ...from.querySelectorAll('*')], b = [to, ...to.querySelectorAll('*')];
+  a.forEach((n, i) => {
+    if (n.closest('svg') && n.tagName !== 'svg') return;
+    const s = getComputedStyle(n);
+    b[i].style.fontSize = s.fontSize;
+    if (n.tagName === 'svg') Object.assign(b[i].style, { width: s.width, height: s.height });
+  });
 }
 
 // Drag-or-tap placement inside one pane. Items carry `data-drag`, targets
@@ -72,6 +87,7 @@ export function dnd(root, onDrop) {
       d.ghost = d.item.cloneNode(true);
       d.ghost.classList.add('drag-ghost');
       Object.assign(d.ghost.style, { width: `${r.width}px`, height: `${r.height}px` });
+      freezeSizes(d.item, d.ghost);
       document.body.append(d.ghost);
       d.item.classList.add('dragging');
       if (selected === d.item) select(null);

@@ -139,6 +139,30 @@ import sma56Mikrokontroler from './sma-56-mikrokontroler.js';
 import sma57ProyekAplikasi from './sma-57-proyek-aplikasi.js';
 import paudKalauBel from './paud-11-kalau-bel.js';
 import paudKalungManik from './paud-12-kalung-manik.js';
+import paudSusunMangkuk from './paud-13-susun-mangkuk.js';
+import paudSandalTertukar from './paud-14-sandal-tertukar.js';
+import paudRobiBingung from './paud-15-robi-bingung.js';
+import paudCariOyen from './paud-16-cari-oyen.js';
+import paudLebahNektar from './paud-17-lebah-nektar.js';
+import paudKueLapis from './paud-18-kue-lapis.js';
+import paudKatakMelompat from './paud-19-katak-melompat.js';
+import paudIsiTumpeng from './paud-20-isi-tumpeng.js';
+import paudMenaraKartu from './paud-21-menara-kartu.js';
+import paudBuahKesukaan from './paud-22-buah-kesukaan.js';
+import paudSalahLangkah from './paud-23-salah-langkah.js';
+import paudTerapung from './paud-24-terapung.js';
+import paudPerahuNelayan from './paud-25-perahu-nelayan.js';
+import paudPetaHarta from './paud-26-peta-harta.js';
+import paudKotorBersih from './paud-27-kotor-bersih.js';
+import paudSemutPulang from './paud-28-semut-pulang.js';
+import paudMesinAjaib from './paud-29-mesin-ajaib.js';
+import paudLaguGambar from './paud-30-lagu-gambar.js';
+import paudBusHalte from './paud-31-bus-halte.js';
+import paudPemilikPayung from './paud-32-pemilik-payung.js';
+import paudMenariBerdua from './paud-33-menari-berdua.js';
+import paudSiangMalam from './paud-34-siang-malam.js';
+import paudLayarIstirahat from './paud-35-layar-istirahat.js';
+import paudTanyaDulu from './paud-36-tanya-dulu.js';
 import sdaTanamPadi from './sda-14-tanam-padi.js';
 import sdaGambarPerintah from './sda-15-gambar-perintah.js';
 import sdaGerakBernama from './sda-16-gerak-bernama.js';
@@ -226,6 +250,12 @@ export const activities = [
   PakaiLibrary,
   sma53DuaKasir, sma55GitKertas, sma56Mikrokontroler, sma57ProyekAplikasi,
   paudKalauBel, paudKalungManik,
+  paudSusunMangkuk, paudSandalTertukar, paudRobiBingung, paudCariOyen,
+  paudLebahNektar, paudKueLapis, paudKatakMelompat, paudIsiTumpeng,
+  paudMenaraKartu, paudBuahKesukaan, paudSalahLangkah, paudTerapung,
+  paudPerahuNelayan, paudPetaHarta, paudKotorBersih, paudSemutPulang,
+  paudMesinAjaib, paudLaguGambar, paudBusHalte, paudPemilikPayung,
+  paudMenariBerdua, paudSiangMalam, paudLayarIstirahat, paudTanyaDulu,
   sdaTanamPadi, sdaGambarPerintah, sdaGerakBernama,
   sdlUbinTeras, sdlPilahSampah, sdlCelengan, sdlSampaiPenuh, sdlRobotLabirin, sdlTangkapMangga, sdlMotifTenun, sdlDaftarBelanja, sdlSyaratWahana, sdlSegiBanyak,
   sdlKuisBuatanku, sdlLampuPenyeberangan, sdlDetektifBug, sdlCeritaInteraktif,
