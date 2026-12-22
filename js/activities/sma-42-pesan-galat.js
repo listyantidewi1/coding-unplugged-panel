@@ -51,7 +51,7 @@ export const PROG = [
       ['f', 'Perbaikan', ['tambahkan else: ket = "Belum tuntas"', 'ganti ket menjadi set', 'ganti >= menjadi >', 'hapus baris 1']],
       ['d', 'Apakah tebakan Did you mean: \'set\'? membantu?', ['tidak, Python hanya mencari nama yang ejaannya mirip, sedangkan masalahnya ada di jalur program', 'ya, ket memang salah ketik dari set', 'ya, set adalah nama variabel yang benar', 'tidak, set bukan nama di Python']],
       ['e', 'Mengapa lancar jika guru mengetik 80?', ['baris 3 dijalankan, jadi ket sudah memiliki nilai', '80 adalah bilangan genap', 'Python melewati baris 4', 'int hanya menerima angka di atas 75']]] },
-  { id: 'p6', name: 'program6.py', judul: 'Program 6, barang yang habis', jenis: 'IndentationError',
+  { id: 'p6', name: 'program6.py', judul: 'Program 6: barang yang habis', jenis: 'IndentationError',
     code: ['stok = {"pensil": 3, "buku": 0, "penghapus": 5}', 'print("Barang yang habis:")', 'for barang in stok:', '    if stok[barang] == 0:', '    print(barang)'],
     layar: ['  File "program6.py", line 5', '    print(barang)', '    ^^^^^', "IndentationError: expected an indented block after 'if' statement on line 4"],
     tunjuk: [4], sebab: [4], fixLine: 4, fix: ['stok = {"pensil": 3, "buku": 0, "penghapus": 5}', 'print("Barang yang habis:")', 'for barang in stok:', '    if stok[barang] == 0:', '        print(barang)'],
@@ -317,7 +317,7 @@ export default {
 
 // Checkpoints on the bus-fee program: tap a line, pick a variable, compare with the treasurer.
 function createCheck(root, ctx) {
-  const wrap = el('div', { class: 'act pesan-error' });
+  const wrap = el('div', { class: 'act pesan-galat' });
   root.append(wrap);
   let cps = []; let at = null; let fixed = false; let murid = 37;
   const draw = () => {
@@ -325,14 +325,14 @@ function createCheck(root, ctx) {
     const code = pyCode(L, { cls: 'pg-kecil', hl: at == null ? [] : [at], onLine: (i) => { if (i >= 16) return; at = i; ctx.sound.tap(); draw(); } });
     if (cps.length) [...code.children].forEach((li, i) => { if (i < 16) li.classList.add(sus.includes(i) ? 'pg-curiga' : 'pg-bersih'); });
     const R = runPy(L, { limit: 2000 }); const B = runPy(IURAN(murid, true), { limit: 2000 });
-    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Titik periksa program iuran'),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Program iuran ini memiliki satu kesalahan. Ketuk baris program untuk memasang titik periksa.'),
       el('div', { class: 'pg-dua' }, el('div', null, code, el('p', { class: 'pg-ket' }, `Keluaran: ${R.out.join(' ')} · catatan bendahara: Iuran per murid: ${B.vars.iuran}`)),
         el('div', { class: 'pg-samping' },
           at == null ? el('p', { class: 'pg-tanya' }, 'Ketuk sebuah baris untuk memasang print setelahnya.') : el('div', { class: 'pg-pilih' }, el('small', null, `print(…) setelah baris ${at + 1}:`), el('div', { class: 'seg' }, varsUpTo(at).map((v) => onTap(el('button', { class: 'seg-btn', type: 'button' }, v), () => {
             const got = nilaiSetelah(at, v, { murid, fixed }); const want = nilaiSetelah(at, v, { murid, fixed: true });
             cps.push({ L: at, v, got, want, ok: got === want }); at = null; ctx.sound.tap(); draw();
           })))),
-          el('table', { class: 'pg-tabel' }, el('tr', null, ['#', 'setelah baris', 'variabel', 'di program', 'catatan', ''].map((h) => el('th', null, h))), cps.map((c, i) => el('tr', { class: c.ok ? 'lulus' : 'gagal' }, el('td', null, String(i + 1)), el('td', null, String(c.L + 1)), el('td', null, el('code', null, c.v)), el('td', null, pyRepr(c.got)), el('td', null, fmtNum(c.want)), el('td', null, c.ok ? '✓ sesuai' : '✗ tidak sesuai')))),
+          !cps.length ? null : el('table', { class: 'pg-tabel' }, el('tr', null, ['#', 'setelah baris', 'variabel', 'di program', 'catatan', ''].map((h) => el('th', null, h))), cps.map((c, i) => el('tr', { class: c.ok ? 'lulus' : 'gagal' }, el('td', null, String(i + 1)), el('td', null, String(c.L + 1)), el('td', null, el('code', null, c.v)), el('td', null, pyRepr(c.got)), el('td', null, fmtNum(c.want)), el('td', null, c.ok ? '✓ sesuai' : '✗ tidak sesuai')))),
           el('p', { class: 'pg-ringkas' }, cps.length ? `Ada ${cps.length} titik periksa · yang masih dicurigai ${sus.length === 16 ? 'semua baris' : sus.length ? `baris ${sus.map((i) => i + 1).join(', ')}` : 'tidak ada'}` : 'Belum ada titik periksa. Semua baris 1–16 dicurigai.'),
           sus.length === 1 && !fixed ? el('p', { class: 'reveal good' }, `Tinggal baris ${sus[0] + 1} yang dicurigai.`) : null,
           el('div', { class: 'pg-atur' }, stepper(murid, (v) => { murid = v; cps = []; at = null; draw(); }, { min: 1, max: 160, label: 'murid' }), el('span', { class: 'pg-ket' }, `orang = ${murid + 3} · bus di program ${R.vars.bus} · seharusnya ${B.vars.bus}`)),
@@ -343,7 +343,7 @@ function createCheck(root, ctx) {
 
 // Team mode: one team picks a failing program, the next team diagnoses it before the traceback is shown.
 function createTeams(root, ctx) {
-  const wrap = el('div', { class: 'act pesan-error' });
+  const wrap = el('div', { class: 'act pesan-galat' });
   root.append(wrap);
   const JENIS = [...new Set(PROG.map((p) => p.jenis)), 'SyntaxError', 'ValueError'];
   function start(nT) {

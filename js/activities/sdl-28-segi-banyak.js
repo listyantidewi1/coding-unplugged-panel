@@ -275,7 +275,7 @@ function createSlider(root, ctx) {
     b.play(r, { instant: true });
     math.textContent = `${st.n} × ${st.a} = ${fmt(st.n * st.a)} derajat = ${fmt(Math.round((st.n * st.a / 360) * 100) / 100)} putaran penuh.`;
   };
-  const sn = slider('Banyak ulangan', 1, 36, st.n, (v) => { st.n = v; redraw(); });
+  const sn = slider('Jumlah ulangan', 1, 36, st.n, (v) => { st.n = v; redraw(); });
   const sa = slider('Sudut belok', 1, 180, st.a, (v) => { st.a = v; redraw(); });
   const jump = (n, a) => () => { st.n = n; st.a = a; sn.set(n); sa.set(a); ctx.sound.tap(); redraw(); };
   wrap.append(el('p', { class: 'prompt' }, 'Geser banyak ulangan dan sudut beloknya. Gambarnya langsung berubah. Coba geser sudutnya dari 72 ke 144 dan lihat segi lima berubah menjadi bintang.'),
@@ -326,7 +326,7 @@ function createGuess(root, ctx) {
     const st = { n: 6, a: 60 };
     const code = el('div', { class: 'sgb-kode' }, progText(poly(st.n, st.a)));
     const upd = () => { code.textContent = progText(poly(st.n, st.a)); };
-    const sn = slider('Banyak ulangan', 2, 20, st.n, (v) => { st.n = v; upd(); });
+    const sn = slider('Jumlah ulangan', 2, 20, st.n, (v) => { st.n = v; upd(); });
     const sa = slider('Sudut belok', 1, 180, st.a, (v) => { st.a = v; upd(); });
     const ready = button('Program siap ✓', guessStage, 'primary');
     wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${a + 1}, tulis program penyu secara diam-diam. Gambarnya belum ditampilkan.`), el('div', { class: 'sgb-kiri' }, sn.node, sa.node, code), ready);

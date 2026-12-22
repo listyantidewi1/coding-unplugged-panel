@@ -33,7 +33,7 @@ export const CARDQ = [
   ['K1', 'Produk di bawah Rp20.000', [['', 'produk', 'SELECT * FROM produk'], ['SARING', 'harga < 20000', 'SELECT * FROM produk WHERE harga < 20000'], ['PILIH', 'nama_produk, harga', 'SELECT nama_produk, harga FROM produk WHERE harga < 20000']]],
   ['K2', 'Pesanan Bu Sari (C04)', [['', 'pesanan', 'SELECT * FROM pesanan'], ['SARING', "id_pelanggan = 'C04'", "SELECT * FROM pesanan WHERE id_pelanggan = 'C04'"], ['PILIH', 'id_pesanan, tanggal, jumlah', "SELECT id_pesanan, tanggal, jumlah FROM pesanan WHERE id_pelanggan = 'C04'"]]],
   ['K3', 'Pesanan tas anyaman pandan', [['GABUNG', 'pesanan dan produk lewat id_produk', `SELECT id_pesanan, pesanan.id_produk, nama_produk, jumlah, harga_satuan FROM pesanan ${JP}`], ['SARING', "nama_produk = 'Tas anyaman pandan'", `SELECT id_pesanan, pesanan.id_produk, nama_produk, jumlah, harga_satuan FROM pesanan ${JP} WHERE nama_produk = 'Tas anyaman pandan'`], ['PILIH', 'id_pesanan, jumlah, harga_satuan', `SELECT id_pesanan, jumlah, harga_satuan FROM pesanan ${JP} WHERE nama_produk = 'Tas anyaman pandan'`]]],
-  ['K4', 'Banyak terjual per produk', [['', 'pesanan', 'SELECT id_pesanan, id_produk, jumlah FROM pesanan ORDER BY id_produk, id_pesanan'], ['KELOMPOKKAN', 'per id_produk, SUM(jumlah)', 'SELECT id_produk, SUM(jumlah) FROM pesanan GROUP BY id_produk']]],
+  ['K4', 'Jumlah terjual per produk', [['', 'pesanan', 'SELECT id_pesanan, id_produk, jumlah FROM pesanan ORDER BY id_produk, id_pesanan'], ['KELOMPOKKAN', 'per id_produk, SUM(jumlah)', 'SELECT id_produk, SUM(jumlah) FROM pesanan GROUP BY id_produk']]],
   ['K5', 'Total belanja per pelanggan', [['GABUNG', 'pesanan dan pelanggan lewat id_pelanggan', `SELECT id_pesanan, nama, jumlah, harga_satuan, jumlah * harga_satuan AS subtotal FROM pesanan ${JC}`], ['KELOMPOKKAN', 'per nama, SUM(jumlah × harga_satuan)', `SELECT nama, SUM(jumlah * harga_satuan) AS total FROM pesanan ${JC} GROUP BY nama`], ['URUTKAN', 'dari yang terbesar', `SELECT nama, SUM(jumlah * harga_satuan) AS total FROM pesanan ${JC} GROUP BY nama ORDER BY total DESC`]]],
 ];
 export const SQLQ = {
@@ -127,7 +127,7 @@ export const CQ = {
     p: { k: 'PILIH', cols: ['id_pesanan', 'jumlah', 'harga_satuan'] },
     x1: { k: 'GABUNG', table: 'pelanggan', hint: 'Nama produk ada di tabel produk, bukan di tabel pelanggan.' },
     x2: { k: 'SARING', col: 'id_produk', op: '=', val: 'P01', hint: 'P01 adalah gantungan kunci batik, sedangkan tas anyaman pandan adalah P02.' } } },
-  K4: { from: 'pesanan', title: 'K4 · Banyak terjual per produk', need: ['k'], win: 'K4: P01 10, P02 5, P03 3, P04 5.', cards: {
+  K4: { from: 'pesanan', title: 'K4 · Jumlah terjual per produk', need: ['k'], win: 'K4: P01 10, P02 5, P03 3, P04 5.', cards: {
     k: { k: 'KELOMPOKKAN', col: 'id_produk', fn: 'SUM', of: 'jumlah' },
     x1: { k: 'KELOMPOKKAN', col: 'id_produk', fn: 'COUNT', hint: 'COUNT menghitung jumlah pesanan, bukan jumlah barang yang terjual.' },
     x2: { k: 'KELOMPOKKAN', col: 'id_pelanggan', fn: 'SUM', of: 'jumlah', hint: 'Yang ditanyakan adalah setiap produk, bukan setiap pelanggan.' },
@@ -609,7 +609,7 @@ function createTeams(root, ctx) {
   const EXTRA = [
     ['Q1', 'Pelanggan di ruang guru', [['', 'pelanggan', 'SELECT * FROM pelanggan'], ['SARING', "kontak = 'Ruang guru'", "SELECT * FROM pelanggan WHERE kontak = 'Ruang guru'"], ['PILIH', 'nama', "SELECT nama FROM pelanggan WHERE kontak = 'Ruang guru'"]]],
     ['Q2', 'Pesanan dengan jumlah lebih dari 2', [['', 'pesanan', 'SELECT * FROM pesanan'], ['SARING', 'jumlah > 2', 'SELECT * FROM pesanan WHERE jumlah > 2'], ['PILIH', 'id_pesanan, jumlah', 'SELECT id_pesanan, jumlah FROM pesanan WHERE jumlah > 2']]],
-    ['Q3', 'Banyak pesanan per tanggal 16/10', [['', 'pesanan', 'SELECT * FROM pesanan'], ['SARING', "tanggal = '16/10'", "SELECT * FROM pesanan WHERE tanggal = '16/10'"], ['PILIH', 'id_pesanan, id_pelanggan', "SELECT id_pesanan, id_pelanggan FROM pesanan WHERE tanggal = '16/10'"]]],
+    ['Q3', 'Jumlah pesanan per tanggal 16/10', [['', 'pesanan', 'SELECT * FROM pesanan'], ['SARING', "tanggal = '16/10'", "SELECT * FROM pesanan WHERE tanggal = '16/10'"], ['PILIH', 'id_pesanan, id_pelanggan', "SELECT id_pesanan, id_pelanggan FROM pesanan WHERE tanggal = '16/10'"]]],
   ];
   const deckAll = [...CARDQ, ...EXTRA];
   const db = makeDb(SCHEMA);

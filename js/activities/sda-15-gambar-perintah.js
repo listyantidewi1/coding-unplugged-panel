@@ -189,7 +189,7 @@ function editor(ctx, { max = 16 } = {}) {
       });
       return el('span', { class: 'gp-kartu', 'data-i': i }, DIR[c.d][2], num, del);
     }) : [el('span', { class: 'gp-kosong' }, 'Ketuk kartu di bawah. Ketuk angka pada kartu untuk mengubahnya.')]));
-    count.textContent = `Banyak perintah: ${prog.length}`;
+    count.textContent = `Jumlah perintah: ${prog.length}`;
   };
   const add = (c) => {
     if (locked) return;

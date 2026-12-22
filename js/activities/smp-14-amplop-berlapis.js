@@ -247,7 +247,7 @@ export default {
       const ask = (prompt, opts, columns = 1, subject = null) => choice(wrap, { prompt, subject, ctx, shuffle: true, onRight: next, columns, options: opts.map(([l, correct]) => ({ label: String(l), correct })) });
       if (r === 0) {
         const name = ctx.rand.pick(Object.keys(DNS));
-        ask(`Komputer tidak mengerti nama. Tanya DNS: alamat IP ${name} adalah …`, Object.values(DEVICES).map((d) => [d.ip, d.ip === DNS[name]]), 3,
+        ask(`Komputer tidak mengerti nama, jadi komputer bertanya kepada DNS. Alamat IP ${name} adalah …`, Object.values(DEVICES).map((d) => [d.ip, d.ip === DNS[name]]), 3,
           el('table', { class: 'kls-tabel ab-dns' }, el('thead', null, el('tr', null, el('th', null, 'Nama'), el('th', null, 'Alamat IP'))), el('tbody', null, ...Object.entries(DNS).map(([n, ip]) => el('tr', null, el('td', null, n), el('td', null, ip))))));
       } else if (r === 1) wrapRound(wrap, ctx, { msg: MESSAGE, from: 'rani', name: 'perpus.sekolah', done: next });
       else if (r === 2) routeRound(wrap, ctx, { from: 'rani', to: 'perpus', prompt: 'Antar amplop Rani ke Server Perpustakaan (10.3.0.7). Ketuk perangkat satu per satu dari laptop Rani, melewati router, sampai ke server.', done: next });

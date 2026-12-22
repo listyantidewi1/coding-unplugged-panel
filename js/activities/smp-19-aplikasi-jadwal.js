@@ -172,7 +172,7 @@ export default {
       if (r === 0) spotRound(wrap, ctx, { done: next });
       else if (r === 1) ask('Tim hanya sempat memperbaiki tiga masalah minggu ini. Masalah mana yang harus didahulukan?', [['"Hapus Semua" tanpa konfirmasi, tidak ada tombol kembali, dan hari yang hanya ditandai warna (tingkat 3)', true], ['Judul, istilah teknis, dan ikon rumah'], ['Judul, warna tombol, dan ukuran huruf'], ['Yang paling mudah diperbaiki saja']]);
       else if (r === 2) fixRound(wrap, ctx, { done: next });
-      else if (r === 3) ask('Data uji: waktu A 25, 40, 32, 43 detik; waktu B 12, 15, 10, 13 detik. Rata-ratanya?', [['A 35 detik, B 12,5 detik', true], ['A 140 detik, B 50 detik'], ['A 32 detik, B 12 detik'], ['A 43 detik, B 10 detik']], 2, dataTable(),
+      else if (r === 3) ask('Data uji mencatat waktu A 25, 40, 32, dan 43 detik, serta waktu B 12, 15, 10, dan 13 detik. Berapa rata-ratanya?', [['A 35 detik, B 12,5 detik', true], ['A 140 detik, B 50 detik'], ['A 32 detik, B 12 detik'], ['A 43 detik, B 10 detik']], 2, dataTable(),
         () => ask('Kira-kira berapa kali lebih cepat desain B, dan berapa jumlah kesalahan pada A dan B?', [['2,8 kali; A 6 kesalahan, B 1 kesalahan', true], ['22,5 kali; A 6, B 1'], ['2,8 kali; A 1,5, B 0,25'], ['3,5 kali; A 4, B 0']], 2, dataTable()));
       else if (r === 4) ask('Keempat penguji mencoba desain A lebih dulu. Mengapa hasilnya mungkin terlalu menguntungkan B?', [['Ketika mencoba B, mereka sudah mengenal tugasnya. Separuh penguji sebaiknya mencoba B lebih dulu', true], ['Karena desain B berwarna lebih cerah'], ['Karena empat penguji sudah cukup banyak'], ['Tidak ada masalah, karena urutan tidak berpengaruh']]);
       else if (r === 5) tryRound(wrap, ctx, { done: next });

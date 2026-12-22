@@ -200,7 +200,7 @@ function createPassword(root, ctx) {
     wrap.replaceChildren(el('p', { class: 'prompt' }, 'Pilih panjang dan jenis karakter untuk sebuah kata sandi rekaan. Layar ini tidak meminta kata sandi apa pun.'),
       el('div', { class: 'seg' }, SETS.map(([id, c, l]) => onTap(el('button', { class: `seg-btn ${on.has(id) ? 'on' : ''}`, type: 'button' }, `${l} (${c})`), () => { if (on.has(id) && on.size > 1) on.delete(id); else on.add(id); draw(); }))),
       el('div', { class: 'kode-baris' }, button('−', () => { len = Math.max(1, len - 1); draw(); }, 'small'), el('b', { class: 'sg-k' }, `${len} karakter`), button('+', () => { len = Math.min(24, len + 1); draw(); }, 'small')),
-      el('div', { class: 'sg-hitung' }, el('div', null, el('small', null, 'Banyak kemungkinan'), el('b', null, `${n}^${len} ≈ ${total < 1e15 ? Math.round(total).toLocaleString('id-ID') : total.toExponential(2).replace('e+', ' × 10^')}`)),
+      el('div', { class: 'sg-hitung' }, el('div', null, el('small', null, 'Jumlah kemungkinan'), el('b', null, `${n}^${len} ≈ ${total < 1e15 ? Math.round(total).toLocaleString('id-ID') : total.toExponential(2).replace('e+', ' × 10^')}`)),
         el('div', null, el('small', null, 'Waktu paling lama (1 miliar tebakan/detik)'), el('b', null, humanTime(t)))),
       el('p', { class: 'reveal info' }, 'Ingat bahwa kata umum, nama, dan tanggal lahir ditebak lebih dulu, jadi kata sandi yang panjang saja tidak cukup. Pakai kata sandi yang berbeda untuk setiap akun.'));
   }

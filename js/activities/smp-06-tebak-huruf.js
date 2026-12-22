@@ -56,7 +56,7 @@ export default {
       else if (r === 6) letterGame(wrap, ctx, { sentence: ctx.rand.pick(SENTENCES), done: next });
       else if (r === 7) ask('Berapa total tebakan dan rata-rata tebakan per huruf pada catatan Rina?', [['Total 50, rata-rata sekitar 2,8', true], ['Total 18, rata-rata 1'], ['Total 50, rata-rata 27'], ['Total 45, rata-rata 2,5']], 2, recordView());
       else if (r === 8) ask('Mengapa huruf di akhir kata biasanya mudah ditebak?', [['Setelah beberapa huruf, hanya sedikit kata yang mungkin', true], ['Karena huruf akhir selalu vokal'], ['Karena huruf akhir paling sering A'], ['Karena penebak sudah lelah']], 1, recordView());
-      else ask('Baca: MNGP KT MSH BS MMBC KLMT N? Apa artinya bagi komputer?', [['"Mengapa kita masih bisa membaca kalimat ini?" Teks bisa ditebak, jadi bisa disimpan lebih hemat', true], ['"Mengapa kita masih bisa membaca kalimat ini?" Huruf vokal tidak pernah perlu disimpan'], ['"Mangga kita masih basah?" Komputer tidak bisa membacanya'], ['Kalimat ini tidak bisa dibaca sama sekali']], 1);
+      else ask('Kamu masih bisa membaca "MNGP KT MSH BS MMBC KLMT N?". Apa artinya bagi komputer?', [['"Mengapa kita masih bisa membaca kalimat ini?" Teks bisa ditebak, jadi bisa disimpan lebih hemat', true], ['"Mengapa kita masih bisa membaca kalimat ini?" Huruf vokal tidak pernah perlu disimpan'], ['"Mangga kita masih basah?" Komputer tidak bisa membacanya'], ['Kalimat ini tidak bisa dibaca sama sekali']], 1);
     }
     render();
   },

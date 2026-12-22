@@ -26,7 +26,7 @@ export const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) 
 export function sizeSteps(wm, hm, fps = 25, seconds = 60) {
   const dots = wm * 100 * hm * 100;
   return [
-    { q: `Banyak titik: ${wm * 100} × ${hm * 100} =`, a: dots, unit: 'titik' },
+    { q: `Jumlah titik: ${wm * 100} × ${hm * 100} =`, a: dots, unit: 'titik' },
     { q: `Satu gambar penuh: ${fmt(dots)} titik × 3 byte =`, a: dots * 3, unit: 'byte' },
     { q: `Satu detik video (${fps} gambar): ${fmt(dots * 3)} × ${fps} =`, a: dots * 3 * fps, unit: 'byte' },
     { q: `${seconds} detik video: ${fmt(dots * 3 * fps)} × ${seconds} =`, a: dots * 3 * fps * seconds, unit: 'byte' },

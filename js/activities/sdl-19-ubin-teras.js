@@ -256,7 +256,7 @@ function editor(ctx) {
       return box;
     };
     list.replaceChildren(...(prog.length ? prog.map((c, i) => card(c, prog, i, [i])) : [el('span', { class: 'ubt-kosong' }, 'Ketuk kartu di bawah untuk menyusun program.')]));
-    count.textContent = `Banyak kartu: ${countCards(prog)}`;
+    count.textContent = `Jumlah kartu: ${countCards(prog)}`;
     closeBtn.disabled = !openPath.length;
   };
   const add = (c) => {

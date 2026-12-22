@@ -34,7 +34,7 @@ export function cara2(data) {
 export default {
   id: 'smp-10-salaman',
   title: 'Semua Bersalaman',
-  topic: 'Banyak langkah algoritma: n(n − 1)/2 lawan n',
+  topic: 'Jumlah langkah algoritma: n(n − 1)/2 lawan n',
   jenjang: 'smp',
   age: '13–15 tahun',
   icon: '🤝',

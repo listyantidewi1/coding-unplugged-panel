@@ -176,7 +176,7 @@ export default {
       const ask = (prompt, opts, columns = 1, subject = null, onRight = next) => choice(wrap, { prompt, subject, ctx, shuffle: true, onRight, columns, options: opts.map(([l, correct]) => ({ label: String(l), correct })) });
       if (r === 0) componentRound(wrap, ctx, { done: next });
       else if (r === 1) traceRound(wrap, ctx, { prog: PROG1, done: next });
-      else if (r === 2) ask('Program penggandaan: apa keluarannya?', [['2, 4, 8', true], ['1, 2, 4, 8'], ['2, 4, 6, 8'], ['2, 4, 8, 16']], 2, memoryView(load(DOUBLE)), () => ask('Berapa langkah sampai BERHENTI?', [[21, true], [18], [24], [7]], 4));
+      else if (r === 2) ask('Apa keluaran program penggandaan ini?', [['2, 4, 8', true], ['1, 2, 4, 8'], ['2, 4, 6, 8'], ['2, 4, 8, 16']], 2, memoryView(load(DOUBLE)), () => ask('Berapa langkah sampai BERHENTI?', [[21, true], [18], [24], [7]], 4));
       else if (r === 3) ask('Isi kotak 13 diganti menjadi 10. Apa yang terjadi?', [['Program tidak pernah berhenti, karena 2, 4, 8, 16, … tidak pernah tepat 10, jadi A tidak pernah 0', true], ['Berhenti setelah menampilkan 2, 4, 8, 10'], ['Muncul ERROR di langkah pertama'], ['Berhenti setelah menampilkan 16']], 1, memoryView(load({ ...DOUBLE, 13: 10 })));
       else if (r === 4) writeRound(wrap, ctx, { task: TASKS.mundur, done: next });
       else if (r === 5) writeRound(wrap, ctx, { task: TASKS.jumlah, done: next });

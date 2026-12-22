@@ -206,7 +206,7 @@ function createStudio(root, ctx, mode) {
       return node;
     }) : [el('span', { class: 'gn-kosong' }, team && phase === 'buat' ? 'Tim B menyusun tarian setelah gerakan bernama selesai.' : 'Ketuk kartu untuk menyusun tarian.')]));
     const flat = expand(dance, named).length;
-    counter.textContent = `Banyak gerakan: ${flat} · kartu tanpa nama: ${flat} · kartu dengan nama: ${cardsWithNames(dance, named)}`;
+    counter.textContent = `Jumlah gerakan: ${flat} · kartu tanpa nama: ${flat} · kartu dengan nama: ${cardsWithNames(dance, named)}`;
     palette.replaceChildren(
       ...Object.keys(MOVES).map((k) => onTap(el('button', { class: 'gn-pilih', type: 'button', title: MOVES[k].label, 'data-m': k }, MOVES[k].icon, el('small', null, MOVES[k].label)), () => addMove(k))),
       ...named.map((n) => onTap(el('button', { class: 'gn-pilih bernama', type: 'button', 'data-m': n.id }, n.icon, el('small', null, n.name)), () => addCard(n.id))));

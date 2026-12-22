@@ -93,9 +93,9 @@ export default {
       const ask = (prompt, opts, subject, columns = 1, shuffle = true) => choice(wrap, { prompt, subject, ctx, onRight: next, columns, options: (shuffle ? ctx.rand.shuffle(opts) : opts).map(([label, correct]) => ({ label, correct })) });
       if (r === 0) lightsRound(wrap, ctx, next);
       else if (r <= 3) chatRound(wrap, ctx, CHATS[r - 1], next);
-      else if (r === 4) ask('Sebuah PIN terdiri dari 4 angka, dan setiap angka bisa 0 sampai 9. Jadi, banyak kemungkinannya adalah 10 × 10 × 10 × 10. Berapa hasilnya? Ketuk jawabanmu.', [['10.000', true], ['40'], ['1.000'], ['4.000']], null, 4, false);
+      else if (r === 4) ask('Sebuah PIN terdiri dari 4 angka, dan setiap angka bisa 0 sampai 9. Jadi, jumlah kemungkinannya adalah 10 × 10 × 10 × 10. Berapa hasilnya? Ketuk jawabanmu.', [['10.000', true], ['40'], ['1.000'], ['4.000']], null, 4, false);
       else if (r === 5) ask('Sekarang PIN-nya terdiri dari 6 angka, dan setiap angka tetap bisa 0 sampai 9. Ada berapa banyak kemungkinan PIN? Ketuk jawabanmu.', [['1.000.000', true], ['60'], ['100.000'], ['600.000']], null, 4, false);
-      else if (r === 6) ask('Sebuah kata sandi terdiri dari 3 huruf kecil, dan setiap huruf bisa a sampai z (26 huruf). Jadi, banyak kemungkinannya adalah 26 × 26 × 26. Berapa hasilnya? Ketuk jawabanmu.', [['17.576', true], ['78'], ['2.600'], ['676']], null, 4, false);
+      else if (r === 6) ask('Sebuah kata sandi terdiri dari 3 huruf kecil, dan setiap huruf bisa a sampai z (26 huruf). Jadi, jumlah kemungkinannya adalah 26 × 26 × 26. Berapa hasilnya? Ketuk jawabanmu.', [['17.576', true], ['78'], ['2.600'], ['676']], null, 4, false);
       else if (r === 7) ask('Jika PIN ditambah satu angka lagi, apa yang terjadi pada banyak kemungkinannya? Ketuk jawabanmu.', [['10 kali lipat', true], ['bertambah 10'], ['2 kali lipat'], ['tetap sama']], null, 2, false);
       else if (r === 8) ask('Kata sandi yang kuat sulit ditebak orang lain. Kata sandi mana yang paling kuat? Ketuk jawabanmu.', [['PayungKodok7SendokPelangi!', true], ['123456'], ['rina2015'], ['kucing']], null, 2);
       else ask('Rina memakai kata sandi "rina2015". Mengapa kata sandi ini lemah? Ketuk jawabanmu.', [
@@ -164,7 +164,7 @@ function createMeter(root, ctx) {
     out.replaceChildren(
       el('div', { class: 'sandi-baris' }, el('b', null, 'Panjang'), el('span', null, `${a.length} karakter`)),
       el('div', { class: 'sandi-baris' }, el('b', null, 'Jenis karakter'), el('span', null, Object.entries(a.sets).map(([k, on]) => el('span', { class: on ? 'ada' : 'tidak' }, `${on ? '✓' : '·'} ${k}`)))),
-      el('div', { class: 'sandi-baris' }, el('b', null, 'Banyak kemungkinan'), el('span', null, a.length ? `${a.pool}^${a.length} = ${sayNumber(a.log10)}` : '–')),
+      el('div', { class: 'sandi-baris' }, el('b', null, 'Jumlah kemungkinan'), el('span', null, a.length ? `${a.pool}^${a.length} = ${sayNumber(a.log10)}` : '–')),
       el('p', { class: `reveal ${a.level === 3 ? '' : a.level ? 'bad' : 'info'}` }, ['Ketik contoh kata sandi.', 'Lemah', 'Sedang', 'Kuat: panjang dan sulit ditebak'][a.level]),
       el('ul', { class: 'tanda-daftar' }, a.warn.map((w) => el('li', null, `⚠️ ${w}`))));
   };

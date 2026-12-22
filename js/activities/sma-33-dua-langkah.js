@@ -423,7 +423,7 @@ function createCalc(root, ctx) {
       el('div', { class: 'seg dl-jenis' }, KINDS.map(([k, l, c]) => onTap(el('button', { class: `seg-btn ${k === kind ? 'on' : ''}`, type: 'button' }, `${l} (${fmtNum(c)})`), () => { kind = k; len = k === 'frasa' ? 5 : k === 'pin' ? 6 : 8; ctx.sound.tap(); draw(); }))),
       el('div', { class: 'dl-panjang' }, button('−', () => { if (len > 1) { len--; draw(); } }), el('b', null, `${len} ${K[3]}`), button('+', () => { if (len < (kind === 'frasa' ? 8 : 24)) { len++; draw(); } })),
       el('div', { class: 'dl-hasil' },
-        el('div', null, el('span', null, 'Banyak kemungkinan'), el('b', null, `${fmtNum(K[2])}${SUP_POW(len)} ≈ ${sci(n)}`)),
+        el('div', null, el('span', null, 'Jumlah kemungkinan'), el('b', null, `${fmtNum(K[2])}${SUP_POW(len)} ≈ ${sci(n)}`)),
         el('div', null, el('span', null, 'Berkas curian (10¹⁰ tebakan/detik)'), el('b', { class: off > YEAR * 100 ? 'kuat' : off < 86400 ? 'lemah' : 'sedang' }, fmtTime(off)), el('div', { class: 'dl-batang' }, el('i', { style: { width: `${Math.min(100, Math.max(2, (lg / full) * 100))}%` } }))),
         el('div', null, el('span', null, 'Langsung di aplikasi (20 tebakan/jam)'), el('b', null, onlineText(n)))),
       el('small', { class: 'dl-catatan' }, 'Ini adalah waktu untuk mencoba semua kemungkinan. Rata-rata penyerang menemukannya dalam sekitar separuh waktu itu. Kata sandi yang berpola (nama, tahun, tanda seru) ditebak jauh lebih cepat.'));

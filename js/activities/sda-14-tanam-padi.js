@@ -206,7 +206,7 @@ function programBoard(ctx, { onChange } = {}) {
       return box;
     };
     list.replaceChildren(...(prog.length ? prog.map((c, i) => card(c, prog, i, [i])) : [el('span', { class: 'tp-kosong' }, 'Ketuk kartu di bawah ini untuk menyusun program.')]));
-    count.textContent = `Banyak kartu: ${countCards(prog)}`;
+    count.textContent = `Jumlah kartu: ${countCards(prog)}`;
     closeBtn.disabled = !open;
     onChange?.(prog);
   };

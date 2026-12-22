@@ -522,7 +522,7 @@ function createAssembler(root, ctx) {
     onRun: (ids) => {
       if (!ids) { say(msg, 'bad', 'Isi keenam slot terlebih dahulu.'); return; }
       const s = scripted(ids);
-      out.replaceChildren(answerView(s, false), el('div', { class: 'kode-baris' }, button('Nilai dengan rubrik', () => { out.replaceChildren(); codeRound(out, ctx, { prompt: 'Beri kode jawaban rakitanmu', sents: s, hint: codeHint, done: () => {} }); }, 'primary'), button('Tunjukkan kunci', () => out.replaceChildren(answerView(s)))));
+      out.replaceChildren(answerView(s, false), el('div', { class: 'kode-baris' }, button('Nilai dengan rubrik', () => { out.replaceChildren(); codeRound(out, ctx, { prompt: 'Beri kode untuk jawaban rakitanmu.', sents: s, hint: codeHint, done: () => {} }); }, 'primary'), button('Tunjukkan kunci', () => out.replaceChildren(answerView(s)))));
       say(msg, '', 'Jawabannya sudah muncul. Nilai sendiri dengan rubrik, lalu ganti kartu dan bandingkan.');
     } });
   wrap.append(el('p', { class: 'prompt' }, 'Perakit prompt: naskah upacara hemat air'), a, out, msg);

@@ -360,7 +360,7 @@ function globalRound(area, ctx, { oops, done }) {
 }
 
 // Misi 6: code review table.
-export const TINJAU = () => [['Banyak baris', String(ORIG().length), String(RING().length)], ['Blok yang mirip', 'lima', 'tidak ada'], ['Menambah Sabtu', '5 diubah + 4 ditambah', 'R1 saja'], ['Risiko salah salin', 'tinggi', 'tidak ada'], ['Bisa diuji sendiri', 'seluruh program', 'petugas(3)']];
+export const TINJAU = () => [['Jumlah baris', String(ORIG().length), String(RING().length)], ['Blok yang mirip', 'lima', 'tidak ada'], ['Menambah Sabtu', '5 diubah + 4 ditambah', 'R1 saja'], ['Risiko salah salin', 'tinggi', 'tidak ada'], ['Bisa diuji sendiri', 'seluruh program', 'petugas(3)']];
 const TINJAU_HINT = ['Hitung semua baris versi awal, yaitu baris 1 ditambah lima blok berisi 4 baris.', 'Versi ringkas: baris 1 ditambah R1–R8.', 'Senin sampai Jumat masing-masing memiliki blok sendiri yang mirip.', 'Versi ringkas hanya memiliki satu fungsi.', 'Ingat Misi 1. Lima % 5 diubah dan satu blok empat baris ditambah.', 'Ingat Misi 2. Hanya daftar hari yang berubah.', 'Bug Kamis lahir dari menyalin blok.', 'Tidak ada blok yang disalin di versi ringkas.', 'Versi awal tidak memiliki bagian yang bisa dipanggil sendiri.', 'Fungsi bisa dipanggil sendiri untuk diuji, misalnya untuk hari Kamis.'];
 function tinjauRound(area, ctx, { oops, done }) {
   const msg = msg38('Isi tabel dari kiri ke kanan dan dari atas ke bawah.');

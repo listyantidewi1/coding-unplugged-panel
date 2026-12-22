@@ -83,7 +83,7 @@ export function tracer(lines, { opts = {}, title = '', onEnd = null, onStep = nu
     const st = r.state; const vars = flat(st);
     const names = Object.keys(vars).filter((n) => !hideVars.includes(n));
     const changed = names.filter((n) => JSON.stringify(vars[n]) !== JSON.stringify(prev[n]));
-    const msg = st.error ? el('p', { class: `sk-error ${st.error.kind}` }, `${st.error.kind === 'batas' ? '⏱' : '⚠'} ${st.error.message}`)
+    const msg = st.error ? el('p', { class: `sk-galat ${st.error.kind}` }, `${st.error.kind === 'batas' ? '⏱' : '⚠'} ${st.error.message}`)
       : st.done ? el('p', { class: 'sk-beres' }, `✓ Program selesai (${st.steps} langkah).`) : null;
     host.replaceChildren(
       el('div', { class: 'sk-jejak-kode' }, title ? el('b', null, title) : null, codeView(lines, { hl: last && !st.done ? [last.line] : [], warn: st.error ? [st.error.line] : [], counts: showCounts ? counts : null })),
@@ -141,7 +141,7 @@ export function pyTracer(lines, { opts = {}, onEnd = null, onStep = null, speed 
     const names = Object.keys(vars).filter((n) => !hideVars.includes(n) && !(vars[n] && ['fn', 'class', 'mod', 'superfn'].includes(vars[n].py)));
     const changed = names.filter((n) => JSON.stringify(vars[n]) !== JSON.stringify(prev[n]));
     const e = st.error;
-    const msg = e ? el('div', { class: `sk-error ${e.type === 'Batas' ? 'batas' : ''}` }, e.type === 'Batas' ? `⏱ ${e.message}` : `⚠ Baris ${labels?.[e.line] ?? e.line + 1} · ${e.type}: ${e.message}`, e.type !== 'Batas' && e.penjelasan ? el('small', { class: 'sk-penjelasan' }, e.penjelasan) : null)
+    const msg = e ? el('div', { class: `sk-galat ${e.type === 'Batas' ? 'batas' : ''}` }, e.type === 'Batas' ? `⏱ ${e.message}` : `⚠ Baris ${labels?.[e.line] ?? e.line + 1} · ${e.type}: ${e.message}`, e.type !== 'Batas' && e.penjelasan ? el('small', { class: 'sk-penjelasan' }, e.penjelasan) : null)
       : st.done ? el('p', { class: 'sk-beres' }, `✓ Program selesai (${st.steps} langkah).`) : null;
     host.replaceChildren(
       el('div', { class: 'sk-jejak-kode' }, pyCode(lines, { labels, hl: last && !st.done && !e ? [last.line] : [], warn: e && e.line != null ? [e.line] : [], counts: showCounts ? counts : null })),
