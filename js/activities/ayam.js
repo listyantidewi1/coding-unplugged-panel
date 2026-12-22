@@ -367,9 +367,9 @@ export const paudAyamTersesat = {
       });
       drawStrip();
       wrap.append(
-        el('p', { class: 'prompt' }, 'Program teman ini punya satu panah yang salah, sehingga anak ayam tidak sampai ke kandang. Tekan Satu Langkah untuk menelusurinya. Setelah menemukannya, ketuk panah yang salah dan pilih panah yang benar.'),
+        el('p', { class: 'prompt' }, 'Program buatan teman ini memiliki satu panah yang salah, sehingga anak ayam tidak sampai ke kandang. Tekan tombol Satu Langkah untuk menjalankan panahnya satu per satu. Jika sudah menemukan panah yang salah, ketuk panah itu, lalu pilih panah yang benar.'),
         el('div', { class: 'yard-layout' }, board.node,
-          el('div', { class: 'yard-side' }, el('div', { class: 'label' }, 'Program teman:'), strip, picker, el('div', { class: 'row' }, go, step), msg)));
+          el('div', { class: 'yard-side' }, el('div', { class: 'label' }, 'Program buatan teman:'), strip, picker, el('div', { class: 'row' }, go, step), msg)));
     }
     render();
   },

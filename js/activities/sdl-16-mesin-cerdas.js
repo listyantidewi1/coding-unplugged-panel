@@ -96,7 +96,7 @@ export default {
   jenjang: 'sd-lanjut',
   age: '10–12 tahun',
   icon: '🧠',
-  source: { name: 'Gagasan pembelajaran KA untuk anak', url: 'https://www.csunplugged.org/en/topics/' },
+  source: { name: 'gagasan pembelajaran KA untuk anak dari CS Unplugged', url: 'https://www.csunplugged.org/en/topics/' },
   rounds: 10,
   maxPlayers: 4,
   goal: 'Murid membedakan mesin yang menjalankan aturan tetap dan mesin yang dilatih dengan banyak contoh, menjodohkan indra dengan sensor, dan menimbang cerita pemakaian KA yang membantu atau merugikan.',

@@ -12,7 +12,7 @@ export function say(msg, kind, text) {
 export function pickTeams(wrap, title, start, n0 = 2) {
   let n = n0;
   const draw = () => wrap.replaceChildren(el('p', { class: 'prompt' }, title),
-    el('p', { class: 'reveal info' }, 'Berapa tim?'),
+    el('p', { class: 'reveal info' }, 'Berapa tim yang akan bermain?'),
     el('div', { class: 'seg sk-tim' }, [2, 3, 4].map((x) => onTap(el('button', { class: `seg-btn ${n === x ? 'on' : ''}`, type: 'button' }, `${x} tim`), () => { n = x; draw(); }))),
     el('div', { class: 'kode-baris' }, button('Mulai ➜', () => start(n), 'primary')));
   draw();

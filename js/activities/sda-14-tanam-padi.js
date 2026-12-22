@@ -119,18 +119,18 @@ const Q5 = [L(4, 'M', 'T'), 'K', 'M', 'K', 'T', L(3, 'M', 'T')];
 // Worksheet questions 1–5, in order. After a right answer the field plays
 // the program so the class sees why.
 const PLAN = [
-  { f: 's1', prog: LONG, prompt: 'Ini program robot untuk Sawah 1, ditulis panjang tanpa kartu ULANGI. Hitung kartunya: setiap ➡️ MAJU dan 🌱 TANAM dihitung satu. Ada berapa kartu? Ketuk jawabanmu.', opts: [6, 8, 12, 14], ans: 12 },
-  { f: 's1', prompt: 'Program panjang ini bisa diringkas dengan kartu ULANGI. Program singkat mana yang membuat robot bekerja persis sama? Ketuk jawabanmu.', subject: () => progNode(LONG),
+  { f: 's1', prog: LONG, prompt: 'Ini adalah program robot untuk Sawah 1. Program ini ditulis panjang, tanpa kartu ULANGI. Setiap kartu ➡️ MAJU dan 🌱 TANAM dihitung satu. Ada berapa kartu di program ini? Ketuk jawabanmu.', opts: [6, 8, 12, 14], ans: 12 },
+  { f: 's1', prompt: 'Program yang panjang ini bisa diringkas dengan kartu ULANGI. Program singkat mana yang membuat robot bekerja persis sama seperti program panjangnya? Ketuk jawabanmu.', subject: () => progNode(LONG),
     progOpts: [[L(6, 'M', 'T')], [L(6, 'T', 'M')], [L(12, 'M', 'T')], [L(3, 'M', 'T')]], playAns: [L(6, 'M', 'T')] },
-  { f: 's1', prog: [L(6, 'M', 'T')], prompt: 'Hitung kartu program singkat ini. Kartu ULANGI dihitung satu, lalu tambahkan kartu di dalam kurungnya. Ada berapa kartu? Ketuk jawabanmu.', opts: [2, 3, 4, 7], ans: 3 },
-  { f: 's1', prog: [L(4, 'M', 'T', 'T')], prompt: 'Bayangkan robot menjalankan program ini di Sawah 1. Setiap 🌱 menanam satu bibit. Berapa bibit yang ditanam seluruhnya? Ketuk jawabanmu.', opts: [4, 6, 8, 12], ans: 8 },
-  { f: 's1', prog: [L(3, 'M', 'M', 'T')], prompt: 'Bayangkan robot menjalankan program ini dari pematang. Robot maju dulu, baru menanam. Petak nomor berapa saja yang ditanami? Ketuk jawabanmu.', opts: ['1, 3, 5', '2, 4, 6', '1, 2, 3', '3 dan 6'], ans: '2, 4, 6' },
-  { f: 's2', prog: [L(7, 'M', 'T')], prompt: 'Ini program Raka untuk Sawah 2. Ada petak yang terlewat dan tidak ditanami. Petak nomor berapa itu? Ketuk jawabanmu.', opts: ['1', '7', '8', 'tidak ada'], ans: '8' },
-  { f: 's2', prog: [L(7, 'M', 'T')], prompt: 'Perbaiki program Raka supaya semua petak di Sawah 2 ditanami. Angka ULANGI berapa KALI ( ➡️ 🌱 ) yang benar? Ketuk jawabanmu.', opts: [6, 7, 8, 9], ans: 8, playAns: [L(8, 'M', 'T')] },
-  { f: 's2', prog: [L(8, 'T', 'M')], prompt: 'Program Sari: ULANGI 8 KALI ( 🌱 ➡️ ). Robot menanam dulu, baru maju. Di mana bibit pertama ditanam? Ketuk jawabanmu.', opts: ['di pematang', 'di petak 1'], ans: 'di pematang' },
-  { f: 's2', prog: [L(8, 'T', 'M')], prompt: 'Program Sari menanam bibit pertama di pematang. Bagaimana cara memperbaikinya supaya semua bibit masuk ke petak? Ketuk jawabanmu.', opts: ['tukar urutan kartu menjadi ( ➡️ 🌱 )', 'ganti angkanya menjadi 9', 'tambah satu ➡️ di akhir'], ans: 'tukar urutan kartu menjadi ( ➡️ 🌱 )', playAns: [L(8, 'M', 'T')] },
-  { f: 'dua', prog: Q5, prompt: 'Tantangan sawah dua baris! Ikuti program ini dengan jarimu: robot menanam di baris atas, lalu berbelok dan menanam di baris bawah. Berapa bibit yang ditanam seluruhnya? Ketuk jawabanmu.', opts: [6, 7, 8, 9], ans: 8 },
-  { f: 'dua', prog: Q5, prompt: 'Ikuti program yang sama sampai selesai. Ingat, setiap ↪️ membuat robot berbelok ke kanan. Di akhir program, robot menghadap ke mana? Ketuk jawabanmu.', opts: ['➡️ kanan', '⬇️ bawah', '⬅️ kiri', '⬆️ atas'], ans: '⬅️ kiri' },
+  { f: 's1', prog: [L(6, 'M', 'T')], prompt: 'Sekarang hitung kartu di program singkat ini. Kartu ULANGI dihitung satu, lalu tambahkan kartu yang ada di dalam kurungnya. Ada berapa kartu seluruhnya? Ketuk jawabanmu.', opts: [2, 3, 4, 7], ans: 3 },
+  { f: 's1', prog: [L(4, 'M', 'T', 'T')], prompt: 'Bayangkan robot menjalankan program ini di Sawah 1. Setiap kartu 🌱 membuat robot menanam satu bibit. Berapa bibit yang ditanam seluruhnya? Ketuk jawabanmu.', opts: [4, 6, 8, 12], ans: 8 },
+  { f: 's1', prog: [L(3, 'M', 'M', 'T')], prompt: 'Bayangkan robot menjalankan program ini mulai dari pematang. Robot maju dulu, baru menanam. Petak nomor berapa saja yang akan ditanami? Ketuk jawabanmu.', opts: ['1, 3, 5', '2, 4, 6', '1, 2, 3', '3 dan 6'], ans: '2, 4, 6' },
+  { f: 's2', prog: [L(7, 'M', 'T')], prompt: 'Ini adalah program buatan Raka untuk Sawah 2. Ada satu petak yang terlewat dan tidak ditanami. Petak nomor berapa itu? Ketuk jawabanmu.', opts: ['1', '7', '8', 'tidak ada'], ans: '8' },
+  { f: 's2', prog: [L(7, 'M', 'T')], prompt: 'Perbaiki program Raka supaya semua petak di Sawah 2 ditanami. Berapa angka yang benar untuk ULANGI … KALI ( ➡️ 🌱 )? Ketuk jawabanmu.', opts: [6, 7, 8, 9], ans: 8, playAns: [L(8, 'M', 'T')] },
+  { f: 's2', prog: [L(8, 'T', 'M')], prompt: 'Sari menulis program ULANGI 8 KALI ( 🌱 ➡️ ). Dengan program ini, robot menanam dulu, baru maju. Di mana bibit pertama akan ditanam? Ketuk jawabanmu.', opts: ['di pematang', 'di petak 1'], ans: 'di pematang' },
+  { f: 's2', prog: [L(8, 'T', 'M')], prompt: 'Program Sari membuat bibit pertama jatuh di pematang. Bagaimana cara memperbaikinya supaya semua bibit masuk ke petak sawah? Ketuk jawabanmu.', opts: ['tukar urutan kartunya menjadi ( ➡️ 🌱 )', 'ganti angkanya menjadi 9', 'tambahkan satu ➡️ di akhir'], ans: 'tukar urutan kartunya menjadi ( ➡️ 🌱 )', playAns: [L(8, 'M', 'T')] },
+  { f: 'dua', prog: Q5, prompt: 'Sekarang ada tantangan di sawah dua baris! Ikuti program ini dengan jarimu. Robot menanam di baris atas, lalu berbelok dan menanam di baris bawah. Berapa bibit yang ditanam seluruhnya? Ketuk jawabanmu.', opts: [6, 7, 8, 9], ans: 8 },
+  { f: 'dua', prog: Q5, prompt: 'Ikuti program yang sama sampai selesai. Ingat, setiap kartu ↪️ membuat robot berbelok ke kanan. Di akhir program, robot menghadap ke arah mana? Ketuk jawabanmu.', opts: ['➡️ kanan', '⬇️ bawah', '⬅️ kiri', '⬆️ atas'], ans: '⬅️ kiri' },
 ];
 
 function round(wrap, ctx, p, next) {
@@ -161,8 +161,8 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menulis program robot dengan kartu MAJU, TANAM, dan BELOK KANAN, meringkasnya dengan ULANGI, menghitung bibit, dan memperbaiki program yang melewatkan petak.',
   extraModes: [
-    { id: 'program', icon: '🤖', label: 'Papan Program', desc: 'Pilih sawah, susun kartu program sendiri, lalu jalankan robotnya dan lihat petak mana yang ditanami.', create: createBoard },
-    { id: 'tebak', icon: '🔎', label: 'Tebak Petak Terlewat', desc: 'Satu tim mengubah program supaya ada satu kesalahan, lalu tim lain menebak petak mana yang akan kosong.', create: createGuess },
+    { id: 'program', icon: '🤖', label: 'Papan Program', desc: 'Pilih sawahnya, susun sendiri kartu programnya, lalu jalankan robot untuk melihat petak mana saja yang ditanami.', create: createBoard },
+    { id: 'tebak', icon: '🔎', label: 'Tebak Petak Terlewat', desc: 'Satu tim mengubah program sehingga ada satu kesalahan, lalu tim lain menebak petak mana yang akan kosong.', create: createGuess },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act tanam-padi' });
@@ -205,7 +205,7 @@ function programBoard(ctx, { onChange } = {}) {
       box.addEventListener('click', (e) => { if (e.target === box && !locked) { open = c; draw(); } });
       return box;
     };
-    list.replaceChildren(...(prog.length ? prog.map((c, i) => card(c, prog, i, [i])) : [el('span', { class: 'tp-kosong' }, 'Ketuk kartu di bawah untuk menyusun program.')]));
+    list.replaceChildren(...(prog.length ? prog.map((c, i) => card(c, prog, i, [i])) : [el('span', { class: 'tp-kosong' }, 'Ketuk kartu di bawah ini untuk menyusun program.')]));
     count.textContent = `Banyak kartu: ${countCards(prog)}`;
     closeBtn.disabled = !open;
     onChange?.(prog);
@@ -240,9 +240,9 @@ function programBoard(ctx, { onChange } = {}) {
 }
 
 function report(field, r) {
-  const parts = [`🌱 ${r.total} bibit di sawah.`];
-  if (r.pematang) parts.push(`⚠️ ${r.pematang} bibit jatuh di pematang.`);
-  parts.push(r.empty.length ? `Petak kosong: ${r.empty.map((p) => plotName(field, p)).join(', ')}.` : 'Semua petak ditanami!');
+  const parts = [`🌱 Ada ${r.total} bibit yang tertanam di sawah.`];
+  if (r.pematang) parts.push(`⚠️ Ada ${r.pematang} bibit yang jatuh di pematang.`);
+  parts.push(r.empty.length ? `Petak yang masih kosong: ${r.empty.map((p) => plotName(field, p)).join(', ')}.` : 'Semua petak sudah ditanami!');
   if (r.error) parts.push(`⛔ ${r.error}`);
   return parts.join(' ');
 }
@@ -285,7 +285,7 @@ function createBoard(root, ctx) {
     });
   }, 'primary');
   pickField('s1');
-  wrap.append(el('p', { class: 'prompt' }, 'Pilih sawahnya dulu. Susun kartu program dengan mengetuk kartu ➡️ MAJU, 🌱 TANAM, ↪️ BELOK KANAN, atau ULANGI, lalu tekan Jalankan untuk melihat robot bekerja.'), tabs,
+  wrap.append(el('p', { class: 'prompt' }, 'Pilih sawahnya dulu. Susun program dengan mengetuk kartu ➡️ MAJU, 🌱 TANAM, ↪️ BELOK KANAN, atau ULANGI. Setelah itu, tekan Jalankan untuk melihat robot bekerja.'), tabs,
     el('div', { class: 'tp-atas' }, holder, counter), board.node,
     el('div', { class: 'row' }, go, button('Contoh: ULANGI 6 KALI ( ➡️ 🌱 )', () => board.set([L(6, 'M', 'T')]), 'small'), button('Kosongkan', () => board.clear(), 'small')), info);
   return { destroy() { stop?.(); } };
@@ -308,7 +308,7 @@ function createGuess(root, ctx) {
       if (!board.prog.length) { shake(board.node); return; }
       board.lock(true);
       lockBtn.remove();
-      head.textContent = `Tim ${b + 1}: ketuk petak yang menurutmu tidak ditanami, lalu jalankan.`;
+      head.textContent = `Tim ${b + 1}: ketuk petak yang menurut kalian tidak akan ditanami, lalu tekan Jalankan.`;
       const guess = new Set();
       Object.entries(view.cells).forEach(([k, c]) => {
         if (k.startsWith('0,')) return;
@@ -324,7 +324,7 @@ function createGuess(root, ctx) {
           done: () => {
             const right = [...guess].every((k) => truth.has(k)) && guess.size === truth.size;
             if (right) score[b]++;
-            info.textContent = `${report(field, r)} ${right ? `✅ Tebakan Tim ${b + 1} tepat!` : `✗ Tebakan Tim ${b + 1} belum tepat.`} Skor · Tim 1: ${score[0]} · Tim 2: ${score[1]}`;
+            info.textContent = `${report(field, r)} ${right ? `✅ Tebakan Tim ${b + 1} tepat!` : `✗ Tebakan Tim ${b + 1} belum tepat.`} Skor Tim 1: ${score[0]}, skor Tim 2: ${score[1]}.`;
             if (right) ctx.sound.win(); else ctx.sound.bad();
             wrap.append(button('🔁 Tukar peran', () => { turn++; start(); }, 'primary'));
           },
@@ -332,7 +332,7 @@ function createGuess(root, ctx) {
       }, 'primary');
       wrap.append(run);
     }, 'primary');
-    const head = el('p', { class: 'prompt' }, `Tim ${a + 1}: ubah program untuk Sawah 2 supaya ada tepat satu kesalahan, misalnya angka ulangan yang kurang. Tim ${b + 1} boleh melihat programnya, lalu menebak petak mana yang akan kosong.`);
+    const head = el('p', { class: 'prompt' }, `Tim ${a + 1}: ubah program untuk Sawah 2 sehingga ada tepat satu kesalahan, misalnya angka ulangannya kurang. Setelah itu, tekan Program siap. Tim ${b + 1} boleh melihat programnya, lalu menebak petak mana yang akan kosong.`);
     const info = el('p', { class: 'tp-info' });
     wrap.replaceChildren(head, view.node, board.node, lockBtn, info);
   }
