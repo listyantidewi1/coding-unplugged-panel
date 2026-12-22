@@ -127,19 +127,19 @@ const tally = (r) => `${r.maju} MAJU, ${r.belok} belok`;
 
 // Worksheet questions in order.
 const PLAN = [
-  { maze: 'l1', prog: PROG_A, prompt: 'Soal 1. Robot 🤖 berada di Labirin 1 dan menjalankan Program A. Robot hanya bisa melihat kotak tepat di depannya. Telusuri gerakannya dengan jarimu. Apakah robot tiba di pintu keluar 🚪? Ketuk jawabanmu.', opts: opts(r1.exit ? 'ya' : 'tidak', [r1.exit ? 'tidak' : 'ya']) },
+  { maze: 'l1', prog: PROG_A, prompt: 'Robot 🤖 berada di Labirin 1 dan menjalankan Program A. Robot hanya bisa melihat kotak tepat di depannya. Telusuri gerakannya dengan jarimu. Apakah robot tiba di pintu keluar 🚪? Ketuk jawabanmu.', opts: opts(r1.exit ? 'ya' : 'tidak', [r1.exit ? 'tidak' : 'ya']) },
   { maze: 'l1', prog: PROG_A, prompt: 'Dari awal sampai tiba di pintu keluar, berapa kali robot MAJU dan berapa kali robot BELOK KANAN? Ketuk jawabanmu.', opts: opts(`${r1.maju} MAJU, ${r1.kanan} BELOK KANAN`, ['12 MAJU, 4 BELOK KANAN', '16 MAJU, 3 BELOK KANAN', '14 MAJU, 5 BELOK KANAN']) },
-  { maze: 'l2', prog: PROG_A, limit: 14, prompt: 'Soal 2. Di Labirin 2, robot menjalankan Program A dan tiba di kotak D4 menghadap ke kanan. Depannya dinding. Ke mana robot menghadap setelah BELOK KANAN pertama, lalu setelah BELOK KANAN kedua? Ketuk jawabanmu.', opts: opts('bawah, lalu kiri', ['atas, lalu kiri', 'bawah, lalu atas']) },
+  { maze: 'l2', prog: PROG_A, limit: 14, prompt: 'Di Labirin 2, robot menjalankan Program A dan tiba di kotak D4 dengan menghadap ke kanan. Di depannya ada dinding. Ke mana robot menghadap setelah BELOK KANAN pertama, lalu setelah BELOK KANAN kedua? Ketuk jawabanmu.', opts: opts('bawah, lalu kiri', ['atas, lalu kiri', 'bawah, lalu atas']) },
   { maze: 'l2', prog: PROG_A, prompt: 'Lanjutkan menelusuri Program A di Labirin 2. Apa yang terjadi selanjutnya? Ketuk jawabanmu.', opts: opts('robot bolak-balik antara A4 dan D4 selamanya', ['robot naik ke pintu keluar', 'robot berhenti di D4']) },
-  { maze: 'l3', prog: PROG_A, prompt: 'Soal 3. Sekarang robot menjalankan Program A di Labirin 3. Telusuri gerakannya. Bagaimana jalannya robot? Ketuk jawabanmu.', opts: opts('berputar searah jarum jam mengelilingi dinding tengah', ['keluar lewat pintu di atas C1', 'bolak-balik di baris 5']) },
+  { maze: 'l3', prog: PROG_A, prompt: 'Sekarang robot menjalankan Program A di Labirin 3. Telusuri gerakannya. Bagaimana jalannya robot? Ketuk jawabanmu.', opts: opts('berputar searah jarum jam mengelilingi dinding tengah', ['keluar lewat pintu di atas C1', 'bolak-balik di baris 5']) },
   { maze: 'l3', prog: PROG_A, prompt: 'Robot melewati kotak C1, padahal pintu keluar tepat di atasnya. Mengapa robot tidak keluar? Ketuk jawabanmu.',
-    opts: opts('depan robot kosong, jadi robot terus maju; pintu ada di kiri robot', ['pintunya terkunci', 'robot terlalu cepat']) },
-  { maze: 'l2', prog: PROG_B, blanks: true, prompt: 'Soal 4. Aturan tangan kanan: robot selalu menempelkan tangan kanannya ke dinding. Jika kanannya kosong, ia belok kanan lalu maju. Jika tidak, ia maju bila depannya kosong, dan belok kiri bila depannya juga dinding. Isian mana yang benar untuk titik-titik di Program B? Ketuk jawabanmu.',
+    opts: opts('depan robot kosong sehingga robot terus maju, padahal pintunya ada di kiri robot', ['pintunya terkunci', 'robot terlalu cepat']) },
+  { maze: 'l2', prog: PROG_B, blanks: true, prompt: 'Dengan aturan tangan kanan, robot selalu menempelkan tangan kanannya ke dinding. Jika kanannya kosong, ia belok kanan, lalu maju. Jika tidak, ia maju bila depannya kosong, dan belok kiri bila depannya juga dinding. Isian mana yang benar untuk titik-titik di Program B? Ketuk jawabanmu.',
     opts: opts('kanan · KANAN · depan · KIRI', ['depan · KANAN · kanan · KIRI', 'kanan · KIRI · depan · KANAN', 'depan · KIRI · kanan · KANAN']) },
   { maze: 'l2', prog: PROG_B, prompt: 'Robot menjalankan Program B di Labirin 2. Apakah robot keluar, dan berapa kali ia MAJU dan berbelok? Ketuk jawabanmu.', opts: opts(`keluar, ${tally(rb2)}`, ['keluar, 6 MAJU, 2 belok', 'berputar-putar', 'keluar, 5 MAJU, 1 belok']) },
   { maze: 'l3', prog: PROG_B, prompt: 'Robot menjalankan Program B di Labirin 3. Apakah robot keluar, dan berapa kali ia MAJU dan berbelok? Ketuk jawabanmu.', opts: opts(`keluar, ${tally(rb3)}`, ['keluar, 12 MAJU, 3 belok', 'keluar, 11 MAJU, 2 belok', 'berputar-putar']) },
-  { maze: 'l1', prog: PROG_A, prompt: 'Soal 5. Ingat hasil Program A di ketiga labirin. Di labirin mana robot berhasil keluar (✓) dan di mana tidak (✗)? Urutannya Labirin 1, 2, lalu 3. Ketuk jawabanmu.', opts: opts('✓ ✗ ✗', ['✓ ✓ ✗', '✗ ✗ ✗', '✓ ✓ ✓']) },
-  { maze: 'l3', prog: PROG_B, start: [0, 3, 3], prompt: 'Tantangan. Robot menjalankan Program B di Labirin 3, tetapi kali ini mulai di kotak A3 menghadap ke atas. Apa yang terjadi? Ketuk jawabanmu.',
+  { maze: 'l1', prog: PROG_A, prompt: 'Ingat hasil Program A di ketiga labirin. Di labirin mana robot berhasil keluar (✓), dan di labirin mana robot gagal (✗)? Jawab dengan urutan Labirin 1, 2, lalu 3. Ketuk jawabanmu.', opts: opts('✓ ✗ ✗', ['✓ ✓ ✗', '✗ ✗ ✗', '✓ ✓ ✓']) },
+  { maze: 'l3', prog: PROG_B, start: [0, 3, 3], prompt: 'Sekarang ada tantangan! Robot menjalankan Program B di Labirin 3, tetapi kali ini mulai di kotak A3 menghadap ke atas. Apa yang terjadi? Ketuk jawabanmu.',
     opts: opts('berputar-putar, tangan kanannya menyentuh dinding tengah', ['keluar lebih cepat', 'berhenti di A1']) },
 ];
 
@@ -165,7 +165,7 @@ export default {
   source: null,
   rounds: PLAN.length,
   maxPlayers: 4,
-  goal: 'Murid menelusuri program robot bersensor di labirin, menemukan labirin yang membuat robot berputar-putar, dan memperbaikinya dengan aturan tangan kanan.',
+  goal: 'Murid menelusuri program robot bersensor di labirin dan menemukan labirin yang membuat robot berputar-putar. Murid lalu memperbaiki programnya dengan aturan tangan kanan.',
   extraModes: [
     { id: 'jelajah', icon: '🤖', label: 'Jelajah Labirin', desc: 'Pilih labirin dan program (A, B, atau buatanmu sendiri), lalu jalankan robot dan lihat apakah ia sampai di pintu keluar.', create: createExplore },
     { id: 'pengecoh', icon: '🧱', label: 'Labirin Pengecoh', desc: 'Satu tim membuat labirin pengecoh. Tim lain menebak apakah robot bisa keluar, lalu menjalankannya.', create: createTrick },
@@ -213,10 +213,10 @@ function ruleEditor(ctx, start) {
 }
 
 function report(r) {
-  if (r.exit) return `✅ Robot tiba di pintu keluar dengan ${r.maju} MAJU dan ${r.belok} belok (kanan ${r.kanan}, kiri ${r.kiri}).`;
-  if (r.loop) return `🔁 Robot berputar-putar: robot kembali ke kotak yang sama dengan arah yang sama. ${r.maju} MAJU, ${r.belok} belok sejauh ini.`;
+  if (r.exit) return `✅ Robot tiba di pintu keluar dengan ${r.maju} kali MAJU dan ${r.belok} kali berbelok (${r.kanan} ke kanan dan ${r.kiri} ke kiri).`;
+  if (r.loop) return `🔁 Robot berputar-putar, karena robot kembali ke kotak yang sama dengan arah yang sama. Sejauh ini, robot sudah ${r.maju} kali MAJU dan ${r.belok} kali berbelok.`;
   if (r.bump) return '⛔ Robot menabrak dinding karena MAJU tanpa memeriksa sensor.';
-  return 'Robot belum tiba setelah 400 langkah.';
+  return 'Robot belum tiba di pintu keluar setelah 400 langkah.';
 }
 
 function createExplore(root, ctx) {
@@ -290,12 +290,12 @@ function createTrick(root, ctx) {
         if (t === tool) btn.classList.add('on');
         return btn;
       }));
-    const head = el('p', { class: 'prompt' }, `Tim ${a + 1}: pilih alat (dinding, lantai, pintu, atau robot), lalu ketuk kotak untuk membuat labirin yang bisa mengecoh robot. Tekan Labirin siap jika sudah selesai.`);
+    const head = el('p', { class: 'prompt' }, `Tim ${a + 1}, pilih alat (dinding, lantai, pintu, atau robot), lalu ketuk kotak untuk membuat labirin yang bisa mengecoh robot. Tekan Labirin siap jika sudah selesai.`);
     const info = el('p', { class: 'lbr-info' });
     draw();
     const ready = button('Labirin siap ✓', () => {
       if (!maze.rows.some((r) => r.includes('E'))) { info.textContent = 'Pasang pintu keluar dulu.'; shake(holder); return; }
-      head.textContent = `Tim ${b + 1}: pilih sebuah program dan tebak dulu apakah robot bisa keluar. Lalu tekan Jalankan untuk memeriksa tebakanmu.`;
+      head.textContent = `Tim ${b + 1}, pilih sebuah program dan tebak dulu apakah robot bisa keluar. Setelah itu, tekan Jalankan untuk memeriksa tebakanmu.`;
       const view = draw();
       holder.style.pointerEvents = 'none';
       const board = ruleEditor(ctx, PROG_B);

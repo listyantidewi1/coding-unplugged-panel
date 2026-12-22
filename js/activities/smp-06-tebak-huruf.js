@@ -24,19 +24,19 @@ export const halving = (n) => { const a = [n]; while (a.at(-1) > 1) a.push(Math.
 export default {
   id: 'smp-06-tebak-huruf',
   title: 'Tebak Provinsi, Tebak Huruf',
-  topic: 'Informasi dan bit: pertanyaan ya/tidak dan teks yang bisa ditebak',
+  topic: 'Informasi dan bit: pertanyaan ya atau tidak dan teks yang bisa ditebak',
   jenjang: 'smp',
   age: '13–15 tahun',
   icon: '❓',
   source: { name: 'CS Unplugged: Information Theory', url: 'https://www.csunplugged.org/en/topics/information-theory/' },
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid memilih pertanyaan ya/tidak yang membagi dua, menghitung banyak bit untuk sejumlah pilihan, dan menyadari bahwa teks punya bagian yang bisa ditebak.',
+  goal: 'Murid memilih pertanyaan ya atau tidak yang membagi dua, menghitung banyaknya bit untuk sejumlah pilihan, dan menyadari bahwa teks memiliki bagian yang bisa ditebak.',
   extraModes: [
-    { id: 'provinsi', icon: '🗺️', label: 'Tebak Provinsi', desc: 'Komputer menyimpan provinsi rahasia. Tanyakan pertanyaan ya/tidak sampai kamu menemukannya.', create: (r, c) => freeProvince(r, c) },
-    { id: 'komputer', icon: '🤖', label: 'Lawan Komputer', desc: 'Pilih provinsi. Komputer menebak dengan membagi dua, paling banyak 6 pertanyaan.', create: (r, c) => freeComputer(r, c) },
+    { id: 'provinsi', icon: '🗺️', label: 'Tebak Provinsi', desc: 'Komputer menyimpan provinsi rahasia. Ajukan pertanyaan yang dijawab ya atau tidak sampai kamu menemukannya.', create: (r, c) => freeProvince(r, c) },
+    { id: 'komputer', icon: '🤖', label: 'Lawan Komputer', desc: 'Pilih satu provinsi. Komputer menebaknya dengan membagi dua, paling banyak dengan 6 pertanyaan.', create: (r, c) => freeComputer(r, c) },
     { id: 'huruf', icon: '🔤', label: 'Tebak Huruf', desc: 'Tebak kalimat huruf demi huruf. Huruf yang mudah ditebak menjadi hijau, yang sulit menjadi merah.', create: (r, c) => freeLetters(r, c) },
-    { id: 'tim', icon: '🤝', label: 'Paling Sedikit Bertanya', desc: 'Tim bergantian menebak provinsi rahasia. Pertanyaan paling sedikit menang.', create: createTeams },
+    { id: 'tim', icon: '🤝', label: 'Paling Sedikit Bertanya', desc: 'Tim bergantian menebak provinsi rahasia. Tim dengan pertanyaan paling sedikit menang.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act tebak-huruf' });
@@ -48,15 +48,15 @@ export default {
       const next = () => { if (!solved) { solved = true; if (ctx.solved()) setTimeout(render, 2400); } };
       const ask = (prompt, opts, columns = 2, subject = null) => choice(wrap, { prompt, subject, ctx, shuffle: true, onRight: next, columns, options: opts.map(([label, correct]) => ({ label: String(label), correct })) });
       if (r === 0) provinceGame(wrap, ctx, { secret: ctx.rand.pick(PROV), done: next });
-      else if (r === 1) ask('Pertanyaan pertama mana yang lebih baik bila jawabannya sedang tidak beruntung?', [['"Nomornya 19 atau kurang?": ya 19, tidak 19', true], ['"Di Pulau Jawa?": ya 6, tidak 32'], ['"Di Pulau Jawa?": ya 19, tidak 19'], ['Keduanya sama saja']], 1);
-      else if (r === 2) fillNumbers(wrap, ctx, { prompt: 'Strategi membagi dua: isi sisa provinsi pada keadaan paling tidak beruntung.', heads: [0, 1, 2, 3, 4, 5, 6].map((k) => `ke-${k}`), want: halving(38), given: [0], label: 'Sisa', done: next });
-      else if (r === 3) ask('Lima jawaban ya/tidak membentuk berapa pola? Apa artinya untuk 38 provinsi?', [['32 pola; paling sedikit dua provinsi punya pola yang sama', true], ['25 pola; cukup untuk 38 provinsi'], ['32 pola; cukup untuk 38 provinsi'], ['10 pola; hanya 10 provinsi tertebak']], 1);
-      else if (r === 4) fillNumbers(wrap, ctx, { prompt: 'Setiap pertanyaan ya/tidak memberi 1 bit. Berapa pertanyaan paling sedikit yang dibutuhkan untuk menebak satu dari sekian pilihan? Isi tabelnya.', heads: ['2', '4', '8', '16', '38', '100', '1.000', '1.000.000'], want: [2, 4, 8, 16, 38, 100, 1000, 1e6].map(bitsFor), given: [0, 1], label: 'Bit', done: next });
+      else if (r === 1) ask('Pertanyaan pertama mana yang lebih baik ketika kamu sedang tidak beruntung?', [['"Nomornya 19 atau kurang?" Ya 19, tidak 19', true], ['"Di Pulau Jawa?" Ya 6, tidak 32'], ['"Di Pulau Jawa?" Ya 19, tidak 19'], ['Keduanya sama saja']], 1);
+      else if (r === 2) fillNumbers(wrap, ctx, { prompt: 'Kamu memakai strategi membagi dua. Isi sisa provinsinya pada keadaan yang paling tidak beruntung.', heads: [0, 1, 2, 3, 4, 5, 6].map((k) => `ke-${k}`), want: halving(38), given: [0], label: 'Sisa', done: next });
+      else if (r === 3) ask('Berapa pola yang bisa dibentuk dari lima jawaban ya atau tidak? Apa artinya untuk 38 provinsi?', [['32 pola, sehingga paling sedikit dua provinsi memiliki pola yang sama', true], ['25 pola, dan itu cukup untuk 38 provinsi'], ['32 pola, dan itu cukup untuk 38 provinsi'], ['10 pola; hanya 10 provinsi tertebak']], 1);
+      else if (r === 4) fillNumbers(wrap, ctx, { prompt: 'Setiap pertanyaan yang dijawab ya atau tidak memberi 1 bit. Berapa pertanyaan paling sedikit yang dibutuhkan untuk menebak satu dari sekian pilihan? Isi tabelnya.', heads: ['2', '4', '8', '16', '38', '100', '1.000', '1.000.000'], want: [2, 4, 8, 16, 38, 100, 1000, 1e6].map(bitsFor), given: [0, 1], label: 'Bit', done: next });
       else if (r === 5) computerGame(wrap, ctx, { done: next });
       else if (r === 6) letterGame(wrap, ctx, { sentence: ctx.rand.pick(SENTENCES), done: next });
-      else if (r === 7) ask('Pada catatan Rina, berapa total tebakan dan rata-rata tebakan per huruf?', [['Total 50, rata-rata sekitar 2,8', true], ['Total 18, rata-rata 1'], ['Total 50, rata-rata 27'], ['Total 45, rata-rata 2,5']], 2, recordView());
+      else if (r === 7) ask('Berapa total tebakan dan rata-rata tebakan per huruf pada catatan Rina?', [['Total 50, rata-rata sekitar 2,8', true], ['Total 18, rata-rata 1'], ['Total 50, rata-rata 27'], ['Total 45, rata-rata 2,5']], 2, recordView());
       else if (r === 8) ask('Mengapa huruf di akhir kata biasanya mudah ditebak?', [['Setelah beberapa huruf, hanya sedikit kata yang mungkin', true], ['Karena huruf akhir selalu vokal'], ['Karena huruf akhir paling sering A'], ['Karena penebak sudah lelah']], 1, recordView());
-      else ask('Baca: MNGP KT MSH BS MMBC KLMT N? Apa artinya bagi komputer?', [['"Mengapa kita masih bisa membaca kalimat ini?" Teks bisa ditebak, jadi bisa disimpan lebih hemat', true], ['"Mengapa kita masih bisa membaca kalimat ini?" Huruf vokal tidak pernah perlu disimpan'], ['"Mangga kita masih basah?" Komputer tidak bisa membacanya'], ['Kalimat ini tidak bisa dibaca sama sekali']], 1);
+      else ask('Kamu masih bisa membaca "MNGP KT MSH BS MMBC KLMT N?". Apa artinya bagi komputer?', [['"Mengapa kita masih bisa membaca kalimat ini?" Teks bisa ditebak, jadi bisa disimpan lebih hemat', true], ['"Mengapa kita masih bisa membaca kalimat ini?" Huruf vokal tidak pernah perlu disimpan'], ['"Mangga kita masih basah?" Komputer tidak bisa membacanya'], ['Kalimat ini tidak bisa dibaca sama sekali']], 1);
     }
     render();
   },
@@ -76,7 +76,7 @@ function provinceBoard(possible, { onPick, hi } = {}) {
 }
 
 // Ask with templates until the secret province is guessed.
-function provinceGame(wrap, ctx, { secret, done, prompt = 'Komputer menyimpan satu provinsi rahasia. Tanyakan ya/tidak, lalu ketuk provinsinya.' }) {
+function provinceGame(wrap, ctx, { secret, done, prompt = 'Komputer menyimpan satu provinsi rahasia. Ajukan pertanyaan, lalu ketuk provinsinya.' }) {
   const possible = new Set(PROV.map((p) => p.no));
   let asked = 0;
   let n = 19;
@@ -100,7 +100,7 @@ function provinceGame(wrap, ctx, { secret, done, prompt = 'Komputer menyimpan sa
     finished = true;
     draw();
     counter.className = 'reveal';
-    counter.textContent = `Benar: ${secret.no}. ${secret.name}, dengan ${asked} pertanyaan.${asked <= 6 ? '' : ' Dengan membagi dua, 6 pertanyaan selalu cukup.'}`;
+    counter.textContent = `Benar, provinsinya adalah nomor ${secret.no}, ${secret.name}. Kamu menemukannya dengan ${asked} pertanyaan.${asked <= 6 ? '' : ' Dengan membagi dua, 6 pertanyaan selalu cukup.'}`;
     done(asked);
   }
   function draw() {
@@ -175,7 +175,7 @@ function letterGame(wrap, ctx, { sentence, done }) {
   function guess(ch) {
     if (finished || tries.has(ch)) return;
     tries.add(ch);
-    if (ch !== sentence[pos]) { ctx.sound.tap(); msg.className = 'reveal info'; msg.textContent = `Bukan. Tebakan ke-${tries.size} untuk huruf ini.`; draw(); return; }
+    if (ch !== sentence[pos]) { ctx.sound.tap(); msg.className = 'reveal info'; msg.textContent = `Belum tepat. Itu tebakan ke-${tries.size} untuk huruf ini.`; draw(); return; }
     counts[pos] = tries.size;
     pos++;
     tries = new Set();
@@ -185,7 +185,7 @@ function letterGame(wrap, ctx, { sentence, done }) {
       const sum = counts.reduce((a, b) => a + b, 0);
       draw();
       msg.className = 'reveal';
-      msg.textContent = `Selesai! Total ${sum} tebakan, rata-rata ${(sum / sentence.length).toLocaleString('id-ID', { maximumFractionDigits: 1 })} per huruf (menebak asal bisa sampai 27).`;
+      msg.textContent = `Selesai! Kamu menebak ${sum} kali, atau rata-rata ${(sum / sentence.length).toLocaleString('id-ID', { maximumFractionDigits: 1 })} tebakan per huruf. Jika asal menebak, satu huruf bisa memerlukan sampai 27 tebakan.`;
       done(sum);
       return;
     }
@@ -216,10 +216,10 @@ function fillNumbers(wrap, ctx, { prompt, heads, want, given = [], label, done }
   wrap.append(el('p', { class: 'prompt' }, prompt), el('small', null, label), table, el('div', { class: 'kode-baris' }, pad, button('Periksa', () => {
     if (finished) return;
     const wrong = want.map((v, k) => (vals[k] === v ? -1 : k)).filter((k) => k >= 0);
-    if (wrong.length) { draw(wrong); msg.className = 'reveal bad'; msg.textContent = `${wrong.length} kotak belum tepat.`; ctx.mistake(); return; }
+    if (wrong.length) { draw(wrong); msg.className = 'reveal bad'; msg.textContent = `Ada ${wrong.length} kotak yang belum tepat.`; ctx.mistake(); return; }
     finished = true;
     msg.className = 'reveal';
-    msg.textContent = `Benar: ${want.join(', ')}.`;
+    msg.textContent = `Benar. ${want.join(', ')}.`;
     done();
   }, 'primary')), msg);
 }
@@ -254,7 +254,7 @@ function createTeams(root, ctx) {
   function play(team) {
     wrap.replaceChildren();
     provinceGame(wrap, ctx, {
-      secret: rand.pick(PROV), prompt: `Tim ${team + 1}: tebak provinsi rahasia dengan pertanyaan sesedikit mungkin.`,
+      secret: rand.pick(PROV), prompt: `Tim ${team + 1}, tebak provinsi rahasia dengan pertanyaan sesedikit mungkin.`,
       done(n) {
         counts[team] = n;
         ctx.sound.win();

@@ -122,7 +122,7 @@ function createPuzzles(root, ctx) {
     const erase = button('Hapus', () => { if (!done) grid.clear(); }, 'small ghost');
 
     wrap.replaceChildren(
-      el('p', { class: 'prompt' }, 'Ada gambar rahasia yang disimpan sebagai kode angka. Di kiri setiap baris ada kodenya: angka 1 berarti kotak hitam, angka 0 berarti kotak putih. Ketuk kotak untuk menghitamkannya, baris demi baris, lalu tekan Periksa.'),
+      el('p', { class: 'prompt' }, 'Ada gambar rahasia yang disimpan sebagai kode angka. Kodenya ada di sebelah kiri setiap baris. Angka 1 berarti kotak hitam, dan angka 0 berarti kotak putih. Ketuk kotak untuk menghitamkannya, baris demi baris. Setelah itu, tekan Periksa.'),
       grid.board,
       el('div', { class: 'row tools' }, check, erase, reveal));
   }
@@ -137,7 +137,7 @@ function createOwn(root) {
     grid.labels.forEach((l, r) => { l.textContent = spaced(grid.rowBits(r)); });
   });
   wrap.append(
-    el('p', { class: 'prompt' }, 'Gambarlah karyamu sendiri dengan mengetuk kotak. Kode setiap baris langsung muncul di kiri: 1 untuk kotak hitam, 0 untuk kotak putih.'),
+    el('p', { class: 'prompt' }, 'Buatlah gambarmu sendiri dengan mengetuk kotak. Kode setiap baris langsung muncul di sebelah kiri. Angka 1 berarti kotak hitam, dan angka 0 berarti kotak putih.'),
     grid.board,
     el('div', { class: 'row tools' }, button('Hapus semua', () => grid.clear(), 'small ghost')));
   root.append(wrap);
@@ -160,8 +160,8 @@ function createPair(root, ctx) {
   });
   const b = makeGrid(n, () => '', () => {});
   const cover = el('div', { class: 'cover' }, '🙈 Gambar disembunyikan');
-  const leftMsg = el('p', { class: 'prompt' }, 'Anak 1: buat gambar rahasia dengan mengetuk kotak. Setelah selesai, tekan tombol kirim. Gambarmu disembunyikan dan temanmu hanya menerima kodenya.');
-  const rightMsg = el('p', { class: 'prompt' }, 'Anak 2: tunggu kode dari temanmu. Setelah kode datang, warnai kotak sesuai kode itu, lalu tekan Bandingkan.');
+  const leftMsg = el('p', { class: 'prompt' }, 'Anak 1, buat gambar rahasia dengan mengetuk kotak. Setelah selesai, tekan tombol kirim. Gambarmu akan disembunyikan, dan temanmu hanya menerima kodenya.');
+  const rightMsg = el('p', { class: 'prompt' }, 'Anak 2, tunggu kode dari temanmu. Setelah kode datang, warnai kotak sesuai kode itu, lalu tekan Bandingkan.');
   const result = el('p', { class: 'reveal' });
   const sendBtn = button('Sembunyikan & kirim kode ➜', send, 'small primary');
   const compareBtn = button('Bandingkan', compare, 'small primary');
@@ -196,7 +196,7 @@ function createPair(root, ctx) {
       b.labels[r].classList.toggle('right', !bad);
       if (bad) wrong++;
     });
-    result.textContent = wrong ? `${wrong} baris berbeda. Cari bug-nya!` : 'Sama persis! 🎉';
+    result.textContent = wrong ? `Ada ${wrong} baris yang berbeda. Cari kesalahannya (bug)!` : 'Sama persis! 🎉';
     result.classList.toggle('bad', wrong > 0);
     if (wrong) ctx.sound.bad(); else ctx.sound.win();
     compareBtn.hidden = true;
@@ -210,8 +210,8 @@ function createPair(root, ctx) {
     result.textContent = '';
     sendBtn.hidden = false;
     againBtn.hidden = true;
-    leftMsg.textContent = 'Anak 1: buat gambar rahasia dengan mengetuk kotak. Setelah selesai, tekan tombol kirim. Gambarmu disembunyikan dan temanmu hanya menerima kodenya.';
-    rightMsg.textContent = 'Anak 2: tunggu kode dari temanmu. Setelah kode datang, warnai kotak sesuai kode itu, lalu tekan Bandingkan.';
+    leftMsg.textContent = 'Anak 1, buat gambar rahasia dengan mengetuk kotak. Setelah selesai, tekan tombol kirim. Gambarmu akan disembunyikan, dan temanmu hanya menerima kodenya.';
+    rightMsg.textContent = 'Anak 2, tunggu kode dari temanmu. Setelah kode datang, warnai kotak sesuai kode itu, lalu tekan Bandingkan.';
   }
 }
 
@@ -225,9 +225,9 @@ export default {
   source: { name: 'CS Unplugged: Image Representation', url: 'https://www.csunplugged.org/en/topics/image-representation/' },
   rounds: 3,
   maxPlayers: 4,
-  goal: 'Anak mewarnai kisi sesuai kode biner per baris dan memahami bahwa gambar disimpan komputer sebagai angka.',
+  goal: 'Anak mewarnai kotak-kotak sesuai kode biner setiap baris dan memahami bahwa gambar disimpan komputer sebagai angka.',
   extraModes: [
-    { id: 'pasangan', icon: '👫', label: 'Berpasangan', desc: 'Satu anak menggambar dan mengirim kodenya saja, lalu temannya menggambar ulang dari kode itu.', create: createPair },
+    { id: 'pasangan', icon: '👫', label: 'Berpasangan', desc: 'Satu anak menggambar, lalu hanya mengirim kodenya. Temannya menggambar ulang dari kode itu.', create: createPair },
     { id: 'kreasi', icon: '✏️', label: 'Buat Gambar', desc: 'Anak menggambar sendiri dan melihat kode angka setiap baris.', create: createOwn },
   ],
   create: createPuzzles,

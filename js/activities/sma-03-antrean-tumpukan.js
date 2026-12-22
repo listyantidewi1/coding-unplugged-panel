@@ -38,7 +38,7 @@ export function checkBrackets(s) {
   return st.length ? { ok: false, why: 'terbuka', trace } : { ok: true, trace };
 }
 export const RUMUS = ['( [ 2 + 3 ] × { 4 − 1 } )', '( 2 + [ 3 × 4 ) ]', '( ( 5 + 2 ) × 3', '{ [ ( ) ] } ( )', ') 2 + 3 ('];
-const WHY = { pasangan: 'Tidak sah: kurung tutup tidak cocok dengan puncak tumpukan', terbuka: 'Tidak sah: tumpukan belum kosong di akhir', kosong: 'Tidak sah: kurung tutup datang saat tumpukan kosong' };
+const WHY = { pasangan: 'Tidak sah, karena kurung tutup tidak cocok dengan puncak tumpukan', terbuka: 'Tidak sah, karena tumpukan belum kosong di akhir', kosong: 'Tidak sah, karena kurung tutup datang ketika tumpukan kosong' };
 
 export const PASIEN = [['Pak Ahmad', 0, 'hijau'], ['Bu Sinta', 2, 'kuning'], ['Dek Raffi', 5, 'hijau'], ['Pak Jono', 7, 'merah'], ['Nenek Ijah', 12, 'kuning'], ['Mas Bayu', 15, 'merah']];
 const RANK = { merah: 0, kuning: 1, hijau: 2 };
@@ -85,7 +85,7 @@ function clinicRound(wrap, ctx, { list = PASIEN, rule = 'prioritas', done, free 
   const rows = [];
   let t = 0;
   const stage = el('div');
-  const msg = el('p', { class: 'reveal info' }, rule === 'prioritas' ? 'Merah dulu, lalu kuning, lalu hijau. Warna sama: yang datang lebih awal.' : 'Siapa datang dulu, dilayani dulu.');
+  const msg = el('p', { class: 'reveal info' }, rule === 'prioritas' ? 'Gelang merah didahulukan, lalu kuning, lalu hijau. Jika warnanya sama, dahulukan yang datang lebih awal.' : 'Siapa yang datang dulu dilayani dulu.');
   function arrivedAll() { return list.filter((p) => !served.includes(p[0]) && p[1] <= t); }
   function draw() {
     if (served.length < list.length && !arrivedAll().length) t = Math.min(...list.filter((q) => !served.includes(q[0])).map((q) => q[1]));
@@ -100,7 +100,7 @@ function clinicRound(wrap, ctx, { list = PASIEN, rule = 'prioritas', done, free 
   function pick(p) {
     if (served.length >= list.length) return;
     const want = nextPatient(list, served, t, rule);
-    if (want[0] !== p[0]) { ctx.mistake(); shake(stage); say(msg, 'bad', rule === 'prioritas' ? `Belum tepat: ${want[0]} (${want[2]}${want[2] === p[2] ? `, datang lebih awal` : ''}) didahulukan.` : `Belum tepat: ${want[0]} datang lebih dulu.`); return; }
+    if (want[0] !== p[0]) { ctx.mistake(); shake(stage); say(msg, 'bad', rule === 'prioritas' ? `Belum tepat. ${want[0]} (${want[2]}${want[2] === p[2] ? `, datang lebih awal` : ''}) didahulukan.` : `Belum tepat. ${want[0]} datang lebih dulu.`); return; }
     rows.push({ name: p[0], color: p[2], start: t, end: t + 10, wait: t - p[1] });
     served.push(p[0]);
     t += 10;
@@ -114,7 +114,7 @@ function clinicRound(wrap, ctx, { list = PASIEN, rule = 'prioritas', done, free 
     }
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, free ? `Simulasi puskesmas (${rule === 'prioritas' ? 'antrean prioritas' : 'antrean biasa'}): satu dokter, 10 menit per pasien.` : 'Puskesmas Wanasari: satu dokter, 10 menit per pasien, mulai 08.00. Pilih pasien berikutnya.'), stage, msg);
+  wrap.append(el('p', { class: 'prompt' }, free ? `Simulasi puskesmas (${rule === 'prioritas' ? 'antrean prioritas' : 'antrean biasa'}). Ada satu dokter, dan setiap pasien memerlukan 10 menit.` : 'Puskesmas Wanasari memiliki satu dokter. Setiap pasien memerlukan 10 menit, mulai pukul 08.00. Pilih pasien berikutnya.'), stage, msg);
 }
 const table = (rows) => el('div', { class: 'at-tabel' }, el('div', { class: 'at-baris kepala' }, ['', 'Pasien', 'Mulai', 'Selesai', 'Menunggu'].map((h) => el('span', null, h))),
   rows.map((r, k) => el('div', { class: `at-baris g-${r.color}` }, el('span', null, k + 1), el('span', null, r.name), el('span', null, jam(r.start)), el('span', null, jam(r.end)), el('span', null, `${r.wait} mnt`))));
@@ -135,7 +135,7 @@ function boxGame(wrap, ctx, { kind, ops, label, done, end }) {
   const out = [];
   let k = 0;
   const stack = kind === 'tumpukan';
-  const msg = el('p', { class: 'reveal info' }, stack ? 'TARUH: ketuk benda yang disebut. AMBIL: ketuk benda yang bisa diambil dari tumpukan.' : 'DATANG: ketuk orang yang datang. LAYANI: ketuk orang yang dilayani loket.');
+  const msg = el('p', { class: 'reveal info' }, stack ? 'Untuk TARUH, ketuk benda yang disebut. Untuk AMBIL, ketuk benda yang bisa diambil dari tumpukan.' : 'Untuk DATANG, ketuk orang yang datang. Untuk LAYANI, ketuk orang yang dilayani loket.');
   const board = el('div', { class: 'at-papan' });
   const isIn = ([op]) => op === 'TARUH' || op === 'DATANG';
   function tapSource(v) {
@@ -150,7 +150,7 @@ function boxGame(wrap, ctx, { kind, ops, label, done, end }) {
     const [op] = ops[k];
     if (isIn(ops[k])) { ctx.mistake(); say(msg, 'bad', `Perintah sekarang ${op} ${ops[k][1]}.`); return; }
     const want = stack ? box.length - 1 : 0;
-    if (i !== want) { ctx.mistake(); shake(board); say(msg, 'bad', stack ? 'Tumpukan hanya terbuka di atas: ambil yang paling atas.' : 'Loket melayani orang paling depan.'); return; }
+    if (i !== want) { ctx.mistake(); shake(board); say(msg, 'bad', stack ? 'Tumpukan hanya terbuka di atas, jadi ambil yang paling atas.' : 'Loket melayani orang paling depan.'); return; }
     out.push(stack ? box.pop() : box.shift()); step();
   }
   function step() {
@@ -188,7 +188,7 @@ function orderRound(wrap, ctx, { input, targets, done }) {
   let st = [];
   let i = 0;
   let out = [];
-  const msg = el('p', { class: 'reveal info' }, 'Piring datang berurutan. Susun urutan ambil yang diminta, atau nyatakan tidak mungkin.');
+  const msg = el('p', { class: 'reveal info' }, 'Piring datang berurutan. Susun urutan ambil yang diminta, atau nyatakan bahwa urutannya tidak mungkin.');
   const board = el('div', { class: 'at-papan' });
   const target = () => targets[ti];
   const reset = () => { st = []; i = 0; out = []; };
@@ -202,7 +202,7 @@ function orderRound(wrap, ctx, { input, targets, done }) {
     if (ti >= targets.length || !st.length) return;
     const c = st.at(-1);
     const want = target()[out.length];
-    if (c !== want) { ctx.mistake(); shake(board); say(msg, 'bad', `Piring teratas ${c}, padahal yang diminta ${want}.${st.includes(want) ? ' Piring itu terkubur: tekan Ulang, atau nyatakan tidak mungkin.' : ''}`); return; }
+    if (c !== want) { ctx.mistake(); shake(board); say(msg, 'bad', `Piring teratas adalah ${c}, padahal yang diminta ${want}.${st.includes(want) ? ' Piring itu tertindih. Tekan Ulang, atau nyatakan bahwa urutannya tidak mungkin.' : ''}`); return; }
     out.push(st.pop()); ctx.sound.tap();
     if (out.length === input.length) { finishOne(`${target().join('–')} mungkin!`); return; }
     draw();
@@ -210,7 +210,7 @@ function orderRound(wrap, ctx, { input, targets, done }) {
   function never() {
     if (ti >= targets.length) return;
     if (stackPossible(input, target())) { ctx.mistake(); say(msg, 'bad', 'Urutan ini sebenarnya mungkin. Coba lagi.'); return; }
-    finishOne(`Benar, ${target().join('–')} tidak mungkin: piring yang diminta sudah tertindih piring lain.`);
+    finishOne(`Benar, ${target().join('–')} tidak mungkin, karena piring yang diminta sudah tertindih piring lain.`);
   }
   function draw(over = false) {
     const t = target() || targets.at(-1);
@@ -231,7 +231,7 @@ function guardRound(wrap, ctx, formulas, done) {
   let pos = 0;
   let st = [];
   let verdict = false;
-  const msg = el('p', { class: 'reveal info' }, 'Kurung buka masuk tumpukan. Kurung tutup harus cocok dengan puncak. Angka dan tanda dilewati.');
+  const msg = el('p', { class: 'reveal info' }, 'Kurung buka masuk ke tumpukan. Kurung tutup harus cocok dengan puncaknya. Angka dan tanda hitung dilewati.');
   const board = el('div', { class: 'at-papan' });
   const toks = () => formulas[f].split(' ');
   const skip = () => { while (pos < toks().length && !'()[]{}'.includes(toks()[pos])) pos += 1; if (pos >= toks().length) verdict = true; };
@@ -246,13 +246,13 @@ function guardRound(wrap, ctx, formulas, done) {
     else want = top === PAIR[tk] ? 'pasang' : 'pasangan';
     if (a !== want) {
       ctx.mistake(); shake(board);
-      say(msg, 'bad', verdict ? 'Rumus sudah habis. Lihat isi tumpukan.' : '([{'.includes(tk) ? 'Kurung buka selalu ditaruh di tumpukan.' : !st.length ? 'Tumpukannya kosong. Kurung tutup ini tidak punya pasangan.' : `Puncak tumpukan ${top}, kurung tutupnya ${tk}.`);
+      say(msg, 'bad', verdict ? 'Rumus sudah habis. Lihat isi tumpukan.' : '([{'.includes(tk) ? 'Kurung buka selalu ditaruh di tumpukan.' : !st.length ? 'Tumpukannya kosong. Kurung tutup ini tidak memiliki pasangan.' : `Puncak tumpukan ${top}, kurung tutupnya ${tk}.`);
       return;
     }
     ctx.sound.tap();
     if (a === 'taruh') { st.push(tk); pos += 1; skip(); draw(); return; }
     if (a === 'pasang') { st.pop(); pos += 1; skip(); draw(); return; }
-    const text = a === 'sah' ? `${formulas[f]}: sah, tumpukan kosong di akhir.` : `${formulas[f]}: ${WHY[a]}.`;
+    const text = a === 'sah' ? `${formulas[f]} sah, karena tumpukannya kosong di akhir.` : `${formulas[f]}: ${WHY[a]}.`;
     f += 1; pos = 0; st = []; verdict = false;
     if (f === formulas.length) { say(msg, '', text); draw(true); done(); return; }
     skip(); say(msg, 'info', `${text} Rumus berikutnya.`); draw();
@@ -279,7 +279,7 @@ function undoRound(wrap, ctx, done) {
   const re = [];
   let pushed = false;
   let cleared = false;
-  const msg = el('p', { class: 'reveal info' }, 'Aksi baru masuk tumpukan Urungkan. URUNGKAN memindahkan puncaknya ke tumpukan Ulangi. ULANGI memindahkannya kembali.');
+  const msg = el('p', { class: 'reveal info' }, 'Aksi baru masuk ke tumpukan Urungkan. URUNGKAN memindahkan puncaknya ke tumpukan Ulangi. ULANGI memindahkannya kembali.');
   const board = el('div', { class: 'at-papan' });
   const text = () => {
     let s = '';
@@ -300,13 +300,13 @@ function undoRound(wrap, ctx, done) {
     else if (cur[0] === 'ULANGI' && a === 'tidak' && !re.length) ok = true;
     if (!ok) {
       ctx.mistake(); shake(board);
-      say(msg, 'bad', fresh ? (pushed ? 'Aksi baru sudah masuk. Apa yang terjadi pada tumpukan Ulangi?' : 'Aksi baru masuk tumpukan Urungkan.') : cur[0] === 'URUNGKAN' ? 'URUNGKAN memindahkan puncak Urungkan ke Ulangi.' : re.length ? 'ULANGI memindahkan puncak Ulangi ke Urungkan.' : 'Tumpukan Ulangi kosong. Adakah yang bisa diulang?');
+      say(msg, 'bad', fresh ? (pushed ? 'Aksi baru sudah masuk. Apa yang terjadi pada tumpukan Ulangi?' : 'Aksi baru masuk ke tumpukan Urungkan.') : cur[0] === 'URUNGKAN' ? 'URUNGKAN memindahkan puncak Urungkan ke Ulangi.' : re.length ? 'ULANGI memindahkan puncak Ulangi ke Urungkan.' : 'Tumpukan Ulangi kosong. Apakah ada yang bisa diulang?');
       return;
     }
     ctx.sound.tap();
     if (fresh && !(pushed && (cleared || !re.length))) { draw(); return; }
     k += 1; pushed = false; cleared = false;
-    if (k === AKSI.length) { draw(); say(msg, '', 'Teks "Selamat siang". ULANGI tidak berbuat apa-apa karena aksi baru " siang" sudah mengosongkan tumpukan Ulangi.'); done(); return; }
+    if (k === AKSI.length) { draw(); say(msg, '', 'Teksnya menjadi "Selamat siang". ULANGI tidak berbuat apa-apa karena aksi baru " siang" sudah mengosongkan tumpukan Ulangi.'); done(); return; }
     say(msg, 'info', `Aksi ${k + 1}: ${aksiName(AKSI[k])}.`); draw();
   }
   const tube = (items, label) => el('div', { class: 'at-wadah' }, el('div', { class: 'at-tumpuk' }, items.length ? items.map((x, i) => el('span', { class: `at-orang ${i === items.length - 1 ? 'depan' : ''}` }, aksiName(x))) : el('span', { class: 'at-kosong' }, 'kosong')), el('small', null, label));
@@ -315,7 +315,7 @@ function undoRound(wrap, ctx, done) {
       el('div', { class: 'at-program' }, AKSI.map((x, i) => el('span', { class: `at-op ${x[0] === 'URUNGKAN' || x[0] === 'ULANGI' ? 'keluar' : ''} ${i < k ? 'lewat' : i === k ? 'kini' : ''}` }, `${i + 1}. ${aksiName(x)}`))),
       el('div', { class: 'au-status at-layar' }, '📝 ', ...text(), el('span', { class: 'at-kursor' }, '|')),
       el('div', { class: 'at-meja' }, tube(un, 'Urungkan (atas ↑)'), tube(re, 'Ulangi (atas ↑)')),
-      k < AKSI.length ? el('div', { class: 'kpb-opsi' }, [['taruh', '📥 Taruh aksi di Urungkan'], ['urung', '↪ Urungkan → Ulangi'], ['ulang', '↩ Ulangi → Urungkan'], ['kosong', '🗑 Kosongkan Ulangi'], ['tidak', '🤷 Tidak ada yang diulang']].map(([a, l]) => onTap(el('button', { class: 'kpb-cap', type: 'button', 'data-a': a }, l), () => act(a)))) : null);
+      k < AKSI.length ? el('div', { class: 'kpb-opsi' }, [['taruh', '📥 Taruh aksi di Urungkan'], ['urung', '↪ Urungkan → Ulangi'], ['ulang', '↩ Ulangi → Urungkan'], ['kosong', '🗑 Kosongkan Ulangi'], ['tidak', '🤷 Tidak ada yang bisa diulang']].map(([a, l]) => onTap(el('button', { class: 'kpb-cap', type: 'button', 'data-a': a }, l), () => act(a)))) : null);
   }
   draw();
   wrap.append(board, msg);
@@ -329,7 +329,7 @@ function twoStackRound(wrap, ctx, done) {
   const keluar = [];
   const out = [];
   let poured = false;
-  const msg = el('p', { class: 'reveal info' }, 'DATANG: ketuk tumpukan MASUK. LAYANI: ambil dari puncak KELUAR. Bila KELUAR kosong, tuang dulu MASUK ke KELUAR satu per satu.');
+  const msg = el('p', { class: 'reveal info' }, 'Untuk DATANG, ketuk tumpukan MASUK. Untuk LAYANI, ambil dari puncak KELUAR. Jika KELUAR kosong, tuang dulu isi MASUK ke KELUAR satu per satu.');
   const board = el('div', { class: 'at-papan' });
   function act(a) {
     if (k >= DUA.length) return;
@@ -338,14 +338,14 @@ function twoStackRound(wrap, ctx, done) {
       if (a !== 'masuk') { ctx.mistake(); say(msg, 'bad', 'Orang yang datang masuk ke tumpukan MASUK.'); return; }
       masuk.push(v); k += 1; ctx.sound.tap();
     } else if (a === 'tuang') {
-      if ((keluar.length && !poured) || !masuk.length) { ctx.mistake(); say(msg, 'bad', keluar.length ? 'KELUAR masih berisi. Tuang hanya bila KELUAR kosong.' : 'MASUK kosong.'); return; }
+      if ((keluar.length && !poured) || !masuk.length) { ctx.mistake(); say(msg, 'bad', keluar.length ? 'KELUAR masih berisi. Tuanglah hanya jika KELUAR kosong.' : 'MASUK kosong.'); return; }
       keluar.push(masuk.pop()); poured = true; ctx.sound.tap(); draw(); return;
     } else if (a === 'keluar') {
       if (!keluar.length) { ctx.mistake(); say(msg, 'bad', 'KELUAR kosong. Tuang dulu dari MASUK.'); return; }
       if (poured && masuk.length) { ctx.mistake(); say(msg, 'bad', 'Tuang sampai MASUK kosong dulu, supaya yang datang paling awal ada di puncak KELUAR.'); return; }
       out.push(keluar.pop()); k += 1; poured = false; ctx.sound.tap();
     } else { ctx.mistake(); say(msg, 'bad', 'Puncak MASUK adalah orang yang datang paling akhir. Ambil dari KELUAR.'); return; }
-    if (k === DUA.length) { draw(); say(msg, '', `Yang dilayani: ${out.join(', ')}. Dua tumpukan bekerja seperti satu antrean: urutan dibalik dua kali.`); done(); return; }
+    if (k === DUA.length) { draw(); say(msg, '', `Yang dilayani adalah ${out.join(', ')}. Dua tumpukan bekerja seperti satu antrean, karena urutannya dibalik dua kali.`); done(); return; }
     say(msg, 'info', `Perintah ${k + 1}: ${DUA[k].filter(Boolean).join(' ')}.`); draw();
   }
   const tube = (items, label, a) => onTap(el('div', { class: 'at-wadah at-tabung', role: 'button', 'data-a': a }, el('div', { class: 'at-tumpuk' }, items.length ? items.map((x, i) => el('span', { class: `at-orang ${i === items.length - 1 ? 'depan' : ''}` }, x)) : el('span', { class: 'at-kosong' }, 'kosong')), el('small', null, label)), () => act(a));
@@ -362,15 +362,15 @@ function twoStackRound(wrap, ctx, done) {
 }
 
 const HEAD03 = {
-  piring: ['Meja Piring', 'Sebelum menguji aplikasi puskesmas, kalian pemanasan di dapur hajatan. Tumpukan piring adalah contoh tumpukan (stack): piring yang terakhir ditaruh selalu diambil lebih dulu. Jalankan setiap perintah TARUH dan AMBIL dengan tangan. Berhasil bila semua perintah selesai tanpa salah.'],
-  urutan: ['Tebak Urutan', 'Piring merah, biru, hijau, dan kuning datang berurutan dari dapur. Dengan satu tumpukan, kamu boleh menaruh piring yang datang dan mengambil piring teratas kapan saja. Coba hasilkan urutan ambil sesuai pesanan. Bila pesanan itu mustahil dibuat, tekan Tidak mungkin.'],
-  loket: ['Loket', 'Loket pendaftaran puskesmas memakai antrean (queue): pasien yang datang lebih dulu dilayani lebih dulu. DATANG berarti pasien baru berdiri di belakang antrean. LAYANI berarti pasien paling depan dilayani. Jalankan perintahnya satu per satu.'],
-  salah: ['Loket Salah Pasang', 'Program loket ini keliru memakai tumpukan, bukan antrean. Jalankan perintah DATANG dan LAYANI yang sama dengan tumpukan, lalu lihat siapa yang dilayani lebih dulu. Inilah mengapa pilihan struktur data penting: pasien yang datang pertama bisa dilayani terakhir.'],
-  kurung: ['Satpam Kurung', 'Aplikasi menghitung dosis obat dari rumus. Rumus hanya sah bila setiap kurung buka punya kurung tutup yang cocok dengan urutan yang benar. Satpam memakai tumpukan: kurung buka ditaruh di tumpukan, kurung tutup dipasangkan dengan puncak tumpukan. Untuk setiap kurung yang disorot, tekan Taruh di tumpukan, Pasangkan dengan puncak, atau 🚨 bila ada masalah. Di akhir rumus, tentukan apakah rumusnya sah.'],
-  undo: ['Urungkan dan Ulangi', 'Formulir pasien punya tombol urungkan dan ulangi, dan keduanya memakai tumpukan. Setiap aksi baru ditaruh di tumpukan Urungkan. URUNGKAN memindahkan aksi teratas ke tumpukan Ulangi, dan ULANGI mengembalikannya. Jalankan aksi petugas satu per satu sambil memperhatikan teks pengumumannya.'],
-  triase: ['Triase', 'Pada triase, pasien yang lebih gawat didahulukan: gelang merah dilayani dulu, lalu kuning, lalu hijau. Puskesmas punya satu dokter, 10 menit per pasien, mulai pukul 08.00. Setiap kali dokter selesai, ketuk pasien berikutnya di ruang tunggu menurut warna gelangnya. Cara ini disebut antrean prioritas.'],
-  fifo: ['Triase: Antrean Biasa', 'Bandingkan dengan triase: hari ini aplikasi memakai antrean biasa, yaitu siapa datang dulu dilayani dulu tanpa melihat warna gelang. Pilih pasien berikutnya setiap kali dokter selesai, lalu lihat berapa lama pasien bergelang merah harus menunggu.'],
-  boss: ['Antrean dari Dua Tumpukan', 'Mesin puskesmas hanya punya dua tumpukan, MASUK dan KELUAR, padahal loket butuh antrean. Pasien yang datang ditaruh di MASUK. Tuang memindahkan isi MASUK ke KELUAR sehingga urutannya terbalik, dan pasien dilayani dari puncak KELUAR. Berhasil bila pasien dilayani sesuai urutan datangnya.'],
+  piring: ['Meja Piring', 'Sebelum menguji aplikasi puskesmas, kalian pemanasan di dapur hajatan. Tumpukan piring adalah contoh tumpukan (stack), karena piring yang terakhir ditaruh selalu diambil lebih dulu. Jalankan setiap perintah TARUH dan AMBIL dengan tangan. Berhasil jika semua perintah selesai tanpa salah.'],
+  urutan: ['Tebak Urutan', 'Piring merah, biru, hijau, dan kuning datang berurutan dari dapur. Dengan satu tumpukan, kamu boleh menaruh piring yang datang dan mengambil piring teratas kapan saja. Coba hasilkan urutan ambil sesuai pesanan. Jika pesanan itu mustahil dibuat, tekan Tidak mungkin.'],
+  loket: ['Loket', 'Loket pendaftaran puskesmas memakai antrean (queue), jadi pasien yang datang lebih dulu dilayani lebih dulu. DATANG berarti pasien baru berdiri di belakang antrean. LAYANI berarti pasien paling depan dilayani. Jalankan perintahnya satu per satu.'],
+  salah: ['Loket Salah Pasang', 'Program loket ini keliru memakai tumpukan, bukan antrean. Jalankan perintah DATANG dan LAYANI yang sama dengan tumpukan, lalu lihat siapa yang dilayani lebih dulu. Inilah mengapa pilihan struktur data penting. Pasien yang datang pertama bisa dilayani terakhir.'],
+  kurung: ['Satpam Kurung', 'Aplikasi menghitung dosis obat dari rumus. Rumus hanya sah jika setiap kurung buka memiliki kurung tutup yang cocok dengan urutan yang benar. Satpam memakai tumpukan. Kurung buka ditaruh di tumpukan, dan kurung tutup dipasangkan dengan puncak tumpukan. Untuk setiap kurung yang disorot, tekan Taruh di tumpukan, Pasangkan dengan puncak, atau 🚨 jika ada masalah. Di akhir rumus, tentukan apakah rumusnya sah.'],
+  undo: ['Urungkan dan Ulangi', 'Formulir pasien memiliki tombol urungkan dan ulangi, dan keduanya memakai tumpukan. Setiap aksi baru ditaruh di tumpukan Urungkan. URUNGKAN memindahkan aksi teratas ke tumpukan Ulangi, dan ULANGI mengembalikannya. Jalankan aksi petugas satu per satu sambil memperhatikan teks pengumumannya.'],
+  triase: ['Triase', 'Pada triase, pasien yang lebih gawat didahulukan. Gelang merah dilayani dulu, lalu kuning, lalu hijau. Puskesmas memiliki satu dokter yang memerlukan 10 menit untuk setiap pasien, mulai pukul 08.00. Setiap kali dokter selesai, ketuk pasien berikutnya di ruang tunggu menurut warna gelangnya. Cara ini disebut antrean prioritas.'],
+  fifo: ['Triase: Antrean Biasa', 'Sekarang bandingkan dengan triase. Hari ini aplikasi memakai antrean biasa, yaitu siapa yang datang dulu dilayani dulu tanpa melihat warna gelang. Pilih pasien berikutnya setiap kali dokter selesai, lalu lihat berapa lama pasien bergelang merah harus menunggu.'],
+  boss: ['Antrean dari Dua Tumpukan', 'Mesin puskesmas hanya memiliki dua tumpukan, MASUK dan KELUAR, padahal loket membutuhkan antrean. Pasien yang datang ditaruh di MASUK. Tuang memindahkan isi MASUK ke KELUAR sehingga urutannya terbalik, dan pasien dilayani dari puncak KELUAR. Berhasil jika pasien dilayani sesuai urutan datangnya.'],
 };
 
 export default {
@@ -383,12 +383,12 @@ export default {
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid menjalankan operasi tumpukan dan antrean, memeriksa pasangan kurung dan urungkan–ulangi dengan tumpukan, menjadwalkan pasien dengan antrean prioritas dan membandingkannya dengan antrean biasa, serta membangun antrean dari dua tumpukan.',
+  goal: 'Murid menjalankan operasi tumpukan dan antrean, serta memeriksa pasangan kurung dan perintah urungkan dan ulangi dengan tumpukan. Murid juga menjadwalkan pasien dengan antrean prioritas, membandingkannya dengan antrean biasa, dan membangun antrean dari dua tumpukan.',
   extraModes: [
     { id: 'meja', icon: '🍽️', label: 'Meja Piring dan Loket', desc: 'Tekan TARUH, AMBIL, DATANG, dan LAYANI. Piring dan orang bergerak di layar.', create: createTable },
     { id: 'kurung', icon: '🧮', label: 'Pemeriksa Kurung', desc: 'Ketik rumus, lalu jalankan pemeriksaan langkah demi langkah dengan tumpukan yang tampak.', create: createBrackets },
     { id: 'puskesmas', icon: '🏥', label: 'Simulasi Puskesmas', desc: 'Pasien acak berdatangan. Pilih pasien berikutnya dengan aturan prioritas atau antrean biasa, lalu bandingkan lama menunggu.', create: createClinic },
-    { id: 'giliran', icon: '🔁', label: 'Tebak Isi Akhir', desc: 'Satu tim menyusun urutan perintah, tim berikutnya menebak isi akhir tumpukan atau antrean sebelum perintah dijalankan.', create: createTeams },
+    { id: 'giliran', icon: '🔁', label: 'Tebak Isi Akhir', desc: 'Satu tim menyusun urutan perintah, lalu tim berikutnya menebak isi akhir tumpukan atau antrean sebelum perintah dijalankan.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act antrean-tumpukan at-main' });
@@ -399,17 +399,17 @@ export default {
       let solved = false;
       const next = (wait = 3600) => { if (!solved) { solved = true; if (ctx.solved()) setTimeout(render, wait); } };
       const head = (key, no) => wrap.append(misiHead(no, ...HEAD03[key], '🏥'));
-      if (r === 0) { head('piring', 1); boxGame(wrap, ctx, { kind: 'tumpukan', ops: STACK_OPS, label: 'Tumpukan piring', done: () => next(), end: 'Diambil hijau, kuning, biru; tersisa merah dan putih. Yang terakhir ditaruh, pertama diambil.' }); }
-      else if (r === 1) { head('loket', 2); boxGame(wrap, ctx, { kind: 'antrean', ops: QUEUE_OPS, label: 'Antrean loket', done: () => next(), end: 'Dilayani Ani, Budi, Citra; masih mengantre Dodi dan Eka. Yang datang dulu, dilayani dulu.' }); }
+      if (r === 0) { head('piring', 1); boxGame(wrap, ctx, { kind: 'tumpukan', ops: STACK_OPS, label: 'Tumpukan piring', done: () => next(), end: 'Yang diambil adalah hijau, kuning, dan biru, sehingga tersisa merah dan putih. Yang terakhir ditaruh menjadi yang pertama diambil.' }); }
+      else if (r === 1) { head('loket', 2); boxGame(wrap, ctx, { kind: 'antrean', ops: QUEUE_OPS, label: 'Antrean loket', done: () => next(), end: 'Yang dilayani adalah Ani, Budi, dan Citra, sedangkan Dodi dan Eka masih mengantre. Yang datang dulu dilayani dulu.' }); }
       else if (r === 2) { head('urutan', 1); orderRound(wrap, ctx, { input: ['merah', 'biru', 'hijau', 'kuning'], targets: [['hijau', 'kuning', 'biru', 'merah'], ['hijau', 'merah', 'biru', 'kuning'], ['biru', 'hijau', 'merah', 'kuning']], done: () => next(4600) }); }
       else if (r === 3) { head('kurung', 3); guardRound(wrap, ctx, [RUMUS[0], RUMUS[1]], () => next()); }
       else if (r === 4) { head('undo', 4); undoRound(wrap, ctx, () => next(4600)); }
       else if (r === 5) { head('triase', 5); clinicRound(wrap, ctx, { done: () => next(4600) }); }
-      else if (r === 6) { head('salah', 2); boxGame(wrap, ctx, { kind: 'tumpukan', ops: QUEUE_OPS.map(([op, v]) => [op, v]), label: 'Loket salah pasang', done: () => next(4600), end: 'Citra, Dodi, Eka dilayani, padahal Ani dan Budi datang paling awal dan masih menunggu. Tumpukan tidak adil untuk antrean.' }); }
+      else if (r === 6) { head('salah', 2); boxGame(wrap, ctx, { kind: 'tumpukan', ops: QUEUE_OPS.map(([op, v]) => [op, v]), label: 'Loket salah pasang', done: () => next(4600), end: 'Citra, Dodi, dan Eka dilayani, padahal Ani dan Budi datang paling awal dan masih menunggu. Tumpukan tidak adil untuk antrean.' }); }
       else if (r === 7) { head('kurung', 3); guardRound(wrap, ctx, [RUMUS[2], RUMUS[3], RUMUS[4]], () => next()); }
       else if (r === 8) {
         head('fifo', 5);
-        clinicRound(wrap, ctx, { rule: 'fifo', done: () => { wrap.append(el('p', { class: 'reveal info' }, 'Rata-rata menunggu sama, 109 : 6 ≈ 18,17 menit. Tetapi dengan prioritas Pak Jono (merah) menunggu 3 menit, dengan antrean biasa 23 menit.')); next(6000); } });
+        clinicRound(wrap, ctx, { rule: 'fifo', done: () => { wrap.append(el('p', { class: 'reveal info' }, 'Rata-rata waktu menunggunya sama, yaitu 109 : 6 ≈ 18,17 menit. Namun, dengan antrean prioritas Pak Jono (merah) menunggu 3 menit, sedangkan dengan antrean biasa 23 menit.')); next(6000); } });
       } else { head('boss', 'Bos'); twoStackRound(wrap, ctx, () => next(4600)); }
     }
     render();
@@ -430,7 +430,7 @@ function createTable(root, ctx) {
       onTap(el('button', { class: 'seg-btn on', type: 'button' }, 'AMBIL'), () => { if (st.length) { taken.push(st.pop()); ctx.sound.tap(); draw(); } })), el('small', null, `Diambil: ${taken.join(', ') || '–'}`)),
     el('div', { class: 'at-kolom' }, queueView(q), el('div', { class: 'seg' }, onTap(el('button', { class: 'seg-btn', type: 'button' }, `DATANG ${NAMA[nameI % NAMA.length]}`), () => { if (q.length < 8) { q.push(NAMA[nameI++ % NAMA.length]); ctx.sound.tap(); draw(); } }),
       onTap(el('button', { class: 'seg-btn on', type: 'button' }, 'LAYANI'), () => { if (q.length) { served.push(q.shift()); ctx.sound.tap(); draw(); } })), el('small', null, `Dilayani: ${served.join(', ') || '–'}`))));
-  wrap.append(el('p', { class: 'prompt' }, 'Tumpukan: masuk dan keluar dari atas. Antrean: masuk di belakang, keluar di depan.'), stage,
+  wrap.append(el('p', { class: 'prompt' }, 'Pada tumpukan, benda masuk dan keluar dari atas. Pada antrean, orang masuk di belakang dan keluar di depan.'), stage,
     el('div', { class: 'kode-baris' }, button('Kosongkan', () => { st.length = 0; q.length = 0; taken = []; served = []; nameI = 0; draw(); })));
   draw();
 }
@@ -455,13 +455,13 @@ function createBrackets(root, ctx) {
       else if (!st.length) { bad = 'kosong'; break; } else if (st.at(-1) !== PAIR[c]) { bad = 'pasangan'; break; } else st.pop();
     }
     const end = k >= idx.length;
-    const verdict = bad ? WHY[bad] : end ? (st.length ? WHY.terbuka : 'Sah: semua kurung tutup cocok dan tumpukan kosong') : `Langkah ${k} dari ${idx.length}`;
+    const verdict = bad ? WHY[bad] : end ? (st.length ? WHY.terbuka : 'Sah, karena semua kurung tutup cocok dan tumpukannya kosong') : `Langkah ${k} dari ${idx.length}`;
     out.replaceChildren(el('div', { class: 'au-status at-rumus' }, chars.map((c, i) => el('span', { class: idx.indexOf(i) === k - 1 ? 'at-kini' : idx.indexOf(i) >= 0 && idx.indexOf(i) < k ? 'at-lewat' : '' }, c))),
       el('div', { class: 'at-tumpuk at-kurung' }, st.length ? st.map((c, i) => el('div', { class: `at-piring ${i === st.length - 1 ? 'puncak' : ''}`, style: { '--w': '#e0e7ff' } }, c)) : el('span', { class: 'at-kosong' }, 'kosong')),
       el('p', { class: bad || (end && st.length) ? 'reveal bad' : end ? 'reveal' : 'reveal info' }, verdict));
     return { done: bad || end };
   }
-  wrap.append(el('p', { class: 'prompt' }, 'Pemeriksa kurung: kurung buka di-TARUH, kurung tutup harus cocok dengan puncak.'), input,
+  wrap.append(el('p', { class: 'prompt' }, 'Pada pemeriksa kurung ini, kurung buka di-TARUH, dan kurung tutup harus cocok dengan puncaknya.'), input,
     el('div', { class: 'seg' }, RUMUS.map((r2, i) => onTap(el('button', { class: 'seg-btn', type: 'button' }, 'abcde'[i]), () => { text = r2; input.value = r2; k = 0; draw(); }))),
     out, el('div', { class: 'kode-baris' }, button('Langkah ➜', () => { if (!draw().done) { k++; ctx.sound.tap(); draw(); } }, 'primary'), button('Jalankan semua', () => { k = 999; draw(); }), button('Ulang', () => { k = 0; draw(); })));
   draw();
@@ -502,7 +502,7 @@ function createTeams(root, ctx) {
     const guesser = (maker + 1) % n;
     const kind = Math.floor(turn / n) % 2 ? 'antrean' : 'tumpukan';
     const ops = [];
-    const msg = el('p', { class: 'reveal info' }, `Tim ${maker + 1}: susun 5–8 perintah. Tim ${guesser + 1} jangan dulu melihat jawabannya!`);
+    const msg = el('p', { class: 'reveal info' }, `Tim ${maker + 1}, susun 5–8 perintah. Tim ${guesser + 1} jangan dulu melihat jawabannya!`);
     const prog = el('div');
     const items = kind === 'tumpukan' ? ['merah', 'biru', 'hijau', 'kuning'] : NAMA.slice(0, 5);
     const drawProg = () => prog.replaceChildren(ops.length ? opsView(ops) : el('p', { class: 'reveal hint' }, 'Belum ada perintah.'));
@@ -513,12 +513,12 @@ function createTeams(root, ctx) {
       el('div', { class: 'seg' }, items.map((v) => onTap(el('button', { class: 'seg-btn at-warna', type: 'button', style: kind === 'tumpukan' ? { '--w': WARNA[v] } : null }, `${put} ${v}`), () => { if (ops.length < 8) { ops.push([put, v]); drawProg(); } })),
         onTap(el('button', { class: 'seg-btn on', type: 'button' }, take), () => { if (ops.length < 8) { ops.push([take]); drawProg(); } }),
         onTap(el('button', { class: 'seg-btn', type: 'button' }, '⌫'), () => { ops.pop(); drawProg(); })),
-      el('div', { class: 'kode-baris' }, button('Selesai, giliran menebak ➜', () => { if (ops.length < 5) { say(msg, 'bad', 'Butuh sedikitnya 5 perintah.'); return; } guess(kind, ops, items, maker, guesser); }, 'primary')), msg);
+      el('div', { class: 'kode-baris' }, button('Selesai, giliran menebak ➜', () => { if (ops.length < 5) { say(msg, 'bad', 'Membutuhkan sedikitnya 5 perintah.'); return; } guess(kind, ops, items, maker, guesser); }, 'primary')), msg);
   }
   function guess(kind, ops, items, maker, guesser) {
     const want = runOps(kind, ops).box;
     const g = [];
-    const msg = el('p', { class: 'reveal info' }, `Tim ${guesser + 1}: susun isi akhir ${kind === 'tumpukan' ? 'dari bawah ke atas' : 'dari depan ke belakang'}, lalu Kunci.`);
+    const msg = el('p', { class: 'reveal info' }, `Tim ${guesser + 1}, susun isi akhir ${kind === 'tumpukan' ? 'dari bawah ke atas' : 'dari depan ke belakang'}, lalu tekan Kunci.`);
     const view = el('div');
     const drawG = () => view.replaceChildren(kind === 'tumpukan' ? stackView(g, 'Tebakan') : queueView(g));
     drawG();

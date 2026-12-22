@@ -140,14 +140,14 @@ export const TRASH = ['B', 'E'];
 export default {
   id: 'smp-24-deepfake',
   title: 'Asli atau Buatan KA?',
-  topic: 'Deep fake: kejanggalan gambar, telepon suara tiruan, memeriksa sumber, dan etika',
+  topic: 'Deep fake: kejanggalan gambar, telepon suara tiruan, pemeriksaan sumber, dan etika',
   jenjang: 'smp',
   age: '13–15 th',
   icon: '🎭',
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid menemukan kejanggalan pada gambar buatan KA, menyadari bahwa gambar tanpa kejanggalan belum tentu asli, mengenali tanda bahaya telepon suara tiruan, menyusun langkah yang benar, memilih kata rahasia keluarga, dan menimbang etika berkarya dengan KA.',
+  goal: 'Murid menemukan kejanggalan pada gambar buatan KA, menyadari bahwa gambar tanpa kejanggalan belum tentu asli, dan mengenali tanda bahaya telepon suara tiruan. Murid juga menyusun langkah yang benar, memilih kata rahasia keluarga, dan menimbang etika berkarya dengan KA.',
   extraModes: [
     { id: 'giliran', icon: '🔁', label: 'Tandai Bergiliran', desc: 'Tim bergantian menandai satu kejanggalan di gambar B dan D atau satu tanda bahaya di naskah telepon.', create: createTeams },
   ],
@@ -163,18 +163,18 @@ export default {
       const next = () => { if (!solved) { solved = true; if (ctx.solved()) setTimeout(render, 2400); } };
       const ask = (prompt, opts, columns = 1, subject = null, onRight = next) => choice(wrap, { prompt, subject, ctx, shuffle: true, onRight, columns, options: opts.map(([l, correct]) => ({ label: String(l), correct })) });
       const then = (fn) => () => { wrap.replaceChildren(); fn(); };
-      if (r === 0) pairRound(wrap, ctx, { pair: flip1 ? ['B', 'A'] : ['A', 'B'], ai: 'B', title: 'Pasangan 1: lomba panjat pinang di Desa Sukamekar', done: next });
+      if (r === 0) pairRound(wrap, ctx, { pair: flip1 ? ['B', 'A'] : ['A', 'B'], ai: 'B', title: 'Pasangan 1, lomba panjat pinang di Desa Sukamekar', done: next });
       else if (r === 1) pairRound(wrap, ctx, { pair: flip2 ? ['D', 'C'] : ['C', 'D'], ai: 'D', title: 'Pasangan 2: Bu Kepala Desa meresmikan jembatan', done: next });
-      else if (r === 2) ask('"BARU SAJA!! Harimau lepas di Pasar Wanasari, jangan keluar rumah!!" Kamu tidak menemukan kejanggalan. Apakah gambar ini pasti asli?', [['Belum tentu: gambar KA bisa sangat meyakinkan, dan gambar asli bisa diberi keterangan palsu', true], ['Pasti asli, karena tidak ada kejanggalan'], ['Pasti palsu, karena harimau tidak mungkin ke pasar'], ['Pasti asli, karena banyak yang membagikan']], 1, picture('E', { caption: '@infoviral_terkini' }),
-        then(() => ask('Apa yang perlu diperiksa sebelum percaya atau membagikannya?', [['Siapa pengunggah pertama, apakah akun resmi atau media pers memberitakannya, kapan dan di mana dibuat, dan pencarian gambar terbalik', true], ['Jumlah suka dan komentar'], ['Apakah gambarnya tajam dan berwarna'], ['Bagikan dulu supaya orang waspada, periksa belakangan']])));
+      else if (r === 2) ask('"BARU SAJA!! Harimau lepas di Pasar Wanasari, jangan keluar rumah!!" Kamu tidak menemukan kejanggalan. Apakah gambar ini pasti asli?', [['Belum tentu, karena gambar buatan KA bisa sangat meyakinkan, dan gambar asli bisa diberi keterangan palsu', true], ['Pasti asli, karena tidak ada kejanggalan'], ['Pasti palsu, karena harimau tidak mungkin ke pasar'], ['Pasti asli, karena banyak yang membagikan']], 1, picture('E', { caption: '@infoviral_terkini' }),
+        then(() => ask('Apa yang perlu diperiksa sebelum percaya atau membagikannya?', [['Siapa pengunggah pertamanya, apakah akun resmi atau media pers memberitakannya, kapan dan di mana gambar itu dibuat, serta hasil pencarian gambar terbalik', true], ['Jumlah suka dan komentar'], ['Apakah gambarnya tajam dan berwarna'], ['Tidak ada, karena gambarnya dibagikan dulu supaya orang waspada']])));
       else if (r === 3) callRound(wrap, ctx, { done: next });
-      else if (r === 4) ask('Mengapa suara penelepon bisa sangat mirip suara Kak Dimas?', [['KA bisa meniru suara dari rekaman pendek, misalnya video yang diunggah Kak Dimas', true], ['Karena penipunya saudara kembar Kak Dimas'], ['Karena semua suara di telepon terdengar sama'], ['Tidak mungkin; pasti itu memang Kak Dimas']]);
+      else if (r === 4) ask('Mengapa suara penelepon bisa sangat mirip suara Kak Dimas?', [['KA bisa meniru suara dari rekaman pendek, misalnya video yang diunggah Kak Dimas', true], ['Karena penipunya saudara kembar Kak Dimas'], ['Karena semua suara di telepon terdengar sama'], ['Itu tidak mungkin, jadi peneleponnya pasti Kak Dimas']]);
       else if (r === 5) stepsRound(wrap, ctx, { done: next });
-      else if (r === 6) ask('Mana yang paling baik dijadikan kata rahasia keluarga?', [['"pisang goreng di bawah hujan" (frasa acak yang disepakati bersama)', true], ['Si Belang (nama kucing keluarga): bisa ditemukan dari unggahan'], ['12 Februari: tanggal lahir mudah dicari'], ['Dimas123: mudah ditebak']], 1, null,
-        then(() => ask('Bagaimana aturan menyimpan kata rahasia keluarga?', [['Disepakati tatap muka, tidak ditulis di ponsel, tidak diunggah, tidak diberitahukan ke luar keluarga, diganti bila bocor', true], ['Disimpan di catatan ponsel supaya tidak lupa'], ['Diunggah ke grup keluarga supaya semua tahu'], ['Dipakai juga sebagai kata sandi media sosial']])));
-      else if (r === 7) ask('Kesalahan seperti jari yang salah makin jarang. Apa akibatnya bagi cara kita memeriksa konten?', [['Mata saja tidak cukup; yang lebih penting memeriksa asal-usul: pengunggah, media pers, akun resmi, tanggal, pencarian gambar terbalik', true], ['Semua konten sekarang bisa dipercaya'], ['Cukup memperbesar gambar untuk mencari jari'], ['Jangan pernah melihat foto lagi']]);
-      else if (r === 8) ask('Teman-teman ingin membuat video wajah Pak Guru "bernyanyi" dengan aplikasi KA lalu mengunggahnya. Bolehkah?', [['Tidak boleh tanpa izin: bisa mempermalukan, menyesatkan, termasuk perundungan, dan melanggar hukum. Berkarya dengan KA: minta izin, beri label "dibuat dengan KA", tidak merendahkan', true], ['Boleh, karena hanya bercanda'], ['Boleh, asal tidak diberi nama Pak Guru'], ['Boleh, karena aplikasinya gratis']]);
-      else ask('Tantangan: cara teknologi membantu mengenali konten buatan KA, dan mengapa tidak sempurna?', [['Label atau tanda air, catatan asal-usul berkas, alat pendeteksi; tetapi label bisa hilang saat dipotong atau difoto ulang dan pendeteksi bisa salah', true], ['Alat pendeteksi selalu benar, jadi tidak perlu memeriksa sumber'], ['Tidak ada teknologi yang bisa membantu sama sekali'], ['Cukup melihat resolusi gambar']]);
+      else if (r === 6) ask('Mana yang paling baik dijadikan kata rahasia keluarga?', [['"pisang goreng di bawah hujan" (frasa acak yang disepakati bersama)', true], ['Si Belang (nama kucing keluarga), yang bisa ditemukan dari unggahan'], ['12 Februari: tanggal lahir mudah dicari'], ['Dimas123: mudah ditebak']], 1, null,
+        then(() => ask('Bagaimana aturan menyimpan kata rahasia keluarga?', [['Disepakati dengan bertatap muka, tidak ditulis di ponsel, tidak diunggah, tidak diberitahukan ke luar keluarga, dan diganti jika bocor', true], ['Disimpan di catatan ponsel supaya tidak lupa'], ['Diunggah ke grup keluarga supaya semua tahu'], ['Dipakai juga sebagai kata sandi media sosial']])));
+      else if (r === 7) ask('Kesalahan seperti jari yang salah makin jarang. Apa akibatnya bagi cara kita memeriksa konten?', [['Mata saja tidak cukup. Kita harus memeriksa asal-usulnya, yaitu pengunggah, media pers, akun resmi, tanggal, dan pencarian gambar terbalik', true], ['Semua konten sekarang bisa dipercaya'], ['Cukup memperbesar gambar untuk mencari jari'], ['Jangan pernah melihat foto lagi']]);
+      else if (r === 8) ask('Teman-teman ingin membuat video wajah Pak Guru "bernyanyi" dengan aplikasi KA, lalu mengunggahnya. Bolehkah?', [['Tidak boleh tanpa izin, karena video itu bisa mempermalukan, menyesatkan, dan melanggar hukum. Jika berkarya dengan KA, mintalah izin, beri label "dibuat dengan KA", dan jangan merendahkan orang', true], ['Boleh, karena hanya bercanda'], ['Boleh, asal tidak diberi nama Pak Guru'], ['Boleh, karena aplikasinya gratis']]);
+      else ask('Sekarang ada tantangan! Bagaimana teknologi membantu mengenali konten buatan KA, dan mengapa cara itu tidak sempurna?', [['Dengan label atau tanda air, catatan asal-usul berkas, dan alat pendeteksi. Namun, label bisa hilang ketika dipotong atau difoto ulang dan pendeteksi bisa salah', true], ['Alat pendeteksi selalu benar, jadi tidak perlu memeriksa sumber'], ['Tidak ada teknologi yang bisa membantu sama sekali'], ['Cukup melihat resolusi gambar']]);
     }
     render();
   },
@@ -196,9 +196,9 @@ function pairRound(wrap, ctx, { pair, ai, title, done }) {
   function point(id, x, y) {
     if (finished) return;
     if (!chosen) {
-      if (id !== ai) { msg.className = 'reveal bad'; msg.textContent = `Gambar ${id} wajar. Bandingkan detailnya dengan gambar satunya.`; ctx.mistake(); return; }
+      if (id !== ai) { msg.className = 'reveal bad'; msg.textContent = `Gambar ${id} terlihat wajar. Bandingkan detailnya dengan gambar yang satu lagi.`; ctx.mistake(); return; }
       chosen = true; ctx.sound.good();
-      msg.className = 'reveal info'; msg.textContent = `Benar, gambar ${ai}. Sekarang ketuk paling sedikit ${need} kejanggalan di gambar ${ai}.`;
+      msg.className = 'reveal info'; msg.textContent = `Benar, gambar ${ai} dibuat dengan KA. Sekarang ketuk paling sedikit ${need} kejanggalan di gambar ${ai}.`;
       return;
     }
     if (id !== ai) return;
@@ -206,8 +206,8 @@ function pairRound(wrap, ctx, { pair, ai, title, done }) {
     if (!f) { msg.className = 'reveal bad'; msg.textContent = 'Bagian itu tidak janggal.'; ctx.mistake(); return; }
     if (found.includes(f[0])) return;
     found.push(f[0]); ctx.sound.good();
-    if (found.length >= need) { finished = true; msg.className = 'reveal'; msg.textContent = `Hebat! ${FLAWS[ai].length - found.length ? `Lingkaran kuning: ${FLAWS[ai].length - found.length} kejanggalan lain yang belum ditemukan.` : 'Kelima kejanggalan ditemukan.'}`; done(); }
-    else { msg.className = 'reveal info'; msg.textContent = `${found.length} dari ${need}. Terus cari!`; }
+    if (found.length >= need) { finished = true; msg.className = 'reveal'; msg.textContent = `Hebat! ${FLAWS[ai].length - found.length ? `Lingkaran kuning menunjukkan ${FLAWS[ai].length - found.length} kejanggalan lain yang belum ditemukan.` : 'Kelima kejanggalan sudah ditemukan.'}`; done(); }
+    else { msg.className = 'reveal info'; msg.textContent = `Kamu sudah menemukan ${found.length} dari ${need}. Teruslah mencari!`; }
     draw();
   }
   draw();
@@ -223,7 +223,7 @@ function callRound(wrap, ctx, { done }) {
   const found = [];
   let finished = false;
   const stage = el('div');
-  const msg = el('p', { class: 'reveal info' }, 'Ketuk paling sedikit empat tanda bahaya. Aplikasi ini tidak memakai suara tiruan.');
+  const msg = el('p', { class: 'reveal info' }, 'Ketuk paling sedikit empat tanda bahaya. Aktivitas ini tidak memakai suara tiruan.');
   const draw = (wrong = null) => stage.replaceChildren(callView({ found, wrong, onSeg: (li, si, k) => {
     if (finished || found.includes(`${li}-${si}`)) return;
     if (!k) { msg.className = 'reveal bad'; msg.textContent = 'Kalimat itu sendiri bukan tanda bahaya.'; ctx.mistake(); draw(`${li}-${si}`); return; }
@@ -258,8 +258,8 @@ function stepsRound(wrap, ctx, { done }) {
     if (finished) return;
     const okTrash = trash.length === 2 && TRASH.every((k) => trash.includes(k));
     if (!okTrash) { msg.className = 'reveal bad'; msg.textContent = 'Periksa lagi langkah mana yang berbahaya dan harus dibuang.'; ctx.mistake(); return; }
-    if (!ORDERS.includes(order.join(''))) { msg.className = 'reveal bad'; msg.textContent = 'Langkah yang dibuang sudah tepat. Urutannya belum: apa yang dilakukan selagi penelepon masih di telepon?'; ctx.mistake(); return; }
-    finished = true; msg.className = 'reveal'; msg.textContent = 'Benar: A, lalu C dan D (boleh bertukar), lalu F. Laporan tetap dibuat walaupun Kak Dimas ternyata baik-baik saja.'; done();
+    if (!ORDERS.includes(order.join(''))) { msg.className = 'reveal bad'; msg.textContent = 'Langkah yang dibuang sudah tepat. Namun, urutannya belum tepat. Apa yang harus dilakukan selagi penelepon masih di telepon?'; ctx.mistake(); return; }
+    finished = true; msg.className = 'reveal'; msg.textContent = 'Benar. Urutannya adalah A, lalu C dan D yang boleh bertukar, lalu F. Laporan tetap dibuat walaupun Kak Dimas ternyata baik-baik saja.'; done();
   }, 'primary')), msg);
 }
 
@@ -289,8 +289,8 @@ function createTeams(root, ctx) {
     const team = turn % n;
     const s = stages[stage];
     const body = s === 'call'
-      ? callView({ found: found.call, onSeg: (li, si, k) => { const key = `${li}-${si}`; if (found.call.includes(key)) return; if (k) found.call.push(key); score(!!k, k ? `Tim ${team + 1}: ${CALL_WHY[k]}.` : `Tim ${team + 1}: itu bukan tanda bahaya.`); } })
-      : picture(s, { found: found[s], onPoint: (x, y) => { const f = hit(s, x, y); if (f && found[s].includes(f[0])) return; if (f) found[s].push(f[0]); score(!!f, f ? `Tim ${team + 1}: ${f[1].toLowerCase()}.` : `Tim ${team + 1}: bagian itu tidak janggal.`); } });
+      ? callView({ found: found.call, onSeg: (li, si, k) => { const key = `${li}-${si}`; if (found.call.includes(key)) return; if (k) found.call.push(key); score(!!k, k ? `Tim ${team + 1}: ${CALL_WHY[k]}.` : `Tim ${team + 1}, itu bukan tanda bahaya.`); } })
+      : picture(s, { found: found[s], onPoint: (x, y) => { const f = hit(s, x, y); if (f && found[s].includes(f[0])) return; if (f) found[s].push(f[0]); score(!!f, f ? `Tim ${team + 1}: ${f[1].toLowerCase()}.` : `Tim ${team + 1}, bagian itu tidak janggal.`); } });
     wrap.replaceChildren(el('div', { class: 'pb-skor' }, pts.map((p, i) => el('span', { class: i === team ? 'giliran' : '' }, `Tim ${i + 1}: ${p}`))),
       el('p', { class: 'prompt' }, `Giliran Tim ${team + 1}: ${s === 'call' ? 'ketuk satu tanda bahaya' : `ketuk satu kejanggalan di gambar ${s}`} (${found[s].length}/${total[s]}).`),
       el('div', { class: s === 'call' ? '' : 'df-satu' }, body), el('p', { class: 'reveal info' }, note || 'Jawaban benar mendapat poin.'));
@@ -298,7 +298,7 @@ function createTeams(root, ctx) {
   function finish() {
     const best = Math.max(...pts);
     ctx.sound.win();
-    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Semua kejanggalan dan tanda bahaya ditemukan.'),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Semua kejanggalan dan tanda bahaya sudah ditemukan.'),
       el('div', { class: 'ab-lapisan' }, pts.map((p, i) => el('div', { class: `ab-lap-baris ${p === best ? 'menang' : ''}` }, el('span', null, `Tim ${i + 1}`), el('b', null, `${p} poin${p === best ? ' 🏆' : ''}`)))),
       el('div', { class: 'kode-baris' }, button('Main lagi', setup, 'primary')));
   }

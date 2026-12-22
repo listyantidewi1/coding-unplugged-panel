@@ -48,7 +48,7 @@ function searchRound(wrap, ctx, target, next) {
     log.append(el('li', null, `${p}: ${hint}`));
     dim();
     if (found) {
-      msg.textContent = `Ketemu dalam ${opens} bukaan! Kalau membalik satu per satu dari halaman 1, harus melewati ${target - 1} halaman.`;
+      msg.textContent = `Halamannya ditemukan dalam ${opens} bukaan! Kalau membalik satu per satu dari halaman 1, kamu harus melewati ${target - 1} halaman.`;
       next();
     }
   }
@@ -59,7 +59,7 @@ function searchRound(wrap, ctx, target, next) {
     open(p);
   });
   wrap.append(
-    el('p', { class: 'prompt' }, `Cari halaman ${target}. Ketuk pita buku di atas untuk membuka halaman mana saja. Setiap kali dibuka, kamu tahu halaman yang dicari ada di kiri atau kanan. Temukan dengan bukaan sesedikit mungkin!`),
+    el('p', { class: 'prompt' }, `Cari halaman ${target}. Ketuk pita buku di atas untuk membuka halaman mana saja. Setiap kali buku dibuka, kamu akan tahu apakah halamannya ada di kiri atau di kanan. Temukan halamannya dengan bukaan sesedikit mungkin!`),
     el('div', { class: 'book' }, strip, ticks),
     el('div', { class: 'book-row' }, page, el('div', { class: 'book-side' }, counter, log)), msg);
 }
@@ -76,7 +76,7 @@ export default {
   source: null,
   rounds: 5,
   maxPlayers: 4,
-  goal: 'Murid menemukan halaman dengan membuka buku di tengah, menentukan lebih depan atau lebih belakang, dan terus membagi dua bagian yang tersisa.',
+  goal: 'Murid menemukan halaman dengan membuka buku di tengah, lalu menentukan apakah halamannya lebih depan atau lebih belakang. Bagian yang tersisa terus dibagi dua.',
   create(root, ctx) {
     const wrap = el('div', { class: 'act halaman' });
     root.append(wrap);

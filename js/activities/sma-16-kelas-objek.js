@@ -1,4 +1,4 @@
-// Kelas dan Objek: Angkot dan Ojek — SMA/SMK (16–18 tahun), pemrograman berorientasi objek.
+// Kelas dan Objek Angkot dan Ojek — SMA/SMK (16–18 tahun), pemrograman berorientasi objek.
 // Game "Ruang Kendali Armada": the team is the computer. The line pointer walks
 // one method at a time and jumps to the parent class on super(), keepers update
 // the object cards, testers hunt impossible states, and two inherited bugs get fixed.
@@ -24,7 +24,7 @@ const SRC = {
 };
 export const VERSI = {
   awal: { label: 'Kelas awal', fixNaik: false, fixTurun: false, fixAngkot: false, fixAntar: false },
-  soal6: { label: 'Perbaikan soal 6 (bug pendapatan)', fixNaik: true, fixTurun: false, fixAngkot: false, fixAntar: false },
+  soal6: { label: 'Perbaikan bug pendapatan', fixNaik: true, fixTurun: false, fixAngkot: false, fixAntar: false },
   benar: { label: 'Versi benar', fixNaik: true, fixTurun: true, fixAngkot: true, fixAntar: true },
 };
 export function source(v) {
@@ -223,7 +223,7 @@ function armada(wrap, ctx, { objs = {}, V = VER.awal, intro = '', loop = null, o
     si = 0;
     if (opt.dispatch) {
       wait = { kind: 'dispatch', cls: ownerOf(steps[0].s) }; view = null; ptr = null; draw();
-      say(msg, 'info', c.m === 'new' ? `${cmdText(c)}: objek dibuat dari kelas mana? Ketuk kartu kelasnya.` : `${c.label ? `${c.label}: ` : ''}${c.o}.${c.m}(${c.x}). Metode ${c.m} milik kelas mana yang dijalankan? Ketuk kartu kelasnya.`);
+      say(msg, 'info', c.m === 'new' ? `Untuk ${cmdText(c)}, objeknya dibuat dari kelas mana? Ketuk kartu kelasnya.` : `${c.label ? `${c.label}: ` : ''}${c.o}.${c.m}(${c.x}). Metode ${c.m} yang dijalankan milik kelas mana? Ketuk kartu kelasnya.`);
       return;
     }
     if (c.m === 'new') api.objs[c.o] = { cls: c.cls };
@@ -235,9 +235,9 @@ function armada(wrap, ctx, { objs = {}, V = VER.awal, intro = '', loop = null, o
     if (st.kind === 'set' && opt.pickSet !== false) return ask(st);
     if (st.kind === 'set') { apply(st); return later(advance); }
     if (st.kind === 'if' && opt.pickIf !== false) return ask(st);
-    if (st.kind === 'ret') say(msg, 'info', `return ${show(st.ret)}: kembali ke pemanggil.`);
+    if (st.kind === 'ret') say(msg, 'info', `Baris return ${show(st.ret)} membuat program kembali ke pemanggil.`);
     if (st.kind === 'def' && si > 0) say(msg, 'info', `Masuk ke ${ownerOf(st.s)}.${methodOf(st.s)}.`);
-    if (st.kind === 'call') say(msg, 'info', SNIP[st.s][st.line].includes('super()') ? 'super() memanggil metode milik kelas induk, Kendaraan.' : 'self.turun(1): Ojek tidak punya turun, jadi Python memakai turun milik Kendaraan.');
+    if (st.kind === 'call') say(msg, 'info', SNIP[st.s][st.line].includes('super()') ? 'super() memanggil metode milik kelas induk, Kendaraan.' : 'Pada self.turun(1), Ojek tidak memiliki metode turun, jadi Python memakai turun milik Kendaraan.');
     later(advance);
   }
   function advance() {
@@ -246,13 +246,13 @@ function armada(wrap, ctx, { objs = {}, V = VER.awal, intro = '', loop = null, o
     const st = steps[si];
     const prev = steps[si - 1];
     if (prev.kind === 'call') {
-      if (opt.tap) { wait = { kind: 'enter', cls: ownerOf(st.s) }; drawClasses(); say(msg, 'info', `Penunjuk baris: ${SNIP[prev.s][prev.line].includes('super()') ? 'super() pindah ke kelas induk' : 'self.turun(1) mencari metode turun'}. Ketuk kartu kelas tujuannya.`); return; }
+      if (opt.tap) { wait = { kind: 'enter', cls: ownerOf(st.s) }; drawClasses(); say(msg, 'info', `Di baris ini, ${SNIP[prev.s][prev.line].includes('super()') ? 'super() pindah ke kelas induk' : 'self.turun(1) mencari metode turun'}. Ketuk kartu kelas tujuannya.`); return; }
       return land();
     }
     if (opt.tap && st.kind !== 'def' && !st.same) {
       if (st.s !== view) { view = st.s; const call = [...steps.slice(0, si)].reverse().find((x) => x.s === st.s && x.kind === 'call'); ptr = call || null; }
       wait = { kind: 'line', st }; draw();
-      say(msg, 'info', st.back ? `Kembali ke ${ownerOf(st.s)}.${methodOf(st.s)}. Ketuk baris berikutnya yang dijalankan.` : 'Penunjuk baris: ketuk baris berikutnya yang dijalankan.');
+      say(msg, 'info', st.back ? `Kembali ke ${ownerOf(st.s)}.${methodOf(st.s)}. Ketuk baris berikutnya yang dijalankan.` : 'Ketuk baris berikutnya yang dijalankan penunjuk baris.');
       return;
     }
     land();
@@ -267,7 +267,7 @@ function armada(wrap, ctx, { objs = {}, V = VER.awal, intro = '', loop = null, o
     wait = { kind: 'pick', st }; pend = st.kind === 'set' ? st.attr : null; drawObjs();
     const c = cur();
     const opts = st.kind === 'if' ? [true, false] : ctx.rand.shuffle([...st.opts]);
-    say(msg, 'info', st.kind === 'if' ? (st.same ? `Kendaraan.naik sudah selesai. Apa yang dikembalikannya ke if?` : 'Kalkulator: kondisi di baris ini True atau False?') : `Penjaga ${c.o}: ${c.o}.${st.attr} sekarang bernilai berapa?`);
+    say(msg, 'info', st.kind === 'if' ? (st.same ? `Kendaraan.naik sudah selesai. Apa yang dikembalikannya ke if?` : 'Apakah kondisi di baris ini True atau False?') : `Penjaga ${c.o}: ${c.o}.${st.attr} sekarang bernilai berapa?`);
     fill(tray, opts.map((v) => onTap(el('button', { class: `ka16-chip ${typeof v === 'boolean' ? 'bool' : ''}`, type: 'button' }, show(v)), (e) => pick(v, e.currentTarget))));
   }
   function pick(v, node) {
@@ -275,11 +275,11 @@ function armada(wrap, ctx, { objs = {}, V = VER.awal, intro = '', loop = null, o
     const st = wait.st;
     if (v !== (st.kind === 'if' ? st.cond : st.v)) {
       ctx.mistake(); shake(node || tray);
-      say(msg, 'bad', st.kind === 'if' ? `Hitung dulu: ${st.expr}.` : v === st.old ? 'Baris ini mengubah nilainya. Hitung lagi.' : st.attr === 'pendapatan' ? `Pendapatan bertambah n × tarif: ${fmtNum(st.v - st.old)}.` : 'Belum tepat. Baca lagi barisnya.');
+      say(msg, 'bad', st.kind === 'if' ? `Hitung dulu ${st.expr}.` : v === st.old ? 'Baris ini mengubah nilainya. Hitung lagi.' : st.attr === 'pendapatan' ? `Pendapatan bertambah n × tarif: ${fmtNum(st.v - st.old)}.` : 'Belum tepat. Baca lagi barisnya.');
       return;
     }
     ctx.sound.tap(); wait = null; pend = null; fill(tray);
-    if (st.kind === 'set') apply(st); else { drawObjs(); say(msg, 'info', `${show(st.cond)}: ${st.cond ? 'masuk ke isi if.' : 'isi if dilewati.'}`); }
+    if (st.kind === 'set') apply(st); else { drawObjs(); say(msg, 'info', `Nilainya ${show(st.cond)}, jadi ${st.cond ? 'program masuk ke isi if.' : 'isi if dilewati.'}`); }
     later(advance, 500);
   }
   function apply(st) {
@@ -297,7 +297,7 @@ function armada(wrap, ctx, { objs = {}, V = VER.awal, intro = '', loop = null, o
     if (k !== wait.cls) {
       ctx.mistake(); shake(node);
       const m = c.m === 'new' ? null : wait.kind === 'enter' ? methodOf(steps[si].s) : c.m;
-      say(msg, 'bad', c.m === 'new' && wait.kind === 'dispatch' ? `Lihat nama kelas sesudah tanda = pada ${cmdText(c)}.` : wait.kind === 'enter' && SNIP[steps[si - 1].s][steps[si - 1].line].includes('super()') ? `super() menunjuk kelas induk ${wait.cls}.` : !METHODS[k].includes(m) ? `Kelas ${k} tidak punya metode ${m}. Python mencari ke kelas induknya.` : PARENT[k] === null ? `${api.objs[c.o].cls} punya ${m} sendiri yang menimpa milik ${k}.` : `${c.o} bukan objek ${k}.`);
+      say(msg, 'bad', c.m === 'new' && wait.kind === 'dispatch' ? `Lihat nama kelas sesudah tanda = pada ${cmdText(c)}.` : wait.kind === 'enter' && SNIP[steps[si - 1].s][steps[si - 1].line].includes('super()') ? `super() menunjuk kelas induk ${wait.cls}.` : !METHODS[k].includes(m) ? `Kelas ${k} tidak memiliki metode ${m}. Python mencari ke kelas induknya.` : PARENT[k] === null ? `${api.objs[c.o].cls} memiliki ${m} sendiri yang menimpa milik ${k}.` : `${c.o} bukan objek ${k}.`);
       return;
     }
     ctx.sound.tap();
@@ -312,7 +312,7 @@ function armada(wrap, ctx, { objs = {}, V = VER.awal, intro = '', loop = null, o
     if (i < st.line || i >= st.line + st.span) {
       ctx.mistake(); shake(node);
       const prev = steps[si - 1];
-      say(msg, 'bad', prev.kind === 'if' && prev.s === st.s ? `Kondisinya ${show(prev.cond)}: ${prev.cond ? 'masuk ke isi if.' : 'isi if dilewati.'}` : st.back ? 'Metode induk sudah selesai. Lanjut di baris sesudah pemanggilan.' : 'Baris dijalankan berurutan dari atas.');
+      say(msg, 'bad', prev.kind === 'if' && prev.s === st.s ? `Kondisinya ${show(prev.cond)}, jadi ${prev.cond ? 'program masuk ke isi if.' : 'isi if dilewati.'}` : st.back ? 'Metode induk sudah selesai. Program berlanjut di baris sesudah pemanggilan.' : 'Baris dijalankan berurutan dari atas.');
       return;
     }
     ctx.sound.tap(); wait = null; land();
@@ -353,11 +353,11 @@ function testerRound(wrap, ctx, { hand, done }) {
       const a = m.objs.a;
       if (Object.keys(KIND).every((k) => found[k])) {
         fin = true; drawCards(); ctx.sound.good();
-        say(m.msg, '', `Tiga keadaan mustahil${runs === 1 ? ' dalam satu susunan' : ` dalam ${runs} kali uji`}! Pendapatan angkot ${fmtNum(a.pendapatan)} untuk ${fmtNum(Math.max(a.penumpang, 0))} penumpang tersisa. Kelas awal tidak pernah memeriksa kapasitas: tugas penguji adalah mencari celah seperti ini.`);
+        say(m.msg, '', `Tiga keadaan mustahil${runs === 1 ? ' dalam satu susunan' : ` dalam ${runs} kali uji`} ditemukan! Pendapatan angkot ${fmtNum(a.pendapatan)} untuk ${fmtNum(Math.max(a.penumpang, 0))} penumpang tersisa. Kelas awal tidak pernah memeriksa kapasitas. Tugas penguji adalah mencari celah seperti ini.`);
         done(); return;
       }
       drawCards();
-      say(m.msg, 'info', `Ditemukan ${Object.keys(found).length} dari 3 jenis. Ubah susunan dan jalankan lagi; objek dibuat baru setiap uji.`);
+      say(m.msg, 'info', `Kamu sudah menemukan ${Object.keys(found).length} dari 3 jenis. Ubah susunannya dan jalankan lagi. Objeknya dibuat baru untuk setiap uji.`);
     }, { pickSet: false, pickIf: false, fast: true });
   }
   wrap.insertBefore(el('div', { class: 'ka16-uji' }, badges, el('div', { class: 'ka16-uji-baris' }, row, go), deck), m.tray);
@@ -367,21 +367,21 @@ function testerRound(wrap, ctx, { hand, done }) {
 // Misi 5: the inherited bug. Be the line pointer, then repair the line that ignores super()'s answer.
 function inheritRound(wrap, ctx, { done }) {
   const cmds = [C('a', 'naik', 8), C('a', 'naik', 6)];
-  const m = armada(wrap, ctx, { objs: { a: angkot() }, V: VER.soal6, intro: 'Versi baru: naik milik Kendaraan sudah menolak penumpang berlebih.' });
+  const m = armada(wrap, ctx, { objs: { a: angkot() }, V: VER.soal6, intro: 'Di versi baru, naik milik Kendaraan sudah menolak penumpang berlebih.' });
   m.run(cmds, () => {
-    say(m.msg, 'bad', 'Enam penumpang ditolak, tetapi pendapatan tetap naik 24.000 menjadi 56.000. Seharusnya 32.000. Ketuk baris Angkot.naik yang membuat salah.');
+    say(m.msg, 'bad', 'Enam penumpang ditolak, tetapi pendapatan tetap naik 24.000 menjadi 56.000. Seharusnya tetap 32.000. Ketuk baris Angkot.naik yang membuat salah.');
     m.view('A.naik0', { onLine: (i, node) => {
-      if (i !== 1) { ctx.mistake(); shake(node); say(m.msg, 'bad', i === 0 ? 'Baris def hanya nama metode.' : 'Baris ini benar bila hanya dijalankan saat naik berhasil. Cari baris yang mengabaikan jawaban Kendaraan.naik.'); return; }
+      if (i !== 1) { ctx.mistake(); shake(node); say(m.msg, 'bad', i === 0 ? 'Baris def hanya nama metode.' : 'Baris ini benar jika hanya dijalankan ketika naik berhasil. Cari baris yang mengabaikan jawaban Kendaraan.naik.'); return; }
       ctx.sound.tap();
       m.view('A.naik0', { mark: [1] });
       say(m.msg, 'info', 'super().naik(n) menjawab True atau False, tetapi jawabannya dibuang. Pilih baris pengganti.');
-      fill(m.tray, ctx.rand.shuffle([['if super().naik(n):', true], ['return super().naik(n)', 'Metode langsung selesai: pendapatan tidak pernah bertambah.'], ['self.naik(n)', 'self.naik memanggil naik milik Angkot lagi, tanpa henti.']]).map(([t, ok]) => onTap(el('button', { type: 'button', class: 'ka16-chip kode' }, t), (e) => {
+      fill(m.tray, ctx.rand.shuffle([['if super().naik(n):', true], ['return super().naik(n)', 'Metodenya langsung selesai, jadi pendapatan tidak pernah bertambah.'], ['self.naik(n)', 'self.naik memanggil naik milik Angkot lagi, tanpa henti.']]).map(([t, ok]) => onTap(el('button', { type: 'button', class: 'ka16-chip kode' }, t), (e) => {
         if (ok !== true) { ctx.mistake(); shake(e.currentTarget); say(m.msg, 'bad', ok); return; }
         ctx.sound.tap(); fill(m.tray);
         m.V = { ...VER.soal6, an: 1 };
         m.reset({ a: angkot() });
-        say(m.msg, 'info', 'Diperbaiki. Uji ulang dengan objek baru.');
-        setTimeout(() => { if (!wrap.isConnected) return; m.run(cmds, () => { ctx.sound.good(); say(m.msg, '', 'a.naik(6) kini mengembalikan False dan pendapatan tetap 32.000. Pewarisan ikut membawa bug: metode yang menimpa harus memakai jawaban super().'); done(); }, { pickSet: false, pickIf: false, fast: true }); }, 900);
+        say(m.msg, 'info', 'Kodenya sudah diperbaiki. Uji ulang dengan objek baru.');
+        setTimeout(() => { if (!wrap.isConnected) return; m.run(cmds, () => { ctx.sound.good(); say(m.msg, '', 'a.naik(6) sekarang mengembalikan False dan pendapatan tetap 32.000. Pewarisan bisa ikut membawa bug, karena metode yang menimpa harus memakai jawaban super().'); done(); }, { pickSet: false, pickIf: false, fast: true }); }, 900);
       })));
     } });
   }, { tap: true });
@@ -392,20 +392,20 @@ function ghostRound(wrap, ctx, { done }) {
   const m = armada(wrap, ctx, { objs: { o: ojek() }, intro: 'Ojek OJ-21 belum membawa penumpang, tetapi o.antar(5) dipanggil.' });
   const GUARD = [['if self.penumpang == 0:', '    return False'], ['if self.penumpang > 0:', '    return False']];
   m.run([C('o', 'antar', 5)], () => {
-    say(m.msg, 'bad', 'Ojek hantu: jarak 5 km tercatat dan penumpang −1. Pilih kartu pengaman, lalu ketuk baris tempat menyisipkannya (di atas baris itu).');
+    say(m.msg, 'bad', 'Terjadi ojek hantu, karena jarak 5 km tercatat dan penumpangnya −1. Pilih kartu pengaman, lalu ketuk baris tempat menyisipkannya (di atas baris itu).');
     let g = null;
     const cards = () => fill(m.tray, GUARD.map((t, j) => onTap(el('button', { type: 'button', class: `ka16-chip kode ${g === j ? 'on' : ''}` }, t.join('\n')), () => { g = j; ctx.sound.tap(); cards(); say(m.msg, 'info', 'Sekarang ketuk baris yang akan didahului pengaman ini.'); })));
     cards();
     m.view('O.antar0', { onLine: (i, node) => {
       if (g == null) { shake(m.tray); say(m.msg, 'info', 'Pilih kartu pengaman dulu.'); return; }
-      if (g === 1) { ctx.mistake(); shake(node); say(m.msg, 'bad', 'Pengaman ini menolak ojek yang sedang membawa penumpang: antar tidak pernah berjalan.'); return; }
-      if (i !== 1) { ctx.mistake(); shake(node); say(m.msg, 'bad', i === 0 ? 'Pengaman harus ada di dalam metode, sesudah def.' : 'Terlambat: jarak_total sudah bertambah sebelum diperiksa.'); return; }
+      if (g === 1) { ctx.mistake(); shake(node); say(m.msg, 'bad', 'Pengaman ini menolak ojek yang sedang membawa penumpang, jadi antar tidak pernah berjalan.'); return; }
+      if (i !== 1) { ctx.mistake(); shake(node); say(m.msg, 'bad', i === 0 ? 'Pengaman harus ada di dalam metode, sesudah def.' : 'Terlambat, karena jarak_total sudah bertambah sebelum diperiksa.'); return; }
       ctx.sound.tap(); fill(m.tray);
       m.view('O.antar1', { mark: [1, 2] });
       m.V = { ...VER.awal, oa: 1 };
       m.reset({ o: ojek() });
-      say(m.msg, 'info', 'Pengaman terpasang. Uji: antar saat kosong, naik, lalu antar.');
-      setTimeout(() => { if (!wrap.isConnected) return; m.run([C('o', 'antar', 5), C('o', 'naik', 1), C('o', 'antar', 5)], () => { ctx.sound.good(); say(m.msg, '', 'Antar saat kosong mengembalikan False tanpa mengubah apa pun. Sesudah naik, antar mencatat 5 km dan penumpang kembali 0. Periksa dulu, baru ubah.'); done(); }, { pickSet: true, pickIf: true }); }, 900);
+      say(m.msg, 'info', 'Pengamannya sudah terpasang. Uji dengan antar ketika kosong, naik, lalu antar.');
+      setTimeout(() => { if (!wrap.isConnected) return; m.run([C('o', 'antar', 5), C('o', 'naik', 1), C('o', 'antar', 5)], () => { ctx.sound.good(); say(m.msg, '', 'Antar ketika kosong mengembalikan False tanpa mengubah apa pun. Sesudah naik, antar mencatat 5 km dan penumpang kembali 0. Jadi, periksa dulu, lalu ubah.'); done(); }, { pickSet: true, pickIf: true }); }, 900);
     } });
   });
 }
@@ -436,8 +436,8 @@ const HEAD16 = {
   perintah: ['Jalankan Perintah', 'Perintah seperti a.naik(5) menjalankan metode naik milik objek a. Penunjuk baris menunjukkan baris kode yang sedang dijalankan. Ikuti penunjuk baris satu per satu dan perbarui kartu objek setiap kali isinya berubah.'],
   dua: ['Satu Perintah, Dua Perilaku', 'Angkot dan Ojek sama-sama mewarisi kelas Kendaraan, tetapi Angkot menulis ulang metode naik dengan caranya sendiri. Perintah yang sama, misalnya k.naik(1), bisa berperilaku berbeda untuk objek yang berbeda. Untuk setiap objek, tentukan metode naik dari kelas mana yang dijalankan.'],
   penguji: ['Tim Penguji', 'Tim penguji mencoba merusak program sebelum dipakai. Keadaan mustahil adalah isi objek yang tidak mungkin terjadi di dunia nyata, misalnya penumpang negatif atau melebihi kapasitas. Susun kartu perintah sampai muncul tiga keadaan mustahil.'],
-  warisan: ['Bug Warisan', 'Ada bug di kelas turunan, sehingga pendapatan angkot dihitung salah. Jadilah penunjuk baris: jalankan perintah baris demi baris dan lihat isi kartu objek. Temukan baris yang salah, lalu pilih perbaikannya.'],
-  boss: ['Ojek Hantu', 'Ada laporan aneh: ojek yang tidak membawa penumpang tetap tercatat mengantar penumpang. Telusuri metode antar untuk menemukan penyebabnya, lalu pasang pengaman, yaitu pemeriksaan sebelum perubahan, di tempat yang tepat.'],
+  warisan: ['Bug Warisan', 'Ada bug di kelas turunan, sehingga pendapatan angkot dihitung salah. Jadilah penunjuk baris. Jalankan perintah baris demi baris dan lihat isi kartu objek. Temukan baris yang salah, lalu pilih perbaikannya.'],
+  boss: ['Ojek Hantu', 'Ada laporan yang aneh. Ojek yang tidak membawa penumpang tetap tercatat mengantar penumpang. Telusuri metode antar untuk menemukan penyebabnya, lalu pasang pengaman, yaitu pemeriksaan sebelum perubahan, di tempat yang tepat.'],
 };
 
 const NEW = (o, cls, x) => ({ o, m: 'new', cls, x });
@@ -445,7 +445,7 @@ const at = (o, extra) => ({ ...o, ...extra });
 
 export default {
   id: 'sma-16-kelas-objek',
-  title: 'Kelas dan Objek: Angkot dan Ojek',
+  title: 'Kelas dan Objek Angkot dan Ojek',
   topic: 'Pemrograman berorientasi objek: kelas, objek, pewarisan, polimorfisme, dan bug',
   jenjang: 'sma',
   age: '16–18 th',
@@ -453,10 +453,10 @@ export default {
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid membedakan kelas dan objek, atribut dan metode, menjelaskan pewarisan dan metode yang ditimpa, melacak keadaan objek setelah pemanggilan metode, menjelaskan polimorfisme, serta menemukan dan memperbaiki bug, termasuk bug karena pewarisan.',
+  goal: 'Murid membedakan kelas, objek, atribut, dan metode, serta menjelaskan pewarisan dan metode yang ditimpa. Murid juga melacak keadaan objek setelah pemanggilan metode, menjelaskan polimorfisme, serta menemukan dan memperbaiki bug, termasuk bug karena pewarisan.',
   extraModes: [
     { id: 'lab', icon: '🧪', label: 'Lab Objek', desc: 'Pilih versi kelas, buat objek Angkot dan Ojek, panggil metode, dan lihat baris kode yang dijalankan serta atribut yang berubah.', create: createLab },
-    { id: 'giliran', icon: '🔁', label: 'Tebak Keadaan', desc: 'Satu tim menyusun tiga pemanggilan metode, tim lain menebak keadaan akhir objek. Tebakan benar mendapat poin, lalu peran ditukar.', create: createTeams },
+    { id: 'giliran', icon: '🔁', label: 'Tebak Keadaan', desc: 'Satu tim menyusun tiga pemanggilan metode, lalu tim lain menebak keadaan akhir objek. Tebakan benar mendapat poin, lalu peran ditukar.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kelas-objek ka16-main' });
@@ -479,19 +479,19 @@ export default {
       if (r === 0) {
         head('objek', 1);
         const m = armada(wrap, ctx, {});
-        m.run([NEW('a', 'Angkot', ['WS-07', 'Terminal–Pasar', 4000]), NEW('o', 'Ojek', ['OJ-21'])], win(m, 'Dua objek dari dua kelas. penumpang tidak ditulis di Angkot atau Ojek, tetapi ada di keduanya: diwarisi dari Kendaraan lewat super().__init__. Kapasitas 12 dan 1 pun datang dari super(), bukan dari argumen.'), { dispatch: true });
+        m.run([NEW('a', 'Angkot', ['WS-07', 'Terminal–Pasar', 4000]), NEW('o', 'Ojek', ['OJ-21'])], win(m, 'Ada dua objek dari dua kelas. Atribut penumpang tidak ditulis di Angkot atau Ojek, tetapi ada di keduanya karena diwarisi dari Kendaraan lewat super().__init__. Kapasitas 12 dan 1 pun datang dari super(), bukan dari argumen.'), { dispatch: true });
       } else if (r === 1) {
         head('perintah', 2);
         const m = armada(wrap, ctx, { objs: { a: angkot(), o: ojek() } });
-        m.run([C('a', 'naik', 5), C('a', 'naik', 4), C('a', 'turun', 3), C('o', 'naik', 1)], win(m, 'a: 6 penumpang, pendapatan 36.000. o: 1 penumpang. Angkot tidak menulis turun, tetapi bisa memakainya karena mewarisi milik Kendaraan.'));
+        m.run([C('a', 'naik', 5), C('a', 'naik', 4), C('a', 'turun', 3), C('o', 'naik', 1)], win(m, 'Objek a memiliki 6 penumpang dan pendapatan 36.000, sedangkan o memiliki 1 penumpang. Angkot tidak menulis turun, tetapi bisa memakainya karena mewarisi milik Kendaraan.'));
       } else if (r === 2) {
         head('perintah', 2);
         const m = armada(wrap, ctx, { objs: { a: at(angkot(), { penumpang: 6, pendapatan: 36000 }), o: at(ojek(), { penumpang: 1 }) } });
-        m.run([C('a', 'naik', 6), C('o', 'antar', 7), C('a', 'turun', 2)], win(m, 'a: 10 penumpang, pendapatan 60.000. o: kosong lagi, jarak 7 km. Kini kamu yang memilih kelas: metode dicari dulu di kelas objeknya, lalu di kelas induk.'), { dispatch: true });
+        m.run([C('a', 'naik', 6), C('o', 'antar', 7), C('a', 'turun', 2)], win(m, 'Objek a memiliki 10 penumpang dan pendapatan 60.000. Objek o kosong lagi dengan jarak 7 km. Sekarang kamu yang memilih kelasnya. Metode dicari dulu di kelas objeknya, lalu di kelas induk.'), { dispatch: true });
       } else if (r === 3) {
         head('dua', 3);
         const m = armada(wrap, ctx, { objs: { a: at(angkot(), { penumpang: 10, pendapatan: 60000 }), o: at(ojek(), { jarak_total: 7 }) }, loop: 'for k in [a, o]: k.naik(1)' });
-        m.run([C('a', 'naik', 1, 'k = a'), C('o', 'naik', 1, 'k = o')], win(m, 'Perintah sama, dua perilaku: a menjadi 11 penumpang dan 64.000 (naik milik Angkot), o 1 penumpang (naik milik Kendaraan, karena Ojek tidak menimpanya). Inilah polimorfisme.'), { dispatch: true });
+        m.run([C('a', 'naik', 1, 'k = a'), C('o', 'naik', 1, 'k = o')], win(m, 'Perintahnya sama, tetapi perilakunya berbeda. Objek a menjadi 11 penumpang dan 64.000 (naik milik Angkot), sedangkan o menjadi 1 penumpang (naik milik Kendaraan, karena Ojek tidak menimpanya). Inilah polimorfisme.'), { dispatch: true });
       } else if (r === 4) {
         head('penguji', 4);
         testerRound(wrap, ctx, { hand: [C('a', 'naik', 8), C('a', 'naik', 6), C('a', 'naik', 3), C('a', 'turun', 15), C('a', 'turun', 4), C('o', 'naik', 1), C('o', 'naik', 2), C('o', 'antar', 5)], done: () => next(6400) });
@@ -501,15 +501,15 @@ export default {
       } else if (r === 6) {
         head('objek', 1);
         const m = armada(wrap, ctx, {});
-        m.run([NEW('b', 'Angkot', [rb.nomor, rb.trayek, rb.tarif]), C('b', 'naik', nb)], win(m, `Objek baru, kelas sama: b punya atribut sendiri. ${nb} × ${fmtNum(rb.tarif)} = ${fmtNum(nb * rb.tarif)} masuk ke pendapatan b, bukan ke angkot lain.`), { dispatch: true });
+        m.run([NEW('b', 'Angkot', [rb.nomor, rb.trayek, rb.tarif]), C('b', 'naik', nb)], win(m, `Ini objek baru dari kelas yang sama. Objek b memiliki atribut sendiri. ${nb} × ${fmtNum(rb.tarif)} = ${fmtNum(nb * rb.tarif)} masuk ke pendapatan b, bukan ke angkot lain.`), { dispatch: true });
       } else if (r === 7) {
         head('perintah', 2);
-        const m = armada(wrap, ctx, { objs: rc.objs, V: VER.benar, intro: 'Versi benar: setiap metode memeriksa dulu dengan if.' });
-        m.run(rc.cmds, win(m, `Perintah yang ditolak mengembalikan False dan tidak mengubah apa pun. Akhirnya a: ${rc.sim.a.penumpang} penumpang, pendapatan ${fmtNum(rc.sim.a.pendapatan)}; o: ${rc.sim.o.penumpang} penumpang, ${rc.sim.o.jarak_total} km.`));
+        const m = armada(wrap, ctx, { objs: rc.objs, V: VER.benar, intro: 'Di versi yang benar, setiap metode memeriksa dulu dengan if.' });
+        m.run(rc.cmds, win(m, `Perintah yang ditolak mengembalikan False dan tidak mengubah apa pun. Akhirnya a memiliki ${rc.sim.a.penumpang} penumpang dan pendapatan ${fmtNum(rc.sim.a.pendapatan)}, sedangkan o memiliki ${rc.sim.o.penumpang} penumpang dan jarak ${rc.sim.o.jarak_total} km.`));
       } else if (r === 8) {
         head('dua', 3);
         const m = armada(wrap, ctx, { objs: { o: at(ojek(), { penumpang: 1, jarak_total: 4 }), a: at(angkot('WS-07', 'Terminal–Pasar', t1), { penumpang: p1, pendapatan: p1 * t1 }), b: at(angkot('KL-03', 'Pasar–Stasiun', t2), { penumpang: p2, pendapatan: p2 * t2 }) }, V: VER.benar, loop: `for k in [o, a, b]: k.naik(${n8})` });
-        m.run([C('o', 'naik', n8, 'k = o'), C('a', 'naik', n8, 'k = a'), C('b', 'naik', n8, 'k = b')], win(m, `Satu baris, tiga objek: o memakai naik milik Kendaraan dan menolak (kursinya cuma 1), a dan b memakai naik milik Angkot dengan tarif masing-masing (${fmtNum(n8 * t1)} dan ${fmtNum(n8 * t2)}).`), { dispatch: true });
+        m.run([C('o', 'naik', n8, 'k = o'), C('a', 'naik', n8, 'k = a'), C('b', 'naik', n8, 'k = b')], win(m, `Satu baris bekerja untuk tiga objek. Objek o memakai naik milik Kendaraan dan menolak karena kursinya hanya 1, sedangkan a dan b memakai naik milik Angkot dengan tarif masing-masing (${fmtNum(n8 * t1)} dan ${fmtNum(n8 * t2)}).`), { dispatch: true });
       } else {
         head('boss', 'Bos');
         ghostRound(wrap, ctx, { done: () => next(6400) });
@@ -564,7 +564,7 @@ function createTeams(root, ctx) {
       const maker = turn % n; const solver = (maker + 1) % n;
       const calls = [];
       let num = 2;
-      const msg = el('p', { class: 'reveal hint' }, `Tim ${maker + 1}: susun tiga pemanggilan metode untuk objek a (Angkot, tarif 4.000) dan o (Ojek). Tim ${solver + 1} akan menebak keadaan akhirnya.`);
+      const msg = el('p', { class: 'reveal hint' }, `Tim ${maker + 1}, susun tiga pemanggilan metode untuk objek a (Angkot, tarif 4.000) dan o (Ojek). Tim ${solver + 1} akan menebak keadaan akhirnya.`);
       const listBox = el('div', { class: 'ko-langkah' });
       const pads = el('div', { class: 'seg' });
       const draw = () => {
@@ -579,10 +579,10 @@ function createTeams(root, ctx) {
       const run = (v, tweak) => { const o = { a: angkot(), o: ojek() }; for (const [x, m, k] of calls) { call(v, o[x], m, k); if (tweak) tweak(o, x, m, k); } return STATE(o.a, o.o); };
       const right = run('awal');
       const wrong = [...new Set([run('awal', (o, x, m, k) => { if (x === 'a' && m === 'naik') o.a.pendapatan -= k * 4000; }), run('benar'), run('awal', (o, x, m) => { if (m === 'antar') o.o.penumpang += 1; }), run('awal', (o, x, m, k) => { if (m === 'turun') o[x].penumpang += 2 * k; }), run('awal', (o) => { o.a.penumpang += 1; })].filter((s) => s !== right))].slice(0, 3);
-      const msg = el('p', { class: 'reveal hint' }, `Tim ${solver + 1}: dengan kelas awal, bagaimana keadaan akhir objek?`);
+      const msg = el('p', { class: 'reveal hint' }, `Tim ${solver + 1}, bagaimana keadaan akhir objek jika memakai kelas awal?`);
       wrap.replaceChildren(scoreBar(pts, solver), el('p', { class: 'prompt' }, `Tim ${solver + 1} menebak`), el('div', { class: 'ko-langkah' }, calls.map(([x, m, k]) => el('code', null, `${x}.${m}(${k})`))), classCard('awal'),
         el('div', { class: 'ko-tanya' }, ctx.rand.shuffle([[right, true], ...wrong.map((w) => [w, false])]).map(([label, ok]) => onTap(el('button', { class: 'ko-pilih', type: 'button' }, label), () => {
-          if (ok) { pts[solver]++; ctx.sound.good(); say(msg, '', `Benar! Tim ${solver + 1} +1.`); } else { ctx.sound.bad(); say(msg, 'bad', `Belum tepat. Jawabannya: ${right}.`); }
+          if (ok) { pts[solver]++; ctx.sound.good(); say(msg, '', `Benar! Tim ${solver + 1} mendapat 1 poin.`); } else { ctx.sound.bad(); say(msg, 'bad', `Belum tepat. Jawabannya adalah ${right}.`); }
           wrap.querySelectorAll('.ko-pilih').forEach((b) => { b.disabled = true; if (b.textContent === right) b.classList.add('benar'); });
           turn++; setTimeout(make, 3200);
         }))), msg);

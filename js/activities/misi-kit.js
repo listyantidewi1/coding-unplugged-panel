@@ -75,7 +75,7 @@ export function fillBoard(ctx, { oops, msg, view, chips, want, hints, done, cls 
   const host = el('div', { class: `mk-papan ${cls}` }, body, tray);
   dnd(host, (chip, blank) => {
     if (k >= want.length || !blank.classList.contains('mk-celah')) return;
-    if (+blank.dataset.drop !== k) { say(msg, 'info', 'Isi dari atas ke bawah, kiri ke kanan.'); return; }
+    if (+blank.dataset.drop !== k) { say(msg, 'info', 'Isi kotaknya dari atas ke bawah dan dari kiri ke kanan.'); return; }
     if (chip.dataset.drag !== want[k]) { oops(); shake(chip); say(msg, 'bad', hints[Math.min(k, hints.length - 1)]); return; }
     blank.textContent = want[k]; blank.classList.add('isi'); chip.remove(); ctx.sound.tap(); k++;
     if (k < want.length) { say(msg, 'info', 'Tepat.'); return; }
@@ -85,7 +85,7 @@ export function fillBoard(ctx, { oops, msg, view, chips, want, hints, done, cls 
 }
 
 // Ordered code slots: build holds fixed strings or [wantId, indentLevel]; tiles are [id, text, hintIfWrong].
-export function tileSlots(ctx, { oops, msg, build, tiles, onFull, order = 'Kartu ini untuk baris lain. Baca programnya dari atas.' }) {
+export function tileSlots(ctx, { oops, msg, build, tiles, onFull, order = 'Belum tepat. Kartu ini untuk baris yang lain. Baca programnya dari atas.' }) {
   const slots = []; let got = 0;
   const rows = build.map((b) => {
     if (typeof b === 'string') return el('div', { class: 'mk-baris' }, el('code', null, b));
@@ -97,7 +97,7 @@ export function tileSlots(ctx, { oops, msg, build, tiles, onFull, order = 'Kartu
   const host = el('div', { class: 'mk-susun' }, el('div', { class: 'mk-kode' }, rows), tray);
   dnd(host, (tile, slot) => {
     if (!slot.classList.contains('mk-slot') || slot.classList.contains('isi')) return;
-    if (+slot.dataset.drop !== got) { say(msg, 'info', 'Isi dari atas ke bawah.'); return; }
+    if (+slot.dataset.drop !== got) { say(msg, 'info', 'Isi barisnya dari atas ke bawah.'); return; }
     const id = tile.dataset.drag;
     if (id !== slot.dataset.want) { oops(); shake(tile); const t = tiles.find((x) => x[0] === id); say(msg, 'bad', t[2] || order); return; }
     tile.classList.add('locked'); slot.replaceChildren(tile); slot.classList.add('isi'); got++; ctx.sound.tap();

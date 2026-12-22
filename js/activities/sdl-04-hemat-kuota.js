@@ -93,16 +93,16 @@ function writeRound(wrap, ctx, rows, r, next) {
       shake(pad.node);
       const got = expand(m);
       msg.className = 'reveal bad';
-      msg.textContent = got ? 'Pesan itu menghasilkan motif lain. Periksa urutannya.' : 'Pesan harus berisi angka lalu warna, tepat 10 kotak.';
+      msg.textContent = got ? 'Pesan itu menghasilkan motif yang berbeda. Periksa lagi urutannya.' : 'Pesannya harus berisi angka yang diikuti warna, dan jumlah kotaknya harus tepat 10.';
       return;
     }
     done = true;
     msg.className = 'reveal';
-    msg.textContent = `Benar! ${want}: ${want.length} kuota, cara biasa ${COLS} kuota.`;
+    msg.textContent = `Benar! Pesan ${want} memakai ${want.length} kuota, sedangkan cara biasa memakai ${COLS} kuota.`;
     next();
   }, 'primary');
   wrap.append(
-    el('p', { class: 'prompt' }, `Setiap huruf atau angka yang dikirim memakai satu kuota. Tulis baris ${r + 1} dengan cara ringkas: banyak kotak, lalu warnanya. Contoh: 3H5P2H berarti 3 hitam, 5 putih, 2 hitam. Lalu tekan Kirim.`),
+    el('p', { class: 'prompt' }, `Setiap huruf atau angka yang dikirim memakai satu kuota. Tulis baris ${r + 1} dengan cara ringkas, yaitu banyak kotaknya lalu warnanya. Misalnya, 3H5P2H berarti 3 hitam, 5 putih, dan 2 hitam. Setelah itu, tekan Kirim.`),
     el('div', { class: 'kuota-layout' }, motifView(rows, r), el('div', { class: 'kuota-side' }, pad.node, send)),
     msg);
 }
@@ -133,7 +133,7 @@ function readRound(wrap, ctx, msgs, next) {
     });
     if (wrong) { ctx.mistake(); shake(grid.node); }
   }, 'small');
-  wrap.append(el('p', { class: 'prompt' }, 'Nenek membalas dengan cara ringkas, misalnya 2H berarti 2 kotak hitam dan 6P berarti 6 kotak putih. Uraikan pesannya: ketuk kotak yang seharusnya hitam (H), lalu tekan Periksa.'), grid.node, check);
+  wrap.append(el('p', { class: 'prompt' }, 'Nenek membalas dengan cara ringkas, misalnya 2H berarti 2 kotak hitam dan 6P berarti 6 kotak putih. Uraikan pesan itu menjadi motif. Ketuk kotak yang seharusnya hitam (H), lalu tekan Periksa.'), grid.node, check);
 }
 
 function randomRow(rand) {
@@ -158,9 +158,9 @@ export default {
   source: { name: 'CS Unplugged: Image Representation', url: 'https://www.csunplugged.org/en/topics/image-representation/' },
   rounds: 7,
   maxPlayers: 4,
-  goal: 'Murid meringkas motif dengan menulis banyak kotak lalu warnanya, menghitung kuota, menemukan baris yang justru lebih boros, dan memilih cara paling hemat untuk setiap baris.',
+  goal: 'Murid meringkas motif dengan menulis banyak kotak dan warnanya, lalu menghitung kuotanya. Murid juga menemukan baris yang justru lebih boros dan memilih cara yang paling hemat untuk setiap baris.',
   extraModes: [
-    { id: 'motif', icon: '🧵', label: 'Motif dan Kuota', desc: 'Warnai motif 10 × 5 sendiri, lihat pesan biasa dan ringkas setiap baris, lalu tekan Paling Hemat untuk cara termurah.', create: createExplore },
+    { id: 'motif', icon: '🧵', label: 'Motif dan Kuota', desc: 'Warnai motif 10 × 5 sendiri, lihat pesan biasa dan ringkas setiap baris, lalu tekan Paling Hemat untuk melihat cara yang paling murah.', create: createExplore },
     { id: 'nenek', icon: '📨', label: 'Kirim ke Nenek', desc: 'Tulis pesan ringkas untuk 3 baris motif, lalu layar menguraikannya kembali menjadi motif untuk diperiksa.', create: createSend },
   ],
   create(root, ctx) {
@@ -180,7 +180,7 @@ export default {
         const t = quotaTable(() => MOTIF);
         t.draw();
         choice(wrap, {
-          prompt: 'Sekarang kamu boleh memilih cara biasa atau cara ringkas untuk setiap baris, mana yang lebih hemat. Berapa kuota paling sedikit untuk mengirim seluruh motif? Ketuk jawabanmu.', subject: t.node, ctx, onRight: next, columns: 4,
+          prompt: 'Sekarang kamu boleh memilih cara yang lebih hemat untuk setiap baris, yaitu cara biasa atau cara ringkas. Berapa kuota paling sedikit untuk mengirim seluruh motif? Ketuk jawabanmu.', subject: t.node, ctx, onRight: next, columns: 4,
           options: [28, 30, 38, 50].map((n) => ({ label: String(n), correct: n === 28 })),
         });
       } else if (r === 3) readRound(wrap, ctx, REPLY, next);
@@ -229,14 +229,14 @@ function createSend(root, ctx) {
     if (bad >= 0) {
       ctx.sound.bad();
       note.className = 'reveal bad';
-      note.textContent = `Pesan baris ${bad + 1} belum tepat 10 kotak (angka lalu P atau H).`;
+      note.textContent = `Pesan untuk baris ${bad + 1} belum tepat 10 kotak. Tulis angkanya, lalu P atau H.`;
       out.replaceChildren();
       return;
     }
     ctx.sound.win();
     const total = msgs.reduce((t, m) => t + m.length, 0);
     note.className = 'reveal';
-    note.textContent = `Nenek menerima motif ini. Kuota: ${total} (cara biasa ${3 * COLS}).`;
+    note.textContent = `Nenek menerima motif ini. Pesanmu memakai ${total} kuota, sedangkan cara biasa memakai ${3 * COLS} kuota.`;
     out.replaceChildren(motifView(rows));
   }, 'primary');
   draw();

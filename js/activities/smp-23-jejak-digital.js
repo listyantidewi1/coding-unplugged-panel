@@ -47,8 +47,8 @@ export const isSafe = (S) => SETTINGS.every(([k, , , ok]) => ok.includes(S[k]));
 export const DELETE = ['U3', 'U5', 'U6', 'U7', 'U8', 'U9', 'U10'];
 export const DELETE_OK = ['U1', 'U2', 'U4'];
 export const BYSTANDER = [
-  ['A', 'Ikut mengirim stiker tertawa supaya tidak dianggap tidak asyik.', 'buruk', 'Wulan melihat namamu di antara yang tertawa. Ejekan makin ramai dan Doni merasa didukung.'],
-  ['B', 'Diam saja, lalu keluar dari grup.', 'netral', 'Grup tetap ramai dan Wulan tidak tahu ada yang peduli. Tidak memperparah, tetapi juga tidak membantu.'],
+  ['A', 'Ikut mengirim stiker tertawa supaya tidak dianggap tidak asyik.', 'buruk', 'Wulan melihat namamu di antara yang tertawa. Ejekannya makin ramai, dan Doni merasa didukung.'],
+  ['B', 'Diam saja, lalu keluar dari grup.', 'netral', 'Grup tetap ramai dan Wulan tidak tahu ada yang peduli. Tindakan ini tidak memperparah keadaan, tetapi juga tidak membantu.'],
   ['C', 'Mengirim pesan pribadi kepada Wulan untuk menunjukkan dukungan.', 'baik', 'Wulan membalas: "Makasih, aku kira semua orang ikut menertawakanku." Ia tidak merasa sendirian.'],
   ['D', 'Menulis di grup, "Ini tidak lucu. Tolong hapus fotonya."', 'baik', 'Dua teman ikut menulis "Setuju, hapus." Stiker tertawa berhenti.'],
   ['E', 'Menyimpan tangkapan layar sebagai bukti, lalu melapor kepada wali kelas atau guru BK.', 'baik', 'Wali kelas berbicara dengan Doni dan Wulan. Fotonya dihapus, dan Doni meminta maaf.'],
@@ -57,7 +57,7 @@ export const BYSTANDER = [
 export const APK = [['Nomor tidak dikenal · +62 8xx-xxxx-xxxx', 'nomor'], ['Selamat siang, ', null], ['mohon doa restu. ', null], ['Undangan pernikahan kami', 'nama'], [' ', null], ['silakan dibuka', 'desak'], ['📎 Undangan_Pernikahan_Digital.apk', 'apk'], ['2,1 MB', null]];
 export const APK_WHY = { nomor: 'nomor tidak dikenal', nama: 'tidak menyebut nama pengirim atau mempelai', desak: 'meminta segera dibuka', apk: 'berkas .apk adalah pemasang aplikasi, bukan undangan' };
 export const MALWARE = [['Virus', 'C'], ['Worm (cacing)', 'E'], ['Trojan', 'A'], ['Ransomware', 'B'], ['Spyware', 'D']];
-export const TRAITS = { A: 'Menyamar sebagai berkas atau program yang berguna.', B: 'Mengunci berkas di perangkat, lalu meminta tebusan.', C: 'Menempel pada berkas lain dan ikut menyebar saat berkas itu dibuka.', D: 'Diam-diam mencuri data, misalnya membaca SMS dan kode OTP.', E: 'Menyebar sendiri lewat jaringan tanpa perlu dibuka orang.' };
+export const TRAITS = { A: 'Menyamar sebagai berkas atau program yang berguna.', B: 'Mengunci berkas di perangkat, lalu meminta tebusan.', C: 'Menempel pada berkas lain dan ikut menyebar ketika berkas itu dibuka.', D: 'Diam-diam mencuri data, misalnya membaca SMS dan kode OTP.', E: 'Menyebar sendiri lewat jaringan tanpa perlu dibuka orang.' };
 
 // Timeline of posts. opts: onSeg(postId, i), found ([id,i] keys), wrong, picked posts, onPost, hidden, small.
 function timeline({ onSeg, found = [], wrong = null, onPost, picked = [], hidden = [], loc = false } = {}) {
@@ -78,11 +78,11 @@ function profileBox(foundCats) {
 }
 function strangerView(S, hidden = []) {
   const seen = [];
-  if (S.nomor === 'Ya') seen.push('📱 Nomor ponsel tampil di profil');
+  if (S.nomor === 'Ya') seen.push('📱 Nomor ponsel ditampilkan di profil');
   if (S.lahir === 'Lengkap') seen.push('🎂 Tanggal lahir lengkap dengan tahun');
   if (S.lahir === 'Tanpa tahun') seen.push('🎂 Tanggal lahir tanpa tahun');
   if (S.pesan === 'Semua orang') seen.push('✉️ Siapa pun bisa mengirim pesan');
-  if (S.tag === 'Langsung tampil') seen.push('🏷️ Foto yang menandai Raka langsung tampil');
+  if (S.tag === 'Langsung tampil') seen.push('🏷️ Foto yang menandai Raka langsung ditampilkan');
   if (S.cari === 'Ya') seen.push('🔎 Profil muncul di mesin pencari');
   const posts = S.lihat === 'Publik' ? POSTS.filter((p) => !hidden.includes(p.id)) : [];
   if (posts.length) seen.push(`🖼️ ${posts.length} unggahan terlihat${S.lokasi === 'Ya' ? ', lengkap dengan lokasi' : ''}`);
@@ -101,7 +101,7 @@ export default {
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid menemukan informasi pribadi yang bocor dari unggahan, membedakan informasi privat dan publik, mengatur privasi yang aman, memilih tindakan saksi yang membantu saat perundungan siber, dan mengenali pesan berisi malware.',
+  goal: 'Murid menemukan informasi pribadi yang bocor dari unggahan, membedakan informasi privat dari informasi publik, dan mengatur privasi yang aman. Murid juga memilih tindakan saksi yang membantu ketika terjadi perundungan siber dan mengenali pesan yang berisi malware.',
   extraModes: [
     { id: 'asing', icon: '👤', label: 'Lihat sebagai Orang Asing', desc: 'Ubah pengaturan privasi, sembunyikan unggahan, lalu lihat apa yang masih terlihat oleh orang asing.', create: createStranger },
     { id: 'giliran', icon: '🔁', label: 'Cari Kebocoran Bergiliran', desc: 'Tim bergantian mengetuk satu kebocoran di lini masa Raka. Temuan baru yang benar mendapat poin.', create: createTeams },
@@ -121,11 +121,11 @@ export default {
       else if (r === 2) pbRound(wrap, ctx, { done: next });
       else if (r === 3) settingsRound(wrap, ctx, { done: next });
       else if (r === 4) deleteRound(wrap, ctx, { done: next });
-      else if (r === 5) ask('U8 tidak membocorkan data Raka. Mengapa unggahan itu tetap bisa merugikan Raka dan gurunya?', [['Menghina dan merusak nama baik guru, bisa membuat Raka bermasalah, dan bisa ditemukan kelak oleh panitia beasiswa atau tempat kerja', true], ['Karena tanda seru dilarang'], ['Tidak merugikan, karena itu pendapat pribadi'], ['Karena guru tidak boleh punya media sosial']], 1, timeline({ hidden: POSTS.filter((p) => p.id !== 'U8').map((p) => p.id) }));
-      else if (r === 6) ask('U10 menampilkan wajah teman-teman. Apa yang seharusnya Raka lakukan sebelum mengunggahnya?', [['Meminta izin teman-temannya dan tidak mengunggah bila ada yang keberatan', true], ['Mengunggah saja, nanti dihapus kalau ada yang protes'], ['Memberi stiker lucu di wajah mereka tanpa bertanya'], ['Mengunggah ke grup kelas, bukan ke profil']], 1, null,
+      else if (r === 5) ask('U8 tidak membocorkan data Raka. Mengapa unggahan itu tetap bisa merugikan Raka dan gurunya?', [['Unggahan itu menghina guru, bisa membuat Raka bermasalah, dan kelak bisa ditemukan oleh panitia beasiswa atau tempat kerja', true], ['Karena tanda seru dilarang'], ['Tidak merugikan, karena itu pendapat pribadi'], ['Karena guru tidak boleh memiliki media sosial']], 1, timeline({ hidden: POSTS.filter((p) => p.id !== 'U8').map((p) => p.id) }));
+      else if (r === 6) ask('U10 menampilkan wajah teman-teman. Apa yang seharusnya dilakukan Raka sebelum mengunggahnya?', [['Meminta izin teman-temannya dan tidak mengunggah jika ada yang keberatan', true], ['Mengunggah saja, nanti dihapus kalau ada yang protes'], ['Memberi stiker lucu di wajah mereka tanpa bertanya'], ['Mengunggah ke grup kelas, bukan ke profil']], 1, null,
         then(() => ask('Raka menghapus U3 (alamat rumah). Mengapa jejaknya belum tentu hilang?', [['Orang lain mungkin sudah menyimpan tangkapan layar atau meneruskannya, dan unggahan bisa tersimpan di arsip atau hasil mesin pencari', true], ['Karena tombol hapus tidak berfungsi'], ['Jejaknya pasti hilang begitu dihapus'], ['Karena alamat rumah tidak bisa dihapus']])));
-      else if (r === 7) bullyRound(wrap, ctx, { done: () => { wrap.replaceChildren(); ask('Mengapa perundungan digital bisa terasa lebih berat daripada ejekan langsung?', [['Menyebar cepat ke banyak orang, bisa disimpan dan dibuka berulang kali, terjadi kapan saja termasuk di rumah, dan sulit dihapus', true], ['Karena tidak ada yang melihatnya'], ['Karena hanya terjadi di sekolah'], ['Karena pesan digital otomatis hilang']]); } });
-      else if (r === 8) apkRound(wrap, ctx, { done: () => { wrap.replaceChildren(); ask('Jika dibuka, berkas itu meminta izin membaca SMS dan notifikasi. Mengapa berbahaya?', [['Aplikasi bisa membaca kode OTP, lalu penjahat masuk ke akun bank, dompet digital, atau aplikasi percakapan', true], ['Karena SMS jadi lambat'], ['Karena baterai cepat habis'], ['Tidak berbahaya kalau aplikasinya kecil']], 1, null,
+      else if (r === 7) bullyRound(wrap, ctx, { done: () => { wrap.replaceChildren(); ask('Mengapa perundungan digital bisa terasa lebih berat daripada ejekan langsung?', [['Karena ejekannya menyebar cepat ke banyak orang, bisa disimpan dan dibuka berulang kali, terjadi kapan saja termasuk di rumah, dan sulit dihapus', true], ['Karena tidak ada yang melihatnya'], ['Karena hanya terjadi di sekolah'], ['Karena pesan digital otomatis hilang']]); } });
+      else if (r === 8) apkRound(wrap, ctx, { done: () => { wrap.replaceChildren(); ask('Jika dibuka, berkas itu meminta izin membaca SMS dan notifikasi. Mengapa hal itu berbahaya?', [['Aplikasi bisa membaca kode OTP, lalu penjahat masuk ke akun bank, dompet digital, atau aplikasi percakapan', true], ['Karena SMS jadi lambat'], ['Karena baterai cepat habis'], ['Tidak berbahaya kalau aplikasinya kecil']], 1, null,
         then(() => ask('Apa yang sebaiknya dilakukan Ibu Raka?', [['Tidak membuka berkas, menghapus pesan, memblokir dan melaporkan nomor, lalu memberi tahu keluarga', true], ['Membuka berkas untuk melihat siapa yang menikah'], ['Meneruskan ke grup keluarga untuk bertanya'], ['Membalas meminta nama pengirim, lalu membukanya']]))); } });
       else malwareRound(wrap, ctx, { done: () => { wrap.replaceChildren(); ask('Berkas undangan palsu itu termasuk jenis … yang berperilaku seperti …', [['Trojan, berperilaku seperti spyware', true], ['Worm, berperilaku seperti virus'], ['Ransomware, berperilaku seperti trojan'], ['Virus, berperilaku seperti worm']]); } });
     }
@@ -153,11 +153,11 @@ function leakRound(wrap, ctx, { done }) {
     ctx.sound.good();
     const label = CATS.find(([k]) => k === leak[2])[1];
     msg.className = 'reveal info'; msg.textContent = `${p}: ${label.toLowerCase()}.`;
-    if (cats().length === CATS.length) { finished = true; msg.className = 'reveal'; msg.textContent = 'Delapan potongan kecil kini terangkai: orang asing bisa berpura-pura kenal, menunggu di gang pada hari Selasa, atau datang saat rumah kosong.'; done(); }
+    if (cats().length === CATS.length) { finished = true; msg.className = 'reveal'; msg.textContent = 'Delapan potongan kecil itu sekarang terangkai. Orang asing bisa berpura-pura kenal, menunggu di gang pada hari Selasa, atau datang ketika rumah kosong.'; done(); }
     draw();
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Ini lini masa publik Raka (14 tahun). Orang asing bisa merangkai informasi dari unggahannya. Ketuk setiap bagian yang membocorkan informasi tentang Raka.'), stage, msg);
+  wrap.append(el('p', { class: 'prompt' }, 'Ini adalah lini masa publik Raka, yang berumur 14 tahun. Orang asing bisa merangkai informasi dari unggahannya. Ketuk setiap bagian yang membocorkan informasi tentang Raka.'), stage, msg);
 }
 
 function pbRound(wrap, ctx, { done }) {
@@ -171,8 +171,8 @@ function pbRound(wrap, ctx, { done }) {
   wrap.append(el('p', { class: 'prompt' }, 'Informasi mana yang harus privat dan mana yang boleh dibagikan secara publik? Ketuk Privat atau Boleh publik untuk setiap informasi, lalu tekan Periksa.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
     if (finished) return;
     const bad = PB.map(([, k], i) => (pick[i] !== k ? i : -1)).filter((i) => i >= 0);
-    if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `${bad.length} belum tepat.`; ctx.mistake(); return; }
-    finished = true; msg.className = 'reveal'; msg.textContent = 'Benar. Prestasi dan karya boleh dibagikan; data yang bisa dipakai untuk menemukan atau menyamar sebagai Raka tetap privat.'; done();
+    if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `Ada ${bad.length} pilihan yang belum tepat.`; ctx.mistake(); return; }
+    finished = true; msg.className = 'reveal'; msg.textContent = 'Benar. Prestasi dan karya boleh dibagikan, sedangkan data yang bisa dipakai untuk menemukan atau menyamar sebagai Raka tetap privat.'; done();
   }, 'primary')), msg);
 }
 
@@ -186,14 +186,14 @@ function settingsRound(wrap, ctx, { done }) {
   let finished = false;
   let bad = [];
   const stage = el('div');
-  const msg = el('p', { class: 'reveal info' }, 'Semua pengaturan masih terbuka. Pilih yang paling aman.');
+  const msg = el('p', { class: 'reveal info' }, 'Semua pengaturan masih terbuka. Pilih pengaturan yang paling aman.');
   const draw = () => stage.replaceChildren(el('div', { class: 'jd-samping' }, settingsPanel(S, () => { if (!finished) draw(); }, bad), strangerView(S)));
   draw();
   wrap.append(el('p', { class: 'prompt' }, 'Atur ulang privasi akun Raka. Ketuk pilihan yang paling aman untuk setiap pengaturan, lalu tekan Periksa. Bagian kanan menunjukkan apa yang masih terlihat oleh orang asing.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
     if (finished) return;
     bad = SETTINGS.filter(([k, , , ok]) => !ok.includes(S[k])).map(([k]) => k);
-    if (bad.length) { draw(); msg.className = 'reveal bad'; msg.textContent = `${bad.length} pengaturan belum aman.`; ctx.mistake(); return; }
-    finished = true; draw(); msg.className = 'reveal'; msg.textContent = 'Aman. Ingat: "teman" sebaiknya hanya orang yang benar-benar dikenal.'; done();
+    if (bad.length) { draw(); msg.className = 'reveal bad'; msg.textContent = `Ada ${bad.length} pengaturan yang belum aman.`; ctx.mistake(); return; }
+    finished = true; draw(); msg.className = 'reveal'; msg.textContent = 'Akun Raka sudah aman. Ingat bahwa "teman" sebaiknya hanya orang yang benar-benar dikenal.'; done();
   }, 'primary')), msg);
 }
 
@@ -208,9 +208,9 @@ function deleteRound(wrap, ctx, { done }) {
     if (finished) return;
     const miss = DELETE.filter((x) => !picked.includes(x));
     const extra = picked.filter((x) => !DELETE.includes(x) && !DELETE_OK.includes(x));
-    if (miss.length || extra.length) { msg.className = 'reveal bad'; msg.textContent = miss.length ? `Masih ada ${miss.length} unggahan yang sebaiknya dihapus.` : 'Ada pilihan yang tidak perlu.'; ctx.mistake(); return; }
+    if (miss.length || extra.length) { msg.className = 'reveal bad'; msg.textContent = miss.length ? `Masih ada ${miss.length} unggahan yang sebaiknya dihapus.` : 'Ada pilihan yang tidak perlu dihapus.'; ctx.mistake(); return; }
     finished = true; msg.className = 'reveal';
-    msg.textContent = `Benar: U3, U5, U6, U7, U9 membocorkan data; U8 menghina guru; U10 tanpa izin teman.${picked.some((x) => DELETE_OK.includes(x)) ? ' Menyembunyikan U1, U2, atau U4 juga boleh.' : ''}`;
+    msg.textContent = `Benar. U3, U5, U6, U7, dan U9 membocorkan data, U8 menghina guru, dan U10 diunggah tanpa izin teman.${picked.some((x) => DELETE_OK.includes(x)) ? ' Menyembunyikan U1, U2, atau U4 juga boleh.' : ''}`;
     done();
   }, 'primary')), msg);
 }
@@ -233,16 +233,16 @@ function bullyRound(wrap, ctx, { done }) {
     msg.className = 'reveal info';
     msg.textContent = left ? `Masih ada ${left} tindakan yang membantu.` : '';
     draw();
-    if (!left) { finished = true; msg.className = 'reveal'; msg.textContent = 'C, D, dan E membantu. Urutan yang baik: E dan C dulu, lalu D bila Raka merasa aman.'; setTimeout(done, 2600); }
+    if (!left) { finished = true; msg.className = 'reveal'; msg.textContent = 'C, D, dan E membantu. Sebaiknya Raka melakukan E dan C dulu, lalu D jika ia merasa aman.'; setTimeout(done, 2600); }
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Di grup kelas 8C, Doni mengunggah foto Wulan yang diedit menjadi bahan ejekan. Beberapa teman membalas stiker tertawa. Wulan diam. Apa yang Raka lakukan?'), opts, out, msg);
+  wrap.append(el('p', { class: 'prompt' }, 'Di grup kelas 8C, Doni mengunggah foto Wulan yang diedit menjadi bahan ejekan. Beberapa teman membalas dengan stiker tertawa, sedangkan Wulan diam saja. Apa yang sebaiknya dilakukan Raka?'), opts, out, msg);
 }
 
 function apkRound(wrap, ctx, { done }) {
   const found = [];
   let finished = false;
-  const msg = el('p', { class: 'reveal info' }, 'Ketuk paling sedikit tiga tanda mencurigakan. Tidak ada berkas yang diunduh.');
+  const msg = el('p', { class: 'reveal info' }, 'Ketuk paling sedikit tiga tanda yang mencurigakan. Tidak ada berkas yang benar-benar diunduh.');
   const stage = el('div');
   const draw = (wrong = -1) => stage.replaceChildren(el('div', { class: 'jd-pesan' }, APK.map(([t, k], i) => onTap(el('span', { class: `jd-seg ${i === 0 ? 'jd-nomor' : ''} ${i === 6 ? 'jd-berkas' : ''} ${found.includes(i) ? 'bocor' : ''} ${wrong === i ? 'salah' : ''}`, 'data-a': i }, t), () => {
     if (finished || found.includes(i)) return;
@@ -269,7 +269,7 @@ function malwareRound(wrap, ctx, { done }) {
   wrap.append(el('p', { class: 'prompt' }, 'Ada beberapa jenis malware (program jahat). Pasangkan setiap jenis dengan cirinya, lalu tekan Periksa.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
     if (finished) return;
     const bad = MALWARE.map(([, k], i) => (pick[i] !== k ? i : -1)).filter((i) => i >= 0);
-    if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `${bad.length} belum tepat.`; ctx.mistake(); return; }
+    if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `Ada ${bad.length} pilihan yang belum tepat.`; ctx.mistake(); return; }
     finished = true; done();
   }, 'primary')), msg);
 }
@@ -285,7 +285,7 @@ function createStranger(root, ctx) {
       view === 'atur' ? settingsPanel(S, draw)
         : view === 'unggahan' ? el('div', null, el('p', { class: 'reveal info' }, 'Ketuk unggahan untuk menyembunyikan atau menampilkannya.'), timeline({ picked: hidden, onPost: (id) => { const i = hidden.indexOf(id); if (i >= 0) hidden.splice(i, 1); else hidden.push(id); draw(); } }))
           : el('div', { class: 'jd-samping' }, strangerView(S, hidden), S.lihat === 'Publik' ? timeline({ hidden, loc: S.lokasi === 'Ya' }) : null),
-      el('p', { class: isSafe(S) ? 'reveal' : 'reveal info' }, isSafe(S) ? '✔ Semua pengaturan sudah aman.' : `${SETTINGS.filter(([k, , , ok]) => !ok.includes(S[k])).length} pengaturan masih terbuka.`));
+      el('p', { class: isSafe(S) ? 'reveal' : 'reveal info' }, isSafe(S) ? '✔ Semua pengaturan sudah aman.' : `Masih ada ${SETTINGS.filter(([k, , , ok]) => !ok.includes(S[k])).length} pengaturan yang terbuka.`));
   }
   draw();
 }
@@ -304,7 +304,7 @@ function createTeams(root, ctx) {
   function play(note, wrong = null) {
     const team = turn % n;
     wrap.replaceChildren(el('div', { class: 'pb-skor' }, pts.map((p, i) => el('span', { class: i === team ? 'giliran' : '' }, `Tim ${i + 1}: ${p}`))),
-      el('p', { class: 'prompt' }, `Giliran Tim ${team + 1}: ketuk satu kebocoran (${found.length}/${LEAKS.length} ditemukan).`),
+      el('p', { class: 'prompt' }, `Giliran Tim ${team + 1}, ketuk satu kebocoran (${found.length}/${LEAKS.length} ditemukan).`),
       timeline({ found, wrong, onSeg: (p, i) => {
         const key = `${p}-${i}`;
         if (found.includes(key)) return;
@@ -312,14 +312,14 @@ function createTeams(root, ctx) {
         turn++;
         if (leak) { found.push(key); pts[team]++; ctx.sound.good(); } else ctx.sound.bad();
         if (found.length === LEAKS.length) return finish();
-        play(leak ? `Tim ${team + 1} menemukan: ${CATS.find(([k]) => k === leak[2])[1].toLowerCase()}.` : `Tim ${team + 1}: itu bukan kebocoran.`, leak ? null : key);
+        play(leak ? `Tim ${team + 1} menemukan ${CATS.find(([k]) => k === leak[2])[1].toLowerCase()}.` : `Tim ${team + 1}, itu bukan kebocoran.`, leak ? null : key);
       } }),
       el('p', { class: 'reveal info' }, note || 'Kebocoran yang sudah ditemukan tidak bisa diketuk lagi.'));
   }
   function finish() {
     const best = Math.max(...pts);
     ctx.sound.win();
-    wrap.replaceChildren(el('p', { class: 'prompt' }, `Semua ${LEAKS.length} kebocoran ditemukan.`),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, `Semua ${LEAKS.length} kebocoran sudah ditemukan.`),
       el('div', { class: 'ab-lapisan' }, pts.map((p, i) => el('div', { class: `ab-lap-baris ${p === best ? 'menang' : ''}` }, el('span', null, `Tim ${i + 1}`), el('b', null, `${p} poin${p === best ? ' 🏆' : ''}`)))),
       el('div', { class: 'kode-baris' }, button('Main lagi', setup, 'primary')));
   }

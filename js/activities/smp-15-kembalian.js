@@ -144,10 +144,10 @@ function outputRound(wrap, ctx, { harga, bayar, want, prompt, done }) {
   wrap.append(el('p', { class: 'prompt' }, prompt || `Harga ${rp(harga)}, bayar ${rp(bayar)}. Apa keluaran program Dika?`), tray,
     el('div', { class: 'kode-baris' }, button('↶ Hapus satu', () => { if (!finished) { out.pop(); draw(); } }, 'small'), button('Periksa', () => {
       if (finished) return;
-      if (out.join() !== want.join()) { msg.className = 'reveal bad'; msg.textContent = sum(out) !== bayar - harga ? `Jumlahnya ${rp(sum(out))}, kembalian seharusnya ${rp(bayar - harga)}.` : 'Jumlahnya benar, tetapi program Dika selalu mengambil pecahan terbesar dulu.'; ctx.mistake(); return; }
+      if (out.join() !== want.join()) { msg.className = 'reveal bad'; msg.textContent = sum(out) !== bayar - harga ? `Jumlahnya ${rp(sum(out))}, kembalian seharusnya ${rp(bayar - harga)}.` : 'Jumlahnya sudah benar, tetapi program Dika selalu mengambil pecahan terbesar dulu.'; ctx.mistake(); return; }
       finished = true;
       msg.className = 'reveal';
-      msg.textContent = `Benar: ${want.map(num).join(', ')}, selesai. ${want.length} lembar.`;
+      msg.textContent = `Benar. Keluarannya adalah ${want.map(num).join(', ')}, lalu selesai. Semuanya ada ${want.length} lembar.`;
       done();
     }, 'primary')), msg);
 }
@@ -158,7 +158,7 @@ function blanksRound(wrap, ctx, { done }) {
   const pick = {};
   let finished = false;
   const stage = el('div');
-  const msg = el('p', { class: 'reveal info' }, 'Pilih isian untuk setiap titik-titik.');
+  const msg = el('p', { class: 'reveal info' }, 'Pilih isian yang tepat untuk setiap titik-titik.');
   const show = (i) => pick[i] ?? '……';
   function draw(bad = []) {
     stage.replaceChildren(el('pre', { class: 'kb-kode' }, `UNTUK SETIAP p DALAM pecahan\n    banyak ← ${show(0)}\n    SELAMA kembalian ≥ p\n        banyak ← ${show(1)}\n        kembalian ← kembalian − p\n    JIKA ${show(2)} MAKA\n        TAMPILKAN p, "×", banyak`),
@@ -166,13 +166,13 @@ function blanksRound(wrap, ctx, { done }) {
         el('div', { class: 'seg' }, opts.map((o) => onTap(el('button', { class: `seg-btn ${pick[i] === o ? 'on' : ''}`, type: 'button', 'data-i': i, 'data-o': o }, o), () => { if (!finished) { pick[i] = o; draw(); } })))))));
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Bu Wati ingin kembalian ditampilkan ringkas, misalnya "20000 × 2", bukan "20000" dua kali. Lengkapi titik-titik di pseudocode supaya program menghitung banyak setiap pecahan.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
+  wrap.append(el('p', { class: 'prompt' }, 'Bu Wati ingin kembalian ditampilkan ringkas, misalnya "20000 × 2", bukan "20000" dua kali. Lengkapi titik-titik di pseudocode supaya program menghitung banyaknya setiap pecahan.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
     if (finished) return;
     const bad = BLANKS.map(([, , w], i) => (pick[i] !== w ? i : -1)).filter((i) => i >= 0);
-    if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `${bad.length} isian belum tepat.`; ctx.mistake(); return; }
+    if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `Ada ${bad.length} isian yang belum tepat.`; ctx.mistake(); return; }
     finished = true;
     msg.className = 'reveal';
-    msg.textContent = `Keluaran untuk 93.000: ${grouped(greedy(93000)).map(([p, n]) => `${p} × ${n}`).join(', ')}.`;
+    msg.textContent = `Keluaran untuk 93.000 adalah ${grouped(greedy(93000)).map(([p, n]) => `${p} × ${n}`).join(', ')}.`;
     done();
   }, 'primary')), msg);
 }
@@ -187,11 +187,11 @@ export default {
   source: null,
   rounds: 9,
   maxPlayers: 4,
-  goal: 'Murid menjalankan pseudocode dengan tabel jejak, menemukan bug dengan data uji yang tepat, menangani uang kurang, menghitung banyak lembar, dan melihat kapan algoritma rakus gagal.',
+  goal: 'Murid menjalankan pseudocode dengan tabel jejak, menemukan bug dengan data uji yang tepat, dan menangani uang yang kurang. Murid juga menghitung jumlah lembar dan melihat kapan algoritma rakus gagal.',
   extraModes: [
-    { id: 'penjejak', icon: '👣', label: 'Penjejak Pseudocode', desc: 'Masukkan harga dan bayar, lalu jalankan baris demi baris. Ganti program dengan versi teman yang berbug.', create: createTracer },
+    { id: 'penjejak', icon: '👣', label: 'Penjejak Pseudocode', desc: 'Masukkan harga dan uang yang dibayar, lalu jalankan baris demi baris. Kamu juga bisa menggantinya dengan program teman Dika yang mengandung bug.', create: createTracer },
     { id: 'khayalan', icon: '🪙', label: 'Negeri Khayalan', desc: 'Atur nilai koin sendiri, lalu bandingkan hasil cara rakus dengan jawaban terbaik.', create: createCoins },
-    { id: 'tim', icon: '🎯', label: 'Tebak Keluaran', desc: 'Tim A memilih harga dan uang yang dibayar. Tim B menebak keluaran program kembalian. Lalu peran ditukar.', create: createTeams },
+    { id: 'tim', icon: '🎯', label: 'Tebak Keluaran', desc: 'Tim A memilih harga dan uang yang dibayar. Tim B menebak keluaran program kembalian. Setelah itu, kedua tim bertukar peran.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kembalian' });
@@ -205,11 +205,11 @@ export default {
       if (r === 0) traceRound(wrap, ctx, { harga: 13500, bayar: 50000, done: next });
       else if (r === 1) outputRound(wrap, ctx, { harga: 7000, bayar: 100000, want: greedy(93000), done: next });
       else if (r === 2) outputRound(wrap, ctx, { harga: 18500, bayar: 20000, want: greedy(1500), done: next });
-      else if (r === 3) ask('Teman Dika menulis JIKA di baris 5, bukan SELAMA. Untuk kembalian 93.000, keluarannya …', [['50000, 20000, 10000, 5000, 2000, 1000, 500: jumlahnya 88.500, kurang 4.500', true], ['50000, 20000, 20000, 2000, 1000: benar'], ['50000 saja'], ['Tidak ada keluaran']], 1, codeView(CODE, 4, true));
-      else if (r === 4) ask('Dengan kembalian 36.500, program yang memakai JIKA kebetulan benar. Mengapa uji itu saja tidak cukup?', [['Setiap pecahan hanya dibutuhkan paling banyak sekali; bug baru terlihat bila pecahan dibutuhkan dua kali, seperti dua lembar Rp20.000', true], ['Karena 36.500 terlalu besar'], ['Karena program dengan JIKA selalu benar'], ['Karena komputer salah menghitung']]);
-      else if (r === 5) ask('Harga Rp25.000, pembeli membayar Rp20.000. Apa yang ditampilkan program Dika?', [['Hanya "selesai": kembalian −5.000 tidak pernah ≥ p, tanpa pesan uang kurang', true], ['"Uang kurang 5000"'], ['−5000'], ['Program berhenti dengan galat']]);
+      else if (r === 3) ask('Teman Dika menulis JIKA di baris 5, bukan SELAMA. Untuk kembalian 93.000, keluarannya …', [['50000, 20000, 10000, 5000, 2000, 1000, 500: jumlahnya 88.500, kurang 4.500', true], ['50000, 20000, 20000, 2000, 1000, dan itu benar'], ['50000 saja'], ['Tidak ada keluaran']], 1, codeView(CODE, 4, true));
+      else if (r === 4) ask('Dengan kembalian 36.500, program yang memakai JIKA kebetulan benar. Mengapa uji itu saja tidak cukup?', [['Setiap pecahan hanya dibutuhkan paling banyak sekali, sedangkan bug baru terlihat jika pecahan dibutuhkan dua kali, seperti dua lembar Rp20.000', true], ['Karena 36.500 terlalu besar'], ['Karena program dengan JIKA selalu benar'], ['Karena komputer salah menghitung']]);
+      else if (r === 5) ask('Harga belanjaannya Rp25.000, tetapi pembeli membayar Rp20.000. Apa yang ditampilkan program Dika?', [['Hanya "selesai", karena kembalian −5.000 tidak pernah ≥ p. Tidak ada pesan bahwa uangnya kurang', true], ['"Uang kurang 5000"'], ['−5000'], ['Program berhenti dengan error']]);
       else if (r === 6) blanksRound(wrap, ctx, { done: next });
-      else if (r === 7) ask('Di negeri khayalan koinnya 4, 3, dan 1. Kembalian 6 dengan cara rakus dan dengan koin paling sedikit?', [['Rakus 4 + 1 + 1 (3 koin); terbaik 3 + 3 (2 koin)', true], ['Rakus 3 + 3 (2 koin); terbaik 4 + 1 + 1'], ['Keduanya 4 + 1 + 1'], ['Keduanya 3 + 3']]);
+      else if (r === 7) ask('Di sebuah negeri khayalan, koinnya bernilai 4, 3, dan 1. Apa kembalian 6 dengan cara rakus, dan apa kembalian dengan koin paling sedikit?', [['Rakus 4 + 1 + 1 (3 koin); terbaik 3 + 3 (2 koin)', true], ['Rakus 3 + 3 (2 koin); terbaik 4 + 1 + 1'], ['Keduanya 4 + 1 + 1'], ['Keduanya 3 + 3']]);
       else {
         const bayar = ctx.rand.pick([20000, 50000, 100000]);
         const harga = ctx.rand.int(1, bayar / 500 - 1) * 500;
@@ -256,7 +256,7 @@ function createTracer(root, ctx) {
           el('span', null, `kembalian = ${st.k === null ? '?' : num(st.k)}`), el('span', null, `p = ${st.p === null ? '?' : num(st.p)}`)),
         el('p', { class: 'kb-catatan' }, st.note),
         el('div', { class: 'kb-tangan' }, ...st.out.map((p) => noteEl(p))),
-        found.length ? el('div', { class: 'small-note kb-temuan' }, el('b', null, 'Uji yang menemukan bug:'), ...found.map((f) => el('div', null, `${rp(f.h)} / ${rp(f.b)}: keluar ${f.got || '(kosong)'}, seharusnya ${f.right}`))) : null)),
+        found.length ? el('div', { class: 'small-note kb-temuan' }, el('b', null, 'Uji mana yang menemukan bug?'), ...found.map((f) => el('div', null, `${rp(f.h)} / ${rp(f.b)}: keluar ${f.got || '(kosong)'}, seharusnya ${f.right}`))) : null)),
       el('div', { class: 'kode-baris' }, amountPad(() => (field === 'harga' ? harga : bayar), (v) => { if (field === 'harga') harga = v; else bayar = v; }, reset),
         button('Langkah ➜', () => { if (st.end || st.short) return; const n = gen.next(); if (!n.done) { st = n.value; ctx.sound.tap(); if (st.end || st.short) finish(); } draw(); }, 'primary'),
         button('Sampai selesai', () => { for (let n = gen.next(); !n.done; n = gen.next()) st = n.value; finish(); draw(); }, 'small'), button('Ulangi', reset, 'small')));
@@ -281,7 +281,7 @@ function createCoins(root, ctx) {
       el('div', { class: 'salam-dua' },
         el('div', { class: 'salam-cara' }, el('b', null, 'Cara rakus'), el('div', { class: 'kb-tangan' }, ...g.map((v) => el('span', { class: 'kb-uang koin' }, String(v)))), el('p', null, sum(g) === k ? `${g.length} koin` : `macet: sisa ${k - sum(g)}`)),
         el('div', { class: 'salam-cara' }, el('b', null, 'Paling sedikit'), el('div', { class: 'kb-tangan' }, ...(o || []).map((v) => el('span', { class: 'kb-uang koin' }, String(v)))), el('p', null, o ? `${o.length} koin` : 'tidak mungkin'))),
-      el('p', { class: `reveal ${fails.length ? 'bad' : ''}` }, fails.length ? `Cara rakus gagal untuk kembalian: ${fails.join(', ')}${fails.length === 12 ? ', …' : ''} (diperiksa 1–60).` : 'Untuk koin ini, cara rakus selalu terbaik (diperiksa 1–60).'));
+      el('p', { class: `reveal ${fails.length ? 'bad' : ''}` }, fails.length ? `Cara rakus gagal untuk kembalian ${fails.join(', ')}${fails.length === 12 ? ', …' : ''}. Kembalian yang diperiksa adalah 1 sampai 60.` : 'Untuk koin ini, cara rakus selalu menjadi yang terbaik. Kembalian yang diperiksa adalah 1 sampai 60.'));
   }
   draw();
 }
@@ -301,9 +301,9 @@ function createTeams(root, ctx) {
         if (harga % 500 || harga <= 0 || harga >= bayar) { shake(wrap); return; }
         wrap.replaceChildren();
         const guesser = 1 - setter;
-        outputRound(wrap, ctx, { harga, bayar, want: greedy(bayar - harga), prompt: `Tim ${guesser + 1}: harga ${rp(harga)}, bayar ${rp(bayar)}. Tebak keluarannya!`, done: () => { score[guesser]++; ctx.sound.win(); setter = guesser; wrap.append(el('div', { class: 'kode-baris' }, button('Giliran berikutnya ➜', pickRound, 'primary'))); } });
+        outputRound(wrap, ctx, { harga, bayar, want: greedy(bayar - harga), prompt: `Tim ${guesser + 1}, harganya ${rp(harga)} dan uang yang dibayar ${rp(bayar)}. Tebak keluarannya!`, done: () => { score[guesser]++; ctx.sound.win(); setter = guesser; wrap.append(el('div', { class: 'kode-baris' }, button('Giliran berikutnya ➜', pickRound, 'primary'))); } });
         wrap.append(el('div', { class: 'kode-baris' }, button('Menyerah: lihat jawaban', () => { score[setter]++; setter = 1 - setter; wrap.append(el('p', { class: 'reveal' }, `Jawaban: ${greedy(bayar - harga).map(num).join(', ')}.`), el('div', { class: 'kode-baris' }, button('Giliran berikutnya ➜', pickRound, 'primary'))); }, 'small')));
-      }, 'primary')), el('p', { class: 'small-note' }, 'Harga harus kelipatan Rp500 dan lebih kecil dari bayar.'));
+      }, 'primary')), el('p', { class: 'small-note' }, 'Harga harus kelipatan Rp500 dan lebih kecil daripada uang yang dibayar.'));
     draw();
   }
   pickRound();

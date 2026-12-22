@@ -72,12 +72,12 @@ export default {
   source: { name: 'CS Unplugged: Text Compression', url: 'https://www.csunplugged.org/en/topics/text-compression/' },
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid membongkar dan membuat teks mampat dengan penunjuk [mundur, panjang], menghitung penghematannya, dan membedakan kompresi tanpa kehilangan dan dengan kehilangan.',
+  goal: 'Murid membongkar dan membuat teks mampat dengan penunjuk [mundur, panjang], menghitung penghematannya, serta membedakan kompresi tanpa kehilangan dan dengan kehilangan.',
   extraModes: [
-    { id: 'pemampat', icon: '🗜️', label: 'Pemampat', desc: 'Pilih kata-kata yang berulang. Penunjuk dan banyak huruf yang dihemat langsung muncul.', create: createCompressor },
+    { id: 'pemampat', icon: '🗜️', label: 'Pemampat', desc: 'Pilih kata-kata yang berulang. Penunjuk dan jumlah huruf yang dihemat langsung muncul.', create: createCompressor },
     { id: 'pembongkar', icon: '📦', label: 'Pembongkar', desc: 'Ketuk tempat setiap penunjuk mulai menyalin, lalu lihat kata-katanya disalin kembali.', create: createUnpacker },
     { id: 'foto', icon: '🖼️', label: 'Kompresi Foto', desc: 'Geser kualitas foto batik dari 100% sampai 5%, lalu lihat ukuran berkas dan gambarnya berubah.', create: createPhoto },
-    { id: 'tim', icon: '🤝', label: 'Berebut Hemat', desc: 'Tim bergiliran menambah satu penunjuk pada bait lagu yang sama. Banyak huruf yang dihemat menjadi skor.', create: createTeams },
+    { id: 'tim', icon: '🤝', label: 'Berebut Hemat', desc: 'Tim bergiliran menambah satu penunjuk pada bait lagu yang sama. Jumlah huruf yang dihemat menjadi skornya.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act lagu-mampat' });
@@ -88,17 +88,17 @@ export default {
       let solved = false;
       const next = () => { if (!solved) { solved = true; if (ctx.solved()) setTimeout(render, 2400); } };
       const ask = (prompt, opts, columns = 2, subject = null) => choice(wrap, { prompt, subject, ctx, shuffle: true, onRight: next, columns, options: opts.map(([label, correct]) => ({ label: String(label), correct })) });
-      if (r === 0) unpackRound(wrap, ctx, { text: SOAL1, prompt: 'Bongkar pesan teman: ketuk kata tempat setiap penunjuk mulai menyalin.', done: next });
+      if (r === 0) unpackRound(wrap, ctx, { text: SOAL1, prompt: 'Bongkar pesan dari temanmu. Ketuk kata tempat setiap penunjuk mulai menyalin.', done: next });
       else if (r === 1) compressRound(wrap, ctx, { lines: BAIT1, title: 'Kentongan Pagi, bait 1', done: next });
-      else if (r === 2) ask('Bait 1 sebelum dimampatkan 118 huruf, sesudahnya 51. Berapa yang dihemat?', [['67 huruf, sekitar 57%', true], ['51 huruf, sekitar 43%'], ['67 huruf, sekitar 67%'], ['118 huruf, 100%']]);
-      else if (r === 3) unpackRound(wrap, ctx, { text: 'ha [1,5]', prompt: 'Penunjuk [1,5] berarti: mundur 1 kata, lalu salin 5 kata. Penunjuk bisa menyalin kata yang baru saja ia tulis sendiri. Bongkar "ha [1,5]" dengan mengetuk kata tempat mulai menyalin.', done: next });
+      else if (r === 2) ask('Sebelum dimampatkan, bait 1 terdiri dari 118 huruf. Sesudah dimampatkan, bait itu tinggal 51 huruf. Berapa huruf yang dihemat?', [['67 huruf, sekitar 57%', true], ['51 huruf, sekitar 43%'], ['67 huruf, sekitar 67%'], ['118 huruf, 100%']]);
+      else if (r === 3) unpackRound(wrap, ctx, { text: 'ha [1,5]', prompt: 'Penunjuk [1,5] berarti mundur 1 kata, lalu menyalin 5 kata. Penunjuk bisa menyalin kata yang baru saja ditulisnya sendiri. Bongkar "ha [1,5]" dengan mengetuk kata tempat mulai menyalin.', done: next });
       else if (r === 4) ask('"la [1,7]" berisi berapa kata "la"?', [[7], [8, true], [2], [14]], 4);
       else if (r === 5) compressRound(wrap, ctx, { lines: ['dor dor dor dor dor dor dor dor dor dor'], title: 'Sepuluh kali dor', done: next });
       else if (r === 6) compressRound(wrap, ctx, { lines: BAIT2, prefix: BAIT1, title: 'Bait 2 (boleh menunjuk ke bait 1)', done: next });
       else if (r === 7) ask('Di baris "cuci muka cuci tangan …", mengapa "cuci" yang kedua tidak bisa diganti penunjuk?', [['Penunjuk harus menggantikan paling sedikit 2 kata, dan "cuci tangan" belum pernah muncul', true], ['Karena "cuci" terlalu pendek untuk disalin'], ['Karena penunjuk tidak boleh menunjuk mundur'], ['Karena kata yang sama tidak boleh diulang']], 1);
       else if (r === 8) {
         const photo = photoView(30);
-        ask('Foto batik 100% = 3 MB, 30% = 0,5 MB, 5% = 0,1 MB. Versi mana untuk grup kelas, dan mana untuk spanduk?', [['Grup kelas 30%, spanduk 100%', true], ['Grup kelas 100%, spanduk 5%'], ['Keduanya 5%'], ['Grup kelas 5%, spanduk 30%']], 2, photo.node);
+        ask('Foto batik 100% = 3 MB, 30% = 0,5 MB, 5% = 0,1 MB. Versi mana yang cocok untuk grup kelas, dan versi mana yang cocok untuk spanduk?', [['Grup kelas 30%, spanduk 100%', true], ['Grup kelas 100%, spanduk 5%'], ['Keduanya 5%'], ['Grup kelas 5%, spanduk 30%']], 2, photo.node);
       } else sortRound(wrap, ctx, { done: next });
     }
     render();
@@ -162,14 +162,14 @@ function compressRound(wrap, ctx, { lines, prefix = [], title, done, team }) {
     flash = { s, len };
     ctx.sound.good();
     msg.className = 'reveal info';
-    msg.textContent = `[${p2.b},${len}]: mundur ${p2.b} kata, salin ${len} kata${s + len > P + a ? ' (ikut menyalin yang baru disalin)' : ''}.`;
+    msg.textContent = `[${p2.b},${len}]berarti mundur ${p2.b} kata, lalu menyalin ${len} kata${s + len > P + a ? ' (ikut menyalin yang baru disalin)' : ''}.`;
     draw();
     setTimeout(() => { flash = null; draw(); }, 1500);
     if (team) { team(before - cost(tokens()), len); return; }
     if (cost(tokens()) <= target) {
       finished = true;
       msg.className = 'reveal';
-      msg.textContent = `Paling hemat: biaya ${cost(tokens())}. Bongkar ulang menghasilkan lirik yang persis sama.`;
+      msg.textContent = `Ini adalah cara yang paling hemat, dengan biaya ${cost(tokens())}. Jika dibongkar lagi, liriknya persis sama.`;
       done();
     }
   }
@@ -202,13 +202,13 @@ function unpackRound(wrap, ctx, { text, prompt, done }) {
     }
     const p = tokens[t];
     msg.className = 'reveal info';
-    msg.textContent = `Penunjuk [${p.b},${p.l}]: hitung ${p.b} kata mundur, lalu ketuk kata tempat mulai menyalin.`;
+    msg.textContent = `Penunjuk [${p.b},${p.l}]. Hitung ${p.b} kata mundur, lalu ketuk kata tempat penunjuk mulai menyalin.`;
   }
   function pick(i) {
     if (busy || t >= tokens.length) return;
     const p = tokens[t];
     const want = out.length - p.b;
-    if (i !== want) { msg.className = 'reveal bad'; msg.textContent = `Hitung mundur dari kata tepat sebelum penunjuk sebagai 1: kata ke-${out.length} = 1, kata ke-${out.length - 1} = 2, …`; shake(stage); ctx.mistake(); return; }
+    if (i !== want) { msg.className = 'reveal bad'; msg.textContent = `Hitung mundur mulai dari kata tepat sebelum penunjuk. Kata ke-${out.length} dihitung 1, kata ke-${out.length - 1} dihitung 2, dan seterusnya.`; shake(stage); ctx.mistake(); return; }
     busy = true;
     let k = 0;
     const step = () => {
@@ -231,7 +231,7 @@ export const KINDS = [['lagu di aplikasi musik', 'K'], ['nomor rekening dalam pe
 function sortRound(wrap, ctx, { done }) {
   const pick = {};
   const rows = el('div', { class: 'tk-pilih' });
-  const msg = el('p', { class: 'reveal info' }, 'T = tanpa kehilangan (lossless), K = dengan kehilangan (lossy).');
+  const msg = el('p', { class: 'reveal info' }, 'T berarti tanpa kehilangan (lossless), dan K berarti dengan kehilangan (lossy).');
   let finished = false;
   function draw(wrong = []) {
     rows.replaceChildren(...KINDS.map(([name]) => el('div', { class: `tk-baris ${wrong.includes(name) ? 'salah' : ''}`, 'data-name': name }, el('span', null, name),
@@ -241,10 +241,10 @@ function sortRound(wrap, ctx, { done }) {
   wrap.append(el('p', { class: 'prompt' }, 'Pilih cara kompresi yang tepat untuk setiap berkas.'), rows, msg, button('Periksa', () => {
     if (finished) return;
     const wrong = KINDS.filter(([n, v]) => pick[n] !== v).map(([n]) => n);
-    if (wrong.length) { draw(wrong); msg.className = 'reveal bad'; msg.textContent = `${wrong.length} belum tepat. Teks dan angka harus persis; foto, bunyi, dan video boleh kehilangan detail kecil.`; ctx.mistake(); return; }
+    if (wrong.length) { draw(wrong); msg.className = 'reveal bad'; msg.textContent = `Ada ${wrong.length} berkas yang belum tepat. Teks dan angka harus persis sama, sedangkan foto, bunyi, dan video boleh kehilangan detail kecil.`; ctx.mistake(); return; }
     finished = true;
     msg.className = 'reveal';
-    msg.textContent = 'Benar. Satu angka yang berubah bisa mengubah arti, jadi teks, angka, dan program dimampatkan tanpa kehilangan.';
+    msg.textContent = 'Benar. Satu angka yang berubah bisa mengubah artinya, jadi teks, angka, dan program dimampatkan tanpa kehilangan.';
     done();
   }, 'primary'));
 }
@@ -321,7 +321,7 @@ function createUnpacker(root, ctx) {
     if (!order.length) order = rand.shuffle([...UNPACK]);
     const text = order.pop();
     wrap.replaceChildren(el('p', { class: 'small-note' }, `Pesan ke-${++n}`));
-    unpackRound(wrap, ctx, { text, prompt: `Bongkar pesan ini. Untuk setiap penunjuk, hitung mundur lalu ketuk kata tempat mulai menyalin: ${text}`, done() { ctx.sound.win(); wrap.append(button('Pesan berikutnya ➜', go, 'primary')); } });
+    unpackRound(wrap, ctx, { text, prompt: `Bongkar pesan ini. Untuk setiap penunjuk, hitung mundur, lalu ketuk kata tempat penunjuk itu mulai menyalin. Pesannya adalah ${text}`, done() { ctx.sound.win(); wrap.append(button('Pesan berikutnya ➜', go, 'primary')); } });
   }
   go();
 }
@@ -349,7 +349,7 @@ function createTeams(root, ctx) {
   paint();
   wrap.append(board);
   const game = compressRound(wrap, ctx, {
-    lines, title: 'Bergiliran: tambahkan satu penunjuk, lalu giliran tim lain.',
+    lines, title: 'Tambahkan satu penunjuk, lalu giliran berpindah ke tim lain.',
     team(total) {
       score[turn] += total - saved;
       saved = total;

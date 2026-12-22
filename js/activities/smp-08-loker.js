@@ -282,7 +282,7 @@ function createTeams(root, ctx) {
   function hide() {
     const picked = new Set();
     const pool = rand.shuffle([...NAMES, ...MORE]).slice(0, 12);
-    const draw = () => wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${hider + 1}: pilih 5 sampai 8 nama untuk disimpan secara rahasia. Tim ${2 - hider} jangan melihat!`),
+    const draw = () => wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${hider + 1}, pilih 5 sampai 8 nama untuk disimpan secara rahasia. Tim ${2 - hider} jangan melihat!`),
       el('div', { class: 'kode-baris' }, ...pool.map((x) => button(x, () => { picked.has(x) ? picked.delete(x) : picked.size < 8 && picked.add(x); draw(); }, picked.has(x) ? 'primary small' : 'small'))),
       el('p', { class: 'small-note' }, `Skor dihitung dari jumlah bukaan, jadi makin sedikit makin baik. Tim 1: ${score[0]}, Tim 2: ${score[1]}.`),
       button('Kunci loker ➜', () => { if (picked.size < 5) return; seek([...picked]); }, 'primary'));
@@ -301,7 +301,7 @@ function createTeams(root, ctx) {
         wrap.append(el('p', { class: 'reveal' }, `Tim ${seeker + 1} membuka ${opens} loker. Dengan hash, cukup ${search(lockers, target).path.length} bukaan.`), button('Tukar peran ➜', () => { hider = seeker; hide(); }, 'primary'));
       },
     });
-    wrap.querySelector('.prompt').textContent = `Tim ${seeker + 1}: cari tas milik ${target}. Semua loker tertutup, jadi bukalah sesedikit mungkin.`;
+    wrap.querySelector('.prompt').textContent = `Tim ${seeker + 1}, cari tas milik ${target}. Semua loker tertutup, jadi bukalah sesedikit mungkin.`;
   }
   hide();
 }

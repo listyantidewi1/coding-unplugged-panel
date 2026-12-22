@@ -40,14 +40,14 @@ function messages(where) {
 }
 
 function trip(rand, round) {
-  if (round === 0) return { from: RUMAH, to: WARUNG, where: 'warung', prompt: 'Sari mau ke rumah Nenek, tetapi Ibu berpesan supaya mampir ke warung dulu. Tulis program panah dari rumah Sari ke warung. Ketuk panah untuk menyusunnya, satu panah satu kotak, lalu tekan Jalan.' };
+  if (round === 0) return { from: RUMAH, to: WARUNG, where: 'warung', prompt: 'Sari mau ke rumah Nenek, tetapi Ibu berpesan supaya mampir ke warung dulu. Tulis program panah dari rumah Sari ke warung. Ketuk panah untuk menyusunnya. Satu panah berarti satu kotak. Setelah itu, tekan Jalan.' };
   if (round === 1) return { from: WARUNG, to: NENEK, where: 'rumah Nenek', prompt: 'Sekarang tulis program dari warung ke rumah Nenek. Ingat, sungai hanya bisa diseberangi lewat jembatan! Ketuk panah untuk menyusunnya, lalu tekan Jalan.' };
   for (;;) {
     const [from, to] = rand.shuffle(world.free());
     const best = world.shortest(from, to);
     if (best && best.length >= 5 && best.length <= 8) {
       const [icon, label] = rand.pick(FRIENDS);
-      return { from, to, where: label, marks: { [key(from)]: { icon: '🚩', label: 'mulai' }, [key(to)]: { icon, label } }, prompt: `Sari mau ke ${label}. Tulis program panah dari bendera 🚩, satu panah satu kotak, lalu tekan Jalan.` };
+      return { from, to, where: label, marks: { [key(from)]: { icon: '🚩', label: 'mulai' }, [key(to)]: { icon, label } }, prompt: `Sari mau ke ${label}. Tulis program panah mulai dari bendera 🚩. Satu panah berarti satu kotak. Setelah itu, tekan Jalan.` };
     }
   }
 }
@@ -62,8 +62,8 @@ export const sdaRumahNenek = {
   source: null,
   rounds: 5,
   maxPlayers: 4,
-  goal: 'Murid menulis urutan panah agar Sari sampai tanpa menginjak sawah atau sungai, menghitung langkahnya, dan mencari jalan terpendek.',
-  extraModes: [{ id: 'pasangan', icon: '👫', label: 'Berpasangan', desc: 'Satu anak menulis program panah, temannya menjalankannya dengan "Satu Langkah", lalu mereka bertukar tugas.', create: createPair }],
+  goal: 'Murid menulis urutan panah supaya Sari sampai tanpa menginjak sawah atau sungai, menghitung langkahnya, dan mencari jalan terpendek.',
+  extraModes: [{ id: 'pasangan', icon: '👫', label: 'Berpasangan', desc: 'Satu anak menulis program panah, lalu temannya menjalankan program itu dengan "Satu Langkah". Setelah itu, mereka bertukar tugas.', create: createPair }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kampung' });
     root.append(wrap);
@@ -79,7 +79,7 @@ export const sdaRumahNenek = {
         onResult(res, program, retry, msg) {
           if (res.end === 'sampai') {
             msg.textContent += program.length === best
-              ? ` ${program.length} langkah, ini jalan terpendek! ⭐`
+              ? ` ${program.length} langkah. Ini adalah jalan terpendek! ⭐`
               : ` ${program.length} langkah. Jalan terpendek ${best} langkah.`;
             next();
             return;
@@ -108,7 +108,7 @@ function kakakRound(wrap, ctx, next) {
     ctx, columns: 3,
     onRight() {
       animate(board, world.run(KAKAK, RUMAH, WARUNG), () => {
-        msg.textContent = 'Benar, warung! 7 langkah. Programnya benar, tetapi 2 langkah lebih panjang dari jalan terpendek.';
+        msg.textContent = 'Benar, Sari sampai di warung dalam 7 langkah. Program ini benar, tetapi 2 langkah lebih panjang daripada jalan terpendek.';
         next();
       }, { onStep: (i) => strip.light(i) });
     },
@@ -125,7 +125,7 @@ function createPair(root, ctx) {
   root.append(wrap);
   programmer(wrap, world, ctx, {
     from: RUMAH, to: NENEK, messages: messages('rumah Nenek'),
-    prompt: 'Murid pertama menulis program panah dari rumah Sari ke rumah Nenek. Murid kedua menekan "Satu Langkah" untuk menjalankannya satu per satu. Setelah itu, bertukar tugas!',
+    prompt: 'Murid pertama menulis program panah dari rumah Sari ke rumah Nenek. Murid kedua menekan "Satu Langkah" untuk menjalankannya satu per satu. Setelah itu, kalian bertukar tugas!',
     onResult(res, program, retry) {
       if (res.end === 'sampai') ctx.sound.win(); else ctx.sound.bad();
       retry();
@@ -221,7 +221,7 @@ function bugHunt(wrap, ctx, puzzle, { prompt, hint, onFixed, onFail }) {
     board.show(r.end === 'keluar' ? r.path[r.path.length - 2] : p, r.end === 'sampai' || r.end === 'belum' ? '' : 'sad');
     msg.className = 'reveal';
     if (r.end !== 'belum' && r.end !== 'sampai') { msg.textContent = `Langkah ${stepAt}: ${say(r)}`; msg.classList.add('bad'); stepAt = strip.program.length; return; }
-    msg.textContent = stepAt === strip.program.length ? say(r) : `Langkah ${stepAt}: Sari di ${cellName(p)}.`;
+    msg.textContent = stepAt === strip.program.length ? say(r) : `Di langkah ${stepAt}, Sari ada di ${cellName(p)}.`;
   });
   const test = button('🔁 Uji Ulang', () => {
     if (busy) return;
@@ -254,7 +254,7 @@ export const sdaRuteSalah = {
   rounds: 4,
   maxPlayers: 4,
   goal: 'Murid menjalankan program langkah demi langkah, menemukan panah yang salah (yang kadang terletak sebelum masalahnya terlihat), memperbaikinya, dan menguji ulang dari awal.',
-  extraModes: [{ id: 'tukar', icon: '🔀', label: 'Tukar Teka-teki', desc: 'Satu tim menulis program yang benar lalu diam-diam menyelipkan satu kesalahan, tim lain mencari dan memperbaikinya.', create: createSwap }],
+  extraModes: [{ id: 'tukar', icon: '🔀', label: 'Tukar Teka-teki', desc: 'Satu tim menulis program yang benar, lalu diam-diam menyelipkan satu kesalahan. Tim lain mencari kesalahan itu dan memperbaikinya.', create: createSwap }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kampung' });
     root.append(wrap);
@@ -263,11 +263,11 @@ export const sdaRuteSalah = {
       const r = ctx.round;
       const next = () => { if (ctx.solved()) setTimeout(render, 1800); };
       const puzzle = BUGS[r] || makeBug(ctx.rand);
-      const hint = r === 2 ? 'Sari tidak tercebur, tetapi tidak sampai. Apa yang kurang?'
-        : r === 1 ? 'Hati-hati: panah yang salah tidak selalu panah tempat Sari tercebur!'
-          : 'Jalankan satu per satu dan berhenti di langkah pertama yang salah.';
+      const hint = r === 2 ? 'Sari tidak tercebur, tetapi ia juga tidak sampai. Apa yang kurang dari programnya?'
+        : r === 1 ? 'Hati-hati! Panah yang salah tidak selalu panah tempat Sari tercebur.'
+          : 'Jalankan panahnya satu per satu, lalu berhenti di langkah pertama yang salah.';
       bugHunt(wrap, ctx, puzzle, {
-        prompt: `Program ${puzzle.who} ke ${puzzle.where} punya satu kesalahan (bug). Tekan Satu Langkah untuk menjalankannya pelan-pelan. Setelah menemukan panah yang salah, ketuk panah itu dan pilih panah penggantinya.`,
+        prompt: `Program ${puzzle.who} ke ${puzzle.where} memiliki satu kesalahan (bug). Tekan Satu Langkah untuk menjalankannya pelan-pelan. Setelah menemukan panah yang salah, ketuk panah itu dan pilih panah penggantinya.`,
         hint,
         onFixed: next,
         onFail: () => ctx.mistake(),
@@ -286,7 +286,7 @@ function createSwap(root, ctx) {
     wrap.replaceChildren();
     programmer(wrap, world, ctx, {
       from: RUMAH, to: WARUNG, messages: messages('warung'),
-      prompt: 'Tim 1: tulis program panah yang benar dari rumah Sari ke warung, lalu tekan Jalan untuk mengujinya.',
+      prompt: 'Tim 1, tulis program panah yang benar dari rumah Sari ke warung, lalu tekan Jalan untuk mengujinya.',
       onResult(res, program, retry) {
         if (res.end !== 'sampai') { ctx.sound.bad(); retry(); return; }
         ctx.sound.good();
@@ -316,7 +316,7 @@ function createSwap(root, ctx) {
   function hunt(program) {
     wrap.replaceChildren();
     bugHunt(wrap, ctx, { who: 'Tim 1', from: RUMAH, to: WARUNG, where: 'warung', program }, {
-      prompt: 'Tim 2: buka mata! Program ini punya satu panah yang salah. Tekan Satu Langkah untuk menjalankannya pelan-pelan, lalu ketuk panah yang salah dan perbaiki.',
+      prompt: 'Tim 2, buka mata! Program ini memiliki satu panah yang salah. Tekan Satu Langkah untuk menjalankannya pelan-pelan, lalu ketuk panah yang salah dan perbaiki.',
       onFixed(steps, msg) {
         ctx.sound.win();
         msg.textContent += ` Bug ditemukan setelah ${steps} langkah dijalankan.`;

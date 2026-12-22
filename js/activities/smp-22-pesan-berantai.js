@@ -9,13 +9,13 @@ import { choice } from '../core/kit.js';
 // segs: [text, clue?]. Clue segments light up after the answer.
 export const MSGS = [
   { id: 'P1', from: 'Om Bayu', label: 'opini', segs: [['Menurutku', 1], [' sate kambing buatan Bude Sri ', 0], ['paling enak sedunia!', 1]], why: '"Menurutku" dan "paling enak" adalah penilaian pribadi.' },
-  { id: 'P2', from: 'Tante Rina', label: 'fakta', segs: [['Menurut Kementerian Kesehatan', 1], [', mencuci tangan dengan sabun dan air mengalir membantu mencegah diare.', 0]], attach: 'tautan ke situs resmi Kementerian Kesehatan', clueAttach: true, why: 'Menyebut lembaga resmi dan tautan yang bisa dicek.' },
+  { id: 'P2', from: 'Tante Rina', label: 'fakta', segs: [['Menurut Kementerian Kesehatan', 1], [', mencuci tangan dengan sabun dan air mengalir membantu mencegah diare.', 0]], attach: 'tautan ke situs resmi Kementerian Kesehatan', clueAttach: true, why: 'Pesan ini menyebut lembaga resmi dan tautan yang bisa dicek.' },
   { id: 'P3', from: 'Pakde Joko', label: 'hoaks', segs: [['SEGERA SEBARKAN!!!', 1], [' Minum air garam hangat lima gelas sehari ', 0], ['bisa menyembuhkan SEMUA penyakit', 1], [', termasuk diabetes, ', 0], ['tanpa obat dokter.', 1], [' ', 0], ['Dokter tidak mau kamu tahu rahasia ini!', 1], [' ', 0], ['Kirim ke 10 grup supaya keluargamu selamat.', 1]], why: 'Huruf kapital, tanda seru, janji ajaib, tuduhan, menyuruh menyebarkan, tanpa sumber.' },
-  { id: 'P4', from: 'Kak Dinda', label: 'fakta', segs: [['Pengumuman dari sekolahku: pembagian rapor hari Sabtu pukul 08.00 di aula.', 0]], attach: 'foto surat resmi bertanggal, bercap sekolah, dan ditandatangani kepala sekolah', clueAttach: true, why: 'Surat resmi bertanggal, bercap, dan bertanda tangan; bisa dicek ke wali kelas.' },
-  { id: 'P5', from: 'Bude Sri', label: 'hoaks', segs: [['Penting!!', 1], [' Mulai besok, ', 0], ['akun yang tidak meneruskan pesan ini ke 20 orang', 1], [' ', 0], ['akan dihapus otomatis', 1], [' oleh pengelola aplikasi. ', 0], ['Jangan sampai akunmu hilang!!', 1]], why: 'Ancaman, menyuruh meneruskan, tanpa sumber. Aplikasi tidak menghapus akun karena itu.' },
+  { id: 'P4', from: 'Kak Dinda', label: 'fakta', segs: [['Pengumuman dari sekolahku: pembagian rapor hari Sabtu pukul 08.00 di aula.', 0]], attach: 'foto surat resmi bertanggal, bercap sekolah, dan ditandatangani kepala sekolah', clueAttach: true, why: 'Suratnya resmi, bertanggal, bercap, dan bertanda tangan. Isinya bisa dicek ke wali kelas.' },
+  { id: 'P5', from: 'Bude Sri', label: 'hoaks', segs: [['Penting!!', 1], [' Mulai besok, ', 0], ['akun yang tidak meneruskan pesan ini ke 20 orang', 1], [' ', 0], ['akan dihapus otomatis', 1], [' oleh pengelola aplikasi. ', 0], ['Jangan sampai akunmu hilang!!', 1]], why: 'Pesan ini mengancam, menyuruh meneruskan, dan tidak menyebut sumber. Aplikasi tidak menghapus akun karena hal seperti itu.' },
   { id: 'P6', from: 'Mas Arif', label: 'opini', segs: [['Liburan ke gunung ', 0], ['jauh lebih menyenangkan', 1], [' daripada ke pantai.', 0]], why: '"Lebih menyenangkan" adalah selera pribadi.' },
   { id: 'P7', from: 'Om Bayu', label: 'fakta', segs: [['Info dari akun resmi perusahaan air minum daerah', 1], [': aliran air di kecamatan kita mati ', 0], ['hari Minggu pukul 08.00–14.00', 1], [' karena perbaikan pipa.', 0]], attach: 'tautan ke pengumuman di situs resmi perusahaan air minum daerah', clueAttach: true, why: 'Sumber resmi, tautan, waktu jelas, nada tenang.' },
-  { id: 'P8', from: 'Tante Rina', label: 'hoaks', segs: [['Foto banjir besar di alun-alun kota kita kemarin sore! Ngeri sekali!', 0]], attach: 'foto', reply: ['Kak Dinda', 'Tante, foto ini sama persis dengan foto di sebuah berita lima tahun lalu tentang banjir di kota lain.'], why: 'Foto lama dari kota lain dipakai untuk kejadian baru: konteks menyesatkan.' },
+  { id: 'P8', from: 'Tante Rina', label: 'hoaks', segs: [['Foto banjir besar di alun-alun kota kita kemarin sore! Ngeri sekali!', 0]], attach: 'foto', reply: ['Kak Dinda', 'Tante, foto ini sama persis dengan foto di sebuah berita lima tahun lalu tentang banjir di kota lain.'], why: 'Foto lama dari kota lain dipakai untuk kejadian baru, sehingga konteksnya menyesatkan.' },
 ];
 export const LABELS = { fakta: 'Fakta', opini: 'Opini', hoaks: 'Hoaks' };
 export const QUESTIONS = [['Siapa', 'pembuatnya lembaga resmi, media pers, atau ahli?'], ['Kapan', 'ada tanggal dan masih berlaku?'], ['Bukti', 'ada tautan ke sumber asli?'], ['Nada', 'tenang, tidak menakut-nakuti atau menyuruh menyebarkan?'], ['Bandingkan', 'sumber tepercaya lain menyampaikan hal yang sama?']];
@@ -32,20 +32,20 @@ export const firstOver = (k, limit) => spread(k, 40).find((x) => x.total > limit
 export const POOL = [
   ['Grup Kelas 8B', 'BREAKING!!! Besok seluruh sekolah se-Indonesia libur karena gerhana. Sebarkan sebelum dihapus!!', 'hoaks', 'Tanpa sumber resmi, menyuruh menyebarkan sebelum "dihapus"'],
   ['Raka', 'Pelajaran Matematika itu paling seru dibanding pelajaran lain.', 'opini', 'Penilaian pribadi: "paling seru"'],
-  ['Pak RT', 'Info BMKG: gempa magnitudo 4,2 pukul 03.15 WIB di laut selatan, tidak berpotensi tsunami. (tautan ke situs resmi BMKG)', 'fakta', 'Lembaga resmi, waktu jelas, tautan bisa dicek'],
-  ['Nomor tak dikenal', 'Ada pembagian kuota internet gratis 100 GB dari pemerintah! Klik tautan ini dan isi nomor PIN-mu.', 'hoaks', 'Meminta PIN lewat tautan yang tidak resmi'],
-  ['Sinta', 'Menurut saya film animasi lebih bagus daripada film aksi.', 'opini', '"Menurut saya" dan "lebih bagus": selera'],
+  ['Pak RT', 'Info BMKG: gempa magnitudo 4,2 pukul 03.15 WIB di laut selatan, tidak berpotensi tsunami. (tautan ke situs resmi BMKG)', 'fakta', 'Lembaganya resmi, waktunya jelas, dan tautannya bisa dicek'],
+  ['Nomor tidak dikenal', 'Ada pembagian kuota internet gratis 100 GB dari pemerintah! Klik tautan ini dan isi nomor PIN-mu.', 'hoaks', 'Meminta PIN lewat tautan yang tidak resmi'],
+  ['Sinta', 'Menurut saya film animasi lebih bagus daripada film aksi.', 'opini', '"Menurut saya" dan "lebih bagus" menunjukkan selera'],
   ['Bu Kader', 'Jadwal posyandu balita RW 05: Selasa, 4 November, pukul 08.00, di balai warga. (surat edaran ketua RW bertanggal dan bertanda tangan)', 'fakta', 'Surat edaran bertanggal dan bertanda tangan'],
   ['Om Hendra', 'Video ini membuktikan makan es setelah makan gorengan menyebabkan kanker! Dokter merahasiakannya!', 'hoaks', 'Klaim kesehatan berlebihan dan tuduhan "dirahasiakan"'],
   ['Tante Lia', 'Foto antrean panjang di SPBU kota kita pagi ini! (foto) — Balasan Dimas: foto ini dari berita tahun 2019 di negara lain.', 'hoaks', 'Foto lama dari tempat lain dipakai untuk kejadian baru'],
   ['Kak Nisa', 'Perpustakaan daerah buka Senin–Sabtu pukul 08.00–16.00. (tautan ke pengumuman di situs resmi pemerintah kabupaten)', 'fakta', 'Sumber resmi dan tautan yang bisa dibuka'],
   ['Adik Bima', 'Nasi goreng buatan Ibu adalah sarapan terbaik.', 'opini', 'Penilaian pribadi: "terbaik"'],
-  ['"Bank Kita"', 'Rekeningmu diblokir! Kirim kode OTP sekarang supaya bisa dibuka kembali.', 'hoaks', 'Meminta kode OTP; bank tidak pernah meminta OTP'],
+  ['"Bank Kita"', 'Rekeningmu diblokir! Kirim kode OTP sekarang supaya bisa dibuka kembali.', 'hoaks', 'Meminta kode OTP, padahal bank tidak pernah meminta OTP'],
   ['Pak Lurah', 'Dinas Kesehatan kabupaten: imunisasi campak gratis di puskesmas pada 10–15 November. (tautan ke pengumuman resmi)', 'fakta', 'Lembaga resmi, tanggal jelas, tautan pengumuman'],
-  ['Yoga', 'Menurutku, bersepeda ke sekolah lebih menyenangkan daripada naik angkot.', 'opini', '"Menurutku" dan "lebih menyenangkan"'],
+  ['Yoga', 'Menurutku, bersepeda ke sekolah lebih menyenangkan daripada naik angkot.', 'opini', '"Menurutku" dan "lebih menyenangkan" menunjukkan selera'],
   ['Grup Arisan', 'Menurut penelitian luar negeri, orang yang tidur siang pasti 50% lebih pintar!!! Bagikan!!!', 'hoaks', 'Penelitian tanpa nama, tautan, atau tanggal; angka berlebihan'],
   ['Wali kelas', 'Penilaian akhir semester dimulai Senin, 1 Desember. (surat edaran bercap sekolah, juga di papan pengumuman)', 'fakta', 'Surat edaran bercap, bisa dicek di papan pengumuman'],
-  ['Mbak Ayu', 'Lagu daerah lebih enak didengar daripada lagu pop.', 'opini', '"Lebih enak didengar": selera pribadi'],
+  ['Mbak Ayu', 'Lagu daerah lebih enak didengar daripada lagu pop.', 'opini', '"Lebih enak didengar" menunjukkan selera pribadi'],
 ];
 const fmt = (n) => n.toLocaleString('id-ID');
 
@@ -64,17 +64,17 @@ function bubble(m, { reveal = false, onSeg, picked = [], small = false } = {}) {
 export default {
   id: 'smp-22-pesan-berantai',
   title: 'Pesan Berantai di Grup Keluarga',
-  topic: 'Fakta, opini, hoaks, memeriksa sumber, dan penyebaran pesan berantai',
+  topic: 'Fakta, opini, hoaks, pemeriksaan sumber, dan penyebaran pesan berantai',
   jenjang: 'smp',
   age: '13–15 th',
   icon: '📲',
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid membedakan fakta, opini, dan hoaks dengan menunjuk petunjuknya, memeriksa pesan dengan lima pertanyaan, menghitung penyebaran pesan berantai, dan memilih cara menegur yang santun dengan sumber tepercaya.',
+  goal: 'Murid membedakan fakta, opini, dan hoaks dengan menunjukkan petunjuknya, serta memeriksa pesan dengan lima pertanyaan. Murid juga menghitung penyebaran pesan berantai dan memilih cara menegur yang santun dengan sumber tepercaya.',
   extraModes: [
-    { id: 'sebaran', icon: '🌳', label: 'Penghitung Penyebaran', desc: 'Atur diteruskan ke berapa orang dan berapa putaran. Lihat pohon penyebaran dan bandingkan dengan penduduk Indonesia.', create: createSpread },
-    { id: 'giliran', icon: '🔁', label: 'Pilah Bergiliran', desc: 'Tim bergantian memilah 16 pesan tambahan. Label benar beserta petunjuk yang tepat mendapat poin.', create: createTeams },
+    { id: 'sebaran', icon: '🌳', label: 'Penghitung Penyebaran', desc: 'Atur pesan diteruskan ke berapa orang dan selama berapa putaran. Lihat pohon penyebaran dan bandingkan dengan penduduk Indonesia.', create: createSpread },
+    { id: 'giliran', icon: '🔁', label: 'Pilah Bergiliran', desc: 'Tim bergantian memilah 16 pesan tambahan. Label yang benar dengan petunjuk yang tepat mendapat poin.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act pesanberantai' });
@@ -89,11 +89,11 @@ export default {
       if (r === 0) sortRound(wrap, ctx, { done: next });
       else if (r === 1) clueRound(wrap, ctx, { m: MSGS.find((x) => x.id === clueMsg), done: next });
       else if (r === 2) fiveRound(wrap, ctx, { done: next });
-      else if (r === 3) ask('Mengapa berita dari media pers lebih bisa dipercaya daripada pesan berantai tanpa nama pembuat?', [['Ada redaksi dan penanggung jawab, berita diperiksa sebelum terbit, dan pembaca tahu ke mana mengadu', true], ['Karena media pers tidak pernah salah'], ['Karena beritanya lebih panjang'], ['Karena dibagikan lebih banyak orang']]);
-      else if (r === 4) ask('Media pers juga bisa salah. Apa yang dilakukan media pers yang baik bila beritanya keliru?', [['Memuat ralat atau koreksi dan memberi hak jawab kepada pihak yang dirugikan', true], ['Menghapus berita diam-diam tanpa penjelasan'], ['Membiarkan saja karena sudah terbit'], ['Menyalahkan pembaca']]);
+      else if (r === 3) ask('Mengapa berita dari media pers lebih bisa dipercaya daripada pesan berantai tanpa nama pembuat?', [['Karena ada redaksi dan penanggung jawab, beritanya diperiksa sebelum terbit, dan pembaca tahu ke mana harus mengadu', true], ['Karena media pers tidak pernah salah'], ['Karena beritanya lebih panjang'], ['Karena dibagikan lebih banyak orang']]);
+      else if (r === 4) ask('Media pers juga bisa salah. Apa yang dilakukan media pers yang baik jika beritanya keliru?', [['Memuat ralat atau koreksi dan memberi hak jawab kepada pihak yang dirugikan', true], ['Menghapus berita diam-diam tanpa penjelasan'], ['Membiarkan saja karena sudah terbit'], ['Menyalahkan pembaca']]);
       else if (r === 5) spreadRound(wrap, ctx, { done: next });
-      else if (r === 6) ask('Setiap penerima meneruskan ke 5 orang baru, 10 menit per putaran. Kapan total penerima pertama kali lebih dari 1 juta?', [['Putaran 9, yaitu 90 menit (2.441.405 orang)', true], ['Putaran 8, yaitu 80 menit'], ['Putaran 6, yaitu 60 menit'], ['Putaran 20, yaitu 200 menit']]);
-      else if (r === 7) ask('Dalam kenyataan, penyebarannya lebih lambat dari hitungan itu. Mengapa?', [['Sebagian tidak meneruskan, banyak orang menerima pesan yang sama berkali-kali, dan orang tidak meneruskan secepat itu', true], ['Karena internet selalu lambat'], ['Karena pesan berantai tidak bisa diteruskan'], ['Karena hitungannya salah; seharusnya lebih cepat']]);
+      else if (r === 6) ask('Setiap penerima meneruskan pesan ke 5 orang baru, dan satu putaran berlangsung 10 menit. Kapan total penerima pertama kali lebih dari 1 juta?', [['Putaran 9, yaitu 90 menit (2.441.405 orang)', true], ['Putaran 8, yaitu 80 menit'], ['Putaran 6, yaitu 60 menit'], ['Putaran 20, yaitu 200 menit']]);
+      else if (r === 7) ask('Dalam kenyataan, penyebarannya lebih lambat daripada hitungan itu. Mengapa?', [['Karena sebagian orang tidak meneruskannya, banyak orang menerima pesan yang sama berkali-kali, dan orang tidak meneruskan secepat itu', true], ['Karena internet selalu lambat'], ['Karena pesan berantai tidak bisa diteruskan'], ['Karena hitungannya salah dan seharusnya lebih cepat']]);
       else if (r === 8) ask('Balasan mana yang paling tepat untuk Pakde Joko (P3) di grup keluarga?', [['"Pakde, terima kasih sudah peduli. Saya cek di situs Kementerian Kesehatan: air garam tidak menyembuhkan semua penyakit, garam berlebihan malah berbahaya. Obat dokter tetap diminum ya, Pakde. Ini tautannya."', true], ['"HOAKS! Pakde jangan sebar berita bohong, bikin malu keluarga!"'], ['"Wah, terima kasih infonya, Pakde! Saya teruskan ke grup lain."'], ['"Pakde salah. Pokoknya itu tidak benar."']], 1, bubble(MSGS[2], { small: true }));
       else halfRound(wrap, ctx, { done: next, ask });
     }
@@ -106,7 +106,7 @@ function sortRound(wrap, ctx, { done }) {
   const pick = {};
   let finished = false;
   const stage = el('div');
-  const msg = el('p', { class: 'reveal info' }, 'Fakta: bisa diperiksa dan sesuai sumber tepercaya. Opini: pendapat atau perasaan. Hoaks: palsu atau menyesatkan.');
+  const msg = el('p', { class: 'reveal info' }, 'Fakta bisa diperiksa dan sesuai dengan sumber tepercaya. Opini adalah pendapat atau perasaan. Hoaks adalah informasi yang palsu atau menyesatkan.');
   const draw = (bad = []) => stage.replaceChildren(el('div', { class: 'pb-grid' }, MSGS.map((m) => el('div', { class: `pb-baris ${bad.includes(m.id) ? 'salah' : ''} ${finished ? m.label : ''}` },
     bubble(m, { reveal: finished }),
     el('div', { class: 'seg pb-label' }, Object.entries(LABELS).map(([k, l]) => onTap(el('button', { class: `seg-btn ${pick[m.id] === k ? 'on' : ''}`, type: 'button', 'data-m': m.id, 'data-l': k }, l), () => { if (!finished) { pick[m.id] = k; ctx.sound.tap(); draw(); } }))),
@@ -115,8 +115,8 @@ function sortRound(wrap, ctx, { done }) {
   wrap.append(el('p', { class: 'prompt' }, 'Ada delapan pesan di grup "Keluarga Besar Mbah Harjo". Untuk setiap pesan, ketuk Fakta, Opini, atau Hoaks, lalu tekan Periksa.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
     if (finished) return;
     const bad = MSGS.filter((m) => pick[m.id] !== m.label).map((m) => m.id);
-    if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `${bad.length} pesan belum tepat: ${bad.join(', ')}.`; ctx.mistake(); return; }
-    finished = true; draw(); msg.className = 'reveal'; msg.textContent = 'Benar! Petunjuknya kini menyala di setiap pesan.'; done();
+    if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `Ada ${bad.length} pesan yang belum tepat, yaitu ${bad.join(', ')}.`; ctx.mistake(); return; }
+    finished = true; draw(); msg.className = 'reveal'; msg.textContent = 'Benar! Sekarang petunjuknya menyala di setiap pesan.'; done();
   }, 'primary')), msg);
 }
 
@@ -134,7 +134,7 @@ function clueRound(wrap, ctx, { m, done }) {
     if (finished) return;
     const wrong = picked.filter((i) => !clues.includes(i));
     if (wrong.length) { msg.className = 'reveal bad'; msg.textContent = `"${m.segs[wrong[0]][0].trim()}" sendiri bukan tanda bahaya.`; ctx.mistake(); return; }
-    if (picked.length < need) { msg.className = 'reveal bad'; msg.textContent = `Baru ${picked.length}. Cari ${need - picked.length} lagi.`; return; }
+    if (picked.length < need) { msg.className = 'reveal bad'; msg.textContent = `Kamu baru memilih ${picked.length}. Cari ${need - picked.length} lagi.`; return; }
     finished = true;
     stage.replaceChildren(bubble(m, { reveal: true }));
     msg.className = 'reveal'; msg.textContent = `Benar. ${m.why}`; done();
@@ -146,7 +146,7 @@ function fiveRound(wrap, ctx, { done }) {
   const val = { P3: [], P7: [] };
   let finished = false;
   const stage = el('div');
-  const msg = el('p', { class: 'reveal info' }, '✓ meyakinkan, ✗ mencurigakan. Ketuk kotak untuk mengganti.');
+  const msg = el('p', { class: 'reveal info' }, '✓ berarti meyakinkan, dan ✗ berarti mencurigakan. Ketuk kotak untuk menggantinya.');
   const draw = (bad = []) => stage.replaceChildren(el('div', { class: 'pb-samping' },
     el('div', { class: 'pb-dua' }, bubble(MSGS[2], { small: true }), bubble(MSGS[6], { small: true })),
     el('table', { class: 'kls-tabel pb-lima' }, el('thead', null, el('tr', null, el('th', null, 'Pertanyaan'), el('th', null, 'P3'), el('th', null, 'P7'))),
@@ -157,8 +157,8 @@ function fiveRound(wrap, ctx, { done }) {
     if (finished) return;
     const bad = [];
     for (const p of ['P3', 'P7']) FIVE[p].forEach((v, i) => { if (val[p][i] !== v) bad.push(`${p}-${i}`); });
-    if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `${bad.length} kotak belum tepat.`; ctx.mistake(); return; }
-    finished = true; msg.className = 'reveal'; msg.textContent = 'P3 gagal di kelima pertanyaan; P7 lolos semuanya (setelah dicek di situs resmi).'; done();
+    if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `Ada ${bad.length} kotak yang belum tepat.`; ctx.mistake(); return; }
+    finished = true; msg.className = 'reveal'; msg.textContent = 'P3 gagal di kelima pertanyaan, sedangkan P7 lolos semuanya setelah dicek di situs resmi.'; done();
   }, 'primary')), msg);
 }
 
@@ -171,7 +171,7 @@ function spreadRound(wrap, ctx, { done }) {
   let focus = 0;
   let finished = false;
   const stage = el('div');
-  const msg = el('p', { class: 'reveal info' }, 'Penerima baru dikali 5 setiap putaran; total = total sebelumnya + penerima baru.');
+  const msg = el('p', { class: 'reveal info' }, 'Penerima baru dikali 5 pada setiap putaran. Totalnya adalah total sebelumnya + penerima baru.');
   const cell = (kind, r, bad) => {
     const i = cells.findIndex(([k, x]) => k === kind && x === r);
     if (i < 0) return el('td', null, fmt(rows[r - 1][kind]));
@@ -186,11 +186,11 @@ function spreadRound(wrap, ctx, { done }) {
   draw();
   const pad = el('div', { class: 'keys keypad' }, [...'1234567890'].map((d) => onTap(el('button', { class: 'key', type: 'button' }, d), () => { if (finished) return; const s = String(vals[focus] ?? ''); if (s.length < 6) vals[focus] = Number(s + d); draw(); })),
     onTap(el('button', { class: 'key wide', type: 'button', 'aria-label': 'hapus' }, '⌫'), () => { const s = String(vals[focus] ?? '').slice(0, -1); vals[focus] = s ? Number(s) : undefined; draw(); }));
-  wrap.append(el('p', { class: 'prompt' }, 'Pakde Joko mengirim P3 ke 5 orang. Setiap penerima meneruskan ke 5 orang baru.'), stage, el('div', { class: 'kode-baris' }, pad, button('Periksa', () => {
+  wrap.append(el('p', { class: 'prompt' }, 'Pakde Joko mengirim P3 ke 5 orang. Setiap penerima meneruskannya ke 5 orang baru.'), stage, el('div', { class: 'kode-baris' }, pad, button('Periksa', () => {
     if (finished) return;
     const bad = cells.map(([k, r], i) => (vals[i] !== rows[r - 1][k] ? i : -1)).filter((i) => i >= 0);
-    if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `${bad.length} isian belum tepat.`; ctx.mistake(); return; }
-    finished = true; msg.className = 'reveal'; msg.textContent = 'Benar: dalam 60 menit sudah 19.530 orang.'; done();
+    if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `Ada ${bad.length} isian yang belum tepat.`; ctx.mistake(); return; }
+    finished = true; msg.className = 'reveal'; msg.textContent = 'Benar. Dalam 60 menit, pesannya sudah sampai ke 19.530 orang.'; done();
   }, 'primary')), msg);
 }
 
@@ -200,11 +200,11 @@ function halfRound(wrap, ctx, { done, ask }) {
   const mark = {};
   let finished = false;
   const stage = el('div');
-  const msg = el('p', { class: 'reveal info' }, 'Ketuk setiap kalimat untuk berganti: garis bawah (fakta) atau lingkaran (menyesatkan).');
+  const msg = el('p', { class: 'reveal info' }, 'Ketuk setiap kalimat untuk mengganti tandanya. Garis bawah berarti fakta, dan lingkaran berarti menyesatkan.');
   const draw = () => stage.replaceChildren(el('div', { class: 'pb-gelembung' }, el('div', { class: 'pb-dari' }, el('b', null, 'Pesan'), ' · Tante Rina'),
     el('p', null, parts.map(([t], i) => onTap(el('span', { class: `pb-seg ${mark[i] || ''}`, 'data-s': i }, t, ' '), () => { if (finished) return; mark[i] = mark[i] === 'fakta' ? 'sesat' : 'fakta'; ctx.sound.tap(); draw(); })))));
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Tantangan: pesan ini setengah benar. Tandai kalimat yang fakta dan kalimat yang menyesatkan, lalu tekan Periksa.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
+  wrap.append(el('p', { class: 'prompt' }, 'Sekarang ada tantangan! Pesan ini setengah benar. Tandai kalimat yang fakta dan kalimat yang menyesatkan, lalu tekan Periksa.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
     if (finished) return;
     if (parts.some(([, k], i) => mark[i] !== k)) { msg.className = 'reveal bad'; msg.textContent = 'Belum tepat. Bagian mana yang benar-benar disarankan Kementerian Kesehatan?'; ctx.mistake(); return; }
     finished = true;
@@ -250,9 +250,9 @@ function createSpread(root, ctx) {
         el('tr', null, el('th', null, 'Menit'), ...rows.map((x) => el('td', null, x.r * 10))),
         el('tr', null, el('th', null, 'Total'), ...rows.map((x) => el('td', { class: over && x.r >= over.r ? 'lewat' : '' }, fmt(x.total))))))),
       el('div', { class: 'pb-batang' }, el('div', { style: { width: `${frac * 100}%` } }), el('span', null, `${fmt(last.total)} dari ±280 juta penduduk (skala log)`)),
-      el('p', { class: 'reveal info' }, over ? `Diteruskan ke ${k} orang: melewati penduduk Indonesia pada putaran ${over.r} (${over.r * 10} menit).` : `Dengan ${k} orang per putaran, ${R} putaran belum melewati penduduk Indonesia. Putaran ke-${firstOver(k, PENDUDUK).r} akan melewatinya.`));
+      el('p', { class: 'reveal info' }, over ? `Jika diteruskan ke ${k} orang, jumlahnya melewati penduduk Indonesia pada putaran ke-${over.r}, yaitu setelah ${over.r * 10} menit.` : `Dengan ${k} orang, jumlahnya belum melewati penduduk Indonesia setelah ${R} putaran. Putaran ke-${firstOver(k, PENDUDUK).r} akan melewatinya.`));
   }
-  wrap.append(el('p', { class: 'prompt' }, 'Penghitung penyebaran pesan berantai. Geser pengatur untuk mengubah jumlah orang yang menerima terusan dan jumlah putaran, lalu lihat berapa banyak orang yang menerima pesan.'),
+  wrap.append(el('p', { class: 'prompt' }, 'Ini adalah penghitung penyebaran pesan berantai. Geser pengatur untuk mengubah jumlah orang yang menerima terusan dan jumlah putaran, lalu lihat berapa banyak orang yang menerima pesan.'),
     el('div', { class: 'ps-atur' }, slider('Diteruskan ke ', 2, 10, () => k, (v) => { k = v; }), slider('Putaran ', 1, 12, () => R, (v) => { R = v; })), out);
   draw();
 }
@@ -277,7 +277,7 @@ function createTeams(root, ctx) {
     let lab = null;
     let cl = null;
     let locked = false;
-    const msg = el('p', { class: 'reveal info' }, 'Pilih label dan satu petunjuk, lalu Kunci.');
+    const msg = el('p', { class: 'reveal info' }, 'Pilih label dan satu petunjuk, lalu tekan Kunci.');
     const stage = el('div');
     const draw = () => stage.replaceChildren(
       el('div', { class: 'pb-gelembung' }, el('div', { class: 'pb-dari' }, el('b', null, `Pesan ${turn + 1}/16`), ` · ${from}`), el('p', null, text)),
@@ -287,7 +287,7 @@ function createTeams(root, ctx) {
     wrap.replaceChildren(el('div', { class: 'pb-skor' }, pts.map((p, i) => el('span', { class: i === team ? 'giliran' : '' }, `Tim ${i + 1}: ${p}`))),
       el('p', { class: 'prompt' }, `Giliran Tim ${team + 1}`), stage, el('div', { class: 'kode-baris' }, button('Kunci', () => {
         if (locked) return;
-        if (!lab || !cl) { msg.className = 'reveal bad'; msg.textContent = 'Pilih label dan petunjuk dulu.'; return; }
+        if (!lab || !cl) { msg.className = 'reveal bad'; msg.textContent = 'Pilih dulu label dan petunjuknya.'; return; }
         locked = true;
         const ok = lab === label && cl === clue;
         if (ok) { pts[team]++; ctx.sound.good(); } else ctx.sound.bad();

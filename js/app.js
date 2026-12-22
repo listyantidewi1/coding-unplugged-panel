@@ -34,7 +34,7 @@ const katOf = (a) => KATS.find((k) => k.id === KATEGORI[a.id]);
 const katBadge = (a) => {
   const k = katOf(a);
   const badges = [k ? el('span', { class: `kat kat-${k.id}` }, `${k.icon} ${k.label}`) : null,
-    PENGAYAAN.includes(a.id) ? el('span', { class: 'kat kat-pengayaan', title: 'Topik di luar kurikulum nasional, dari CS Unplugged' }, '✨ Pengayaan') : null].filter(Boolean);
+    PENGAYAAN.includes(a.id) ? el('span', { class: 'kat kat-pengayaan', title: 'Topik ini berasal dari CS Unplugged dan tidak ada di kurikulum nasional' }, '✨ Pengayaan') : null].filter(Boolean);
   return badges.length ? el('span', { class: 'kat-baris' }, badges) : null;
 };
 
@@ -253,8 +253,8 @@ function renderAbout() {
     toolbar('Tentang', '#/'),
     el('div', { class: 'page prose' },
       el('h2', null, 'Coding & Computational Thinking Unplugged'),
-      el('p', null, 'Situs ini adalah versi digital lembar kerja dalam buku. Setiap aktivitas dapat dimainkan sendiri, bersama satu kelas, atau oleh 2–4 anak sekaligus pada interactive flat panel dengan layar dibagi.'),
-      el('p', null, 'Situs berjalan sepenuhnya di peramban: tidak ada data anak yang dikirim atau disimpan di server, dan setelah dibuka sekali dapat digunakan tanpa internet.'),
+      el('p', null, 'Situs ini adalah versi digital lembar kerja dalam buku. Setiap aktivitas dapat dimainkan sendiri, bersama satu kelas, atau oleh 2–4 anak sekaligus di Papan Interaktif Digital (PID) dengan layar yang dibagi.'),
+      el('p', null, 'Situs ini berjalan sepenuhnya di peramban, sehingga tidak ada data anak yang dikirim atau disimpan di server. Setelah dibuka sekali, situs ini dapat digunakan tanpa internet.'),
       el('h3', null, 'Atribusi'),
       el('p', null, 'Konsep sebagian aktivitas terinspirasi dari ',
         el('a', { href: 'https://www.csunplugged.org/', target: '_blank', rel: 'noopener' }, 'CS Unplugged'),
@@ -263,7 +263,7 @@ function renderAbout() {
 
 function renderNotFound() {
   app.append(toolbar('Tidak ditemukan', '#/'),
-    el('div', { class: 'page start' }, el('p', { class: 'goal' }, 'Aktivitas ini belum tersedia. Periksa kembali kode QR atau pilih dari daftar.')));
+    el('div', { class: 'page start' }, el('p', { class: 'goal' }, 'Aktivitas ini belum tersedia. Periksa kembali kode QR-nya, atau pilih aktivitas lain dari daftar.')));
 }
 
 // Long-press on a panel opens the context menu; it only gets in the way here.

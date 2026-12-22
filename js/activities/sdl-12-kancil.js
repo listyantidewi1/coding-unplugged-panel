@@ -94,7 +94,7 @@ export function runProgram(map, program, maxSteps = 200) {
 }
 export const cardCount = (p) => p.reduce((n, c) => n + 1 + (c.body ? cardCount(c.body) : 0), 0);
 const MESSAGES = {
-  sampai: 'Kancil sampai! 🎉', belum: 'Program selesai, tetapi Kancil belum sampai.', pohon: 'Kancil menabrak pohon! 🌳',
+  sampai: 'Kancil sampai! 🎉', belum: 'Programnya sudah selesai, tetapi Kancil belum sampai.', pohon: 'Kancil menabrak pohon! 🌳',
   air: 'Kancil tercebur ke air! 🌊', buaya: 'Kancil menginjak buaya yang berjemur! 🐊', keluar: 'Kancil keluar dari peta!',
   'lewati-buaya': 'Kancil sampai, tetapi belum menginjak semua buaya untuk dihitung.', kebanyakan: 'Program terlalu panjang.',
 };
@@ -210,7 +210,7 @@ function editor(wrap, ctx, { map, palette = ['maju', 'kiri', 'kanan'], start = [
   function report(r) {
     const ok = r.end === 'sampai';
     msg.className = ok ? 'reveal' : 'reveal bad';
-    msg.textContent = `${MESSAGES[r.end]}${ok ? ` Dengan ${cardCount(program)} kartu, menghadap ${DIR_NAME[r.d]}.` : ''}`;
+    msg.textContent = `${MESSAGES[r.end]}${ok ? ` Programmu memakai ${cardCount(program)} kartu, dan Kancil menghadap ke ${DIR_NAME[r.d]}.` : ''}`;
     onRun?.(r, program, msg);
   }
   const runBtn = button('▶ Jalankan', () => {
@@ -218,7 +218,7 @@ function editor(wrap, ctx, { map, palette = ['maju', 'kiri', 'kanan'], start = [
     stepState = null;
     if (program.some((c) => c.op === 'jika' && (!c.then || !c.else)) || JSON.stringify(program).includes('"then":null') || JSON.stringify(program).includes('"else":null')) {
       msg.className = 'reveal bad';
-      msg.textContent = 'Lengkapi dulu kartu JIKA (ketuk titik-titiknya).';
+      msg.textContent = 'Lengkapi dulu kartu JIKA dengan mengetuk titik-titiknya.';
       return;
     }
     const r = runProgram(map, program);
@@ -255,7 +255,7 @@ export default {
   source: { name: 'CS Unplugged: Kidbots', url: 'https://www.csunplugged.org/en/topics/kidbots/' },
   rounds: 8,
   maxPlayers: 4,
-  goal: 'Murid menyusun program dengan kartu MAJU, BELOK, dan LOMPAT, meringkasnya dengan ULANGI, memakai JIKA agar program berhasil di peta yang berubah, dan memperbaiki program yang salah.',
+  goal: 'Murid menyusun program dengan kartu MAJU, BELOK, dan LOMPAT, lalu meringkasnya dengan ULANGI. Murid juga memakai JIKA supaya programnya berhasil di peta yang berubah dan memperbaiki program yang salah.',
   extraModes: [
     { id: 'editor', icon: '🧩', label: 'Editor Kartu', desc: 'Pilih Peta A, B, C1, C2, atau C Acak dengan 1 sampai 3 buaya, lalu susun program sendiri. Kartu ULANGI SAMPAI tiba bisa dinyalakan.', create: createEditor },
     { id: 'penguji', icon: '🐊', label: 'Pemrogram dan Penguji', desc: 'Satu tim menyusun program untuk Peta C, lalu tim lain meletakkan buaya di mana saja untuk menguji program itu.', create: createTester },
@@ -272,19 +272,19 @@ export default {
       let solved = false;
       const next = () => { if (!solved) { solved = true; if (ctx.solved()) setTimeout(render, 2800); } };
       const onRun = (res) => { if (res.end === 'sampai') next(); else ctx.mistake(); };
-      if (r === 0) ed = editor(wrap, ctx, { map: MAP_A, prompt: 'Bagian A: Kancil ingin sampai di tepi sungai, di kotak E2. Susun kartu program dengan mengetuk kartu MAJU, BELOK KIRI, dan BELOK KANAN, lalu tekan Jalankan. Usahakan kartunya sesedikit mungkin!', onRun });
+      if (r === 0) ed = editor(wrap, ctx, { map: MAP_A, prompt: 'Di Bagian A, Kancil ingin sampai di tepi sungai, di kotak E2. Susun kartu program dengan mengetuk kartu MAJU, BELOK KIRI, dan BELOK KANAN, lalu tekan Jalankan. Usahakan kartunya sesedikit mungkin!', onRun });
       else if (r === 1) {
         choice(wrap, {
-          prompt: 'Ini program terpendek ke E2: BELOK KIRI, MAJU, MAJU, BELOK KANAN, MAJU, MAJU, BELOK KANAN, MAJU, BELOK KIRI, MAJU, MAJU. Ikuti programnya dengan jarimu di peta. Saat sampai, Kancil menghadap ke mana? Ketuk jawabanmu.',
+          prompt: 'Program terpendek ke E2 adalah BELOK KIRI, MAJU, MAJU, BELOK KANAN, MAJU, MAJU, BELOK KANAN, MAJU, BELOK KIRI, MAJU, MAJU. Ikuti programnya dengan jarimu di peta. Ketika sampai, Kancil menghadap ke mana? Ketuk jawabanmu.',
           ctx, onRight: next, columns: 4, options: ['atas', 'bawah', 'kiri', 'kanan'].map((x) => ({ label: x, correct: x === 'kanan' })),
         });
-      } else if (r === 2) ed = editor(wrap, ctx, { map: MAP_B, palette: ['maju', 'kiri', 'kanan', 'ulangi'], prompt: 'Bagian B: Kancil harus menginjak punggung buaya 1 sampai 6 secara berurutan, lalu sampai di D5. Ada langkah yang berulang, jadi coba pakai kartu ULANGI supaya programnya pendek. Lalu tekan Jalankan.', onRun });
-      else if (r === 3) ed = editor(wrap, ctx, { map: MAP_C1, palette: ['maju', 'lompat'], prompt: 'Bagian C1: kali ini buaya tidak boleh diinjak. Pakai kartu LOMPAT untuk melompati setiap buaya, dan MAJU untuk kotak kosong, sampai Kancil tiba di hutan buah (kotak 10). Lalu tekan Jalankan.', onRun });
+      } else if (r === 2) ed = editor(wrap, ctx, { map: MAP_B, palette: ['maju', 'kiri', 'kanan', 'ulangi'], prompt: 'Di Bagian B, Kancil harus menginjak punggung buaya 1 sampai 6 secara berurutan, lalu sampai di D5. Ada langkah yang berulang, jadi coba pakai kartu ULANGI supaya programnya pendek. Setelah itu, tekan Jalankan.', onRun });
+      else if (r === 3) ed = editor(wrap, ctx, { map: MAP_C1, palette: ['maju', 'lompat'], prompt: 'Di Bagian C1, buaya tidak boleh diinjak. Pakai kartu LOMPAT untuk melompati setiap buaya dan kartu MAJU untuk melewati kotak kosong sampai Kancil tiba di hutan buah (kotak 10). Setelah itu, tekan Jalankan.', onRun });
       else if (r === 4) {
         const start = [{ op: 'ulangi', n: 7, body: [{ op: 'jika', then: null, else: null }] }];
         ed = editor(wrap, ctx, {
           map: MAP_C2, palette: [], start, locked: false,
-          prompt: 'Bagian C3: buaya bisa berada di mana saja, jadi Kancil harus memeriksa dulu. Lengkapi kartu JIKA dengan mengetuk titik-titiknya: jika ada buaya di depan, lakukan apa? Jika tidak, lakukan apa? Lalu tekan Jalankan di Peta C2.',
+          prompt: 'Di Bagian C3, buaya bisa berada di mana saja, jadi Kancil harus memeriksa dulu. Apa yang dilakukan Kancil jika ada buaya di depannya? Apa yang dilakukannya jika tidak ada? Ketuk titik-titik di kartu JIKA untuk melengkapinya, lalu tekan Jalankan di Peta C2.',
           onRun(res, program, msg) {
             if (res.end !== 'sampai') { ctx.mistake(); return; }
             const also = runProgram(MAP_C1, program).end === 'sampai';
@@ -292,11 +292,11 @@ export default {
             next();
           },
         });
-      } else if (r === 5) ed = editor(wrap, ctx, { map: MAP_A, start: RAKA, prompt: 'Bagian D1: program Raka tidak membawa Kancil ke E2. Tekan Langkah demi langkah untuk menjalankannya pelan-pelan. Setelah menemukan kartu yang salah, ketuk kartu itu, lalu ketuk kartu penggantinya.', onRun });
-      else if (r === 6) ed = editor(wrap, ctx, { map: MAP_A, start: SARI, prompt: 'Bagian D2: program Sari membuat Kancil berhenti di D2, belum sampai di E2. Jalankan langkah demi langkah, cari bagian yang kurang atau salah, lalu perbaiki programnya.', onRun });
+      } else if (r === 5) ed = editor(wrap, ctx, { map: MAP_A, start: RAKA, prompt: 'Di Bagian D1, program Raka tidak membawa Kancil ke E2. Tekan Langkah demi langkah untuk menjalankannya pelan-pelan. Setelah menemukan kartu yang salah, ketuk kartu itu, lalu ketuk kartu penggantinya.', onRun });
+      else if (r === 6) ed = editor(wrap, ctx, { map: MAP_A, start: SARI, prompt: 'Di Bagian D2, program Sari membuat Kancil berhenti di D2 dan belum sampai di E2. Jalankan langkah demi langkah, cari bagian yang kurang atau salah, lalu perbaiki programnya.', onRun });
       else {
         const map = randomC(ctx.rand, 2);
-        ed = editor(wrap, ctx, { map, palette: ['maju', 'lompat', 'ulangi', 'jika'], prompt: 'Peta C Acak: letak buaya berubah setiap kali dijalankan. Buat satu program dengan ULANGI dan JIKA yang berhasil di mana pun buayanya berada, lalu tekan Jalankan.', onRun });
+        ed = editor(wrap, ctx, { map, palette: ['maju', 'lompat', 'ulangi', 'jika'], prompt: 'Di Peta C Acak, letak buaya berubah setiap kali dijalankan. Buat satu program dengan ULANGI dan JIKA yang berhasil di mana pun buayanya berada, lalu tekan Jalankan.', onRun });
       }
     }
     render();
@@ -340,7 +340,7 @@ function createTester(root, ctx) {
     wrap.replaceChildren();
     ed = editor(wrap, ctx, {
       map: lineMap(crocs, 'Peta C'), palette: ['maju', 'lompat', 'ulangi', 'jika', 'sampai'], start: saved || [],
-      prompt: 'Tim pemrogram: buat program yang berhasil di mana pun buayanya berada. Setelah yakin, tekan tombol untuk memberi giliran kepada tim penguji.',
+      prompt: 'Tim pemrogram, buat program yang berhasil di mana pun buayanya berada. Setelah yakin, tekan tombol untuk memberi giliran kepada tim penguji.',
     });
     wrap.append(button('Selesai, giliran tim penguji ➜', () => { saved = JSON.parse(JSON.stringify(ed.program)); test(); }, 'primary'));
   }
@@ -353,7 +353,7 @@ function createTester(root, ctx) {
     }));
     const r = runProgram(lineMap(crocs, 'Peta C'), saved);
     wrap.replaceChildren(
-      el('p', { class: 'prompt' }, 'Tim penguji: ketuk kotak untuk meletakkan atau mengangkat buaya. Cari letak buaya yang membuat program gagal, lalu tekan Uji program.'),
+      el('p', { class: 'prompt' }, 'Tim penguji, ketuk kotak untuk meletakkan atau mengangkat buaya. Cari letak buaya yang membuat program gagal, lalu tekan Uji program.'),
       el('div', { class: 'kancil-map jalur', style: { '--cols': 10, '--rows': 1 } }, cells),
       el('div', { class: 'row' }, button('▶ Uji program', () => {
         ed?.destroy();

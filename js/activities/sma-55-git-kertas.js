@@ -104,15 +104,15 @@ const lab = (n, from = 1) => Array.from({ length: n }, (_, i) => String(from + i
 // ---------- Penjaga Riwayat: the hands-on missions ----------
 const PENIMPA = '🧨 Si Penimpa'; const BUG55 = '🐛 Si Bug Penyusup';
 const HEAD55 = {
-  commit: ['Kartu Commit', 'Klub membuat program kuis bersama. Git mencatat setiap perubahan sebagai commit: kartu berisi nama pembuat, pesan, perubahan, dan induk, yaitu commit sebelumnya. Susun isi c2 buatan Dodi, lalu lengkapi kartunya.', PENIMPA, 'Untuk apa mencatat induk? Timpa saja!'],
+  commit: ['Kartu Commit', 'Klub membuat program kuis bersama. Git mencatat setiap perubahan sebagai commit, yaitu kartu berisi nama pembuat, pesan, perubahan, dan induk, yaitu commit sebelumnya. Susun isi c2 buatan Dodi, lalu lengkapi kartunya.', PENIMPA, 'Untuk apa mencatat induk? Timpa saja!'],
   pesan: ['Pesan Commit', 'Pesan commit membantu tim memahami riwayat tanpa membuka kode. Pesan yang baik singkat dan menyebut apa yang berubah. Urutkan pesan commit dari yang paling jelas sampai yang paling buruk.', PENIMPA, '"asdfgh" juga pesan, kan?'],
   label: ['Tempel Label Cabang', 'Cabang adalah label yang menunjuk commit terakhir sebuah jalur kerja, sehingga Dodi dan Rina bisa bekerja tanpa saling mengganggu. Tempel label main, soal-tiga, dan jawaban-rapi pada commit yang tepat, lalu buat c4.', PENIMPA, 'Pindahkan semua label sekaligus!'],
   gabung: ['Gabung Tanpa Bentrok', 'Menggabungkan (merge) mempertemukan dua cabang. Git mencari leluhur bersama, yaitu commit terakhir yang dimiliki kedua cabang, lalu menyatukan perubahannya. Ketuk leluhur bersama, gabungkan soal-tiga ke main, lalu buat c5.', PENIMPA, 'Pilih saja yang lebih panjang.'],
-  konflik: ['Anatomi Konflik', 'Konflik terjadi kalau dua cabang mengubah baris yang sama dengan cara berbeda. Git menandainya dengan <<<<<<<, =======, dan >>>>>>>. Bandingkan kolom leluhur, main, dan cabang, lalu baca arti setiap penanda.', PENIMPA, 'Konflik? Hapus saja salah satu!'],
+  konflik: ['Anatomi Konflik', 'Konflik terjadi jika dua cabang mengubah baris yang sama dengan cara berbeda. Git menandainya dengan <<<<<<<, =======, dan >>>>>>>. Bandingkan kolom leluhur, main, dan cabang, lalu baca arti setiap penanda.', PENIMPA, 'Konflik? Hapus saja salah satu!'],
   selesai: ['Kalahkan Si Penimpa', 'Menyelesaikan konflik bukan memilih salah satu versi, tetapi menyusun hasil yang menjaga maksud kedua orang. Susun bagian akhir c6 yang memuat perubahan Dodi dan Rina sekaligus.', PENIMPA, 'Pakai versi jawaban-rapi saja, cepat!'],
-  buru: ['Buru Si Bug Penyusup', 'Pak Guru menemukan bug: jawaban yang benar dinilai salah. Uji setiap commit dengan jawaban 56, Jupiter, dan H2O. Commit pertama yang gagal adalah tempat bug masuk.', BUG55, 'Aku masuk lewat satu commit kecil.'],
+  buru: ['Buru Si Bug Penyusup', 'Pak Guru menemukan bug, yaitu jawaban yang benar dinilai salah. Uji setiap commit dengan jawaban 56, Jupiter, dan H2O. Commit pertama yang gagal adalah tempat bug masuk.', BUG55, 'Aku masuk lewat satu commit kecil.'],
   revert: ['Revert atau Perbaiki Maju', 'Revert membuat commit baru yang membatalkan perubahan sebuah commit lama tanpa menghapus riwayat. Perbaikan maju menulis commit baru yang memperbaiki bug. Batalkan c3 dengan revert, lalu bandingkan dengan perbaikan maju.', BUG55, 'Hapus saja riwayatnya!'],
-  tim: ['Tim dan Cabang', 'Tiga anggota tim menyelesaikan fitur di cabang masing-masing. Gabungkan ketiga cabang ke main satu per satu. Bila muncul konflik, susun hasil yang menjaga semua fitur.', PENIMPA, 'Cabang terakhir menimpa semuanya!'],
+  tim: ['Tim dan Cabang', 'Tiga anggota tim menyelesaikan fitur di cabang masing-masing. Gabungkan ketiga cabang ke main satu per satu. Jika muncul konflik, susun hasil yang menjaga semua fitur.', PENIMPA, 'Cabang terakhir menimpa semuanya!'],
   bos: ['Pencarian Kilat', 'Ada 16 commit, c1 sehat dan c16 rusak. Seperti pencarian biner, uji commit di tengah untuk membuang separuh kemungkinan (git bisect). Temukan commit pertama yang rusak dengan paling banyak 4 uji.', BUG55, '16 commit? Kau harus menguji semuanya!'],
 };
 const msg55 = (t) => el('p', { class: 'reveal info' }, t);
@@ -129,11 +129,11 @@ function commitRound(area, ctx, { oops, done }) {
   const msg = msg55('Dodi membuat c2 di cabang soal-tiga. Baris 1–8 sama dengan c1. Susun baris 9–12.');
   const kiri = kol55(kartuMeta('c1', potong(C1, 6, 9))); const kanan = kol55();
   fill(kanan, tileSlots(ctx, { oops, msg, build: ['# c2 · baris 1–8 sama dengan c1', ['a', 0], ['b', 0], ['c', 1], ['d', 0]],
-    tiles: [['a', SOAL3[0]], ['b', SOAL3[1]], ['c', ind(SOAL3[2]).trim()], ['d', C2[11]], ['x', C1[8], 'Kini ada tiga soal, jadi skornya dari 30.']],
-    order: 'Soal ketiga dulu: tanya, periksa, tambah skor. Tulisan skor paling akhir.', onFull: () => {
-      say(msg, 'info', 'Isi c2 tersusun. Sekarang lengkapi kartu commitnya.');
+    tiles: [['a', SOAL3[0]], ['b', SOAL3[1]], ['c', ind(SOAL3[2]).trim()], ['d', C2[11]], ['x', C1[8], 'Sekarang ada tiga soal, jadi skornya dari 30.']],
+    order: 'Tulis soal ketiga dulu, yaitu tanya, periksa, dan tambah skor. Tulisan skor ada di paling akhir.', onFull: () => {
+      say(msg, 'info', 'Isi c2 sudah tersusun. Sekarang lengkapi kartu commit-nya.');
       kanan.append(fillBoard(ctx, { oops, msg, view: rowsView([['📇 c2 · induk ', '_'], ['penulis ', '_', ' · ', '_', ' baris']]), chips: ['c1', 'c3', 'Dodi', 'Sari', '12', '9'], want: ['c1', 'Dodi', '12'],
-        hints: ['c2 dibuat dari c1. Induk menunjuk ke commit sebelumnya.', 'Dodi yang menambah soal ketiga.', '8 baris dari c1 ditambah 4 baris baru.'],
+        hints: ['c2 dibuat dari c1. Induk menunjuk ke commit sebelumnya.', 'Dodi yang menambahkan soal ketiga.', 'Ada 8 baris dari c1 ditambah 4 baris baru.'],
         done: () => { say(msg, '', 'Commit menyimpan seluruh isi berkas, penulis, pesan, dan induk. Dengan induk, riwayat bisa ditelusuri ke belakang dan perubahan bisa dihitung.'); done(); } }));
     } }));
   area.append(dua55(kiri, kanan), msg);
@@ -145,13 +145,13 @@ function pesanRound(area, ctx, { oops, done }) {
   const msg = msg55('Tiga bulan lagi, pesan mana yang menolong orang membaca riwayat? Urutkan dari paling jelas.');
   const log = codeView(['$ git log --oneline', 'c2 ???', 'c1 Kuis dua soal']);
   area.append(dua55(kol55(kartuMeta('c2'), log), kol55(fillBoard(ctx, { oops, msg, view: rowsView([['1 paling jelas: ', '_'], ['2: ', '_'], ['3: ', '_'], ['4 paling buruk: ', '_']]), chips: P, want: P,
-    hints: ['Pesan terbaik menyebut apa yang berubah.', '"perbaikan" masih memberi arah: ada yang diperbaiki.', '"update" hampir tidak memberi tahu apa pun.', '"asdfgh" tidak bermakna sama sekali.'],
-    done: () => { say(msg, '', 'Pesan yang baik singkat, menyebut apa yang berubah, dan bila perlu mengapa. Si Penimpa senang dengan riwayat yang tidak bisa dibaca.'); done(); } }))), msg);
+    hints: ['Pesan terbaik menyebut apa yang berubah.', '"perbaikan" masih memberi arah, yaitu ada yang diperbaiki.', '"update" hampir tidak memberi tahu apa pun.', '"asdfgh" tidak bermakna sama sekali.'],
+    done: () => { say(msg, '', 'Pesan yang baik singkat, menyebut apa yang berubah, dan jika perlu mengapa. Si Penimpa senang dengan riwayat yang tidak bisa dibaca.'); done(); } }))), msg);
 }
 
 // Misi 2: place the branch labels by tapping a label, then a commit; then make c4.
 function labelRound(area, ctx, { oops, done }) {
-  const msg = msg55('Dodi membuat c2 di soal-tiga, Rina membuat c3 di jawaban-rapi. main belum berubah. Ketuk label, lalu ketuk commitnya.');
+  const msg = msg55('Dodi membuat c2 di soal-tiga, dan Rina membuat c3 di jawaban-rapi. Label main belum berubah. Ketuk label, lalu ketuk commit-nya.');
   const want = { main: 'c1', 'soal-tiga': 'c2', 'jawaban-rapi': 'c3' }; const pasang = {}; let pilih = null; let tahap = 1;
   const graf = el('div', { class: 'pr55-graf' }); const baki = el('div', { class: 'pr55-baki' });
   const draw = () => {
@@ -159,15 +159,15 @@ function labelRound(area, ctx, { oops, done }) {
     fill(baki, Object.keys(want).filter((l) => !(l in pasang)).map((l) => onTap(el('button', { class: `pr55-label ${l === 'main' ? 'utama' : ''} ${pilih === l ? 'on' : ''}`, type: 'button', 'data-l': l }, `🏷️ ${l}`), () => { pilih = l; ctx.sound.tap(); draw(); })));
   };
   function tempel(c) {
-    if (!pilih) { say(msg, 'info', 'Ketuk label dulu, lalu commitnya.'); return; }
-    if (want[pilih] !== c) { oops(); say(msg, 'bad', pilih === 'main' ? 'main tidak ikut berpindah saat orang lain membuat commit di cabangnya.' : `Label cabang menempel pada commit terbaru di cabang itu.`); return; }
+    if (!pilih) { say(msg, 'info', 'Ketuk label dulu, lalu ketuk commit-nya.'); return; }
+    if (want[pilih] !== c) { oops(); say(msg, 'bad', pilih === 'main' ? 'main tidak ikut berpindah ketika orang lain membuat commit di cabangnya.' : `Label cabang menempel pada commit terbaru di cabang itu.`); return; }
     pasang[pilih] = c; pilih = null; ctx.sound.tap();
     if (Object.keys(pasang).length < 3) { draw(); say(msg, 'info', 'Tepat. Tempel label berikutnya.'); return; }
     tahap = 2; draw(); say(msg, 'info', 'Rina membuat c4 di cabang jawaban-rapi. Ketuk label yang ikut berpindah ke c4.');
   }
   function geser(l) {
     if (tahap !== 2) return;
-    if (l !== 'jawaban-rapi') { oops(); say(msg, 'bad', `Label ${l} tidak berpindah: commit baru hanya menggeser label cabang tempat commit itu dibuat.`); return; }
+    if (l !== 'jawaban-rapi') { oops(); say(msg, 'bad', `Label ${l} tidak berpindah, karena commit baru hanya menggeser label cabang tempat commit itu dibuat.`); return; }
     tahap = 3; pasang['jawaban-rapi'] = 'c4'; ctx.sound.tap(); draw();
     say(msg, '', 'Hanya jawaban-rapi yang berpindah ke c4. main tetap di c1, jadi kelas lain aman memakai main selama fitur baru belum diuji.'); done();
   }
@@ -183,48 +183,48 @@ function gabungRound(area, ctx, { oops, done }) {
   drawGraf(4, LABEL0, (c) => {
     if (kanan.childElementCount) return;
     if (c !== 'c1') { oops(); say(msg, 'bad', 'Leluhur bersama adalah commit terakhir yang dimiliki kedua cabang. Telusuri panah induk dari c1 (main) dan c2 (soal-tiga).'); return; }
-    ctx.sound.tap(); say(msg, 'info', 'c1. Bandingkan bagian akhir: leluhur, main, dan soal-tiga.');
+    ctx.sound.tap(); say(msg, 'info', 'Tepat, c1. Sekarang bandingkan bagian akhir dari leluhur, main, dan soal-tiga.');
     fill(kanan, el('div', { class: 'pr55-tiga' }, kol55(el('small', null, 'leluhur c1'), potong(C1, 9, 9)), kol55(el('small', null, 'main (c1)'), potong(C1, 9, 9)), kol55(el('small', null, 'soal-tiga (c2)'), potong(C2, 9, 12, { hl: [0, 1, 2, 3] }))),
-      fillBoard(ctx, { oops, msg, view: rowsView([['bagian akhir → ambil dari ', '_']]), chips: ['soal-tiga', 'main', 'konflik!'], want: ['soal-tiga'], hints: ['main sama dengan leluhur. Hanya soal-tiga yang berubah, jadi perubahannya diambil.'], done: induk }));
+      fillBoard(ctx, { oops, msg, view: rowsView([['bagian akhir → ambil dari ', '_']]), chips: ['soal-tiga', 'main', 'konflik!'], want: ['soal-tiga'], hints: ['Isi main sama dengan leluhur. Hanya soal-tiga yang berubah, jadi perubahannya diambil.'], done: induk }));
   });
   function induk() {
     say(msg, 'info', 'Isi c5 sama dengan c2. Sekarang lengkapi kartu c5.');
-    kanan.append(fillBoard(ctx, { oops, msg, view: rowsView([['📇 c5 · induk ', '_', ' dan ', '_']]), chips: ['c1', 'c2', 'c3', 'c4'], want: ['c1', 'c2'], hints: ['Induk pertama: commit tempat main berada.', 'Induk kedua: ujung cabang yang digabungkan.'],
-      done: () => { drawGraf(5, { ...LABEL0, main: 'c5' }); say(msg, '', 'c5 punya dua induk, c1 dan c2, dan label main pindah ke c5. Tidak ada bentrok karena hanya satu pihak yang berubah.'); done(); } }));
+    kanan.append(fillBoard(ctx, { oops, msg, view: rowsView([['📇 c5 · induk ', '_', ' dan ', '_']]), chips: ['c1', 'c2', 'c3', 'c4'], want: ['c1', 'c2'], hints: ['Induk pertama: commit tempat main berada.', 'Induk keduanya adalah ujung cabang yang digabungkan.'],
+      done: () => { drawGraf(5, { ...LABEL0, main: 'c5' }); say(msg, '', 'c5 memiliki dua induk, c1 dan c2, dan label main pindah ke c5. Tidak ada bentrok karena hanya satu pihak yang berubah.'); done(); } }));
   }
   area.append(dua55(graf, kanan), msg);
 }
 
 // Misi 4a: three columns for jawaban-rapi into main, then read the conflict markers.
 function konflikRound(area, ctx, { oops, done }) {
-  const msg = msg55('Sari menggabungkan jawaban-rapi ke main (c5). Leluhur bersama c1. Bandingkan baris 6 dan bagian akhir.');
+  const msg = msg55('Sari menggabungkan jawaban-rapi ke main (c5). Leluhur bersamanya c1. Bandingkan baris 6 dan bagian akhir.');
   const C5 = COMMIT.c5.isi; const kiri = kol55(); const kanan = kol55();
   fill(kiri, el('div', { class: 'pr55-tiga' }, kol55(el('small', null, 'leluhur c1'), potong(C1, 6, 9)), kol55(el('small', null, 'main (c5)'), potong(C5, 6, 12, { hl: [3, 4, 5, 6] })), kol55(el('small', null, 'jawaban-rapi (c4)'), potong(C4, 6, 9, { hl: [0, 3] }))));
   fill(kanan, fillBoard(ctx, { oops, msg, view: rowsView([['baris 6 → ', '_'], ['bagian akhir → ', '_']]), chips: ['ambil jawaban-rapi', 'ambil main', 'konflik!'], want: ['ambil jawaban-rapi', 'konflik!'],
-    hints: ['Di baris 6 hanya Rina yang berubah dari leluhur, jadi otomatis.', 'Bagian akhir diubah oleh kedua pihak dengan cara berbeda.'], done: tanda }));
+    hints: ['Di baris 6 hanya Rina yang berubah dari leluhur, jadi digabungkan otomatis.', 'Bagian akhir diubah oleh kedua pihak dengan cara berbeda.'], done: tanda }));
   function tanda() {
     say(msg, 'info', 'Git menulis kedua versi di antara penanda konflik. Dari mana asal setiap bagian?');
     fill(kiri, codeView(M6.hasil.slice(8).map(ind), { labels: lab(8, 9), warn: [0, 5, 7] }));
     fill(kanan, fillBoard(ctx, { oops, msg, view: rowsView([['baris 10–13 → ', '_'], ['baris 15 → ', '_']]), chips: ['main (Dodi)', 'jawaban-rapi (Rina)', 'leluhur c1'], want: ['main (Dodi)', 'jawaban-rapi (Rina)'],
-      hints: ['HEAD adalah cabang tempat kita berada: main.', 'Setelah ======= datang cabang yang digabungkan.'], done: () => { say(msg, '', 'Konflik bukan kesalahan Git: dua orang mengubah bagian yang sama, dan manusia yang harus memutuskan maksudnya.'); done(); } }));
+      hints: ['HEAD adalah cabang tempat kita berada, yaitu main.', 'Setelah ======= ada isi dari cabang yang digabungkan.'], done: () => { say(msg, '', 'Konflik bukan kesalahan Git. Dua orang mengubah bagian yang sama, dan manusia yang harus memutuskan maksudnya.'); done(); } }));
   }
   area.append(dua55(kiri, kanan), msg);
 }
 
 // Misi 4b: resolve the conflict by both people's intent, and see what Si Penimpa's shortcut loses.
 function selesaiRound(area, ctx, { oops, done }) {
-  const msg = msg55('Susun bagian akhir c6: soal ketiga dari Dodi tetap ada, tulisan "Skor akhir" dari Rina dipakai.');
+  const msg = msg55('Susun bagian akhir c6. Soal ketiga dari Dodi tetap ada, dan tulisan "Skor akhir" dari Rina dipakai.');
   const kiri = kol55(codeView(M6.hasil.slice(8).map(ind), { labels: lab(8, 9), warn: [0, 5, 7] })); const kanan = kol55();
   const BENAR = 'print("Skor akhir:", skor, "dari 30")';
   fill(kanan, tileSlots(ctx, { oops, msg, build: ['# baris 1–8 tergabung otomatis', ['a', 0], ['b', 0], ['c', 1], ['d', 0]],
-    tiles: [['a', SOAL3[0]], ['b', SOAL3[1]], ['c', SOAL3[2].trim()], ['d', BENAR], ['x', C2[11], 'Rina mengganti tulisan menjadi "Skor akhir".'], ['y', C4[8], 'Kini ada tiga soal, jadi skornya dari 30.'], ['z', '<<<<<<< HEAD', 'Semua penanda konflik harus dihapus.']],
-    order: 'Soal ketiga dulu, tulisan skor paling akhir.', onFull: () => {
-      say(msg, 'info', 'Bandingkan dengan usul Rudi: pakai versi jawaban-rapi saja.');
+    tiles: [['a', SOAL3[0]], ['b', SOAL3[1]], ['c', SOAL3[2].trim()], ['d', BENAR], ['x', C2[11], 'Rina mengganti tulisan menjadi "Skor akhir".'], ['y', C4[8], 'Sekarang ada tiga soal, jadi skornya dari 30.'], ['z', '<<<<<<< HEAD', 'Semua penanda konflik harus dihapus.']],
+    order: 'Tulis soal ketiga dulu, dan tulisan skor paling akhir.', onFull: () => {
+      say(msg, 'info', 'Bandingkan dengan usul Rudi, yaitu memakai versi jawaban-rapi saja.');
       const rudi = [...M6.hasil.slice(0, 8), C4[8]]; const sari = [...M6.hasil.slice(0, 8), ...SOAL3, BENAR];
       const a = layar(); const b = layar();
       fill(kiri, kol55(el('small', null, '🧨 versi Rudi'), a), kol55(el('small', null, '✅ penyelesaianmu'), b));
       play(a, ['Hasil 7 x 8? 56', 'Planet terbesar? Jupiter', jalankan(rudi)], { gap: 380 });
-      play(b, ['Hasil 7 x 8? 56', 'Planet terbesar? Jupiter', 'Rumus kimia air? H2O', jalankan(sari)], { gap: 380, end: () => { say(msg, '', 'Versi Rudi diam-diam menghapus soal ketiga Dodi: itulah ulah Si Penimpa. Penyelesaianmu tidak sama dengan versi mana pun, karena memadukan maksud keduanya. Tetapi skornya 20, bukan 30…'); done(); } });
+      play(b, ['Hasil 7 x 8? 56', 'Planet terbesar? Jupiter', 'Rumus kimia air? H2O', jalankan(sari)], { gap: 380, end: () => { say(msg, '', 'Versi Rudi diam-diam menghapus soal ketiga Dodi. Itulah ulah Si Penimpa. Penyelesaianmu tidak sama dengan versi mana pun, karena memadukan maksud keduanya. Namun, skornya 20, bukan 30…'); done(); } });
     } }));
   area.append(dua55(kiri, kanan), msg);
 }
@@ -232,7 +232,7 @@ function selesaiRound(area, ctx, { oops, done }) {
 // Misi 5: test commits on the graph, then accuse the commit that let the bug in.
 const lolos55 = (id) => Number((keluaran(id).match(/: (\d+)/) || [])[1]) === 10 * COMMIT[id].isi.filter((l) => l.startsWith('if jawab')).length;
 function buruRound(area, ctx, { oops, done }) {
-  const msg = msg55('Pak Guru menjawab 56, Jupiter, H2O di c6 dan mendapat 20. Ketuk commit di graf untuk mengujinya.');
+  const msg = msg55('Pak Guru menjawab 56, Jupiter, dan H2O di c6 dan mendapat 20. Ketuk commit di graf untuk mengujinya.');
   const uji = new Set(); const graf = el('div', { class: 'pr55-graf' }); const hasil = el('div', { class: 'pr55-hasil-uji' }); const tuduh = el('div', { class: 'pr55-baki' }); const kanan = kol55(hasil, tuduh); let tertangkap = false;
   const LBL = { main: 'c6', 'soal-tiga': 'c2', 'jawaban-rapi': 'c4' };
   const draw = () => {
@@ -245,10 +245,10 @@ function buruRound(area, ctx, { oops, done }) {
     if (!uji.has(c) || COMMIT[c].induk.some((p) => !uji.has(p))) { say(msg, 'info', `Uji dulu ${c} dan induknya, supaya buktinya lengkap.`); return; }
     if (c !== 'c3') { oops(); say(msg, 'bad', lolos55(c) ? `${c} lolos uji, jadi bug belum ada di sana.` : `${c} memang gagal, tetapi induknya juga gagal. Bug masuk lebih awal.`); return; }
     tertangkap = true; ctx.sound.good(); draw();
-    say(msg, 'info', 'c3 gagal, padahal induknya c1 lolos. Apa yang dilakukan c3?');
+    say(msg, 'info', 'Tepat. c3 gagal, padahal induknya c1 lolos. Apa yang dilakukan c3?');
     fill(kanan, codeView([C3[5].replace('").strip', '")\n  .strip'), C3[6]].join('\n').split('\n'), { labels: ['6', '', '7'], warn: [0, 1, 2] }),
       fillBoard(ctx, { oops, msg, view: rowsView([['baris 6 mengubah jawaban menjadi ', '_'], ['baris 7 membandingkan dengan ', '_']]), chips: ['huruf kecil', 'huruf besar', '"Jupiter"', '"jupiter"'], want: ['huruf kecil', '"Jupiter"'],
-        hints: ['.lower() membuat semua huruf kecil.', 'Lihat teks di baris 7.'], done: () => { say(msg, '', 'Si Bug Penyusup masuk lewat c3: "jupiter" tidak pernah sama dengan "Jupiter". Bug ini seharusnya ketahuan saat Rina menguji cabangnya, sebelum digabungkan.'); done(); } }));
+        hints: ['.lower() membuat semua huruf kecil.', 'Lihat teks di baris 7.'], done: () => { say(msg, '', 'Si Bug Penyusup masuk lewat c3, karena "jupiter" tidak pernah sama dengan "Jupiter". Bug ini seharusnya ketahuan ketika Rina menguji cabangnya, sebelum digabungkan.'); done(); } }));
   }
   draw();
   area.append(dua55(graf, kanan), msg);
@@ -256,15 +256,15 @@ function buruRound(area, ctx, { oops, done }) {
 
 // Misi 5b: revert c3, then the forward fix with answer cards.
 function revertRound(area, ctx, { oops, done }) {
-  const msg = msg55('Revert membuat commit baru yang membalik perubahan c3. Bagaimana baris 6 di c7?');
+  const msg = msg55('Revert membuat commit baru yang membalik perubahan c3. Seperti apa baris 6 di c7?');
   const kiri = kol55(el('small', null, 'perubahan c3 (baris 6)'), codeView([C1[5], C3[5]], { labels: ['−', '+'], cls: 'pr55-diff' })); const kanan = kol55();
-  fill(kanan, fillBoard(ctx, { oops, msg, view: rowsView([['c7 = revert c3 → baris 6:'], ['_']]), chips: [C1[5], C3[5]], want: [C1[5]], hints: ['Revert membalik: baris yang ditambah c3 dibuang, baris lama dikembalikan.'],
+  fill(kanan, fillBoard(ctx, { oops, msg, view: rowsView([['c7 = revert c3 → baris 6:'], ['_']]), chips: [C1[5], C3[5]], want: [C1[5]], hints: ['Revert membalik perubahan. Baris yang ditambah c3 dibuang, dan baris lama dikembalikan.'],
     done: () => { const scr = layar(); kanan.append(scr); play(scr, ['>>> kuis c7: 56, Jupiter, H2O', keluaran('c7')], { end: maju }); } }));
   function maju() {
-    say(msg, 'info', 'c7 lolos, tetapi fitur Rina ikut hilang. Coba perbaikan maju di c6: ganti baris 7.');
+    say(msg, 'info', 'c7 lolos, tetapi fitur Rina ikut hilang. Coba perbaikan maju di c6 dengan mengganti baris 7.');
     fill(kiri, el('small', null, 'riwayat: c3 tetap ada, c7 mencatat pembatalannya'), potong(C6, 6, 6));
     fill(kanan, tileSlots(ctx, { oops, msg, build: ['jawab = input("Planet terbesar? ")', '  .strip().lower()', ['f', 0], '  skor = skor + 10'],
-      tiles: [['f', 'if jawab == "jupiter":'], ['x', 'if jawab == "Jupiter":', 'Itu baris yang lama: jawaban sudah huruf kecil.'], ['y', 'if jawab == "JUPITER":', 'Setelah .lower() tidak ada huruf besar lagi.']], onFull: kartuJawab }));
+      tiles: [['f', 'if jawab == "jupiter":'], ['x', 'if jawab == "Jupiter":', 'Itu baris yang lama, padahal jawabannya sudah huruf kecil.'], ['y', 'if jawab == "JUPITER":', 'Setelah .lower() tidak ada huruf besar lagi.']], onFull: kartuJawab }));
   }
   function kartuJawab() {
     const F = C6.map((x, i) => (i === 6 ? 'if jawab == "jupiter":' : x)); const coba = new Set(); const JW = ['Jupiter', 'JUPITER', ' jupiter '];
@@ -274,9 +274,9 @@ function revertRound(area, ctx, { oops, done }) {
     kanan.append(el('div', { class: 'pr55-baki' }, JW.map((j) => onTap(el('button', { class: 'pr55-jawab', type: 'button', 'data-v': j }, `"${j}"`), () => {
       if (coba.has(j)) return; coba.add(j); ctx.sound.tap(); draw();
       if (coba.size < JW.length) return;
-      say(msg, 'info', 'Semua diterima, dan fitur Rina tetap ada. Bolehkah jawaban kimia juga diberi .lower()?');
-      kanan.append(fillBoard(ctx, { oops, msg, view: rowsView([['H2O juga diberi .lower()? ', '_']]), chips: ['tidak', 'ya'], want: ['tidak'], hints: ['Rumus kimia peka huruf besar: Co (kobalt) berbeda dengan CO (karbon monoksida).'],
-        done: () => { say(msg, '', 'Tepat. Revert membatalkan tanpa menghapus riwayat, perbaikan maju menjaga fiturnya. Rumus kimia peka huruf besar, jadi tidak diberi .lower().'); done(); } }));
+      say(msg, 'info', 'Semuanya diterima, dan fitur Rina tetap ada. Bolehkah jawaban kimia juga diberi .lower()?');
+      kanan.append(fillBoard(ctx, { oops, msg, view: rowsView([['H2O juga diberi .lower()? ', '_']]), chips: ['tidak', 'ya'], want: ['tidak'], hints: ['Rumus kimia peka huruf besar, karena Co (kobalt) berbeda dengan CO (karbon monoksida).'],
+        done: () => { say(msg, '', 'Tepat. Revert membatalkan tanpa menghapus riwayat, sedangkan perbaikan maju menjaga fiturnya. Rumus kimia peka huruf besar, jadi tidak diberi .lower().'); done(); } }));
     }))), out);
   }
   area.append(dua55(kiri, kanan), msg);
@@ -293,15 +293,15 @@ function timRound(area, ctx, { oops, done }) {
     if (set.has(k) || kanan.querySelector('.mk-susun')) return;
     const r = gabung3(C2, main, FITUR[k].isi); set.add(k); ctx.sound.tap();
     if (!r.konflik.length) { main = r.hasil; drawKiri(); kartu(); say(msg, 'info', `${FITUR55[k]} tergabung otomatis ${lolosUji(main, set) ? 'dan lolos uji' : ''}.`); return cek(); }
-    say(msg, 'info', `⚠ ${FITUR55[k]} berkonflik di bagian akhir berkas! Susun akhir berkas yang menjaga kedua fitur.`);
+    say(msg, 'info', `⚠ ${FITUR55[k]} mengalami konflik di bagian akhir berkas! Susun akhir berkas yang menjaga kedua fitur.`);
     const K = r.konflik[0];
     fill(kiri, el('small', null, '⚠ konflik di akhir berkas'), el('div', { class: 'pr55-tiga pr55-konflik-tim' }, kol55(el('small', null, '<<<<<<< HEAD (main)'), codeView(K.kita.map(ind), { cls: 'pr55-kita' })), kol55(el('small', null, '>>>>>>> cabang'), codeView(K.mereka.map(ind), { cls: 'pr55-mereka' }))));
     const ekor = harapan(set).slice(11);
     fill(kanan, tileSlots(ctx, { oops, msg, build: ['# baris 1–11 tetap', ...ekor.map((x, i) => [`e${i}`, x.startsWith('    ') ? 1 : 0])],
       tiles: [...ekor.map((x, i) => [`e${i}`, x.trim()]), ['x', 'if skor == 30:', 'Dengan soal keempat, skor penuh menjadi 40.']],
-      order: 'Soal keempat dulu, lalu tulisan skor, baru pesan skor penuh.', onFull: () => { main = harapan(set); drawKiri(); kartu(); say(msg, 'info', `Konflik selesai${lolosUji(main, set) ? ' dan lolos uji' : ''}: skor penuh kini 40.`); cek(); } }));
+      order: 'Tulis soal keempat dulu, lalu tulisan skor, kemudian pesan skor penuh.', onFull: () => { main = harapan(set); drawKiri(); kartu(); say(msg, 'info', `Konflik selesai${lolosUji(main, set) ? ' dan lolos uji' : ''}. Skor penuhnya sekarang 40.`); cek(); } }));
   }
-  function cek() { if (set.size === 3 && lolosUji(main, set)) { say(msg, '', 'Ketiga fitur ada di main dan lolos uji. Judul baru tergabung otomatis; soal keempat dan pesan skor penuh bentrok di akhir berkas, dan maksud keduanya digabungkan: if skor == 40.'); done(); } }
+  function cek() { if (set.size === 3 && lolosUji(main, set)) { say(msg, '', 'Ketiga fitur ada di main dan lolos uji. Judul baru tergabung otomatis. Soal keempat dan pesan skor penuh bentrok di akhir berkas, dan maksud keduanya digabungkan menjadi if skor == 40.'); done(); } }
   drawKiri(); kartu();
   area.append(dua55(kiri, kanan), msg);
 }
@@ -309,10 +309,10 @@ function timRound(area, ctx, { oops, done }) {
 // Misi Bos: binary search over 16 commits, then match the Git commands.
 function bosRound55(area, ctx, { oops, done }) {
   const N = 16; const bug = 2 + Math.floor(ctx.rand.next() * (N - 1)); const hasil = { 1: true, [N]: false }; let n = 0; let fin = false;
-  const msg = msg55(`c1 lolos uji, c${N} gagal. Ketuk commit untuk mengujinya. Paling banyak 4 uji!`);
+  const msg = msg55(`c1 lolos uji, sedangkan c${N} gagal. Ketuk commit untuk mengujinya. Paling banyak 4 uji!`);
   const pita = el('div', { class: 'pr55-pita' }); const kanan = kol55(); const hitung = el('p', { class: 'pr55-tally' });
   const batas = () => { const lo = Math.max(...Object.keys(hasil).filter((k) => hasil[k]).map(Number)); const hi = Math.min(...Object.keys(hasil).filter((k) => !hasil[k]).map(Number)); return [lo, hi]; };
-  const draw = () => { const [lo, hi] = batas(); hitung.textContent = `🔍 uji: ${n} dari 4 · kemungkinan: c${lo + 1}–c${hi}`;
+  const draw = () => { const [lo, hi] = batas(); hitung.textContent = `🔍 uji ${n} dari 4 · kemungkinan c${lo + 1}–c${hi}`;
     fill(pita, Array.from({ length: N }, (_, i) => i + 1).map((k) => onTap(el('button', { class: `pr55-c ${k in hasil ? (hasil[k] ? 'lolos' : 'gagal') : k <= lo || k >= hi ? 'redup' : ''} ${fin && k === hi ? 'bug' : ''}`, type: 'button', 'data-n': String(k) }, `c${k}`, el('small', null, k in hasil ? (hasil[k] ? '✓' : '✗') : '·')), () => tes(k)))); };
   function tes(k) {
     if (fin || k in hasil) return; const [lo, hi] = batas();
@@ -322,10 +322,10 @@ function bosRound55(area, ctx, { oops, done }) {
     const [a, b] = batas(); draw();
     if (b - a > 1) { say(msg, n > 4 ? 'bad' : 'info', `c${k} ${hasil[k] ? 'lolos' : 'gagal'}. ${n > 4 ? 'Sudah lebih dari 4 uji. ' : ''}Uji di tengah sisa kemungkinan.`); return; }
     fin = true; draw();
-    say(msg, 'info', `Commit pertama yang rusak: c${b}, ditemukan dengan ${n} uji. Itulah cara kerja git bisect. Sekarang pasangkan perintah Git.`);
+    say(msg, 'info', `Commit pertama yang rusak adalah c${b}, ditemukan dengan ${n} uji. Itulah cara kerja git bisect. Sekarang pasangkan perintah Git.`);
     kanan.append(fillBoard(ctx, { oops, msg, view: rowsView([['simpan commit → ', '_'], ['gabungkan cabang → ', '_'], ['batalkan commit lama → ', '_'], ['cari commit bug → ', '_'], ['100 commit, paling banyak ', '_', ' uji']]),
       chips: ['git commit', 'git merge', 'git revert', 'git bisect', 'git switch', '7', '50'], want: ['git commit', 'git merge', 'git revert', 'git bisect', '7'],
-      hints: ['Commit menyimpan potret berkas.', 'Merge menggabungkan cabang.', 'Revert membuat commit pembalik.', 'Bisect membagi dua riwayat.', '2⁷ = 128 ≥ 100: setiap uji membuang separuh kemungkinan.'],
+      hints: ['Commit menyimpan potret berkas.', 'Merge menggabungkan cabang.', 'Revert membuat commit pembalik.', 'Bisect membagi dua riwayat.', '2⁷ = 128 ≥ 100, karena setiap uji membuang separuh kemungkinan.'],
       done: () => { say(msg, '', 'Si Bug Penyusup tertangkap. Membagi dua: 100 commit cukup 7 uji, karena 2⁷ = 128.'); done(); } }));
   }
   draw();
@@ -335,17 +335,17 @@ function bosRound55(area, ctx, { oops, done }) {
 export default {
   id: 'sma-55-git-kertas',
   title: 'Kerja Tim dengan Git di Atas Kertas',
-  topic: 'Kendali versi: commit dengan induk dan pesan, graf commit, cabang, penggabungan tiga arah dari leluhur bersama, konflik dan penyelesaiannya, mencari commit yang memunculkan bug, dan revert tanpa menghapus riwayat',
+  topic: 'Kendali versi, commit dengan induk dan pesan, graf commit, cabang, penggabungan tiga arah dari leluhur bersama, konflik dan penyelesaiannya, mencari commit yang memunculkan bug, dan revert tanpa menghapus riwayat',
   jenjang: 'sma',
   age: '16–18 th',
   icon: '🌿',
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Tulis commit, gambar graf dan label cabang, gabungkan cabang dari leluhur bersamanya, selesaikan konflik sesuai maksud Dodi dan Rina, lalu temukan commit yang memunculkan bug di kuis.',
+  goal: 'Murid menulis commit, menggambar graf dan label cabang, lalu menggabungkan cabang dari leluhur bersamanya. Murid juga menyelesaikan konflik sesuai maksud Dodi dan Rina, lalu menemukan commit yang memunculkan bug di kuis.',
   extraModes: [
-    { id: 'graf', icon: '🌿', label: 'Graf Commit', desc: 'Putar ulang riwayat kuis commit demi commit. Sentuh kartu commit untuk melihat isi, perubahan, dan perbandingan tiga kolom saat penggabungan.', create: createGraf },
-    { id: 'konflik', icon: '🧩', label: 'Penyelesai Konflik', desc: 'Sunting hasil gabungan yang berkonflik. Layar menolak bila penanda konflik masih tertinggal, lalu menjalankan kuisnya.', create: createKonflik },
+    { id: 'graf', icon: '🌿', label: 'Graf Commit', desc: 'Putar ulang riwayat kuis commit demi commit. Ketuk kartu commit untuk melihat isi, perubahan, dan perbandingan tiga kolom ketika penggabungan.', create: createGraf },
+    { id: 'konflik', icon: '🧩', label: 'Penyelesai Konflik', desc: 'Sunting hasil gabungan yang berkonflik. Layar menolak jika penanda konflik masih tertinggal, lalu menjalankan kuisnya.', create: createKonflik },
     { id: 'uji', icon: '🧪', label: 'Penguji Versi', desc: 'Jalankan kuis versi mana pun dengan jawabanmu sendiri, dan cari commit pertama yang mengandung bug dari 100 commit dengan membagi dua.', create: createUji },
     { id: 'giliran', icon: '🤝', label: 'Cabang Tim', desc: 'Setiap tim memilih fitur di cabangnya sendiri dari c5, lalu cabang digabungkan satu per satu. Penggabungan yang lolos uji mendapat poin.', create: createTeams },
   ],
@@ -418,13 +418,13 @@ function tigaKolom(base, kita, mereka, nama) {
 }
 
 const LANGKAH = [
-  { n: 1, label: { main: 'c1' }, t: 'Sari membuat c1 di main: kuis dua soal.' },
-  { n: 2, label: { main: 'c1', 'soal-tiga': 'c2' }, t: 'Dodi membuat cabang soal-tiga dari c1, lalu c2. Label soal-tiga ikut berpindah ke c2; main tetap di c1.' },
+  { n: 1, label: { main: 'c1' }, t: 'Sari membuat c1 di main, yaitu kuis dua soal.' },
+  { n: 2, label: { main: 'c1', 'soal-tiga': 'c2' }, t: 'Dodi membuat cabang soal-tiga dari c1, lalu c2. Label soal-tiga ikut berpindah ke c2, sedangkan main tetap di c1.' },
   { n: 3, label: { main: 'c1', 'soal-tiga': 'c2', 'jawaban-rapi': 'c3' }, t: 'Rina membuat cabang jawaban-rapi dari c1, lalu c3.' },
   { n: 4, label: { main: 'c1', 'soal-tiga': 'c2', 'jawaban-rapi': 'c4' }, t: 'Rina membuat c4. Hanya label jawaban-rapi yang berpindah.' },
-  { n: 5, label: { main: 'c5', 'soal-tiga': 'c2', 'jawaban-rapi': 'c4' }, t: 'Sari menggabungkan soal-tiga ke main. Leluhur bersama c1; hanya soal-tiga yang berubah, jadi c5 sama dengan c2. c5 punya dua induk.', gabung: ['c1', 'c1', 'c2', 'soal-tiga'] },
-  { n: 6, label: { main: 'c6', 'soal-tiga': 'c2', 'jawaban-rapi': 'c4' }, t: 'Sari menggabungkan jawaban-rapi. Baris 6 tergabung otomatis, bagian akhir berkas konflik dan diselesaikan dengan tangan menjadi c6.', gabung: ['c1', 'c5', 'c4', 'jawaban-rapi'] },
-  { n: 7, label: { main: 'c7', 'soal-tiga': 'c2', 'jawaban-rapi': 'c4' }, t: 'Sari membuat c7 dengan revert c3: commit baru yang membalik baris 6. c3 tetap ada di riwayat.' },
+  { n: 5, label: { main: 'c5', 'soal-tiga': 'c2', 'jawaban-rapi': 'c4' }, t: 'Sari menggabungkan soal-tiga ke main. Leluhur bersamanya c1. Hanya soal-tiga yang berubah, jadi c5 sama dengan c2. c5 memiliki dua induk.', gabung: ['c1', 'c1', 'c2', 'soal-tiga'] },
+  { n: 6, label: { main: 'c6', 'soal-tiga': 'c2', 'jawaban-rapi': 'c4' }, t: 'Sari menggabungkan jawaban-rapi. Baris 6 tergabung otomatis, sedangkan bagian akhir berkas mengalami konflik dan diselesaikan dengan tangan menjadi c6.', gabung: ['c1', 'c5', 'c4', 'jawaban-rapi'] },
+  { n: 7, label: { main: 'c7', 'soal-tiga': 'c2', 'jawaban-rapi': 'c4' }, t: 'Sari membuat c7 dengan revert c3, yaitu commit baru yang membalik baris 6. c3 tetap ada di riwayat.' },
 ];
 function createGraf(root, ctx) {
   const wrap = el('div', { class: 'act git-kertas' });
@@ -436,12 +436,12 @@ function createGraf(root, ctx) {
     wrap.replaceChildren(
       el('p', { class: 'gk-narasi' }, el('b', null, `Langkah ${k + 1} dari ${LANGKAH.length}. `), L.t),
       grafSvg(L.n, { label, pilih, onPilih: (c) => { if (geser) { label = { ...label, [geser]: c }; geser = null; ctx.sound.tap(); } else { pilih = c; tiga = false; } draw(); }, onLabel: (nama) => { geser = geser === nama ? null : nama; draw(); }, labelPilih: geser }),
-      el('p', { class: 'gk-ket' }, geser ? `Sentuh commit tujuan untuk memindahkan label ${geser}.` : 'Sentuh commit untuk melihat kartunya. Sentuh label cabang untuk menggesernya.'),
+      el('p', { class: 'gk-ket' }, geser ? `Ketuk commit tujuan untuk memindahkan label ${geser}.` : 'Ketuk commit untuk melihat kartunya. Ketuk label cabang untuk menggesernya.'),
       el('div', { class: 'gk-kontrol' },
         button('◀ Sebelumnya', () => ke(Math.max(0, k - 1))), button('Berikutnya ▶', () => ke(Math.min(LANGKAH.length - 1, k + 1)), 'primary'),
         button('Kembalikan label', () => { label = { ...L.label }; geser = null; draw(); }),
         ...[g ? button(tiga ? 'Kartu commit' : 'Perbandingan tiga kolom', () => { tiga = !tiga; draw(); }) : null].filter(Boolean)),
-      tiga && g ? el('div', { class: 'gk-panel' }, tigaKolom(COMMIT[g[0]].isi, COMMIT[g[1]].isi, COMMIT[g[2]].isi, g[3]), el('p', { class: 'gk-ket' }, gabung3(COMMIT[g[0]].isi, COMMIT[g[1]].isi, COMMIT[g[2]].isi).konflik.length ? 'Kedua pihak mengubah bagian akhir berkas dengan cara berbeda → konflik.' : 'Hanya satu pihak yang berubah → diambil otomatis.'))
+      tiga && g ? el('div', { class: 'gk-panel' }, tigaKolom(COMMIT[g[0]].isi, COMMIT[g[1]].isi, COMMIT[g[2]].isi, g[3]), el('p', { class: 'gk-ket' }, gabung3(COMMIT[g[0]].isi, COMMIT[g[1]].isi, COMMIT[g[2]].isi).konflik.length ? 'Kedua pihak mengubah bagian akhir berkas dengan cara berbeda, jadi terjadi konflik.' : 'Hanya satu pihak yang berubah, jadi diambil otomatis.'))
         : kartu(pilih));
   };
   draw();
@@ -449,7 +449,7 @@ function createGraf(root, ctx) {
 
 const KONFLIK = {
   c6: { judul: 'jawaban-rapi ke main (c6)', m: M6, jawab: JAWAB, cek: [['Soal ketiga dari Dodi tetap ada', (t) => t.includes('Rumus kimia air')], ['Tulisan "Skor akhir" dari Rina dipakai', (t) => /print\("Skor akhir:", skor, "dari 30"\)/.test(t)], ['Skor penuh 30, karena ada tiga soal', (t) => t.includes('"dari 30"') && !t.includes('"dari 20"')], ['Baris 6 versi Rina (tergabung otomatis) tetap ada', (t) => t.includes('.strip().lower()')]] },
-  tim: { judul: 'Tim: soal keempat dan "Hebat" (tim-2 ke main)', m: gabung3(C2, FITUR[1].isi, FITUR[2].isi, { namaMereka: 'tim-2' }), jawab: JAWAB4, cek: [['Soal keempat tetap ada', (t) => t.includes('Hasil 12 x 12')], ['"Hebat, semua benar!" tetap ada', (t) => t.includes('Hebat, semua benar!')], ['Skor penuh 40 di baris skor', (t) => t.includes('"dari 40"') && !t.includes('"dari 30"')], ['Syarat skor penuh ikut menjadi 40', (t) => /if skor == 40:/.test(t)]] },
+  tim: { judul: 'Tim, soal keempat dan "Hebat" (tim-2 ke main)', m: gabung3(C2, FITUR[1].isi, FITUR[2].isi, { namaMereka: 'tim-2' }), jawab: JAWAB4, cek: [['Soal keempat tetap ada', (t) => t.includes('Hasil 12 x 12')], ['"Hebat, semua benar!" tetap ada', (t) => t.includes('Hebat, semua benar!')], ['Skor penuh 40 di baris skor', (t) => t.includes('"dari 40"') && !t.includes('"dari 30"')], ['Syarat skor penuh ikut menjadi 40', (t) => /if skor == 40:/.test(t)]] },
 };
 function createKonflik(root, ctx) {
   const wrap = el('div', { class: 'act git-kertas' });
@@ -459,7 +459,7 @@ function createKonflik(root, ctx) {
     const K = KONFLIK[pilih]; const k0 = K.m.konflik[0];
     const ta = el('textarea', { class: 'gk-sunting', spellcheck: 'false', 'aria-label': 'Hasil gabungan', rows: String(K.m.hasil.length + 1) });
     ta.value = K.m.hasil.join('\n');
-    const msg = el('p', { class: 'reveal info' }, 'Sunting bagian yang berkonflik, lalu Periksa.');
+    const msg = el('p', { class: 'reveal info' }, 'Sunting bagian yang berkonflik, lalu tekan Periksa.');
     const hasilBox = el('div', { class: 'gk-cek' });
     const ganti = (isi) => { ta.value = [...K.m.hasil.slice(0, k0.mulai), ...isi, ...K.m.hasil.slice(k0.mulai + k0.kita.length + k0.mereka.length + 3)].join('\n'); };
     wrap.replaceChildren(
@@ -468,12 +468,12 @@ function createKonflik(root, ctx) {
       ta,
       button('Periksa', () => {
         const baris = ta.value.replace(/\r/g, '').split('\n'); const sisa = baris.findIndex((x) => PENANDA.test(x));
-        if (sisa >= 0) { ctx.mistake(); shake(ta); say(msg, 'bad', `Ditolak: penanda konflik masih tertinggal di baris ${sisa + 1} (${baris[sisa].slice(0, 7)}).`); hasilBox.replaceChildren(); return; }
+        if (sisa >= 0) { ctx.mistake(); shake(ta); say(msg, 'bad', `Hasilnya ditolak, karena penanda konflik masih tertinggal di baris ${sisa + 1} (${baris[sisa].slice(0, 7)}).`); hasilBox.replaceChildren(); return; }
         const R = runPy(baris, { input: [...K.jawab], limit: 5000 }); const teks = baris.join('\n');
         const hasil = K.cek.map(([t, f]) => [t, f(teks)]); const semua = hasil.every((x) => x[1]) && !R.error;
         hasilBox.replaceChildren(el('ul', null, hasil.map(([t, ok]) => el('li', { class: ok ? 'ok' : 'tidak' }, `${ok ? '✓' : '✗'} ${t}`))),
           el('p', { class: 'gk-keluar' }, `Jawaban ${K.jawab.join(', ')} → ${R.error ? `${R.error.type}: ${R.error.message}` : R.out.join(' · ')}`));
-        if (semua) { ctx.sound.good(); say(msg, 'good', pilih === 'c6' ? 'Konflik selesai sesuai maksud Dodi dan Rina. Skornya masih 20 dari 30: itu bug c3, bukan konflik. Cari di Penguji Versi.' : 'Konflik selesai. Syarat skor penuh juga ikut disesuaikan: konflik makna seperti ini tidak dilaporkan Git.'); }
+        if (semua) { ctx.sound.good(); say(msg, 'good', pilih === 'c6' ? 'Konflik selesai sesuai maksud Dodi dan Rina. Skornya masih 20 dari 30, tetapi itu bug c3, bukan konflik. Cari di Penguji Versi.' : 'Konflik selesai. Syarat skor penuh juga ikut disesuaikan. Konflik makna seperti ini tidak dilaporkan Git.'); }
         else { ctx.mistake(); say(msg, 'bad', 'Penanda sudah hilang, tetapi hasilnya belum memadukan maksud kedua pihak.'); }
       }, 'primary'),
       msg, hasilBox);
@@ -500,10 +500,10 @@ function createUji(root, ctx) {
       el('div', { class: 'seg gk-pilih' }, ID.map((c) => onTap(el('button', { class: `seg-btn ${c === pilih ? 'on' : ''}`, type: 'button' }, c), () => { pilih = c; draw(); }))),
       el('p', { class: 'gk-ket' }, `${pilih} · ${COMMIT[pilih].penulis} · "${COMMIT[pilih].pesan}"`),
       el('div', { class: 'gk-uji' }, pyCode(isi, { labels: lab(isi.length), cls: 'gk-kode' }), el('div', { class: 'gk-masuk' }, ...ins.map((x, i) => el('label', null, ['Hasil 7 x 8?', 'Planet terbesar?', 'Rumus kimia air?'][i], x)), button('Jalankan', () => { out.textContent = `→ ${jalankan(isi, jawab)}`; ctx.sound.tap(); }, 'primary'), out)),
-      el('p', { class: 'prompt gk-kecil' }, `Cari commit pertama yang bug dari ${N} commit: c1 lolos, c${N} gagal. Sentuh commit untuk mengujinya.`),
+      el('p', { class: 'prompt gk-kecil' }, `Cari commit pertama yang bug dari ${N} commit. c1 lolos, sedangkan c${N} gagal. Ketuk commit untuk mengujinya.`),
       el('div', { class: 'gk-seratus' }, ...Array.from({ length: N }, (_, i) => { const c = i + 1; const st = c in diuji ? (diuji[c] ? 'lolos' : 'gagal') : c > lo && c < hi ? '' : 'luar';
         return onTap(el('button', { class: `gk-sel ${st}`, type: 'button', title: `c${c}` }, String(c)), () => { if (ketemu || c in diuji) return; diuji[c] = c < bug; ctx.sound.tap(); draw(); }); })),
-      el('p', { class: `gk-ket ${ketemu ? 'gk-ketemu' : ''}` }, ketemu ? `Ketemu: c${hi} commit pertama yang bug, dengan ${k} uji (paling banyak ${ujiBagiDua(N)} bila selalu membagi dua).` : `${k} uji. Tersisa c${lo + 1} sampai c${hi}: ${hi - lo} kemungkinan. Uji di tengah: c${Math.floor((lo + hi) / 2)}.`),
+      el('p', { class: `gk-ket ${ketemu ? 'gk-ketemu' : ''}` }, ketemu ? `Kamu menemukan bahwa c${hi} adalah commit pertama yang bug, dengan ${k} uji (paling banyak ${ujiBagiDua(N)} jika selalu membagi dua).` : `Sudah ${k} uji. Tersisa c${lo + 1} sampai c${hi}, yaitu ${hi - lo} kemungkinan. Uji yang di tengah, yaitu c${Math.floor((lo + hi) / 2)}.`),
       el('div', { class: 'gk-kontrol' }, button('Riwayat baru', () => { baru(); draw(); })));
   };
   draw();
@@ -518,7 +518,7 @@ function createTeams(root, ctx) {
     const pilihFitur = () => {
       const t = fitur.length;
       if (t >= nT) { gabung(0); return; }
-      wrap.replaceChildren(scoreBar(pts, t), el('p', { class: 'prompt' }, `Tim ${t + 1}: buat cabang tim-${t + 1} dari c5 dan pilih fitur`),
+      wrap.replaceChildren(scoreBar(pts, t), el('p', { class: 'prompt' }, `Tim ${t + 1}, buat cabang tim-${t + 1} dari c5 dan pilih fitur`),
         el('div', { class: 'gk-fitur' }, ...Object.entries(FITUR).map(([f, F]) => onTap(el('button', { class: 'gk-pilihan', type: 'button' }, el('b', null, `(${f}) ${F.nama}`), diffView(beda(C2, F.isi).filter((x) => x[0] !== ' '), 'Perubahan dari c5')), () => { fitur.push(Number(f)); ctx.sound.tap(); pilihFitur(); }))));
     };
     const gabung = (i) => {
@@ -527,8 +527,8 @@ function createTeams(root, ctx) {
       const msg = el('p', { class: 'reveal info' }, '');
       const uji = (isi, catatan) => {
         const ok = lolosUji(isi, target);
-        if (ok) { main = isi; set.add(f); pts[i] += 1; ctx.sound.good(); say(msg, 'good', `${catatan} Uji lolos: tim-${i + 1} tergabung ke main. +1 untuk Tim ${i + 1}.`); }
-        else { ctx.mistake(); say(msg, 'bad', `${catatan} Uji gagal (${keluaranPenuh(isi).join(' · ')}), jadi penggabungan dibatalkan dan main tetap.`); }
+        if (ok) { main = isi; set.add(f); pts[i] += 1; ctx.sound.good(); say(msg, 'good', `${catatan} Ujinya lolos, jadi tim-${i + 1} tergabung ke main dan Tim ${i + 1} mendapat 1 poin.`); }
+        else { ctx.mistake(); say(msg, 'bad', `${catatan} Ujinya gagal (${keluaranPenuh(isi).join(' · ')}), jadi penggabungan dibatalkan dan main tetap.`); }
         tampil(true);
       };
       const opsi = () => {
@@ -540,7 +540,7 @@ function createTeams(root, ctx) {
       const O = opsi();
       const tampil = (selesai) => wrap.replaceChildren(scoreBar(pts, i), el('p', { class: 'prompt' }, `Menggabungkan tim-${i + 1} (${FITUR[f].nama}) ke main`),
         el('div', { class: 'gk-dua' }, pyCode(M.hasil, { labels: lab(M.hasil.length), cls: 'gk-kode', warn: M.hasil.map((x, j) => (PENANDA.test(x) ? j : -1)).filter((j) => j >= 0) }),
-          el('div', { class: 'gk-aksi' }, el('p', { class: 'gk-ket' }, M.konflik.length ? `Konflik di baris ${M.konflik[0].mulai + 1}. Tim ${i + 1}, pilih penyelesaiannya. Uji memakai jawaban ${JAWAB4.join(', ')}.` : 'Tergabung otomatis tanpa konflik.'),
+          el('div', { class: 'gk-aksi' }, el('p', { class: 'gk-ket' }, M.konflik.length ? `Ada konflik di baris ${M.konflik[0].mulai + 1}. Tim ${i + 1}, pilih penyelesaiannya. Uji memakai jawaban ${JAWAB4.join(', ')}.` : 'Tergabung otomatis tanpa konflik.'),
             ...(selesai ? [] : M.konflik.length ? O.map(([t, isi]) => button(t, () => uji(isi, `${t}.`))) : [button('Jalankan uji', () => uji(M.hasil, 'Tanpa konflik.'), 'primary')]),
             msg, ...[selesai ? button('Lanjut ➜', () => gabung(i + 1), 'primary') : null].filter(Boolean))));
       tampil(false);

@@ -45,8 +45,8 @@ export function game(n, { ctx, rule = 'bebas', onDone = null, onMove = null, can
   const msg = el('p', { class: 'reveal info' }, note);
   const why = (a, b) => {
     if (!st[a].length) return `Tiang ${a} kosong.`;
-    if (rule === 'sebelah' && Math.abs(T.indexOf(a) - T.indexOf(b)) !== 1) return `Aturan baru: cakram hanya boleh ke tiang sebelahnya, tidak boleh langsung ${a} → ${b}.`;
-    if (st[b].length && st[b].at(-1) < st[a].at(-1)) return `Cakram ${st[a].at(-1)} lebih besar dari cakram ${st[b].at(-1)}: cakram besar tidak boleh di atas cakram kecil.`;
+    if (rule === 'sebelah' && Math.abs(T.indexOf(a) - T.indexOf(b)) !== 1) return `Menurut aturan baru, cakram hanya boleh pindah ke tiang sebelahnya, jadi tidak boleh langsung ${a} → ${b}.`;
+    if (st[b].length && st[b].at(-1) < st[a].at(-1)) return `Cakram ${st[a].at(-1)} lebih besar daripada cakram ${st[b].at(-1)}. Cakram besar tidak boleh berada di atas cakram kecil.`;
     return '';
   };
   function move(a, b) {
@@ -83,7 +83,7 @@ export function game(n, { ctx, rule = 'bebas', onDone = null, onMove = null, can
 function treeView(root, { activeNode = null, maxDepth = 9 } = {}) {
   const node = (x, d) => el('div', { class: 'hn-simpul' }, el('div', { class: `hn-kotak ${x === activeNode ? 'aktif' : ''} ${x.out ? '' : 'kosong'}` }, el('b', null, x.label), el('small', null, x.out ? `tampil: ${x.out}` : (x.hide ? 'tampil: ?' : '…'))),
     x.kids.length ? (d >= maxDepth ? el('p', { class: 'hn-dalam' }, `⋮ masih ${x.kids.length === 1 ? 'terus' : ''} makin dalam`) : el('div', { class: `hn-anak ${x.kids.length === 1 ? 'satu' : ''}` }, x.kids.map((k) => node(k, d + 1)))) : null);
-  return el('div', { class: 'hn-pohon' }, root ? node(root, 0) : el('small', null, 'Pohon pemanggilan muncul saat PINDAH dipanggil.'));
+  return el('div', { class: 'hn-pohon' }, root ? node(root, 0) : el('small', null, 'Pohon pemanggilan muncul ketika PINDAH dipanggil.'));
 }
 
 // Tracer with towers and the growing call tree.
@@ -102,7 +102,7 @@ export function treeTracer(n, v = 'benar', o = {}) {
     },
     extra: (s) => el('div', { class: 'hn-ekstra' }, pegs(st, n, { cls: 'kecil' }),
       el('p', { class: 'hn-ket' }, `Pemanggilan: ${s.calls.length} · kedalaman sekarang: ${s.frames.length}`),
-      s.error?.kind === 'batas' ? el('p', { class: 'sk-galat batas' }, `Pemanggilan terlalu dalam: tidak ada kasus dasar, jadi PINDAH(${n}) memanggil PINDAH(${n - 1}), PINDAH(${n - 2}), … tanpa berhenti.`) : null,
+      s.error?.kind === 'batas' ? el('p', { class: 'sk-galat batas' }, `Pemanggilannya terlalu dalam. Karena tidak ada kasus dasar, PINDAH(${n}) memanggil PINDAH(${n - 1}), PINDAH(${n - 2}), … tanpa berhenti.`) : null,
       treeView(root, { activeNode: s.done ? null : path[path.length - 1] })) });
 }
 
@@ -116,11 +116,11 @@ export default {
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Mainkan Menara Hanoi, temukan pola rekursifnya, telusuri prosedur PINDAH dan pohon pemanggilannya, temukan bug Sari dan Bayu, lalu hitung banyak langkah untuk 5, 10, dan 64 cakram.',
+  goal: 'Murid memainkan Menara Hanoi, menemukan pola rekursifnya, dan menelusuri prosedur PINDAH serta pohon pemanggilannya. Murid juga menemukan bug Sari dan Bayu, lalu menghitung jumlah langkah untuk 5, 10, dan 64 cakram.',
   extraModes: [
     { id: 'menara', icon: '🗼', label: 'Menara Hanoi', desc: 'Seret cakram antartiang untuk 1 sampai 7 cakram. Layar menolak langkah yang melanggar aturan. Coba juga aturan tiang sebelah.', create: createGame },
-    { id: 'pohon', icon: '🌳', label: 'Pohon Pemanggilan', desc: '"Selesaikan dengan rekursi" menjalankan PINDAH langkah demi langkah: kotak pemanggilan tumbuh dan cakram bergerak. Coba program Sari dan Bayu.', create: createTree },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Menara Bersama', desc: 'Tim bergiliran memindahkan satu cakram. Poin bila menara selesai dengan langkah paling sedikit.', create: createTeams },
+    { id: 'pohon', icon: '🌳', label: 'Pohon Pemanggilan', desc: '"Selesaikan dengan rekursi" menjalankan PINDAH langkah demi langkah. Kotak pemanggilannya tumbuh, dan cakramnya bergerak. Coba program Sari dan Bayu.', create: createTree },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Menara Bersama', desc: 'Tim bergiliran memindahkan satu cakram. Semua tim mendapat poin jika menaranya selesai dengan langkah paling sedikit.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act menara-hanoi' });
@@ -135,7 +135,7 @@ export default {
       const play = (n, prompt, after) => {
         let warned = false; let at4 = null;
         const g = game(n, { ctx, onMove: (m, st) => { if (m[0] === n && !at4) { at4 = { A: [...st.A], B: [...st.B], C: [...st.C] }; at4[m[2]].pop(); at4[m[1]].push(m[0]); } }, onDone: (k, ms, min) => {
-          if (k > min) { if (!warned) { warned = true; ctx.mistake(); } say(wrap.querySelector('.hn-main .reveal'), 'bad', `Menara pindah dalam ${k} langkah. Bisakah dengan ${min} langkah? Tekan Ulang.`); return; }
+          if (k > min) { if (!warned) { warned = true; ctx.mistake(); } say(wrap.querySelector('.hn-main .reveal'), 'bad', `Menara sudah pindah dalam ${k} langkah. Bisakah dengan ${min} langkah? Tekan Ulang untuk mencoba lagi.`); return; }
           ctx.sound.good(); say(wrap.querySelector('.hn-main .reveal'), '', `Hebat: ${k} langkah, paling sedikit.`); setTimeout(then(() => after(ms, at4)), 1700);
         } });
         wrap.append(el('p', { class: 'prompt' }, prompt), g);
@@ -143,8 +143,8 @@ export default {
       const B2 = solve(2); const B3 = solve(3);
       if (r === 0) play(2, 'Pindahkan menara 2 cakram dari A ke C', () => ask('Langkah untuk 2 cakram', [[seq(B2), true], [seq(solve(2, 'A', 'B', 'C'))], ['1: A → C, 2: A → B, 1: C → B'], ['2: A → C, 1: A → B, 1: B → C']], 1, pegs(fresh(2), 2)));
       else if (r === 1) play(3, 'Pindahkan menara 3 cakram dari A ke C dengan langkah sesedikit mungkin', () => ask('Tulis ketujuh langkahnya', [[seq(B3), true], [seq(solve(3, 'A', 'B', 'C'))], ['1: A → B, 2: A → C, 1: B → C, 3: A → B, 1: C → A, 2: C → B, 1: A → B'], ['1: A → C, 2: A → B, 1: C → B, 3: A → C, 1: B → C, 2: B → C, 1: A → C']]));
-      else if (r === 2) play(4, 'Pindahkan menara 4 cakram dari A ke C', (ms, at4) => { if (at4) wrap.append(el('p', { class: 'hn-ket' }, 'Tepat sebelum cakram 4 dipindah:'), pegs(at4, 4, { cls: 'kecil' })); rowsChoose(wrap, ctx, { prompt: 'Bayangkan menara dengan 4 cakram.', rows: [['l', 'Banyak langkah paling sedikit', ['15', '16', '12', '8'], '15'], ['p', 'Tepat sebelum cakram 4 dipindah, cakram 1, 2, 3 ada di', ['tiang B, tertumpuk rapi; C kosong', 'tiang C', 'tersebar di B dan C', 'tiang A'], 'tiang B, tertumpuk rapi; C kosong']], done: next }); });
-      else if (r === 3) rowsChoose(wrap, ctx, { prompt: 'Cara memindahkan n cakram dari asal ke tujuan', rows: [['a', '(1) pindahkan … cakram teratas dari asal ke …', ['n − 1 · bantu', 'n − 1 · tujuan', '1 · bantu', 'n · bantu'], 'n − 1 · bantu'], ['b', '(2) pindahkan cakram … dari asal ke tujuan', ['n', '1', 'n − 1'], 'n', 'Cakram terbesar.'], ['c', '(3) pindahkan n − 1 cakram itu dari … ke tujuan', ['bantu', 'asal', 'tujuan'], 'bantu'], ['d', 'L(n) = 2 × L(n − 1) + …', ['1', '2', '0', 'n'], '1', 'Dua kali menara n − 1, ditambah satu langkah untuk cakram n.'], ['e', 'L(2) · L(3) · L(4)', ['3 · 7 · 15', '4 · 8 · 16', '3 · 6 · 12', '3 · 9 · 27'], '3 · 7 · 15', '2 × 1 + 1 = 3, 2 × 3 + 1 = 7, 2 × 7 + 1 = 15.']], done: next });
+      else if (r === 2) play(4, 'Pindahkan menara 4 cakram dari A ke C', (ms, at4) => { if (at4) wrap.append(el('p', { class: 'hn-ket' }, 'Tepat sebelum cakram 4 dipindahkan, menaranya seperti ini:'), pegs(at4, 4, { cls: 'kecil' })); rowsChoose(wrap, ctx, { prompt: 'Bayangkan menara dengan 4 cakram.', rows: [['l', 'Jumlah langkah paling sedikit', ['15', '16', '12', '8'], '15'], ['p', 'Tepat sebelum cakram 4 dipindahkan, cakram 1, 2, dan 3 ada di', ['tiang B, tertumpuk rapi; C kosong', 'tiang C', 'tersebar di B dan C', 'tiang A'], 'tiang B, tertumpuk rapi; C kosong']], done: next }); });
+      else if (r === 3) rowsChoose(wrap, ctx, { prompt: 'Susun cara memindahkan n cakram dari tiang asal ke tiang tujuan.', rows: [['a', '(1) pindahkan … cakram teratas dari asal ke …', ['n − 1 · bantu', 'n − 1 · tujuan', '1 · bantu', 'n · bantu'], 'n − 1 · bantu'], ['b', '(2) pindahkan cakram … dari asal ke tujuan', ['n', '1', 'n − 1'], 'n', 'Cakram terbesar.'], ['c', '(3) pindahkan n − 1 cakram itu dari … ke tujuan', ['bantu', 'asal', 'tujuan'], 'bantu'], ['d', 'L(n) = 2 × L(n − 1) + …', ['1', '2', '0', 'n'], '1', 'Jumlahnya dua kali menara n − 1, ditambah satu langkah untuk cakram n.'], ['e', 'L(2) · L(3) · L(4)', ['3 · 7 · 15', '4 · 8 · 16', '3 · 6 · 12', '3 · 9 · 27'], '3 · 7 · 15', '2 × 1 + 1 = 3, 2 × 3 + 1 = 7, 2 × 7 + 1 = 15.']], done: next });
       else if (r === 4) { const tr = treeTracer(2, 'benar', { onEnd: () => setTimeout(then(() => rowsChoose(wrap, ctx, { prompt: 'Telusuri PINDAH(2, A, C, B)', rows: [['5', 'Baris 5 memanggil', ['PINDAH(1, A, B, C)', 'PINDAH(1, A, C, B)', 'PINDAH(1, B, C, A)'], 'PINDAH(1, A, B, C)'], ['5t', '… yang menampilkan', ['Cakram 1: A → B', 'Cakram 1: A → C', 'Cakram 1: B → C'], 'Cakram 1: A → B'], ['6', 'Baris 6 menampilkan', ['Cakram 2: A → C', 'Cakram 2: A → B', 'Cakram 2: B → C'], 'Cakram 2: A → C'], ['7', 'Baris 7 memanggil', ['PINDAH(1, B, C, A)', 'PINDAH(1, B, A, C)', 'PINDAH(1, A, B, C)'], 'PINDAH(1, B, C, A)', 'Peran tiang bertukar: B menjadi asal, A menjadi bantu.'], ['7t', '… yang menampilkan', ['Cakram 1: B → C', 'Cakram 1: B → A', 'Cakram 1: A → C'], 'Cakram 1: B → C']], done: next })), 1600) });
         wrap.append(el('p', { class: 'prompt' }, 'Jalankan PINDAH(2, A, C, B) langkah demi langkah'), tr); }
       else if (r === 5) {
@@ -153,13 +153,13 @@ export default {
         wrap.append(treeView(shown));
         rowsChoose(wrap, ctx, { prompt: 'Lengkapi pohon pemanggilan PINDAH(3, A, C, B)', cls: 'hn-isi', rows: [['l', 'PINDAH(2, A, B, C) tampil', ['Cakram 2: A → B', 'Cakram 2: A → C', 'Cakram 2: B → C'], 'Cakram 2: A → B'], ['r', 'Anak kanan', ['PINDAH(2, B, C, A)', 'PINDAH(2, B, A, C)', 'PINDAH(2, A, C, B)'], 'PINDAH(2, B, C, A)'], ['rt', '… tampil', ['Cakram 2: B → C', 'Cakram 2: B → A', 'Cakram 2: A → C'], 'Cakram 2: B → C'], ['d2', 'Daun ke-2', ['PINDAH(1, C, B, A) · 1: C → B', 'PINDAH(1, B, C, A) · 1: B → C', 'PINDAH(1, C, A, B) · 1: C → A'], 'PINDAH(1, C, B, A) · 1: C → B'], ['d3', 'Daun ke-3', ['PINDAH(1, B, A, C) · 1: B → A', 'PINDAH(1, B, C, A) · 1: B → C', 'PINDAH(1, A, B, C) · 1: A → B'], 'PINDAH(1, B, A, C) · 1: B → A'], ['d4', 'Daun ke-4', ['PINDAH(1, A, C, B) · 1: A → C', 'PINDAH(1, A, B, C) · 1: A → B', 'PINDAH(1, C, A, B) · 1: C → A'], 'PINDAH(1, A, C, B) · 1: A → C']], done: next });
       }
-      else if (r === 6) { const tr = treeTracer(3, 'benar', { onEnd: () => setTimeout(then(() => rowsChoose(wrap, ctx, { prompt: 'Apa keluaran PINDAH(3, A, C, B)?', rows: [['u', 'Urutan tampil', [seq(B3), 'Cakram 3: A → C, 2: A → B, 2: B → C, 1: A → C, 1: C → B, 1: B → A, 1: A → C', seq(solve(3, 'A', 'B', 'C'))], seq(B3), 'Isi pohon dibaca kiri ke kanan: anak kiri, kotak itu, anak kanan.'], ['s', 'Sama dengan jawaban soal 1b?', ['ya', 'tidak'], 'ya'], ['3', 'Banyak pemanggilan untuk n = 3', ['7', '3', '8', '15'], '7'], ['4', 'Banyak pemanggilan untuk n = 4', ['15', '16', '8', '31'], '15', 'Setiap pemanggilan menampilkan tepat satu langkah.']], done: next })), 1600) });
+      else if (r === 6) { const tr = treeTracer(3, 'benar', { onEnd: () => setTimeout(then(() => rowsChoose(wrap, ctx, { prompt: 'Apa keluaran PINDAH(3, A, C, B)?', rows: [['u', 'Urutan tampil', [seq(B3), 'Cakram 3: A → C, 2: A → B, 2: B → C, 1: A → C, 1: C → B, 1: B → A, 1: A → C', seq(solve(3, 'A', 'B', 'C'))], seq(B3), 'Isi pohon dibaca dari kiri ke kanan, yaitu anak kiri, kotak itu sendiri, lalu anak kanan.'], ['s', 'Sama dengan langkahmu untuk 3 cakram?', ['ya', 'tidak'], 'ya'], ['3', 'Jumlah pemanggilan untuk n = 3', ['7', '3', '8', '15'], '7'], ['4', 'Jumlah pemanggilan untuk n = 4', ['15', '16', '8', '31'], '15', 'Setiap pemanggilan menampilkan tepat satu langkah.']], done: next })), 1600) });
         wrap.append(el('p', { class: 'prompt' }, 'Selesaikan menara 3 cakram dengan rekursi'), tr); }
-      else if (r === 7) { const tr = treeTracer(2, 'sari', { onEnd: () => setTimeout(then(() => ask('Sari menghapus baris 2–4. Apa yang terjadi saat PINDAH(2, A, C, B) dijalankan?', [['Pemanggilan tidak pernah berhenti: PINDAH(1) memanggil PINDAH(0), lalu PINDAH(−1), dan seterusnya tanpa menampilkan satu langkah pun, sampai tempat pencatat pemanggilan habis', true], ['Program menampilkan 3 langkah lalu berhenti'], ['Program berhenti di PINDAH(1) karena 1 adalah cakram terkecil'], ['Program menampilkan langkah yang sama berulang-ulang']], 1, codeView(H('sari')))), 1600) });
-        wrap.append(el('p', { class: 'prompt' }, 'Program Sari tidak memakai JIKA, sehingga tidak punya kasus dasar.'), tr); }
-      else if (r === 8) { const tr = treeTracer(2, 'bayu', { onEnd: () => setTimeout(then(() => rowsChoose(wrap, ctx, { prompt: 'Program Bayu: baris 7 PINDAH(n − 1, bantu, asal, tujuan)', rows: [['k', 'Keluaran', ['1: A → B, 2: A → C, 1: B → A', '1: A → B, 2: A → C, 1: B → C', '1: A → C, 2: A → B, 1: C → A'], '1: A → B, 2: A → C, 1: B → A'], ['a', 'Di akhir', ['cakram 2 di C, cakram 1 kembali ke A', 'keduanya di C', 'cakram 1 di B, cakram 2 di C'], 'cakram 2 di C, cakram 1 kembali ke A'], ['p', 'Apakah menaranya pindah?', ['ya', 'tidak'], 'tidak', 'Di baris 7 tujuan dan asal tertukar, jadi cakram 1 dikirim ke tiang yang salah.']], done: next })), 1600) });
-        wrap.append(el('p', { class: 'prompt' }, 'Program Bayu: telusuri PINDAH(2, A, C, B)'), tr); }
-      else rowsChoose(wrap, ctx, { prompt: 'Banyak langkah untuk n cakram adalah L(n) = 2ⁿ − 1. Berapa lama waktunya?', rows: [['5', 'L(5)', ['31', '32', '25', '16'], '31'], ['10', 'L(10)', ['1.023', '1.024', '512', '100'], '1.023'], ['r', '2ⁿ − 1 untuk n = 1 sampai 5', ['benar: 1, 3, 7, 15, 31', 'salah'], 'benar: 1, 3, 7, 15, 31'], ['t', '10 cakram, 1 langkah per detik', ['kira-kira 17 menit', 'kira-kira 10 menit', 'kira-kira 1 jam', 'kira-kira 17 detik'], 'kira-kira 17 menit', '1.023 detik ≈ 17 menit.'], ['64', '64 cakram (2⁶⁴ − 1 = 18.446.744.073.709.551.615 detik)', ['kira-kira 585 miliar tahun', 'kira-kira 585 tahun', 'kira-kira 64 tahun', 'kira-kira 13,8 miliar tahun'], 'kira-kira 585 miliar tahun', 'Jauh lebih lama dari umur alam semesta, sekitar 13,8 miliar tahun.'], ['x', 'Cakram bertambah 1, langkahnya menjadi', ['kira-kira 2 kali lipat', 'bertambah 1', 'kira-kira 10 kali lipat'], 'kira-kira 2 kali lipat'], ['g', 'Tantangan tiang sebelah: 1 · 2 · 3 cakram', ['2 · 8 · 26', '1 · 3 · 7', '2 · 6 · 18', '2 · 4 · 8'], '2 · 8 · 26', 'Polanya 3ⁿ − 1, atau L(n) = 3 × L(n − 1) + 2.']], done: next });
+      else if (r === 7) { const tr = treeTracer(2, 'sari', { onEnd: () => setTimeout(then(() => ask('Sari menghapus baris 2–4. Apa yang terjadi ketika PINDAH(2, A, C, B) dijalankan?', [['Pemanggilannya tidak pernah berhenti. PINDAH(1) memanggil PINDAH(0), lalu PINDAH(−1), dan seterusnya tanpa menampilkan satu langkah pun, sampai tempat pencatat pemanggilan habis', true], ['Program menampilkan 3 langkah, lalu berhenti'], ['Program berhenti di PINDAH(1) karena 1 adalah cakram terkecil'], ['Program menampilkan langkah yang sama berulang-ulang']], 1, codeView(H('sari')))), 1600) });
+        wrap.append(el('p', { class: 'prompt' }, 'Program Sari tidak memakai JIKA, sehingga tidak memiliki kasus dasar.'), tr); }
+      else if (r === 8) { const tr = treeTracer(2, 'bayu', { onEnd: () => setTimeout(then(() => rowsChoose(wrap, ctx, { prompt: 'Di program Bayu, baris 7 berisi PINDAH(n − 1, bantu, asal, tujuan).', rows: [['k', 'Keluaran', ['1: A → B, 2: A → C, 1: B → A', '1: A → B, 2: A → C, 1: B → C', '1: A → C, 2: A → B, 1: C → A'], '1: A → B, 2: A → C, 1: B → A'], ['a', 'Di akhir', ['cakram 2 di C, cakram 1 kembali ke A', 'keduanya di C', 'cakram 1 di B, cakram 2 di C'], 'cakram 2 di C, cakram 1 kembali ke A'], ['p', 'Apakah menaranya pindah?', ['ya', 'tidak'], 'tidak', 'Di baris 7, tujuan dan asalnya tertukar, jadi cakram 1 dikirim ke tiang yang salah.']], done: next })), 1600) });
+        wrap.append(el('p', { class: 'prompt' }, 'Telusuri PINDAH(2, A, C, B) di program Bayu.'), tr); }
+      else rowsChoose(wrap, ctx, { prompt: 'Jumlah langkah untuk n cakram adalah L(n) = 2ⁿ − 1. Berapa lama waktunya?', rows: [['5', 'L(5)', ['31', '32', '25', '16'], '31'], ['10', 'L(10)', ['1.023', '1.024', '512', '100'], '1.023'], ['r', '2ⁿ − 1 untuk n = 1 sampai 5', ['benar: 1, 3, 7, 15, 31', 'salah'], 'benar: 1, 3, 7, 15, 31'], ['t', '10 cakram, 1 langkah per detik', ['kira-kira 17 menit', 'kira-kira 10 menit', 'kira-kira 1 jam', 'kira-kira 17 detik'], 'kira-kira 17 menit', '1.023 detik ≈ 17 menit.'], ['64', '64 cakram (2⁶⁴ − 1 = 18.446.744.073.709.551.615 detik)', ['kira-kira 585 miliar tahun', 'kira-kira 585 tahun', 'kira-kira 64 tahun', 'kira-kira 13,8 miliar tahun'], 'kira-kira 585 miliar tahun', 'Waktu ini jauh lebih lama daripada umur alam semesta, yaitu sekitar 13,8 miliar tahun.'], ['x', 'Cakram bertambah 1, langkahnya menjadi', ['kira-kira 2 kali lipat', 'bertambah 1', 'kira-kira 10 kali lipat'], 'kira-kira 2 kali lipat'], ['g', 'Tantangan tiang sebelah: 1 · 2 · 3 cakram', ['2 · 8 · 26', '1 · 3 · 7', '2 · 6 · 18', '2 · 4 · 8'], '2 · 8 · 26', 'Polanya 3ⁿ − 1, atau L(n) = 3 × L(n − 1) + 2.']], done: next });
     }
     render();
   },
@@ -171,10 +171,10 @@ function createGame(root, ctx) {
   let n = 3; let rule = 'bebas'; let g = null; let timer = null;
   const draw = () => {
     if (timer) { clearInterval(timer); timer = null; }
-    g = game(n, { ctx, rule, note: rule === 'sebelah' ? 'Aturan baru: hanya ke tiang sebelah (A ↔ B, B ↔ C).' : 'Seret cakram teratas ke tiang lain, atau ketuk tiang asal lalu tiang tujuan.', onDone: (k, ms, min) => { ctx.sound.good(); say(g.querySelector('.reveal'), k === min ? '' : 'bad', k === min ? `Selesai dalam ${k} langkah: paling sedikit!` : `Selesai dalam ${k} langkah. Paling sedikit ${min}.`); } });
+    g = game(n, { ctx, rule, note: rule === 'sebelah' ? 'Menurut aturan baru, cakram hanya boleh pindah ke tiang sebelahnya (A ↔ B dan B ↔ C).' : 'Seret cakram teratas ke tiang lain, atau ketuk tiang asal, lalu tiang tujuannya.', onDone: (k, ms, min) => { ctx.sound.good(); say(g.querySelector('.reveal'), k === min ? '' : 'bad', k === min ? `Selesai dalam ${k} langkah: paling sedikit!` : `Selesai dalam ${k} langkah. Paling sedikit ${min}.`); } });
     const show = () => { g.reset(); const ms = rule === 'sebelah' ? geser(n) : solve(n); let k = 0; timer = setInterval(() => { if (k >= ms.length) { clearInterval(timer); timer = null; return; } const [, a, b] = ms[k++]; tapPeg(a); tapPeg(b); }, n > 5 ? 150 : 600); };
     const tapPeg = (t) => g.querySelector(`[data-t="${t}"]`)?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
-    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Menara Hanoi: pindahkan semua cakram ke tiang C. Cakram besar tidak boleh di atas cakram kecil.'),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Pindahkan semua cakram Menara Hanoi ke tiang C. Cakram besar tidak boleh berada di atas cakram kecil.'),
       el('div', { class: 'hn-atur' }, stepper(n, (v) => { n = v; draw(); }, { min: 1, max: 7, label: 'cakram' }),
         el('div', { class: 'seg' }, [['bebas', 'aturan biasa'], ['sebelah', 'tantangan: tiang sebelah']].map(([k, t]) => onTap(el('button', { class: `seg-btn ${rule === k ? 'on' : ''}`, type: 'button' }, t), () => { rule = k; draw(); }))),
         button('▶ Tunjukkan langkah terbaik', show)), g);
@@ -188,7 +188,7 @@ function createTree(root, ctx) {
   let n = 3; let v = 'benar'; let tr = null;
   const draw = () => {
     tr?.stop(); tr = treeTracer(n, v);
-    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Pohon pemanggilan: pilih banyak cakram dan versi prosedur, lalu jalankan untuk melihat setiap pemanggilan PINDAH.'),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Ini adalah pohon pemanggilan. Pilih banyaknya cakram dan versi prosedurnya, lalu jalankan untuk melihat setiap pemanggilan PINDAH.'),
       el('div', { class: 'hn-atur' }, stepper(n, (x) => { n = x; draw(); }, { min: 1, max: 4, label: 'cakram' }),
         el('div', { class: 'seg' }, [['benar', 'prosedur benar'], ['sari', 'Sari: tanpa kasus dasar'], ['bayu', 'Bayu: baris 7 tertukar']].map(([k, t]) => onTap(el('button', { class: `seg-btn ${v === k ? 'on' : ''}`, type: 'button' }, t), () => { v = k; draw(); }))),
         button('▶ Selesaikan dengan rekursi', () => tr.play(), 'primary')), tr);
@@ -209,7 +209,7 @@ function createTeams(root, ctx) {
       const g = game(n, { ctx, note: 'Setiap tim memindahkan satu cakram, lalu giliran tim berikutnya.', onMove: () => { team = (team + 1) % nT; setHead(); },
         onDone: (k, ms, min) => {
           const p = k === min ? 3 : 1; for (let t = 0; t < nT; t++) pts[t] += p; ctx.sound.good();
-          say(g.querySelector('.reveal'), k === min ? '' : 'bad', k === min ? `Selesai dalam ${k} langkah, paling sedikit! Setiap tim +3.` : `Selesai dalam ${k} langkah (paling sedikit ${min}). Setiap tim +1.`);
+          say(g.querySelector('.reveal'), k === min ? '' : 'bad', k === min ? `Selesai dalam ${k} langkah, dan itu paling sedikit! Setiap tim mendapat 3 poin.` : `Selesai dalam ${k} langkah, padahal bisa dengan ${min} langkah. Setiap tim mendapat 1 poin.`);
           wrap.querySelector('.pb-skor')?.replaceWith(scoreBar(pts, -1)); round++; setTimeout(turn, 4200);
         } });
       wrap.replaceChildren(scoreBar(pts, team), head, g); setHead();

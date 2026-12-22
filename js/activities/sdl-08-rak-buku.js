@@ -37,7 +37,7 @@ function book(n, { open = true, cls = '' } = {}) {
 
 // Cara A, guided: the book in hand meets each book on the table; tap
 // "Tukar" when the table book is smaller, "Tidak" otherwise.
-function caraA(wrap, ctx, data, next, prompt = 'Cara A, cari yang terkecil: kamu memegang satu buku, lalu membandingkannya dengan buku di meja satu per satu. Jika buku di meja lebih kecil, tekan Tukar. Jika tidak, tekan Tidak tukar. Buku terkecil masuk ke rak, lalu ulangi.') {
+function caraA(wrap, ctx, data, next, prompt = 'Cara A adalah mencari buku yang terkecil. Kamu memegang satu buku, lalu membandingkannya dengan buku di meja satu per satu. Jika buku di meja lebih kecil, tekan Tukar. Jika tidak, tekan Tidak tukar. Buku yang terkecil masuk ke rak, lalu caranya diulangi.') {
   let table = data.slice();
   let shelf = [];
   let hand = table.shift();
@@ -88,7 +88,7 @@ function caraA(wrap, ctx, data, next, prompt = 'Cara A, cari yang terkecil: kamu
       ctx.mistake();
       shake(tableEl.children[k]);
       msg.className = 'reveal bad';
-      msg.textContent = smaller ? `${table[k]} lebih kecil dari ${hand}: tukar!` : `${table[k]} lebih besar: tidak perlu ditukar.`;
+      msg.textContent = smaller ? `${table[k]} lebih kecil daripada ${hand}, jadi tukar!` : `${table[k]} lebih besar, jadi tidak perlu ditukar.`;
       return;
     }
     msg.className = 'reveal';
@@ -111,7 +111,7 @@ function caraA(wrap, ctx, data, next, prompt = 'Cara A, cari yang terkecil: kamu
 
 // Cara B, guided: the next book walks left along the shelf; "Geser" while
 // the shelf book is bigger, "Sisipkan" when it is not (or at the start).
-function caraB(wrap, ctx, data, next, prompt = 'Cara B, sisipkan satu per satu: ambil buku sesuai urutan datang, lalu bandingkan dengan buku di rak mulai dari kanan. Jika buku di rak lebih besar, tekan Geser. Jika tidak, tekan Sisipkan di sini.') {
+function caraB(wrap, ctx, data, next, prompt = 'Cara B adalah menyisipkan buku satu per satu. Ambil buku sesuai urutan datangnya, lalu bandingkan dengan buku di rak mulai dari kanan. Jika buku di rak lebih besar, tekan Geser. Jika tidak, tekan Sisipkan di sini.') {
   const queue = data.slice();
   const shelf = [queue.shift()];
   let cur = queue.shift();
@@ -151,7 +151,7 @@ function caraB(wrap, ctx, data, next, prompt = 'Cara B, sisipkan satu per satu: 
   function act(shift) {
     if (tools.hidden) return;
     if (pos === 0) {
-      if (shift) { ctx.mistake(); msg.className = 'reveal bad'; msg.textContent = 'Sudah di ujung kiri: sisipkan!'; return; }
+      if (shift) { ctx.mistake(); msg.className = 'reveal bad'; msg.textContent = 'Bukunya sudah di ujung kiri, jadi sisipkan!'; return; }
       place();
       return;
     }
@@ -160,7 +160,7 @@ function caraB(wrap, ctx, data, next, prompt = 'Cara B, sisipkan satu per satu: 
       ctx.mistake();
       shake(shelfEl);
       msg.className = 'reveal bad';
-      msg.textContent = bigger ? `${shelf[pos - 1]} lebih besar dari ${cur}: geser ke kiri.` : `${shelf[pos - 1]} lebih kecil: sisipkan di sini.`;
+      msg.textContent = bigger ? `${shelf[pos - 1]} lebih besar daripada ${cur}, jadi geser ke kiri.` : `${shelf[pos - 1]} lebih kecil, jadi sisipkan di sini.`;
       return;
     }
     msg.textContent = '';
@@ -180,7 +180,7 @@ function caraB(wrap, ctx, data, next, prompt = 'Cara B, sisipkan satu per satu: 
 
 // Free sorting: books are closed; tap two to peek and compare, drag books
 // onto the shelf. Solved when the shelf is full and in order.
-function freeSort(wrap, ctx, data, next, prompt = 'Susun buku di rak dari nomor terkecil di kiri. Buku tertutup, jadi ketuk dua buku untuk membuka dan membandingkannya, lalu seret buku ke tempatnya di rak.') {
+function freeSort(wrap, ctx, data, next, prompt = 'Susun buku di rak dari nomor terkecil di kiri. Semua bukunya tertutup, jadi ketuk dua buku untuk membuka dan membandingkannya, lalu seret buku ke tempatnya di rak.') {
   let peek = [];
   let count = 0;
   let done = false;
@@ -230,13 +230,13 @@ function freeSort(wrap, ctx, data, next, prompt = 'Susun buku di rak dari nomor 
         done = true;
         nodes.forEach((x) => { show(x, true); x.classList.add('locked'); });
         msg.className = 'reveal';
-        msg.textContent = `Rak rapi dengan ${count} perbandingan!`;
+        msg.textContent = `Raknya sudah rapi! Kamu melakukan ${count} perbandingan.`;
         next(count);
       } else {
         ctx.mistake();
         shake(shelf);
         msg.className = 'reveal bad';
-        msg.textContent = 'Rak sudah penuh tetapi belum urut. Bandingkan lagi dan tukar posisinya.';
+        msg.textContent = 'Raknya sudah penuh, tetapi belum urut. Bandingkan lagi dan tukar posisinya.';
       }
     }
   });
@@ -253,9 +253,9 @@ export default {
   source: { name: 'CS Unplugged: Sorting Algorithms', url: 'https://www.csunplugged.org/en/topics/sorting-algorithms/' },
   rounds: 6,
   maxPlayers: 4,
-  goal: 'Murid mengurutkan buku dengan dua cara (cari yang terkecil dan sisipkan satu per satu), menghitung perbandingan, dan memilih cara yang cocok untuk rak yang hampir rapi.',
+  goal: 'Murid mengurutkan buku dengan dua cara, yaitu mencari yang terkecil dan menyisipkan satu per satu. Murid menghitung perbandingannya dan memilih cara yang cocok untuk rak yang hampir rapi.',
   extraModes: [
-    { id: 'bebas', icon: '📖', label: 'Rak Bebas', desc: 'Rapikan rak dengan caramu sendiri: buku tertutup, bandingkan dua sekaligus lalu seret ke rak. Pilih urutan datang, hampir rapi, atau terbalik.', create: createFree },
+    { id: 'bebas', icon: '📖', label: 'Rak Bebas', desc: 'Rapikan rak dengan caramu sendiri. Semua buku tertutup, jadi bandingkan dua buku sekaligus, lalu seret ke rak. Pilih urutan datang, hampir rapi, atau terbalik.', create: createFree },
     { id: 'duel', icon: '⚖️', label: 'Cara A lawan Cara B', desc: 'Dua tim merapikan rak yang sama, satu dengan Cara A dan satu dengan Cara B, lalu membandingkan banyak perbandingannya.', create: createDuel },
   ],
   create(root, ctx) {
@@ -269,18 +269,18 @@ export default {
       else if (r === 1) caraB(wrap, ctx, ARRIVE, next);
       else if (r === 2) {
         choice(wrap, {
-          prompt: 'Besoknya petugas menemukan rak yang hampir rapi: 372, 398, 428, 595, 520, 641, 745, 912. Hanya 595 dan 520 yang tertukar. Kalau dirapikan dengan Cara B, berapa perbandingan yang dibutuhkan? Ketuk jawabanmu.', ctx, onRight: next, columns: 4,
+          prompt: 'Besoknya petugas menemukan rak yang hampir rapi, yaitu 372, 398, 428, 595, 520, 641, 745, 912. Hanya 595 dan 520 yang tertukar. Kalau dirapikan dengan Cara B, berapa perbandingan yang dibutuhkan? Ketuk jawabanmu.', ctx, onRight: next, columns: 4,
           options: [8, 14, 21, 28].map((x) => ({ label: String(x), correct: x === countB(ALMOST) })),
         });
       } else if (r === 3) {
         choice(wrap, {
-          prompt: `Untuk rak yang hampir rapi, Cara A tetap butuh ${countA(ALMOST)} perbandingan, sedangkan Cara B hanya ${countB(ALMOST)}. Cara mana yang lebih cocok untuk merapikan rak yang hampir rapi? Ketuk jawabanmu.`, ctx, onRight: next, columns: 2,
+          prompt: `Untuk rak yang hampir rapi, Cara A tetap membutuhkan ${countA(ALMOST)} perbandingan, sedangkan Cara B hanya membutuhkan ${countB(ALMOST)} perbandingan. Cara mana yang lebih cocok untuk merapikan rak yang hampir rapi? Ketuk jawabanmu.`, ctx, onRight: next, columns: 2,
           options: [{ label: 'Cara A: cari yang terkecil' }, { label: 'Cara B: sisipkan satu per satu', correct: true }],
         });
       } else {
         const nums = ctx.rand.shuffle(Array.from({ length: 90 }, (_, i) => 100 + i * 10)).slice(0, 6);
-        if (r % 2) caraB(wrap, ctx, nums, next, 'Sekarang rapikan buku lain dengan Cara B: ambil buku satu per satu, bandingkan dengan buku di rak dari kanan, tekan Geser jika buku rak lebih besar, atau Sisipkan di sini jika tidak.');
-        else caraA(wrap, ctx, nums, next, 'Sekarang rapikan buku lain dengan Cara A: bandingkan buku di tangan dengan buku di meja satu per satu, tekan Tukar jika buku di meja lebih kecil, lalu taruh yang terkecil di rak.');
+        if (r % 2) caraB(wrap, ctx, nums, next, 'Sekarang rapikan buku lain dengan Cara B. Ambil buku satu per satu, lalu bandingkan dengan buku di rak mulai dari kanan. Tekan Geser jika buku di rak lebih besar. Jika tidak, tekan Sisipkan di sini.');
+        else caraA(wrap, ctx, nums, next, 'Sekarang rapikan buku lain dengan Cara A. Bandingkan buku di tangan dengan buku di meja satu per satu. Tekan Tukar jika buku di meja lebih kecil. Setelah itu, taruh buku yang terkecil di rak.');
       }
     }
     render();

@@ -79,9 +79,9 @@ function colorBoard(host, ctx, { murid = MURID, cap = 8, strict = false, session
     if (!g || locked()) return;
     e.preventDefault();
     const m = g.dataset.m;
-    if (strict && col[m]) { say(info, 'info', `${m} sudah di Sesi ${col[m]}.`); return; }
+    if (strict && col[m]) { say(info, 'info', `${m} sudah berada di Sesi ${col[m]}.`); return; }
     if (col[m] === sel) { delete col[m]; draw(); if (onChange) onChange(col, false); return; }
-    if (MAPEL.filter((x) => x !== m && col[x] === sel).length >= cap) { ctx.mistake(); shake(box); say(info, 'bad', `Sesi ${sel} sudah berisi ${cap} mata pelajaran. Ruang hanya ${cap}.`); if (onBad) onBad(m, 'ruang'); return; }
+    if (MAPEL.filter((x) => x !== m && col[x] === sel).length >= cap) { ctx.mistake(); shake(box); say(info, 'bad', `Sesi ${sel} sudah berisi ${cap} mata pelajaran. Ruangnya hanya ${cap}.`); if (onBad) onBad(m, 'ruang'); return; }
     const clash = neighbours(E, m).filter((x) => col[x] === sel);
     if (strict && clash.length) { ctx.mistake(); shake(box); say(info, 'bad', `${m} bentrok dengan ${clash.map((x) => `${x} (${E[key(m, x)].join(', ')})`).join(', ')} di Sesi ${sel}.`); if (onBad) onBad(m, 'bentrok'); return; }
     col[m] = sel; ctx.sound.tap();
@@ -123,11 +123,11 @@ function threadRound(wrap, ctx, { done }) {
   }
   function nextCard() {
     const missing = pairsOf(names[n]).filter((k) => !have.has(k));
-    if (missing.length) { ctx.mistake(); shake(box); say(msg, 'bad', `Masih ada benang untuk ${names[n]}: ${missing.length}.`); return; }
+    if (missing.length) { ctx.mistake(); shake(box); say(msg, 'bad', `Masih ada ${missing.length} benang untuk ${names[n]}.`); return; }
     ctx.sound.tap();
     n++;
     first = null;
-    if (n < names.length) { draw(); say(msg, 'info', 'Rentangkan benang antara setiap dua ujian murid ini, lalu ketuk Lengkap.'); return; }
+    if (n < names.length) { draw(); say(msg, 'info', 'Rentangkan benang antara setiap dua ujian murid ini, lalu tekan Lengkap.'); return; }
     fin = true;
     fill(tools);
     box.innerHTML = graphSvg(E);
@@ -153,7 +153,7 @@ function threadRound(wrap, ctx, { done }) {
   fill(tools, button('✓ Benang kartu ini lengkap', nextCard, 'primary'));
   wrap.append(card, box, tools, msg);
   draw();
-  say(msg, 'info', 'Rentangkan benang antara setiap dua ujian murid ini, lalu ketuk Lengkap.');
+  say(msg, 'info', 'Rentangkan benang antara setiap dua ujian murid ini, lalu tekan Lengkap.');
 }
 
 // Misi 3 and 5: the session board. Tap a subject card, then a session column.
@@ -187,7 +187,7 @@ function sessionBoard(host, ctx, { murid = MURID, sessions = 5, cap = 8, start =
     if (b.lock || !sel) return;
     const m = sel;
     if (col[m] === s) { sel = null; draw(); return; }
-    if (s && MAPEL.filter((x) => x !== m && col[x] === s).length >= cap) { ctx.mistake(); shake(cols); say(status, 'bad', `Sesi ${s} sudah berisi ${cap}: ruang hanya ${cap}.`); return; }
+    if (s && MAPEL.filter((x) => x !== m && col[x] === s).length >= cap) { ctx.mistake(); shake(cols); say(status, 'bad', `Sesi ${s} sudah berisi ${cap}, padahal ruangnya hanya ${cap}.`); return; }
     const before = protests(murid, col).length;
     if (s) col[m] = s; else delete col[m];
     sel = null;
@@ -210,9 +210,9 @@ function boardRound(wrap, ctx, { murid = MURID, cap = 8, sessions = 5, start = {
   const host = el('div', { class: 'rk13-papan' });
   wrap.append(host, msg);
   const check = (col, angry) => {
-    if (!MAPEL.every((m) => col[m]) || angry.length) { if (angry.length) say(msg, 'bad', `Protes dari ${angry.join(', ')}: dua ujian mereka di sesi yang sama.`); else say(msg, 'info', intro); return false; }
+    if (!MAPEL.every((m) => col[m]) || angry.length) { if (angry.length) say(msg, 'bad', `Ada protes dari ${angry.join(', ')}, karena dua ujian mereka berada di sesi yang sama.`); else say(msg, 'info', intro); return false; }
     const n = usedSessions(col);
-    if (n > best) { say(msg, 'info', `Tanpa protes, tetapi ${n} sesi. Bisa lebih hemat?`); return false; }
+    if (n > best) { say(msg, 'info', `Tidak ada protes, tetapi jadwalnya memakai ${n} sesi. Bisakah lebih hemat?`); return false; }
     b.lock = true;
     ctx.sound.good();
     say(msg, '', win(col, n));
@@ -236,14 +236,14 @@ function robotRound13(wrap, ctx, { order, robot, rule, done }) {
     const cur = g.steps[k];
     box.innerHTML = graphSvg(E, { col, cur: cur?.m, lit: cur ? neighbours(E, cur.m).filter((x) => col[x]).map((x) => key(cur.m, x)) : [] });
     fill(row, el('span', { class: 'rk13-robot' }, '🤖 ', el('b', null, robot), el('small', null, rule)), g.steps.map((s, j) => el('span', { class: `ju-kartu ${j === k ? 'kini' : ''}`, style: j < k ? { background: SESI[s.s - 1] } : {} }, s.m, j < k ? el('small', null, `Sesi ${s.s}`) : null)));
-    if (cur) say(msg, 'info', `${cur.m}: ${cur.used.length ? `tetangga sudah memakai Sesi ${cur.used.join(', ')}` : 'belum ada tetangga bersesi'}. Sesi berapa yang dipilih robot?`);
+    if (cur) say(msg, 'info', `${cur.m}: ${cur.used.length ? `tetangganya sudah memakai Sesi ${cur.used.join(', ')}` : 'tetangganya belum ada yang mendapat sesi'}. Sesi berapa yang dipilih robot?`);
   };
   const pick = (s) => {
     const cur = g.steps[k];
     if (!cur) return;
-    if (s !== cur.s) { ctx.mistake(); shake(box); say(msg, 'bad', cur.used.includes(s) ? `Sesi ${s} sudah dipakai tetangga ${cur.m}.` : 'Robot memilih nomor sesi terkecil yang masih bebas.'); return; }
+    if (s !== cur.s) { ctx.mistake(); shake(box); say(msg, 'bad', cur.used.includes(s) ? `Sesi ${s} sudah dipakai oleh tetangga ${cur.m}.` : 'Robot memilih nomor sesi terkecil yang masih bebas.'); return; }
     col[cur.m] = s; k++; ctx.sound.tap(); draw();
-    if (k === g.steps.length) { say(msg, '', `${robot}: ${g.n} sesi. Derajat terbesar 5, jadi robot rakus tidak pernah butuh lebih dari 6.`); done(g); }
+    if (k === g.steps.length) { say(msg, '', `${robot} memakai ${g.n} sesi. Derajat terbesarnya 5, jadi robot rakus tidak pernah membutuhkan lebih dari 6.`); done(g); }
   };
   wrap.append(row, box, el('div', { class: 'seg ju-sesi' }, SESI.map((c, i) => onTap(el('button', { class: 'seg-btn ju-warna', type: 'button', style: { '--w': c } }, `Sesi ${i + 1}`), () => pick(i + 1)))), msg);
   draw();
@@ -297,7 +297,7 @@ function eventRound13(wrap, ctx, { events, done }) {
       if (v !== dir) { ctx.mistake(); shake(e?.currentTarget || tools); say(msg, 'bad', 'Lihat benang yang muncul atau hilang. Coba lagi.'); return; }
       ctx.sound.good();
       fill(tools);
-      const intro = `Tebakan benar: ${best} sesi. Susun ulang sampai tidak ada protes.`;
+      const intro = `Tebakanmu benar, yaitu ${best} sesi. Susun ulang sampai tidak ada protes.`;
       msg.remove();
       const after = () => { n++; if (n < events.length) setTimeout(() => { if (area.isConnected) show(); }, 3000); else done(); };
       const r = boardRound(area, ctx, { murid, start: base, intro, win: (col, k) => `${k} sesi tanpa protes. ${ev.why}`, done: after });
@@ -331,31 +331,31 @@ function randomEvent(rand) {
 }
 
 const KEJADIAN13 = {
-  iwan: { text: 'Iwan ternyata hanya perlu susulan Ekonomi.', murid: { ...MURID, Iwan: ['Eko'] }, why: 'Benang Eko–Sos hilang, tetapi Fis, Inf, Sos masih saling bentrok, jadi tidak bisa kurang dari 3.' },
-  joko: { text: 'Murid baru, Joko, perlu susulan Biologi, Fisika, dan Ekonomi.', murid: { ...MURID, Joko: ['Bio', 'Fis', 'Eko'] }, why: 'Benang Bio–Fis dan Bio–Eko baru: Bio, Fis, Inf, Eko, Sos kini saling bentrok.' },
-  kiki: { text: 'Murid baru, Kiki, perlu susulan Kimia dan Matematika Tingkat Lanjut.', murid: { ...MURID, Kiki: ['Kim', 'MTL'] }, why: 'Benang Kim–MTL baru, tetapi Kim dan MTL sudah beda sesi. Jadwal lama tetap sah.' },
+  iwan: { text: 'Iwan ternyata hanya perlu susulan Ekonomi.', murid: { ...MURID, Iwan: ['Eko'] }, why: 'Benang Eko–Sos hilang, tetapi Fis, Inf, dan Sos masih saling bentrok, jadi tidak bisa kurang dari 3.' },
+  joko: { text: 'Murid baru, Joko, perlu susulan Biologi, Fisika, dan Ekonomi.', murid: { ...MURID, Joko: ['Bio', 'Fis', 'Eko'] }, why: 'Ada benang baru Bio–Fis dan Bio–Eko, sehingga Bio, Fis, Inf, Eko, dan Sos sekarang saling bentrok.' },
+  kiki: { text: 'Murid baru, Kiki, perlu susulan Kimia dan Matematika Tingkat Lanjut.', murid: { ...MURID, Kiki: ['Kim', 'MTL'] }, why: 'Ada benang baru Kim–MTL, tetapi Kim dan MTL sudah beda sesi. Jadwal lama tetap sah.' },
 };
 
 const HEAD13 = {
   benang: ['Benang Bentrok', 'Sembilan murid harus ikut ujian susulan delapan mata pelajaran. Dua ujian yang diikuti murid yang sama bentrok, jadi tidak boleh di sesi yang sama. Hubungkan setiap pasangan ujian yang bentrok dengan benang. Gambar ini disebut graf bentrok.'],
-  robot: ['Robot Penjadwal', 'Robot penjadwal memakai cara rakus: untuk setiap ujian, pilih sesi bernomor terkecil yang belum dipakai ujian tetangganya di graf bentrok. Ketuk sesi yang akan dipilih robot untuk setiap ujian.'],
+  robot: ['Robot Penjadwal', 'Robot penjadwal memakai cara rakus. Untuk setiap ujian, robot memilih sesi bernomor terkecil yang belum dipakai ujian tetangganya di graf bentrok. Ketuk sesi yang akan dipilih robot untuk setiap ujian.'],
   warnai: ['Warnai Jadwal', 'Setiap sesi ujian seperti satu warna, dan ujian yang terhubung benang tidak boleh berwarna sama. Tempel kartu mata pelajaran di papan sesi. Jadwal harus lolos uji protes, yaitu tidak ada murid yang ujiannya bentrok, dengan sesi sesedikit mungkin.'],
-  bukti: ['Bukti Hemat', 'Bagaimana kita tahu jadwal tidak bisa lebih hemat? Bila ada beberapa ujian yang semuanya saling bentrok, setiap ujian itu butuh sesi sendiri. Temukan bukti bahwa jadwal tidak bisa kurang dari 4 sesi.'],
-  kejadian: ['Kartu Kejadian', 'Data murid berubah, sehingga benang bentrok bertambah atau berkurang. Tebak apakah banyak sesi naik, turun, atau tetap, lalu perbaiki jadwalnya.'],
+  bukti: ['Bukti Hemat', 'Bagaimana kita tahu jadwal tidak bisa lebih hemat? Jika ada beberapa ujian yang semuanya saling bentrok, setiap ujian itu membutuhkan sesi sendiri. Temukan bukti bahwa jadwal tidak bisa kurang dari 4 sesi.'],
+  kejadian: ['Kartu Kejadian', 'Data murid berubah, sehingga benang bentrok bertambah atau berkurang. Tebak apakah jumlah sesinya naik, turun, atau tetap, lalu perbaiki jadwalnya.'],
   boss: ['Dua Ruang', 'Hanya ada dua ruang ujian, jadi setiap sesi paling banyak berisi 2 ujian. Ujian yang bentrok tetap tidak boleh satu sesi. Ketuk kartu ujian, lalu ketuk sesinya. Susun jadwal dengan sesi sesedikit mungkin.'],
 };
 
 export default {
   id: 'sma-13-jadwal-ujian',
   title: 'Jadwal Ujian Tanpa Bentrok',
-  topic: 'Pewarnaan graf: cara rakus, urutan derajat, dan batas bawah',
+  topic: 'Pewarnaan graf, cara rakus, urutan derajat, dan batas bawah',
   jenjang: 'sma',
   age: '16–18 th',
   icon: '🗓️',
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid menggambar graf bentrok dari daftar murid, mewarnainya dengan cara rakus menurut urutan daftar dan menurut derajat, membuktikan banyak sesi paling sedikit dengan kelompok yang saling bentrok, dan menyesuaikan jadwal ketika data atau batas ruang berubah.',
+  goal: 'Murid menggambar graf bentrok dari daftar murid dan mewarnainya dengan cara rakus menurut urutan daftar dan menurut derajat. Murid juga membuktikan jumlah sesi paling sedikit dengan kelompok yang saling bentrok, serta menyesuaikan jadwal ketika data atau batas ruang berubah.',
   extraModes: [
     { id: 'papan', icon: '🗂️', label: 'Papan Jadwal', desc: 'Warnai bebas dengan pemeriksa bentrok, ubah data ujian setiap murid, jalankan cara rakus langkah demi langkah, dan batasi dua ruang per sesi.', create: createBoard },
     { id: 'giliran', icon: '🔁', label: 'Warna Bergiliran', desc: 'Tim bergantian mewarnai satu mata pelajaran. Warna yang bentrok ditolak dan mengurangi poin tim.', create: createTeams },
@@ -375,13 +375,13 @@ export default {
       if (r === 0) { head('benang', 1); threadRound(wrap, ctx, { done: () => next(5200) }); }
       else if (r === 1) { head('robot', 2); robotRound13(wrap, ctx, { order: MAPEL, robot: 'Robot Daftar', rule: 'urutan daftar', done: () => next(5200) }); }
       else if (r === 2) { head('robot', 2); robotRound13(wrap, ctx, { order: byDegree(E), robot: 'Robot Derajat', rule: 'derajat terbesar dulu', done: () => next(5200) }); }
-      else if (r === 3) { head('warnai', 3); boardRound(wrap, ctx, { intro: 'Ketuk kartu mata pelajaran, lalu ketuk kolom sesinya.', win: (col, n) => `${n} sesi tanpa protes. Ada 576 cara mewarnai dengan 4 sesi bernomor.`, done: () => next(5200) }); }
+      else if (r === 3) { head('warnai', 3); boardRound(wrap, ctx, { intro: 'Ketuk kartu mata pelajaran, lalu ketuk kolom sesinya.', win: (col, n) => `Jadwalnya memakai ${n} sesi tanpa protes. Ada 576 cara mewarnai dengan 4 sesi bernomor.`, done: () => next(5200) }); }
       else if (r === 4) { head('bukti', 4); cliqueRound(wrap, ctx, { done: () => next(5600) }); }
       else if (r === 5) { head('kejadian', 5); eventRound13(wrap, ctx, { events: [KEJADIAN13.iwan], done: () => next(5600) }); }
       else if (r === 6) { head('kejadian', 5); eventRound13(wrap, ctx, { events: [KEJADIAN13.joko], done: () => next(5600) }); }
-      else if (r === 7) { head('warnai', 3); boardRound(wrap, ctx, { murid: kelas, intro: 'Kelas lain, murid lain. Ketuk kartu, lalu ketuk kolom sesinya.', win: (col, n) => `${n} sesi tanpa protes: paling sedikit untuk kelas ini.`, done: () => next(5200) }); }
+      else if (r === 7) { head('warnai', 3); boardRound(wrap, ctx, { murid: kelas, intro: 'Ini kelas lain dengan murid yang lain. Ketuk kartu, lalu ketuk kolom sesinya.', win: (col, n) => `Jadwalnya memakai ${n} sesi tanpa protes, dan itu yang paling sedikit untuk kelas ini.`, done: () => next(5200) }); }
       else if (r === 8) { head('kejadian', 5); eventRound13(wrap, ctx, { events: [KEJADIAN13.kiki, acak], done: () => next(5600) }); }
-      else { head('boss', 'Bos'); boardRound(wrap, ctx, { cap: 2, intro: 'Setiap sesi paling banyak 2 kartu. Berapa sesi paling sedikit?', win: (col, n) => `${n} sesi: 8 ujian, 2 per sesi. Hanya ada 4 jadwal seperti ini (tanpa melihat nomor sesi).`, done: () => next(5600) }); }
+      else { head('boss', 'Bos'); boardRound(wrap, ctx, { cap: 2, intro: 'Setiap sesi berisi paling banyak 2 kartu. Berapa sesi yang paling sedikit?', win: (col, n) => `Ada ${n} sesi untuk 8 ujian, dan setiap sesi berisi 2 ujian. Hanya ada 4 jadwal seperti ini, tanpa melihat nomor sesinya.`, done: () => next(5600) }); }
     }
     render();
   },
@@ -427,7 +427,7 @@ function createTeams(root, ctx) {
     let team = 0;
     const best = fewest(edges());
     const head = el('div');
-    const msg = el('p', { class: 'reveal hint' }, `Pilih sesi lalu ketuk satu mata pelajaran. Warna tanpa bentrok +1, bentrok −1. Usahakan ${best} sesi saja.`);
+    const msg = el('p', { class: 'reveal hint' }, `Pilih sesi lalu ketuk satu mata pelajaran. Warna tanpa bentrok menambah 1 poin, sedangkan warna yang bentrok mengurangi 1 poin. Usahakan hanya memakai ${best} sesi.`);
     const drawHead = () => head.replaceChildren(scoreBar(pts, team), el('p', { class: 'prompt' }, `Giliran Tim ${team + 1}`));
     wrap.replaceChildren(head);
     drawHead();
@@ -436,14 +436,14 @@ function createTeams(root, ctx) {
       strict: true,
       sessions: 6,
       locked: () => fin,
-      onBad() { pts[team]--; say(msg, 'bad', `Bentrok! Tim ${team + 1} −1.`); team = (team + 1) % n; drawHead(); },
+      onBad() { pts[team]--; say(msg, 'bad', `Bentrok! Tim ${team + 1} kehilangan 1 poin.`); team = (team + 1) % n; drawHead(); },
       onChange(col, ok, m) {
         if (!m) return;
         pts[team]++; ctx.sound.good(); team = (team + 1) % n; drawHead();
         if (Object.keys(col).length === 8) {
           fin = true;
           const used = new Set(Object.values(col)).size;
-          say(msg, '', `Semua terwarnai: ${used} sesi (paling sedikit ${best}).`);
+          say(msg, '', `Semuanya sudah diwarnai dengan ${used} sesi, sedangkan yang paling sedikit ${best} sesi.`);
           setTimeout(() => finishBoard(wrap, ctx, { title: `Jadwal ${used} sesi; paling sedikit ${best}.`, pts, again: () => pickTeams(wrap, 'Warna Bergiliran', start) }), 3000);
         }
       },

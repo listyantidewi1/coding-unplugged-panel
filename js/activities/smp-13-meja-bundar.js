@@ -150,7 +150,7 @@ function fillRound(wrap, ctx, { rule, starts, given = 0, turns, prompt, done }) 
     if (finishedFlag) return;
     const want = turn(structuredClone(st));
     const wrong = PEOPLE.filter((p) => pick[p] !== want[p]);
-    if (wrong.length) { draw(wrong); msg.className = 'reveal bad'; msg.textContent = `${wrong.join(', ')} belum tepat. Ingat: alat yang dipegang orang lain tidak bisa diambil, dan bila berebut, yang namanya lebih dulu menurut abjad menang.`; ctx.mistake(); shake(stage); return; }
+    if (wrong.length) { draw(wrong); msg.className = 'reveal bad'; msg.textContent = `${wrong.join(', ')} belum tepat. Ingat bahwa alat yang dipegang orang lain tidak bisa diambil. Jika dua orang berebut, orang yang namanya lebih dulu menurut abjad yang menang.`; ctx.mistake(); shake(stage); return; }
     turn(st);
     for (const p of PEOPLE) delete pick[p];
     ctx.sound.good();
@@ -158,12 +158,12 @@ function fillRound(wrap, ctx, { rule, starts, given = 0, turns, prompt, done }) 
       finishedFlag = true;
       draw();
       msg.className = 'reveal';
-      msg.textContent = st.eaten.size === PEOPLE.length ? `Semua sudah makan dalam ${st.rows.length} giliran.` : 'Semua menunggu dan tidak ada yang bisa makan: kebuntuan.';
+      msg.textContent = st.eaten.size === PEOPLE.length ? `Semua sudah makan dalam ${st.rows.length} giliran.` : 'Semua orang menunggu dan tidak ada yang bisa makan. Keadaan ini disebut kebuntuan.';
       done();
       return;
     }
     msg.className = 'reveal info';
-    msg.textContent = `Giliran ${st.turn} benar. Lanjut ke giliran ${st.turn + 1}.`;
+    msg.textContent = `Giliran ${st.turn} sudah benar. Lanjutkan ke giliran ${st.turn + 1}.`;
     draw();
   }
   draw();
@@ -195,19 +195,19 @@ export default {
       let solved = false;
       const next = () => { if (!solved) { solved = true; if (ctx.solved()) setTimeout(render, 2400); } };
       const ask = (prompt, opts, columns = 1, subject = null) => choice(wrap, { prompt, subject, ctx, shuffle: true, onRight: next, columns, options: opts.map(([l, correct]) => ({ label: String(l), correct })) });
-      if (r === 0) fillRound(wrap, ctx, { rule: 'A', turns: 3, prompt: `Empat sahabat makan di meja bundar, tetapi hanya ada 2 sendok dan 2 garpu. Setiap orang butuh sendok dan garpu di sebelahnya untuk makan. Aturan A: "${RULES.A}". Semua mulai pada giliran 1. Tentukan apa yang dilakukan setiap orang di setiap giliran.`, done: next });
-      else if (r === 1) { const st = run('A'); ask('Panah menunjuk ke orang yang memegang alat yang ditunggu. Bentuk apa yang terbentuk?', [['Lingkaran: Ani → Bayu → Citra → Dedi → Ani, semua menunggu selamanya', true], ['Garis lurus: Ani menunggu, yang lain makan'], ['Tidak ada panah, semua makan'], ['Dua pasangan yang saling menunggu']], 1, tableView(st)); }
-      else if (r === 2) fillRound(wrap, ctx, { rule: 'A', starts: { Dedi: 2 }, given: 1, prompt: 'Aturan A, tetapi Dedi datang terlambat (mulai giliran 2). Lanjutkan sampai semua makan.', done: next });
-      else if (r === 3) ask('Aturan yang sama bisa buntu (semua mulai bersamaan) atau lancar (Dedi terlambat). Apa pelajarannya tentang menguji program?', [['Kebuntuan hanya muncul pada urutan waktu tertentu, jadi program bisa lolos uji lalu buntu di lain waktu', true], ['Bila sekali lolos uji, program pasti benar'], ['Kebuntuan selalu terjadi pada percobaan pertama'], ['Program yang buntu cukup dijalankan ulang']]);
-      else if (r === 4) fillRound(wrap, ctx, { rule: 'B', prompt: `Sekarang pakai Aturan B: "${RULES.B}". Semua mulai pada giliran 1. Tentukan apa yang dilakukan setiap orang di setiap giliran.`, done: next });
-      else if (r === 5) ask('Mengapa aturan B tidak pernah buntu? Orang yang memegang garpu pasti sudah memegang …', [['sendok, jadi ia segera makan dan mengembalikan alatnya; lingkaran menunggu tidak terbentuk', true], ['garpu lain, jadi ia bisa makan dengan dua garpu'], ['tidak ada apa-apa, jadi ia menunggu'], ['piring, jadi pelayan membantunya']]);
-      else if (r === 6) ask('Aturan C (pelayan): 3 orang masing-masing memegang satu alat. Berapa alat yang masih di meja, dan paling banyak berapa orang bisa makan bersamaan?', [['1 alat tersisa, jadi seseorang bisa melengkapi alatnya; paling banyak 2 orang makan bersamaan', true], ['Tidak ada alat tersisa; 4 orang bisa makan bersamaan'], ['2 alat tersisa; 3 orang makan bersamaan'], ['1 alat tersisa; tetapi tetap buntu']]);
-      else if (r === 7) ask('Komputer TU memakai printer dan menunggu pemindai. Komputer Perpustakaan memakai pemindai dan menunggu printer. Aturan apa yang mencegah kebuntuan ini?', [['Semua komputer meminta printer dulu, baru pemindai (urutan yang sama untuk semua)', true], ['Setiap komputer memakai alat yang paling dekat dulu'], ['Komputer yang menunggu cukup menunggu lebih lama'], ['Tambah satu komputer lagi']]);
+      if (r === 0) fillRound(wrap, ctx, { rule: 'A', turns: 3, prompt: `Empat sahabat makan di meja bundar, tetapi hanya ada 2 sendok dan 2 garpu. Setiap orang membutuhkan sendok dan garpu di sebelahnya untuk makan. Aturan A berbunyi "${RULES.A}". Semua mulai pada giliran 1. Tentukan apa yang dilakukan setiap orang di setiap giliran.`, done: next });
+      else if (r === 1) { const st = run('A'); ask('Panah menunjuk ke orang yang memegang alat yang ditunggu. Bentuk apa yang muncul?', [['Lingkaran, yaitu Ani → Bayu → Citra → Dedi → Ani, dan semua menunggu selamanya', true], ['Garis lurus, karena Ani menunggu dan yang lain makan'], ['Tidak ada panah, karena semua makan'], ['Dua pasangan yang saling menunggu']], 1, tableView(st)); }
+      else if (r === 2) fillRound(wrap, ctx, { rule: 'A', starts: { Dedi: 2 }, given: 1, prompt: 'Kita memakai Aturan A lagi, tetapi Dedi datang terlambat dan baru mulai pada giliran 2. Lanjutkan sampai semua makan.', done: next });
+      else if (r === 3) ask('Aturan yang sama bisa buntu (semua mulai bersamaan) atau lancar (Dedi terlambat). Apa pelajaran yang bisa diambil tentang menguji program?', [['Kebuntuan hanya muncul pada urutan waktu tertentu, jadi program bisa lolos uji, lalu buntu di lain waktu', true], ['Jika sekali lolos uji, program pasti benar'], ['Kebuntuan selalu terjadi pada percobaan pertama'], ['Program yang buntu cukup dijalankan ulang']]);
+      else if (r === 4) fillRound(wrap, ctx, { rule: 'B', prompt: `Sekarang pakai Aturan B, yaitu "${RULES.B}". Semua mulai pada giliran 1. Tentukan apa yang dilakukan setiap orang di setiap giliran.`, done: next });
+      else if (r === 5) ask('Mengapa aturan B tidak pernah buntu? Orang yang memegang garpu pasti sudah memegang …', [['sendok, jadi ia segera makan dan mengembalikan alatnya, sehingga lingkaran menunggu tidak terbentuk', true], ['garpu lain, jadi ia bisa makan dengan dua garpu'], ['tidak ada apa-apa, jadi ia menunggu'], ['piring, jadi pelayan membantunya']]);
+      else if (r === 6) ask('Pada Aturan C (pelayan), 3 orang masing-masing memegang satu alat. Berapa alat yang masih di meja, dan paling banyak berapa orang bisa makan bersamaan?', [['Tersisa 1 alat, jadi seseorang bisa melengkapi alatnya, dan paling banyak 2 orang makan bersamaan', true], ['Tidak ada alat yang tersisa, dan 4 orang bisa makan bersamaan'], ['2 alat tersisa; 3 orang makan bersamaan'], ['1 alat tersisa; tetapi tetap buntu']]);
+      else if (r === 7) ask('Komputer TU memakai printer dan menunggu pemindai. Komputer Perpustakaan memakai pemindai dan menunggu printer. Aturan apa yang mencegah kebuntuan ini?', [['Semua komputer meminta printer dulu, baru pemindai, sehingga urutannya sama untuk semua', true], ['Setiap komputer memakai alat yang paling dekat dulu'], ['Komputer yang menunggu cukup menunggu lebih lama'], ['Tambah satu komputer lagi']]);
       else {
         const starts = Object.fromEntries(PEOPLE.map((p) => [p, ctx.rand.int(1, 3)]));
         const st = run('A', starts);
         const info = el('p', { class: 'small-note' }, `Giliran mulai: ${PEOPLE.map((p) => `${p} ${starts[p]}`).join(', ')}. Aturan A.`);
-        ask('Tebak tanpa mensimulasikan di layar: apakah meja ini akan buntu?', [['Ya, buntu', st.stuck], ['Tidak, semua makan', !st.stuck]], 2, info);
+        ask('Tebak tanpa menjalankan simulasinya di layar. Apakah meja ini akan buntu?', [['Ya, buntu', st.stuck], ['Tidak, semua makan', !st.stuck]], 2, info);
         wrap.append(el('details', { class: 'mb-detail' }, el('summary', null, 'Lihat simulasi'), rowsTable(st)));
       }
     }
@@ -245,7 +245,7 @@ function createAll(root, ctx) {
   root.append(wrap);
   const res = {};
   function draw() {
-    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Setiap orang mulai pada giliran 1, 2, atau 3 (81 kombinasi), dengan 24 urutan prioritas: 1.944 percobaan per aturan.'),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Setiap orang mulai pada giliran 1, 2, atau 3, sehingga ada 81 kombinasi. Dengan 24 urutan prioritas, ada 1.944 percobaan untuk setiap aturan.'),
       el('div', { class: 'mb-hasil' }, ...Object.keys(RULES).map((k) => el('div', { class: 'mb-hasil-kartu' }, el('b', null, `Aturan ${k}`), el('small', null, RULES[k]),
         res[k] ? [el('div', { class: 'mb-batang' }, el('span', { style: `width:${(100 * res[k].stuck) / res[k].n}%` })), el('p', null, `${res[k].stuck} dari ${res[k].n.toLocaleString('id-ID')} buntu (${((100 * res[k].stuck) / res[k].n).toLocaleString('id-ID', { maximumFractionDigits: 1 })}%)`)] : el('p', null, '…')))),
       el('div', { class: 'kode-baris' }, button('Coba semua urutan', () => { for (const k of Object.keys(RULES)) res[k] = tryAll(k); ctx.sound.win(); draw(); }, 'primary')));
@@ -296,7 +296,7 @@ function createFour(root, ctx) {
         ctx.sound.tap();
         if (PEOPLE.every((q) => pick[q])) resolve(); else draw();
       })))));
-    const status = st.eaten.size === 4 ? `Hebat! Semua makan dalam ${st.turn} giliran.` : st.stuck ? 'Kebuntuan! Setiap orang memegang satu alat dan menunggu alat yang dipegang tetangganya.' : `Giliran ${st.turn + 1}: setiap pemain memilih aksi. Sudah memilih: ${PEOPLE.filter((p) => pick[p]).join(', ') || 'belum ada'}.`;
+    const status = st.eaten.size === 4 ? `Hebat! Semua makan dalam ${st.turn} giliran.` : st.stuck ? 'Kebuntuan! Setiap orang memegang satu alat dan menunggu alat yang dipegang tetangganya.' : `Pada giliran ${st.turn + 1}, setiap pemain memilih aksinya. Yang sudah memilih: ${PEOPLE.filter((p) => pick[p]).join(', ') || 'belum ada'}.`;
     wrap.replaceChildren(pads[0], el('div', { class: 'mb-tengah' }, pads[3], tableView(st), pads[1]), pads[2],
       el('p', { class: `reveal ${st.stuck ? 'bad' : 'info'}` }, status), el('div', { class: 'kode-baris' }, button('Mulai lagi', reset, 'small')));
   }

@@ -78,7 +78,7 @@ function cycleTable(wrap, ctx, { rows, cols, options, want, given = {}, prompt, 
   const vals = {};
   let finished = false;
   const stage = el('div');
-  const msg = el('p', { class: 'reveal info' }, 'Ketuk sel untuk mengganti keadaan berikutnya. Kejadian lain tidak mengubah keadaan.');
+  const msg = el('p', { class: 'reveal info' }, 'Ketuk sel untuk mengganti keadaan berikutnya. Kejadian yang tidak disebutkan tidak mengubah keadaan.');
   function draw(bad = []) {
     stage.replaceChildren(el('table', { class: 'kls-tabel gt-tabel' }, el('thead', null, el('tr', null, el('th', null, 'Keadaan sekarang'), ...cols.map((c) => el('th', null, c)))),
       el('tbody', null, ...rows.map((r) => el('tr', null, el('th', null, r), ...cols.map((c, j) => {
@@ -97,7 +97,7 @@ function cycleTable(wrap, ctx, { rows, cols, options, want, given = {}, prompt, 
   wrap.append(...[el('p', { class: 'prompt' }, prompt), extra ? el('div', { class: 'gt-samping' }, extra, stage) : stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
     if (finished) return;
     const bad = rows.flatMap((r) => cols.map((_, j) => `${r}|${j}`)).filter((k) => !given[k] && vals[k] !== want[k.split('|')[0]][Number(k.split('|')[1])]);
-    if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `${bad.length} sel belum tepat.`; ctx.mistake(); return; }
+    if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `Ada ${bad.length} sel yang belum tepat.`; ctx.mistake(); return; }
     finished = true;
     msg.className = 'reveal';
     msg.textContent = onDone();
@@ -109,14 +109,14 @@ function sequenceRound(wrap, ctx, { items, want, options, prompt, after, done, s
   const got = [];
   let finished = false;
   const stage = el('div');
-  const msg = el('p', { class: 'reveal info' }, 'Ketuk keadaan setelah setiap kejadian, berurutan.');
+  const msg = el('p', { class: 'reveal info' }, 'Ketuk keadaan setelah setiap kejadian secara berurutan.');
   function draw() {
     stage.replaceChildren(el('div', { class: 'gt-urutan' }, items.map((e, i) => el('div', { class: `gt-langkah ${i === got.length && !finished ? 'kini' : ''}` }, el('b', null, e), el('span', null, got[i] || '…')))),
       el('div', { class: 'opts gt-pilih', style: { '--cols': options.length } }, options.map((o) => onTap(el('button', { class: 'opt', type: 'button', 'data-o': o }, o), () => pick(o)))));
   }
   function pick(o) {
     if (finished) return;
-    if (o !== want[got.length]) { msg.className = 'reveal bad'; msg.textContent = `Dari ${got.at(-1) || start} dengan "${items[got.length]}", keadaannya bukan ${o}.`; ctx.mistake(); shake(stage); return; }
+    if (o !== want[got.length]) { msg.className = 'reveal bad'; msg.textContent = `Belum tepat. Dari ${got.at(-1) || start} dengan kejadian "${items[got.length]}", keadaannya bukan ${o}.`; ctx.mistake(); shake(stage); return; }
     got.push(o);
     ctx.sound.tap();
     msg.className = 'reveal info';
@@ -146,11 +146,11 @@ export default {
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid mengisi tabel transisi, menjalankan mesin keadaan untuk urutan kejadian, merancang mesin kunci loker, menemukan bug dengan uji yang tepat, dan menebak mesin rahasia dari percobaan.',
+  goal: 'Murid mengisi tabel transisi, menjalankan mesin keadaan untuk urutan kejadian, dan merancang mesin kunci loker. Murid juga menemukan bug dengan uji yang tepat dan menebak mesin rahasia dari percobaan.',
   extraModes: [
-    { id: 'gerbang', icon: '🚗', label: 'Gerbang Hidup', desc: 'Tekan tombol kejadian. Keadaan menyala, palang bergerak, dan saldo dipotong dihitung.', create: createGate },
-    { id: 'loker', icon: '🔐', label: 'Pembuat Mesin Loker', desc: 'Susun tabel transisi kunci 2-7-1 (atau pakai tabel Sari), lalu uji dengan urutan angka.', create: createLocker },
-    { id: 'rahasia', icon: '🕵️', label: 'Mesin Rahasia', desc: 'Tim A membuat mesin tombol A/B, tim B bereksperimen dan menyusun tebakan. Layar memeriksa semua urutan sampai panjang 8.', create: createSecret },
+    { id: 'gerbang', icon: '🚗', label: 'Gerbang Hidup', desc: 'Tekan tombol kejadian. Keadaannya menyala, palangnya bergerak, dan jumlah pemotongan saldo dihitung.', create: createGate },
+    { id: 'loker', icon: '🔐', label: 'Pembuat Mesin Loker', desc: 'Susun tabel transisi untuk kunci 2-7-1 atau pakai tabel Sari, lalu ujilah dengan urutan angka.', create: createLocker },
+    { id: 'rahasia', icon: '🕵️', label: 'Mesin Rahasia', desc: 'Tim A membuat mesin dengan tombol A dan B, lalu Tim B bereksperimen dan menyusun tebakannya. Layar memeriksa semua urutan sampai panjang 8.', create: createSecret },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act gerbang' });
@@ -165,20 +165,20 @@ export default {
         after: (w) => choice(w, { prompt: 'Saldo dipotong setiap kali gerbang terbuka. Berapa kali saldo dipotong?', ctx, columns: 3, onRight: next, options: [0, 1, 2].map((n) => ({ label: `${n} kali`, correct: n === runToll(events).charged })) }) });
       if (r === 0) {
         const want = Object.fromEntries(STATES.map((s) => [s, EVENTS.map((e) => nextToll(s, e))]));
-        cycleTable(wrap, ctx, { rows: STATES, cols: EVENTS, options: STATES, want, given: { 'MENUNGGU|0': 1, 'MEMERIKSA|1': 1 }, prompt: 'Gerbang tol otomatis berpindah keadaan setiap kali ada kejadian, misalnya kartu ditempel atau mobil lewat. Isi tabel transisinya: untuk setiap keadaan dan kejadian, ke keadaan mana gerbang berpindah?', extra: diagram(TOLL_POS, TOLL_EDGES.slice(0, 6)), onDone: () => { setTimeout(next, 0); return 'Benar. Sel yang berubah 6, sel yang tetap 14: sama dengan 6 panah di diagram.'; } });
-      } else if (r === 1) seqRound(SEQS[1], 'Mulai dari MENUNGGU: kartu, kurang, kartu, cukup, lewat.');
-      else if (r === 2) seqRound(SEQS[2], 'Pengemudi gugup: kartu, cukup, kartu, lewat.');
-      else if (r === 3) ask('Pada urutan kartu, cukup, kartu, lewat, mengapa penting kartu kedua tidak mengubah keadaan?', [['Supaya saldo tidak terpotong dua kali untuk satu mobil: saat TERBUKA, kartu tidak memicu pemeriksaan baru', true], ['Supaya palang menutup lebih cepat'], ['Karena kartu kedua selalu saldonya kurang'], ['Supaya petugas menekan batal']], 1, diagram(TOLL_POS, TOLL_EDGES.slice(0, 6), { at: 'TERBUKA' }));
-      else if (r === 4) ask('Pembaca kartu rusak dan tidak pernah mengirim cukup atau kurang. Gerbang terus di keadaan … dan kejadian "waktu habis" dipasang dari … ke …', [['MEMERIKSA; panah waktu habis dari MEMERIKSA ke MENUNGGU', true], ['MENUNGGU; dari MENUNGGU ke TERBUKA'], ['TERBUKA; dari TERBUKA ke MENUNGGU'], ['SALDO KURANG; dari SALDO KURANG ke MEMERIKSA']], 1, diagram(TOLL_POS, TOLL_EDGES.slice(0, 6), { at: 'MEMERIKSA' }));
-      else if (r === 5) cycleTable(wrap, ctx, { rows: ['AWAL', '2', '27'], cols: INPUTS, options: LOCK, want: LOCK_RIGHT, given: { 'AWAL|0': 1, '2|1': 1, '27|2': 1 }, prompt: 'Kunci loker 2-7-1: terbuka begitu tiga angka terakhir adalah 2, 7, 1. Lengkapi tabelnya.', onDone: () => { setTimeout(next, 0); return 'Benar. Sel ("2", 2) dan ("27", 2) ke "2": angka 2 yang baru ditekan bisa menjadi awal kode.'; } });
-      else if (r === 6) sequenceRound(wrap, ctx, { items: [...'27271'], want: runLock(LOCK_RIGHT, '27271'), options: LOCK, prompt: 'Uji tabel kunci loker dengan menekan 2, 7, 2, 7, 1. Ketuk keadaan loker setelah setiap angka, berurutan.', done: next });
-      else if (r === 7) ask('Tabel Sari: ("2", 2) → AWAL dan ("27", 2) → AWAL. Urutan mana yang seharusnya membuka loker, tetapi tidak membuka loker Sari?', [['2 2 7 1', true], ['2 7 1'], ['5 2 7 1'], ['7 2 1']], 2,
+        cycleTable(wrap, ctx, { rows: STATES, cols: EVENTS, options: STATES, want, given: { 'MENUNGGU|0': 1, 'MEMERIKSA|1': 1 }, prompt: 'Gerbang tol otomatis berpindah keadaan setiap kali ada kejadian, misalnya kartu ditempel atau mobil lewat. Isi tabel transisinya. Untuk setiap keadaan dan kejadian, ke keadaan mana gerbang berpindah?', extra: diagram(TOLL_POS, TOLL_EDGES.slice(0, 6)), onDone: () => { setTimeout(next, 0); return 'Benar. Ada 6 sel yang berubah dan 14 sel yang tetap, sama dengan 6 panah di diagram.'; } });
+      } else if (r === 1) seqRound(SEQS[1], 'Gerbang mulai dari MENUNGGU. Kejadiannya adalah kartu, kurang, kartu, cukup, lalu lewat.');
+      else if (r === 2) seqRound(SEQS[2], 'Pengemudinya gugup. Kejadiannya adalah kartu, cukup, kartu, lalu lewat.');
+      else if (r === 3) ask('Pada urutan kartu, cukup, kartu, lewat, mengapa penting kartu kedua tidak mengubah keadaan?', [['Supaya saldo tidak terpotong dua kali untuk satu mobil. Ketika TERBUKA, kartu tidak memicu pemeriksaan baru', true], ['Supaya palang menutup lebih cepat'], ['Karena saldo kartu kedua selalu kurang'], ['Supaya petugas menekan batal']], 1, diagram(TOLL_POS, TOLL_EDGES.slice(0, 6), { at: 'TERBUKA' }));
+      else if (r === 4) ask('Pembaca kartu rusak dan tidak pernah mengirim cukup atau kurang. Gerbang terus berada di keadaan …, dan kejadian "waktu habis" harus dipasang dari … ke …', [['MEMERIKSA, lalu dari MEMERIKSA ke MENUNGGU', true], ['MENUNGGU, lalu dari MENUNGGU ke TERBUKA'], ['TERBUKA, lalu dari TERBUKA ke MENUNGGU'], ['SALDO KURANG, lalu dari SALDO KURANG ke MEMERIKSA']], 1, diagram(TOLL_POS, TOLL_EDGES.slice(0, 6), { at: 'MEMERIKSA' }));
+      else if (r === 5) cycleTable(wrap, ctx, { rows: ['AWAL', '2', '27'], cols: INPUTS, options: LOCK, want: LOCK_RIGHT, given: { 'AWAL|0': 1, '2|1': 1, '27|2': 1 }, prompt: 'Kunci loker 2-7-1 terbuka begitu tiga angka terakhir yang ditekan adalah 2, 7, 1. Lengkapi tabelnya.', onDone: () => { setTimeout(next, 0); return 'Benar. Sel ("2", 2) dan ("27", 2) menuju "2", karena angka 2 yang baru ditekan bisa menjadi awal kode.'; } });
+      else if (r === 6) sequenceRound(wrap, ctx, { items: [...'27271'], want: runLock(LOCK_RIGHT, '27271'), options: LOCK, prompt: 'Uji tabel kunci loker dengan menekan 2, 7, 2, 7, 1. Ketuk keadaan loker setelah setiap angka secara berurutan.', done: next });
+      else if (r === 7) ask('Di tabel Sari, ("2", 2) dan ("27", 2) menuju AWAL. Urutan mana yang seharusnya membuka loker, tetapi tidak membuka loker Sari?', [['2 2 7 1', true], ['2 7 1'], ['5 2 7 1'], ['7 2 1']], 2,
         el('table', { class: 'kls-tabel gt-tabel' }, el('thead', null, el('tr', null, el('th', null, ''), ...INPUTS.map((c) => el('th', null, c)))), el('tbody', null, ...LOCK.slice(0, 3).map((s) => el('tr', null, el('th', null, s), ...LOCK_SARI[s].map((v) => el('td', null, v)))))));
-      else if (r === 8) ask('Mainan Bima: A → mati, B → nyala, BB → mati, AB → nyala, BA → nyala, BAB → mati, ABBA → mati, BBB → nyala. Ramalkan ABABAB dan AABBA.', [['ABABAB nyala, AABBA mati (lampu nyala bila B ditekan ganjil kali)', true], ['ABABAB mati, AABBA nyala'], ['Keduanya nyala'], ['Keduanya mati']]);
+      else if (r === 8) ask('Ini adalah hasil percobaan pada mainan Bima. A → mati, B → nyala, BB → mati, AB → nyala, BA → nyala, BAB → mati, ABBA → mati, BBB → nyala. Ramalkan hasil untuk ABABAB dan AABBA.', [['ABABAB nyala, AABBA mati (lampu nyala jika B ditekan ganjil kali)', true], ['ABABAB mati, AABBA nyala'], ['Keduanya nyala'], ['Keduanya mati']]);
       else {
         const events = Array.from({ length: 6 }, () => ctx.rand.pick(EVENTS));
         const res = runToll(events);
-        choice(wrap, { prompt: `Gerbang mulai dari keadaan MENUNGGU, lalu terjadi: ${events.join(', ')}. Telusuri tabel transisinya. Apa keadaan akhirnya?`, ctx, columns: 2, options: STATES.map((st) => ({ label: st, correct: st === res.seen.at(-1) })),
+        choice(wrap, { prompt: `Gerbang mulai dari keadaan MENUNGGU, lalu terjadi ${events.join(', ')}. Telusuri tabel transisinya. Apa keadaan akhirnya?`, ctx, columns: 2, options: STATES.map((st) => ({ label: st, correct: st === res.seen.at(-1) })),
           onRight: () => choice(wrap, { prompt: 'Saldo dipotong setiap kali gerbang terbuka. Berapa kali saldo dipotong?', ctx, columns: 4, onRight: next, options: [0, 1, 2, 3].map((n) => ({ label: `${n} kali`, correct: n === res.charged })) }) });
       }
     }
@@ -267,12 +267,12 @@ function createSecret(root, ctx) {
   const tries = [];
   function draw(result) {
     if (phase === 'buat') {
-      wrap.replaceChildren(el('p', { class: 'prompt' }, 'Tim A: buat mesin rahasia (tim B jangan melihat). Keadaan K1 adalah awal.'), machineEditor(secret, () => draw()),
-        el('div', { class: 'kode-baris' }, button('Pakai mesin Bima', () => { secret = structuredClone(BIMA); draw(); }, 'small'), button('Sembunyikan dan serahkan ke tim B ➜', () => { phase = 'coba'; seq = ''; tries.length = 0; draw(); }, 'primary')));
+      wrap.replaceChildren(el('p', { class: 'prompt' }, 'Tim A, buat mesin rahasia. Tim B jangan melihat! Keadaan K1 adalah keadaan awal.'), machineEditor(secret, () => draw()),
+        el('div', { class: 'kode-baris' }, button('Pakai mesin Bima', () => { secret = structuredClone(BIMA); draw(); }, 'small'), button('Sembunyikan dan serahkan ke Tim B ➜', () => { phase = 'coba'; seq = ''; tries.length = 0; draw(); }, 'primary')));
       return;
     }
     const lamp = lightAfter(secret, seq);
-    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Tim B: tekan tombol untuk bereksperimen, lalu susun mesin tebakan.'),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Tim B, tekan tombol untuk bereksperimen, lalu susun mesin tebakan.'),
       el('div', { class: 'gt-samping' }, el('div', { class: 'gt-kanan' }, el('div', { class: `gt-lampu ${lamp ? 'nyala' : ''}` }, lamp ? '💡' : '⚫'), el('p', { class: 'gt-hitung' }, seq || '(baru dinyalakan)'),
         el('div', { class: 'kode-baris' }, button('A', () => { seq += 'A'; ctx.sound.tap(); draw(); }, 'primary'), button('B', () => { seq += 'B'; ctx.sound.tap(); draw(); }, 'primary'), button('Catat & matikan', () => { if (seq) tries.push([seq, lamp]); seq = ''; draw(); }, 'small')),
         el('div', { class: 'gt-log small-note' }, ...tries.slice(-8).map(([q, l]) => el('div', null, `${q} → ${l ? 'nyala' : 'mati'}`)))),
@@ -280,7 +280,7 @@ function createSecret(root, ctx) {
       ...[result ? el('p', { class: `reveal ${result.ok ? '' : 'bad'}` }, result.text) : null].filter(Boolean),
       el('div', { class: 'kode-baris' }, button('Periksa tebakan', () => {
         const d = differ(secret, guess);
-        if (d === null) { ctx.sound.win(); draw({ ok: true, text: 'Sama! Kedua mesin memberi hasil yang sama untuk semua urutan tombol sampai panjang 8.' }); } else { ctx.sound.bad(); draw({ ok: false, text: `Berbeda untuk "${d || '(tanpa tombol)'}": mesin rahasia ${lightAfter(secret, d) ? 'nyala' : 'mati'}, tebakan ${lightAfter(guess, d) ? 'nyala' : 'mati'}.` }); }
+        if (d === null) { ctx.sound.win(); draw({ ok: true, text: 'Tebakanmu sama! Kedua mesin memberi hasil yang sama untuk semua urutan tombol sampai panjang 8.' }); } else { ctx.sound.bad(); draw({ ok: false, text: `Hasilnya berbeda untuk "${d || '(tanpa tombol)'}". Lampu mesin rahasia ${lightAfter(secret, d) ? 'nyala' : 'mati'}, sedangkan lampu mesin tebakan ${lightAfter(guess, d) ? 'nyala' : 'mati'}.` }); }
       }, 'primary'), button('Mesin baru', () => { phase = 'buat'; secret = blank(); guess = blank(); draw(); }, 'small')));
   }
   draw();

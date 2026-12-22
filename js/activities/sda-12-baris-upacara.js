@@ -54,7 +54,7 @@ function sortRound(wrap, ctx, start, next) {
         i = -1;
         draw();
         msg.className = 'reveal';
-        msg.textContent = `Selesai! Tidak ada yang bertukar lagi. Semuanya ${swaps} pertukaran (aturan membutuhkan ${swapsNeeded(start)}).`;
+        msg.textContent = `Selesai! Tidak ada anak yang perlu ditukar lagi. Kamu melakukan ${swaps} pertukaran, dan aturannya memang membutuhkan ${swapsNeeded(start)} pertukaran.`;
         next();
         return;
       }
@@ -70,7 +70,7 @@ function sortRound(wrap, ctx, start, next) {
     if (line[i][1] < line[i + 1][1]) {
       ctx.mistake();
       msg.className = 'reveal bad';
-      msg.textContent = `${line[i][0]} sudah lebih pendek dari ${line[i + 1][0]}. Tidak perlu ditukar!`;
+      msg.textContent = `${line[i][0]} sudah lebih pendek daripada ${line[i + 1][0]}. Mereka tidak perlu ditukar!`;
       shake(row.children[i]);
       return;
     }
@@ -86,7 +86,7 @@ function sortRound(wrap, ctx, start, next) {
     if (line[i][1] > line[i + 1][1]) {
       ctx.mistake();
       msg.className = 'reveal bad';
-      msg.textContent = `${line[i][0]} lebih tinggi dari ${line[i + 1][0]}. Harus ditukar!`;
+      msg.textContent = `${line[i][0]} lebih tinggi daripada ${line[i + 1][0]}. Mereka harus ditukar!`;
       shake(row.children[i]);
       return;
     }
@@ -95,9 +95,9 @@ function sortRound(wrap, ctx, start, next) {
   }
   draw();
   wrap.append(
-    el('p', { class: 'prompt' }, 'Barisan upacara harus urut dari yang paling pendek di kiri. Bandingkan dua anak yang disorot. Jika anak di kiri lebih tinggi, tekan Tukar. Jika tidak, tekan Lanjut. Ulangi sampai barisan urut.'),
+    el('p', { class: 'prompt' }, 'Barisan upacara harus urut, mulai dari anak yang paling pendek di kiri. Bandingkan dua anak yang disorot. Jika anak di kiri lebih tinggi, tekan Tukar. Jika tidak, tekan Lanjut. Ulangi sampai barisan urut.'),
     row,
-    el('div', { class: 'row' }, button('🔁 Tukar', swap, 'primary'), button('➡️ Lanjut, tidak ditukar', skip), counter),
+    el('div', { class: 'row' }, button('🔁 Tukar', swap, 'primary'), button('➡️ Lanjut tanpa menukar', skip), counter),
     msg,
     el('table', { class: 'count-table rounds' }, el('thead', null, el('tr', null, el('td', null, ''), el('td', null, 'Urutan setelah putaran'), el('td', null, 'Tukar'))), rows));
 }
@@ -112,7 +112,7 @@ export default {
   source: null,
   rounds: 4,
   maxPlayers: 4,
-  goal: 'Murid mengurutkan barisan dengan aturan "bandingkan dua yang bersebelahan, tukar bila salah urutan", mencatat setiap putaran, dan tahu kapan berhenti.',
+  goal: 'Murid mengurutkan barisan dengan membandingkan dua anak yang bersebelahan dan menukarnya bila urutannya salah. Murid juga mencatat setiap putaran dan mengetahui kapan harus berhenti.',
   extraModes: [{ id: 'kelas', icon: '🙋', label: 'Kelas Bersama', desc: 'Delapan tokoh berbaris. Seluruh kelas menukar dua tokoh yang bersebelahan sambil menyebut aturannya bersama-sama.', create: createClass }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act baris' });
@@ -128,7 +128,7 @@ export default {
           prompt: 'Setelah putaran pertama, anak yang paling tinggi selalu sudah berada di ujung kanan. Mengapa begitu? Ketuk alasan yang benar.',
           ctx, onRight: next, columns: 1,
           options: ctx.rand.shuffle([
-            { icon: '➡️', label: 'Ia lebih tinggi dari siapa pun di sebelahnya, jadi terus bertukar ke kanan', correct: true },
+            { icon: '➡️', label: 'Ia lebih tinggi daripada siapa pun di sebelahnya, jadi ia terus bertukar ke kanan', correct: true },
             { icon: '🎲', label: 'Karena kebetulan' },
             { icon: '⬅️', label: 'Karena ia berdiri paling kiri sejak awal' },
           ]),
@@ -177,11 +177,11 @@ function createClass(root, ctx) {
   }
   const check = button('Periksa', () => {
     const ok = line.every((k, j) => j === 0 || line[j - 1][1] <= k[1]);
-    msg.textContent = ok ? `Urut! ${swaps} pertukaran.` : 'Belum urut. Masih ada yang kiri lebih tinggi dari kanannya.';
+    msg.textContent = ok ? `Urut! ${swaps} pertukaran.` : 'Barisannya belum urut. Masih ada anak yang lebih tinggi daripada anak di sebelah kanannya.';
     if (ok) ctx.sound.win(); else ctx.sound.bad();
   }, 'primary');
   wrap.append(
-    el('p', { class: 'prompt' }, 'Urutkan barisan bersama-sama: paling pendek di kiri, paling tinggi di kanan. Ketuk dua tokoh yang bersebelahan untuk menukarnya, lalu tekan Periksa.'),
+    el('p', { class: 'prompt' }, 'Urutkan barisan ini bersama-sama. Tokoh yang paling pendek berdiri di kiri, dan yang paling tinggi berdiri di kanan. Ketuk dua tokoh yang bersebelahan untuk menukarnya. Setelah itu, tekan Periksa.'),
     row, el('div', { class: 'row' }, check, button('Barisan baru', fresh)), msg);
   fresh();
 }

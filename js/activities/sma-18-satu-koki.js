@@ -58,9 +58,9 @@ function matchRound(wrap, ctx, { done }) {
       if (sel === null || ok.has(i)) return;
       if (sel !== i) { ctx.mistake(); shake(box); say(msg, 'bad', `"${PASANGAN[sel][0]}" bukan ${r.toLowerCase()}.`); return; }
       ok.add(i); sel = null; ctx.sound.tap(); draw();
-      if (ok.size === PASANGAN.length) { say(msg, '', 'Semua cocok: masukan → proses (dengan program dan memori) → keluaran, diatur sistem operasi.'); done(); }
+      if (ok.size === PASANGAN.length) { say(msg, '', 'Semuanya cocok. Alurnya adalah masukan → proses (dengan program dan memori) → keluaran, dan semuanya diatur sistem operasi.'); done(); }
     }); })));
-  wrap.append(el('p', { class: 'prompt' }, 'Warung sebagai komputer: pasangkan bagian warung dengan bagian komputer.'), box, msg);
+  wrap.append(el('p', { class: 'prompt' }, 'Bayangkan warung sebagai komputer. Pasangkan bagian warung dengan bagian komputer.'), box, msg);
   draw();
 }
 
@@ -112,11 +112,11 @@ function kitchenRound(wrap, ctx, { jobs, rule, q = 2, arrive = null, win, done }
     if (fin) return;
     if (stove) { shake(node); say(msg, 'info', expired() ? `Giliran ${stove} habis. Ketuk ${stove} di kompor untuk mengembalikannya ke belakang papan.` : `Kompor masih memasak ${stove}.`); return; }
     const w = want();
-    if (id !== w) { ctx.mistake(); shake(node); say(msg, 'bad', rule === 'sjf' ? `Ada yang lebih singkat: lihat jumlah kepingnya.` : 'Ambil pesanan terdepan di papan.'); return; }
+    if (id !== w) { ctx.mistake(); shake(node); say(msg, 'bad', rule === 'sjf' ? `Ada yang lebih singkat. Lihat jumlah kepingnya.` : 'Ambil pesanan terdepan di papan.'); return; }
     board = board.filter((x) => x !== id); stove = id; used = 0;
     if (last && last !== id) switches++;
     last = id; if (!(id in start)) start[id] = t;
-    ctx.sound.tap(); draw(); say(msg, 'info', `${id} di kompor. Penjaga waktu: tepuk "Menit berikutnya".`);
+    ctx.sound.tap(); draw(); say(msg, 'info', `${id} sedang di kompor. Penjaga waktu, tekan "Menit berikutnya".`);
   }
   function back() {
     if (fin || !expired()) return;
@@ -124,8 +124,8 @@ function kitchenRound(wrap, ctx, { jobs, rule, q = 2, arrive = null, win, done }
   }
   function tick(node) {
     if (fin) return;
-    if (!stove) { shake(node); say(msg, 'info', 'Kompor kosong: penjadwal pilih pesanan dulu.'); return; }
-    if (expired()) { ctx.mistake(); shake(node); say(msg, 'bad', `Giliran ${stove} sudah ${q} menit. Kembalikan ke belakang papan.`); return; }
+    if (!stove) { shake(node); say(msg, 'info', 'Kompornya kosong. Penjadwal harus memilih pesanan dulu.'); return; }
+    if (expired()) { ctx.mistake(); shake(node); say(msg, 'bad', `Giliran ${stove} sudah ${q} menit. Kembalikan pesanan itu ke belakang papan.`); return; }
     cells[t] = stove; left[stove]--; used++; t++;
     for (const id of [...pending]) if (at(id) <= t) { board.push(id); pending = pending.filter((x) => x !== id); }
     ctx.sound.tap();
@@ -146,7 +146,7 @@ function kitchenRound(wrap, ctx, { jobs, rule, q = 2, arrive = null, win, done }
   fill(tools, button('👏 Menit berikutnya', (e) => tick(e?.currentTarget), 'primary'));
   wrap.append(head, el('div', { class: 'dk18-dapur' }, boardBox, stoveBox, bowl), tapeBox, tools, msg);
   draw();
-  say(msg, 'info', `Penjadwal: ketuk pesanan yang masuk kompor menurut aturan ${ATURAN[rule]}.`);
+  say(msg, 'info', `Penjadwal, ketuk pesanan yang masuk kompor menurut aturan ${ATURAN[rule]}.`);
 }
 
 // Proportional Gantt for replays with fractional washing time.
@@ -194,11 +194,11 @@ function sotoRound(wrap, ctx, { done }) {
   const tapeBox = el('div', { class: 'dk18-pita-wadah' });
   const tools = el('div', { class: 'dk18-tombol' });
   const msg = el('p', { class: 'reveal info' });
-  function reset() { st = Object.fromEntries(SOTO.map((o) => [o.id, { k: 0, left: o.steps[0][1] }])); t = 0; stove = null; pot = null; cells = []; draw(); say(msg, 'info', 'Ketuk pesanan yang siap untuk dimasak di kompor, lalu tepuk "Menit berikutnya". Kuah soto direbus sendiri di panci.'); }
+  function reset() { st = Object.fromEntries(SOTO.map((o) => [o.id, { k: 0, left: o.steps[0][1] }])); t = 0; stove = null; pot = null; cells = []; draw(); say(msg, 'info', 'Ketuk pesanan yang siap untuk dimasak di kompor, lalu tekan "Menit berikutnya". Kuah soto direbus sendiri di panci.'); }
   const stepOf = (id) => SOTO.find((o) => o.id === id).steps[st[id].k];
   const stateOf = (id) => { if (st[id].k >= SOTO.find((o) => o.id === id).steps.length) return ['selesai', '✅ selesai']; if (stove === id) return ['jalan', '🔥 berjalan']; if (pot === id) return ['tunggu', '⏳ menunggu (kuah direbus)']; return ['siap', '🟢 siap']; };
   function draw() {
-    fill(head, el('b', null, '🔥 Satu kompor, 🍲 satu panci'), el('span', null, `⏱️ menit ${t}`), pot ? el('span', null, `🍲 panci: sisa ${st[pot].left} menit`) : null);
+    fill(head, el('b', null, '🔥 Satu kompor dan 🍲 satu panci'), el('span', null, `⏱️ menit ${t}`), pot ? el('span', null, `🍲 panci: sisa ${st[pot].left} menit`) : null);
     fill(cards, SOTO.map((o) => { const [cls2, label] = stateOf(o.id); const s = stepOf(o.id); return onTap(el('button', { type: 'button', class: `dk18-kartu ${cls2}`, style: { '--w': WARNA[o.id] } }, el('b', null, `${o.icon} ${o.menu}`), el('span', { class: 'dk18-langkah' }, o.steps.map(([n, d, w], i) => el('i', { class: i < st[o.id].k ? 'beres' : i === st[o.id].k ? 'kini' : '' }, `${n} ${d}${w === 'panci' ? ' 🍲' : ''}`))), el('small', null, s ? `${label}${cls2 === 'siap' ? ` · ${s[0]}` : ''}` : label)), (e) => pick(o.id, e.currentTarget)); }));
     fill(tapeBox, el('small', null, '🎞️ Pita waktu kompor'), tapeOf(cells, 13));
   }
@@ -207,8 +207,8 @@ function sotoRound(wrap, ctx, { done }) {
     const s = stepOf(id);
     if (!s) return;
     if (stove) { shake(node); say(msg, 'info', `Kompor masih dipakai ${stove === 'S' ? 'soto' : stove === 'T' ? 'tempe' : 'gado-gado'}.`); return; }
-    if (pot === id) { ctx.mistake(); shake(node); say(msg, 'bad', 'Soto sedang menunggu kuahnya mendidih: belum bisa disajikan.'); return; }
-    stove = id; ctx.sound.tap(); draw(); say(msg, 'info', `${SOTO.find((o) => o.id === id).menu}: ${s[0]} di kompor. Tepuk "Menit berikutnya".`);
+    if (pot === id) { ctx.mistake(); shake(node); say(msg, 'bad', 'Soto belum bisa disajikan, karena kuahnya belum mendidih.'); return; }
+    stove = id; ctx.sound.tap(); draw(); say(msg, 'info', `${SOTO.find((o) => o.id === id).menu} sekarang ${s[0]} di kompor. Tekan "Menit berikutnya".`);
   }
   function advance(id) { st[id].k++; const s = stepOf(id); if (s) st[id].left = s[1]; return s; }
   function tick() {
@@ -226,11 +226,11 @@ function sotoRound(wrap, ctx, { done }) {
     if (t > 8) {
       ctx.mistake();
       fill(tools, button('🔄 Coba lagi', () => { fin = false; reset(); fill(tools, button('👏 Menit berikutnya', () => tick(), 'primary')); }, 'primary'));
-      say(msg, 'bad', `Semua selesai menit ${t}, padahal kompor hanya bekerja ${work} menit. Bisa lebih cepat: jangan menunggu di depan panci.`);
+      say(msg, 'bad', `Semua pesanan selesai pada menit ${t}, padahal kompor hanya bekerja ${work} menit. Ini bisa lebih cepat. Jangan menunggu di depan panci.`);
       return;
     }
     fill(tools); ctx.sound.good();
-    say(msg, '', 'Selesai menit 8, kompor tidak pernah menganggur (menunggu di depan panci: menit 13). Saat kuah direbus dan tempe digoreng: soto menunggu, tempe berjalan, gado-gado siap. Begitulah sistem operasi memberi CPU ke proses lain saat satu proses menunggu.');
+    say(msg, '', 'Semua selesai pada menit 8 dan kompor tidak pernah menganggur. Jika Bu Sri menunggu di depan panci, semuanya baru selesai pada menit 13. Ketika kuah direbus dan tempe digoreng, soto menunggu, tempe berjalan, dan gado-gado siap. Begitulah sistem operasi memberi CPU ke proses lain ketika satu proses menunggu.');
     done();
   }
   fill(tools, button('👏 Menit berikutnya', () => tick(), 'primary'));
@@ -249,35 +249,35 @@ function starveRound(wrap, ctx, { done }) {
   const stoveBox = el('div', { class: 'dk18-kompor' });
   const tapeBox = el('div', { class: 'dk18-pita-wadah' });
   const tools = el('div', { class: 'dk18-tombol' });
-  const msg = el('p', { class: 'reveal info' }, 'Aturan: yang tersingkat dulu. Setiap menit datang satu es jeruk baru.');
+  const msg = el('p', { class: 'reveal info' }, 'Aturannya adalah yang tersingkat dulu. Setiap menit datang satu es jeruk baru.');
   const prio = (j) => (j.id === 'A' ? leftA : 1) - (t - (j.at ?? 0) - (j.id === 'A' ? 6 - leftA : 0));
   const waiting = () => [...(stove === 'A' || leftA === 0 ? [] : [{ ...A, at: 0 }]), ...jeruk];
   const want = () => { const list = waiting(); return aging ? [...list].sort((a, b) => prio(a) - prio(b) || (a.at ?? 0) - (b.at ?? 0))[0] : [...list].sort((a, b) => (a.id === 'A' ? leftA : 1) - (b.id === 'A' ? leftA : 1) || (a.at ?? 0) - (b.at ?? 0))[0]; };
   function draw() {
-    fill(head, el('b', null, aging ? '📜 Aturan: prioritas = lama masak − lama menunggu (aging)' : '📜 Aturan: yang tersingkat dulu'), el('span', null, `⏱️ menit ${t}`));
+    fill(head, el('b', null, aging ? '📜 Aturan: prioritas = lama masak − lama menunggu (aging)' : '📜 Aturan yang tersingkat dulu'), el('span', null, `⏱️ menit ${t}`));
     fill(boardBox, el('small', null, '📋 Papan antrean'), el('div', { class: 'dk18-baris' }, waiting().map((j) => onTap(orderCard(j, { left: j.id === 'A' ? leftA : 1, state: j.id === 'A' && t >= 4 && !aging ? 'lapar' : 'siap', wait: aging ? null : t - j.at, prio: aging ? prio(j) : null }), (e) => pick(j.id, e.currentTarget)))));
     fill(stoveBox, el('small', null, '🔥 Kompor'), stove ? orderCard(stove === 'A' ? A : { id: stove, icon: '🍹', menu: 'Es jeruk', dur: 1 }, { left: stove === 'A' ? leftA : 1, state: 'jalan' }) : el('span', { class: 'dk18-kosong' }, 'kosong'));
     fill(tapeBox, el('small', null, '🎞️ Pita waktu'), tapeOf(cells.map((c) => (c && c[0] === 'J' ? 'J' : c)), 13));
   }
   function pick(id, node) {
     if (fin) return;
-    if (stove) { shake(node); say(msg, 'info', 'Kompor masih dipakai. Tepuk "Menit berikutnya".'); return; }
+    if (stove) { shake(node); say(msg, 'info', 'Kompor masih dipakai. Tekan "Menit berikutnya".'); return; }
     const w = want();
-    if (id !== w.id) { ctx.mistake(); shake(node); say(msg, 'bad', aging ? 'Pilih angka prioritas terkecil.' : 'Yang tersingkat dulu: es jeruk hanya 1 menit.'); return; }
+    if (id !== w.id) { ctx.mistake(); shake(node); say(msg, 'bad', aging ? 'Pilih angka prioritas terkecil.' : 'Dahulukan yang tersingkat, yaitu es jeruk yang hanya 1 menit.'); return; }
     stove = id; if (id !== 'A') jeruk = jeruk.filter((j) => j.id !== id);
     ctx.sound.tap(); draw(); say(msg, 'info', 'Tepuk "Menit berikutnya".');
   }
   function tick(node) {
     if (fin) return;
-    if (!stove) { shake(node); say(msg, 'info', 'Kompor kosong: pilih pesanan dulu.'); return; }
+    if (!stove) { shake(node); say(msg, 'info', 'Kompornya kosong. Pilih pesanan dulu.'); return; }
     cells[t] = stove; t++;
     if (stove === 'A') { leftA--; if (leftA === 0) stove = null; } else stove = null;
     k++; jeruk.push({ id: `J${k}`, icon: '🍹', menu: 'Es jeruk', dur: 1, at: t });
     ctx.sound.tap(); draw();
-    if (leftA === 0) { fin = true; fill(tools); ctx.sound.good(); say(msg, '', `Nasi goreng matang menit ${t} setelah menunggu ${t - 6} menit. Aging menaikkan prioritas pesanan yang lama menunggu, jadi tidak ada yang kelaparan. Sistem operasi sungguhan memakai cara serupa.`); done(); return; }
+    if (leftA === 0) { fin = true; fill(tools); ctx.sound.good(); say(msg, '', `Nasi goreng matang pada menit ${t} setelah menunggu ${t - 6} menit. Aging menaikkan prioritas pesanan yang lama menunggu, jadi tidak ada yang kelaparan. Sistem operasi sungguhan memakai cara serupa.`); done(); return; }
     if (!aging && t >= 6) {
-      say(msg, 'bad', `Menit ${t}: nasi goreng sudah menunggu ${t} menit dan selalu kalah oleh es jeruk baru. Ia tidak akan pernah dimasak: kelaparan (starvation).`);
-      fill(tools, button('📜 Pasang aturan aging', () => { aging = true; ctx.sound.tap(); draw(); fill(tools, button('👏 Menit berikutnya', (e) => tick(e?.currentTarget), 'primary')); say(msg, 'info', 'Setiap menit menunggu mengurangi angka prioritas 1. Pilih angka terkecil (seri: yang datang lebih dulu).'); }, 'primary'));
+      say(msg, 'bad', `Sampai menit ${t}, nasi goreng sudah menunggu ${t} menit dan selalu kalah oleh es jeruk baru. Nasi goreng tidak akan pernah dimasak. Keadaan ini disebut kelaparan (starvation).`);
+      fill(tools, button('📜 Pasang aturan aging', () => { aging = true; ctx.sound.tap(); draw(); fill(tools, button('👏 Menit berikutnya', (e) => tick(e?.currentTarget), 'primary')); say(msg, 'info', 'Setiap menit menunggu mengurangi angka prioritas sebanyak 1. Pilih angka yang terkecil. Jika sama, pilih yang datang lebih dulu.'); }, 'primary'));
     }
   }
   fill(tools, button('👏 Menit berikutnya', (e) => tick(e?.currentTarget), 'primary'));
@@ -292,25 +292,25 @@ function distinctJobs(rand) {
 }
 
 const HEAD18 = {
-  peta: ['Peta Dapur', 'Warung Bu Sri hanya punya satu koki, sama seperti prosesor yang harus melayani banyak program bergantian. Setiap bagian warung mirip satu bagian komputer, misalnya koki mirip prosesor. Pasangkan setiap bagian warung dengan bagian komputer yang cocok.'],
-  kompor: ['Dapur Satu Kompor', 'Lima pesanan masuk hampir bersamaan, dan Bu Sri hanya bisa memasak satu pesanan dalam satu waktu. Aturan giliran menentukan pesanan mana yang dimasak lebih dulu. Pilih pesanan menurut aturan yang tertulis, tepuk setiap menit, dan isi pita waktu. Di akhir, lihat rata-rata waktu tunggu pelanggan.'],
-  giliran: ['Bergiliran', 'Aturan bergiliran: setiap pesanan dimasak paling lama satu giliran, misalnya 2 menit. Bila belum selesai, pesanan kembali ke belakang papan antrean. Dengan cara ini tidak ada pelanggan yang menunggu terlalu lama sebelum pesanannya mulai dimasak.'],
+  peta: ['Peta Dapur', 'Warung Bu Sri hanya memiliki satu koki, sama seperti prosesor yang harus melayani banyak program bergantian. Setiap bagian warung mirip satu bagian komputer, misalnya koki mirip prosesor. Pasangkan setiap bagian warung dengan bagian komputer yang cocok.'],
+  kompor: ['Dapur Satu Kompor', 'Lima pesanan masuk hampir bersamaan, dan Bu Sri hanya bisa memasak satu pesanan dalam satu waktu. Aturan giliran menentukan pesanan mana yang dimasak lebih dulu. Pilih pesanan menurut aturan yang tertulis, tekan Menit berikutnya, dan isi pita waktu. Di akhir, lihat rata-rata waktu tunggu pelanggan.'],
+  giliran: ['Bergiliran', 'Sekarang aturannya bergiliran. Setiap pesanan dimasak paling lama satu giliran, misalnya 2 menit. Jika belum selesai, pesanan kembali ke belakang papan antrean. Dengan cara ini tidak ada pelanggan yang menunggu terlalu lama sebelum pesanannya mulai dimasak.'],
   kejadian: ['Kartu Kejadian Dapur', 'Keadaan dapur berubah, misalnya Bu Sri harus mencuci wajan setiap kali berganti pesanan. Tebak apakah waktu selesai semua pesanan naik, turun, atau tetap, lalu dapur memutar ulang untuk membuktikannya.'],
   soto: ['Kuah Soto', 'Kuah soto direbus sendiri di panci tanpa perlu ditunggui, seperti program yang menunggu data dari diska. Selama kuah mendidih, kompor bisa dipakai untuk pesanan lain. Atur urutan pekerjaan supaya kompor tidak pernah menganggur.'],
-  boss: ['Nasi Goreng yang Terlupa', 'Dengan aturan yang tersingkat dulu, pesanan pendek seperti es jeruk selalu didahulukan. Bila es jeruk datang terus, nasi goreng bisa tidak pernah dimasak. Ketuk pesanan yang dimasak lebih dulu, lalu tekan Menit berikutnya. Selamatkan nasi goreng supaya pelanggannya tidak menunggu selamanya.'],
+  boss: ['Nasi Goreng yang Terlupa', 'Dengan aturan yang tersingkat dulu, pesanan pendek seperti es jeruk selalu didahulukan. Jika es jeruk datang terus, nasi goreng bisa tidak pernah dimasak. Ketuk pesanan yang dimasak lebih dulu, lalu tekan Menit berikutnya. Selamatkan nasi goreng supaya pelanggannya tidak menunggu selamanya.'],
 };
 
 export default {
   id: 'sma-18-satu-koki',
   title: 'Satu Koki, Banyak Pesanan',
-  topic: 'Sistem komputer: model Von Neumann, sistem operasi, dan penjadwalan proses',
+  topic: 'Sistem komputer, model Von Neumann, sistem operasi, dan penjadwalan proses',
   jenjang: 'sma',
   age: '16–18 th',
   icon: '👩‍🍳',
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid memetakan bagian warung ke model Input–Proses–Output dan komponen Von Neumann, menyusun diagram Gantt untuk tiga aturan penjadwalan, menghitung waktu tunggu dan waktu tanggap, membandingkan aturan, dan menjelaskan peran sistem operasi ketika sebuah proses menunggu.',
+  goal: 'Murid memetakan bagian warung ke model input, proses, dan output serta ke komponen Von Neumann. Murid juga menyusun diagram Gantt untuk tiga aturan penjadwalan, menghitung waktu tunggu dan waktu tanggap, serta menjelaskan peran sistem operasi ketika sebuah proses menunggu.',
   extraModes: [
     { id: 'sim', icon: '⏱️', label: 'Simulasi Penjadwal', desc: 'Jalankan yang datang dulu, yang tersingkat dulu, atau bergiliran langkah demi langkah. Ubah panjang giliran dan ongkos pergantian. Pakai pesanan acak.', create: createSim },
     { id: 'giliran', icon: '🔁', label: 'Pilih Pesanan', desc: 'Tim bergantian memilih pesanan berikutnya untuk dimasak. Memilih pesanan tersingkat yang menunggu mendapat poin.', create: createTeams },
@@ -324,9 +324,9 @@ export default {
     const q7 = ctx.rand.pick([1, 3, 4]);
     const rr2 = schedule(P, 'rr', 2);
     const EVENTS = [
-      { text: 'Setiap berganti pesanan, Bu Sri mencuci wajan 0,5 menit.', base: 'bergiliran 2 menit', metric: 'menit semua pesanan selesai', before: 16, after: 20, r0: rr2, r1: schedule(P, 'rr', 2, 0.5), hint: 'Setiap pergantian menambah waktu yang tidak dipakai memasak.', why: '8 pergantian × 0,5 menit: selesai menit 20 (yang datang dulu hanya 4 pergantian, selesai menit 18). Inilah ongkos pergantian konteks.' },
-      { text: 'Giliran dipendekkan menjadi 1 menit.', base: 'bergiliran 2 menit', metric: 'rata-rata waktu tanggap', before: 3.4, after: 2, r0: rr2, r1: schedule(P, 'rr', 1), hint: 'Waktu tanggap: kapan pesanan pertama kali menyentuh kompor.', why: 'Tanggap 2,0 menit, tetapi pergantian naik dari 8 menjadi 14 dan tunggu rata-rata 7,2.' },
-      { text: 'Giliran dipanjangkan menjadi 3 menit.', base: 'bergiliran 2 menit', metric: 'banyak pergantian', before: 8, after: 6, r0: rr2, r1: schedule(P, 'rr', 3), hint: 'Giliran panjang berarti pesanan lebih jarang dipotong.', why: '6 pergantian, tetapi tanggap naik menjadi 4,6 dan tunggu 8,0. Makin panjang gilirannya, makin mirip yang datang dulu.' },
+      { text: 'Setiap berganti pesanan, Bu Sri mencuci wajan 0,5 menit.', base: 'bergiliran 2 menit', metric: 'menit semua pesanan selesai', before: 16, after: 20, r0: rr2, r1: schedule(P, 'rr', 2, 0.5), hint: 'Setiap pergantian menambah waktu yang tidak dipakai memasak.', why: 'Ada 8 pergantian × 0,5 menit, jadi semuanya selesai pada menit 20. Aturan yang datang dulu hanya memiliki 4 pergantian dan selesai pada menit 18. Inilah yang disebut ongkos pergantian konteks.' },
+      { text: 'Giliran dipendekkan menjadi 1 menit.', base: 'bergiliran 2 menit', metric: 'rata-rata waktu tanggap', before: 3.4, after: 2, r0: rr2, r1: schedule(P, 'rr', 1), hint: 'Waktu tanggap: kapan pesanan pertama kali menyentuh kompor.', why: 'Waktu tanggapnya 2,0 menit, tetapi jumlah pergantian naik dari 8 menjadi 14 dan rata-rata waktu tunggunya 7,2 menit.' },
+      { text: 'Giliran dipanjangkan menjadi 3 menit.', base: 'bergiliran 2 menit', metric: 'banyak pergantian', before: 8, after: 6, r0: rr2, r1: schedule(P, 'rr', 3), hint: 'Giliran panjang berarti pesanan lebih jarang dipotong.', why: 'Hanya ada 6 pergantian, tetapi waktu tanggap naik menjadi 4,6 menit dan waktu tunggu 8,0 menit. Makin panjang gilirannya, makin mirip dengan aturan yang datang dulu.' },
     ];
     function render() {
       wrap.replaceChildren();
@@ -334,16 +334,16 @@ export default {
       let solved = false;
       const next = (wait = 5600) => { if (!solved) { solved = true; if (ctx.solved()) setTimeout(render, wait); } };
       const head = (k, no) => wrap.append(misiHead(no, ...HEAD18[k], '👩‍🍳'));
-      const rrWin = (x) => `Tanggap rata-rata ${fmt1(x.avgResp)} menit dan tunggu rata-rata ${fmt1(x.avgWait)} menit, dengan ${x.switches} pergantian.`;
+      const rrWin = (x) => `Rata-rata waktu tanggapnya ${fmt1(x.avgResp)} menit dan rata-rata waktu tunggunya ${fmt1(x.avgWait)} menit, dengan ${x.switches} pergantian.`;
       if (r === 0) { head('peta', 1); matchRound(wrap, ctx, { done: () => next() }); }
-      else if (r === 1) { head('kompor', 2); kitchenRound(wrap, ctx, { jobs: P, rule: 'fcfs', win: (x) => `Tunggu rata-rata ${fmt1(x.avgWait)} menit. Es jeruk yang cuma 1 menit ikut menunggu nasi goreng 6 menit.`, done: () => next(6400) }); }
-      else if (r === 2) { head('kompor', 2); kitchenRound(wrap, ctx, { jobs: P, rule: 'sjf', win: (x) => `Tunggu rata-rata ${fmt1(x.avgWait)} menit: dari 120 urutan, hanya B, D, E, C, A yang serendah ini (terburuk 8,8). Tetapi A menunggu 10 menit.`, done: () => next(6400) }); }
+      else if (r === 1) { head('kompor', 2); kitchenRound(wrap, ctx, { jobs: P, rule: 'fcfs', win: (x) => `Rata-rata waktu tunggunya ${fmt1(x.avgWait)} menit. Es jeruk yang hanya 1 menit ikut menunggu nasi goreng 6 menit.`, done: () => next(6400) }); }
+      else if (r === 2) { head('kompor', 2); kitchenRound(wrap, ctx, { jobs: P, rule: 'sjf', win: (x) => `Rata-rata waktu tunggunya ${fmt1(x.avgWait)} menit. Dari 120 urutan, hanya B, D, E, C, A yang serendah ini, sedangkan yang terburuk 8,8 menit. Namun, A menunggu 10 menit.`, done: () => next(6400) }); }
       else if (r === 3) { head('giliran', 3); kitchenRound(wrap, ctx, { jobs: P, rule: 'rr', q: 2, win: (x) => `${rrWin(x)} Setiap pesanan cepat tersentuh kompor.`, done: () => next(6400) }); }
       else if (r === 4) { head('kejadian', 4); eventRound18(wrap, ctx, { events: EVENTS, done: () => next(6000) }); }
       else if (r === 5) { head('soto', 5); sotoRound(wrap, ctx, { done: () => next(7000) }); }
-      else if (r === 6) { head('kompor', 2); kitchenRound(wrap, ctx, { jobs: rj, rule: 'sjf', win: (x) => `Tunggu rata-rata ${fmt1(x.avgWait)} menit. Yang datang dulu: ${fmt1(schedule(rj, 'fcfs').avgWait)} menit.`, done: () => next(6400) }); }
+      else if (r === 6) { head('kompor', 2); kitchenRound(wrap, ctx, { jobs: rj, rule: 'sjf', win: (x) => `Rata-rata waktu tunggunya ${fmt1(x.avgWait)} menit. Dengan aturan yang datang dulu, rata-ratanya ${fmt1(schedule(rj, 'fcfs').avgWait)} menit.`, done: () => next(6400) }); }
       else if (r === 7) { head('giliran', 3); kitchenRound(wrap, ctx, { jobs: rj2, rule: 'rr', q: q7, win: rrWin, done: () => next(6400) }); }
-      else if (r === 8) { head('giliran', 3); kitchenRound(wrap, ctx, { jobs: P, rule: 'rr', q: 2, arrive: { A: 0, B: 1, C: 2, D: 3, E: 4 }, win: (x) => `Pesanan datang bergantian, menit 0 sampai 4. Tunggu rata-rata ${fmt1(x.avgWait)} menit, dihitung dari saat datang.`, done: () => next(6400) }); }
+      else if (r === 8) { head('giliran', 3); kitchenRound(wrap, ctx, { jobs: P, rule: 'rr', q: 2, arrive: { A: 0, B: 1, C: 2, D: 3, E: 4 }, win: (x) => `Pesanan datang bergantian dari menit 0 sampai 4. Rata-rata waktu tunggunya ${fmt1(x.avgWait)} menit, dihitung sejak pesanan datang.`, done: () => next(6400) }); }
       else { head('boss', 'Bos'); starveRound(wrap, ctx, { done: () => next(7000) }); }
     }
     render();
@@ -393,14 +393,14 @@ function createTeams(root, ctx) {
     const blocks = []; let t = 0; let team = 0;
     const head = el('div');
     const host = el('div', { class: 'sk-papan' });
-    const msg = el('p', { class: 'reveal hint' }, 'Pilih pesanan berikutnya untuk dimasak sampai selesai. Memilih yang tersingkat di antara yang menunggu +1.');
+    const msg = el('p', { class: 'reveal hint' }, 'Pilih pesanan berikutnya untuk dimasak sampai selesai. Tim yang memilih pesanan tersingkat di antara yang menunggu mendapat 1 poin.');
     const draw = () => { head.replaceChildren(scoreBar(pts, team), el('p', { class: 'prompt' }, `Giliran Tim ${team + 1}`)); host.replaceChildren(orderCards(jobs, left, pick), gantt(blocks, Math.max(16, jobs.reduce((s, j) => s + j.dur, 0)))); };
     function pick(id) {
       if (!left[id]) return;
       const min = Math.min(...jobs.filter((j) => left[j.id]).map((j) => left[j.id]));
       const good = left[id] === min;
       blocks.push([id, t, t + left[id]]); t += left[id]; left[id] = 0;
-      if (good) { pts[team]++; ctx.sound.good(); say(msg, '', `Tim ${team + 1}: ${id} (${t - blocks[blocks.length - 1][1]} menit) tersingkat, +1.`); } else { ctx.sound.bad(); say(msg, 'bad', `Tim ${team + 1}: masih ada yang ${min} menit.`); }
+      if (good) { pts[team]++; ctx.sound.good(); say(msg, '', `Tim ${team + 1} memilih ${id} (${t - blocks[blocks.length - 1][1]} menit) yang tersingkat dan mendapat 1 poin.`); } else { ctx.sound.bad(); say(msg, 'bad', `Tim ${team + 1}, masih ada pesanan yang hanya ${min} menit.`); }
       team = (team + 1) % n; draw();
       if (jobs.every((j) => !left[j.id])) {
         const mine = blocks.reduce((s, [, a]) => s + a, 0) / jobs.length; const best = schedule(jobs, 'sjf').avgWait;

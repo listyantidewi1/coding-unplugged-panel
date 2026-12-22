@@ -201,7 +201,7 @@ function chipRound(wrap, ctx, { freq, long, done }) {
     ? chipMeter(420, [[300, '🔴 batas chip 300', 'batas'], [336, 'kode 4 bit: 336'], [420, 'kode 5 bit: 420']], 300)
     : chipMeter(n * fb, [[n * fb, `kode ${fb} bit: ${n * fb}`]]);
   meter.set(0);
-  const msg = el('p', { class: 'reveal info' }, 'Ketuk dua kartu dengan nilai terkecil. Keduanya menjadi satu kartu baru bernilai jumlahnya. Setiap gabungan menambah satu bit pada kode semua huruf di dalamnya, jadi meteran naik sebanyak nilai kartu baru.');
+  const msg = el('p', { class: 'reveal info' }, 'Ketuk dua kartu dengan nilai terkecil. Keduanya menjadi satu kartu baru bernilai jumlahnya. Setiap gabungan menambah satu bit pada kode semua huruf di dalamnya, jadi meterannya naik sebanyak nilai kartu yang baru.');
   const host = el('div', { class: 'kh-papan' });
   wrap.append(...[long ? null : el('div', { class: 'au-status' }, SHORT), meter.node, host, msg].filter(Boolean));
   const board = mergeBoard(host, {
@@ -209,11 +209,11 @@ function chipRound(wrap, ctx, { freq, long, done }) {
     onPick(ok, got, want) {
       if (ok) { ctx.sound.tap(); meter.set(board.total); say(msg, 'info', `Gabung ${got[0]} + ${got[1]} = ${got[0] + got[1]}. Meteran naik ${got[0] + got[1]} bit.`); return; }
       ctx.mistake(); shake(host);
-      say(msg, 'bad', `${got[0]} dan ${got[1]} bukan dua yang terkecil. Yang terkecil sekarang ${want[0]} dan ${want[1]}.`);
+      say(msg, 'bad', `${got[0]} dan ${got[1]} bukan dua nilai yang terkecil. Sekarang yang terkecil adalah ${want[0]} dan ${want[1]}.`);
     },
     onDone(rootNode, total) {
       meter.set(total);
-      say(msg, '', long ? `Pohon selesai: ${total} bit, muat di chip 300 bit! Kode tetap 5 bit (420) dan 4 bit (336) tidak muat.` : `Pohon selesai: ${total} bit, lebih hemat dari kode tetap ${fb} bit (${n * fb}).`);
+      say(msg, '', long ? `Pohonnya selesai dengan ${total} bit, jadi muat di chip 300 bit! Kode tetap 5 bit (420) dan 4 bit (336) tidak muat.` : `Pohonnya selesai dengan ${total} bit. Ini lebih hemat daripada kode tetap ${fb} bit, yang memerlukan ${n * fb} bit.`);
       done();
     },
   });
@@ -231,7 +231,7 @@ function descendRound(wrap, ctx, word, done) {
   const pic = el('div', { class: 'kh-pohon' });
   const tape = el('div', { class: 'kh-bit kh-pita' });
   const word$ = el('div', { class: 'au-status kh-kata' });
-  const msg = el('p', { class: 'reveal info' }, 'Token di puncak pohon. Baca bit berikutnya: 0 turun ke kiri, 1 turun ke kanan.');
+  const msg = el('p', { class: 'reveal info' }, 'Token berada di puncak pohon. Baca bit berikutnya. Jika 0, turun ke kiri. Jika 1, turun ke kanan.');
   function draw() {
     pic.innerHTML = forestSvg([tree], { bits: true, path: new Set(path) });
     fill(tape, [...bits].map((b, i) => el('span', { class: i < pos ? 'kh-habis' : i === pos ? 'kh-kini' : '' }, b)));
@@ -239,12 +239,12 @@ function descendRound(wrap, ctx, word, done) {
   }
   function go(b) {
     if (busy || pos >= bits.length) return;
-    if (b !== bits[pos]) { ctx.mistake(); say(msg, 'bad', `Bit berikutnya ${bits[pos]}, jadi turun ke ${bits[pos] === '0' ? 'kiri' : 'kanan'}.`); return; }
+    if (b !== bits[pos]) { ctx.mistake(); say(msg, 'bad', `Bit berikutnya adalah ${bits[pos]}, jadi turun ke ${bits[pos] === '0' ? 'kiri' : 'kanan'}.`); return; }
     node = b === '0' ? node.l : node.r; path.push(node.id); pos += 1; ctx.sound.tap();
     if (node.ch) {
       out += node.ch;
-      say(msg, 'info', `Sampai di daun ${node.ch}. Token kembali ke puncak.`);
-      if (pos === bits.length) { draw(); say(msg, '', `Pesannya: ${out}. Tidak perlu jeda, karena setiap huruf ada di ujung cabang.`); done(); return; }
+      say(msg, 'info', `Token sampai di daun ${node.ch}. Token kembali ke puncak.`);
+      if (pos === bits.length) { draw(); say(msg, '', `Pesannya adalah ${out}. Jeda tidak diperlukan, karena setiap huruf ada di ujung cabang.`); done(); return; }
       busy = true; draw();
       setTimeout(() => { node = tree; path = [tree.id]; busy = false; draw(); }, 650);
       return;
@@ -264,7 +264,7 @@ function composeRound(wrap, ctx, word, done) {
   const decoys = ctx.rand.shuffle(Object.keys(CODE).filter((c) => !need.includes(c))).slice(0, 3);
   const pieces = ctx.rand.shuffle([...need, ...decoys].map((c) => CODE[c]));
   let k = 0;
-  const msg = el('p', { class: 'reveal info' }, `Tulis ${word} dalam bit: ketuk potongan kode huruf demi huruf. Ada potongan pengecoh.`);
+  const msg = el('p', { class: 'reveal info' }, `Tulis ${word} dalam bit dengan mengetuk potongan kode huruf demi huruf. Ada potongan pengecoh.`);
   const board = el('div', { class: 'kh-surat' });
   function draw() {
     fill(board,
@@ -302,7 +302,7 @@ function readingsRound(wrap, ctx, { bits, codes, done, end }) {
     const bad = s.findIndex((x) => !inv[x]);
     if (bad >= 0) { ctx.mistake(); say(msg, 'bad', `Potongan "${s[bad]}" bukan kode huruf mana pun.`); return; }
     const w = s.map((x) => inv[x]).join('');
-    if (found.includes(w)) { say(msg, 'info', `${w} sudah ada di daftar. Coba potongan lain.`); return; }
+    if (found.includes(w)) { say(msg, 'info', `${w} sudah ada di daftar. Coba potongan yang lain.`); return; }
     found.push(w); ctx.sound.good(); cuts.clear();
     if (found.length === all.length) { draw(); say(msg, '', end); done(); return; }
     say(msg, 'info', `Cara baca baru: ${w}. ${all.length - found.length} lagi.`); draw();
@@ -327,28 +327,28 @@ function readingsRound(wrap, ctx, { bits, codes, done, end }) {
 // Misi Bos · Perbaiki kode Raka: change A so no code is the start of another, then the message has one reading.
 function fixRound(wrap, ctx, done) {
   const opts = ctx.rand.shuffle(['00', '10', '11', '010']);
-  const msg = el('p', { class: 'reveal info' }, 'N = 1 dan L = 01 tetap. Pilih kode baru untuk A supaya tidak ada kode yang menjadi awal kode lain.');
+  const msg = el('p', { class: 'reveal info' }, 'Kode N = 1 dan L = 01 tetap sama. Pilih kode baru untuk A supaya tidak ada kode yang menjadi awal kode lain.');
   const stage = el('div', { class: 'kh-surat' });
   fill(stage, el('div', { class: 'kh-kode' }, el('div', { class: 'kh-sel' }, el('b', null, 'A'), el('code', null, '?')), el('div', { class: 'kh-sel' }, el('b', null, 'N'), el('code', null, '1')), el('div', { class: 'kh-sel' }, el('b', null, 'L'), el('code', null, '01'))),
     el('div', { class: 'kpb-opsi' }, opts.map((o) => onTap(el('button', { class: 'kpb-cap kh-potong', type: 'button', 'data-p': o }, `A = ${o}`), () => {
       const codes = { ...RAKA, A: o };
       if (!isPrefixFree(codes)) {
         const [a, b] = Object.entries(codes).flatMap(([x, cx]) => Object.entries(codes).filter(([y, cy]) => x !== y && cy.startsWith(cx)).map(([y]) => [x, y]))[0];
-        ctx.mistake(); say(msg, 'bad', `Masih ganda: kode ${a} (${codes[a]}) adalah awal kode ${b} (${codes[b]}).`); return;
+        ctx.mistake(); say(msg, 'bad', `Artinya masih ganda, karena kode ${a} (${codes[a]}) adalah awal kode ${b} (${codes[b]}).`); return;
       }
-      ctx.sound.good(); wrap.replaceChildren(misiHead('Bos', 'Kode Raka Diperbaiki', 'A = 00, N = 1, L = 01. Coba lagi semua cara membaca 0101.', '📟'));
-      readingsRound(wrap, ctx, { bits: '0101', codes, done, end: 'Sekarang 0101 hanya bisa dibaca LL. Kode prefiks tidak butuh jeda.' });
+      ctx.sound.good(); wrap.replaceChildren(misiHead('Bos', 'Kode Raka Diperbaiki', 'Sekarang A = 00, N = 1, dan L = 01. Coba lagi semua cara membaca 0101.', '📟'));
+      readingsRound(wrap, ctx, { bits: '0101', codes, done, end: 'Sekarang 0101 hanya bisa dibaca sebagai LL. Kode prefiks tidak membutuhkan jeda.' });
     }))));
   wrap.append(stage, msg);
 }
 
 const HEAD02 = {
-  chip: ['Gabung Kartu', 'Chip papan berjalan hanya muat 300 bit (satu bit = satu angka 0 atau 1). Setiap kartu adalah satu huruf pantun, dan angkanya adalah berapa kali huruf itu muncul. Kalau semua huruf diberi kode sama panjang, pantun butuh 336 atau 420 bit dan tidak muat. Gabungkan kartu untuk membangun pohon Huffman, yang memberi kode pendek kepada huruf yang sering muncul. Berhasil bila meteran chip berhenti sebelum garis merah 300.'],
+  chip: ['Gabung Kartu', 'Chip papan berjalan hanya muat 300 bit, dan satu bit adalah satu angka 0 atau 1. Setiap kartu adalah satu huruf pantun, dan angkanya adalah berapa kali huruf itu muncul. Jika semua huruf diberi kode sama panjang, pantun membutuhkan 336 atau 420 bit dan tidak muat. Gabungkan kartu untuk membangun pohon Huffman, yang memberi kode pendek kepada huruf yang sering muncul. Berhasil jika meteran chip berhenti sebelum garis merah 300.'],
   chipShort: ['Gabung Kartu', 'Latihan dengan tulisan pendek. Setiap kartu adalah satu huruf, dan angkanya adalah berapa kali huruf itu muncul. Gabungkan kartu sampai tinggal satu untuk membangun pohon Huffman. Meteran chip menunjukkan total bit tulisan ini, dan targetnya lebih hemat daripada kode yang sama panjang.'],
-  down: ['Turuni Pohon', 'Bu Guru mengirim pesan sebagai deretan bit tanpa jeda, bersama pohon kodenya. Setiap huruf ada di ujung cabang pohon, jadi bit bisa dibaca tanpa jeda. Baca pita bit dari kiri: untuk setiap bit, ketuk ⬋ 0 kiri atau kanan 1 ⬊. Saat token sampai di sebuah huruf, catat hurufnya dan token kembali ke puncak. Berhasil bila seluruh pesan terbaca.'],
-  compose: ['Susun Surat', 'Sekarang giliranmu membalas Bu Guru. Tabel di bawah adalah kode Huffman dari pohon yang sama: huruf yang sering muncul, seperti A, punya kode pendek. Tulis kata yang diminta dengan menyambung kode setiap hurufnya. Berhasil bila semua huruf tersusun tanpa salah.'],
+  down: ['Turuni Pohon', 'Bu Guru mengirim pesan sebagai deretan bit tanpa jeda, bersama pohon kodenya. Setiap huruf ada di ujung cabang pohon, jadi bit bisa dibaca tanpa jeda. Baca pita bit dari kiri. Untuk setiap bit, ketuk ⬋ 0 kiri atau kanan 1 ⬊. Ketika token sampai di sebuah huruf, catat hurufnya, lalu token kembali ke puncak. Berhasil jika seluruh pesan terbaca.'],
+  compose: ['Susun Surat', 'Sekarang giliranmu membalas Bu Guru. Tabel di bawah adalah kode Huffman dari pohon yang sama. Huruf yang sering muncul, seperti A, memiliki kode pendek. Tulis kata yang diminta dengan menyambung kode setiap hurufnya. Berhasil jika semua huruf tersusun tanpa salah.'],
   raka: ['Banyak Cara Baca', 'Raka membuat kode sendiri yang lebih pendek: A = 0, N = 1, L = 01. Pesannya 0101 dikirim tanpa jeda. Kode yang baik hanya bisa dibaca dengan satu cara. Potong pesan ini dengan berbagai cara untuk menguji apakah kode Raka bisa dipakai.'],
-  morse: ['Banyak Cara Baca: Morse', 'Sandi Morse juga memberi kode pendek untuk huruf yang sering muncul. Pesan • • • — dikirim tanpa jeda. Potong dengan berbagai cara untuk melihat berapa banyak arti yang mungkin bila Morse dikirim tanpa jeda.'],
+  morse: ['Banyak Cara Baca: Morse', 'Sandi Morse juga memberi kode pendek untuk huruf yang sering muncul. Pesan • • • — dikirim tanpa jeda. Potong dengan berbagai cara untuk melihat berapa banyak arti yang mungkin jika Morse dikirim tanpa jeda.'],
   boss: ['Perbaiki Kode Raka', 'Kode Raka bisa dibaca dengan banyak cara karena kode A (0) adalah awal kode L (01). Ubah kode A saja supaya tidak ada kode yang menjadi awal kode lain. Kode seperti itu disebut kode prefiks, dan pesannya hanya bisa dibaca dengan satu cara.'],
 };
 
@@ -362,11 +362,11 @@ export default {
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid menghitung frekuensi huruf, membangun pohon Huffman dengan menggabungkan dua kartu terkecil, menghitung total bit dan penghematannya, menguraikan kode prefiks, serta menilai kode Huffman dibandingkan kode tetap dan sandi Morse.',
+  goal: 'Murid menghitung frekuensi huruf, membangun pohon Huffman dengan menggabungkan dua kartu terkecil, serta menghitung total bit dan penghematannya. Murid juga menguraikan kode prefiks dan membandingkan kode Huffman dengan kode tetap dan sandi Morse.',
   extraModes: [
-    { id: 'teks', icon: '🧮', label: 'Penghitung Frekuensi', desc: 'Tempelkan pantun atau teks sendiri. Layar menghitung frekuensi, membangun pohon Huffman, dan membandingkan total bit dengan kode tetap dan batas Shannon.', create: createCounter },
+    { id: 'teks', icon: '🧮', label: 'Penghitung Frekuensi', desc: 'Tempelkan pantun atau teksmu sendiri. Layar menghitung frekuensi, membangun pohon Huffman, dan membandingkan total bit dengan kode tetap dan batas Shannon.', create: createCounter },
     { id: 'pengurai', icon: '🔍', label: 'Pengurai Bit', desc: 'Ketuk bit satu per satu dan lihat jalannya menuruni pohon sampai sebuah huruf ditemukan.', create: createDecoder },
-    { id: 'giliran', icon: '🔁', label: 'Gabung Bergiliran', desc: 'Tim bergantian memilih dua simpul untuk digabung. Pilihan yang salah menambah bit tim itu, bit paling sedikit menang.', create: createTeams },
+    { id: 'giliran', icon: '🔁', label: 'Gabung Bergiliran', desc: 'Tim bergantian memilih dua simpul untuk digabung. Pilihan yang salah menambah bit tim itu, dan tim dengan bit paling sedikit menang.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kode-hemat kh-main' });
@@ -386,8 +386,8 @@ export default {
         chipRound(wrap, ctx, { freq: long ? FREQ : countLetters(SHORT), long, done: () => next(4200) });
       } else if (r === 1 || r === 4 || r === 8) { head('down', 2); descendRound(wrap, ctx, r === 1 ? 'MANIS' : r === 4 ? 'ILMU' : secret, () => next()); }
       else if (r === 2 || r === 6) { head('compose', 3); composeRound(wrap, ctx, r === 2 ? 'KANCIL' : word, () => next()); }
-      else if (r === 3) { head('raka', 4); readingsRound(wrap, ctx, { bits: '0101', codes: RAKA, done: () => next(4200), end: '0101 bisa dibaca ANAN, ANL, LAN, atau LL. Kode A = 0 adalah awal kode L = 01, jadi maknanya ganda.' }); }
-      else if (r === 7) { head('morse', 4); readingsRound(wrap, ctx, { bits: '•••—', codes: MORSE, done: () => next(4200), end: '8 cara baca! Banyak kode Morse menjadi awal kode lain, jadi Morse butuh jeda sebagai simbol ketiga.' }); }
+      else if (r === 3) { head('raka', 4); readingsRound(wrap, ctx, { bits: '0101', codes: RAKA, done: () => next(4200), end: '0101 bisa dibaca sebagai ANAN, ANL, LAN, atau LL. Kode A = 0 adalah awal kode L = 01, jadi maknanya ganda.' }); }
+      else if (r === 7) { head('morse', 4); readingsRound(wrap, ctx, { bits: '•••—', codes: MORSE, done: () => next(4200), end: '8 cara baca! Banyak kode Morse menjadi awal kode lain, jadi Morse membutuhkan jeda sebagai simbol ketiga.' }); }
       else { head('boss', 'Bos'); fixRound(wrap, ctx, () => next(4200)); }
     }
     render();
@@ -417,11 +417,11 @@ function createCounter(root, ctx) {
         el('span', null, `${n} huruf, ${k} berbeda`),
         el('span', null, `Kode tetap 5 bit: ${n * 5} bit`),
         el('span', null, `Kode tetap ${fb} bit: ${n * fb} bit`),
-        el('b', null, `Huffman: ${tot} bit (hemat ${fmtNum(((n * 5 - tot) / (n * 5)) * 100, 1)}% dari 5 bit)`),
+        el('b', null, `Huffman ${tot} bit (hemat ${fmtNum(((n * 5 - tot) / (n * 5)) * 100, 1)}% dari 5 bit)`),
         el('span', null, `Rata-rata ${fmtNum(tot / n)} bit · batas Shannon ${fmtNum(entropy(freq))} bit`)),
       codeTable(codes, freq));
   }
-  wrap.append(el('p', { class: 'prompt' }, 'Penghitung frekuensi: ketik atau tempelkan teks (huruf dan angka dihitung).'), area,
+  wrap.append(el('p', { class: 'prompt' }, 'Ketik atau tempelkan teks untuk menghitung frekuensinya. Yang dihitung adalah huruf dan angka.'), area,
     el('div', { class: 'seg' }, [['Pantun', PANTUN.join('\n')], ['KAKAK MAKAN NANAS', 'KAKAK MAKAN NANAS'], ['Kosongkan', '']].map(([l, t]) => onTap(el('button', { class: 'seg-btn', type: 'button' }, l), () => { area.value = t; draw(); }))), out);
   draw();
 }
@@ -450,7 +450,7 @@ function createDecoder(root, ctx) {
   function draw() {
     pic.innerHTML = forestSvg([tree], { bits: true, path: new Set(path) });
     stat.replaceChildren(el('div', { class: 'kh-bit' }, bits || '…'), el('div', { class: 'au-status' }, out || '…'),
-      el('p', { class: 'reveal info' }, cur === tree ? 'Mulai dari puncak pohon: 0 ke kiri, 1 ke kanan.' : cur.ch ? `Sampai di huruf ${cur.ch}. Kembali ke puncak.` : `Jalan sejauh ini: ${path.length - 1} bit.`));
+      el('p', { class: 'reveal info' }, cur === tree ? 'Mulailah dari puncak pohon. Bit 0 ke kiri, dan bit 1 ke kanan.' : cur.ch ? `Sampai di huruf ${cur.ch}. Sekarang kembali ke puncak.` : `Jalan sejauh ini: ${path.length - 1} bit.`));
   }
   let auto = null;
   const play = (s) => { clearInterval(auto); bits = ''; out = ''; cur = tree; path = [tree.id]; draw(); let i = 0; auto = setInterval(() => { if (!wrap.isConnected || i >= s.length) { clearInterval(auto); return; } if (!cur.ch) step(s[i++]); }, 420); };
@@ -474,7 +474,7 @@ function createTeams(root, ctx) {
     team = 0;
     const host = el('div', { class: 'kh-papan' });
     const head = el('div');
-    const msg = el('p', { class: 'reveal info' }, 'Ketuk dua kartu terkecil. Pilihan yang tepat tidak menambah bit; salah pilih menambah selisihnya ke bit timmu.');
+    const msg = el('p', { class: 'reveal info' }, 'Ketuk dua kartu terkecil. Pilihan yang tepat tidak menambah bit, sedangkan pilihan yang salah menambahkan selisihnya ke bit timmu.');
     const drawHead = () => head.replaceChildren(scoreBar(pts, team, ' bit'), el('p', { class: 'prompt' }, `Giliran Tim ${team + 1}`));
     wrap.replaceChildren(head, host, msg);
     drawHead();
@@ -486,13 +486,13 @@ function createTeams(root, ctx) {
           const extra = sum - want[0] - want[1];
           pts[team] += extra;
           ctx.sound.bad();
-          say(msg, 'bad', `Tim ${team + 1}: ${got[0]} + ${got[1]} bukan dua terkecil (${want[0]} dan ${want[1]}). Ditolak, +${extra} bit.`);
+          say(msg, 'bad', `Tim ${team + 1}: ${got[0]} + ${got[1]} bukan dua terkecil (${want[0]} dan ${want[1]}). Pilihan ini ditolak, dan bit timmu bertambah ${extra}.`);
         }
         if (board.roots.length > 1) { team = (team + 1) % n; drawHead(); }
       },
       onDone(rootNode, total) {
         board.enabled = false;
-        setTimeout(() => finishBoard(wrap, ctx, { title: `Pohon selesai: ${total} bit untuk seluruh pantun. Bit tim paling sedikit menang.`, pts, unit: 'bit', low: true, again: () => pickTeams(wrap, 'Gabung Bergiliran', start) }), 1600);
+        setTimeout(() => finishBoard(wrap, ctx, { title: `Pohonnya selesai dengan ${total} bit untuk seluruh pantun. Tim dengan bit paling sedikit menang.`, pts, unit: 'bit', low: true, again: () => pickTeams(wrap, 'Gabung Bergiliran', start) }), 1600);
       },
     });
   }

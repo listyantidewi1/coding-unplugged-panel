@@ -109,7 +109,7 @@ function writeRound(wrap, ctx, { task, done }) {
     if (finished) return;
     const r = check(mem, task);
     res.replaceChildren(...r.map((t) => el('span', { class: t.pass ? 'lulus' : 'gagal' }, `${t.label}: ${t.halted ? t.out.join(', ') || '(tanpa keluaran)' : `${t.out.slice(0, 6).join(', ')}… tidak berhenti`} ${t.pass ? '✓' : '✗'}`)));
-    if (r.every((t) => t.pass)) { finished = true; msg.className = 'reveal'; msg.textContent = 'Lolos semua uji.'; done(); } else { msg.className = 'reveal bad'; msg.textContent = `${r.filter((t) => !t.pass).length} uji belum lolos.`; ctx.mistake(); }
+    if (r.every((t) => t.pass)) { finished = true; msg.className = 'reveal'; msg.textContent = 'Programmu lolos semua uji.'; done(); } else { msg.className = 'reveal bad'; msg.textContent = `Ada ${r.filter((t) => !t.pass).length} uji yang belum lolos.`; ctx.mistake(); }
   }, 'primary')), msg);
 }
 
@@ -134,7 +134,7 @@ function traceRound(wrap, ctx, { prog, done }) {
     const probe = structuredClone(st);
     step(probe);
     const want = probe.A;
-    if (Number(typed || 'x') * (neg ? -1 : 1) !== want) { ctx.mistake(); shake(stage); typed = ''; neg = false; draw(`Belum tepat. Ingat: ${text(st.mem[st.PC])} memakai isi kotak, bukan nomor kotaknya.`); return; }
+    if (Number(typed || 'x') * (neg ? -1 : 1) !== want) { ctx.mistake(); shake(stage); typed = ''; neg = false; draw(`Belum tepat. Ingat bahwa ${text(st.mem[st.PC])} memakai isi kotak, bukan nomor kotaknya.`); return; }
     const pc = st.PC;
     const r = step(st);
     rows.push([pc, r.ins, st.A, st.out.at(-1) !== undefined && r.ins === 'TAMPIL' ? st.out.at(-1) : '–']);
@@ -153,14 +153,14 @@ function traceRound(wrap, ctx, { prog, done }) {
 export default {
   id: 'smp-17-komputer-kertas',
   title: 'Komputer dari Kertas',
-  topic: 'CPU, memori, dan siklus ambil–jalankan',
+  topic: 'CPU, memori, dan siklus ambil dan jalankan',
   jenjang: 'smp',
   age: '13–15 tahun',
   icon: '🖥️',
   source: null,
   rounds: 8,
   maxPlayers: 4,
-  goal: 'Murid memasangkan komponen komputer dengan fungsinya, menjalankan siklus ambil–jalankan, membedakan nomor kotak dan isi kotak, menulis program yang lolos uji, dan menjelaskan akibat data yang menimpa program.',
+  goal: 'Murid memasangkan komponen komputer dengan fungsinya, menjalankan siklus ambil dan jalankan, serta membedakan nomor kotak dari isi kotak. Murid juga menulis program yang lolos uji dan menjelaskan akibat data yang menimpa program.',
   extraModes: [
     { id: 'simulator', icon: '🧮', label: 'Simulator 16 Kotak', desc: 'Ketik program dan bilangan, lalu jalankan langkah demi langkah atau sampai berhenti.', create: createSim },
     { id: 'tim', icon: '🎯', label: 'Tebak Keluaran', desc: 'Tim A menulis program di komputer kertas. Tim B menebak keluarannya sebelum program dijalankan.', create: createTeams },
@@ -176,11 +176,11 @@ export default {
       const ask = (prompt, opts, columns = 1, subject = null, onRight = next) => choice(wrap, { prompt, subject, ctx, shuffle: true, onRight, columns, options: opts.map(([l, correct]) => ({ label: String(l), correct })) });
       if (r === 0) componentRound(wrap, ctx, { done: next });
       else if (r === 1) traceRound(wrap, ctx, { prog: PROG1, done: next });
-      else if (r === 2) ask('Program penggandaan: apa keluarannya?', [['2, 4, 8', true], ['1, 2, 4, 8'], ['2, 4, 6, 8'], ['2, 4, 8, 16']], 2, memoryView(load(DOUBLE)), () => ask('Berapa langkah sampai BERHENTI?', [[21, true], [18], [24], [7]], 4));
-      else if (r === 3) ask('Isi kotak 13 diganti menjadi 10. Apa yang terjadi?', [['Tidak pernah berhenti: 2, 4, 8, 16, … tidak pernah tepat 10, jadi A tidak pernah 0', true], ['Berhenti setelah menampilkan 2, 4, 8, 10'], ['GALAT di langkah pertama'], ['Berhenti setelah menampilkan 16']], 1, memoryView(load({ ...DOUBLE, 13: 10 })));
+      else if (r === 2) ask('Apa keluaran program penggandaan ini?', [['2, 4, 8', true], ['1, 2, 4, 8'], ['2, 4, 6, 8'], ['2, 4, 8, 16']], 2, memoryView(load(DOUBLE)), () => ask('Berapa langkah sampai BERHENTI?', [[21, true], [18], [24], [7]], 4));
+      else if (r === 3) ask('Isi kotak 13 diganti menjadi 10. Apa yang terjadi?', [['Program tidak pernah berhenti, karena 2, 4, 8, 16, … tidak pernah tepat 10, jadi A tidak pernah 0', true], ['Berhenti setelah menampilkan 2, 4, 8, 10'], ['Muncul ERROR di langkah pertama'], ['Berhenti setelah menampilkan 16']], 1, memoryView(load({ ...DOUBLE, 13: 10 })));
       else if (r === 4) writeRound(wrap, ctx, { task: TASKS.mundur, done: next });
       else if (r === 5) writeRound(wrap, ctx, { task: TASKS.jumlah, done: next });
-      else if (r === 6) ask('Jalankan: AMBIL 10, SIMPAN 2, lalu CPU mengambil kotak 2. Apa yang terjadi?', [['Kotak 2 sekarang berisi bilangan 7, jadi CPU menulis GALAT dan berhenti', true], ['Layar menampilkan 7'], ['Program berhenti normal tanpa keluaran'], ['Kotak 10 terhapus']], 1, memoryView(load(OVERWRITE)));
+      else if (r === 6) ask('Program menjalankan AMBIL 10 dan SIMPAN 2, lalu CPU mengambil kotak 2. Apa yang terjadi?', [['Kotak 2 sekarang berisi bilangan 7, jadi CPU menulis ERROR dan berhenti', true], ['Layar menampilkan 7'], ['Program berhenti normal tanpa keluaran'], ['Kotak 10 terhapus']], 1, memoryView(load(OVERWRITE)));
       else writeRound(wrap, ctx, { task: TASKS.tiga, done: next });
     }
     render();
@@ -188,7 +188,7 @@ export default {
 };
 
 const COMPONENTS = [['CPU', 'A'], ['Memori utama (RAM)', 'B'], ['Penyimpanan (SSD, kartu memori)', 'C'], ['Perangkat masukan', 'D'], ['Perangkat keluaran', 'E']];
-const FUNCS = { A: 'Menjalankan instruksi satu per satu dan menghitung', B: 'Menyimpan program dan data yang sedang dipakai; hilang saat listrik padam', C: 'Menyimpan berkas jangka panjang walaupun listrik padam', D: 'Memasukkan data dari pengguna atau lingkungan', E: 'Menampilkan atau mengeluarkan hasil' };
+const FUNCS = { A: 'Menjalankan instruksi satu per satu dan menghitung', B: 'Menyimpan program dan data yang sedang dipakai, dan isinya hilang ketika listrik padam', C: 'Menyimpan berkas jangka panjang walaupun listrik padam', D: 'Memasukkan data dari pengguna atau lingkungan', E: 'Menampilkan atau mengeluarkan hasil' };
 function componentRound(wrap, ctx, { done }) {
   const pick = {};
   let finished = false;
@@ -203,10 +203,10 @@ function componentRound(wrap, ctx, { done }) {
   wrap.append(el('p', { class: 'prompt' }, 'Pasangkan setiap komponen komputer dengan fungsinya. Untuk setiap komponen, ketuk huruf fungsinya (A sampai E), lalu tekan Periksa.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
     if (finished) return;
     const bad = COMPONENTS.map(([, k], i) => (pick[i] !== k ? i : -1)).filter((i) => i >= 0);
-    if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `${bad.length} pasangan belum tepat.`; ctx.mistake(); return; }
+    if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `Ada ${bad.length} pasangan yang belum tepat.`; ctx.mistake(); return; }
     finished = true;
     msg.className = 'reveal';
-    msg.textContent = 'Benar. Pada Komputer dari Kertas: CPU memegang A dan PC, Memori menjaga 16 kotak, Layar adalah perangkat keluaran.';
+    msg.textContent = 'Benar. Pada Komputer dari Kertas, CPU memegang A dan PC, memori menjaga 16 kotak, dan layar adalah perangkat keluaran.';
     done();
   }, 'primary')), msg);
 }
@@ -227,8 +227,8 @@ function createSim(root, ctx) {
       st ? el('div', { class: 'kk-samping' }, memoryView(st.mem, { pc: st.halted ? -1 : st.PC, changed: st.changed, overwritten: overwritten() }), el('div', { class: 'kk-kanan' }, cpuView(st), el('p', { class: 'kk-catatan' }, note), el('p', { class: 'small-note' }, `Langkah: ${st.steps}`)))
         : el('div', { class: 'kk-samping' }, editor(mem, () => {})),
       el('div', { class: 'kode-baris' },
-        button('Langkah ➜', () => { begin(); if (st.halted) return; const pc = st.PC; const r = step(st); note = `Ambil kotak ${pc}: ${r.ins}${st.galat ? ' → GALAT' : ''}${st.changed !== null ? ` → kotak ${st.changed} = ${st.mem[st.changed]}` : ''}`; ctx.sound.tap(); draw(); }, 'primary'),
-        button('Jalankan', () => { begin(); while (!st.halted && st.steps < LIMIT) step(st); note = st.halted ? (st.galat ? 'GALAT: kotak yang diambil bukan instruksi.' : 'Program berhenti.') : `${LIMIT} langkah tanpa BERHENTI: program mungkin tidak pernah berhenti.`; if (st.halted && !st.galat) ctx.sound.win(); else ctx.sound.bad(); draw(); }, 'small'),
+        button('Langkah ➜', () => { begin(); if (st.halted) return; const pc = st.PC; const r = step(st); note = `Ambil kotak ${pc}: ${r.ins}${st.galat ? ' → ERROR' : ''}${st.changed !== null ? ` → kotak ${st.changed} = ${st.mem[st.changed]}` : ''}`; ctx.sound.tap(); draw(); }, 'primary'),
+        button('Jalankan', () => { begin(); while (!st.halted && st.steps < LIMIT) step(st); note = st.halted ? (st.galat ? 'ERROR! Isi kotak yang diambil bukan instruksi.' : 'Program berhenti.') : `Program sudah berjalan ${LIMIT} langkah tanpa BERHENTI, jadi mungkin tidak pernah berhenti.`; if (st.halted && !st.galat) ctx.sound.win(); else ctx.sound.bad(); draw(); }, 'small'),
         button(st ? 'Ubah program' : 'Reset', reset, 'small')));
   }
   draw();
@@ -261,9 +261,9 @@ function createTeams(root, ctx) {
           const ok = st.halted && guess.join(', ') === st.out.join(', ');
           if (ok) { score[guesser]++; ctx.sound.win(); } else ctx.sound.bad();
           writer = guesser;
-          wrap.append(el('p', { class: `reveal ${ok ? '' : 'bad'}` }, `Keluaran: ${real}. ${ok ? `Tebakan Tim ${guesser + 1} tepat!` : 'Tebakan belum tepat.'}`), el('div', { class: 'kode-baris' }, button('Giliran berikutnya ➜', writePhase, 'primary')));
+          wrap.append(el('p', { class: `reveal ${ok ? '' : 'bad'}` }, `Keluarannya adalah ${real}. ${ok ? `Tebakan Tim ${guesser + 1} tepat!` : 'Tebakannya belum tepat.'}`), el('div', { class: 'kode-baris' }, button('Giliran berikutnya ➜', writePhase, 'primary')));
         }, 'primary')));
-    wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${guesser + 1}: tebak keluarannya (pisahkan dengan "koma").`), memoryView(mem), box);
+    wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${guesser + 1}, tebak keluarannya. Pisahkan setiap bilangan dengan "koma".`), memoryView(mem), box);
     draw();
   }
   writePhase();

@@ -75,13 +75,13 @@ const bigBintang = () => ({ ...bintang(), body: ['atas', 'buka', 'tepuk', 'tepuk
 const PLAN = [
   { prompt: 'Berapa kartu di program tarian kelas 3?', opts: [4, 6, 9, 16], ans: 6 },
   { prompt: 'Kalau semua gerakan ditulis satu per satu tanpa nama, berapa kartu yang diperlukan?', opts: [12, 14, 16, 18], ans: 16, dance: true },
-  { prompt: 'Dengan nama, kita menulis program tarian dan arti kedua gerakan bernama. Berapa kartunya?', opts: [9, 12, 16, 18], ans: 12 },
+  { prompt: 'Kalau memakai nama, kita menulis program tarian dan arti kedua gerakan bernama. Berapa kartu yang diperlukan?', opts: [9, 12, 16, 18], ans: 12 },
   { prompt: 'Ikuti tarian dari awal. Gerakan ke-5 adalah …', moves: ['kepak', 'putar', 'tepuk', 'buka'], ans: 'kepak', dance: true },
   { prompt: 'Gerakan ke-10 adalah …', moves: ['tepuk', 'lompat', 'atas', 'putar'], ans: 'lompat', dance: true },
   { prompt: 'Gerakan terakhir adalah …', moves: ['tepuk', 'kepak', 'putar', 'lompat'], ans: 'putar', dance: true },
-  { prompt: 'Bu Guru menambah satu tepuk pada Bintang. Berapa tempat yang harus diubah di karton?', opts: [1, 3, 4], ans: 1, named: () => [bigBintang(), kupu()] },
-  { prompt: 'Dengan Bintang yang baru, berapa gerakan di tarian sekarang?', opts: [16, 18, 19, 22], ans: 19, named: () => [bigBintang(), kupu()], dance: true },
-  { prompt: 'Dika menulis ⭐ Bintang · 🌊 Ombak · ⭐ Bintang. Teman-temannya bingung di "Ombak". Mengapa?', dika: true,
+  { prompt: 'Bu Guru menambahkan satu tepuk pada gerakan Bintang. Berapa tempat yang harus diubah di karton?', opts: [1, 3, 4], ans: 1, named: () => [bigBintang(), kupu()] },
+  { prompt: 'Dengan gerakan Bintang yang baru, ada berapa gerakan di tarian sekarang?', opts: [16, 18, 19, 22], ans: 19, named: () => [bigBintang(), kupu()], dance: true },
+  { prompt: 'Dika menulis ⭐ Bintang · 🌊 Ombak · ⭐ Bintang. Teman-temannya bingung ketika sampai di "Ombak". Mengapa?', dika: true,
     texts: ['Ombak belum pernah diberi arti', 'Ombak terlalu sulit ditarikan', 'Bintang dipakai dua kali'] },
   { prompt: 'Apa yang harus Dika tulis lebih dulu?', dika: true, texts: ['arti Ombak, misalnya 🦋 🙇 🔄', 'Bintang sekali lagi', 'tarian yang lebih pendek'] },
 ];
@@ -120,9 +120,9 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menjalankan tarian yang memakai gerakan bernama, menghitung kartu yang dihemat, mengubah arti sebuah gerakan, dan membuat gerakan bernamanya sendiri.',
   extraModes: [
-    { id: 'studio', icon: '💃', label: 'Studio Tari', desc: 'Buat gerakan bernama dari beberapa kartu gerak, susun tarian dengan gerakan itu, lalu menari bersama.', create: (r, c) => createStudio(r, c, 'studio') },
+    { id: 'studio', icon: '💃', label: 'Studio Tari', desc: 'Buat gerakan bernama dari beberapa kartu gerak. Susun tarian dengan gerakan itu, lalu menarilah bersama.', create: (r, c) => createStudio(r, c, 'studio') },
     { id: 'tim', icon: '🤝', label: 'Gerakan Tim', desc: 'Satu tim membuat gerakan bernama, lalu tim lain menyusun tarian dengan gerakan itu.', create: (r, c) => createStudio(r, c, 'tim') },
-    { id: 'ringkas', icon: '✂️', label: 'Ringkas Tarian', desc: 'Ringkas tarian panjang yang ditulis satu per satu dengan memakai gerakan bernama.', create: createSummary },
+    { id: 'ringkas', icon: '✂️', label: 'Ringkas Tarian', desc: 'Ringkas tarian yang panjang dengan memakai gerakan bernama.', create: createSummary },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act gerak-bernama' });
@@ -206,7 +206,7 @@ function createStudio(root, ctx, mode) {
       return node;
     }) : [el('span', { class: 'gn-kosong' }, team && phase === 'buat' ? 'Tim B menyusun tarian setelah gerakan bernama selesai.' : 'Ketuk kartu untuk menyusun tarian.')]));
     const flat = expand(dance, named).length;
-    counter.textContent = `Banyak gerakan: ${flat} · kartu tanpa nama: ${flat} · kartu dengan nama: ${cardsWithNames(dance, named)}`;
+    counter.textContent = `Jumlah gerakan: ${flat} · kartu tanpa nama: ${flat} · kartu dengan nama: ${cardsWithNames(dance, named)}`;
     palette.replaceChildren(
       ...Object.keys(MOVES).map((k) => onTap(el('button', { class: 'gn-pilih', type: 'button', title: MOVES[k].label, 'data-m': k }, MOVES[k].icon, el('small', null, MOVES[k].label)), () => addMove(k))),
       ...named.map((n) => onTap(el('button', { class: 'gn-pilih bernama', type: 'button', 'data-m': n.id }, n.icon, el('small', null, n.name)), () => addCard(n.id))));
@@ -237,7 +237,7 @@ function createStudio(root, ctx, mode) {
   const play = button('▶ Menari', () => {
     if (!dance.length) { shake(board); return; }
     const missing = dance.filter((c) => !MOVES[c] && !named_ok(c));
-    if (missing.length) { info.textContent = '❓ Ada gerakan bernama yang belum punya arti (minimal 2 gerakan), jadi tarian tidak bisa dijalankan.'; shake(board); ctx.sound.bad(); return; }
+    if (missing.length) { info.textContent = '❓ Ada gerakan bernama yang belum memiliki arti, jadi tariannya belum bisa dijalankan. Isi gerakan itu dengan paling sedikit 2 kartu gerak.'; shake(board); ctx.sound.bad(); return; }
     playing = true; info.textContent = '';
     const moves = expand(dance, named);
     d.perform(moves, ctx.sound, {
@@ -261,15 +261,15 @@ function createStudio(root, ctx, mode) {
   const next = el('div', { class: 'row' });
   function drawHead() {
     const a = turn % 2 + 1, b = 3 - a;
-    if (!team) { head.textContent = 'Buat gerakan bernama: beri nama, pilih ikon, lalu ketuk 2 sampai 4 kartu gerak. Setelah itu, susun tarian dengan gerakan bernamamu dan menari bersama!'; next.replaceChildren(); return; }
+    if (!team) { head.textContent = 'Buat gerakan bernama. Beri nama, pilih ikonnya, lalu ketuk 2 sampai 4 kartu gerak. Setelah itu, susun tarian dengan gerakan itu dan menarilah bersama!'; next.replaceChildren(); return; }
     if (phase === 'buat') {
-      head.textContent = `Tim ${a}: buat gerakan bernama. Beri nama, pilih ikon, lalu ketuk 2 sampai 4 kartu gerak untuk isinya.`;
+      head.textContent = `Tim ${a}, buat gerakan bernama. Beri nama, pilih ikonnya, lalu ketuk 2 sampai 4 kartu gerak untuk isinya.`;
       next.replaceChildren(button(`Selesai, giliran Tim ${b} ▶`, () => {
         if (!named.some((n) => n.body.length >= 2)) { shake(boxRow); return; }
         phase = 'susun'; drawAll();
       }, 'primary'));
     } else if (phase === 'susun') {
-      head.textContent = `Tim ${b}: susun tarian dengan memakai gerakan bernama buatan Tim ${a}. Ketuk gerakan untuk menaruhnya di papan tarian.`;
+      head.textContent = `Tim ${b}, susun tarian dengan gerakan bernama buatan Tim ${a}. Ketuk gerakan untuk menaruhnya di papan tarian.`;
       next.replaceChildren(button('Siap menari ▶', () => { if (!dance.length) { shake(board); return; } phase = 'tari'; drawAll(); }, 'primary'));
     } else {
       head.textContent = 'Tariannya sudah jadi. Tekan Menari, lalu kedua tim menari bersama mengikuti tokoh!';
@@ -329,7 +329,7 @@ function createSummary(root, ctx) {
       const got = expand(dance, named).map((x) => x.m);
       const ok = got.length === L.moves.length && got.every((m, i) => m === L.moves[i]);
       if (ok) {
-        info.textContent = `✅ Sama persis! Kartu dengan nama: ${cardsWithNames(dance, named)}, padahal tanpa nama ${L.moves.length} kartu.`;
+        info.textContent = `✅ Sama persis! Dengan nama, kamu hanya memakai ${cardsWithNames(dance, named)} kartu. Tanpa nama, tarian ini memerlukan ${L.moves.length} kartu.`;
         ctx.sound.win();
       } else {
         const at = got.findIndex((m, i) => m !== L.moves[i]);
@@ -338,7 +338,7 @@ function createSummary(root, ctx) {
       }
     }, 'primary');
     draw();
-    wrap.replaceChildren(el('p', { class: 'prompt' }, `${L.title} ditulis satu per satu, panjangnya ${L.moves.length} kartu. Cari bagian yang muncul berulang, jadikan gerakan bernama, lalu tulis ulang tariannya supaya lebih pendek.`),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, `${L.title} ditulis satu per satu, sehingga panjangnya ${L.moves.length} kartu. Cari bagian yang muncul berulang, lalu jadikan gerakan bernama. Setelah itu, tulis ulang tariannya supaya lebih pendek.`),
       el('div', { class: 'gn-tarian panjang' }, L.moves.map((m) => el('span', { class: 'gn-mini', title: MOVES[m].label }, MOVES[m].icon))),
       boxRow, pick, board, palette, el('div', { class: 'row' }, check, button('Tarian lain ▶', () => { idx++; show(); }, 'small')), info);
   }

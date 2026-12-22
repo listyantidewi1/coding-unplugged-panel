@@ -19,7 +19,7 @@ export function rowsChoose(wrap, ctx, { prompt, rows, done, info = '', cls = '' 
   const msg = el('p', { class: 'reveal info' }, info);
   const box = el('div', { class: `sk-baris-baris ${cls}` });
   const draw = () => box.replaceChildren(...rows.map(([k, t, opts, a, w]) => el('div', { class: `sk-baris ${k in res ? 'beres' : ''}` }, el('span', null, t), k in res ? el('b', null, a) : el('div', { class: 'seg' }, opts.map((v) => onTap(el('button', { class: 'seg-btn', type: 'button' }, v), () => {
-    if (v !== a) { ctx.mistake(); say(msg, 'bad', `${t}: belum tepat.`); return; }
+    if (v !== a) { ctx.mistake(); say(msg, 'bad', `${t} belum tepat.`); return; }
     res[k] = v; ctx.sound.tap(); say(msg, '', w || 'Tepat.'); draw();
     if (Object.keys(res).length === rows.length) setTimeout(done, 1600);
   }))))));
@@ -28,7 +28,7 @@ export function rowsChoose(wrap, ctx, { prompt, rows, done, info = '', cls = '' 
 }
 
 // left: [key, text, rightKey]; texts: {rightKey: text}. Tap left, then right.
-export function pairRound(wrap, ctx, { prompt, left, texts, done, finalMsg = 'Semua pasangan tepat.', hint = 'Belum tepat, coba pasangan lain.' }) {
+export function pairRound(wrap, ctx, { prompt, left, texts, done, finalMsg = 'Semua pasangan sudah tepat.', hint = 'Belum tepat, coba pasangan lain.' }) {
   const got = {}; let sel = null;
   const msg = el('p', { class: 'reveal info' }, 'Ketuk kartu kiri, lalu pasangannya di kanan.');
   const host = el('div', { class: 'sk-pasang' });
@@ -54,7 +54,7 @@ export function pickSet(wrap, ctx, { prompt, items, right, done, info = 'Ketuk s
   const check = button('Periksa', () => {
     if (fin) return;
     const ok = right.length === on.size && right.every((k) => on.has(k));
-    if (!ok) { ctx.mistake(); shake(box); say(msg, 'bad', `Belum tepat: ada ${right.length} jawaban yang benar.`); return; }
+    if (!ok) { ctx.mistake(); shake(box); say(msg, 'bad', `Belum tepat. Ada ${right.length} jawaban yang benar.`); return; }
     fin = true; ctx.sound.good(); say(msg, '', why || 'Tepat.'); setTimeout(done, 1800);
   }, 'primary');
   wrap.append(...[el('p', { class: 'prompt' }, prompt), subject ? el('div', { class: 'subject' }, subject) : null, box, check, msg].filter(Boolean));

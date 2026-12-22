@@ -50,7 +50,7 @@ function lightRound(wrap, ctx, color, next) {
     }
   }));
   wrap.append(
-    el('p', { class: 'prompt' }, 'Aturannya: jika lampu merah, maka berhenti. Jika lampu hijau, maka jalan. Tunggu lampunya menyala, lalu ketuk tindakan yang benar.'),
+    el('p', { class: 'prompt' }, 'Ini aturannya. Jika lampunya merah, maka berhenti. Jika lampunya hijau, maka jalan. Tunggu lampunya menyala, lalu ketuk tindakan yang benar.'),
     tl.node,
     el('div', { class: 'row big-actions' }, buttons));
 }
@@ -65,7 +65,7 @@ export default {
   source: null,
   rounds: 8,
   maxPlayers: 4,
-  goal: 'Anak menjalankan aturan "jika … maka …": lampu merah berarti berhenti, lampu hijau berarti jalan, dan keadaan lain dengan tindakannya.',
+  goal: 'Anak menjalankan aturan "jika … maka …". Misalnya, lampu merah berarti berhenti dan lampu hijau berarti jalan. Anak juga memasangkan keadaan lain dengan tindakannya.',
   extraModes: [{ id: 'aturan', icon: '✋', label: 'Buat Aturan', desc: 'Guru atau anak memilih tanda dan tindakan, lalu seluruh kelas bermain mengikuti aturannya.', create: createRules }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act lampu' });
@@ -106,7 +106,7 @@ function createRules(root, ctx) {
   const doRow = el('div', { class: 'palette' });
   function drawList() {
     list.replaceChildren(...(rules.length ? rules.map((r) => el('div', { class: 'rule' }, `Jika ${r.sign[0]} maka ${r.doing[0]} ${r.doing[1]}`))
-      : [el('div', { class: 'rule empty' }, 'Belum ada aturan. Pilih tanda, lalu tindakannya.')]));
+      : [el('div', { class: 'rule empty' }, 'Belum ada aturan. Pilih tandanya, lalu pilih tindakannya.')]));
     play.disabled = !rules.length;
   }
   signRow.append(...SIGNS.map((s) => onTap(el('button', { class: 'move-btn', type: 'button' }, el('span', null, s[0]), el('small', null, s[1])), (e) => {
@@ -144,7 +144,7 @@ function createRules(root, ctx) {
   }, 'primary');
   drawList();
   wrap.append(
-    el('p', { class: 'prompt' }, 'Buat aturanmu sendiri, paling banyak tiga, dengan kalimat "Jika … maka …". Untuk setiap aturan, pilih tandanya dulu, lalu pilih tindakannya. Tekan Main untuk bermain bersama kelas.'),
+    el('p', { class: 'prompt' }, 'Buat paling banyak tiga aturan dengan kalimat "Jika … maka …". Pilih tandanya dulu, lalu pilih tindakannya. Tekan Main untuk bermain bersama kelas.'),
     el('div', { class: 'rules-layout' },
       el('div', null, el('div', { class: 'label' }, 'Tanda'), signRow, el('div', { class: 'label' }, 'Tindakan'), doRow, list),
       el('div', { class: 'rules-play' }, show, speedRow, play)));

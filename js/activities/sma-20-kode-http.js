@@ -17,7 +17,7 @@ const HOPS = [['hp', 'dns', 'B · tanya DNS'], ['dns', 'hp', 'C · 198.51.100.20
 export const CODES = { 200: 'OK (berhasil)', 301: 'Pindah permanen', 403: 'Dilarang', 404: 'Tidak ditemukan', 500: 'Kesalahan server' };
 export const EVENTS = [['Dina membuka /jadwal, dan halamannya ada.', 200], ['Dina membuka /pengumuman-lama, padahal halaman itu sudah dipindah ke /pengumuman.', 301], ['Dina salah ketik menjadi /jadwl.', 404], ['Program di server rusak setelah diperbarui, sehingga semua halaman gagal dibuat.', 500], ['Murid yang bukan pengurus mencoba membuka /pengurus.', 403], ['Dina membuka /galeri/pentas.jpg, dan fotonya ada.', 200]];
 // More events for the quick-fire mode.
-export const MORE_EVENTS = [['Situs perpustakaan pindah ke alamat baru untuk selamanya; alamat lama mengarahkan ke sana.', 301], ['Tautan di grup kelas menunjuk ke /pengumuman-2019 yang sudah dihapus.', 404], ['Server basis data OSIS mati, sehingga halaman jadwal gagal dibuat.', 500], ['Murid membuka /pengurus dengan cookie sesi yang sudah kedaluwarsa.', 403], ['Peramban meminta /gaya.css, dan berkasnya ada.', 200], ['Dina berhasil mengirim formulir masuk dengan kata sandi yang benar.', 200], ['Pengunjung membuka /admin yang hanya boleh dibuka pengelola, tanpa masuk.', 403], ['Pembuat situs salah menulis program setelah menambah fitur, semua halaman galat.', 500]];
+export const MORE_EVENTS = [['Situs perpustakaan pindah ke alamat baru untuk selamanya, dan alamat lama mengarahkan ke sana.', 301], ['Tautan di grup kelas menunjuk ke /pengumuman-2019 yang sudah dihapus.', 404], ['Server basis data OSIS mati, sehingga halaman jadwal gagal dibuat.', 500], ['Murid membuka /pengurus dengan cookie sesi yang sudah kedaluwarsa.', 403], ['Peramban meminta /gaya.css, dan berkasnya ada.', 200], ['Dina berhasil mengirim formulir masuk dengan kata sandi yang benar.', 200], ['Pengunjung membuka /admin yang hanya boleh dibuka pengelola, tanpa masuk.', 403], ['Pembuat situs salah menulis program setelah menambah fitur, sehingga semua halaman error.', 500]];
 
 const PAGES = ['/jadwal', '/pengumuman', '/galeri', '/masuk'];
 // The server's rule book. sessions: Set of valid session codes.
@@ -26,10 +26,10 @@ export function serve(req, sessions, newCode = () => '7QK2MX') {
   if (method === 'POST' && path === '/masuk' && good) { const c = newCode(); sessions.add(c); return { code: 200, body: 'Halaman "Selamat datang, dina"', set: `sesi=${c}` }; }
   if (method === 'GET' && PAGES.includes(path)) return { code: 200, body: `Halaman ${path.slice(1)}` };
   if (method === 'GET' && path === '/pengumuman-lama') return { code: 301, body: 'Pindah ke /pengumuman', loc: '/pengumuman' };
-  if (method === 'GET' && path === '/pengurus') return cookie && sessions.has(cookie.replace('sesi=', '')) ? { code: 200, body: 'Halaman pengurus' } : { code: 403, body: 'Dilarang: belum masuk' };
+  if (method === 'GET' && path === '/pengurus') return cookie && sessions.has(cookie.replace('sesi=', '')) ? { code: 200, body: 'Halaman pengurus' } : { code: 403, body: 'Dilarang karena belum masuk' };
   return { code: 404, body: 'Halaman tidak ditemukan' };
 }
-export const CARDS = [{ method: 'GET', path: '/jadwal' }, { method: 'GET', path: '/pengumuman-lama' }, { method: 'GET', path: '/jadwl' }, { method: 'GET', path: '/pengurus' }, { method: 'POST', path: '/masuk', note: 'nama pengguna dina, kata sandi benar' }, { method: 'GET', path: '/pengurus', cookie: 'sesi=7QK2MX' }, { method: 'GET', path: '/pengurus', cookie: 'sesi=AAAA11' }];
+export const CARDS = [{ method: 'GET', path: '/jadwal' }, { method: 'GET', path: '/pengumuman-lama' }, { method: 'GET', path: '/jadwl' }, { method: 'GET', path: '/pengurus' }, { method: 'POST', path: '/masuk', note: 'nama pengguna dina dan kata sandi yang benar' }, { method: 'GET', path: '/pengurus', cookie: 'sesi=7QK2MX' }, { method: 'GET', path: '/pengurus', cookie: 'sesi=AAAA11' }];
 export const REPLIES = [['200 + halaman', (r) => r.code === 200 && !r.set], ['301 → /pengumuman', (r) => r.code === 301], ['403', (r) => r.code === 403], ['404', (r) => r.code === 404], ['200 + halaman + cookie baru', (r) => r.code === 200 && !!r.set]];
 const reqText = (q) => `${q.method} ${q.path}${q.note ? ` (${q.note})` : ''}${q.cookie ? ` · Cookie: ${q.cookie}` : ''}`;
 
@@ -111,7 +111,7 @@ function stampRound(wrap, ctx, { events, done }) {
     let busy = false;
     fill(tools, STAMPS.map(([c, nm]) => stampBtn(c, nm, (e) => {
       if (busy) return;
-      if (c !== code) { ctx.mistake(); shake(e.currentTarget); say(msg, 'bad', c >= 500 ? 'Servernya baik-baik saja; lihat lagi permintaannya.' : code >= 500 ? 'Permintaannya wajar; ada yang rusak di sisi server.' : c === 404 && code === 403 ? 'Halamannya ada, tetapi peminta tidak berhak.' : c === 403 && code === 404 ? 'Peminta tidak dilarang; halamannya yang tidak ada.' : 'Bandingkan dengan golongan kodenya.'); return; }
+      if (c !== code) { ctx.mistake(); shake(e.currentTarget); say(msg, 'bad', c >= 500 ? 'Servernya baik-baik saja; lihat lagi permintaannya.' : code >= 500 ? 'Permintaannya wajar, tetapi ada yang rusak di sisi server.' : c === 404 && code === 403 ? 'Halamannya ada, tetapi peminta tidak berhak.' : c === 403 && code === 404 ? 'Peminta tidak dilarang, tetapi halamannya memang tidak ada.' : 'Bandingkan dengan golongan kodenya.'); return; }
       busy = true; ctx.sound.tap();
       fill(reply, el('span', { class: `wb20-stempel k${String(c)[0]}` }, `${c} ${CODES[c]}`));
       fill(tools);
@@ -119,7 +119,7 @@ function stampRound(wrap, ctx, { events, done }) {
       if (code === 404 || code === 500) {
         say(msg, 'info', 'Siapa yang perlu memperbaikinya?');
         fill(tools, [['👧 Peminta atau pembuat tautan', 404], ['🛠️ Pengelola server', 500]].map(([l, w]) => button(l, (ev) => {
-          if (w !== code) { ctx.mistake(); shake(ev?.currentTarget || tools); say(msg, 'bad', code === 404 ? 'Servernya benar: alamat yang diminta memang tidak ada.' : 'Peminta tidak berbuat salah.'); return; }
+          if (w !== code) { ctx.mistake(); shake(ev?.currentTarget || tools); say(msg, 'bad', code === 404 ? 'Servernya benar, karena alamat yang diminta memang tidak ada.' : 'Peminta tidak berbuat salah.'); return; }
           fill(tools); say(msg, '', code === 404 ? `${code}: peminta memperbaiki alamatnya.` : `${code}: pengelola server memperbaiki programnya.`); next();
         })));
       } else { say(msg, '', `${c} ${CODES[c]}.`); next(); }
@@ -137,7 +137,7 @@ const GOALS = [
   { text: 'Dina masuk dengan nama pengguna dina dan kata sandi yang benar.', want: { method: 'POST', path: '/masuk', cookie: null } },
   { text: 'Dina membuka halaman pengurus dengan cookie dari dompetnya.', want: { method: 'GET', path: '/pengurus', cookie: 'sesi=7QK2MX' } },
   { text: 'Rudi mencoba cookie temuan sesi=AAAA11.', want: { method: 'GET', path: '/pengurus', cookie: 'sesi=AAAA11' } },
-  { text: 'Dina sudah menekan "Keluar". Rudi mencoba sesi=7QK2MX yang sempat ia salin.', want: { method: 'GET', path: '/pengurus', cookie: 'sesi=7QK2MX' }, logout: true },
+  { text: 'Dina sudah menekan "Keluar". Rudi mencoba kode sesi=7QK2MX yang sempat ia salin.', want: { method: 'GET', path: '/pengurus', cookie: 'sesi=7QK2MX' }, logout: true },
 ];
 const PREDICT = [['200', (r) => r.code === 200 && !r.set], ['200 + cookie', (r) => r.code === 200 && !!r.set], ['301', (r) => r.code === 301], ['403', (r) => r.code === 403], ['404', (r) => r.code === 404]];
 function relayRound(wrap, ctx, { goals, sessions, wallet, summary = '', paths = ['/jadwal', '/pengumuman-lama', '/jadwl', '/pengurus', '/masuk'], book = true, done }) {
@@ -183,7 +183,7 @@ function relayRound(wrap, ctx, { goals, sessions, wallet, summary = '', paths = 
     let busy = false;
     fill(tools, PREDICT.map(([l, ok]) => onTap(el('button', { type: 'button', class: `wb20-cap k${l[0]}` }, el('b', null, l)), (e) => {
       if (busy) return;
-      if (!ok(res)) { ctx.mistake(); shake(e.currentTarget); say(msg, 'bad', q.cookie === 'sesi=AAAA11' ? 'Server tidak pernah membuat kode AAAA11.' : goals[n].logout ? 'Saat Dina keluar, server membatalkan kode itu.' : q.path === '/pengurus' && !q.cookie ? 'Tanpa cookie, server tidak tahu peminta adalah pengurus.' : 'Baca buku aturan server.'); return; }
+      if (!ok(res)) { ctx.mistake(); shake(e.currentTarget); say(msg, 'bad', q.cookie === 'sesi=AAAA11' ? 'Server tidak pernah membuat kode AAAA11.' : goals[n].logout ? 'Ketika Dina keluar, server membatalkan kode itu.' : q.path === '/pengurus' && !q.cookie ? 'Tanpa cookie, server tidak tahu peminta adalah pengurus.' : 'Baca buku aturan server.'); return; }
       busy = true; ctx.sound.tap(); fill(tools);
       if (res.set && !wallet.includes(res.set)) wallet.push(res.set);
       const back = () => {
@@ -204,7 +204,7 @@ function sessionGuess(wrap, ctx, { done }) {
   const secret = ctx.rand.int(0, 99);
   const tried = new Set();
   const grid = el('div', { class: 'wb20-papan-kode' });
-  const msg = el('p', { class: 'reveal info' }, 'Kamu Tim Rudi. Kode sesi Dina hanya 2 angka. Ketuk 3 tebakan.');
+  const msg = el('p', { class: 'reveal info' }, 'Kamu adalah Tim Rudi. Kode sesi Dina hanya terdiri dari 2 angka. Ketuk 3 tebakan.');
   const area = el('div', { class: 'wb20-area' });
   const p2 = (x) => String(x).padStart(2, '0');
   const draw = (reveal = false) => fill(grid, Array.from({ length: 100 }, (_, i) => onTap(el('button', { type: 'button', class: `wb20-sel ${tried.has(i) ? (i === secret ? 'kena' : 'meleset') : ''} ${reveal && i === secret ? 'rahasia' : ''}` }, p2(i)), () => guess(i))));
@@ -212,7 +212,7 @@ function sessionGuess(wrap, ctx, { done }) {
     if (tried.size >= 3 || tried.has(i)) return;
     tried.add(i); ctx.sound.tap(); draw(tried.size >= 3 || i === secret);
     if (i === secret) { say(msg, 'bad', `Tebakan ${p2(i)} kena! Rudi masuk sebagai Dina.`); setTimeout(() => { if (area.isConnected) wheels(); }, 2000); return; }
-    if (tried.size === 3) { say(msg, 'info', `Kode Dina ${p2(secret)}. 3 tebakan dari 100 kemungkinan: peluang Rudi 3%, terlalu besar.`); setTimeout(() => { if (area.isConnected) wheels(); }, 2600); }
+    if (tried.size === 3) { say(msg, 'info', `Kode Dina adalah ${p2(secret)}. Dengan 3 tebakan dari 100 kemungkinan, peluang Rudi 3%. Itu terlalu besar.`); setTimeout(() => { if (area.isConnected) wheels(); }, 2600); }
     else say(msg, 'info', `${p2(i)} salah. Sisa ${3 - tried.size} tebakan.`);
   }
   function wheels() {
@@ -225,14 +225,14 @@ function sessionGuess(wrap, ctx, { done }) {
         el('div', { class: 'wb20-baris' }, el('small', null, 'Panjang'), button('−', () => { len = Math.max(1, len - 1); drawW(); }), el('b', { class: 'wb20-angka' }, len), button('+', () => { len = Math.min(8, len + 1); drawW(); })));
       fill(out, el('code', null, `${base}`, el('sup', null, len), ` = ${total.toLocaleString('id-ID')} kemungkinan`));
     };
-    fill(area, el('div', { class: 'pp8-kejadian' }, el('small', null, '🔧 Server diperbarui'), el('b', null, 'Kode sesi baru: 6 karakter dari A–Z dan 0–9, misalnya 7QK2MX.')), set, out,
+    fill(area, el('div', { class: 'pp8-kejadian' }, el('small', null, '🔧 Server diperbarui'), el('b', null, 'Kode sesi yang baru terdiri dari 6 karakter dari A–Z dan 0–9, misalnya 7QK2MX.')), set, out,
       el('div', { class: 'wb20-cap-cap' }, button('✓ Ini ukuran kodenya', (e) => {
-        if (base !== 36 || len !== 6) { ctx.mistake(); shake(e?.currentTarget || area); say(msg, 'bad', 'Atur roda sesuai kode baru: jenis karakter dan panjangnya.'); return; }
+        if (base !== 36 || len !== 6) { ctx.mistake(); shake(e?.currentTarget || area); say(msg, 'bad', 'Atur jenis karakter dan panjang di roda sesuai dengan kode baru.'); return; }
         ctx.sound.good(); fill(area.lastChild);
-        say(msg, '', `36⁶ = 2.176.782.336 kemungkinan. 3 tebakan ≈ 1 banding 726 juta. Kode sesi harus acak dan panjang supaya tidak bisa ditebak.`);
+        say(msg, '', `Ada 36⁶ = 2.176.782.336 kemungkinan. Peluang 3 tebakan hanya sekitar 1 banding 726 juta. Kode sesi harus acak dan panjang supaya tidak bisa ditebak.`);
         done();
       }, 'primary')));
-    say(msg, 'info', 'Atur roda: berapa banyak kemungkinan kode sesi yang baru?');
+    say(msg, 'info', 'Atur rodanya. Berapa jumlah kemungkinan kode sesi yang baru?');
     drawW();
   }
   wrap.append(grid, area, msg);
@@ -242,18 +242,18 @@ function sessionGuess(wrap, ctx, { done }) {
 // Misi 5: the eavesdropper in the park sorts what the sealed envelope still shows.
 function sniffGame(wrap, ctx, { done }) {
   const area = el('div', { class: 'wb20-area' });
-  const msg = el('p', { class: 'reveal info' }, 'Kurir membawa kartu pos HTTP melewati taman. Kamu penyadapnya: semuanya terbaca. Ganti sakelar ke HTTPS.');
+  const msg = el('p', { class: 'reveal info' }, 'Kurir membawa kartu pos HTTP melewati taman. Kamu penyadapnya, dan semuanya terbaca. Ganti sakelar ke HTTPS.');
   const post = el('div', { class: 'wb20-pos' }, el('b', null, '📮 Kartu pos (HTTP)'), SNIFF.map(([t]) => el('span', null, `👁 ${t}`)));
   const sw = el('div', { class: 'wb20-cap-cap' }, button('🔒 Ganti ke HTTPS', () => { ctx.sound.tap(); fill(sw); post.remove(); sortIt(); }, 'primary'));
   wrap.append(area, msg);
   fill(area, post, sw);
   function sortIt() {
-    say(msg, 'info', 'Kini amplop bersandi. Pilah: apa yang masih terlihat dari luar amplop?');
+    say(msg, 'info', 'Sekarang suratnya masuk amplop bersandi. Pilah apa yang masih terlihat dari luar amplop.');
     sortCards(area, ctx, {
       cards: SNIFF.map(([t, vis], i) => ({ id: `s${i}`, label: t, bin: vis ? 'lihat' : 'tutup' })),
       bins: [{ id: 'lihat', label: '👁 Masih terlihat (luar amplop)' }, { id: 'tutup', label: '🔒 Tersembunyi (isi amplop)' }],
       msg,
-      why: (c, b) => (b === 'tutup' ? 'Bagian luar amplop tetap terlihat: ke mana dan seberapa besar.' : 'Isi amplop HTTPS tersandi.'),
+      why: (c, b) => (b === 'tutup' ? 'Bagian luar amplop tetap terlihat, yaitu ke mana suratnya dikirim dan seberapa besar.' : 'Isi amplop HTTPS tersandi.'),
       win: 'HTTPS menyembunyikan isi percakapan, tetapi tidak menyembunyikan bahwa Dina membuka situs OSIS, kapan, dan seberapa banyak datanya.',
       done,
     });
@@ -302,7 +302,7 @@ function galleryRace(wrap, ctx, { done }) {
       if (here) { delete at[here[0]]; ctx.sound.tap(); draw(); return; }
       if (!sel) { say(msg, 'info', 'Ketuk berkas dulu, lalu petaknya.'); return; }
       const need = sel === 'dns' ? null : sel === 'html' ? 'dns' : 'html';
-      if (need && !(need in at)) { ctx.mistake(); shake(node); say(msg, 'bad', need === 'dns' ? 'Peramban belum tahu alamat server: DNS dulu.' : 'Peramban baru tahu ada foto dan gaya.css setelah membaca HTML.'); return; }
+      if (need && !(need in at)) { ctx.mistake(); shake(node); say(msg, 'bad', need === 'dns' ? 'Peramban belum tahu alamat server, jadi tanyakan ke DNS dulu.' : 'Peramban baru tahu ada foto dan gaya.css setelah membaca HTML.'); return; }
       if (need && s <= slotOf(need)) { ctx.mistake(); shake(node); say(msg, 'bad', `${BERKAS.find((x) => x[0] === sel)[1]} harus menunggu ${need === 'dns' ? 'jawaban DNS' : 'HTML tiba'}.`); return; }
       at[sel] = [l, s]; sel = null; ctx.sound.tap(); draw();
       if (Object.keys(at).length === BERKAS.length) finish();
@@ -310,12 +310,12 @@ function galleryRace(wrap, ctx, { done }) {
     function finish() {
       const end = (Math.max(...Object.values(at).map(([, s]) => s)) + 1) * 0.2;
       const t = end.toFixed(1).replace('.', ',');
-      if (lanes === 1) { say(msg, '', `Satu kurir: (1 DNS + 5 GET) × 0,2 = ${t} detik.`); ctx.sound.good(); setTimeout(() => { if (area.isConnected) stage(4); }, 2600); return; }
-      if (end > 0.61) { ctx.mistake(); say(msg, 'bad', `Galeri tampil ${t} detik. Empat kurir bisa berangkat bersamaan setelah HTML tiba.`); fill(tools, button('🔄 Susun ulang', () => { for (const k of Object.keys(at)) if (k !== 'dns' && k !== 'html') delete at[k]; fill(tools); draw(); say(msg, 'info', 'Letakkan gaya.css dan foto di kurir yang berbeda.'); })); return; }
-      ctx.sound.good(); say(msg, '', `Empat kurir: DNS 0,2 + HTML 0,2 + empat berkas bersamaan 0,2 = ${t} detik, separuh waktu satu kurir.`); done();
+      if (lanes === 1) { say(msg, '', `Dengan satu kurir, waktunya (1 DNS + 5 GET) × 0,2 = ${t} detik.`); ctx.sound.good(); setTimeout(() => { if (area.isConnected) stage(4); }, 2600); return; }
+      if (end > 0.61) { ctx.mistake(); say(msg, 'bad', `Galeri tampil setelah ${t} detik. Empat kurir bisa berangkat bersamaan setelah HTML tiba.`); fill(tools, button('🔄 Susun ulang', () => { for (const k of Object.keys(at)) if (k !== 'dns' && k !== 'html') delete at[k]; fill(tools); draw(); say(msg, 'info', 'Letakkan gaya.css dan foto di kurir yang berbeda.'); })); return; }
+      ctx.sound.good(); say(msg, '', `Dengan empat kurir, waktunya DNS 0,2 + HTML 0,2 + empat berkas bersamaan 0,2 = ${t} detik. Itu separuh waktu satu kurir.`); done();
     }
-    fill(area, el('div', { class: 'pp8-kejadian' }, el('small', null, `🏁 Balapan galeri · ${lanes === 1 ? 'satu kurir' : 'empat kurir'}`), el('b', null, '1 HTML + 1 gaya.css + 3 foto. Setiap tanya-jawab 0,2 detik.')), tray, board, tools);
-    say(msg, 'info', lanes === 1 ? 'Ketuk berkas, lalu petak waktunya. Satu kurir hanya membawa satu pesan setiap 0,2 detik.' : 'Kini ada empat kurir setelah HTML tiba. Buat galeri tampil secepat mungkin.');
+    fill(area, el('div', { class: 'pp8-kejadian' }, el('small', null, `🏁 Balapan galeri · ${lanes === 1 ? 'satu kurir' : 'empat kurir'}`), el('b', null, 'Galeri terdiri dari 1 HTML, 1 gaya.css, dan 3 foto. Setiap tanya-jawab membutuhkan 0,2 detik.')), tray, board, tools);
+    say(msg, 'info', lanes === 1 ? 'Ketuk berkas, lalu ketuk petak waktunya. Satu kurir hanya membawa satu pesan setiap 0,2 detik.' : 'Sekarang ada empat kurir setelah HTML tiba. Buat galeri tampil secepat mungkin.');
     draw();
   }
   stage(1);
@@ -347,13 +347,13 @@ function urlRound20(wrap, ctx, { done }) {
   wrap.append(area, msg);
   const u = urlLabels(area, ctx, { parts: URL_PARTS, msg, done: () => {
     u.clear(); ctx.sound.good();
-    say(msg, 'info', 'Label lengkap. Sekarang: bagian mana dikirim ke DNS, ke server, atau tidak pernah dikirim?');
+    say(msg, 'info', 'Labelnya sudah lengkap. Sekarang, bagian mana yang dikirim ke DNS, ke server, atau tidak pernah dikirim?');
     sortCards(area, ctx, {
       cards: [['nama', SITE, 'dns'], ['jalur', '/galeri', 'server'], ['kueri', '?tahun=2026', 'server'], ['frag', '#foto3', 'tidak']].map(([id, label, bin]) => ({ id, label, bin })),
       bins: [{ id: 'dns', label: '📒 Ke meja DNS' }, { id: 'server', label: '🗄️ Ke server (di dalam GET)' }, { id: 'tidak', label: '🚫 Tidak pernah dikirim' }],
       msg,
       why: (c) => (c.id === 'frag' ? 'Fragmen hanya dipakai peramban untuk melompat ke bagian halaman.' : c.id === 'nama' ? 'Nama situs ditanyakan dulu untuk mendapat alamat IP.' : 'Server perlu tahu halaman dan kuerinya.'),
-      win: 'DNS menerima nama situs; server menerima GET /galeri?tahun=2026; #foto3 tetap di peramban.',
+      win: 'DNS menerima nama situs, server menerima GET /galeri?tahun=2026, dan #foto3 tetap di peramban.',
       done,
     });
   } });
@@ -361,8 +361,8 @@ function urlRound20(wrap, ctx, { done }) {
 function bossUrl(wrap, ctx, { done }) {
   const parts = [['https', 'protokol'], ['://', null], ['coding-unplugged-panel.vercel.app', 'nama situs'], ['/', 'jalur'], ['#/sma-20-kode-http', 'fragmen']];
   const area = el('div', { class: 'wb20-area' });
-  const msg = el('p', { class: 'reveal info' }, 'Alamat halaman yang sedang kamu buka. Tempelkan labelnya.');
-  wrap.append(el('div', { class: 'pp8-kejadian' }, el('small', null, '🪞 Alamat aktivitas ini'), el('b', null, `Fragmen di peramban ini: ${(location.hash.split('?')[0] || '#/sma-20-kode-http')}`)), area, msg);
+  const msg = el('p', { class: 'reveal info' }, 'Ini alamat halaman yang sedang kamu buka. Tempelkan labelnya.');
+  wrap.append(el('div', { class: 'pp8-kejadian' }, el('small', null, '🪞 Alamat aktivitas ini'), el('b', null, `Fragmen di peramban ini adalah ${(location.hash.split('?')[0] || '#/sma-20-kode-http')}`)), area, msg);
   const u = urlLabels(area, ctx, { parts, msg, done: () => {
     u.clear(); ctx.sound.good();
     say(msg, 'info', 'Kartu permintaan apa yang dibawa kurir ke server Vercel?');
@@ -379,7 +379,7 @@ function bossUrl(wrap, ctx, { done }) {
     area.append(el('div', { class: 'wb20-cap-cap' }, ctx.rand.shuffle([['🗄️ Server Vercel', false], ['🧠 Program di halaman, membaca fragmen', true], ['📒 Server DNS', false]]).map(([l, ok]) => button(l, (e) => {
       if (!ok) { ctx.mistake(); shake(e?.currentTarget || area); say(msg, 'bad', 'Pihak itu tidak pernah melihat fragmen.'); return; }
       ctx.sound.good(); fill(e.currentTarget.parentNode);
-      say(msg, '', 'Server hanya menerima GET /. Program di halaman membaca #/sma-20-kode-http lalu memilih aktivitasnya, jadi semua aktivitas bisa dibuka tanpa server pintar.');
+      say(msg, '', 'Server hanya menerima GET /. Program di halaman membaca #/sma-20-kode-http, lalu memilih aktivitasnya, jadi semua aktivitas bisa dibuka tanpa server pintar.');
       done();
     }))));
   }
@@ -388,29 +388,29 @@ function bossUrl(wrap, ctx, { done }) {
 const HEAD20 = {
   urut: ['Perjalanan Halaman', 'Dina membuka halaman jadwal di situs OSIS. Dalam sedetik, peramban menanyakan alamat server ke DNS, mengirim permintaan, menerima HTML, lalu meminta gambar dan gaya halaman. Urutkan kartu perjalanan halaman dari Dina menekan Enter sampai halaman tampil.'],
   kode: ['Tebak Kode Balasan', 'Server menjawab setiap permintaan dengan kode tiga angka. 2xx berarti berhasil, 3xx halaman pindah, 4xx permintaannya bermasalah, dan 5xx servernya bermasalah. Baca setiap kejadian, lalu pilih cap kode yang akan dikirim server.'],
-  estafet: ['Estafet Peramban dan Server', 'Peramban meminta halaman dengan kartu permintaan: metode (GET untuk membaca, POST untuk mengirim data), jalur halaman, dan cookie bila ada. Susun kartu permintaan sesuai tugas, kirim lewat kurir, lalu tebak cap balasan dari buku aturan server.'],
-  sesi: ['Cap Tangan Digital', 'Setelah Dina masuk, server memberinya cookie berisi kode sesi, seperti cap tangan di acara konser. Siapa pun yang tahu kode itu bisa berpura-pura menjadi Dina. Tim Rudi mencoba menebak kode sesi. Lihat seberapa sulit tebakannya bila kodenya pendek atau panjang.'],
-  sadap: ['Penyadap di Taman', 'Wi-Fi di taman bisa disadap. Dengan HTTP, permintaan seperti kartu pos: siapa pun di jalan bisa membacanya. Dengan HTTPS, isinya masuk amplop bersandi. Tentukan bagian mana yang tetap terbaca oleh penyadap untuk HTTP dan untuk HTTPS.'],
-  galeri: ['Balapan Galeri', 'Halaman galeri terdiri atas beberapa berkas: HTML, gaya, dan foto. Setiap tanya-jawab dengan server butuh waktu, dan sebuah berkas baru bisa diminta setelah peramban tahu bahwa berkas itu dibutuhkan. Atur kurir untuk membawa semua berkas galeri secepat mungkin.'],
-  alamat: ['Bedah Alamat', 'Alamat web terdiri atas beberapa bagian: protokol, nama situs, jalur halaman, kueri, dan fragmen. Setiap bagian punya tugasnya sendiri. Ketuk label di bawah, lalu ketuk bagian alamat web yang cocok.'],
-  boss: ['Alamat Aktivitas Ini', 'Sekarang bedah alamat halaman yang sedang kamu buka ini. Ingat, fragmen (bagian setelah #) tidak dikirim ke server. Ketuk label, lalu ketuk bagian alamatnya, dan tentukan apa yang diterima server saat halaman ini dibuka.'],
+  estafet: ['Estafet Peramban dan Server', 'Peramban meminta halaman dengan kartu permintaan. Isinya adalah metode (GET untuk membaca, POST untuk mengirim data), jalur halaman, dan cookie jika ada. Susun kartu permintaan sesuai tugas, kirim lewat kurir, lalu tebak cap balasan dari buku aturan server.'],
+  sesi: ['Cap Tangan Digital', 'Setelah Dina masuk, server memberinya cookie berisi kode sesi, seperti cap tangan di acara konser. Siapa pun yang tahu kode itu bisa berpura-pura menjadi Dina. Tim Rudi mencoba menebak kode sesi. Lihat seberapa sulit tebakannya jika kodenya pendek atau panjang.'],
+  sadap: ['Penyadap di Taman', 'Wi-Fi di taman bisa disadap. Dengan HTTP, permintaan itu seperti kartu pos, jadi siapa pun di jalan bisa membacanya. Dengan HTTPS, isinya masuk amplop bersandi. Tentukan bagian mana yang tetap terbaca oleh penyadap untuk HTTP dan untuk HTTPS.'],
+  galeri: ['Balapan Galeri', 'Halaman galeri terdiri atas beberapa berkas, yaitu HTML, gaya, dan foto. Setiap tanya-jawab dengan server membutuhkan waktu, dan sebuah berkas baru bisa diminta setelah peramban tahu bahwa berkas itu dibutuhkan. Atur kurir untuk membawa semua berkas galeri secepat mungkin.'],
+  alamat: ['Bedah Alamat', 'Alamat web terdiri atas beberapa bagian, yaitu protokol, nama situs, jalur halaman, kueri, dan fragmen. Setiap bagian memiliki tugasnya sendiri. Ketuk label di bawah, lalu ketuk bagian alamat web yang cocok.'],
+  boss: ['Alamat Aktivitas Ini', 'Sekarang bedah alamat halaman yang sedang kamu buka ini. Ingat, fragmen (bagian setelah #) tidak dikirim ke server. Ketuk label, lalu ketuk bagian alamatnya, dan tentukan apa yang diterima server ketika halaman ini dibuka.'],
 };
 
 export default {
   id: 'sma-20-kode-http',
   title: 'Di Balik Halaman Web',
-  topic: 'Protokol HTTP: permintaan dan balasan, kode status, cookie sesi, HTTPS, dan bagian alamat web',
+  topic: 'Permintaan dan balasan HTTP, kode status, cookie sesi, HTTPS, dan bagian alamat web',
   jenjang: 'sma',
   age: '16–18 th',
   icon: '🌐',
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid mengurutkan perjalanan sebuah halaman web, memilih kode status yang tepat, memerankan server yang mengikuti buku aturan termasuk cookie sesi, membandingkan yang terlihat oleh penyadap pada HTTP dan HTTPS, menghitung waktu memuat halaman, dan menguraikan bagian-bagian alamat web.',
+  goal: 'Murid mengurutkan perjalanan sebuah halaman web, memilih kode status yang tepat, dan memerankan server yang mengikuti buku aturan, termasuk cookie sesi. Murid juga membandingkan apa yang terlihat oleh penyadap pada HTTP dan HTTPS, menghitung waktu memuat halaman, dan menguraikan bagian-bagian alamat web.',
   extraModes: [
     { id: 'lab', icon: '🧪', label: 'Peramban, Server, dan Penyadap', desc: 'Susun permintaan sendiri, lihat balasan server dan cookie yang tersimpan, lalu nyalakan HTTP atau HTTPS untuk melihat layar penyadap.', create: createLab },
     { id: 'kode', icon: '🔢', label: 'Tebak Kode Balasan', desc: 'Kejadian acak muncul satu per satu. Pilih kode 200, 301, 403, 404, atau 500 secepatnya.', create: createQuiz },
-    { id: 'giliran', icon: '🔁', label: 'Peramban lawan Server', desc: 'Satu tim menjadi peramban yang memilih permintaan, tim lain menjadi server yang memilih balasan. Balasan benar mendapat poin, lalu peran bertukar.', create: createTeams },
+    { id: 'giliran', icon: '🔁', label: 'Peramban lawan Server', desc: 'Satu tim menjadi peramban yang memilih permintaan, dan tim lain menjadi server yang memilih balasan. Balasan benar mendapat poin, lalu peran bertukar.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kode-http wb20-main' });
@@ -424,8 +424,8 @@ export default {
       const head = (k, no) => wrap.append(misiHead(no, ...HEAD20[k], '🌐'));
       if (r === 0) { head('urut', 1); orderRound(wrap, ctx, { done: () => next(3000) }); }
       else if (r === 1) { head('kode', 2); stampRound(wrap, ctx, { events: EVENTS, done: () => next(3000) }); }
-      else if (r === 2) { head('estafet', 3); relayRound(wrap, ctx, { goals: GOALS.slice(0, 4), sessions: new Set(), wallet: [], summary: 'Empat kartu: 200, 301 lalu 200, 404, 403.', done: () => next(4000) }); }
-      else if (r === 3) { head('estafet', 3); relayRound(wrap, ctx, { goals: GOALS.slice(4), sessions: new Set(), wallet: [], summary: 'Sesi yang dibatalkan saat keluar tidak berlaku lagi, walau kodenya disalin.', done: () => next(5000) }); }
+      else if (r === 2) { head('estafet', 3); relayRound(wrap, ctx, { goals: GOALS.slice(0, 4), sessions: new Set(), wallet: [], summary: 'Keempat kartu dijawab dengan 200, 301 lalu 200, 404, dan 403.', done: () => next(4000) }); }
+      else if (r === 3) { head('estafet', 3); relayRound(wrap, ctx, { goals: GOALS.slice(4), sessions: new Set(), wallet: [], summary: 'Sesi yang dibatalkan ketika keluar tidak berlaku lagi, meskipun kodenya sudah disalin.', done: () => next(5000) }); }
       else if (r === 4) { head('sesi', 4); sessionGuess(wrap, ctx, { done: () => next(6000) }); }
       else if (r === 5) { head('sadap', 5); sniffGame(wrap, ctx, { done: () => next(6400) }); }
       else if (r === 6) { head('galeri', 6); galleryRace(wrap, ctx, { done: () => next(6000) }); }
@@ -499,23 +499,23 @@ function createTeams(root, ctx) {
   function start(n) {
     const pts = Array(n).fill(0); const turns = n * 3; let k = 0;
     const sessions = new Set(); let issued = null;
-    const opts = [{ method: 'GET', path: '/jadwal' }, { method: 'GET', path: '/galeri' }, { method: 'GET', path: '/pengumuman-lama' }, { method: 'GET', path: '/jadwl' }, { method: 'GET', path: '/kantin' }, { method: 'GET', path: '/pengurus' }, { method: 'POST', path: '/masuk', note: 'nama pengguna dina, kata sandi benar' }, { method: 'GET', path: '/pengurus', cookie: 'cookie dari masuk' }, { method: 'GET', path: '/pengurus', cookie: 'sesi=AAAA11' }];
+    const opts = [{ method: 'GET', path: '/jadwal' }, { method: 'GET', path: '/galeri' }, { method: 'GET', path: '/pengumuman-lama' }, { method: 'GET', path: '/jadwl' }, { method: 'GET', path: '/kantin' }, { method: 'GET', path: '/pengurus' }, { method: 'POST', path: '/masuk', note: 'nama pengguna dina dan kata sandi yang benar' }, { method: 'GET', path: '/pengurus', cookie: 'cookie dari masuk' }, { method: 'GET', path: '/pengurus', cookie: 'sesi=AAAA11' }];
     function browser() {
       if (k >= turns) { finishBoard(wrap, ctx, { title: 'Peramban lawan Server selesai', pts, again: () => pickTeams(wrap, 'Peramban lawan Server', start) }); return; }
       const b = k % n; const s = (k + 1) % n;
-      wrap.replaceChildren(scoreBar(pts, b), el('p', { class: 'prompt' }, `Tim ${b + 1} (peramban): pilih kartu permintaan untuk server Tim ${s + 1}.`), rulebook(),
+      wrap.replaceChildren(scoreBar(pts, b), el('p', { class: 'prompt' }, `Tim ${b + 1} menjadi peramban. Pilih kartu permintaan untuk server Tim ${s + 1}.`), rulebook(),
         el('div', { class: 'opts', style: { '--cols': 3 } }, opts.map((q) => onTap(el('button', { class: 'opt', type: 'button' }, el('span', { class: 'opt-label' }, reqText(q.cookie === 'cookie dari masuk' ? { ...q, cookie: issued || 'sesi=(belum ada)' } : q))), () => { ctx.sound.tap(); server(q.cookie === 'cookie dari masuk' ? { ...q, cookie: issued } : q, s); }))));
     }
     function server(q, s) {
       const res = serve(q, sessions, () => (issued = `sesi=${Array.from({ length: 6 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[ctx.rand.int(0, 31)]).join('')}`).slice(5));
-      const msg = el('p', { class: 'reveal hint' }, `Tim ${s + 1} (server): balasan apa menurut buku aturan?`);
+      const msg = el('p', { class: 'reveal hint' }, `Tim ${s + 1} menjadi server. Apa balasannya menurut buku aturan?`);
       let over = false;
       wrap.replaceChildren(scoreBar(pts, s), el('p', { class: 'prompt' }, el('code', null, reqText(q))), rulebook(true),
         el('div', { class: 'opts', style: { '--cols': 3 } }, REPLIES.map(([l, ok]) => onTap(el('button', { class: 'opt', type: 'button' }, el('span', { class: 'opt-label' }, l)), (e) => {
           if (over) return; over = true; const right = ok(res);
           e.currentTarget.classList.add(right ? 'right' : 'wrong');
           if (right) { pts[s]++; ctx.sound.good(); } else ctx.sound.bad();
-          say(msg, right ? '' : 'bad', `${right ? `Benar, +1 untuk Tim ${s + 1}` : 'Belum tepat'}: ${res.code} ${CODES[res.code]}${res.set ? ` dengan Set-Cookie ${res.set}` : ''}${res.loc ? `, pindah ke ${res.loc}` : ''}.`);
+          say(msg, right ? '' : 'bad', `${right ? `Benar. Tim ${s + 1} mendapat 1 poin` : 'Belum tepat'}. Balasannya ${res.code} ${CODES[res.code]}${res.set ? ` dengan Set-Cookie ${res.set}` : ''}${res.loc ? `, pindah ke ${res.loc}` : ''}.`);
           k++; setTimeout(browser, 2600);
         }))), msg);
     }

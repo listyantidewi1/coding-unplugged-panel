@@ -38,7 +38,7 @@ export function langkahKurung(rumus, dodi = false) {
   for (const k of rumus) {
     if ('([{'.includes(k)) { t.push(k); steps.push({ k, t: [...t], ok: true }); }
     else if (')]}'.includes(k)) {
-      if (!dodi && !t.length) { steps.push({ k, t: [...t], ok: false, msg: 'tumpukan kosong saat bertemu kurung tutup' }); return { steps, hasil: 'False' }; }
+      if (!dodi && !t.length) { steps.push({ k, t: [...t], ok: false, msg: 'tumpukan kosong ketika bertemu kurung tutup' }); return { steps, hasil: 'False' }; }
       if (dodi && !t.length) { steps.push({ k, t: [...t], ok: false, msg: 'ambil() pada tumpukan kosong' }); return { steps, hasil: 'IndexError: pop from empty list' }; }
       const top = t.pop(); if (top !== PAS[k]) { steps.push({ k, t: [...t], ok: false, msg: `${top} tidak berpasangan dengan ${k}` }); return { steps, hasil: 'False' }; }
       steps.push({ k, t: [...t], ok: true });
@@ -55,22 +55,22 @@ export const WAKTU = [[50000, 214, 1.8], [100000, 874, 3.7], [200000, 3585, 8.0]
 // a level queue for the puskesmas, a bracket machine; Si Tangan Kosong keeps
 // taking from empty containers.
 const HEAD45 = {
-  urung: ['Tumpukan Urungkan', 'Aplikasi catatan rapat OSIS butuh tombol urungkan. Kelas Catatan menyimpan teks lama di tumpukan riwayat setiap kali ada ketikan baru. Saat urungkan, teks diambil dari puncak tumpukan. Jadilah kelas Catatan dan jalankan setiap perintah.', 'Aplikasi catatan OSIS butuh tombol urungkan!'],
-  kosong: ['Serangan Tangan Kosong', 'Baris 23 adalah penjaga yang memeriksa apakah tumpukan riwayat kosong. Tanpa penjaga itu, menekan urungkan terlalu sering membuat program mengambil dari tumpukan kosong dan berhenti dengan galat. Layani setiap urungkan, lalu pasang lagi penjaganya.', 'Aku tekan urungkan enam kali!'],
-  ulangi: ['Tombol Ulangi', 'Tombol ulangi butuh tumpukan kedua. Saat urungkan, teks sekarang ditaruh di tumpukan ulang. Saat ulangi, teks diambil kembali dari sana. Ketikan baru mengosongkan tumpukan ulang. Jalankan urungkan, ulangi, dan ketik.', 'Bolak-balik urungkan dan ulangi!'],
-  loket: ['Loket Antrean', 'Loket pendaftaran puskesmas butuh antrean: nomor yang datang ditaruh di belakang, dan yang dilayani diambil dari depan. Seret nomor yang datang ke belakang antrean, dan ketuk nomor paling depan saat layani.', 'Aku layani terus sampai habis!'],
+  urung: ['Tumpukan Urungkan', 'Aplikasi catatan rapat OSIS membutuhkan tombol urungkan. Kelas Catatan menyimpan teks lama di tumpukan riwayat setiap kali ada ketikan baru. Ketika urungkan, teks diambil dari puncak tumpukan. Jadilah kelas Catatan dan jalankan setiap perintah.', 'Aplikasi catatan OSIS membutuhkan tombol urungkan!'],
+  kosong: ['Serangan Tangan Kosong', 'Baris 23 adalah penjaga yang memeriksa apakah tumpukan riwayat kosong. Tanpa penjaga itu, menekan urungkan terlalu sering membuat program mengambil dari tumpukan kosong dan berhenti dengan error. Layani setiap urungkan, lalu pasang lagi penjaganya.', 'Aku tekan urungkan enam kali!'],
+  ulangi: ['Tombol Ulangi', 'Tombol ulangi membutuhkan tumpukan kedua. Ketika urungkan, teks sekarang ditaruh di tumpukan ulang. Ketika ulangi, teks diambil kembali dari sana. Ketikan baru mengosongkan tumpukan ulang. Jalankan urungkan, ulangi, dan ketik.', 'Bolak-balik urungkan dan ulangi!'],
+  loket: ['Loket Antrean', 'Loket pendaftaran puskesmas membutuhkan antrean. Nomor yang datang ditaruh di belakang, dan yang dilayani diambil dari depan. Seret nomor yang datang ke belakang antrean, dan ketuk nomor paling depan ketika layani.', 'Aku layani terus sampai habis!'],
   kurung: ['Mesin Kurung', 'Tumpukan juga bisa memeriksa tanda kurung pada rumus. Kurung buka ditaruh di tumpukan, dan kurung tutup harus cocok dengan kurung buka di puncak. Jalankan mesin kurung untuk setiap tanda.', 'Kurungnya kucampur aduk!'],
-  tabel: ['Tabel Kurung', 'Fungsi kurung_seimbang mengembalikan True bila semua kurung berpasangan dengan benar, dan False bila tidak. Cap hasil setiap rumus, lalu uji versi Dodi yang lupa memeriksa apakah tumpukan kosong.', 'Dodi lupa memeriksa kosong()!'],
-  raksasa: ['Antrean Raksasa', 'Antrean yang dibuat dengan list memakai pop(0) untuk melayani. Setelah pasien terdepan diambil, semua pasien lain harus bergeser satu tempat. Layani dengan pop(0) dan hitung geserannya bila pasiennya ratusan ribu.', 'Pasiennya ratusan ribu!'],
-  waktu: ['Geser atau Tidak', 'deque dari pustaka collections dibuat khusus untuk antrean. popleft() hanya memindahkan penanda depan, sehingga tidak ada yang bergeser. Bandingkan banyak geseran pop(0) dengan popleft().', 'Antreanku makin panjang…'],
-  ganti: ['Ganti Mesin Diam-Diam', 'Program loket memakai kelas Antrean lewat metodenya saja. Karena itu, isi kelas bisa diganti dengan deque tanpa mengubah program loket. Ganti isi kelas Antrean dengan deque.', 'Program loket jangan sampai rusak!'],
-  bos: ['Dua Tumpukan Jadi Antrean', 'Antrean juga bisa dibuat dari dua tumpukan, masuk dan keluar. Bila tumpukan keluar kosong, semua isi tumpukan masuk dituang ke sana sehingga urutannya terbalik. Jadilah AntreanDuaTumpukan untuk setiap perintah datang dan layani.', 'Antrean dari dua tumpukan? Mustahil!'],
+  tabel: ['Tabel Kurung', 'Fungsi kurung_seimbang mengembalikan True jika semua kurung berpasangan dengan benar, dan False jika tidak. Cap hasil setiap rumus, lalu uji versi Dodi yang lupa memeriksa apakah tumpukan kosong.', 'Dodi lupa memeriksa kosong()!'],
+  raksasa: ['Antrean Raksasa', 'Antrean yang dibuat dengan list memakai pop(0) untuk melayani. Setelah pasien terdepan diambil, semua pasien lain harus bergeser satu tempat. Layani dengan pop(0) dan hitung geserannya jika pasiennya ratusan ribu.', 'Pasiennya ratusan ribu!'],
+  waktu: ['Geser atau Tidak', 'deque dari library collections dibuat khusus untuk antrean. popleft() hanya memindahkan penanda depan, sehingga tidak ada yang bergeser. Bandingkan jumlah geseran pop(0) dengan popleft().', 'Antreanku makin panjang…'],
+  ganti: ['Ganti Mesin Diam-Diam', 'Program loket memakai kelas Antrean hanya lewat metodenya. Karena itu, isi kelas bisa diganti dengan deque tanpa mengubah program loket. Ganti isi kelas Antrean dengan deque.', 'Program loket jangan sampai rusak!'],
+  bos: ['Dua Tumpukan Jadi Antrean', 'Antrean juga bisa dibuat dari dua tumpukan, masuk dan keluar. Jika tumpukan keluar kosong, semua isi tumpukan masuk dituang ke sana sehingga urutannya terbalik. Jadilah AntreanDuaTumpukan untuk setiap perintah datang dan layani.', 'Antrean dari dua tumpukan? Mustahil!'],
 };
 const msg45 = (t) => el('p', { class: 'reveal info' }, t);
 const tq = (s) => pyRepr(s, true);
 const plate = (name, items, { top = true, cls = '' } = {}) => el('div', { class: `pw45-tumpuk ${cls}`, 'data-drop': name }, el('small', null, name),
   el('div', { class: 'pw45-piring' }, items.length ? items.map((x, i) => el('div', { class: `pw45-kotak ${i === items.length - 1 && top ? 'puncak' : ''}`, 'data-ambil': i === items.length - 1 ? name : null }, typeof x === 'string' ? tq(x) : String(x))).reverse() : el('i', null, 'kosong')));
-const HINT45 = { 'taruh:riwayat': 'Sebelum teks berubah, simpan teks lama: seret kartu teks ke tumpukan riwayat.', 'taruh:ulang': 'urungkan menyimpan teks sekarang ke tumpukan ulang dulu.', 'ambil:riwayat': 'Ambil puncak riwayat: ketuk kartu teratasnya.', 'ambil:ulang': 'Ambil puncak tumpukan ulang.', 'kosong:ulang': 'Aksi baru mengosongkan tumpukan ulang.', lewat: 'Tumpukan ulang kosong, jadi if not self.ulang.kosong() salah: tidak terjadi apa-apa.', galat: 'Tumpukan riwayat kosong, dan tanpa baris 23 ambil() tetap dijalankan…' };
+const HINT45 = { 'taruh:riwayat': 'Sebelum teks berubah, simpan teks lama. Seret kartu teks ke tumpukan riwayat.', 'taruh:ulang': 'urungkan menyimpan teks sekarang ke tumpukan ulang dulu.', 'ambil:riwayat': 'Ambil puncak riwayat dengan mengetuk kartu teratasnya.', 'ambil:ulang': 'Ambil puncak tumpukan ulang.', 'kosong:ulang': 'Aksi baru mengosongkan tumpukan ulang.', lewat: 'Tumpukan ulang kosong, jadi if not self.ulang.kosong() bernilai salah dan tidak terjadi apa-apa.', galat: 'Tumpukan riwayat kosong, dan tanpa baris 23 ambil() tetap dijalankan…' };
 
 // The notes machine: each command is a list of stack actions done by hand.
 function notesEngine(area, ctx, { oops }, { msg, stacks, teks, cmds, extra = [], code, onEnd }) {
@@ -92,7 +92,7 @@ function notesEngine(area, ctx, { oops }, { msg, stacks, teks, cmds, extra = [],
     if (ai >= cmds[ci].acts.length) { if (cmds[ci].after) t = cmds[ci].after(t); ci++; ai = 0; }
     draw();
     if (ci >= cmds.length) { duo.classList.add('selesai'); onEnd(t, S); return; }
-    say(msg, 'info', ai ? 'Langkah berikutnya untuk perintah yang sama.' : `Sekarang ${cmds[ci].label}.`);
+    say(msg, 'info', ai ? 'Lanjutkan langkah berikutnya untuk perintah yang sama.' : `Sekarang ${cmds[ci].label}.`);
   }
   dnd(host, (card, s) => { if (!s.classList.contains('pw45-tumpuk')) return; act(`taruh:${s.dataset.drop}`); });
   const duo = el('div', { class: 'pw45-dua' }, left, host);
@@ -111,7 +111,7 @@ function urungRound(area, ctx, { oops, done }) {
   fill(box, notesEngine(area, ctx, { oops }, { msg, stacks: { riwayat: [] }, teks: '', cmds: [ketik('Rapat '), ketik('OSIS '), ketik('hari Senin'), hapus(5), ketik('Rabu'), urung(), urung()], code: codeView(['def ketik(self, kata):', '    self.riwayat.taruh(self.teks)', '    self.teks = self.teks + kata', 'def urungkan(self):', '    if not self.riwayat.kosong():', '        self.teks = self.riwayat.ambil()'], { labels: ['16', '17', '18', '22', '23', '24'] }),
     onEnd: (t, S) => { say(msg, 'info', 'Semua perintah selesai. Apa yang dicetak baris 33?');
       box.append(fillBoard(ctx, { oops, msg, view: rowsView([['print(c.teks) → ', '_'], ['riwayat tersisa ', '_', ' kartu']]), chips: [t, 'Rapat OSIS hari Rabu', 'Rapat OSIS hari ', String(S.riwayat.length), '5'], want: [t, String(S.riwayat.length)],
-        hints: ['Dua kali urungkan membatalkan "Rabu" lalu hapus(5).', 'Tujuh perintah: lima menaruh, dua mengambil.'], done: () => { say(msg, '', `${t}. Tumpukan: yang terakhir ditaruh, pertama diambil.`); done(); } })); } }));
+        hints: ['Dua kali urungkan membatalkan "Rabu" lalu hapus(5).', 'Tujuh perintah: lima menaruh, dua mengambil.'], done: () => { say(msg, '', `Yang tercetak adalah ${t}. Pada tumpukan, yang terakhir ditaruh menjadi yang pertama diambil.`); done(); } })); } }));
   area.append(box, msg);
 }
 
@@ -128,20 +128,20 @@ function kosongRound(area, ctx, { oops, done }) {
 
 // Misi 2: undo and redo with two stacks.
 function ulangiRound(area, ctx, { oops, done }) {
-  const msg = msg45('Versi baru punya tumpukan ulang. urungkan menaruh teks sekarang ke ulang, lalu mengambil puncak riwayat.'); const box = el('div', { class: 'pw45-kolom' });
+  const msg = msg45('Versi baru memiliki tumpukan ulang. urungkan menaruh teks sekarang ke ulang, lalu mengambil puncak riwayat.'); const box = el('div', { class: 'pw45-kolom' });
   const cmds = [urung(true), urung(true), { label: 'c.ulangi()', acts: ['taruh:riwayat', 'ambil:ulang'] }, ketik('Kamis', true), { label: 'c.ulangi()', acts: ['lewat'] }];
   fill(box, notesEngine(area, ctx, { oops }, { msg, stacks: { riwayat: [...AWAL45.riwayat], ulang: [] }, teks: AWAL45.teks, cmds, extra: [['kosong:ulang', '🗑️ self.ulang = Tumpukan()'], ['lewat', 'ulang kosong: lewati']],
     code: codeView(['def urungkan(self):', '    if not self.riwayat.kosong():', '        self.ulang.taruh(self.teks)', '        self.teks = self.riwayat.ambil()', 'def ulangi(self):', '    if not self.ulang.kosong():', '        self.riwayat.taruh(self.teks)', '        self.teks = self.ulang.ambil()']),
     onEnd: (t) => { say(msg, 'info', 'Selesai. Isi papan pabrik.');
-      box.append(fillBoard(ctx, { oops, msg, view: rowsView([['teks akhir: ', '_'], ['ketik baru mengosongkan ulang karena ', '_']]), chips: [t, 'Rapat OSIS hari Rabu', '"masa depan" lama sudah ditinggalkan', 'agar memori hemat'], want: [t, '"masa depan" lama sudah ditinggalkan'],
-        hints: ['ulangi yang terakhir tidak mengubah apa pun.', 'Tanpa itu, ulangi bisa menimpa "Kamis" dengan "Rabu".'], done: () => { say(msg, '', `${t}: ulangi terakhir tidak berbuat apa-apa karena tumpukan ulang kosong.`); done(); } })); } }));
+      box.append(fillBoard(ctx, { oops, msg, view: rowsView([['teks akhir: ', '_'], ['ketik baru mengosongkan ulang karena ', '_']]), chips: [t, 'Rapat OSIS hari Rabu', '"masa depan" lama sudah ditinggalkan', 'supaya memori hemat'], want: [t, '"masa depan" lama sudah ditinggalkan'],
+        hints: ['ulangi yang terakhir tidak mengubah apa pun.', 'Tanpa itu, ulangi bisa menimpa "Kamis" dengan "Rabu".'], done: () => { say(msg, '', `Yang tercetak adalah ${t}. ulangi yang terakhir tidak berbuat apa-apa karena tumpukan ulang kosong.`); done(); } })); } }));
   area.append(box, msg);
 }
 
 // Misi 3: the counter queue.
 export const OPS45 = [['d', 101], ['d', 102], ['d', 104], ['l'], ['d', 105], ['l'], ['d', 107], ['l'], ['l'], ['l'], ['x']];
 function loketRound(area, ctx, { oops, done }) {
-  const msg = msg45('Seret nomor yang datang ke belakang antrean. Saat layani(), ketuk pasien paling depan.'); let k = 0; const q = []; const served = []; const box = el('div', { class: 'pw45-kolom' }); const out = layar();
+  const msg = msg45('Seret nomor yang datang ke belakang antrean. Ketika layani(), ketuk pasien paling depan.'); let k = 0; const q = []; const served = []; const box = el('div', { class: 'pw45-kolom' }); const out = layar();
   const label = ([o, x]) => (o === 'd' ? `q.datang(${x})` : o === 'l' ? 'q.layani()' : 'q.layani()');
   const host = el('div', { class: 'pw45-kolom' });
   const draw = () => {
@@ -153,8 +153,8 @@ function loketRound(area, ctx, { oops, done }) {
   };
   function step(a, x) {
     if (k >= OPS45.length) return; const [o, want] = OPS45[k];
-    if (a !== o) { oops(); say(msg, 'bad', o === 'd' ? 'Perintahnya datang: seret nomornya ke belakang.' : o === 'l' ? 'layani() mengambil pasien paling depan.' : 'Antrean masih berisi.'); return; }
-    if (o === 'd' && x !== want) { oops(); say(msg, 'bad', `Yang datang nomor ${want}.`); return; }
+    if (a !== o) { oops(); say(msg, 'bad', o === 'd' ? 'Perintahnya datang, jadi seret nomornya ke belakang.' : o === 'l' ? 'layani() mengambil pasien paling depan.' : 'Antrean masih berisi.'); return; }
+    if (o === 'd' && x !== want) { oops(); say(msg, 'bad', `Yang datang adalah nomor ${want}.`); return; }
     if (o === 'd') q.push(x); else if (o === 'l') served.push(q.shift());
     ctx.sound.tap(); k++; draw();
     if (o === 'x') { host.classList.add('selesai'); box.append(out); play(out, [], { err: 'IndexError: pop from empty list' }); finish(); return; }
@@ -162,9 +162,9 @@ function loketRound(area, ctx, { oops, done }) {
   }
   dnd(host, (card, t) => { if (t.dataset.drop !== 'belakang') return; step('d', +card.dataset.drag); });
   function finish() {
-    say(msg, 'info', 'pop(0) pada list kosong: program berhenti. Satu angka menentukan ujungnya.');
+    say(msg, 'info', 'pop(0) pada list kosong membuat program berhenti. Satu angka menentukan ujungnya.');
     box.append(fillBoard(ctx, { oops, msg, view: rowsView([['Tumpukan: isi.pop() mengambil ujung ', '_'], ['Antrean: isi.pop(0) mengambil ujung ', '_']]), chips: ['belakang', 'depan', 'tengah'], want: ['belakang', 'depan'],
-      hints: ['Yang terakhir ditaruh.', 'Yang pertama datang.'], done: () => { say(msg, '', 'Dilayani 101, 102, 104, 105, sisa [107]: yang datang pertama dilayani pertama.'); done(); } }));
+      hints: ['Pilih yang terakhir ditaruh.', 'Pilih yang pertama datang.'], done: () => { say(msg, '', 'Yang dilayani 101, 102, 104, dan 105, dan sisanya [107]. Yang datang pertama dilayani pertama.'); done(); } }));
   }
   draw();
   fill(box, host);
@@ -174,7 +174,7 @@ function loketRound(area, ctx, { oops, done }) {
 // Misi 4: the bracket machine.
 export const KURUNG45 = ['(2 + 3) * [4 - (1 + 1)]', '([)]'];
 function kurungRound(area, ctx, { oops, done }) {
-  const msg = msg45('Kurung buka: seret ke tumpukan. Kurung tutup: ketuk puncak bila pasangannya cocok, atau tekan "tidak cocok".'); let ri = 0; let i = 0; let t = []; const box = el('div', { class: 'pw45-kolom' }); const host = el('div', { class: 'pw45-kolom' });
+  const msg = msg45('Untuk kurung buka, seret ke tumpukan. Untuk kurung tutup, ketuk puncak jika pasangannya cocok, atau tekan "tidak cocok".'); let ri = 0; let i = 0; let t = []; const box = el('div', { class: 'pw45-kolom' }); const host = el('div', { class: 'pw45-kolom' });
   const PAS = { ')': '(', ']': '[', '}': '{' };
   const skip = () => { const f = KURUNG45[ri]; while (i < f.length && !'([{)]}'.includes(f[i])) i++; };
   const draw = () => {
@@ -185,19 +185,19 @@ function kurungRound(area, ctx, { oops, done }) {
         : onTap(el('button', { type: 'button', class: 'pw45-pilih', 'data-v': 'tidak' }, '❌ tidak cocok / kosong: return False'), () => tutup(false))));
     host.querySelectorAll('[data-ambil]').forEach((p) => onTap(p, () => { if (!host.querySelector('.selected')) tutup(true); }));
   };
-  function buka() { const c = KURUNG45[ri][i]; if (!'([{'.includes(c)) { oops(); say(msg, 'bad', 'Kurung tutup tidak ditaruh: ia mengambil pasangannya.'); return; } t.push(c); i++; skip(); ctx.sound.tap(); draw(); say(msg, 'info', 'Ditaruh.'); }
+  function buka() { const c = KURUNG45[ri][i]; if (!'([{'.includes(c)) { oops(); say(msg, 'bad', 'Kurung tutup tidak ditaruh, tetapi mengambil pasangannya.'); return; } t.push(c); i++; skip(); ctx.sound.tap(); draw(); say(msg, 'info', 'Ditaruh.'); }
   function tutup(cocok) {
     const c = KURUNG45[ri][i]; if (!c || '([{'.includes(c)) { oops(); say(msg, 'bad', 'Kurung buka ditaruh ke tumpukan.'); return; }
     const ok = t.length && t[t.length - 1] === PAS[c];
     if (cocok !== !!ok) { oops(); say(msg, 'bad', ok ? `Puncak ${t[t.length - 1]} berpasangan dengan ${c}.` : t.length ? `Puncak ${t[t.length - 1]} bukan pasangan ${c}.` : 'Tumpukan kosong.'); return; }
     ctx.sound.tap();
-    if (!ok) { say(msg, 'info', `${c} tidak punya pasangan di puncak: return False.`); next(); return; }
+    if (!ok) { say(msg, 'info', `${c} tidak memiliki pasangan di puncak, jadi return False.`); next(); return; }
     t.pop(); i++; skip(); draw(); say(msg, 'info', 'Cocok, pasangan diambil.');
   }
   function akhir(v) { const want = t.length ? 'False' : 'True'; if (v !== want) { oops(); say(msg, 'bad', t.length ? 'Masih ada kurung yang tertinggal.' : 'Tumpukannya kosong.'); return; } ctx.sound.good(); next(); }
   function next() {
     ri++; if (ri < KURUNG45.length) { i = 0; t = []; skip(); draw(); say(msg, 'info', `"${KURUNG45[0]}" seimbang: True. Sekarang "${KURUNG45[1]}".`); return; }
-    fill(host, el('div', { class: 'pw45-rumus' }, '"([)]" → False')); say(msg, '', 'Tumpukan cocok untuk kurung: yang terakhir dibuka harus pertama ditutup.'); done();
+    fill(host, el('div', { class: 'pw45-rumus' }, '"([)]" → False')); say(msg, '', 'Tumpukan cocok untuk kurung, karena yang terakhir dibuka harus pertama ditutup.'); done();
   }
   dnd(host, (card, s) => { if (s.dataset.drop !== 't') return; buka(); });
   skip(); draw();
@@ -208,17 +208,17 @@ function kurungRound(area, ctx, { oops, done }) {
 // Misi 4b: stamp the table, then Dodi's version.
 function tabelRound(area, ctx, { oops, done }) {
   const msg = msg45('Seret hasil kurung_seimbang ke setiap rumus.'); const box = el('div', { class: 'pw45-kolom' }); const H = RUMUS.map((f) => cekKurung(f));
-  fill(box, fillBoard(ctx, { oops, msg, view: rowsView(RUMUS.map((f) => [`"${f}" → `, '_'])), chips: H, want: H, hints: ['] menutup ( : tidak cocok.', 'Satu ( tertinggal.', ') datang saat tumpukan kosong.', 'Bersarang rapi.', ') datang saat puncaknya [.', 'Tidak ada kurung: tumpukan kosong.'],
-    done: () => { say(msg, 'info', 'Dodi menghapus t.kosong() di baris 50 dan menulis return True. Ramalkan versinya.');
+  fill(box, fillBoard(ctx, { oops, msg, view: rowsView(RUMUS.map((f) => [`"${f}" → `, '_'])), chips: H, want: H, hints: ['Tanda ] menutup (, jadi tidak cocok.', 'Ada satu ( yang tertinggal.', ') datang ketika tumpukan kosong.', 'Bersarang rapi.', ') datang ketika puncaknya [.', 'Tidak ada kurung, jadi tumpukannya kosong.'],
+    done: () => { say(msg, 'info', 'Dodi menghapus t.kosong() di baris 50 dan menulis return True. Ramalkan hasil versinya.');
       const d1 = cekKurung('((2 + 3)', true); const d2 = cekKurung('2 + 3)', true);
       fill(box, codeView(KURUNG_DODI.slice(6), { labels: ['49', '50', '51', '52'], warn: [1, 3] }), fillBoard(ctx, { oops, msg, view: rowsView([['Dodi, "((2 + 3)" → ', '_'], ['Dodi, "2 + 3)" → ', '_']]), chips: [d1, d2, 'False'], want: [d1, d2],
-        hints: ['Sisa ( tidak pernah diperiksa: return True.', 'ambil() pada tumpukan kosong.'], done: () => { say(msg, '', 't.kosong() or t.ambil(): or berhenti bila kiri benar, jadi ambil() tidak dijalankan pada tumpukan kosong.'); done(); } })); } }));
+        hints: ['Sisa ( tidak pernah diperiksa, jadi return True.', 'ambil() pada tumpukan kosong.'], done: () => { say(msg, '', 'Pada t.kosong() or t.ambil(), or berhenti jika kiri benar, jadi ambil() tidak dijalankan pada tumpukan kosong.'); done(); } })); } }));
   area.append(box, msg);
 }
 
 // Misi 5: shifting a list queue by hand.
 function raksasaRound(area, ctx, { oops, done }) {
-  const msg = msg45('Ketuk pasien depan untuk pop(0). Lalu setiap pasien sisanya harus bergeser satu tempat: ketuk dari depan ke belakang.'); const box = el('div', { class: 'pw45-kolom' });
+  const msg = msg45('Ketuk pasien depan untuk pop(0). Setelah itu, setiap pasien yang tersisa harus bergeser satu tempat. Ketuk dari depan ke belakang.'); const box = el('div', { class: 'pw45-kolom' });
   let q = ['P1', 'P2', 'P3', 'P4', 'P5', 'P6']; let geser = 0; let fase = 'layani'; let k = 0; const host = el('div', { class: 'pw45-kolom' });
   const draw = () => fill(host, el('div', { class: 'pw45-token' }, `🪙 geseran: ${geser}`), el('div', { class: 'pw45-antre', 'data-fase': fase }, el('span', { class: 'pw45-loket' }, '🏥'),
     q.map((x, i) => onTap(el('button', { type: 'button', class: `pw45-kotak ${fase === 'layani' && i === 0 ? 'depan' : ''} ${fase === 'geser' && i < k ? 'sudah' : ''} ${fase === 'geser' && i >= k ? 'belum' : ''}`, 'data-i': String(i) }, `${fase === 'geser' && i >= k ? '◀ ' : ''}${x}`), () => tap(i)))));
@@ -228,12 +228,12 @@ function raksasaRound(area, ctx, { oops, done }) {
     if (i !== k) { oops(); say(msg, 'bad', 'Geser dari depan ke belakang, satu per satu.'); return; }
     k++; geser++; ctx.sound.tap();
     if (k < q.length) { draw(); return; }
-    fase = 'layani'; draw(); say(msg, 'info', 'Semua sudah bergeser. layani() lagi.');
+    fase = 'layani'; draw(); say(msg, 'info', 'Semua sudah bergeser. Jalankan layani() lagi.');
   }
   function end() {
-    fase = 'selesai'; draw(); say(msg, 'info', `Antrean kosong. ${geser} geseran untuk 6 pasien!`);
+    fase = 'selesai'; draw(); say(msg, 'info', `Antrean sudah kosong. Ada ${geser} geseran untuk 6 pasien!`);
     box.append(fillBoard(ctx, { oops, msg, view: rowsView([['6 pasien: ', '_', ' geseran'], ['n pasien: ', '_', ' geseran']]), chips: [String(geser), '21', '36', 'n(n − 1)/2', 'n²'], want: [String(geser), 'n(n − 1)/2'],
-      hints: ['5 + 4 + 3 + 2 + 1.', 'Sama seperti perbandingan pasangan.'], done: () => { say(msg, '', 'Untuk 200.000 pasien: sekitar 20 miliar geseran. Pertumbuhannya kuadrat.'); done(); } }));
+      hints: ['5 + 4 + 3 + 2 + 1.', 'Sama seperti perbandingan pasangan.'], done: () => { say(msg, '', 'Untuk 200.000 pasien, ada sekitar 20 miliar geseran. Pertumbuhannya kuadrat.'); done(); } }));
   }
   draw();
   fill(box, host);
@@ -247,10 +247,10 @@ function waktuRound(area, ctx, { oops, done }) {
   function tap(i) {
     if (depan >= 3) return; if (i !== depan) { oops(); say(msg, 'bad', 'popleft() mengambil yang paling depan.'); return; }
     depan++; ctx.sound.tap(); draw();
-    if (depan < 3) { say(msg, 'info', 'Tidak ada yang bergeser: hanya penanda depan yang pindah.'); return; }
-    say(msg, 'info', 'Tabel waktu hasil percobaan (ms). Bila n digandakan, waktunya kira-kira dikali berapa?');
+    if (depan < 3) { say(msg, 'info', 'Tidak ada yang bergeser, hanya penanda depan yang pindah.'); return; }
+    say(msg, 'info', 'Tabel waktu hasil percobaan (ms). Jika n digandakan, waktunya kira-kira dikali berapa?');
     box.append(fillBoard(ctx, { oops, msg, view: rowsView([['list.pop(0): 214 → 874 → 3.585, × ', '_', ' (', '_', ')'], ['deque.popleft(): 1,8 → 3,7 → 8,0, × ', '_', ' (', '_', ')']]), chips: ['4', 'kuadrat', '2', 'linear', '8', 'tetap'], want: ['4', 'kuadrat', '2', 'linear'],
-      hints: ['874 / 214 ≈ 4.', 'n(n − 1)/2 geseran.', '3,7 / 1,8 ≈ 2.', 'Satu langkah per pasien.'], done: () => { say(msg, '', 'Untuk antrean raksasa, deque jauh lebih cepat karena tidak ada geseran.'); done(); } }));
+      hints: ['874 / 214 ≈ 4.', 'n(n − 1)/2 geseran.', '3,7 / 1,8 ≈ 2.', 'Hanya satu langkah untuk setiap pasien.'], done: () => { say(msg, '', 'Untuk antrean raksasa, deque jauh lebih cepat karena tidak ada geseran.'); done(); } }));
   }
   draw();
   area.append(box, msg);
@@ -265,14 +265,14 @@ function gantiRound(area, ctx, { oops, done }) {
     done: () => { const R = runPy([...D, 'q = Antrean()', ...OPS45.slice(0, 9).map(([o, x], i) => (o === 'd' ? `q.datang(${x})` : `x${i} = q.layani()`)), 'print(x3, x5, x7, x8, list(q.isi))'], { limit: 5000 });
       say(msg, 'info', 'Program loket yang sama dijalankan dengan mesin baru…'); fill(box, out); play(out, R.out, { end: () => {
         box.append(fillBoard(ctx, { oops, msg, view: rowsView([['150 pasien sehari dengan list: ', '_', ' geseran'], ['program loket tidak berubah karena ', '_']]), chips: [fmtNum(geserTotal(150)), fmtNum(150 * 150), 'enkapsulasi', 'deque sama dengan list'], want: [fmtNum(geserTotal(150)), 'enkapsulasi'],
-          hints: ['150 × 149 / 2.', 'Program loket hanya memakai datang, layani, dan kosong.'], done: () => { say(msg, '', `${fmtNum(geserTotal(150))} geseran masih ringan: list cukup untuk satu puskesmas. Tetapi mesin bisa diganti diam-diam kapan saja.`); done(); } })); } }); } }));
+          hints: ['150 × 149 / 2.', 'Program loket hanya memakai datang, layani, dan kosong.'], done: () => { say(msg, '', `${fmtNum(geserTotal(150))} geseran masih ringan, jadi list cukup untuk satu puskesmas. Namun, mesin bisa diganti diam-diam kapan saja.`); done(); } })); } }); } }));
   area.append(box, msg);
 }
 
 // Misi Bos: a queue built from two stacks.
 export const OPS_BOS = [['d', 1], ['d', 2], ['d', 3], ['l'], ['d', 4], ['l'], ['l'], ['l']];
 function bosRound(area, ctx, { oops, done }) {
-  const msg = msg45('datang menaruh di masuk. layani: bila keluar kosong, pindahkan semua dari masuk (ketuk puncak masuk), lalu ambil puncak keluar.'); const box = el('div', { class: 'pw45-kolom' });
+  const msg = msg45('Perintah datang menaruh nomor di masuk. Untuk layani, jika keluar kosong, pindahkan semua dari masuk (ketuk puncak masuk), lalu ambil puncak keluar.'); const box = el('div', { class: 'pw45-kolom' });
   let k = 0; const S = { masuk: [], keluar: [] }; const served = []; let afterFirst = null; const host = el('div', { class: 'pw45-kolom' });
   const draw = () => {
     fill(host, el('div', { class: 'pw45-perintah baris' }, OPS_BOS.map(([o, x], i) => el('code', { class: i === k ? 'aktif' : i < k ? 'beres' : '' }, o === 'd' ? `datang(${x})` : 'layani()'))),
@@ -282,23 +282,23 @@ function bosRound(area, ctx, { oops, done }) {
   let pindah = false;
   function tap(nm) {
     if (k >= OPS_BOS.length) return; const [o] = OPS_BOS[k];
-    if (o !== 'l') { oops(); say(msg, 'bad', `Perintahnya datang(${OPS_BOS[k][1]}): seret nomornya ke masuk.`); return; }
-    if (nm === 'masuk') { if (S.keluar.length && !pindah) { oops(); say(msg, 'bad', 'keluar belum kosong: ambil langsung dari keluar.'); return; } pindah = true; S.keluar.push(S.masuk.pop()); ctx.sound.tap(); draw(); say(msg, 'info', S.masuk.length ? 'Pindahkan terus sampai masuk kosong.' : 'masuk kosong. Ambil puncak keluar.'); return; }
-    if (!S.keluar.length) { oops(); say(msg, 'bad', 'keluar kosong: pindahkan dulu semua dari masuk.'); return; }
+    if (o !== 'l') { oops(); say(msg, 'bad', `Perintahnya datang(${OPS_BOS[k][1]}), jadi seret nomornya ke masuk.`); return; }
+    if (nm === 'masuk') { if (S.keluar.length && !pindah) { oops(); say(msg, 'bad', 'keluar belum kosong, jadi ambil langsung dari keluar.'); return; } pindah = true; S.keluar.push(S.masuk.pop()); ctx.sound.tap(); draw(); say(msg, 'info', S.masuk.length ? 'Pindahkan terus sampai masuk kosong.' : 'masuk kosong. Ambil puncak keluar.'); return; }
+    if (!S.keluar.length) { oops(); say(msg, 'bad', 'keluar kosong, jadi pindahkan dulu semua dari masuk.'); return; }
     if (pindah && S.masuk.length) { oops(); say(msg, 'bad', 'Pindahkan semua dari masuk dulu.'); return; }
     pindah = false;
     served.push(S.keluar.pop()); k++; ctx.sound.tap(); if (served.length === 1) afterFirst = [...S.keluar]; draw();
     if (k < OPS_BOS.length) { say(msg, 'info', `Dilayani ${served[served.length - 1]}.`); return; }
     say(msg, 'info', `Dilayani ${served.join(', ')}: sama seperti antrean!`);
-    box.append(fillBoard(ctx, { oops, msg, view: rowsView([['setelah layani() pertama, keluar = [', '_', ', ', '_', '] (puncak di kanan)'], ['setiap nomor dipindah paling banyak ', '_', ' kali']]), chips: [String(afterFirst[0]), String(afterFirst[1]), '1', '2', '4'], want: [String(afterFirst[0]), String(afterFirst[1]), '1'],
-      hints: ['3 dipindah pertama, jadi di bawah.', '2 di puncak.', 'Sekali dari masuk ke keluar.'], done: () => { say(msg, '', 'Setiap anggota dipindah paling banyak sekali, jadi rata-rata layani() tetap cepat.'); done(); } }));
+    box.append(fillBoard(ctx, { oops, msg, view: rowsView([['setelah layani() pertama, keluar = [', '_', ', ', '_', '] (puncak di kanan)'], ['setiap nomor dipindahkan paling banyak ', '_', ' kali']]), chips: [String(afterFirst[0]), String(afterFirst[1]), '1', '2', '4'], want: [String(afterFirst[0]), String(afterFirst[1]), '1'],
+      hints: ['Nomor 3 dipindahkan pertama, jadi ada di bawah.', 'Nomor 2 ada di puncak.', 'Pindahnya sekali, dari masuk ke keluar.'], done: () => { say(msg, '', 'Setiap anggota dipindahkan paling banyak sekali, jadi rata-rata layani() tetap cepat.'); done(); } }));
   }
   dnd(host, (card, s) => {
     if (k >= OPS_BOS.length) return; const [o, x] = OPS_BOS[k];
     if (o !== 'd') { oops(); say(msg, 'bad', 'Perintahnya layani().'); return; }
     if (s.dataset.drop !== 'masuk') { oops(); say(msg, 'bad', 'datang selalu menaruh di tumpukan masuk.'); return; }
-    if (+card.dataset.drag !== x) { oops(); say(msg, 'bad', `Yang datang nomor ${x}.`); return; }
-    S.masuk.push(x); k++; ctx.sound.tap(); draw(); say(msg, 'info', 'Ditaruh di masuk.');
+    if (+card.dataset.drag !== x) { oops(); say(msg, 'bad', `Yang datang adalah nomor ${x}.`); return; }
+    S.masuk.push(x); k++; ctx.sound.tap(); draw(); say(msg, 'info', 'Nomor itu ditaruh di masuk.');
   });
   draw();
   fill(box, host);
@@ -308,19 +308,19 @@ function bosRound(area, ctx, { oops, done }) {
 export default {
   id: 'sma-45-tumpukan-kode',
   title: 'Tumpukan dan Antrean dalam Kode',
-  topic: 'Tumpukan dan antrean sebagai kelas Python: fitur urungkan dan ulangi, antrean loket, pemeriksa tanda kurung, list.pop(0) dan deque.popleft(), serta enkapsulasi',
+  topic: 'Tumpukan dan antrean sebagai kelas Python, fitur urungkan dan ulangi, antrean loket, pemeriksa tanda kurung, list.pop(0) dan deque.popleft(), serta enkapsulasi',
   jenjang: 'sma',
   age: '16–18 th',
   icon: '🥞',
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Telusuri kelas Tumpukan pada fitur urungkan catatan rapat, tambahkan fitur ulangi, layani antrean puskesmas, periksa tanda kurung, lalu bandingkan list.pop(0) dengan deque.',
+  goal: 'Murid menelusuri kelas Tumpukan pada fitur urungkan catatan rapat, lalu menambahkan fitur ulangi. Murid juga melayani antrean puskesmas, memeriksa tanda kurung, lalu membandingkan list.pop(0) dengan deque.',
   extraModes: [
     { id: 'catatan', icon: '📝', label: 'Aplikasi Catatan', desc: 'Ketik, hapus, urungkan, dan ulangi, sambil melihat tumpukan riwayat dan ulang.', create: createNotes },
     { id: 'kurung', icon: '🧮', label: 'Pemeriksa Tanda Kurung', desc: 'Ketik rumus dan lihat setiap tanda kurung masuk atau keluar dari tumpukan, juga pada versi Dodi.', create: createBrackets },
     { id: 'geser', icon: '🚶', label: 'pop(0) dan popleft()', desc: 'Lihat semua pasien bergeser setiap kali pop(0) dijalankan, sedangkan popleft() hanya memindahkan penanda depan.', create: createShift },
-    { id: 'giliran', icon: '🔮', label: 'Tebak Isi Akhir', desc: 'Satu tim menyusun delapan operasi pada tumpukan atau antrean, tim lain menebak isi akhirnya.', create: createTeams },
+    { id: 'giliran', icon: '🔮', label: 'Tebak Isi Akhir', desc: 'Satu tim menyusun delapan operasi pada tumpukan atau antrean, dan tim lain menebak isi akhirnya.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act pw45-main' });
@@ -374,8 +374,8 @@ function createNotes(root, ctx) {
         el('div', { class: 'tk-layar' }, s.teks || el('i', null, '(catatan kosong)'), el('span', { class: 'tk-kursor' }, '▏')),
         el('div', { class: 'seg tk-kata' }, KATA.map((k) => onTap(el('button', { class: 'seg-btn', type: 'button' }, `Ketik "${k}"`), () => act(`c.ketik(${JSON.stringify(k)})`, `c.ketik(${JSON.stringify(k)})`)))),
         el('div', { class: 'tk-atur' }, stepper(n, (v) => { n = v; }, { min: 1, max: 10, label: 'n' }), button('⌫ Hapus n huruf', () => act(`c.hapus(${n})`, `c.hapus(${n})`)),
-          button('↶ Urungkan', () => { if (!s.riw.length) { msg = 'Tidak ada yang bisa diurungkan: tumpukan riwayat kosong.'; ctx.sound.bad(); draw(); return; } act('c.urungkan()', 'c.urungkan()'); }),
-          button('↷ Ulangi', () => { if (!s.ul.length) { msg = 'Tidak ada yang bisa diulangi: tumpukan ulang kosong.'; ctx.sound.bad(); draw(); return; } act('c.ulangi()', 'c.ulangi()'); }),
+          button('↶ Urungkan', () => { if (!s.riw.length) { msg = 'Tidak ada yang bisa diurungkan, karena tumpukan riwayat kosong.'; ctx.sound.bad(); draw(); return; } act('c.urungkan()', 'c.urungkan()'); }),
+          button('↷ Ulangi', () => { if (!s.ul.length) { msg = 'Tidak ada yang bisa diulangi, karena tumpukan ulang kosong.'; ctx.sound.bad(); draw(); return; } act('c.ulangi()', 'c.ulangi()'); }),
           button('↺ Mulai lagi', () => { cmds = []; msg = 'Catatan baru.'; draw(); })),
         el('pre', { class: 'tk-keluaran' }, cmds.slice(-6).join('\n') || ' ')), stackView(s.ul, { judul: 'c.ulang' })),
       el('p', { class: `reveal ${msg.startsWith('Tidak ada') ? 'bad' : 'info'}` }, msg));
@@ -435,7 +435,7 @@ function createTeams(root, ctx) {
       const draw = () => {
         const put = jenis === 'tumpukan' ? 'taruh' : 'datang'; const take = jenis === 'tumpukan' ? 'ambil' : 'layani';
         const hasil = simulate(jenis, ops);
-        wrap.replaceChildren(scoreBar(pts, boss), el('p', { class: 'prompt' }, `Tim ${boss + 1}: susun ${ops.length} dari 8 operasi (tim lain jangan melihat)`),
+        wrap.replaceChildren(scoreBar(pts, boss), el('p', { class: 'prompt' }, `Tim ${boss + 1}, susun ${ops.length} dari 8 operasi (tim lain jangan melihat)`),
           el('div', { class: 'seg' }, ['tumpukan', 'antrean'].map((j) => onTap(el('button', { class: `seg-btn ${jenis === j ? 'on' : ''}`, type: 'button' }, j), () => { jenis = j; ops = []; nomor = 1; draw(); }))),
           el('div', { class: 'tk-atur' }, button(`${put}(${nomor})`, () => { if (ops.length < 8) { ops.push(['+', nomor]); nomor++; draw(); } }, 'primary'), button(`${take}()`, () => { if (ops.length < 8 && hasil.isi.length) { ops.push(['-']); draw(); } }), button('⌫', () => { const o = ops.pop(); if (o && o[0] === '+') nomor--; draw(); })),
           el('pre', { class: 'tk-keluaran' }, opsText(jenis, ops) || ' '),
@@ -447,9 +447,9 @@ function createTeams(root, ctx) {
       const who = (boss + 1) % nT; const S = simulate(jenis, ops); const right = pyRepr(S.isi);
       const nums = ops.filter((o) => o[0] === '+').map((o) => o[1]); const alt = [pyRepr(simulate(jenis === 'tumpukan' ? 'antrean' : 'tumpukan', ops).isi), pyRepr(nums.slice(0, S.isi.length)), pyRepr(nums.slice(-S.isi.length || nums.length)), pyRepr([...S.isi].reverse())];
       const opts = [right, ...[...new Set(alt)].filter((a) => a !== right)].slice(0, 4); const shuffled = ctx.rand?.shuffle ? ctx.rand.shuffle(opts) : opts;
-      const draw = (pick = null) => wrap.replaceChildren(scoreBar(pts, who), el('p', { class: 'prompt' }, `Tim ${who + 1}: tebak isi akhir ${jenis} Tim ${boss + 1}`), el('pre', { class: 'tk-keluaran' }, opsText(jenis, ops)),
+      const draw = (pick = null) => wrap.replaceChildren(scoreBar(pts, who), el('p', { class: 'prompt' }, `Tim ${who + 1}, tebak isi akhir ${jenis} Tim ${boss + 1}`), el('pre', { class: 'tk-keluaran' }, opsText(jenis, ops)),
         pick == null ? el('div', { class: 'seg tk-kata' }, shuffled.map((o) => onTap(el('button', { class: 'seg-btn', type: 'button' }, o), () => { if (o === right) { pts[who] += 2; ctx.sound.good(); } else ctx.sound.bad(); draw(o); })))
-          : el('div', { class: 'tk-dua' }, jenis === 'tumpukan' ? stackView(S.isi, { judul: 'isi akhir' }) : queueView(S.isi, { judul: 'isi akhir' }), el('div', { class: 'tk-samping' }, el('p', { class: `reveal ${pick === right ? 'good' : 'bad'}` }, pick === right ? `Tepat: ${right}. +2` : `Belum tepat: ${pick}. Isi akhirnya ${right}.`), el('p', { class: 'tk-ket' }, `Yang diambil: ${S.keluar.join(', ') || '-'}`), button('Lanjut ➜', () => { t++; step(); }, 'primary'))));
+          : el('div', { class: 'tk-dua' }, jenis === 'tumpukan' ? stackView(S.isi, { judul: 'isi akhir' }) : queueView(S.isi, { judul: 'isi akhir' }), el('div', { class: 'tk-samping' }, el('p', { class: `reveal ${pick === right ? 'good' : 'bad'}` }, pick === right ? `Tepat. Isi akhirnya ${right}. Timmu mendapat 2 poin.` : `Belum tepat. Jawabanmu ${pick}, sedangkan isi akhirnya ${right}.`), el('p', { class: 'tk-ket' }, `Yang diambil: ${S.keluar.join(', ') || '-'}`), button('Lanjut ➜', () => { t++; step(); }, 'primary'))));
       draw();
     }
     step();

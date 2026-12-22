@@ -205,8 +205,8 @@ export const paudAntarAyam = {
   source: null,
   rounds: 4,
   maxPlayers: 4,
-  goal: 'Anak mengikuti dan menyusun urutan panah agar anak ayam sampai ke kandang tanpa melewati kucing.',
-  extraModes: [{ id: 'pasangan', icon: '👫', label: 'Berpasangan', desc: 'Satu anak menyusun panah, temannya menekan Satu Langkah untuk menjalankannya, lalu bertukar. Ketuk kotak di halaman untuk menaruh atau memindah kucing.', create: createPair }],
+  goal: 'Anak mengikuti dan menyusun urutan panah supaya anak ayam sampai ke kandang tanpa melewati kucing.',
+  extraModes: [{ id: 'pasangan', icon: '👫', label: 'Berpasangan', desc: 'Satu anak menyusun panah, lalu temannya menekan Satu Langkah untuk menjalankannya. Setelah itu, mereka bertukar tugas. Ketuk kotak di halaman untuk menaruh atau memindah kucing.', create: createPair }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act ayam' });
     root.append(wrap);
@@ -217,7 +217,7 @@ export const paudAntarAyam = {
       if (r === 0) {
         const board = makeBoard(WORKSHEET4);
         choice(wrap, {
-          prompt: 'Anak ayam berjalan mengikuti panah dari kiri ke kanan, satu panah satu kotak. Ikuti panahnya dengan jarimu di halaman. Di mana anak ayam berhenti? Ketuk jawabanmu.',
+          prompt: 'Anak ayam berjalan mengikuti panah dari kiri ke kanan. Satu panah berarti satu kotak. Ikuti panahnya dengan jarimu di halaman. Di mana anak ayam berhenti? Ketuk jawabanmu.',
           subject: el('div', { class: 'yard-layout' }, board.node, el('div', { class: 'prog big' }, Q1.map((a) => el('span', { class: 'prog-arrow' }, ARROWS[a].icon)))),
           ctx, columns: 2,
           onRight() { animate(board, run(WORKSHEET4, Q1), next); },
@@ -227,11 +227,11 @@ export const paudAntarAyam = {
       }
       const map = r === 1 ? WORKSHEET4 : randomMap(ctx.rand, ['kucing', 'kucing']);
       programmer(wrap, map, ctx, {
-        prompt: r === 1 ? 'Bantu anak ayam pulang ke kandang lewat jalan yang berbeda dari tadi! Ketuk panah untuk menyusunnya, satu panah satu kotak, lalu tekan Jalan.' : 'Bantu anak ayam pulang ke kandang tanpa melewati kucing! Ketuk panah untuk menyusunnya, satu panah satu kotak, lalu tekan Jalan.',
+        prompt: r === 1 ? 'Bantu anak ayam pulang lewat jalan yang berbeda dari tadi! Ketuk panah untuk menyusunnya. Satu panah berarti satu kotak. Setelah itu, tekan Jalan.' : 'Bantu anak ayam pulang ke kandang tanpa melewati kucing! Ketuk panah untuk menyusunnya. Satu panah berarti satu kotak. Setelah itu, tekan Jalan.',
         onResult(res, program, retry) {
           if (res.end === 'pulang' && !(r === 1 && program.join() === Q1.join())) { next(); return; }
           if (res.end === 'pulang') {
-            wrap.querySelector('.reveal').textContent = 'Itu jalan yang tadi. Coba jalan yang lain!';
+            wrap.querySelector('.reveal').textContent = 'Ini jalan yang sama seperti tadi. Coba jalan yang lain!';
             retry();
             return;
           }
@@ -260,7 +260,7 @@ function createPair(root, ctx) {
     },
   };
   const ui = programmer(wrap, map, pairCtx, {
-    prompt: 'Anak pertama menyusun panah untuk membawa anak ayam pulang. Anak kedua menekan "Satu Langkah" untuk menjalankannya satu per satu. Setelah itu, bertukar tugas!',
+    prompt: 'Anak pertama menyusun panah untuk membawa anak ayam pulang. Anak kedua menekan "Satu Langkah" untuk menjalankan panahnya. Setelah itu, kalian bertukar tugas!',
     onResult(res, program, retry) {
       if (res.end === 'pulang') ctx.sound.win(); else ctx.sound.bad();
       retry();

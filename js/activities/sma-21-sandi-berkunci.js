@@ -93,15 +93,15 @@ function pitaBoard(host, ctx, { text, key, dir, given = 0, need = Infinity, labe
   };
   const keyNow = () => kk[k % kk.length];
   const uniq = [...new Set(kk)];
-  tabs.append(el('small', null, 'Geser pita ke huruf kunci:'), ...uniq.map((c) => onTap(el('button', { class: 'jm21-tab-btn', type: 'button', 'data-k': c }, c), () => {
+  tabs.append(el('small', null, 'Geser pita ke huruf kunci'), ...uniq.map((c) => onTap(el('button', { class: 'jm21-tab-btn', type: 'button', 'data-k': c }, c), () => {
     if (k >= t.length) return;
     if (c !== keyNow()) { ctx.mistake(); shake(tabs); say(msg, 'bad', `Huruf kunci di bawah huruf ke-${k + 1} adalah ${keyNow()}, bukan ${c}.`); return; }
     ctx.sound.tap(); p.set(n(c)); tabs.querySelectorAll('.jm21-tab-btn').forEach((b) => b.classList.toggle('on', b.dataset.k === c));
-    say(msg, 'info', dir === 1 ? `Pita bergeser: ${c} kini di bawah A. Ketuk huruf asli ${t[k]} di baris atas.` : `Pita bergeser: ${c} kini di bawah A. Ketuk huruf sandi ${t[k]} di pita.`);
+    say(msg, 'info', dir === 1 ? `Pitanya bergeser, dan ${c} sekarang di bawah A. Ketuk huruf asli ${t[k]} di baris atas.` : `Pitanya bergeser, dan ${c} sekarang di bawah A. Ketuk huruf sandi ${t[k]} di pita.`);
   })));
   function tapLetter(i, j) {
     if (k >= t.length) return;
-    if (p.s !== n(keyNow())) { ctx.mistake(); shake(tabs); say(msg, 'bad', `Geser pitanya dulu: ketuk huruf kunci ${keyNow()}.`); return; }
+    if (p.s !== n(keyNow())) { ctx.mistake(); shake(tabs); say(msg, 'bad', `Geser pitanya dulu dengan mengetuk huruf kunci ${keyNow()}.`); return; }
     const ok = dir === 1 ? ABC[i] === t[k] : i >= 0 && i < 26 && ch(j) === t[k];
     if (!ok) { ctx.mistake(); shake(p.node); say(msg, 'bad', dir === 1 ? `Cari huruf asli ${t[k]} di baris atas.` : `Cari huruf sandi ${t[k]} di pita, lalu lihat huruf di atasnya.`); return; }
     p.mark(i); ctx.sound.tap();
@@ -111,7 +111,7 @@ function pitaBoard(host, ctx, { text, key, dir, given = 0, need = Infinity, labe
     drawGrid();
     if (k >= t.length) { tabs.remove(); done(out); }
   }
-  say(msg, 'info', dir === 1 ? 'Langkah: ketuk huruf kunci (pita bergeser), lalu ketuk huruf asli di baris atas. Huruf di bawahnya adalah sandinya.' : 'Langkah: ketuk huruf kunci (pita bergeser), lalu ketuk huruf sandi di pita. Huruf di atasnya adalah huruf asli.');
+  say(msg, 'info', dir === 1 ? 'Ketuk huruf kunci supaya pita bergeser, lalu ketuk huruf asli di baris atas. Huruf di bawahnya adalah sandinya.' : 'Ketuk huruf kunci supaya pita bergeser, lalu ketuk huruf sandi di pita. Huruf di atasnya adalah huruf asli.');
   host.append(grid, tabs, p.node, msg);
   drawGrid();
   return { grid, msg, pita: p };
@@ -122,17 +122,17 @@ function sameStep(host, ctx, { grid, msg }, t, out, done) {
   const want = [...t].map((c, i) => (c === out[i] ? i : -1)).filter((i) => i >= 0);
   const got = new Set();
   const row = grid.lastElementChild;
-  say(msg, 'info', `Sandi: ${group(out)}. Ada ${want.length} huruf yang tidak berubah. Ketuk semuanya di baris Sandi.`);
+  say(msg, 'info', `Sandinya ${group(out)}. Ada ${want.length} huruf yang tidak berubah. Ketuk semuanya di baris Sandi.`);
   [...row.querySelectorAll('span')].forEach((sp) => {
     const i = Number(sp.dataset.i);
     const b = el('button', { class: 'jm21-sama', type: 'button', 'data-i': i }, sp.textContent);
     sp.replaceWith(onTap(b, () => {
       if (got.has(i)) return;
-      if (!want.includes(i)) { ctx.mistake(); shake(b); say(msg, 'bad', `Huruf ke-${i + 1}: ${t[i]} menjadi ${out[i]}. Itu berubah.`); return; }
+      if (!want.includes(i)) { ctx.mistake(); shake(b); say(msg, 'bad', `Huruf ke-${i + 1}, yaitu ${t[i]}, berubah menjadi ${out[i]}.`); return; }
       got.add(i); b.classList.add('kena'); ctx.sound.tap();
       if (got.size === want.length) {
         grid.querySelectorAll('.jm21-grid-baris:nth-child(2) span.nol').forEach((s) => s.classList.add('kena'));
-        say(msg, '', `Huruf ke-${want.map((x) => x + 1).join(', ')} tetap karena kuncinya A (geser 0). Tiga huruf A pada LAPANGAN malah menjadi S, U, S. Pelajaran: kunci sebaiknya huruf acak, bukan kata biasa yang memuat A.`);
+        say(msg, '', `Huruf ke-${want.map((x) => x + 1).join(', ')} tetap karena kuncinya A (geser 0). Tiga huruf A pada LAPANGAN malah menjadi S, U, dan S. Pelajarannya, kunci sebaiknya huruf acak, bukan kata biasa yang memuat A.`);
         done();
       }
     }));
@@ -165,13 +165,13 @@ function traceRound(host, ctx, { done }) {
       const s = TRACES[k]; const occ = where(T, s); const f = (found[s] ||= []);
       if (!occ.includes(p) || f.includes(p)) { ctx.mistake(); shake(box); say(msg, 'bad', `Huruf ke-${p} bukan awal deret ${s} yang belum ditemukan.`); return; }
       f.push(p); f.sort((a, b) => a - b); ctx.sound.tap();
-      if (f.length === occ.length) { dist[s] = f[1] - f[0]; say(msg, 'info', `${s}: letak ${f[0]} dan ${f[1]}, jarak ${dist[s]}.`); k++; }
+      if (f.length === occ.length) { dist[s] = f[1] - f[0]; say(msg, 'info', `Deret ${s} terletak di huruf ke-${f[0]} dan ke-${f[1]}, jadi jaraknya ${dist[s]}.`); k++; }
       draw();
       if (k >= TRACES.length) { box.remove(); sieve(host, ctx, { dists: TRACES.map((x) => dist[x]), msg, done }); }
     } }));
     table.replaceChildren(el('div', { class: 'sv-jejak-baris kepala' }, el('b', null, 'Deret'), el('b', null, 'Letak'), el('b', null, 'Jarak')),
       ...TRACES.map((s, i) => el('div', { class: `sv-jejak-baris ${i === k ? 'kini' : ''}` }, el('code', null, s), el('span', null, (found[s] || []).join(' dan ') || '?'), el('span', null, dist[s] ?? '?'))));
-    if (k < TRACES.length && !(found[TRACES[k]] || []).length) say(msg, 'info', `Ketuk huruf pertama setiap kemunculan ${TRACES[k]} (dua kali muncul).`);
+    if (k < TRACES.length && !(found[TRACES[k]] || []).length) say(msg, 'info', `Ketuk huruf pertama setiap kemunculan ${TRACES[k]}, yang muncul dua kali.`);
   };
   host.append(el('div', { class: 'sv-dua jm21-dua' }, box, table), msg);
   draw();
@@ -191,9 +191,9 @@ function sieve(host, ctx, { dists, msg, done }) {
     const all = dists.every((d) => d % x === 0);
     if (!all) say(msg, 'info', `${x} tidak membagi habis semua jarak. Kunci ${x} huruf tidak cocok.`);
     else if (x === 2) say(msg, 'info', '2 membagi habis semuanya, tetapi kunci sepanjang 2 berarti kunci sepanjang 4 pun berulang. Cari bilangan terbesar yang membagi semuanya.');
-    else { fin = true; say(msg, '', `Panjang kunci ${x}: FPB(${dists.join(', ')}) = ${x}. Deret yang sama muncul lagi karena huruf yang sama bertemu huruf kunci yang sama.`); done(); }
+    else { fin = true; say(msg, '', `Panjang kuncinya ${x}, karena FPB(${dists.join(', ')}) = ${x}. Deret yang sama muncul lagi karena huruf yang sama bertemu huruf kunci yang sama.`); done(); }
   }
-  say(msg, 'info', 'Jarak 8, 36, 20, 8. Panjang kunci harus membagi habis semua jarak. Coba-coba!');
+  say(msg, 'info', 'Jaraknya 8, 36, 20, dan 8. Panjang kunci harus membagi habis semua jarak. Cobalah satu per satu!');
   host.append(out);
   draw();
 }
@@ -205,7 +205,7 @@ function crackGame(host, ctx, { text, plain, len: fixed = null, lens = [2, 3, 4,
   const top_ = el('div', { class: 'jm21-saring-btn' });
   const cols = el('div', { class: 'sv-kolom-kolom jm21-kolom' });
   const prev = el('code', { class: 'jm21-baca' });
-  const msg = el('p', { class: 'reveal info' }, hint || 'Ketuk batang tertinggi di setiap kolom: huruf itu kemungkinan sandi dari A.');
+  const msg = el('p', { class: 'reveal info' }, hint || 'Ketuk batang tertinggi di setiap kolom, karena huruf itu kemungkinan sandi dari A.');
   const key = () => shifts.map((s) => ABC[s]).join('');
   const check = () => {
     if (fin || !len) return;
@@ -246,7 +246,7 @@ function mapRound(host, ctx, { done }) {
   const kertas = el('div', { class: 'jm21-kertas' }, ...PLAIN3.split('. ').map((s) => el('span', null, s.replace(/\.$/, '') + '.')));
   const peta = el('div', { class: 'jm21-peta' });
   const tas = el('div', { class: 'jm21-tas' }, '🎒 Tas regu: kosong');
-  const msg = el('p', { class: 'reveal info' }, 'Regu berdiri di Pohon Beringin. Ketuk tempat tujuan satu per satu sesuai isi pesan. Utara di atas.');
+  const msg = el('p', { class: 'reveal info' }, 'Regu berdiri di Pohon Beringin. Ketuk tempat tujuan satu per satu sesuai isi pesan. Arah utara ada di atas.');
   const draw = () => peta.replaceChildren(el('div', { class: 'jm21-mata', style: { gridColumn: 4, gridRow: 3 } }, el('b', null, '🧭'), el('small', null, '⬆ Utara')), ...PETA.map((p) => {
     const step = RUTE.indexOf(p.id);
     const kids = [el('b', null, p.ikon), p.nama ? el('small', null, p.nama) : null, step >= 0 && step < k ? el('i', { class: 'jm21-no' }, step + 1) : null].filter(Boolean);
@@ -275,14 +275,14 @@ function padRound(host, ctx, { done }) {
   host.append(el('div', { class: 'jm21-lembar' }, el('b', null, '🔥 Lembar kunci sekali pakai'), el('code', null, 'QXJMF'), el('small', null, 'dibuat dengan dadu, hanya untuk satu pesan')), step1);
   pitaBoard(step1, ctx, { text: 'KQJDF', key: 'QXJMF', dir: -1, done: (out) => {
     const m = step1.querySelector('.reveal');
-    say(m, '', `Pesannya ${out}: regu berangkat ke utara.`);
+    say(m, '', `Pesannya ${out}, jadi regu berangkat ke utara.`);
     setTimeout(() => { step1.replaceChildren(); spy(step1); }, 1600);
   } });
   function spy(area) {
     const tried = new Map();
     const words = ctx.rand.shuffle(['BARAT', 'TIMUR', 'PULAU', 'SELAT', 'KABUR']);
     const table = el('div', { class: 'jm21-coba' });
-    const msg = el('p', { class: 'reveal info' }, 'Tim Rudi hanya punya sandi KQJDF. Ketuk kata tebakan: layar menunjukkan kunci yang membuat KQJDF terbaca kata itu. Coba BARAT dan TIMUR.');
+    const msg = el('p', { class: 'reveal info' }, 'Tim Rudi hanya memiliki sandi KQJDF. Ketuk kata tebakan, lalu layar menunjukkan kunci yang membuat KQJDF terbaca kata itu. Coba BARAT dan TIMUR.');
     const verdict = el('div', { class: 'jm21-putus' });
     const draw = () => table.replaceChildren(el('div', { class: 'jm21-coba-baris kepala' }, el('b', null, 'Tebakan'), el('b', null, 'Kunci yang cocok')),
       el('div', { class: 'jm21-coba-baris asli' }, el('code', null, 'UTARA'), el('code', null, 'QXJMF')),
@@ -295,11 +295,11 @@ function padRound(host, ctx, { done }) {
     draw();
     function ask() {
       say(msg, 'info', 'Semua kunci itu tampak sama acaknya. Apa kesimpulan Tim Rudi?');
-      verdict.replaceChildren(...ctx.rand.shuffle([['Semua arah sama mungkin: tidak bisa ditebak', true], ['Arah yang benar adalah kunci yang paling acak', false]]).map(([l, ok]) => button(l, () => {
-        if (!ok) { ctx.mistake(); shake(verdict); say(msg, 'bad', 'Kunci dibuat dengan dadu: QXJMF, JQSDM, dan RIXJO sama mungkinnya.'); return; }
+      verdict.replaceChildren(...ctx.rand.shuffle([['Semua arah sama mungkinnya, jadi tidak bisa ditebak', true], ['Arah yang benar adalah kunci yang paling acak', false]]).map(([l, ok]) => button(l, () => {
+        if (!ok) { ctx.mistake(); shake(verdict); say(msg, 'bad', 'Kuncinya dibuat dengan dadu, jadi QXJMF, JQSDM, dan RIXJO sama mungkinnya.'); return; }
         verdict.replaceChildren(button('🔥 Bakar lembar kunci', () => {
           host.querySelector('.jm21-lembar')?.classList.add('bakar'); verdict.replaceChildren();
-          say(msg, '', 'Kunci sekali pakai tidak bisa dipecahkan bila kuncinya benar-benar acak, sepanjang pesan, dan tidak pernah dipakai lagi. Setelah dipakai, lembarnya dibakar.');
+          say(msg, '', 'Kunci sekali pakai tidak bisa dipecahkan jika kuncinya benar-benar acak, sepanjang pesan, dan tidak pernah dipakai lagi. Setelah dipakai, lembarnya dibakar.');
           done();
         }, 'primary'));
         ctx.sound.good(); say(msg, 'info', 'Benar. Sekarang musnahkan lembar kuncinya supaya tidak dipakai lagi.');
@@ -313,7 +313,7 @@ function reuseRound(host, ctx, { done }) {
   const A = 'KQJDF'; const B = vig('TIMUR', 'QXJMF');
   const words = ctx.rand.shuffle(['BARAT', 'TIMUR', 'UTARA', 'PULAU', 'KABUR', 'SELAT']);
   const rows = el('div', { class: 'jm21-coba' });
-  const msg = el('p', { class: 'reveal info' }, `Regu Merpati malas membuat kunci baru: lembar yang sama dipakai untuk pesan Senin ${A} dan pesan Selasa ${B}. Tim Rudi menebak isi pesan Senin. Ketuk tebakan.`);
+  const msg = el('p', { class: 'reveal info' }, `Regu Merpati malas membuat kunci baru, jadi lembar yang sama dipakai untuk pesan Senin ${A} dan pesan Selasa ${B}. Tim Rudi menebak isi pesan Senin. Ketuk tebakan.`);
   let fin = false; const tried = [];
   const draw = () => rows.replaceChildren(el('div', { class: 'jm21-coba-baris tiga kepala' }, el('b', null, `Senin ${A}`), el('b', null, 'Kunci'), el('b', null, `Selasa ${B}`)),
     ...tried.map(([w, k, b]) => el('div', { class: `jm21-coba-baris tiga ${b === 'TIMUR' ? 'asli' : ''}` }, el('code', null, w), el('code', null, k), el('code', null, b))));
@@ -321,8 +321,8 @@ function reuseRound(host, ctx, { done }) {
     if (fin || tried.some((x) => x[0] === w)) return;
     const k = vig(A, w, -1); const b = vig(B, k, -1);
     tried.push([w, k, b]); e.currentTarget.classList.add('on'); ctx.sound.tap(); draw();
-    if (b === 'TIMUR') { fin = true; ctx.sound.good(); host.querySelectorAll('.jm21-kartu-kata button').forEach((x) => { x.disabled = true; }); say(msg, '', 'Tebakan UTARA memberi kunci QXJMF, dan kunci itu membuka pesan Selasa: TIMUR. Kunci sekali pakai yang dipakai dua kali bisa dibongkar dengan satu tebakan.'); setTimeout(() => { host.replaceChildren(); matchRound(host, ctx, { done }); }, 3800); }
-    else say(msg, 'info', `Dengan tebakan ${w}, pesan Selasa terbaca ${b}. Bukan kata. Coba lagi.`);
+    if (b === 'TIMUR') { fin = true; ctx.sound.good(); host.querySelectorAll('.jm21-kartu-kata button').forEach((x) => { x.disabled = true; }); say(msg, '', 'Tebakan UTARA memberi kunci QXJMF, dan kunci itu membuka pesan Selasa, yaitu TIMUR. Kunci sekali pakai yang dipakai dua kali bisa dibongkar dengan satu tebakan.'); setTimeout(() => { host.replaceChildren(); matchRound(host, ctx, { done }); }, 3800); }
+    else say(msg, 'info', `Dengan tebakan ${w}, pesan Selasa terbaca ${b}. Itu bukan kata. Coba lagi.`);
   }))), rows, msg);
   draw();
 }
@@ -332,13 +332,13 @@ function matchRound(host, ctx, { done }) {
   const right = ctx.rand.shuffle(WEAK.map((p) => p[1]));
   const ok = new Set(); let sel = null;
   const box = el('div', { class: 'sv-cocok jm21-cocok' });
-  const msg = el('p', { class: 'reveal info' }, 'Dari sandi ke kata sandi: ketuk kelemahan sandi, lalu kebiasaan kata sandi yang mirip.');
+  const msg = el('p', { class: 'reveal info' }, 'Sekarang hubungkan sandi dengan kata sandi. Ketuk kelemahan sandi, lalu ketuk kebiasaan kata sandi yang mirip.');
   const draw = () => box.replaceChildren(el('div', { class: 'sv-kol' }, WEAK.map(([l], i) => onTap(el('button', { class: `sv-item ${ok.has(i) ? 'cocok' : sel === i ? 'pilih' : ''}`, type: 'button', 'data-l': i }, `${i + 1}. ${l}`), () => { if (!ok.has(i)) { sel = i; draw(); } }))),
     el('div', { class: 'sv-kol' }, right.map((r) => { const i = WEAK.findIndex((p) => p[1] === r); return onTap(el('button', { class: `sv-item ${ok.has(i) ? 'cocok' : ''}`, type: 'button', 'data-r': i }, r), () => {
       if (sel === null || ok.has(i)) return;
       if (sel !== i) { ctx.mistake(); shake(box); say(msg, 'bad', 'Belum mirip. Pikirkan apa yang membuat keduanya lemah.'); return; }
       ok.add(i); sel = null; ctx.sound.tap(); draw();
-      if (ok.size === WEAK.length) { say(msg, '', 'Pendek, mudah ditebak, dipakai ulang, tergeletak: kelemahan sandi kuno sama dengan kelemahan kata sandi zaman sekarang.'); done(); }
+      if (ok.size === WEAK.length) { say(msg, '', 'Kelemahannya adalah pendek, mudah ditebak, dipakai ulang, dan tergeletak. Kelemahan sandi kuno sama dengan kelemahan kata sandi zaman sekarang.'); done(); }
     }); })));
   host.append(box, msg);
   draw();
@@ -363,7 +363,7 @@ function gearRound(host, ctx, { done }) {
       fin ? row('Gabungan', (i) => el('span', { class: `gabung ${i >= L ? 'ulang' : ''}` }, comb[i % L])) : null);
     function tap(i) {
       if (fin) return;
-      if (i === 0) { say(msg, 'info', 'Di huruf pertama keduanya baru mulai. Cari kapan keduanya mulai lagi bersamaan.'); return; }
+      if (i === 0) { say(msg, 'info', 'Di huruf pertama, keduanya baru mulai. Cari kapan keduanya mulai lagi bersamaan.'); return; }
       if (i % a.length || i % b.length) { ctx.mistake(); shake(area); say(msg, 'bad', `Di huruf ke-${i + 1}, ${i % a.length ? `${a} sedang di huruf ${a[i % a.length]}` : `${a} mulai lagi`}, ${i % b.length ? `${b} sedang di huruf ${b[i % b.length]}` : `${b} mulai lagi`}. Belum bersamaan.`); return; }
       fin = true; ctx.sound.good(); draw(); then(L, comb);
     }
@@ -371,11 +371,11 @@ function gearRound(host, ctx, { done }) {
     draw();
   };
   stage('REGU', 'PELUIT', (L, comb) => {
-    say(msg, 'info', `Keduanya mulai lagi di huruf ke-${L + 1}: kunci gabungannya ${L} huruf (KPK 4 dan 6), yaitu ${comb}.`);
+    say(msg, 'info', `Keduanya mulai lagi di huruf ke-${L + 1}, jadi kunci gabungannya ${L} huruf (KPK 4 dan 6), yaitu ${comb}.`);
     setTimeout(() => stage('REGU', 'TUNAS', (L2) => {
-      say(msg, 'info', `REGU dan TUNAS: kunci gabungan ${L2} huruf (KPK 4 dan 5). Jadi, apakah sandi dua lapis ini aman?`);
-      verdict.replaceChildren(...ctx.rand.shuffle([['Tetap bisa dipecahkan: kuncinya masih berulang, hanya butuh pesan lebih panjang', true], ['Tidak bisa dipecahkan lagi karena dua kunci', false]]).map(([l, ok]) => button(l, () => {
-        if (!ok) { ctx.mistake(); shake(verdict); say(msg, 'bad', `Lihat baris Gabungan: setelah ${L2} huruf kuncinya berulang lagi. Penghitung kolom tetap bisa dipakai.`); return; }
+      say(msg, 'info', `Kunci gabungan REGU dan TUNAS panjangnya ${L2} huruf (KPK 4 dan 5). Jadi, apakah sandi dua lapis ini aman?`);
+      verdict.replaceChildren(...ctx.rand.shuffle([['Tetap bisa dipecahkan, karena kuncinya masih berulang dan hanya membutuhkan pesan lebih panjang', true], ['Tidak bisa dipecahkan lagi karena dua kunci', false]]).map(([l, ok]) => button(l, () => {
+        if (!ok) { ctx.mistake(); shake(verdict); say(msg, 'bad', `Lihat baris Gabungan. Setelah ${L2} huruf, kuncinya berulang lagi. Penghitung kolom tetap bisa dipakai.`); return; }
         verdict.replaceChildren(); ctx.sound.good();
         say(msg, '', `Dua kunci berulang tetap menjadi satu kunci berulang sepanjang KPK-nya (12 dan 20). Pencari jejak dan penghitung kolom tetap bisa memecahkannya, asal pesannya cukup panjang. Yang benar-benar aman hanya kunci acak yang tidak berulang.`);
         done();
@@ -403,33 +403,33 @@ const uniqTop = (c) => c.filter((v) => v === Math.max(...c)).length === 1;
 
 const HEAD21 = {
   tabel: ['Tabel dan Pita Geser', 'Petunjuk jelajah malam tahun lalu mudah dipecahkan karena semua huruf digeser sama jauh. Sandi berkunci memakai kata kunci, misalnya TUNAS, yang ditulis berulang di bawah pesan. Setiap huruf pesan digeser sejauh huruf kunci di bawahnya. Geser pita ke huruf kunci, lalu sandikan pesan untuk Pos 1.'],
-  baca: ['Petunjuk Kak Laras', 'Kak Laras, penjaga pos, mengirim petunjuk bersandi dengan kunci TUNAS. Untuk membaca sandi, lakukan kebalikannya: geser pita ke huruf kunci, cari huruf sandi di pita, lalu baca huruf aslinya di atasnya.'],
-  jejak: ['Pencari Jejak', 'Tim Rudi menyadap sandi tanpa tahu kuncinya. Bila deret huruf yang sama muncul dua kali di sandi, jaraknya biasanya kelipatan panjang kunci. Temukan deret yang berulang, catat jaraknya, lalu tebak panjang kuncinya.'],
+  baca: ['Petunjuk Kak Laras', 'Kak Laras, penjaga pos, mengirim petunjuk bersandi dengan kunci TUNAS. Untuk membaca sandi, lakukan kebalikannya. Geser pita ke huruf kunci, cari huruf sandi di pita, lalu baca huruf aslinya di atasnya.'],
+  jejak: ['Pencari Jejak', 'Tim Rudi menyadap sandi tanpa tahu kuncinya. Jika deret huruf yang sama muncul dua kali di sandi, jaraknya biasanya kelipatan panjang kunci. Temukan deret yang berulang, catat jaraknya, lalu tebak panjang kuncinya.'],
   kolom: ['Penghitung Kolom', 'Setelah panjang kunci diketahui, setiap kolom sandi digeser dengan satu huruf kunci yang sama, seperti sandi geser biasa. Huruf yang paling sering muncul di bahasa Indonesia adalah A. Geser diagram setiap kolom sampai batang tertingginya jatuh di A dan pesannya terbaca.'],
-  peta: ['Ikuti Petunjuk Pos Lima', 'Sandi Pos Lima sudah terbuka. Sekarang jalankan isi pesannya di peta perkemahan: ikuti arah dan tempat yang disebut di pesan sampai menemukan barang yang dicari.'],
+  peta: ['Ikuti Petunjuk Pos Lima', 'Sandi Pos Lima sudah terbuka. Sekarang jalankan isi pesannya di peta perkemahan. Ikuti arah dan tempat yang disebut di pesan sampai menemukan barang yang dicari.'],
   sekali: ['Kunci Sekali Pakai', 'Kunci sekali pakai sama panjang dengan pesannya, dibuat acak dengan dadu, dan hanya dipakai satu kali. Sandi seperti ini tidak bisa dipecahkan, karena setiap pesan sepanjang itu sama mungkinnya. Baca sandi KQJDF dengan kuncinya, lalu lihat penyadap mencoba memecahkannya.'],
   ulang: ['Kunci Dipakai Lagi', 'Regu Merpati malas membuat kunci baru dan memakai lembar kunci sekali pakai yang sama untuk dua pesan. Begitu satu pesan tertebak, kuncinya terbongkar dan pesan lain ikut terbaca. Ketuk tebakan Tim Rudi untuk pesan Senin, lalu lihat akibatnya.'],
-  regu: ['Duel Pemecah Sandi', 'Duel pemecah sandi: kalian menyadap pesan regu lain dan belum tahu panjang kuncinya. Pakai jejak deret berulang untuk memilih panjang kunci, lalu geser setiap kolom sampai batang tertingginya jatuh di A.'],
+  regu: ['Duel Pemecah Sandi', 'Ini duel pemecah sandi. Kalian menyadap pesan regu lain dan belum tahu panjang kuncinya. Pakai jejak deret berulang untuk memilih panjang kunci, lalu geser setiap kolom sampai batang tertingginya jatuh di A.'],
   jebakan: ['Pesan Pendek', 'Pada pesan pendek, huruf yang paling sering muncul belum tentu A, karena hurufnya terlalu sedikit untuk mengikuti pola bahasa. Coba beberapa geseran untuk setiap kolom dan periksa apakah pesannya masuk akal.'],
-  boss: ['Sandi Dua Lapis', 'Pesan disandikan dua kali: dengan kunci REGU (4 huruf), lalu dengan kunci PELUIT (6 huruf). Hasilnya sama dengan memakai satu kunci gabungan. Cari setelah berapa huruf pola kedua kunci berulang bersama, yaitu panjang kunci gabungannya.'],
+  boss: ['Sandi Dua Lapis', 'Pesan disandikan dua kali, yaitu dengan kunci REGU (4 huruf), lalu dengan kunci PELUIT (6 huruf). Hasilnya sama dengan memakai satu kunci gabungan. Cari setelah berapa huruf pola kedua kunci berulang bersama, yaitu panjang kunci gabungannya.'],
 };
 
 export default {
   id: 'sma-21-sandi-berkunci',
   title: 'Sandi Berkunci',
-  topic: 'Kriptografi: sandi Vigenère, analisis frekuensi, kunci sekali pakai, dan kata sandi yang kuat',
+  topic: 'Kriptografi dengan sandi Vigenère, analisis frekuensi, kunci sekali pakai, dan kata sandi yang kuat',
   jenjang: 'sma',
   age: '16–18 th',
   icon: '🗝️',
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid menyandikan dan membaca pesan dengan sandi Vigenère, memecahkan sandi tanpa kunci dengan mencari deret berulang dan menghitung huruf per kolom, menjelaskan mengapa kunci sekali pakai tidak bisa dipecahkan, dan menghubungkan kelemahan sandi dengan kebiasaan kata sandi.',
+  goal: 'Murid menyandikan dan membaca pesan dengan sandi Vigenère, serta memecahkan sandi tanpa kunci dengan mencari deret berulang dan menghitung huruf di setiap kolom. Murid juga menjelaskan mengapa kunci sekali pakai tidak bisa dipecahkan dan menghubungkan kelemahan sandi dengan kebiasaan kata sandi.',
   extraModes: [
     { id: 'tabel', icon: '🔠', label: 'Tabel Vigenère', desc: 'Ketuk huruf kunci dan huruf pesan untuk melihat persilangannya. Ketik pesan dan kunci untuk menyandikan atau membaca.', create: createTable },
     { id: 'pecah', icon: '📊', label: 'Penghitung per Kolom', desc: 'Pilih panjang kunci, lalu geser diagram setiap kolom sampai cocok dengan frekuensi huruf Bahasa Indonesia.', create: createCracker },
     { id: 'sekali', icon: '🔥', label: 'Kunci Sekali Pakai', desc: 'Ketik kata lima huruf dan lihat kunci yang membuat sandi KQJDF terbaca sebagai kata itu.', create: createPad },
-    { id: 'giliran', icon: '🔁', label: 'Kirim dan Pecahkan', desc: 'Satu tim memilih pesan dan kunci, tim lain memecahkannya dengan penghitung per kolom. Makin cepat makin besar poinnya.', create: createTeams },
+    { id: 'giliran', icon: '🔁', label: 'Kirim dan Pecahkan', desc: 'Satu tim memilih pesan dan kunci, lalu tim lain memecahkannya dengan penghitung di setiap kolom. Makin cepat dipecahkan, makin besar poinnya.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act sandi-berkunci jm21-main' });
@@ -465,7 +465,7 @@ export default {
       else if (r === 3) {
         go('kolom', 3);
         const g = crackGame(area, ctx, { text: CIPHER3, plain: only(PLAIN3), len: 4, hint: 'Panjang kunci 4, jadi huruf sandi dibagi ke empat kolom. Ketuk batang tertinggi di setiap kolom untuk menggesernya ke bawah A, lalu lihat pesannya.', done: () => {
-          say(g.msg, '', 'Huruf tersering kolom 1–4: R (10), E (11), G (11), U (9). Karena A digeser menjadi huruf kunci itu sendiri, kata kuncinya REGU.'); next(6000);
+          say(g.msg, '', 'Huruf tersering di kolom 1–4 adalah R (10), E (11), G (11), dan U (9). Karena A digeser menjadi huruf kunci itu sendiri, kata kuncinya REGU.'); next(6000);
         } });
       } else if (r === 4) { go('peta', 3); mapRound(area, ctx, { done: () => next(6500) }); }
       else if (r === 5) { go('sekali', 4); padRound(area, ctx, { done: () => next(7000) }); }
@@ -474,13 +474,13 @@ export default {
         go('regu', 6);
         const L = duel.key.length;
         const rep = repeats(duel.text).filter((o) => (o.b - o.a) % L === 0).slice(0, 2);
-        const hint = rep.length ? `Jejak dari Misi 2: ${rep.map((o) => `${o.s} di huruf ${o.a} dan ${o.b} (jarak ${o.b - o.a})`).join('; ')}. Pilih panjang kunci, lalu ketuk batang tertinggi tiap kolom.` : 'Kuncinya 2 sampai 4 huruf. Pilih panjang kunci, lalu ketuk batang tertinggi tiap kolom.';
+        const hint = rep.length ? `Jejak dari Misi 2 adalah ${rep.map((o) => `${o.s} di huruf ${o.a} dan ${o.b} (jarak ${o.b - o.a})`).join('; ')}. Pilih panjang kunci, lalu ketuk batang tertinggi di setiap kolom.` : 'Panjang kuncinya 2 sampai 4 huruf. Pilih panjang kunci, lalu ketuk batang tertinggi di setiap kolom.';
         const g = crackGame(area, ctx, { text: duel.text, plain: duel.plain, lens: [2, 3, 4, 5], hint, done: (k) => { say(g.msg, '', `Kunci ${k}: ${duel.orig.split('. ')[0]}.`); next(6000); } });
       } else if (r === 8) {
         go('jebakan', 6);
-        const g = crackGame(area, ctx, { text: trap.text, plain: trap.plain, len: 3, hint: `Pesan pendek ${trap.plain.length} huruf, kunci 3 huruf. Ketuk batang tertinggi, lalu baca hasilnya: bila setiap huruf ketiga masih kacau, kolom itu salah. Geser dengan ◀ ▶.`, done: () => {
+        const g = crackGame(area, ctx, { text: trap.text, plain: trap.plain, len: 3, hint: `Pesan ini pendek, hanya ${trap.plain.length} huruf, dan kuncinya 3 huruf. Ketuk batang tertinggi, lalu baca hasilnya. Jika setiap huruf ketiga masih kacau, kolom itu salah. Geser dengan ◀ ▶.`, done: () => {
           const a = [...trap.plain].filter((c) => c === 'A').length;
-          say(g.msg, '', `Terbaca: ${trap.plain}. Hanya ${a} huruf A dari ${trap.plain.length}, jadi di kolom pendek huruf tersering belum tentu A. Penghitung kolom butuh pesan yang panjang.`); next(7000);
+          say(g.msg, '', `Pesannya terbaca ${trap.plain}. Huruf A hanya ada ${a} dari ${trap.plain.length} huruf, jadi di kolom yang pendek huruf tersering belum tentu A. Penghitung kolom membutuhkan pesan yang panjang.`); next(7000);
         } });
       } else { go('boss', 'Bos'); gearRound(area, ctx, { done: () => next(7500) }); }
     }
@@ -501,9 +501,9 @@ function createTable(root, ctx) {
   const drawTable = () => {
     table.replaceChildren(el('div', { class: 'sv-tb kepala' }, el('span', null, ''), ...[...ABC].map((c, i) => onTap(el('button', { class: `sv-tc ${i === col ? 'on' : ''}`, type: 'button' }, c), () => { col = i; drawTable(); }))),
       ...[...ABC].map((k, r) => el('div', { class: 'sv-tb' }, onTap(el('button', { class: `sv-tc kunci ${r === row ? 'on' : ''}`, type: 'button' }, k), () => { row = r; drawTable(); }), ...[...ABC].map((_, i) => el('span', { class: `${r === row && i === col ? 'x' : r === row || i === col ? 'garis' : ''}` }, ch(r + i))))));
-    say(info, 'info', `Kunci ${ABC[row]} (geser ${row}) + huruf asli ${ABC[col]} = sandi ${ch(row + col)}. Untuk membaca: cari ${ch(row + col)} di baris ${ABC[row]}, lalu lihat huruf di atas kolomnya.`);
+    say(info, 'info', `Kunci ${ABC[row]} (geser ${row}) + huruf asli ${ABC[col]} = sandi ${ch(row + col)}. Untuk membacanya, cari ${ch(row + col)} di baris ${ABC[row]}, lalu lihat huruf di atas kolomnya.`);
   };
-  const calc = () => { const k = only(kunci.value); res.textContent = k ? group(vig(pesan.value, k, dir)) : 'Isi kuncinya dulu.'; };
+  const calc = () => { const k = only(kunci.value); res.textContent = k ? group(vig(pesan.value, k, dir)) : 'Isi kuncinya terlebih dahulu.'; };
   pesan.addEventListener('input', calc); kunci.addEventListener('input', calc);
   const seg = el('div', { class: 'seg' });
   const drawSeg = () => seg.replaceChildren(...[[1, 'Menyandikan'], [-1, 'Membaca']].map(([v, l]) => onTap(el('button', { class: `seg-btn ${dir === v ? 'on' : ''}`, type: 'button' }, l), () => { dir = v; drawSeg(); calc(); })));
@@ -527,7 +527,7 @@ function cracker(host, ctx, { text, len: len0 = 4, maxLen = 8, onKey = null }) {
     const key = shifts.map((s) => ABC[s]).join('');
     prev.textContent = `Kunci ${key}: ${group(vig(text, key, -1)).slice(0, 120)}…`;
   };
-  host.append(...[top_, el('p', { class: 'sv-catat' }, 'Batang biru: hitungan huruf di kolom setelah dibaca dengan huruf kunci itu. Garis jingga: perkiraan frekuensi huruf Bahasa Indonesia (A paling tinggi).'), cols, prev,
+  host.append(...[top_, el('p', { class: 'sv-catat' }, 'Batang biru menunjukkan jumlah huruf di kolom setelah dibaca dengan huruf kunci itu. Garis jingga menunjukkan perkiraan frekuensi huruf Bahasa Indonesia (A paling tinggi).'), cols, prev,
     onKey ? el('div', { class: 'kode-baris' }, button('Ini kuncinya!', () => onKey(shifts.map((s) => ABC[s]).join('')), 'primary')) : null].filter(Boolean));
   draw();
 }
@@ -552,7 +552,7 @@ function createPad(root, ctx) {
   const calc = () => {
     const w = only(word.value).slice(0, 5);
     out.replaceChildren(...(w.length === 5 ? [el('div', { class: 'sv-pad-baris' }, el('b', null, 'Sandi'), ...[...'KQJDF'].map((c) => el('span', null, c))), el('div', { class: 'sv-pad-baris' }, el('b', null, 'Kunci'), ...[...vig('KQJDF', w, -1)].map((c) => el('span', { class: 'kunci' }, c))), el('div', { class: 'sv-pad-baris' }, el('b', null, 'Pesan'), ...[...w].map((c) => el('span', null, c))),
-      el('p', { class: 'sv-catat' }, `Kunci ${vig('KQJDF', w, -1)} membuat KQJDF terbaca ${w}. Setiap kata lima huruf punya kuncinya sendiri, jadi penyadap tidak bisa tahu pesan yang benar.`)] : [el('p', { class: 'sv-catat' }, 'Ketik kata lima huruf.')]));
+      el('p', { class: 'sv-catat' }, `Kunci ${vig('KQJDF', w, -1)} membuat KQJDF terbaca ${w}. Setiap kata lima huruf memiliki kuncinya sendiri, jadi penyadap tidak bisa tahu pesan yang benar.`)] : [el('p', { class: 'sv-catat' }, 'Ketik kata lima huruf.')]));
   };
   word.addEventListener('input', calc);
   wrap.append(el('p', { class: 'prompt' }, 'Kunci sekali pakai: sandi KQJDF'), el('label', { class: 'sv-label' }, 'Kata lima huruf', word),
@@ -579,11 +579,11 @@ function createTeams(root, ctx) {
       const t0 = performance.now(); let wrong = 0;
       const host = el('div', { class: 'sv-pecah' });
       const msg = el('p', { class: 'reveal hint' }, `Panjang kuncinya ${key.length} huruf. Cari kuncinya secepat mungkin.`);
-      wrap.replaceChildren(scoreBar(pts, b), el('p', { class: 'prompt' }, `Tim ${b + 1}: pecahkan pesan ini`), el('code', { class: 'sv-kode kecil' }, group(text)), host, msg);
+      wrap.replaceChildren(scoreBar(pts, b), el('p', { class: 'prompt' }, `Tim ${b + 1}, pecahkan pesan ini`), el('code', { class: 'sv-kode kecil' }, group(text)), host, msg);
       cracker(host, ctx, { text, len: key.length, maxLen: 3, onKey: (g) => {
         if (g !== key) { wrong++; ctx.mistake(); say(msg, 'bad', `Kunci ${g} belum tepat. Periksa lagi kolom yang huruf A-nya belum tertinggi.`); return; }
         const sec = Math.round((performance.now() - t0) / 1000); const p = Math.max(1, 5 - Math.floor(sec / 45) - wrong);
-        pts[b] += p; ctx.sound.good(); say(msg, '', `Benar! Kunci ${key} dalam ${sec} detik: +${p}. ${MESSAGES[MESSAGES.findIndex((x) => vig(x, key) === text)]}`);
+        pts[b] += p; ctx.sound.good(); say(msg, '', `Benar! Kuncinya ${key}, ditemukan dalam ${sec} detik. Timmu mendapat ${p} poin. ${MESSAGES[MESSAGES.findIndex((x) => vig(x, key) === text)]}`);
         k++; setTimeout(setup, 4000);
       } });
     }

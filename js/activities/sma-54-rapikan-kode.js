@@ -47,10 +47,10 @@ const FIXED = ['ATURAN = {1: (10, 0, 0), 2: (20, -5, 0), 3: (30, -10, 0)}', '# b
 const edit = (fn) => { const L = [...BAYU]; fn(L); return L; };
 export const KARTU = {
   K1: { t: 'Ganti semua t dengan skor.', code: BAYU.map((s) => s.replace(/\bt\b/g, 'skor')), beda: false, why: 'Mengganti nama variabel di semua tempat tidak mengubah perhitungan.' },
-  K2: { t: 'Ganti if di baris 10 dan 15 dengan elif.', code: edit((L) => { L[9] = '        elif r[1] == 2:'; L[14] = '        elif r[1] == 3:'; }), beda: false, why: 'Satu catatan hanya punya satu nomor babak, jadi paling banyak satu blok yang dijalankan.' },
-  K3: { t: 'Ganti baris 22 dengan h = sorted(t.items(), key=lambda x: -x[1]).', code: edit((L) => { L[21] = '    h = sorted(t.items(), key=lambda x: -x[1])'; }), beda: false, why: 'sorted di Python stabil: regu yang skornya sama tetap berurutan seperti di catatan.' },
-  K4: { t: 'Pindahkan baris 20–21 keluar dari blok babak 3, sehingga dijalankan setelah setiap catatan.', code: edit((L) => { L.splice(19, 2); L.splice(19, 0, '        if t[n] < 0:', '            t[n] = 0'); }), beda: true, why: 'T3: kode Kak Bayu memberi [(\'Mawar\', -5)], versi kartu [(\'Mawar\', 0)]. T5 juga berbeda.' },
-  K5: { t: 'Hapus baris 5–6. Di baris 9, 12, 14, 17, dan 19, ganti t[n] di sebelah kanan = dengan t.get(n, 0).', code: edit((L) => { [8, 11, 13, 16, 18].forEach((i) => { L[i] = L[i].replace('= t[n]', '= t.get(n, 0)'); }); L.splice(4, 2); }), beda: true, why: 'T2: kode Kak Bayu memberi [(\'Melati\', 0)], versi kartu memberi [], karena regu yang hanya salah di babak 1 tidak pernah masuk ke kamus.' },
+  K2: { t: 'Ganti if di baris 10 dan 15 dengan elif.', code: edit((L) => { L[9] = '        elif r[1] == 2:'; L[14] = '        elif r[1] == 3:'; }), beda: false, why: 'Satu catatan hanya memiliki satu nomor babak, jadi paling banyak satu blok yang dijalankan.' },
+  K3: { t: 'Ganti baris 22 dengan h = sorted(t.items(), key=lambda x: -x[1]).', code: edit((L) => { L[21] = '    h = sorted(t.items(), key=lambda x: -x[1])'; }), beda: false, why: 'sorted di Python stabil, jadi regu yang skornya sama tetap berurutan seperti di catatan.' },
+  K4: { t: 'Pindahkan baris 20–21 keluar dari blok babak 3, sehingga dijalankan setelah setiap catatan.', code: edit((L) => { L.splice(19, 2); L.splice(19, 0, '        if t[n] < 0:', '            t[n] = 0'); }), beda: true, why: 'Di T3, kode Kak Bayu memberi [(\'Mawar\', -5)], sedangkan versi kartu memberi [(\'Mawar\', 0)]. T5 juga berbeda.' },
+  K5: { t: 'Hapus baris 5–6. Di baris 9, 12, 14, 17, dan 19, ganti t[n] di sebelah kanan = dengan t.get(n, 0).', code: edit((L) => { [8, 11, 13, 16, 18].forEach((i) => { L[i] = L[i].replace('= t[n]', '= t.get(n, 0)'); }); L.splice(4, 2); }), beda: true, why: 'Di T2, kode Kak Bayu memberi [(\'Melati\', 0)], sedangkan versi kartu memberi [], karena regu yang hanya salah di babak 1 tidak pernah masuk ke dictionary.' },
   K6: { t: 'Ganti angka 10, 20, dan 30 di baris 9, 12, dan 17 dengan 10 * r[1].', code: edit((L) => { [8, 11, 16].forEach((i) => { L[i] = L[i].replace(/\+ \d0$/, '+ 10 * r[1]'); }); }), beda: false, why: 'Di setiap blok r[1] bernilai 1, 2, atau 3, jadi 10 * r[1] sama dengan 10, 20, atau 30. Kodenya justru lebih sulit dibaca.' },
 };
 
@@ -208,16 +208,16 @@ const BARIS54 = BAYU.flatMap((s, i) => {
   return i === 21 ? [{ no: 22, t: '  h = sorted(t.items(),' }, { no: 22, t: '    key=lambda x: x[1], reverse=True)', lanjut: true }] : [{ no: i + 1, t }];
 });
 const HEAD54 = {
-  telusur: ['Telusuri Papan Skor Lama', 'Program skor cerdas cermat buatan Kak Bayu menerima catatan (regu, babak, jawaban), dengan B benar, S salah, L lewat. Sebelum merapikan kode, pahami dulu perilakunya. Geser token regu ke skor barunya, catatan demi catatan.', 'Kodenya jalan, kan? Buat apa dipahami?'],
-  ciri: ['Ciri Kode Warisan', 'Kode warisan adalah kode lama yang masih dipakai tetapi sulit diubah. Salah satu cirinya angka ajaib: angka poin tersebar di banyak baris tanpa nama. Tempel stiker 🔢 di setiap baris angka poin, lalu namai cirinya.', 'Angka poinku tersebar. Temukan semuanya!'],
-  foto: ['Abadikan Perilaku Lama', 'Sebelum refaktor, potret dulu keluaran program apa adanya sebagai uji T1–T7. Uji ini menjaga agar perilaku lama tidak berubah tanpa sengaja. Catat keluaran setiap uji, lalu tandai yang melanggar aturan lomba.', 'Langsung perbaiki saja, tak perlu foto!'],
-  pugar: ['Pugar Langkah demi Langkah', 'Refaktor dilakukan selangkah demi selangkah: ganti nama yang samar dengan nama jelas, lalu kumpulkan angka poin di tabel ATURAN. Setelah setiap langkah, uji T1–T7 harus tetap hijau.', 'Satu langkah besar saja, lebih cepat!'],
+  telusur: ['Telusuri Papan Skor Lama', 'Program skor cerdas cermat buatan Kak Bayu menerima catatan (regu, babak, jawaban). B berarti benar, S berarti salah, dan L berarti lewat. Sebelum merapikan kode, pahami dulu perilakunya. Geser token regu ke skor barunya, catatan demi catatan.', 'Kodenya jalan, kan? Buat apa dipahami?'],
+  ciri: ['Ciri Kode Warisan', 'Kode warisan adalah kode lama yang masih dipakai tetapi sulit diubah. Salah satu cirinya adalah angka ajaib, yaitu angka poin tersebar di banyak baris tanpa nama. Tempel stiker 🔢 di setiap baris angka poin, lalu namai cirinya.', 'Angka poinku tersebar. Temukan semuanya!'],
+  foto: ['Abadikan Perilaku Lama', 'Sebelum refaktor, potret dulu keluaran program apa adanya sebagai uji T1–T7. Uji ini menjaga supaya perilaku lama tidak berubah tanpa sengaja. Catat keluaran setiap uji, lalu tandai yang melanggar aturan lomba.', 'Langsung perbaiki saja, tidak perlu foto!'],
+  pugar: ['Pugar Langkah demi Langkah', 'Refaktor dilakukan selangkah demi selangkah. Ganti nama yang samar dengan nama yang jelas, lalu kumpulkan angka poin di tabel ATURAN. Setelah setiap langkah, uji T1–T7 harus tetap hijau.', 'Satu langkah besar saja, lebih cepat!'],
   rudi: ['Kembar Palsu Rudi', 'Versi Rudi lulus T1–T7, tetapi belum tentu sama dengan kode Kak Bayu untuk semua catatan. Susun deretan catatan yang membuat keluaran kode Kak Bayu dan versi Rudi berbeda. Itulah kembar palsu.', 'Aku lulus T1–T7. Kita kembar, kan?'],
   bongkar: ['Bongkar Si Kembar Palsu', 'Rina dan Dodi juga merapikan kode dengan caranya sendiri. Ramalkan uji mana yang akan gagal pada versi mereka, lalu jalankan T1–T7 untuk membuktikannya.', 'Versi Rina dan Dodi lebih baik, kok.'],
-  babak4: ['Babak 4 Salah Ketik', 'Kode lama tidak punya aturan babak 4. Bila ada catatan babak 4 karena salah ketik, kode Kak Bayu dan versi rapi bisa bereaksi berbeda. Ramalkan keluaran kedua versi untuk ("Melati", 4, "B").', 'Diam-diam saja, tak ada yang tahu.'],
+  babak4: ['Babak 4 Salah Ketik', 'Kode lama tidak memiliki aturan babak 4. Jika ada catatan babak 4 karena salah ketik, kode Kak Bayu dan versi rapi bisa bereaksi berbeda. Ramalkan keluaran kedua versi untuk ("Melati", 4, "B").', 'Diam-diam saja, tidak ada yang tahu.'],
   perbaiki: ['Perbaiki Bug dengan Sengaja', 'Refaktor tidak mengubah perilaku, sedangkan memperbaiki bug sengaja mengubahnya. Kode lama mengurangi skor regu yang lewat, padahal lewat seharusnya 0 poin. Perbaiki tabel ATURAN, perbarui harapan uji, lalu siapkan babak 4.', 'Bug lewat itu sudah tradisi!'],
-  kartu: ['Sama atau Beda?', 'Setiap kartu menawarkan satu perubahan kode. Cap Sama bila perilakunya tidak berubah untuk catatan apa pun, dan cap Beda bila ada catatan yang hasilnya berubah. Cap Beda harus disertai catatan pembeda sebagai buktinya.', 'Semua kartu ini kelihatan sama.'],
-  bos: ['Pengacak yang Rabun', 'Pengacak membuat banyak catatan acak dan membandingkan dua versi kode. Kasus langka bisa lolos dari pengacak. Ramalkan versi mana yang lolos, lalu jadikan kasus langkanya uji T8 supaya selalu diperiksa.', 'Pengacakmu tak akan menemukanku!'],
+  kartu: ['Sama atau Beda?', 'Setiap kartu menawarkan satu perubahan kode. Cap Sama jika perilakunya tidak berubah untuk catatan apa pun, dan cap Beda jika ada catatan yang hasilnya berubah. Cap Beda harus disertai catatan pembeda sebagai buktinya.', 'Semua kartu ini kelihatan sama.'],
+  bos: ['Pengacak yang Rabun', 'Pengacak membuat banyak catatan acak dan membandingkan dua versi kode. Kasus langka bisa lolos dari pengacak. Ramalkan versi mana yang lolos, lalu jadikan kasus langkanya uji T8 supaya selalu diperiksa.', 'Pengacakmu tidak akan menemukanku!'],
 };
 const msg54 = (t) => el('p', { class: 'reveal info' }, t);
 const dua54 = (...k) => el('div', { class: 'pk54-dua' }, ...k);
@@ -305,7 +305,7 @@ function telusurRound(area, ctx, { oops, done }) {
   const L = langkahBayu(CONTOH); const VALS = [-15, -10, -5, 0, 5, 10, 15, 20, 25, 30, 35]; const skor = {}; let i = 0;
   const msg = msg54('Catatan 1: ("Melati", 1, "B"). Ketuk skor baru Melati.');
   const pita = pita54(); const strip = el('div', { class: 'pk54-strip' }); const papan = el('div', { class: 'pk54-papan' }); const kanan = kol54(pita);
-  const HINT = { 1: 'Babak 1: baris 8–9 hanya menambah 10 bila jawabannya "B".', 2: 'Babak 2: bila bukan "B", baris 13–14 mengurangi 5, juga untuk lewat.', 3: 'Babak 3: baris 19 mengurangi 10, lalu baris 20–21 memeriksa apakah skornya di bawah 0.' };
+  const HINT = { 1: 'Babak 1: baris 8–9 hanya menambah 10 jika jawabannya "B".', 2: 'Di babak 2, jika bukan "B", baris 13–14 mengurangi 5, juga untuk lewat.', 3: 'Di babak 3, baris 19 mengurangi 10, lalu baris 20–21 memeriksa apakah skornya di bawah 0.' };
   const draw = () => {
     const cur = CONTOH[i];
     fill(strip, CONTOH.map((rec, k) => el('span', { class: `pk54-cat ${k < i ? 'sudah' : k === i ? 'aktif' : ''}` }, rec54(rec))));
@@ -321,10 +321,10 @@ function telusurRound(area, ctx, { oops, done }) {
     if (v !== want) { oops(); say(msg, 'bad', `${L[i].fresh ? 'Regu baru mulai dari 0 (baris 5–6). ' : ''}${HINT[cur[1]]}`); return; }
     skor[cur[0]] = v; ctx.sound.tap(); pita.set({ hl: L[i].lines.filter((n) => n >= 3) }).ke(awalBlok(cur[1]));
     say(msg, 'info', `${cur[0]} ${L[i].note}.`); i++; draw();
-    if (i < CONTOH.length) { const nx = CONTOH[i]; msg.textContent += ` Berikutnya ${rec54(nx)}: ketuk skor ${nx[0]}.`; return; }
-    say(msg, 'info', 'Semua catatan sudah. Baris 22 mengurutkan skor dari besar ke kecil. Susun keluarannya.');
+    if (i < CONTOH.length) { const nx = CONTOH[i]; msg.textContent += ` Berikutnya ${rec54(nx)}. Ketuk skor ${nx[0]}.`; return; }
+    say(msg, 'info', 'Semua catatan sudah dijalankan. Baris 22 mengurutkan skor dari besar ke kecil. Susun keluarannya.');
     fill(kanan, codeView(BARIS54.slice(-3).map((r) => r.t), { labels: ['22', '', '23'], hl: [0, 1] }), fillBoard(ctx, { oops, msg, view: rowsView([['hitung(contoh) →'], ['[', '_', ', ', '_', ', ', '_', ']']]), chips: ["('Melati', 35)", "('Kenanga', 30)", "('Mawar', 0)", "('Mawar', -15)", "('Melati', 40)"], want: ["('Melati', 35)", "('Kenanga', 30)", "('Mawar', 0)"],
-      hints: ['reverse=True: skor terbesar di depan. Lihat token di papan.', 'Skor terbesar kedua.', 'Mawar −15 sudah dikembalikan ke 0 oleh baris 20–21.'], done: () => { say(msg, '', `Keluaran: ${OUT_T7}. Perhatikan: Melati yang lewat di babak 2 malah kehilangan 5 poin.`); done(); } }));
+      hints: ['reverse=True menaruh skor terbesar di depan. Lihat token di papan.', 'Skor terbesar kedua.', 'Mawar −15 sudah dikembalikan ke 0 oleh baris 20–21.'], done: () => { say(msg, '', `Keluarannya ${OUT_T7}. Perhatikan, Melati yang lewat di babak 2 malah kehilangan 5 poin.`); done(); } }));
   }
   draw(); pita.ke(awalBlok(1));
   area.append(strip, dua54(kol54(papan), kanan), msg);
@@ -335,18 +335,18 @@ function ciriRound(area, ctx, { oops, done }) {
   const ANGKA = [9, 12, 14, 17, 19]; const dapat = new Set();
   const msg = msg54('Gulir dengan ▲ ▼ dan ketuk setiap baris yang menyimpan angka poin.');
   const hitung = el('p', { class: 'pk54-tally' }); const kanan = kol54(hitung);
-  const tally = () => { hitung.textContent = `🔢 angka poin: ${dapat.size} dari 5 baris`; };
+  const tally = () => { hitung.textContent = `🔢 ${dapat.size} dari 5 baris angka poin`; };
   const pita = pita54({ onLine: (no) => {
     if (dapat.size === ANGKA.length) return;
     if (dapat.has(no)) return;
-    if (!ANGKA.includes(no)) { if (no === 20 || no === 21) { say(msg, 'info', 'Angka 0 di sini batas skor, bukan poin jawaban.'); return; } oops(); say(msg, 'bad', 'Baris ini tidak memuat angka poin. Cari +10, +20, −5, dan seterusnya.'); return; }
+    if (!ANGKA.includes(no)) { if (no === 20 || no === 21) { say(msg, 'info', 'Angka 0 di sini adalah batas skor, bukan poin jawaban.'); return; } oops(); say(msg, 'bad', 'Baris ini tidak memuat angka poin. Cari +10, +20, −5, dan seterusnya.'); return; }
     dapat.add(no); ctx.sound.tap(); pita.P.stiker.set(no, '🔢'); pita.set({ warn: [...dapat] }); tally();
-    if (dapat.size < ANGKA.length) { say(msg, 'info', `Baris ${no}. Masih ada ${ANGKA.length - dapat.size} lagi.`); return; }
-    say(msg, 'info', 'Lima baris, tersebar dari 9 sampai 19. Untuk babak baru, semuanya harus dicari lagi. Sekarang namai ciri yang lain.');
+    if (dapat.size < ANGKA.length) { say(msg, 'info', `Tepat, baris ${no}. Masih ada ${ANGKA.length - dapat.size} lagi.`); return; }
+    say(msg, 'info', 'Ada lima baris yang tersebar dari 9 sampai 19. Untuk babak baru, semuanya harus dicari lagi. Sekarang namai ciri yang lain.');
     kanan.append(fillBoard(ctx, { oops, msg, view: rowsView([['nama d, t, r, n, h → ', '_'], ['blok babak 1, 2, 3 → ', '_'], ['hitung, batasi, urutkan dalam satu def → ', '_']]),
       chips: ['nama satu huruf', 'blok berulang', 'satu fungsi untuk semua', 'ditulis dengan Python', 'kodenya terlalu pendek'], want: ['nama satu huruf', 'blok berulang', 'satu fungsi untuk semua'],
       hints: ['Apa isi d atau t? Namanya tidak memberi tahu.', 'Baris 7–21 berisi tiga blok yang hampir sama.', 'Satu fungsi mengerjakan tiga tugas sekaligus.'],
-      done: () => { say(msg, '', 'Itulah ciri kode warisan: nama satu huruf, angka tersebar, blok berulang, dan satu fungsi untuk semuanya. Bahasanya dan panjangnya bukan masalah.'); done(); } }));
+      done: () => { say(msg, '', 'Itulah ciri kode warisan, yaitu nama satu huruf, angka tersebar, blok berulang, dan satu fungsi untuk semuanya. Bahasanya dan panjangnya bukan masalah.'); done(); } }));
   } });
   tally(); pita.ke(1);
   area.append(dua54(kol54(pita), kanan), msg);
@@ -358,7 +358,7 @@ const FOTO54 = {
   T6: ["[('Kenanga', 10), ('Melati', 10)]", "[('Melati', 20)]"], T7: ["[('Melati', 40), ('Kenanga', 30), ('Mawar', 0)]", "[('Melati', 35), ('Kenanga', 30), ('Mawar', -15)]"],
 };
 const PETUNJUK54 = {
-  T1: 'Tanpa catatan, kamus t tetap kosong, jadi daftar yang diurutkan juga kosong.', T2: 'Baris 5–6 memasukkan Melati dengan 0. Babak 1 tidak punya baris untuk jawaban salah.',
+  T1: 'Tanpa catatan, dictionary t tetap kosong, jadi daftar yang diurutkan juga kosong.', T2: 'Baris 5–6 memasukkan Melati dengan 0. Babak 1 tidak memiliki baris untuk jawaban salah.',
   T3: 'Baris 14 mengurangi 5. Di babak 2 tidak ada pembatasan skor.', T4: 'Baris 19 membuat −10, lalu baris 20–21 mengembalikannya ke 0.', T5: 'Lewat di babak 2 masuk ke else di baris 13, jadi −5.',
   T6: 'Skornya sama. sorted stabil, jadi urutan munculnya dipertahankan.', T7: 'Ini keluaran Misi 1.',
 };
@@ -374,14 +374,14 @@ function fotoRound(area, ctx, { oops, done }) {
   }
   function cap() {
     fill(kiri, aturanTabel()); fill(kamera);
-    say(msg, 'info', 'Tujuh foto lengkap. Bandingkan dengan aturan lomba, lalu ketuk foto yang keluarannya melanggar aturan.');
+    say(msg, 'info', 'Tujuh fotonya sudah lengkap. Bandingkan dengan aturan lomba, lalu ketuk foto yang keluarannya melanggar aturan.');
     const want = ['T3', 'T5', 'T7'];
     const tekan = (k) => {
       if (langgar.has(k)) return;
       if (!want.includes(k)) { oops(); say(msg, 'bad', `${k} sesuai aturan lomba. Cari skor negatif, lewat yang dikurangi, atau total yang keliru.`); return; }
       langgar.add(k); ctx.sound.tap();
       if (langgar.size < want.length) { drawRak(tekan); say(msg, 'info', `${k} melanggar aturan. Masih ada ${want.length - langgar.size} lagi.`); return; }
-      drawRak(); say(msg, '', 'T3 negatif, T5 mengurangi regu yang lewat, T7 memberi Melati 35 (seharusnya 40). Foto tetap disimpan apa adanya: tugasnya mencatat perilaku lama.'); done();
+      drawRak(); say(msg, '', 'T3 negatif, T5 mengurangi regu yang lewat, T7 memberi Melati 35 (seharusnya 40). Foto tetap disimpan apa adanya, karena tugasnya mencatat perilaku lama.'); done();
     };
     drawRak(tekan);
   }
@@ -391,21 +391,21 @@ function fotoRound(area, ctx, { oops, done }) {
 
 // Misi 3: new names and the ATURAN table, each step checked by T1–T7.
 function pugarRound(area, ctx, { oops, done }) {
-  const msg = msg54('Langkah 1: seret kartu nama baru ke nama lama. Isi dari atas.');
+  const msg = msg54('Langkah 1, seret kartu nama baru ke nama lama. Isilah dari atas.');
   const pita = pita54(); const lampu = lampu54(ctx); const kerja = el('div', { class: 'pk54-kerja' }); const kanan = kol54(lampu, kerja);
   fill(kerja, fillBoard(ctx, { oops, msg, view: rowsView([['hitung → ', '_'], ['d → ', '_'], ['t → ', '_'], ['n, r[1], r[2] → ', '_'], ['h → ', '_']]),
     chips: ['hitung_skor', 'catatan', 'skor', 'regu, babak, jawaban', 'peringkat', 'data_lomba_final'], want: ['hitung_skor', 'catatan', 'skor', 'regu, babak, jawaban', 'peringkat'],
     hints: ['Fungsi ini menghitung skor.', 'd berisi daftar catatan jawaban.', 't menyimpan skor setiap regu.', 'r[0], r[1], r[2] adalah regu, babak, dan jawaban.', 'h adalah hasil yang sudah diurutkan.'],
     done: () => { say(msg, 'info', 'Penjaga Uji menjalankan T1–T7…'); lampu.run(hasilUji('rapi'), langkah2); } }));
   function langkah2() {
-    say(msg, 'info', 'Semua hijau. Langkah 2: kumpulkan angka poin di tabel ATURAN, persis seperti yang dilakukan kode lama.');
+    say(msg, 'info', 'Semuanya hijau. Langkah 2, kumpulkan angka poin di tabel ATURAN, persis seperti yang dilakukan kode lama.');
     pita.set({ warn: [9, 12, 14, 17, 19] }).ke(7);
     fill(kerja, fillBoard(ctx, { oops, msg, view: codeFill(['# babak: (benar, tidak benar)', 'ATURAN = {', ['  1: (', '_', ', ', '_', '),'], ['  2: (', '_', ', ', '_', '),'], ['  3: (', '_', ', ', '_', '),'], '}']),
       chips: ['10', '0', '20', '-5', '30', '-10', '5', '-15'], want: ['10', '0', '20', '-5', '30', '-10'],
-      hints: ['Baris 9: benar di babak 1.', 'Babak 1 tidak punya baris untuk jawaban tidak benar.', 'Baris 12.', 'Baris 14: semua yang bukan "B", termasuk lewat.', 'Baris 17.', 'Baris 19.'],
+      hints: ['Lihat baris 9, yaitu benar di babak 1.', 'Babak 1 tidak memiliki baris untuk jawaban tidak benar.', 'Baris 12.', 'Lihat baris 14, yaitu semua yang bukan "B", termasuk lewat.', 'Baris 17.', 'Baris 19.'],
       done: () => { say(msg, 'info', 'Penjaga Uji menjalankan T1–T7 pada versi rapi…'); lampu.run(hasilUji('rapi'), () => {
         fill(kerja, codeView(['def poin(babak, jawaban):', '  benar, lainnya = ATURAN[babak]', '  if jawaban == "B":', '    return benar', '  return lainnya'], { hl: [1] }));
-        say(msg, '', 'Versi rapi lulus T1–T7 di setiap langkah. Angka poin kini di satu tempat, dan poin() membacanya.'); done(); }); } }));
+        say(msg, '', 'Versi rapi lulus T1–T7 di setiap langkah. Angka poin sekarang ada di satu tempat, dan poin() membacanya.'); done(); }); } }));
   }
   pita.ke(1);
   area.append(dua54(kol54(pita), kanan), msg);
@@ -416,10 +416,10 @@ function rudiRound(area, ctx, { oops, done }) {
   const msg = msg54('Versi Rudi membuang syarat jawaban != "B". Susun catatan pembeda, lalu tekan Bandingkan.');
   const lampu = lampu54(ctx);
   const kiri = kol54(codeView(['# versi rapi', 'if (babak == 3 and jawaban != "B"', '    and skor[regu] < 0):', '  skor[regu] = 0', '# versi Rudi', 'if babak == 3 and skor[regu] < 0:', '  skor[regu] = 0'], { hl: [1], warn: [5] }), lampu);
-  const kanan = kol54(pembeda54(ctx, { oops, msg, a: 'bayu', b: 'rudi', hints: ['Masih sama. Bedanya hanya muncul bila jawabannya "B" di babak 3 dan skornya masih negatif.', 'Benar di babak 3 memberi +30. Skor sebelumnya harus di bawah −30.', 'Babak 2 salah: −5 setiap kali. Tujuh kali menjadi −35. "Salin terakhir" mempercepat.'],
-    onFound: (list) => { say(msg, '', `Catatan pembeda sah: ${list.length} catatan${list.length === 8 ? ', dan itu yang terpendek' : ''}. Kak Bayu memberi −5, Rudi memberi 0. Lulus semua uji belum berarti sama.`); done(); } }));
+  const kanan = kol54(pembeda54(ctx, { oops, msg, a: 'bayu', b: 'rudi', hints: ['Hasilnya masih sama. Bedanya hanya muncul jika jawabannya "B" di babak 3 dan skornya masih negatif.', 'Benar di babak 3 memberi +30. Skor sebelumnya harus di bawah −30.', 'Jawaban salah di babak 2 memberi −5 setiap kali. Tujuh kali menjadi −35. Tombol "Salin terakhir" membuatnya lebih cepat.'],
+    onFound: (list) => { say(msg, '', `Catatan pembedanya sah, yaitu ${list.length} catatan${list.length === 8 ? ', dan itu yang terpendek' : ''}. Kak Bayu memberi −5, sedangkan Rudi memberi 0. Lulus semua uji belum berarti sama.`); done(); } }));
   area.append(dua54(kiri, kanan), msg);
-  lampu.run(hasilUji('rudi'), () => say(msg, 'info', 'Rudi lulus T1–T7. Tetapi apakah pasti sama? Susun catatan pembeda, lalu tekan Bandingkan.'));
+  lampu.run(hasilUji('rudi'), () => say(msg, 'info', 'Rudi lulus T1–T7. Namun, apakah pasti sama? Susun catatan pembeda, lalu tekan Bandingkan.'));
 }
 
 // Misi 4: mark the tests that will fail on Rina's and Dodi's versions, then run them.
@@ -439,16 +439,16 @@ function bongkarRound(area, ctx, { oops, done }) {
       if (lampu.dataset.jalan) return;
       const cocok = gagal.length === tanda.size && gagal.every((k) => tanda.has(k));
       lampu.run(hasilUji(v), () => {
-        if (!cocok) { oops(); say(msg, 'bad', `Lampu merah: ${gagal.join(', ')}. Tandaimu belum cocok. Lihat lampunya, perbaiki tanda, lalu jalankan lagi.`); return; }
+        if (!cocok) { oops(); say(msg, 'bad', `Lampu yang merah adalah ${gagal.join(', ')}. Tandamu belum cocok. Lihat lampunya, perbaiki tanda, lalu jalankan lagi.`); return; }
         ctx.sound.good(); then();
       });
     }));
     draw();
   }
   tahap('rina', () => {
-    say(msg, 'info', 'T3 dan T5 gagal: Rina memberi 0, bukan −5. "Versiku malah lebih benar," kata Rina. Perubahannya termasuk apa?');
+    say(msg, 'info', 'T3 dan T5 gagal, karena Rina memberi 0, bukan −5. "Versiku malah lebih benar," kata Rina. Perubahannya termasuk apa?');
     fill(kanan, fillBoard(ctx, { oops, msg, view: rowsView([['Perubahan Rina adalah ', '_']]), chips: ['perbaikan bug', 'perapian kode'], want: ['perbaikan bug'], hints: ['Perapian tidak boleh mengubah perilaku, dan T3 serta T5 berubah.'],
-      done: () => { say(msg, 'info', 'Tepat. Rapikan dulu, simpan, lalu perbaiki bug sebagai langkah terpisah. Sekarang versi Dodi.'); setTimeout(() => tahap('dodi', () => { say(msg, '', "T6 gagal: Dodi memberi [('Kenanga', 10), ('Melati', 10)]. Regu dengan skor sama diurutkan menurut abjad. Si Kembar Palsu terbongkar."); done(); }), 1600); } }));
+      done: () => { say(msg, 'info', 'Tepat. Rapikan dulu, simpan, lalu perbaiki bug sebagai langkah terpisah. Sekarang versi Dodi.'); setTimeout(() => tahap('dodi', () => { say(msg, '', "T6 gagal, karena Dodi memberi [('Kenanga', 10), ('Melati', 10)]. Regu dengan skor yang sama diurutkan menurut abjad. Si Kembar Palsu sudah terbongkar."); done(); }), 1600); } }));
   });
   area.append(dua54(kiri, kanan), msg);
 }
@@ -460,32 +460,32 @@ function babak4Round(area, ctx, { oops, done }) {
   const pita = pita54().set({ hl: [7, 10, 15] }); const scr = layar();
   const kanan = kol54(el('div', { class: 'pk54-kartu-besar' }, el('b', null, '📝 catatan'), el('code', null, rec54(cat[0]))),
     fillBoard(ctx, { oops, msg, view: rowsView([['hitung → ', '_'], ['hitung_skor → ', '_']]), chips: [ob, or, "[('Melati', 50)]", '[]'], want: [ob, or],
-      hints: ['Baris 7, 10, dan 15 semuanya salah untuk babak 4, tetapi baris 5–6 sudah memasukkan Melati.', 'poin() membaca ATURAN[babak], dan ATURAN tidak punya kunci 4.'],
-      done: () => { kanan.append(scr); play(scr, [`>>> hitung(${pyList(cat)})`, ob, `>>> hitung_skor(${pyList(cat)})`], { err: or, end: () => { say(msg, '', 'Kode lama diam-diam memberi 0. Versi rapi berhenti dengan galat yang jelas. Perubahan perilaku seperti ini harus diputuskan dengan sengaja dan dicatat sebagai uji, bukan terjadi tanpa diketahui.'); done(); } }); } }));
+      hints: ['Baris 7, 10, dan 15 semuanya salah untuk babak 4, tetapi baris 5–6 sudah memasukkan Melati.', 'poin() membaca ATURAN[babak], dan ATURAN tidak memiliki kunci 4.'],
+      done: () => { kanan.append(scr); play(scr, [`>>> hitung(${pyList(cat)})`, ob, `>>> hitung_skor(${pyList(cat)})`], { err: or, end: () => { say(msg, '', 'Kode lama diam-diam memberi 0. Versi rapi berhenti dengan error yang jelas. Perubahan perilaku seperti ini harus diputuskan dengan sengaja dan dicatat sebagai uji, bukan terjadi tanpa diketahui.'); done(); } }); } }));
   pita.ke(3);
   area.append(dua54(kol54(pita), kanan), msg);
 }
 
 // Misi 5: the deliberate fix — a lewat column, new expectations for T3, T5 and T7, then babak 4.
 function perbaikiRound(area, ctx, { oops, done }) {
-  const msg = msg54('Langkah 1: lengkapi poin() supaya lewat memakai kolom baru di ATURAN.');
+  const msg = msg54('Langkah 1, lengkapi poin() supaya lewat memakai kolom baru di ATURAN.');
   const kiri = kol54(codeView(['ATURAN = {', '  1: (10, 0, 0),', '  2: (20, -5, 0),', '  3: (30, -10, 0),', '}', '# (benar, salah, lewat)', 'skor[regu] = max(0,', '  skor[regu] + poin(babak, jawaban))'], { hl: [1, 2, 3, 6] }));
   const lampu = lampu54(ctx); const kanan = kol54();
   fill(kanan, tileSlots(ctx, { oops, msg, build: ['def poin(babak, jawaban):', '  benar, salah, lewat =', '    ATURAN[babak]', '  if jawaban == "B":', '    return benar', ['L1', 1], ['L2', 2], '  return salah'],
     tiles: [['L1', 'if jawaban == "L":'], ['L2', 'return lewat'], ['x', 'return 0', 'Lewat harus bernilai sesuai tabel, jadi ambil dari ATURAN.'], ['y', 'if jawaban == "S":', 'Salah sudah ditangani baris terakhir. Yang belum ada adalah lewat.']],
-    order: 'Periksa dulu jawabannya, baru kembalikan nilainya.', onFull: harapan }));
+    order: 'Periksa dulu jawabannya, lalu kembalikan nilainya.', onFull: harapan }));
   function harapan() {
-    say(msg, 'info', 'Langkah 2: perilaku berubah dengan sengaja, jadi harapan uji yang melanggar aturan harus diganti. Seret harapan barunya.');
+    say(msg, 'info', 'Di langkah 2, perilaku berubah dengan sengaja, jadi harapan uji yang melanggar aturan harus diganti. Seret harapan barunya.');
     fill(kanan, lampu, fillBoard(ctx, { oops, msg, view: rowsView([['T3 → ', '_'], ['T5 → ', '_'], ['T7 → ', '_']]),
       chips: ["[('Mawar', 0)]", "[('Melati', 0)]", "[('Melati', 40), ('Kenanga', 30), ('Mawar', 0)]", "[('Mawar', -5)]", OUT_T7], want: ["[('Mawar', 0)]", "[('Melati', 0)]", "[('Melati', 40), ('Kenanga', 30), ('Mawar', 0)]"],
       hints: ['Skor tidak pernah kurang dari 0.', 'Lewat di babak 2 bernilai 0.', 'Melati 10 + 0 + 30 = 40.'],
       done: () => { say(msg, 'info', 'Penjaga Uji menjalankan T1–T7 dengan harapan baru…'); lampu.run(hasilUji('fix', true), babak4); } }));
   }
   function babak4() {
-    say(msg, 'info', 'Semua hijau. Langkah 3: panitia menambah babak 4 (benar +50, salah −25, lewat 0). Tambahkan barisnya.');
+    say(msg, 'info', 'Semuanya hijau. Di langkah 3, panitia menambah babak 4 (benar +50, salah −25, lewat 0). Tambahkan barisnya.');
     fill(kiri, tileSlots(ctx, { oops, msg, build: ['ATURAN = {', '  1: (10, 0, 0),', '  2: (20, -5, 0),', '  3: (30, -10, 0),', ['b4', 1], '}'],
-      tiles: [['b4', '4: (50, -25, 0),'], ['x1', '4: (50, -25),', 'ATURAN kini punya tiga kolom: benar, salah, lewat.'], ['x2', '4: (-25, 50, 0),', 'Urutannya benar, salah, lewat.']],
-      onFull: () => { say(msg, '', 'Babak 4 cukup satu baris. Di kode Kak Bayu perlu blok baru tujuh baris, dan bug lewat ikut tersalin. Perapian dan perbaikan disimpan sebagai dua commit terpisah.'); done(); } }));
+      tiles: [['b4', '4: (50, -25, 0),'], ['x1', '4: (50, -25),', 'ATURAN sekarang memiliki tiga kolom, yaitu benar, salah, dan lewat.'], ['x2', '4: (-25, 50, 0),', 'Urutannya adalah benar, salah, lewat.']],
+      onFull: () => { say(msg, '', 'Untuk babak 4 cukup satu baris. Di kode Kak Bayu perlu blok baru tujuh baris, dan bug lewat ikut tersalin. Perapian dan perbaikan disimpan sebagai dua commit terpisah.'); done(); } }));
   }
   area.append(dua54(kiri, kanan), msg);
 }
@@ -504,16 +504,16 @@ function kartuRound(area, ctx, { oops, done }) {
   const msg = msg54(''); const kiri = kol54(); const kanan = kol54();
   function step() {
     const k = deck[t]; const c = KARTU[k]; const [lama, baru, ket] = DIFF54[k];
-    say(msg, 'info', `Kartu ${t + 1} dari ${deck.length}. Sama: perilakunya pasti tidak berubah untuk semua catatan. Beda: ada catatan yang hasilnya berubah.`);
+    say(msg, 'info', `Kartu ${t + 1} dari ${deck.length}. Cap Sama berarti perilakunya pasti tidak berubah untuk semua catatan. Cap Beda berarti ada catatan yang hasilnya berubah.`);
     fill(kiri, el('div', { class: 'pk54-kartu-besar', 'data-kartu': k }, el('b', null, `🃏 ${k}`), el('span', null, c.t)),
       el('div', { class: 'pk54-diff' }, codeView(lama, { labels: lama.map(() => '−'), cls: 'lama' }), codeView(baru, { labels: baru.map(() => '+'), cls: 'baru' }), el('small', null, ket)));
     const lanjut = () => { t++; if (t < deck.length) { kanan.append(onTap(el('button', { class: 'btn primary pk54-lanjut', type: 'button' }, 'Kartu berikutnya ➜'), step)); return; } say(msg, '', `${msg.textContent} Tiga kartu tercap dengan benar.`); done(); };
     fill(kanan, el('div', { class: 'pk54-cap-cap' }, ['Sama', 'Beda'].map((v) => onTap(el('button', { class: `pk54-cap ${v.toLowerCase()}`, type: 'button', 'data-v': v }, v === 'Sama' ? '🟰 Sama' : '≠ Beda'), () => {
-      if ((v === 'Beda') !== c.beda) { oops(); say(msg, 'bad', v === 'Sama' ? 'Ada catatan yang hasilnya berubah. Coba satu catatan saja.' : `Kartu ini Sama. ${c.why}`); return; }
+      if ((v === 'Beda') !== c.beda) { oops(); say(msg, 'bad', v === 'Sama' ? 'Ada catatan yang hasilnya berubah. Coba satu catatan saja.' : `Kartu ini bercap Sama. ${c.why}`); return; }
       ctx.sound.tap();
       if (!c.beda) { fill(kanan, el('p', { class: 'pk54-cap-hasil sama' }, '🟰 SAMA')); say(msg, 'info', `Sama. ${c.why}`); lanjut(); return; }
-      say(msg, 'info', 'Beda! Susun catatan pembedanya supaya cap ini sah.');
-      fill(kanan, el('p', { class: 'pk54-cap-hasil beda' }, '≠ BEDA'), pembeda54(ctx, { oops, msg, a: 'bayu', b: k, hints: [k === 'K4' ? 'Kartu ini membatasi skor setelah setiap catatan. Kapan kode Kak Bayu membiarkan skor negatif?' : 'Tanpa baris 5–6, kapan sebuah regu tidak pernah masuk ke kamus t?'],
+      say(msg, 'info', 'Tepat, Beda! Susun catatan pembedanya supaya cap ini sah.');
+      fill(kanan, el('p', { class: 'pk54-cap-hasil beda' }, '≠ BEDA'), pembeda54(ctx, { oops, msg, a: 'bayu', b: k, hints: [k === 'K4' ? 'Kartu ini membatasi skor setelah setiap catatan. Kapan kode Kak Bayu membiarkan skor negatif?' : 'Tanpa baris 5–6, kapan sebuah regu tidak pernah masuk ke dictionary t?'],
         onFound: () => { say(msg, 'info', `Cap Beda sah. ${c.why}`); lanjut(); } }));
     }))));
   }
@@ -532,17 +532,17 @@ function bosRound(area, ctx, { oops, done }) {
   function jalan() {
     if (kiri.dataset.kunci) return;
     const benar = V.every((v) => nol.has(v) === (hit[v] === 0)); drawV(true);
-    if (!benar) { oops(); say(msg, 'bad', `Hasil: ${V.map((v) => `${nama[v]} ${hit[v]}`).join(', ')}. Ramalanmu belum tepat. Ubah ramalan, lalu jalankan lagi.`); return; }
+    if (!benar) { oops(); say(msg, 'bad', `Hasilnya ${V.map((v) => `${nama[v]} ${hit[v]}`).join(', ')}. Ramalanmu belum tepat. Ubah ramalan, lalu jalankan lagi.`); return; }
     kiri.dataset.kunci = '1'; ctx.sound.good(); drawV(true);
-    say(msg, 'info', 'Ramalan tepat. Versi rapi memang sama, tetapi Rudi juga lolos padahal berbeda. Mengapa pengacak rabun?');
-    fill(kanan, fillBoard(ctx, { oops, msg, view: rowsView([['Rudi baru berbeda bila satu regu tidak benar di babak 2'], ['paling sedikit ', '_', ' kali, lalu ', '_', ' di babak 3.']]), chips: ['7', '3', '12', 'benar', 'salah'], want: ['7', 'benar'],
-      hints: ['−5 setiap kali. Skor harus di bawah −30 sebelum +30.', 'Pembatasan Rudi baru berbeda bila jawabannya "B".'], done: t8 }));
+    say(msg, 'info', 'Ramalanmu tepat. Versi rapi memang sama, tetapi Rudi juga lolos padahal berbeda. Mengapa pengacak tidak menemukannya?');
+    fill(kanan, fillBoard(ctx, { oops, msg, view: rowsView([['Rudi baru berbeda jika satu regu tidak benar di babak 2'], ['paling sedikit ', '_', ' kali, lalu ', '_', ' di babak 3.']]), chips: ['7', '3', '12', 'benar', 'salah'], want: ['7', 'benar'],
+      hints: ['Setiap kali salah memberi −5. Skor harus di bawah −30 sebelum +30.', 'Pembatasan Rudi baru berbeda jika jawabannya "B".'], done: t8 }));
   }
   function t8() {
     const cat = [...Array(7).fill(['Mawar', 2, 'S']), ['Mawar', 3, 'B']]; const lampu = lampu54(ctx, ['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8']);
     say(msg, 'info', 'Daftar acak 12 catatan hampir tidak pernah begitu. Kasus langka harus ditemukan dengan menalar, lalu dijadikan uji T8. Penjaga Uji menjalankan T1–T8 pada versi Rudi…');
     fill(kanan, el('div', { class: 'pk54-kartu-besar' }, el('b', null, '🛡️ T8 baru'), el('code', null, `[${ringkas54(cat)}]`), el('small', null, `harapan ${jalankan('bayu', cat)}, Rudi ${jalankan('rudi', cat)}`)), lampu);
-    lampu.run([...hasilUji('rudi'), jalankan('rudi', cat) === jalankan('bayu', cat)], () => { say(msg, '', 'T8 merah: Si Kembar Palsu Rudi tertangkap. Uji acak membantu, tetapi kasus langka perlu dinalar dan dicatat sebagai uji.'); done(); });
+    lampu.run([...hasilUji('rudi'), jalankan('rudi', cat) === jalankan('bayu', cat)], () => { say(msg, '', 'T8 merah, jadi Si Kembar Palsu Rudi tertangkap. Uji acak membantu, tetapi kasus langka perlu dinalar dan dicatat sebagai uji.'); done(); });
   }
   drawV();
   area.append(dua54(kiri, kanan), msg);
@@ -551,16 +551,16 @@ function bosRound(area, ctx, { oops, done }) {
 export default {
   id: 'sma-54-rapikan-kode',
   title: 'Merapikan Kode Warisan',
-  topic: 'Merapikan kode (refactoring): ciri kode yang sulit dirawat, uji karakterisasi, nama bermakna, tabel aturan, memecah fungsi, perubahan yang tampak sama tetapi mengubah perilaku, batas uji acak, dan memisahkan perapian dari perbaikan bug',
+  topic: 'Merapikan kode (refactoring), ciri kode yang sulit dirawat, uji karakterisasi, nama bermakna, tabel aturan, memecah fungsi, perubahan yang tampak sama tetapi mengubah perilaku, batas uji acak, dan memisahkan perapian dari perbaikan bug',
   jenjang: 'sma',
   age: '16–18 th',
   icon: '🧹',
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Telusuri kode skor lomba Kak Bayu, catat perilakunya dengan uji karakterisasi, rapikan langkah demi langkah, temukan versi teman yang diam-diam mengubah perilaku, lalu perbaiki bugnya sebagai langkah terpisah.',
+  goal: 'Murid menelusuri kode skor lomba Kak Bayu, mencatat perilakunya dengan uji karakterisasi, lalu merapikannya langkah demi langkah. Murid juga menemukan versi teman yang diam-diam mengubah perilaku, lalu memperbaiki bugnya sebagai langkah terpisah.',
   extraModes: [
-    { id: 'dua', icon: '🪞', label: 'Dua Versi Berdampingan', desc: 'Kode Kak Bayu di samping versi rapi, Rudi, Rina, Dodi, atau setelah perbaikan. Jalankan uji T1–T7 pada keduanya.', create: createDua },
+    { id: 'dua', icon: '🪞', label: 'Dua Versi Berdampingan', desc: 'Kode Kak Bayu tampil di samping versi rapi, Rudi, Rina, Dodi, atau setelah perbaikan. Jalankan uji T1–T7 pada keduanya.', create: createDua },
     { id: 'papan', icon: '🏆', label: 'Papan Skor', desc: 'Jalankan catatan jawaban satu per satu dan lihat skor setiap regu berubah.', create: createPapan },
     { id: 'pembeda', icon: '🔎', label: 'Pencari Pembeda', desc: 'Susun catatan sendiri atau jalankan pengacak, lalu bandingkan keluaran dua versi.', create: createPembeda },
     { id: 'giliran', icon: '🃏', label: 'Sama atau Beda?', desc: 'Tim bergantian mengambil kartu K1–K6. Jawaban Beda harus disertai catatan pembeda yang diperiksa layar.', create: createTeams },
@@ -646,7 +646,7 @@ function createPembeda(root, ctx) {
     el('p', { class: 'rk-label' }, 'Versi A'), segV(a, (x) => { a = x; }), el('p', { class: 'rk-label' }, 'Versi B'), segV(b, (x) => { b = x; }),
     ed, out,
     el('div', { class: 'rk-pengacak' },
-      el('b', null, 'Pengacak: Kak Bayu dibandingkan dengan versi lain pada 1.000 daftar acak (0–12 catatan)'),
+      el('b', null, 'Pengacak, Kak Bayu dibandingkan dengan versi lain pada 1.000 daftar acak (0–12 catatan)'),
       el('div', { class: 'kode-baris' }, button(`▶ Jalankan pengacak (benih ${seed})`, runAcak, 'primary'), button('Benih lain', () => { seed++; runAcak(); })),
       acakHasil ? el('div', { class: 'rk-acak' }, acakHasil.map(([x, h]) => el('div', { class: h.beda ? 'beda' : 'sama' }, el('small', null, VERSI[x].nama), el('b', null, `${h.beda} beda`),
         h.contohBeda ? onTap(el('button', { class: 'rk-contoh', type: 'button' }, 'pakai contoh'), () => { a = 'bayu'; b = x; ed.set(h.contohBeda); draw(); }) : null))) : null,
@@ -663,12 +663,12 @@ function createTeams(root, ctx) {
     function step() {
       if (t >= deck.length) { finishBoard(wrap, ctx, { title: 'Sama atau Beda selesai', pts, again: () => pickTeams(wrap, 'Sama atau Beda?', start) }); return; }
       const team = t % nT; const k = deck[t]; const c = KARTU[k];
-      const msg = el('p', { class: 'reveal info' }, 'Sama: perilakunya pasti tidak berubah untuk semua catatan. Beda: ada catatan yang hasilnya berubah.');
+      const msg = el('p', { class: 'reveal info' }, 'Cap Sama berarti perilakunya pasti tidak berubah untuk semua catatan. Cap Beda berarti ada catatan yang hasilnya berubah.');
       const lanjut = () => wrap.append(el('div', { class: 'kode-baris' }, button('Lanjut ➜', () => { t++; step(); }, 'primary')));
       const kartu = el('div', { class: 'rk-kartu-besar' }, el('b', null, k), el('span', null, c.t));
       const jawab = (beda) => {
         if (!beda) {
-          if (!c.beda) { pts[team] += 1; ctx.sound.good(); say(msg, 'good', `Benar, Sama. ${c.why} +1`); }
+          if (!c.beda) { pts[team] += 1; ctx.sound.good(); say(msg, 'good', `Benar, kartu ini Sama. ${c.why} Timmu mendapat 1 poin.`); }
           else { ctx.mistake(); say(msg, 'bad', `Ternyata Beda. ${c.why}`); }
           wrap.replaceChildren(scoreBar(pts, team), kartu, el('div', { class: 'rk-dua' }, kodeBayu(), kodeVersi(k)), msg); lanjut(); return;
         }
@@ -679,12 +679,12 @@ function createTeams(root, ctx) {
           el('div', { class: 'kode-baris' }, button('Periksa ✓', () => {
             const ok = jalankan('bayu', cat) !== jalankan(k, cat);
             hasil.replaceChildren(bandingView('bayu', k, cat));
-            if (c.beda) { pts[team] += ok ? 2 : 1; ok ? ctx.sound.good() : ctx.mistake(); say(msg, ok ? 'good' : 'bad', ok ? `Benar, Beda, dan catatan pembedanya sah. +2` : `Benar, Beda (+1), tetapi catatan ini belum membedakan. ${c.why}`); }
-            else { ctx.mistake(); say(msg, 'bad', `Kartu ini Sama: tidak ada catatan pembeda. ${c.why}`); }
+            if (c.beda) { pts[team] += ok ? 2 : 1; ok ? ctx.sound.good() : ctx.mistake(); say(msg, ok ? 'good' : 'bad', ok ? `Benar, kartu ini Beda, dan catatan pembedanya sah. Timmu mendapat 2 poin.` : `Benar, kartu ini Beda, jadi timmu mendapat 1 poin. Namun, catatan ini belum membedakan. ${c.why}`); }
+            else { ctx.mistake(); say(msg, 'bad', `Kartu ini Sama, jadi tidak ada catatan pembeda. ${c.why}`); }
             wrap.querySelector('.rk-periksa')?.remove(); lanjut();
           }, 'primary rk-periksa')), hasil, msg);
       };
-      wrap.replaceChildren(scoreBar(pts, team), el('p', { class: 'prompt' }, `Tim ${team + 1}: Sama atau Beda?`), kartu, el('div', { class: 'rk-dua' }, el('div', { class: 'rk-kolom' }, el('b', null, 'Kode Kak Bayu'), kodeBayu())),
+      wrap.replaceChildren(scoreBar(pts, team), el('p', { class: 'prompt' }, `Tim ${team + 1}, apakah kartu ini Sama atau Beda?`), kartu, el('div', { class: 'rk-dua' }, el('div', { class: 'rk-kolom' }, el('b', null, 'Kode Kak Bayu'), kodeBayu())),
         el('div', { class: 'kode-baris' }, button('Sama', () => jawab(false), 'primary'), button('Beda', () => jawab(true), 'primary')), msg);
     }
     step();

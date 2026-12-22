@@ -72,7 +72,7 @@ export function simulate(prog, presses = [], until = 40, init = { kend: 'merah',
   while (t <= until && !error) {
     const before = t;
     exec(prog, []);
-    if (t === before && ++guard > 3) { error = 'Satu putaran tidak memakai waktu sama sekali. Tambahkan TUNGGU di dalam perulangan.'; break; }
+    if (t === before && ++guard > 3) { error = 'Satu putaran program ini tidak memakan waktu sama sekali. Tambahkan TUNGGU di dalam perulangan.'; break; }
     if (t !== before) guard = 0;
     display = null;
   }
@@ -185,23 +185,23 @@ const RAKA_INIT = { kend: 'merah', peny: 'merah' };
 
 // Worksheet questions in order. Each run starts with all lights red.
 const PLAN = [
-  { prog: SCHOOL, presses: [12], prompt: 'Soal 1. Ini program lampu penyeberangan di depan sekolah. Penyeberang menekan tombol, lalu lampu kendaraan berubah menjadi merah. Mengapa program memakai ULANGI SELAMANYA, bukan ULANGI 10 KALI? Ketuk jawabanmu.', opts: textOpts('Lampu harus bekerja terus-menerus tanpa berhenti.', ['Supaya lampu berganti lebih cepat.', 'Supaya tombol tidak perlu ditekan.']) },
-  { prog: SCHOOL, presses: [12], prompt: 'Apa gunanya TUNGGU 5 detik di baris 5? Ketuk jawabanmu.', opts: textOpts('Memberi waktu kendaraan supaya tidak mengerem mendadak, dan memberi jarak antar penyeberangan.', ['Supaya lampu penyeberang hijau lebih lama.', 'Menunggu tombol ditekan.']) },
-  { prog: SCHOOL, presses: [12], prompt: 'Soal 2. Program mulai pada detik ke-0. Sari menekan tombol pada detik ke-12. Hitung lamanya setiap TUNGGU. Pada detik ke-18, lampu kendaraan berwarna apa? Ketuk jawabanmu.', opts: textOpts('kuning', ['hijau', 'merah']), columns: 3 },
+  { prog: SCHOOL, presses: [12], prompt: 'Ini adalah program lampu penyeberangan di depan sekolah. Penyeberang menekan tombol, lalu lampu kendaraan berubah menjadi merah. Mengapa program ini memakai ULANGI SELAMANYA, bukan ULANGI 10 KALI? Ketuk jawabanmu.', opts: textOpts('Lampu harus bekerja terus-menerus tanpa berhenti.', ['Supaya lampu berganti lebih cepat.', 'Supaya tombol tidak perlu ditekan.']) },
+  { prog: SCHOOL, presses: [12], prompt: 'Apa kegunaan TUNGGU 5 detik di baris 5? Ketuk jawabanmu.', opts: textOpts('Supaya kendaraan tidak perlu mengerem mendadak, dan supaya ada jarak waktu di antara dua penyeberangan.', ['Supaya lampu penyeberang hijau lebih lama.', 'Menunggu tombol ditekan.']) },
+  { prog: SCHOOL, presses: [12], prompt: 'Program mulai pada detik ke-0. Sari menekan tombol pada detik ke-12. Hitung lamanya setiap TUNGGU. Pada detik ke-18, lampu kendaraan berwarna apa? Ketuk jawabanmu.', opts: textOpts('kuning', ['hijau', 'merah']), columns: 3 },
   { prog: SCHOOL, presses: [12], prompt: 'Pada detik ke-21, apa warna lampu kendaraan dan lampu penyeberang? Ketuk jawabanmu.', opts: textOpts('merah dan hijau', ['kuning dan merah', 'hijau dan merah', 'merah dan merah']) },
   { prog: SCHOOL, presses: [12], prompt: 'Pada detik ke-36, apa warna lampu kendaraan dan lampu penyeberang? Ketuk jawabanmu.', opts: textOpts('hijau dan merah', ['merah dan hijau', 'kuning dan merah', 'hijau dan hijau']) },
   { prog: SCHOOL, presses: [12], prompt: 'Pada detik ke berapa lampu penyeberang menjadi hijau untuk Sari? Ketuk jawabanmu.', ...nums([12, 17, 20, 25], 20) },
   { prog: SCHOOL, presses: [12], prompt: 'Sari menekan tombol pada detik ke-12. Berapa detik ia menunggu sampai lampu penyeberang hijau? Ketuk jawabanmu.', ...nums([3, 5, 8, 20], 8) },
   { prog: SCHOOL, presses: [12], prompt: 'Berapa detik lampu penyeberang menyala hijau? Ketuk jawabanmu.', ...nums([5, 8, 15, 20], 15) },
   { prog: SCHOOL, presses: [12], prompt: 'Pada detik ke berapa program kembali ke baris 2 dan mulai putaran baru? Ketuk jawabanmu.', ...nums([30, 35, 36, 40], 35) },
-  { prog: SCHOOL, presses: [12, 25, 40], until: 50, prompt: 'Soal 3. Dedi menekan tombol pada detik ke-25, saat lampu penyeberang masih hijau untuk Sari. Apakah tekanan Dedi membuat putaran baru? Ketuk jawabanmu.', opts: textOpts('Tidak. Program sedang di baris 10, bukan baris 4, jadi tekanannya tidak terbaca.', ['Ya, lampu langsung berganti.', 'Ya, lampu berganti 8 detik kemudian.']) },
+  { prog: SCHOOL, presses: [12, 25, 40], until: 50, prompt: 'Dedi menekan tombol pada detik ke-25, ketika lampu penyeberang masih hijau untuk Sari. Apakah tekanan Dedi membuat putaran baru? Ketuk jawabanmu.', opts: textOpts('Tidak. Program sedang menjalankan baris 10, bukan baris 4, jadi tekanannya tidak terbaca.', ['Ya, lampu langsung berganti.', 'Ya, lampu berganti 8 detik kemudian.']) },
   { prog: SCHOOL, presses: [12, 25, 40], until: 50, prompt: 'Budi menekan tombol pada detik ke-40. Pada detik ke berapa lampu penyeberang menjadi hijau untuk Budi? Ketuk jawabanmu.', ...nums([40, 45, 48, 55], 48) },
   { prog: SCHOOL, presses: [12, 25, 40], until: 50, prompt: 'Jika program sedang menunggu di baris 4 saat tombol ditekan, berapa detik penyeberang selalu menunggu sampai lampunya hijau? Ketuk jawabanmu.', ...nums([3, 5, 8, 15], 8) },
-  { prog: RAKA, presses: [12], prompt: 'Soal 4. Raka menulis program yang sedikit berbeda. Bandingkan dengan program tadi. Pada detik ke-30, apa warna lampu kendaraan dan lampu penyeberang? Ketuk jawabanmu.', opts: textOpts('merah dan hijau', ['hijau dan merah', 'merah dan merah']) },
-  { prog: RAKA, presses: [12], prompt: 'Pada detik ke-36, apa warna lampu kendaraan dan lampu penyeberang di program Raka? Ketuk jawabanmu.', opts: textOpts('hijau dan hijau. Berbahaya!', ['hijau dan merah', 'merah dan hijau']) },
-  { prog: RAKA, presses: [12], prompt: 'Program Raka terlihat benar pada putaran pertama. Mengapa? Ketuk jawabanmu.', opts: textOpts('Saat dinyalakan, lampu penyeberang sudah merah. Tidak ada perintah yang mengembalikannya menjadi merah.', ['Tombol ditekan terlalu cepat.', 'TUNGGU 5 detik terlalu pendek.']) },
+  { prog: RAKA, presses: [12], prompt: 'Raka menulis program yang sedikit berbeda. Bandingkan dengan program tadi. Pada detik ke-30, apa warna lampu kendaraan dan lampu penyeberang? Ketuk jawabanmu.', opts: textOpts('merah dan hijau', ['hijau dan merah', 'merah dan merah']) },
+  { prog: RAKA, presses: [12], prompt: 'Pada detik ke-36, apa warna lampu kendaraan dan lampu penyeberang di program Raka? Ketuk jawabanmu.', opts: textOpts('hijau dan hijau, dan itu berbahaya!', ['hijau dan merah', 'merah dan hijau']) },
+  { prog: RAKA, presses: [12], prompt: 'Program Raka terlihat benar pada putaran pertama. Mengapa? Ketuk jawabanmu.', opts: textOpts('Ketika program dinyalakan, lampu penyeberang sudah merah. Tidak ada perintah yang mengembalikannya menjadi merah.', ['Tombol ditekan terlalu cepat.', 'TUNGGU 5 detik terlalu pendek.']) },
   { prog: RAKA, presses: [12], prompt: 'Di mana baris NYALAKAN merah penyeberang harus diletakkan supaya program Raka benar? Ketuk jawabanmu.', opts: textOpts('Di awal isi perulangan, sebelum NYALAKAN hijau kendaraan.', ['Setelah NYALAKAN hijau penyeberang.', 'Setelah TUNGGU SAMPAI tombol ditekan.', 'Di luar perulangan, sebelum ULANGI SELAMANYA.']), play: FIXED },
-  { prog: [...SCHOOL.slice(0, -1), SET('sisa', 15), { op: 'ulangi', n: 15, body: [{ op: 'tunggu', n: 1, text: '……' }] }], presses: [12], prompt: 'Tantangan. Lampu penyeberang ingin menampilkan hitung mundur dari 15 sampai 1 selama lampu hijau. Isi ULANGI 15 KALI mana yang benar? Ketuk jawabanmu.', opts: textOpts('TAMPILKAN sisa, TUNGGU 1 detik, KURANGI sisa 1', ['KURANGI sisa 1, TAMPILKAN sisa, TUNGGU 1 detik', 'TAMPILKAN sisa, KURANGI sisa 1', 'TUNGGU 15 detik, TAMPILKAN sisa']), play: WITH_COUNT },
+  { prog: [...SCHOOL.slice(0, -1), SET('sisa', 15), { op: 'ulangi', n: 15, body: [{ op: 'tunggu', n: 1, text: '……' }] }], presses: [12], prompt: 'Sekarang ada tantangan! Lampu penyeberang ingin menampilkan hitung mundur dari 15 sampai 1 selama lampu hijau. Isi ULANGI 15 KALI mana yang benar? Ketuk jawabanmu.', opts: textOpts('TAMPILKAN sisa, TUNGGU 1 detik, KURANGI sisa 1', ['KURANGI sisa 1, TAMPILKAN sisa, TUNGGU 1 detik', 'TAMPILKAN sisa, KURANGI sisa 1', 'TUNGGU 15 detik, TAMPILKAN sisa']), play: WITH_COUNT },
 ];
 
 function round(wrap, ctx, p, next) {
@@ -235,7 +235,7 @@ export default {
   source: null,
   rounds: PLAN.length,
   maxPlayers: 4,
-  goal: 'Murid menjalankan program lampu yang berulang selamanya dengan garis waktu, menghitung lama menunggu, menemukan bug dua lampu hijau, dan memperbaiki urutan perintahnya.',
+  goal: 'Murid menjalankan program lampu yang berulang selamanya dengan garis waktu dan menghitung lama menunggunya. Murid juga menemukan bug yang membuat dua lampu hijau bersamaan, lalu memperbaiki urutan perintahnya.',
   extraModes: [
     { id: 'simpang', icon: '🚦', label: 'Persimpangan', desc: 'Susun program lampu penyeberangan, jalankan, lalu tekan sendiri tombol penyeberangnya.', create: createLive },
     { id: 'tebak', icon: '🔁', label: 'Penyeberang dan Pengendara', desc: 'Satu tim memilih kapan tombol ditekan. Tim lain menebak kapan lampu kendaraan menjadi merah.', create: createGuess },
@@ -313,14 +313,14 @@ function createLive(root, ctx) {
   const stop = () => { clearTimeout(timer); running = false; startBtn.textContent = '▶ Mulai'; light(codeHost, null); };
   const reset = () => { stop(); t = 0; presses = []; tl = timeline(until); tlHost.replaceChildren(tl.node); sc.set(0, { kend: 'merah', peny: 'merah' }, false); info.textContent = ''; };
   const tick = () => {
-    if (t > until) { stop(); info.textContent = 'Garis waktu penuh (60 detik). Tekan Ulang untuk mulai lagi.'; return; }
+    if (t > until) { stop(); info.textContent = 'Garis waktunya sudah penuh (60 detik). Tekan Ulang untuk mulai lagi.'; return; }
     const r = simulate(prog, presses, t, { kend: 'merah', peny: 'merah' });
     if (r.error) { stop(); info.textContent = `⛔ ${r.error}`; ctx.sound.bad(); return; }
     const s = r.sample[t];
     light(codeHost, s.path); sc.set(t, s, r.danger[t]); tl.paint(t, s, r.danger[t]);
     r.presses.forEach((x) => tl.press(x.t, x.read));
-    if (r.danger[t]) { info.textContent = `⚠️ Detik ke-${t}: lampu kendaraan dan penyeberang sama-sama hijau!`; ctx.sound.bad(); }
-    else if (r.flash.includes(t)) info.textContent = `⚠️ Detik ke-${t}: sekejap kedua lampu hijau. Periksa urutan perintahnya.`;
+    if (r.danger[t]) { info.textContent = `⚠️ Pada detik ke-${t}, lampu kendaraan dan lampu penyeberang sama-sama hijau!`; ctx.sound.bad(); }
+    else if (r.flash.includes(t)) info.textContent = `⚠️ Pada detik ke-${t}, kedua lampu hijau selama sekejap. Periksa urutan perintahnya.`;
     t++;
     timer = setTimeout(tick, speed);
   };
@@ -359,12 +359,12 @@ function createGuess(root, ctx) {
     stopRun?.();
     const a = turn % 2, b = 1 - a;
     const press = [8, 30];
-    const head = el('p', { class: 'prompt' }, `Tim ${a + 1} (penyeberang): pilih dua detik kapan tombol ditekan. Tim ${b + 1} akan menebak kapan lampu kendaraan menjadi merah.`);
+    const head = el('p', { class: 'prompt' }, `Tim ${a + 1} menjadi penyeberang. Pilih dua waktu untuk menekan tombol. Tim ${b + 1} akan menebak kapan lampu kendaraan menjadi merah.`);
     const code = progNode(SCHOOL);
     const ready = button('Waktu siap ✓', () => {
       const presses = [...new Set(press)].sort((x, y) => x - y);
       let guess = 20;
-      head.textContent = `Tim ${b + 1} (pengendara): tombol ditekan pada detik ke-${presses.join(' dan ')}. Kapan lampu kendaraan pertama kali merah?`;
+      head.textContent = `Tim ${b + 1} menjadi pengendara. Tombol ditekan pada detik ke-${presses.join(' dan ')}. Kapan lampu kendaraan menjadi merah untuk pertama kali?`;
       const sc = scene();
       const tl = timeline(50);
       sc.set(0, { kend: 'merah', peny: 'merah' }, false);
@@ -379,7 +379,7 @@ function createGuess(root, ctx) {
             score[right ? b : a]++;
             if (right) ctx.sound.win(); else ctx.sound.bad();
             const ignored = r.presses.filter((x) => !x.read).map((x) => x.t);
-            info.textContent = `Lampu kendaraan merah pada detik ke-${red}. ${right ? `✅ Tim ${b + 1} tepat.` : `✗ Tebakan Tim ${b + 1}: ${guess}. Poin untuk Tim ${a + 1}.`}${ignored.length ? ` Tekanan pada detik ke-${ignored.join(', ')} tidak terbaca.` : ''} Skor · Tim 1: ${score[0]} · Tim 2: ${score[1]}`;
+            info.textContent = `Lampu kendaraan menjadi merah pada detik ke-${red}. ${right ? `✅ Tebakan Tim ${b + 1} tepat!` : `✗ Tim ${b + 1} menebak ${guess}, jadi poinnya untuk Tim ${a + 1}.`}${ignored.length ? ` Tekanan pada detik ke-${ignored.join(', ')} tidak terbaca.` : ''} Skor · Tim 1: ${score[0]} · Tim 2: ${score[1]}`;
             wrap.append(button('🔁 Tukar peran', () => { turn++; start(); }, 'primary'));
           },
         });

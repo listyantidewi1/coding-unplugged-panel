@@ -27,8 +27,8 @@ export const RAND = 1234567;
 export const SAKU = [['Ani', 50000], ['Budi', 75000], ['Citra', 40000], ['Dodi', 60000], ['Eka', 100000]];
 export function ring(r = RAND, saku = SAKU.map((s) => s[1])) { const out = []; let x = r; for (const s of saku) { x += s; out.push(x); } return out; }
 
-export const RULES = [['Lima amplop sudah dibuka; Bu Rina melihat dirinya kalah lalu menolak membuka amplopnya.', 'Amplop yang tidak dibuka dianggap berisi 0, atau pemiliknya kehilangan hak menang bulan itu', 'mengikat'], ['Pak Joko menulis "2 atau 4", lalu memilih setelah melihat angka lain.', 'Amplop hanya boleh berisi satu angka 0–5; isi yang tidak sah dianggap 0', 'mengikat'], ['Amplop Bu Sari tipis, angkanya terlihat bila diterawang.', 'Amplop harus tebal atau kertas dilipat sampai tidak tembus pandang', 'menyembunyikan'], ['Pak Bowo menukar amplopnya setelah beberapa amplop dibuka.', 'Amplop ditandatangani di segelnya dan dipegang bersama di tengah meja sampai dibuka', 'mengikat']];
-export const LIMITS = [['Pemenang ditentukan oleh angka anggota yang mengirim paling akhir.', true, 'Undian amplop terkunci: semua angka dikunci dulu, lalu dibuka bersama'], ['Pengelola arisan daring tak dikenal menjanjikan untung 50% sebulan, lalu kabur.', false, 'Ikut hanya dengan orang yang dikenal dan catatan terbuka; untung besar dalam waktu singkat tanda arisan bodong'], ['Seseorang mengaku pengurus dan meminta kode OTP di ponselmu.', false, 'Jangan pernah memberikan kode sekali pakai kepada siapa pun'], ['Anggota mengaku belum menerima kiriman uang, padahal sudah dikirim.', false, 'Simpan bukti transaksi dan catat setoran di catatan bersama'], ['Tangkapan layar saldo semua anggota beredar di grup.', false, 'Jangan bagikan tangkapan layar saldo; atur privasi akun dan grup']];
+export const RULES = [['Lima amplop sudah dibuka. Bu Rina melihat dirinya kalah, lalu menolak membuka amplopnya.', 'Amplop yang tidak dibuka dianggap berisi 0, atau pemiliknya kehilangan hak menang bulan itu', 'mengikat'], ['Pak Joko menulis "2 atau 4", lalu memilih setelah melihat angka lain.', 'Amplop hanya boleh berisi satu angka 0–5, dan isi yang tidak sah dianggap 0', 'mengikat'], ['Amplop Bu Sari tipis, angkanya terlihat jika diterawang.', 'Amplop harus tebal atau kertas dilipat sampai tidak tembus pandang', 'menyembunyikan'], ['Pak Bowo menukar amplopnya setelah beberapa amplop dibuka.', 'Amplop ditandatangani di segelnya dan dipegang bersama di tengah meja sampai dibuka', 'mengikat']];
+export const LIMITS = [['Pemenang ditentukan oleh angka anggota yang mengirim paling akhir.', true, 'Undian amplop terkunci, yaitu semua angka dikunci dulu, lalu dibuka bersama'], ['Pengelola arisan daring yang tidak dikenal menjanjikan untung 50% sebulan, lalu kabur.', false, 'Ikut hanya dengan orang yang dikenal dan catatan yang terbuka, karena untung besar dalam waktu singkat adalah tanda arisan bodong'], ['Seseorang mengaku pengurus dan meminta kode OTP di ponselmu.', false, 'Jangan pernah memberikan kode sekali pakai kepada siapa pun'], ['Anggota mengaku belum menerima kiriman uang, padahal sudah dikirim.', false, 'Simpan bukti transaksi dan catat setoran di catatan bersama'], ['Tangkapan layar saldo semua anggota beredar di grup.', false, 'Jangan bagikan tangkapan layar saldo, dan atur privasi akun dan grup']];
 
 // --- pieces ---
 const envelopes = (nums, open = true, names = ANGGOTA) => el('div', { class: 'aw-amplop-amplop' }, nums.map((x, i) => el('div', { class: `aw-amplop ${open ? 'buka' : ''}` }, el('span', { class: 'aw-ikon' }, open ? '📄' : '✉️'), el('b', null, open ? x : '🔒'), el('small', null, `${i}. ${names[i]}`))));
@@ -72,15 +72,15 @@ function lastRound(host, ctx, { done }) {
   const m = meja();
   said.forEach((x, i) => m.set(i, String(x), 'angka'));
   const msg = el('p', { class: 'reveal info' });
-  const ready = () => { busy = false; m.set(5, '?', 'angka tanya'); m.mark(goals[g], 'sasaran'); say(msg, 'info', g === 0 ? 'Lima angka sudah disebut. Pak Darto bicara terakhir. Ketuk angka Pak Darto supaya dirinya sendiri menang (kursi bertanda 🎯).' : 'Sekarang Pak Darto ingin Bu Sari yang menang. Angka berapa?'); };
+  const ready = () => { busy = false; m.set(5, '?', 'angka tanya'); m.mark(goals[g], 'sasaran'); say(msg, 'info', g === 0 ? 'Lima angka sudah disebut. Pak Darto berbicara paling akhir. Ketuk angka Pak Darto supaya dirinya sendiri menang (kursi bertanda 🎯).' : 'Sekarang Pak Darto ingin Bu Sari yang menang. Angka berapa yang harus ia sebut?'); };
   const pad = nomorPad('Angka Pak Darto:', (x) => {
     if (busy || g >= goals.length) return; busy = true;
     m.set(5, String(x), 'angka'); ctx.sound.tap();
     m.spin(10 + x, (w) => {
-      if (w !== goals[g]) { ctx.mistake(); shake(m.node); say(msg, 'bad', `3 + 1 + 4 + 0 + 2 + ${x} = ${10 + x}, sisa bagi 6 = ${w}: ${ANGGOTA[w]} yang menang. Coba angka lain.`); setTimeout(() => { if (g < goals.length) ready(); }, 1600); return; }
+      if (w !== goals[g]) { ctx.mistake(); shake(m.node); say(msg, 'bad', `3 + 1 + 4 + 0 + 2 + ${x} = ${10 + x}, dan sisa baginya oleh 6 adalah ${w}. Jadi ${ANGGOTA[w]} yang menang. Coba angka lain.`); setTimeout(() => { if (g < goals.length) ready(); }, 1600); return; }
       ctx.sound.good(); g++;
       if (g < goals.length) { say(msg, 'info', `Jumlah ${10 + x}, sisa ${w}: Pak Darto menang.`); setTimeout(ready, 1800); }
-      else { busy = true; m.clear('sasaran'); say(msg, '', 'Dengan 1 Pak Darto menang, dengan 4 Bu Sari menang. Celahnya: orang yang bicara terakhir sudah tahu semua angka lain, jadi ia bisa memilih pemenang.'); done(); }
+      else { busy = true; m.clear('sasaran'); say(msg, '', 'Dengan angka 1 Pak Darto menang, dan dengan angka 4 Bu Sari menang. Celahnya adalah orang yang berbicara terakhir sudah tahu semua angka lain, jadi ia bisa memilih pemenang.'); done(); }
     });
   });
   host.append(m.node, pad, msg); ready();
@@ -101,17 +101,17 @@ function envelopeRound(host, ctx, { done }) {
   function open() {
     if (opened) return; opened = true; ctx.sound.tap();
     sets[s].forEach((x, i) => m.set(i, String(x), 'angka buka')); bar.replaceChildren(); m.center(`Σ ${sum()}`);
-    say(msg, 'info', `Jumlahnya ${sum()}. Siapa pemenangnya (sisa bagi 6)? Ketuk kursinya.`);
+    say(msg, 'info', `Jumlahnya ${sum()}. Hitung sisa baginya oleh 6. Siapa pemenangnya? Ketuk kursinya.`);
   }
   function tapSeat(i) {
     if (!opened || busy) return;
     const w = sum() % 6;
-    if (i !== w) { ctx.mistake(); shake(m.node); say(msg, 'bad', `Hitung lagi: ${sum()} dibagi 6, berapa sisanya? Pemenangnya kursi bernomor sisa itu.`); return; }
+    if (i !== w) { ctx.mistake(); shake(m.node); say(msg, 'bad', `Hitung lagi. Berapa sisa ${sum()} dibagi 6? Pemenangnya adalah kursi yang bernomor sama dengan sisa itu.`); return; }
     busy = true; ctx.sound.tap();
     m.spin(sum(), () => {
       ctx.sound.good(); s++;
       if (s < sets.length) { say(msg, 'info', `19 dibagi 6 sisa 1: ${ANGGOTA[w]} menang!`); setTimeout(seal, 2400); }
-      else { say(msg, '', '30 dibagi 6 sisa 0: Bu Rina. Semua angka dikunci dulu, baru dibuka bersama, jadi tidak ada yang bisa memilih angkanya setelah melihat angka orang lain.'); done(); }
+      else { say(msg, '', '30 dibagi 6 bersisa 0, jadi pemenangnya Bu Rina. Semua angka dikunci dulu, lalu dibuka bersama, jadi tidak ada yang bisa memilih angkanya setelah melihat angka orang lain.'); done(); }
     });
   }
   host.append(m.node, bar, msg); seal();
@@ -125,7 +125,7 @@ function conspiracyRound(host, ctx, { done }) {
   const filled = {}; let busy = false; let fin = false;
   const table = el('div', { class: 'aj22-tabel' });
   const verdict = el('div', { class: 'aj22-putus' });
-  const msg = el('p', { class: 'reveal info' }, 'Lima anggota bersekongkol menulis 1 supaya Pak Darto menang. Bu Sari jujur dan mengocok dadu 0–5. Coba setiap kemungkinan angka Bu Sari.');
+  const msg = el('p', { class: 'reveal info' }, 'Lima anggota bersekongkol menulis 1 supaya Pak Darto menang. Bu Sari jujur dan memilih angka 0–5 dengan dadu. Coba setiap kemungkinan angka Bu Sari.');
   const drawT = () => table.replaceChildren(el('div', { class: 'aj22-tb kepala' }, el('b', null, 'Bu Sari'), el('b', null, 'Jumlah'), el('b', null, 'Pemenang')),
     ...[0, 1, 2, 3, 4, 5].map((v) => el('div', { class: `aj22-tb ${v in filled ? 'isi' : ''} ${filled[v] === 5 ? 'darto' : ''}` }, el('span', null, v), el('span', null, v in filled ? 5 + v : ''), el('span', null, v in filled ? ANGGOTA[filled[v]] : ''))));
   const pad = nomorPad('Angka Bu Sari:', (v) => {
@@ -140,7 +140,7 @@ function conspiracyRound(host, ctx, { done }) {
     say(msg, 'info', 'Setiap anggota menang tepat sekali. Jadi, berapa peluang Pak Darto menang?');
     verdict.replaceChildren(...['1/6', '1/2', '5/6', '1'].map((p) => button(p, () => {
       if (fin) return;
-      if (p !== '1/6') { ctx.mistake(); shake(verdict); say(msg, 'bad', 'Lihat tabel: Pak Darto muncul di berapa baris dari enam?'); return; }
+      if (p !== '1/6') { ctx.mistake(); shake(verdict); say(msg, 'bad', 'Lihat tabelnya. Dari enam baris, Pak Darto muncul di berapa baris?'); return; }
       fin = true; ctx.sound.good(); verdict.replaceChildren();
       say(msg, '', 'Peluangnya tetap 1/6, sama seperti tanpa persekongkolan. Selama satu anggota jujur memilih acak, para pencurang tidak bisa mengatur pemenang.'); done();
     }, 'aj22-putus-btn')));
@@ -153,10 +153,10 @@ function conspiracyRound(host, ctx, { done }) {
 export const TRIK = [{ id: 'tolak', nama: 'Tolak Buka' }, { id: 'dua', nama: 'Dua Angka' }, { id: 'intip', nama: 'Intip Amplop' }, { id: 'tukar', nama: 'Tukar Amplop' }];
 export function clues(id, X, Y) {
   return {
-    tolak: [`Lima amplop sudah dibuka; tinggal amplop ${X}.`, `${X} berkata, "Amplop saya ketinggalan di rumah, ulang saja undiannya."`, `Dari lima angka yang terbuka, ${X} sudah tahu dirinya akan kalah.`],
+    tolak: [`Lima amplop sudah dibuka, dan tinggal amplop ${X}.`, `${X} berkata, "Amplop saya tertinggal di rumah, ulang saja undiannya."`, `Dari lima angka yang terbuka, ${X} sudah tahu dirinya akan kalah.`],
     dua: [`Di kertas ${X} tertulis "2 atau 4".`, `${X} minta amplopnya dibuka paling akhir.`, `${X} berkata, "Maksud saya 4," dan ${X} menang.`],
     intip: [`Amplop ${Y} tipis, dan meja arisan dekat jendela yang terang.`, `${X} menulis angkanya paling lambat sambil memandangi amplop ${Y}.`, `Angka ${X} "pas sekali" membuat ${X} menang.`],
-    tukar: [`${X} keluar sebentar mengambil minum, amplopnya ikut di saku.`, `Segel amplop ${X} berbeda dari amplop lain.`, `Saat amplop ${X} dibuka, angkanya tepat membuat ${X} menang.`],
+    tukar: [`${X} keluar sebentar mengambil minum, dan amplopnya ikut dibawa di saku.`, `Segel amplop ${X} berbeda dari amplop lain.`, `Ketika amplop ${X} dibuka, angkanya tepat membuat ${X} menang.`],
   }[id];
 }
 function catchRound(host, ctx, { cheat, done }) {
@@ -167,7 +167,7 @@ function catchRound(host, ctx, { cheat, done }) {
   ANGGOTA.forEach((_, i) => m.set(i, '✉️', 'amplop'));
   const cards = el('div', { class: 'aj22-petunjuk' });
   const tricks = el('div', { class: 'aj22-tombol' });
-  const msg = el('p', { class: 'reveal info' }, 'Bulan ini ada yang curang. Buka kartu petunjuk, lalu ketuk kursi pencurang dan kartu triknya. Makin sedikit petunjuk, makin hebat.');
+  const msg = el('p', { class: 'reveal info' }, 'Bulan ini ada yang curang. Buka kartu petunjuk, lalu ketuk kursi pencurang dan kartu triknya. Makin sedikit petunjuk yang dibuka, makin hebat.');
   const drawCards = () => cards.replaceChildren(...texts.map((t, i) => shown.has(i) ? el('div', { class: 'aj22-kartu buka' }, el('small', null, `Petunjuk ${i + 1}`), t)
     : onTap(el('button', { class: 'aj22-kartu', type: 'button', 'data-c': i }, el('small', null, `Petunjuk ${i + 1}`), '❓ ketuk untuk membuka'), () => { if (fin) return; shown.add(i); ctx.sound.tap(); drawCards(); })));
   const drawTricks = () => tricks.replaceChildren(el('small', null, 'Trik:'), ...TRIK.map((t) => onTap(el('button', { class: `aj22-trik ${trik === t.id ? 'on' : ''}`, type: 'button', 'data-t': t.id }, t.nama), () => { if (fin) return; if (!shown.size) { say(msg, 'bad', 'Buka minimal satu kartu petunjuk dulu.'); return; } trik = t.id; ctx.sound.tap(); drawTricks(); check(); })));
@@ -178,7 +178,7 @@ function catchRound(host, ctx, { cheat, done }) {
       sus = null; trik = null; m.clear('curiga'); drawTricks(); return;
     }
     fin = true; ctx.sound.good(); m.set(cheat.x, '🕵️', 'tangkap');
-    say(msg, '', `Tertangkap: ${X} memakai trik ${TRIK.find((t) => t.id === trik).nama}, dengan ${shown.size} petunjuk.`);
+    say(msg, '', `Pencurangnya tertangkap! ${X} memakai trik ${TRIK.find((t) => t.id === trik).nama}, dan kamu hanya memakai ${shown.size} petunjuk.`);
     done();
   }
   host.append(el('div', { class: 'aj22-dua' }, m.node, cards), tricks, msg);
@@ -190,7 +190,7 @@ function pairRound(host, ctx, { left, right, tag = 'abcde', bad, end, done }) {
   const order = ctx.rand.shuffle(right.map((_, i) => i));
   const ok = new Set(); let sel = null;
   const box = el('div', { class: 'aw-cocok aj22-cocok' });
-  const msg = el('p', { class: 'reveal info' }, 'Ketuk kartu di kiri, lalu pasangannya di kanan.');
+  const msg = el('p', { class: 'reveal info' }, 'Ketuk kartu di kiri, lalu ketuk pasangannya di kanan.');
   const draw = () => box.replaceChildren(el('div', { class: 'aw-kol' }, left.map((l, i) => onTap(el('button', { class: `aw-item ${ok.has(i) ? 'cocok' : sel === i ? 'pilih' : ''}`, type: 'button', 'data-l': i }, `${tag[i]}. ${l}`), () => { if (!ok.has(i)) { sel = i; draw(); } }))),
     el('div', { class: 'aw-kol' }, order.map((i) => onTap(el('button', { class: `aw-item ${ok.has(i) ? 'cocok' : ''}`, type: 'button', 'data-r': i }, right[i]), () => {
       if (sel === null || ok.has(i)) return;
@@ -233,20 +233,20 @@ function hashRound(host, ctx, { done }) {
     const tried = [];
     const log = el('div', { class: 'aj22-log' });
     const msg = el('p', { class: 'reveal info' }, label);
-    const pad = nomorPad('Masukkan ke mesin:', (x) => {
+    const pad = nomorPad('Masukkan ke mesin', (x) => {
       if (tried.includes(x)) return; tried.push(x); ctx.sound.tap(); pad.querySelector(`[data-x="${x}"]`).classList.add('on');
       const h = sidik(String(x));
       log.append(el('code', { class: h === target ? 'cocok' : '' }, `sidik("${x}") = ${h}`));
       onTry(x, h, tried, msg);
     });
-    step.replaceChildren(el('div', { class: 'aj22-mesin' }, el('b', null, '⚙️ Mesin Sidik'), el('span', null, `Sidik yang dikirim: ${target}`)), pad, log, msg);
+    step.replaceChildren(el('div', { class: 'aj22-mesin' }, el('b', null, '⚙️ Mesin Sidik'), el('span', null, `Sidik yang dikirim adalah ${target}`)), pad, log, msg);
   };
   machine('E04B', 'Bu Tini mengirim sidik E04B sebagai amplop digitalnya. Tim Rudi mencoba angka 0–5 di mesin sidik.', (x, h, tried, msg) => {
     if (h !== 'E04B') { say(msg, 'info', `${h} bukan E04B. Coba lagi.`); return; }
     say(msg, 'info', `Ketemu dalam ${tried.length} percobaan: angka Bu Tini 2. Tanpa garam hanya ada enam kemungkinan.`);
-    setTimeout(() => machine(salted, `Bulan depan Bu Tini menambahkan garam: ia mengirim sidik dari "angka-kata-kata-angka", yaitu ${salted}. Coba lagi semua angka 0–5.`, (x2, h2, tried2, msg2) => {
+    setTimeout(() => machine(salted, `Bulan depan Bu Tini menambahkan garam. Ia mengirim sidik dari "angka-kata-kata-angka", yaitu ${salted}. Coba lagi semua angka 0–5.`, (x2, h2, tried2, msg2) => {
       if (tried2.length < 6) { say(msg2, 'info', `${h2} bukan ${salted}.`); return; }
-      say(msg2, 'info', 'Keenam angka tidak ada yang cocok. Tanpa tahu garamnya, Tim Rudi tidak bisa menebak.');
+      say(msg2, 'info', 'Dari keenam angka, tidak ada yang cocok. Tanpa tahu garamnya, Tim Rudi tidak bisa menebak.');
       setTimeout(() => { step.replaceChildren(); verifyRound(step, ctx, { done }); }, 2600);
     }), 2600);
   });
@@ -257,14 +257,14 @@ function verifyRound(host, ctx, { done }) {
   const cases = [['Bu Tini', sidik(SALTED), SALTED, true], ['Pak Bowo', sidik('3-meja-biru-hujan-42'), '5-meja-biru-hujan-42', false]];
   const res = {}; const shown = {};
   const box = el('div', { class: 'aw-buka aj22-buka' });
-  const msg = el('p', { class: 'reveal info' }, 'Saat undian dibuka, setiap anggota mengumumkan teks pembukaannya. Hitung sidiknya, bandingkan, lalu beri cap.');
+  const msg = el('p', { class: 'reveal info' }, 'Ketika undian dibuka, setiap anggota mengumumkan teks pembukaannya. Hitung sidiknya, bandingkan, lalu beri cap.');
   const draw = () => box.replaceChildren(...cases.map(([who, sent, text, honest], i) => el('div', { class: `aw-kasus ${i in res ? 'beres' : ''}`, 'data-c': i }, el('b', null, who), el('span', null, `Sidik terkirim: ${sent}`), el('span', null, `Pembukaan: ${text}`),
     shown[i] ? el('code', { class: sidik(text) === sent ? 'cocok' : 'beda' }, `sidik = ${sidik(text)}`) : onTap(el('button', { class: 'seg-btn aj22-hitung', type: 'button' }, '⚙️ Hitung sidik'), () => { shown[i] = true; ctx.sound.tap(); draw(); }),
     i in res ? el('span', { class: `aj22-cap ${honest ? 'sah' : 'palsu'}` }, honest ? 'SAH' : 'DIGANTI') : el('div', { class: 'seg' }, [[true, '✅ Sah'], [false, '❌ Angkanya diganti']].map(([v, l]) => onTap(el('button', { class: 'seg-btn aj22-vonis', type: 'button', 'data-v': v }, l), () => {
       if (!shown[i]) { say(msg, 'bad', 'Hitung sidiknya dulu.'); shake(box); return; }
       if (v !== honest) { ctx.mistake(); shake(box); say(msg, 'bad', 'Bandingkan kedua sidik sekali lagi.'); return; }
       res[i] = v; ctx.sound.tap(); draw();
-      if (Object.keys(res).length === cases.length) { say(msg, '', 'Sidik yang sama berarti teksnya sama; mencari teks lain dengan sidik yang sama hampir mustahil. Amplop digital ini menyembunyikan (garam) dan mengikat (sidik).'); done(); }
+      if (Object.keys(res).length === cases.length) { say(msg, '', 'Sidik yang sama berarti teksnya sama, karena mencari teks lain dengan sidik yang sama hampir mustahil. Amplop digital ini menyembunyikan (garam) dan mengikat (sidik).'); done(); }
     }))))));
   host.append(box, msg);
   draw();
@@ -298,11 +298,11 @@ function ringRound(host, ctx, { done }) {
   function give(i) {
     if (stage) return;
     const to = (at + 1) % 5;
-    if (i !== to) { ctx.mistake(); shake(L.node); say(msg, 'bad', `Kertas berjalan searah lingkaran: dari ${SAKU[at][0]} ke ${SAKU[to][0]}.`); return; }
+    if (i !== to) { ctx.mistake(); shake(L.node); say(msg, 'bad', `Kertas berjalan searah lingkaran, yaitu dari ${SAKU[at][0]} ke ${SAKU[to][0]}.`); return; }
     L.paper(at, num(P[at]), 'baru'); L.mark(at, 'pegang', false); L.mark(i, 'pegang'); ctx.sound.tap();
     at = i;
     if (i === 0) {
-      stage = 1; say(msg, 'info', `Kertas kembali ke Ani: ${num(P[4])}. Apa yang dilakukan Ani?`);
+      stage = 1; say(msg, 'info', `Kertas kembali ke Ani dengan angka ${num(P[4])}. Apa yang dilakukan Ani?`);
       bar.replaceChildren(button(`− ${num(RAND)} (angka acak)`, () => calc('kurang')), button('÷ 5', () => calc('bagi')));
     } else say(msg, 'info', `${SAKU[i][0]} menambahkan uang sakunya. Ketuk penerima berikutnya.`);
   }
@@ -312,7 +312,7 @@ function ringRound(host, ctx, { done }) {
     ctx.sound.tap();
     if (op === 'kurang') { if (total != null) return; total = P[4] - RAND; L.center(`Jumlah ${rp(total)}`); say(msg, 'info', `${num(P[4])} − ${num(RAND)} = ${num(total)}: jumlah uang saku kelima sahabat. Sekarang rata-ratanya.`); return; }
     bar.replaceChildren(); L.center(`Rata-rata ${rp(total / 5)}`);
-    say(msg, '', `Jumlah ${rp(total)}, rata-rata ${rp(total / 5)}. Setiap orang hanya melihat angka besar yang tercampur angka acak Ani, jadi tidak ada yang tahu uang saku orang lain.`); done();
+    say(msg, '', `Jumlahnya ${rp(total)}, dan rata-ratanya ${rp(total / 5)}. Setiap orang hanya melihat angka besar yang tercampur angka acak Ani, jadi tidak ada yang tahu uang saku orang lain.`); done();
   }
   host.append(L.node, bar, msg);
 }
@@ -322,7 +322,7 @@ function leakRound(host, ctx, { done }) {
   let P = ring(); const pick = new Set(); let stage = 0; let busy = false;
   const L = lingkar({ onPerson: (i) => tap(i) });
   const bar = el('div', { class: 'aj22-tombol' });
-  const msg = el('p', { class: 'reveal info' }, 'Semua kertas sudah berpindah. Dua orang diam-diam saling menunjukkan kertas yang mereka tulis dan terima. Ketuk dua orang yang bersekongkol: bisakah mereka membongkar uang saku seseorang?');
+  const msg = el('p', { class: 'reveal info' }, 'Semua kertas sudah berpindah. Dua orang diam-diam saling menunjukkan kertas yang mereka tulis dan terima. Ketuk dua orang yang bersekongkol. Bisakah mereka membongkar uang saku seseorang?');
   const drawP = () => SAKU.forEach((_, i) => L.paper(i, num(P[i])));
   drawP();
   function tap(i) {
@@ -333,21 +333,21 @@ function leakRound(host, ctx, { done }) {
     const [a, b] = [...pick].sort((x, y) => x - y);
     const gap = (b - a + 5) % 5;
     if (gap === 1 || gap === 4) {
-      busy = true; say(msg, 'info', `${SAKU[a][0]} dan ${SAKU[b][0]} duduk bersebelahan: kertas mereka tidak membongkar siapa pun. Coba pasangan lain.`);
+      busy = true; say(msg, 'info', `${SAKU[a][0]} dan ${SAKU[b][0]} duduk bersebelahan, jadi kertas mereka tidak membongkar siapa pun. Coba pasangan lain.`);
       setTimeout(() => { pick.forEach((k) => L.mark(k, 'sekongkol', false)); pick.clear(); busy = false; }, 1800); return;
     }
     const [s, mid] = gap === 2 ? [a, (a + 1) % 5] : [b, (b + 1) % 5];
     const e = (mid + 1) % 5;
     stage = 1; ctx.sound.good(); L.note(mid, rp(SAKU[mid][1])); L.mark(mid, 'bocor');
     L.paper(s, num(P[s]), 'sorot'); L.paper(mid, num(P[mid]), 'sorot');
-    say(msg, 'info', `${SAKU[s][0]} menulis ${num(P[s])} dan ${SAKU[e][0]} menerima ${num(P[mid])}. Selisihnya ${rp(P[mid] - P[s])}: uang saku ${SAKU[mid][0]} terbongkar! Sekarang lihat bila Ani memilih angka acak kecil.`);
+    say(msg, 'info', `${SAKU[s][0]} menulis ${num(P[s])} dan ${SAKU[e][0]} menerima ${num(P[mid])}. Selisihnya ${rp(P[mid] - P[s])}, jadi uang saku ${SAKU[mid][0]} terbongkar! Sekarang lihat jika Ani memilih angka acak kecil.`);
     bar.replaceChildren(...[[RAND, num(RAND)], [10, '10']].map(([v, l]) => button(`Angka acak ${l}`, () => small(v))));
   }
   function small(v) {
     if (stage !== 1) return;
-    if (v !== 10) { say(msg, 'info', 'Itu angka acak yang sekarang. Coba angka acak yang kecil.'); return; }
+    if (v !== 10) { say(msg, 'info', 'Itu angka acak yang sekarang. Coba pilih angka acak yang kecil.'); return; }
     stage = 2; ctx.sound.tap(); P = ring(10); drawP(); L.paper(0, num(P[0]), 'sorot'); bar.replaceChildren();
-    say(msg, '', `Dengan angka acak 10, Budi menerima ${num(P[0])} dan langsung menebak uang saku Ani sekitar ${rp(50000)}. Angka acak harus besar dan tidak tertebak, dan cara melingkar ini rapuh bila dua orang bersekongkol.`); done();
+    say(msg, '', `Dengan angka acak 10, Budi menerima ${num(P[0])} dan langsung menebak uang saku Ani sekitar ${rp(50000)}. Angka acak harus besar dan tidak tertebak, dan cara melingkar ini rapuh jika dua orang bersekongkol.`); done();
   }
   host.append(L.node, bar, msg);
 }
@@ -383,11 +383,11 @@ function bossRound(host, ctx, { done }) {
   const at = [null, null, null]; let sel = null; let stage = 0; const coal = new Set();
   const want = [0, 1, 2];
   const drawChips = () => chips.replaceChildren(el('small', null, `Uang saku Ani ${rp(50000)} dipecah:`), ...BAGI[0].map((v, k) => onTap(el('button', { class: `aj22-trik ${sel === k ? 'on' : ''} ${at[k] != null ? 'pakai' : ''}`, type: 'button', 'data-k': k, disabled: at[k] != null }, `${rp(v)}${at[k] != null ? ` → ${SAKU[at[k]][0]}` : ''}`), () => { if (stage) return; sel = k; ctx.sound.tap(); drawChips(); })));
-  say(msg, 'info', 'Cara lebih kuat: setiap orang memecah uang sakunya menjadi 3 bagian, menyimpan 1, dan memberikan 2 bagian kepada dua orang berikutnya searah lingkaran. Ketuk bagian Ani, lalu orang yang memegangnya.');
+  say(msg, 'info', 'Ada cara yang lebih kuat. Setiap orang memecah uang sakunya menjadi 3 bagian, menyimpan 1, dan memberikan 2 bagian kepada dua orang berikutnya searah lingkaran. Ketuk bagian Ani, lalu ketuk orang yang memegangnya.');
   function tapPerson(i) {
     if (stage === 0) {
       if (sel == null) { say(msg, 'info', 'Ketuk dulu salah satu bagian uang saku Ani.'); return; }
-      if (!want.includes(i)) { ctx.mistake(); shake(L.node); say(msg, 'bad', `Aturannya: Ani menyimpan satu bagian dan memberi dua bagian kepada Budi dan Citra (dua orang berikutnya).`); return; }
+      if (!want.includes(i)) { ctx.mistake(); shake(L.node); say(msg, 'bad', `Menurut aturannya, Ani menyimpan satu bagian dan memberi dua bagian kepada Budi dan Citra (dua orang berikutnya).`); return; }
       if (at.includes(i)) { ctx.mistake(); shake(L.node); say(msg, 'bad', `${SAKU[i][0]} sudah memegang satu bagian Ani. Setiap orang hanya boleh menerima satu bagian.`); return; }
       at[sel] = i; sel = null; ctx.sound.tap(); drawChips();
       if (at.every((x) => x != null)) {
@@ -398,7 +398,7 @@ function bossRound(host, ctx, { done }) {
         bar.replaceChildren(button('Σ Jumlahkan pengumuman', () => {
           if (stage !== 1) return; stage = 2; bar.replaceChildren(); ctx.sound.good();
           L.center(`${rp(held.reduce((a, b) => a + b, 0))} ÷ 5 = ${rp(65000)}`);
-          say(msg, 'info', `Jumlahnya tetap ${rp(325000)}, rata-rata ${rp(65000)}. Sekarang uji keamanannya: ketuk anggota persekongkolan (boleh 1 sampai 4 orang). Berapa orang yang dibutuhkan untuk membongkar uang saku seseorang?`);
+          say(msg, 'info', `Jumlahnya tetap ${rp(325000)}, dan rata-ratanya ${rp(65000)}. Sekarang uji keamanannya. Ketuk anggota persekongkolan (boleh 1 sampai 4 orang). Berapa orang yang dibutuhkan untuk membongkar uang saku seseorang?`);
         }, 'primary'));
       }
       return;
@@ -409,10 +409,10 @@ function bossRound(host, ctx, { done }) {
     const S = [...coal];
     if (!S.length) return;
     const leak = bocor(S);
-    if (!leak.length) { say(msg, 'info', `${S.length} orang bersekongkol (${S.map((k) => SAKU[k][0]).join(', ')}): tidak ada uang saku yang terbongkar.${S.length < 4 ? ' Tambah anggotanya.' : ''}`); return; }
+    if (!leak.length) { say(msg, 'info', `Ada ${S.length} orang yang bersekongkol (${S.map((k) => SAKU[k][0]).join(', ')}), tetapi tidak ada uang saku yang terbongkar.${S.length < 4 ? ' Tambah anggotanya.' : ''}`); return; }
     leak.forEach((k) => L.mark(k, 'bocor'));
     stage = 3;
-    say(msg, '', `Baru ${S.length} orang bersekongkol yang bisa membongkar uang saku ${leak.map((k) => SAKU[k][0]).join(', ')}: ${rp(325000)} dikurangi uang saku mereka sendiri. Dengan pembagian rahasia, persekongkolan 1 sampai 3 orang tidak membongkar siapa pun.`);
+    say(msg, '', `Dibutuhkan ${S.length} orang yang bersekongkol untuk membongkar uang saku ${leak.map((k) => SAKU[k][0]).join(', ')}, yaitu dengan menghitung ${rp(325000)} dikurangi uang saku mereka sendiri. Dengan pembagian rahasia, persekongkolan 1 sampai 3 orang tidak membongkar siapa pun.`);
     done();
   }
   host.append(L.node, chips, bar, msg);
@@ -420,34 +420,34 @@ function bossRound(host, ctx, { done }) {
 }
 
 const HEAD22 = {
-  akhir: ['Undian Curang', 'Arisan RT pindah ke grup daring. Cara undiannya: setiap anggota menyebut angka 0 sampai 5, angka dijumlahkan, lalu sisa bagi 6 menentukan kursi pemenang. Masalahnya, orang yang bicara paling akhir sudah tahu angka orang lain. Ketuk angka Pak Darto supaya dirinya sendiri menang.'],
-  amplop: ['Undian Amplop', 'Supaya tidak ada yang bisa menunggu angka orang lain, setiap anggota mengunci angkanya di amplop lebih dulu, baru semua amplop dibuka bersama. Tekan Buka bersama, jumlahkan angkanya, lalu tentukan kursi pemenang dari sisa bagi 6.'],
+  akhir: ['Undian Curang', 'Arisan RT pindah ke grup daring. Cara undiannya, setiap anggota menyebut angka 0 sampai 5, angka dijumlahkan, lalu sisa bagi 6 menentukan kursi pemenang. Masalahnya, orang yang berbicara paling akhir sudah tahu angka orang lain. Ketuk angka Pak Darto supaya dirinya sendiri menang.'],
+  amplop: ['Undian Amplop', 'Supaya tidak ada yang bisa menunggu angka orang lain, setiap anggota mengunci angkanya di amplop lebih dulu, lalu semua amplop dibuka bersama. Tekan Buka bersama, jumlahkan angkanya, lalu tentukan kursi pemenang dari sisa bagi 6.'],
   sekongkol: ['Persekongkolan', 'Lima anggota bersekongkol menulis angka yang sama, tetapi Bu Sari jujur dan memilih angkanya secara acak. Selama ada satu orang jujur, hasil undian tetap acak. Pilih angka Bu Sari dan lihat siapa yang menang.'],
-  tangkap: ['Tangkap Pencurang', 'Ada anggota yang mencoba curang dengan trik amplop. Buka petunjuk satu per satu, lalu tunjuk pencurangnya dan triknya.'],
+  tangkap: ['Tangkap Pencurang', 'Ada anggota yang mencoba curang dengan trik amplop. Buka petunjuk satu per satu, lalu tunjuk pencurang dan triknya.'],
   celah: ['Tutup Celahnya', 'Setiap kecurangan bisa ditutup dengan aturan undian, misalnya amplop yang menolak dibuka dianggap kalah. Pasangkan setiap kejadian dengan aturan penutupnya, lalu pilah sifat yang dijaga aturan itu.'],
-  sidik: ['Sidik Digital', 'Di grup daring, amplop diganti mesin sidik: angka dimasukkan dan keluar kode sidik yang tidak bisa dibalik. Bila angkanya hanya 0 sampai 5, Tim Rudi cukup mencoba semuanya. Garam, yaitu kata rahasia yang ditambahkan ke angka sebelum masuk mesin, membuat tebakan itu gagal. Coba mesin sidik tanpa garam dan dengan garam.'],
+  sidik: ['Sidik Digital', 'Di grup daring, amplop diganti dengan mesin sidik. Angka dimasukkan, lalu keluar kode sidik yang tidak bisa dibalik. Jika angkanya hanya 0 sampai 5, Tim Rudi cukup mencoba semuanya. Garam, yaitu kata rahasia yang ditambahkan ke angka sebelum masuk mesin, membuat tebakan itu gagal. Coba mesin sidik tanpa garam dan dengan garam.'],
   lingkar: ['Rata-rata Rahasia', 'Lima sahabat ingin tahu rata-rata uang saku tanpa ada yang tahu uang saku orang lain. Ani menulis angka acak ditambah uang sakunya, lalu kertas berpindah melingkar dan setiap orang menambahkan uang sakunya. Jalankan kertasnya, lalu hitung rata-ratanya setelah angka acak dikurangkan.'],
-  bocor: ['Kertas yang Bocor', 'Cara kertas melingkar bisa bocor bila dua orang bersekongkol saling menunjukkan kertas yang mereka tulis dan terima. Selisih kedua kertas itu membongkar uang saku orang di antara mereka. Ketuk dua orang yang bersekongkol.'],
-  ancam: ['Kartu Ancaman', 'Protokol undian hanya mencegah satu jenis ancaman, yaitu pemenang yang diatur. Ancaman lain, seperti penipuan investasi atau akun yang dibajak, butuh perlindungan lain. Pilah setiap kartu ancaman.'],
-  boss: ['Pembagian Rahasia', 'Cara yang lebih kuat: setiap orang memecah uang sakunya menjadi 3 bagian acak, menyimpan 1, dan memberikan 2 bagian kepada orang lain. Jumlah semua bagian tetap sama dengan jumlah uang saku. Hitung berapa orang yang harus bersekongkol untuk membongkar uang saku seseorang.'],
+  bocor: ['Kertas yang Bocor', 'Cara kertas melingkar bisa bocor jika dua orang bersekongkol saling menunjukkan kertas yang mereka tulis dan terima. Selisih kedua kertas itu membongkar uang saku orang di antara mereka. Ketuk dua orang yang bersekongkol.'],
+  ancam: ['Kartu Ancaman', 'Protokol undian hanya mencegah satu jenis ancaman, yaitu pemenang yang diatur. Ancaman lain, seperti penipuan investasi atau akun yang dibajak, membutuhkan perlindungan lain. Pilah setiap kartu ancaman.'],
+  boss: ['Pembagian Rahasia', 'Ada cara yang lebih kuat. Setiap orang memecah uang sakunya menjadi 3 bagian acak, menyimpan 1, dan memberikan 2 bagian kepada orang lain. Jumlah semua bagian tetap sama dengan jumlah uang saku. Hitung berapa orang yang harus bersekongkol untuk membongkar uang saku seseorang.'],
 };
 
 export default {
   id: 'sma-22-arisan-jujur',
   title: 'Arisan yang Jujur',
-  topic: 'Protokol keamanan: undian adil, amplop terkunci (komitmen), fungsi hash dan garam, serta komputasi rahasia bersama',
+  topic: 'Protokol keamanan dengan undian adil, amplop terkunci (komitmen), fungsi hash dan garam, serta komputasi rahasia bersama',
   jenjang: 'sma',
   age: '16–18 th',
   icon: '✉️',
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid menemukan celah pada undian yang bergantung pada satu orang atau orang terakhir, menghitung undian amplop terkunci dan menunjukkan bahwa persekongkolan tidak berguna selama satu anggota jujur, merumuskan sifat menyembunyikan dan mengikat, memakai sidik dengan garam sebagai amplop digital, menghitung rata-rata rahasia, dan membedakan apa yang bisa dan tidak bisa dilindungi sebuah protokol.',
+  goal: 'Murid menemukan celah pada undian yang bergantung pada satu orang atau orang terakhir, dan menunjukkan bahwa persekongkolan tidak berguna dalam undian amplop terkunci selama satu anggota jujur. Murid juga merumuskan sifat menyembunyikan dan mengikat, memakai sidik dengan garam sebagai amplop digital, menghitung rata-rata rahasia, dan membedakan apa yang bisa dan tidak bisa dilindungi sebuah protokol.',
   extraModes: [
     { id: 'undian', icon: '✉️', label: 'Undian Amplop', desc: '4–6 pemain bergiliran memasukkan angka rahasia. Amplop terkunci, lalu dibuka bersama dan pemenang dihitung.', create: createDraw },
     { id: 'curang', icon: '🎭', label: 'Coba Curang', desc: 'Atur angka para pencurang dan lihat peluang setiap anggota menang, dengan cara "orang terakhir" dan dengan amplop terkunci.', create: createCheat },
-    { id: 'sidik', icon: '🔏', label: 'Sidik Digital', desc: 'Mesin sidik rekaan: tebak angka dari sidik tanpa garam dan dengan garam, lalu periksa pembukaan.', create: createHash },
-    { id: 'rata', icon: '⭕', label: 'Rata-rata Rahasia', desc: 'Simulasi duduk melingkar: lihat kertas yang diterima setiap pemain dan apa yang terbongkar bila dua pemain bersekongkol.', create: createRing },
+    { id: 'sidik', icon: '🔏', label: 'Sidik Digital', desc: 'Pakai mesin sidik rekaan. Tebak angka dari sidik tanpa garam dan dengan garam, lalu periksa pembukaan.', create: createHash },
+    { id: 'rata', icon: '⭕', label: 'Rata-rata Rahasia', desc: 'Lima orang duduk melingkar. Lihat kertas yang diterima setiap pemain dan apa yang terbongkar jika dua pemain bersekongkol.', create: createRing },
     { id: 'giliran', icon: '🕵️', label: 'Tim Pencurang', desc: 'Satu tim diam-diam memakai satu celah. Tim lain menebak celah dan aturan penutupnya.', create: createTeams },
   ],
   create(root, ctx) {
@@ -468,19 +468,19 @@ export default {
       else if (r === 3) { go('tangkap', 4); catchRound(area, ctx, { cheat, done: () => next(5000) }); }
       else if (r === 4) {
         go('celah', 4);
-        pairRound(area, ctx, { left: RULES.map((x) => x[0]), right: RULES.map((x) => x[1]), bad: 'Aturan itu tidak menutup celah kejadian ini.', end: 'Semua celah tertutup.', done: () => setTimeout(() => {
+        pairRound(area, ctx, { left: RULES.map((x) => x[0]), right: RULES.map((x) => x[1]), bad: 'Aturan itu tidak menutup celah kejadian ini.', end: 'Semua celah sudah tertutup.', done: () => setTimeout(() => {
           area.replaceChildren();
-          sortRound(area, ctx, { cards: SIFAT, bins: KOTAK_SIFAT, intro: 'Amplop yang baik menyembunyikan (isinya tidak terlihat) dan mengikat (isinya tidak bisa diganti). Trik mana melanggar sifat yang mana? Ketuk trik, lalu kotaknya.', wrong: (c) => (c[1] === 'bukan' ? 'Menolak membuka tidak mengintip dan tidak mengganti angka: itu membatalkan undian.' : c[1] === 'sembunyi' ? 'Mengintip berarti isi amplop terlihat sebelum waktunya.' : 'Trik ini mengganti atau memilih angka setelah amplop dikunci.'), end: 'Intip Amplop melanggar sifat menyembunyikan; Dua Angka dan Tukar Amplop melanggar sifat mengikat; Tolak Buka adalah pembatalan, ditangani aturan "tidak dibuka dianggap 0".', done: () => next(6500) });
+          sortRound(area, ctx, { cards: SIFAT, bins: KOTAK_SIFAT, intro: 'Amplop yang baik menyembunyikan (isinya tidak terlihat) dan mengikat (isinya tidak bisa diganti). Trik mana melanggar sifat yang mana? Ketuk trik, lalu ketuk kotaknya.', wrong: (c) => (c[1] === 'bukan' ? 'Menolak membuka tidak berarti mengintip atau mengganti angka. Itu berarti membatalkan undian.' : c[1] === 'sembunyi' ? 'Mengintip berarti isi amplop terlihat sebelum waktunya.' : 'Trik ini mengganti atau memilih angka setelah amplop dikunci.'), end: 'Intip Amplop melanggar sifat menyembunyikan. Dua Angka dan Tukar Amplop melanggar sifat mengikat. Tolak Buka adalah pembatalan, yang ditangani dengan aturan "tidak dibuka dianggap 0".', done: () => next(6500) });
         }, 2200) });
       } else if (r === 5) { go('sidik', 5); hashRound(area, ctx, { done: () => next(6500) }); }
       else if (r === 6) { go('lingkar', 6); ringRound(area, ctx, { done: () => next(6500) }); }
       else if (r === 7) { go('bocor', 6); leakRound(area, ctx, { done: () => next(7000) }); }
       else if (r === 8) {
         go('ancam', 7);
-        sortRound(area, ctx, { cards: LIMITS.map(([t, yes]) => [t, yes ? 'ya' : 'tidak']), bins: [['ya', '🛡️ Dicegah protokol undian'], ['tidak', '🧰 Butuh perlindungan lain']], intro: 'Ketuk kartu ancaman, lalu kotaknya. Protokol undian hanya mengatur cara memilih pemenang.', wrong: (c) => (c[1] === 'ya' ? 'Inilah celah yang ditutup amplop terkunci.' : 'Protokol undian tidak bisa mencegah ini.'), end: 'Hanya kartu pemilih angka terakhir yang dicegah protokol. Sekarang pasangkan yang lain dengan perlindungannya.', done: () => setTimeout(() => {
+        sortRound(area, ctx, { cards: LIMITS.map(([t, yes]) => [t, yes ? 'ya' : 'tidak']), bins: [['ya', '🛡️ Dicegah protokol undian'], ['tidak', '🧰 Membutuhkan perlindungan lain']], intro: 'Ketuk kartu ancaman, lalu ketuk kotaknya. Protokol undian hanya mengatur cara memilih pemenang.', wrong: (c) => (c[1] === 'ya' ? 'Inilah celah yang ditutup amplop terkunci.' : 'Protokol undian tidak bisa mencegah ini.'), end: 'Hanya kartu pemilih angka terakhir yang dicegah protokol. Sekarang pasangkan yang lain dengan perlindungannya.', done: () => setTimeout(() => {
           area.replaceChildren();
           const rest = LIMITS.filter((l) => !l[1]);
-          pairRound(area, ctx, { left: rest.map((l) => l[0]), right: rest.map((l) => l[2]), tag: 'bcde', bad: 'Perlindungan itu untuk ancaman lain.', end: 'Protokol membuat undian adil, tetapi penipuan, OTP, bukti transfer, dan privasi butuh perlindungan lain.', done: () => next(6500) });
+          pairRound(area, ctx, { left: rest.map((l) => l[0]), right: rest.map((l) => l[2]), tag: 'bcde', bad: 'Perlindungan itu untuk ancaman lain.', end: 'Protokol membuat undian adil, tetapi penipuan, OTP, bukti transfer, dan privasi membutuhkan perlindungan lain.', done: () => next(6500) });
         }, 2600) });
       } else { go('boss', 'Bos'); bossRound(area, ctx, { done: () => next(8000) }); }
     }
@@ -513,7 +513,7 @@ function createDraw(root, ctx) {
       return;
     }
     const i = nums.length;
-    wrap.replaceChildren(el('p', { class: 'prompt' }, `${ANGGOTA[i]}: ketuk angkamu (0–${n - 1}). Pemain lain berpaling!`), envelopes(nums, false), el('div', { class: 'aw-angka' }, Array.from({ length: n }, (_, x) => onTap(el('button', { class: 'opt', type: 'button' }, el('span', { class: 'opt-label' }, x)), () => { ctx.sound.tap(); turn(n, [...nums, x]); }))),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, `${ANGGOTA[i]}, ketuk angkamu (0–${n - 1}). Pemain lain berpaling!`), envelopes(nums, false), el('div', { class: 'aw-angka' }, Array.from({ length: n }, (_, x) => onTap(el('button', { class: 'opt', type: 'button' }, el('span', { class: 'opt-label' }, x)), () => { ctx.sound.tap(); turn(n, [...nums, x]); }))),
       el('div', { class: 'kode-baris' }, button('🎲 Pilih acak', () => { ctx.sound.tap(); turn(n, [...nums, ctx.rand.int(0, n - 1)]); })));
   };
   setup();
@@ -530,10 +530,10 @@ function createCheat(root, ctx) {
     else if (!honest) prob[winner([cheat[0], cheat[1], 1, cheat[2], cheat[3], cheat[4]])] = 1;
     else for (let h = 0; h < 6; h++) prob[winner([cheat[0], cheat[1], h, cheat[2], cheat[3], cheat[4]])] += 1 / 6;
     wrap.replaceChildren(el('p', { class: 'prompt' }, 'Coba curang'), el('div', { class: 'seg' }, [['amplop', '✉️ Amplop terkunci'], ['akhir', '🗣️ Pak Darto bicara terakhir']].map(([v, l]) => onTap(el('button', { class: `seg-btn ${mode === v ? 'on' : ''}`, type: 'button' }, l), () => { mode = v; draw(); }))),
-      mode === 'akhir' ? el('div', { class: 'aw-atur' }, el('span', null, 'Pak Darto ingin yang menang:'), el('div', { class: 'seg' }, ANGGOTA.map((a, i) => onTap(el('button', { class: `seg-btn ${target === i ? 'on' : ''}`, type: 'button' }, a), () => { target = i; draw(); }))))
+      mode === 'akhir' ? el('div', { class: 'aw-atur' }, el('span', null, 'Pak Darto ingin yang menang'), el('div', { class: 'seg' }, ANGGOTA.map((a, i) => onTap(el('button', { class: `seg-btn ${target === i ? 'on' : ''}`, type: 'button' }, a), () => { target = i; draw(); }))))
         : el('div', { class: 'aw-atur' }, ...[0, 1, 3, 4, 5].map((p, j) => el('div', { class: 'aw-atur-baris' }, el('span', null, `${ANGGOTA[p]} (curang)`), el('div', { class: 'seg' }, [0, 1, 2, 3, 4, 5].map((x) => onTap(el('button', { class: `seg-btn ${cheat[j] === x ? 'on' : ''}`, type: 'button' }, x), () => { cheat[j] = x; draw(); }))))), el('div', { class: 'aw-atur-baris' }, el('span', null, 'Bu Sari'), el('div', { class: 'seg' }, [[true, 'jujur, acak 0–5'], [false, 'ikut bersekongkol, menulis 1']].map(([v, l]) => onTap(el('button', { class: `seg-btn ${honest === v ? 'on' : ''}`, type: 'button' }, l), () => { honest = v; draw(); }))))),
       el('div', { class: 'aw-peluang' }, ANGGOTA.map((a, i) => el('div', { class: 'aw-peluang-kol' }, el('small', null, `${Math.round(prob[i] * 100)}%`), el('div', { class: 'aw-peluang-jalur' }, el('i', { style: { height: `${prob[i] * 100}%` } })), el('span', null, a)))),
-      el('p', { class: 'reveal info' }, mode === 'akhir' ? 'Orang terakhir yang tahu semua angka bisa memilih pemenang: peluangnya 100%.' : honest ? 'Apa pun angka para pencurang, setiap anggota tetap berpeluang 1/6 selama Bu Sari memilih acak.' : 'Jika semua anggota bersekongkol, mereka memang bisa memilih pemenang; satu anggota jujur sudah cukup untuk mencegahnya.'));
+      el('p', { class: 'reveal info' }, mode === 'akhir' ? 'Orang terakhir yang tahu semua angka bisa memilih pemenang, jadi peluangnya 100%.' : honest ? 'Apa pun angka para pencurang, setiap anggota tetap berpeluang 1/6 selama Bu Sari memilih acak.' : 'Jika semua anggota bersekongkol, mereka memang bisa memilih pemenang. Namun, satu anggota jujur sudah cukup untuk mencegahnya.'));
   };
   draw();
 }
@@ -549,9 +549,9 @@ function createHash(root, ctx) {
   const words = ['kursi', 'hijau', 'pelangi', 'meja', 'biru', 'hujan', 'gunung', 'sepeda', 'kopi', 'layang'];
   const newGame = (salt) => {
     const x = ctx.rand.int(0, 5); const s = salt ? `${x}-${ctx.rand.pick(words)}-${ctx.rand.pick(words)}-${ctx.rand.int(10, 99)}` : String(x); const h = sidik(s); const tried = [];
-    const drawG = () => game.replaceChildren(el('p', { class: 'aw-catat' }, `Sidik rahasia: ${h} ${salt ? '(dengan garam)' : '(tanpa garam)'}`), el('div', { class: 'seg' }, [0, 1, 2, 3, 4, 5].map((g) => onTap(el('button', { class: `seg-btn ${tried.includes(g) ? 'on' : ''}`, type: 'button' }, `coba ${g}`), () => { if (!tried.includes(g)) tried.push(g); drawG(); }))),
+    const drawG = () => game.replaceChildren(el('p', { class: 'aw-catat' }, `Sidik rahasianya ${h} ${salt ? '(dengan garam)' : '(tanpa garam)'}`), el('div', { class: 'seg' }, [0, 1, 2, 3, 4, 5].map((g) => onTap(el('button', { class: `seg-btn ${tried.includes(g) ? 'on' : ''}`, type: 'button' }, `coba ${g}`), () => { if (!tried.includes(g)) tried.push(g); drawG(); }))),
       el('div', { class: 'aw-sidik' }, tried.map((g) => el('code', { class: sidik(String(g)) === h ? 'cocok' : '' }, `${g} → ${sidik(String(g))}`))),
-      el('p', { class: 'aw-catat' }, tried.some((g) => sidik(String(g)) === h) ? `Ketemu: angkanya ${tried.find((g) => sidik(String(g)) === h)}.` : salt && tried.length === 6 ? `Tidak ada yang cocok: tanpa tahu garamnya, keenam angka tidak membantu. Teks aslinya ${s}.` : ''));
+      el('p', { class: 'aw-catat' }, tried.some((g) => sidik(String(g)) === h) ? `Angkanya ditemukan, yaitu ${tried.find((g) => sidik(String(g)) === h)}.` : salt && tried.length === 6 ? `Tidak ada yang cocok. Tanpa tahu garamnya, keenam angka tidak membantu. Teks aslinya adalah ${s}.` : ''));
     drawG();
   };
   wrap.append(el('p', { class: 'prompt' }, 'Mesin sidik rekaan'), el('label', { class: 'aw-label' }, 'Teks', input), out,
@@ -573,16 +573,16 @@ function createRing(root, ctx) {
       ...[[RAND, 'Angka acak besar'], [10, 'Angka acak 10']].map(([v, l]) => onTap(el('button', { class: `seg-btn ${r === v ? 'on' : ''}`, type: 'button' }, l), () => { r = v; draw(); }))),
     el('div', { class: 'seg' }, el('span', { class: 'aw-catat' }, 'Lihat sebagai:'), onTap(el('button', { class: `seg-btn ${view == null && !duo ? 'on' : ''}`, type: 'button' }, 'Guru (semua)'), () => { view = null; duo = false; draw(); }), ...SAKU.map(([nm], i) => onTap(el('button', { class: `seg-btn ${view === i ? 'on' : ''}`, type: 'button' }, nm), () => { view = i; duo = false; draw(); })), onTap(el('button', { class: `seg-btn ${duo ? 'on' : ''}`, type: 'button' }, 'Budi + Dodi bersekongkol'), () => { view = null; duo = true; draw(); })),
     box,
-    el('p', { class: 'reveal info' }, step < 5 ? `${step} dari 5 kertas berpindah.` : duo ? `Budi memegang ${num(papers[1])} (yang ia tulis) dan Dodi menerima ${num(papers[2])}: selisihnya ${rp(papers[2] - papers[1])} adalah uang saku Citra.` : r === 10 ? `Budi menerima ${num(papers[0])}: hampir pasti uang saku Ani sekitar ${rp(papers[0] - 10)}.` : `Ani: ${num(papers[4])} − ${num(r)} = ${rp(papers[4] - r)}; rata-rata ${rp((papers[4] - r) / 5)}.`));
+    el('p', { class: 'reveal info' }, step < 5 ? `Kertas sudah berpindah ${step} dari 5 kali.` : duo ? `Budi memegang ${num(papers[1])} (yang ia tulis) dan Dodi menerima ${num(papers[2])}. Selisihnya ${rp(papers[2] - papers[1])}, dan itulah uang saku Citra.` : r === 10 ? `Budi menerima ${num(papers[0])}: hampir pasti uang saku Ani sekitar ${rp(papers[0] - 10)}.` : `Ani: ${num(papers[4])} − ${num(r)} = ${rp(papers[4] - r)}; rata-rata ${rp((papers[4] - r) / 5)}.`));
   };
   draw();
 }
 
-const CHEATS = [['akhir', 'Bicara paling akhir setelah tahu semua angka', 'Semua angka dikunci di amplop lalu dibuka bersama'], ['tolak', 'Menolak membuka amplop ketika tahu akan kalah', 'Amplop yang tidak dibuka dianggap 0 atau pemiliknya kehilangan hak menang'], ['tukar', 'Menukar amplop setelah beberapa amplop dibuka', 'Segel ditandatangani dan amplop dipegang bersama di tengah meja'], ['tipis', 'Mengintip amplop tipis orang lain sebelum menulis', 'Amplop tebal atau kertas dilipat sampai tidak tembus pandang']];
+const CHEATS = [['akhir', 'Berbicara paling akhir setelah tahu semua angka', 'Semua angka dikunci di amplop lalu dibuka bersama'], ['tolak', 'Menolak membuka amplop ketika tahu akan kalah', 'Amplop yang tidak dibuka dianggap 0 atau pemiliknya kehilangan hak menang'], ['tukar', 'Menukar amplop setelah beberapa amplop dibuka', 'Segel ditandatangani dan amplop dipegang bersama di tengah meja'], ['tipis', 'Mengintip amplop tipis orang lain sebelum menulis', 'Amplop tebal atau kertas dilipat sampai tidak tembus pandang']];
 const STORY = {
-  akhir: (w) => [`Undian lewat grup: lima anggota menyebut angka satu per satu.`, `Anggota terakhir menunggu lama, lalu menyebut angkanya.`, `Pemenangnya ${w}, sahabat anggota terakhir.`],
-  tolak: (w) => ['Lima amplop sudah dibuka bergiliran.', 'Satu anggota tiba-tiba berkata, "Amplop saya ketinggalan di rumah, undian diulang saja."', `Jika dihitung tanpa amplopnya, pemenangnya ${w}.`],
-  tukar: (w) => ['Amplop dibuka satu per satu oleh pemiliknya.', 'Seorang anggota keluar sebentar mengambil minum dengan amplop di saku.', `Saat amplopnya dibuka, angkanya tepat membuat ${w} menang.`],
+  akhir: (w) => [`Dalam undian lewat grup, lima anggota menyebut angka satu per satu.`, `Anggota terakhir menunggu lama, lalu menyebut angkanya.`, `Pemenangnya ${w}, sahabat anggota terakhir.`],
+  tolak: (w) => ['Lima amplop sudah dibuka bergiliran.', 'Satu anggota tiba-tiba berkata, "Amplop saya tertinggal di rumah, undiannya diulang saja."', `Jika dihitung tanpa amplopnya, pemenangnya ${w}.`],
+  tukar: (w) => ['Amplop dibuka satu per satu oleh pemiliknya.', 'Seorang anggota keluar sebentar mengambil minum dengan amplop di saku.', `Ketika amplopnya dibuka, angkanya tepat membuat ${w} menang.`],
   tipis: (w) => ['Amplop dikumpulkan di atas meja dekat jendela yang terang.', 'Seorang anggota menulis paling lambat sambil memandangi amplop lain.', `Hasilnya ${w} menang dengan angka yang "pas sekali".`],
 };
 function createTeams(root, ctx) {
@@ -607,10 +607,10 @@ function createTeams(root, ctx) {
       }))));
       const askRule = () => area.replaceChildren(el('p', { class: 'aw-catat' }, 'Aturan apa yang menutupnya?'), el('div', { class: 'opts', style: { '--cols': 2 } }, ctx.rand.shuffle(CHEATS.slice()).map(([c, , rule]) => onTap(el('button', { class: 'opt', type: 'button' }, el('span', { class: 'opt-label' }, rule)), (e) => {
         if (stage !== 1) return; stage = 2; const ok = c === id; if (ok) got++; e.currentTarget.classList.add(ok ? 'right' : 'wrong'); ctx.sound[ok ? 'good' : 'bad']();
-        pts[b] += got; say(msg, got ? '' : 'bad', `Tim ${b + 1} mendapat ${got} poin. Aturan penutupnya: ${CHEATS.find((x) => x[0] === id)[2].toLowerCase()}.`);
+        pts[b] += got; say(msg, got ? '' : 'bad', `Tim ${b + 1} mendapat ${got} poin. Aturan penutupnya adalah ${CHEATS.find((x) => x[0] === id)[2].toLowerCase()}.`);
         k++; setTimeout(secret, 3000);
       }))));
-      wrap.replaceChildren(scoreBar(pts, b), el('p', { class: 'prompt' }, `Tim ${b + 1}: apa yang terjadi di arisan bulan ini?`), el('ol', { class: 'aw-cerita' }, story.map((s) => el('li', null, s))), area, msg);
+      wrap.replaceChildren(scoreBar(pts, b), el('p', { class: 'prompt' }, `Tim ${b + 1}, apa yang terjadi di arisan bulan ini?`), el('ol', { class: 'aw-cerita' }, story.map((s) => el('li', null, s))), area, msg);
       askCheat();
     }
     secret();

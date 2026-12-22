@@ -278,11 +278,11 @@ function run(T, sql) {
       for (const c of cols) if (!t.cols.includes(c)) fail(`Kolom ${c} tidak ada di tabel ${s.table}.`);
       const added = [];
       for (const r of s.rows) {
-        if (r.length !== cols.length) fail(`Banyak nilai (${r.length}) tidak sama dengan banyak kolom (${cols.length}).`);
+        if (r.length !== cols.length) fail(`Jumlah nilai (${r.length}) tidak sama dengan jumlah kolom (${cols.length}).`);
         const row = Object.fromEntries(t.cols.map((c) => [c, null]));
         cols.forEach((c, i) => { row[c] = evalExpr(r[i], { col: () => fail('VALUES hanya boleh berisi nilai, bukan nama kolom. Teks ditulis di antara tanda petik tunggal.'), agg: () => fail('SUM atau COUNT tidak bisa dipakai di VALUES.') }); });
         if (row[t.pk] === null) fail(`Kunci primer ${t.pk} wajib diisi.`);
-        if ([...t.rows, ...added].some((x) => x[t.pk] === row[t.pk])) fail(`Kunci primer ${t.pk} = ${row[t.pk]} sudah ada. Setiap baris harus punya kunci primer yang berbeda.`);
+        if ([...t.rows, ...added].some((x) => x[t.pk] === row[t.pk])) fail(`Kunci primer ${t.pk} = ${row[t.pk]} sudah ada. Setiap baris harus memiliki kunci primer yang berbeda.`);
         fkCheck(T, s.table, row); added.push(row);
       }
       t.rows.push(...added); results.push({ kind: 'info', text: `${added.length} baris ditambahkan ke tabel ${s.table}.`, table: s.table });

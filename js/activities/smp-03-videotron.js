@@ -26,7 +26,7 @@ export const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) 
 export function sizeSteps(wm, hm, fps = 25, seconds = 60) {
   const dots = wm * 100 * hm * 100;
   return [
-    { q: `Banyak titik: ${wm * 100} × ${hm * 100} =`, a: dots, unit: 'titik' },
+    { q: `Jumlah titik: ${wm * 100} × ${hm * 100} =`, a: dots, unit: 'titik' },
     { q: `Satu gambar penuh: ${fmt(dots)} titik × 3 byte =`, a: dots * 3, unit: 'byte' },
     { q: `Satu detik video (${fps} gambar): ${fmt(dots * 3)} × ${fps} =`, a: dots * 3 * fps, unit: 'byte' },
     { q: `${seconds} detik video: ${fmt(dots * 3 * fps)} × ${seconds} =`, a: dots * 3 * fps * seconds, unit: 'byte' },
@@ -43,14 +43,14 @@ export default {
   source: { name: 'CS Unplugged: Image Representation', url: 'https://www.csunplugged.org/en/topics/image-representation/' },
   rounds: 12,
   maxPlayers: 4,
-  goal: 'Murid menulis warna sebagai RGB dan #RRGGBB, menghitung ukuran gambar dan video tanpa pemampatan, mengubah grafik bunyi menjadi sampel dan sebaliknya, serta menjelaskan akibat sampel yang terlalu jarang.',
+  goal: 'Murid menulis warna sebagai RGB dan #RRGGBB dan menghitung ukuran gambar serta video tanpa pemampatan. Murid juga mengubah grafik bunyi menjadi sampel dan sebaliknya, serta menjelaskan akibat pengambilan sampel yang terlalu jarang.',
   extraModes: [
-    { id: 'pencampur', icon: '🔦', label: 'Pencampur Cahaya', desc: 'Tiga penggeser R, G, B dengan lingkaran cahaya bertumpuk dan kaca pembesar.', create: createMixer },
+    { id: 'pencampur', icon: '🔦', label: 'Pencampur Cahaya', desc: 'Geser R, G, dan B untuk mencampur tiga cahaya, lalu lihat hasilnya dengan kaca pembesar.', create: createMixer },
     { id: 'tebak', icon: '🎨', label: 'Tebak Warna', desc: 'Tebak warna dari kodenya, atau geser R, G, dan B sampai warnanya cocok.', create: createGuess },
     { id: 'kalkulator', icon: '🧮', label: 'Kalkulator Ukuran', desc: 'Hitung ukuran gambar dan video videotron langkah demi langkah.', create: createCalc },
     { id: 'sampel', icon: '🎵', label: 'Sampel Bunyi', desc: 'Taruh 12 sampel bunyi, ambil hanya setiap 2 sampel, lalu dengarkan bagaimana nadanya berubah.', create: createSamples },
     { id: 'pengumuman', icon: '📢', label: 'Rancang Pengumuman', desc: 'Pilih warna latar dan warna tulisan, lalu lihat rasio kontrasnya untuk menilai apakah mudah dibaca.', create: createPoster },
-    { id: 'tim', icon: '🤝', label: 'Warna Rahasia', desc: 'Tim A memilih warna rahasia. Tim B menirunya dengan penggeser. Makin kecil selisihnya, makin tinggi skornya.', create: createTeams },
+    { id: 'tim', icon: '🤝', label: 'Warna Rahasia', desc: 'Tim A memilih warna rahasia. Tim B menirunya dengan penggeser. Makin kecil selisih warnanya, makin tinggi skornya.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act videotron' });
@@ -70,11 +70,11 @@ export default {
       else if (r === 4) matchRound(wrap, ctx, { target: ctx.rand.pick(TARGETS), done: next });
       else if (r === 5) calcRound(wrap, ctx, { steps: sizeSteps(6, 3), prompt: 'Videotron 6 m × 3 m, jarak antartitik 1 cm, 3 byte per titik.', done: next });
       else if (r === 6) ask('Foto ponsel 4.000 × 3.000 piksel, 3 byte per piksel. Tanpa dimampatkan ukurannya … , padahal berkasnya hanya beberapa MB karena …', [['36 MB; berkasnya dimampatkan (misalnya JPEG)', true], ['12 MB; ponsel membuang warnanya'], ['36 MB; layar ponsel kecil'], ['7 MB; fotonya hitam putih']], 1);
-      else if (r === 7) sampleRound(wrap, ctx, { target: KENTONGAN, showCurve: true, prompt: 'Baca bunyi kentongan: ketuk nilai sampel di setiap waktu t.', done: next });
-      else if (r === 8) sampleRound(wrap, ctx, { target: PELUIT, showList: true, prompt: 'Bunyi disimpan sebagai deretan angka yang disebut sampel. Taruh sampel bunyi peluit di bawah pada grafik: ketuk titik yang tepat untuk setiap waktu t, lalu tekan Periksa.', done: next });
+      else if (r === 7) sampleRound(wrap, ctx, { target: KENTONGAN, showCurve: true, prompt: 'Baca bunyi kentongan dengan mengetuk nilai sampel di setiap waktu t.', done: next });
+      else if (r === 8) sampleRound(wrap, ctx, { target: PELUIT, showList: true, prompt: 'Bunyi disimpan sebagai deretan angka yang disebut sampel. Taruh sampel bunyi peluit di bawah ini pada grafik. Ketuk titik yang tepat untuk setiap waktu t, lalu tekan Periksa.', done: next });
       else if (r === 9) ask('Bunyi mana yang getarannya lebih cepat, sehingga nadanya lebih tinggi?', [['Peluit', true], ['Kentongan'], ['Sama saja']], 3, graphView(PELUIT, { compare: KENTONGAN }));
-      else if (r === 10) ask('Hanya sampel t = 0, 2, 4, 6, 8, 10 dari peluit yang disimpan: 0, −2, −2, −2, −1, −1. Apa yang terjadi?', [['Zig-zag hilang; sampel harus diambil lebih rapat', true], ['Bunyinya tetap sama persis'], ['Nadanya jadi lebih tinggi'], ['Berkasnya jadi lebih besar']], 1, graphView(PELUIT, { every2: true }));
-      else ask('Setiap sampel bernilai −4 sampai 4 (9 nilai). Berapa bit paling sedikit untuk 1 sampel, dan untuk 12 sampel?', [['4 bit; 48 bit', true], ['3 bit; 36 bit'], ['9 bit; 108 bit'], ['2 bit; 24 bit']], 2);
+      else if (r === 10) ask('Dari bunyi peluit, hanya sampel t = 0, 2, 4, 6, 8, dan 10 yang disimpan. Nilainya adalah 0, −2, −2, −2, −1, dan −1. Apa yang terjadi?', [['Zig-zagnya hilang, jadi sampel harus diambil lebih rapat', true], ['Bunyinya tetap sama persis'], ['Nadanya jadi lebih tinggi'], ['Berkasnya jadi lebih besar']], 1, graphView(PELUIT, { every2: true }));
+      else ask('Setiap sampel bernilai −4 sampai 4 (9 nilai). Berapa bit paling sedikit yang dibutuhkan untuk 1 sampel dan untuk 12 sampel?', [['4 bit; 48 bit', true], ['3 bit; 36 bit'], ['9 bit; 108 bit'], ['2 bit; 24 bit']], 2);
     }
     render();
   },
@@ -107,7 +107,7 @@ function sliders(onChange, start = [0, 0, 0]) {
 function colourByCode(wrap, ctx, { rgb, name, done, rand = ctx.rand }) {
   const opts = rand.shuffle(NAMED.filter(([n]) => n !== name)).slice(0, 3).concat([[name, rgb]]);
   choice(wrap, {
-    prompt: `Setiap titik videotron mencampur cahaya merah, hijau, dan biru (R, G, B), masing-masing 0 sampai 255. Sebuah titik menyala (${rgb.join(', ')}). Warna apa yang terlihat?`, ctx, onRight: done, columns: 4,
+    prompt: `Setiap titik videotron mencampur cahaya merah, hijau, dan biru (R, G, B), yang nilainya masing-masing 0 sampai 255. Sebuah titik menyala (${rgb.join(', ')}). Warna apa yang terlihat?`, ctx, onRight: done, columns: 4,
     options: rand.shuffle(opts).map(([n, c]) => ({ label: n, correct: n === name, icon: el('i', { class: 'swatch-bulat', style: `background:${css(c)}` }) })),
   });
 }
@@ -118,11 +118,11 @@ function matchRound(wrap, ctx, { target, done, limit = 60, onScore }) {
   const goal = el('div', { class: 'swatch-besar', style: `background:${css(target)}` }, el('small', null, 'Tiru warna ini'));
   const code = el('p', { class: 'kode-warna' });
   const s = sliders((rgb) => paint(rgb));
-  const msg = el('p', { class: 'reveal info' }, `Geser R, G, B sampai warnanya cocok (selisih total paling banyak ${limit}).`);
+  const msg = el('p', { class: 'reveal info' }, `Geser R, G, dan B sampai warnanya cocok. Selisih totalnya paling banyak ${limit}.`);
   let finished = false;
   function paint(rgb) { mine.style.background = css(rgb); code.textContent = `${hex(rgb)} · (${rgb.join(', ')})`; }
   paint(s.rgb);
-  wrap.append(el('p', { class: 'prompt' }, 'Tiru warna di videotron. Tekan − dan + pada R, G, dan B sampai warnamu cocok, lalu tekan Periksa.'), el('div', { class: 'swatch-pasang' }, goal, mine), code, s.node, msg, button('Periksa', () => {
+  wrap.append(el('p', { class: 'prompt' }, 'Tirulah warna di videotron. Tekan − dan + pada R, G, dan B sampai warnamu cocok, lalu tekan Periksa.'), el('div', { class: 'swatch-pasang' }, goal, mine), code, s.node, msg, button('Periksa', () => {
     if (finished) return;
     const d = diff(s.rgb, target);
     if (onScore) { finished = true; onScore(d); return; }
@@ -143,7 +143,7 @@ function calcRound(wrap, ctx, { steps, prompt, done }) {
   let k = 0;
   let typed = '';
   const list = el('div', { class: 'hitung' });
-  const msg = el('p', { class: 'reveal info' }, 'Ketik hasilnya, lalu Periksa. Kalkulator boleh dipakai.');
+  const msg = el('p', { class: 'reveal info' }, 'Ketik hasilnya, lalu tekan Periksa. Kamu boleh memakai kalkulator.');
   let finished = false;
   function draw() {
     list.replaceChildren(...steps.map((s, i) => el('div', { class: `hitung-baris ${i < k ? 'beres' : i === k ? 'aktif' : ''}` },
@@ -153,12 +153,12 @@ function calcRound(wrap, ctx, { steps, prompt, done }) {
   const pad = numberPad((d) => { if (finished || typed.length >= 12) return; typed = (typed + d).replace(/^0+(?=\d)/, ''); ctx.sound.tap(); draw(); }, () => { typed = typed.slice(0, -1); draw(); });
   wrap.append(el('p', { class: 'prompt' }, prompt), list, el('div', { class: 'kode-baris' }, pad, button('Periksa', () => {
     if (finished) return;
-    if (Number(typed) !== steps[k].a) { msg.className = 'reveal bad'; msg.textContent = 'Belum tepat. Periksa perkaliannya lagi.'; shake(list); ctx.mistake(); return; }
+    if (Number(typed) !== steps[k].a) { msg.className = 'reveal bad'; msg.textContent = 'Belum tepat. Periksa lagi perkaliannya.'; shake(list); ctx.mistake(); return; }
     k++;
     typed = '';
     ctx.sound.good();
     draw();
-    if (k < steps.length) { msg.className = 'reveal info'; msg.textContent = 'Tepat. Lanjut ke langkah berikutnya.'; return; }
+    if (k < steps.length) { msg.className = 'reveal info'; msg.textContent = 'Tepat. Lanjutkan ke langkah berikutnya.'; return; }
     finished = true;
     const last = steps.at(-1).a;
     msg.className = 'reveal';
@@ -212,7 +212,7 @@ function sampleRound(wrap, ctx, { target, showCurve, showList, prompt, done }) {
     finished = true;
     draw();
     msg.className = 'reveal';
-    msg.textContent = `Benar: ${target.join(', ').replace(/-/g, '−')}. Bagi komputer, bunyi adalah deretan angka.`;
+    msg.textContent = `Benar. ${target.join(', ').replace(/-/g, '−')}. Bagi komputer, bunyi adalah deretan angka.`;
     done();
   }, 'primary'));
 }
@@ -247,10 +247,10 @@ function createMixer(root, ctx) {
     code.textContent = `${hex(rgb)} · (${rgb.join(', ')})`;
   }
   paint(s.rgb);
-  wrap.append(el('p', { class: 'prompt' }, 'Geser R, G, dan B untuk mencampur cahaya merah, hijau, dan biru. Lihat warna dan kodenya berubah.'), view, code, s.node,
+  wrap.append(el('p', { class: 'prompt' }, 'Geser R, G, dan B untuk mencampur cahaya merah, hijau, dan biru. Lihat bagaimana warna dan kodenya berubah.'), view, code, s.node,
     el('div', { class: 'kode-baris' }, ...NAMED.slice(3, 7).map(([n, c]) => button(n, () => { c.forEach((v, i) => { s.rgb[i] = v; }); s.node.querySelectorAll('.geser').forEach((g, i) => { g.value = c[i]; g.closest('.geser-baris').querySelector('.geser-nilai').textContent = c[i]; }); paint(s.rgb); }, 'small')),
       button('🔍 Kaca pembesar', () => { zoom = !zoom; paint(s.rgb); }, 'small')),
-    el('p', { class: 'small-note' }, 'Ini campuran cahaya, bukan cat: merah + hijau = kuning.'));
+    el('p', { class: 'small-note' }, 'Ini adalah campuran cahaya, bukan campuran cat. Cahaya merah dan hijau menghasilkan warna kuning.'));
 }
 
 function createGuess(root, ctx) {
@@ -323,7 +323,7 @@ function createPoster(root, ctx) {
     paint();
   }
   wrap.append(el('p', { class: 'prompt' }, 'Rancang pengumuman OSIS yang mudah dibaca dari jauh. Pilih warna latar dan warna tulisan, lalu lihat rasio kontrasnya.'), board, info, tabs, holder,
-    el('p', { class: 'small-note' }, 'Pilih kontras terang–gelap yang tinggi. Hindari merah–hijau yang terangnya mirip.'));
+    el('p', { class: 'small-note' }, 'Pilih warna yang terang gelapnya sangat berbeda. Hindari pasangan merah dan hijau yang terangnya mirip.'));
   pick(0);
 }
 
@@ -335,7 +335,7 @@ function createTeams(root, ctx) {
   function secret() {
     const s = sliders((rgb) => { prev.style.background = css(rgb); });
     const prev = el('div', { class: 'swatch-besar', style: `background:${css(s.rgb)}` }, el('small', null, 'Warna rahasia'));
-    wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${writer + 1}: pilih warna rahasia. Tim ${2 - writer} jangan melihat penggesernya!`), prev, s.node,
+    wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${writer + 1}, pilih warna rahasia. Tim ${2 - writer} jangan melihat penggesernya!`), prev, s.node,
       el('p', { class: 'reveal info' }, `Skor: Tim 1 ${score[0]} · Tim 2 ${score[1]}`),
       button('Kunci warna ➜', () => guess([...s.rgb]), 'primary'));
   }
@@ -347,10 +347,10 @@ function createTeams(root, ctx) {
         const pts = Math.max(0, Math.round(100 - d / 7.65));
         score[reader] += pts;
         ctx.sound.good();
-        wrap.append(el('p', { class: 'reveal' }, `Selisih ${d}: Tim ${reader + 1} mendapat ${pts} poin. Rahasianya ${hex(target)}.`), button('Tukar peran ➜', () => { writer = reader; secret(); }, 'primary'));
+        wrap.append(el('p', { class: 'reveal' }, `Selisih warnanya ${d}, jadi Tim ${reader + 1} mendapat ${pts} poin. Warna rahasianya adalah ${hex(target)}.`), button('Tukar peran ➜', () => { writer = reader; secret(); }, 'primary'));
       },
     });
-    wrap.querySelector('.prompt').textContent = `Tim ${reader + 1}: tiru warna rahasia ini.`;
+    wrap.querySelector('.prompt').textContent = `Tim ${reader + 1}, tiru warna rahasia ini.`;
   }
   secret();
 }

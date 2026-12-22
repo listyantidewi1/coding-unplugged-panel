@@ -29,7 +29,7 @@ export const misses = (data, r) => data.filter((d) => water(d, r) !== d[5]).map(
 export const mean = (a) => a.reduce((s, x) => s + x, 0) / a.length;
 export const median = (a) => { const s = [...a].sort((x, y) => x - y); const n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
 const dec = (x) => x.toLocaleString('id-ID', { maximumFractionDigits: 1 });
-const ruleText = (r) => `siram jika kelembapan < ${r.T}${r.second === 'none' ? '' : ` DAN ${SECONDS[r.second].replace('S', r.S)}`}${r.range ? ' (bacaan mustahil diabaikan)' : ''}`;
+const ruleText = (r) => `siram jika kelembapan < ${r.T}${r.second === 'none' ? '' : ` DAN ${SECONDS[r.second].replace('S', r.S)}`}${r.range ? ' (bacaan yang mustahil diabaikan)' : ''}`;
 
 // Data table with the rule's decision per day. opts: rule, onCell(day, col), hi (cells), blink.
 function table(data, { rule = null, onCell, hi = [], blink = false, onRow } = {}) {
@@ -76,9 +76,9 @@ export default {
   source: null,
   rounds: 9,
   maxPlayers: 4,
-  goal: 'Murid memaknai bacaan sensor, mencari ambang yang paling cocok dengan contoh, menambah syarat dari sensor kedua, menguji aturan pada data baru, menemukan bacaan sensor yang rusak, dan membandingkan cara manusia dan mesin memutuskan.',
+  goal: 'Murid memahami bacaan sensor, mencari ambang yang paling cocok dengan contoh, dan menambah syarat dari sensor kedua. Murid juga menguji aturan pada data baru, menemukan bacaan sensor yang rusak, dan membandingkan cara manusia dan mesin mengambil keputusan.',
   extraModes: [
-    { id: 'ambang', icon: '🎚️', label: 'Penggeser Ambang', desc: 'Geser T, tambah syarat kedua, lalu uji pada minggu ketiga dengan atau tanpa pemeriksaan rentang.', create: createLab },
+    { id: 'ambang', icon: '🎚️', label: 'Penggeser Ambang', desc: 'Geser T, tambahkan syarat kedua, lalu ujilah pada minggu ketiga dengan atau tanpa pemeriksaan rentang.', create: createLab },
     { id: 'tim', icon: '🏆', label: 'Lomba Aturan', desc: 'Setiap tim membuat aturan dari 14 hari. Pemenangnya ditentukan oleh skor pada data baru yang disembunyikan.', create: createTeams },
   ],
   create(root, ctx) {
@@ -95,10 +95,10 @@ export default {
       else if (r === 2) countRound(wrap, ctx, { done: next });
       else if (r === 3) sliderRound(wrap, ctx, { done: next });
       else if (r === 4) secondRound(wrap, ctx, { done: next });
-      else if (r === 5) ask('Minggu ketiga. Aturan A: kelembapan < 40. Aturan B: kelembapan < 40 dan cahaya bukan rendah. Berapa yang cocok?', [['A 5 dari 7, B 6 dari 7', true], ['A 7 dari 7, B 7 dari 7'], ['A 6 dari 7, B 5 dari 7'], ['A 3 dari 7, B 4 dari 7']], 2, table(TEST));
+      else if (r === 5) ask('Sekarang kedua aturan dicoba pada minggu ketiga. Aturan A adalah kelembapan < 40. Aturan B adalah kelembapan < 40 dan cahaya bukan rendah. Berapa hari yang cocok?', [['A 5 dari 7, B 6 dari 7', true], ['A 7 dari 7, B 7 dari 7'], ['A 6 dari 7, B 5 dari 7'], ['A 3 dari 7, B 4 dari 7']], 2, table(TEST));
       else if (r === 6) brokenRound(wrap, ctx, { done: next });
-      else if (r === 7) ask(`Suhu minggu ketiga: ${TEST.map((d) => d[2]).join(', ')}. Rata-rata dan median, mana yang lebih menggambarkan?`, [[`Rata-rata ${dec(mean(TEST.map((d) => d[2])))} °C, median ${median(TEST.map((d) => d[2]))} °C; median, karena tidak terpengaruh bacaan rusak 85 °C`, true], ['Rata-rata 31 °C, median 37,1 °C; rata-rata lebih tepat'], ['Keduanya 31 °C'], ['Rata-rata, karena memakai semua data']]);
-      else ask('Aturan B cocok 14 dari 14 pada data latihan, tetapi tidak sempurna pada minggu ketiga. Mengapa mesin harus diuji dengan data yang tidak dipakai untuk belajar?', [['Aturan bisa cocok dengan kebetulan di contoh; data baru memuat keadaan lain, seperti sensor rusak', true], ['Karena data latihan selalu salah'], ['Supaya skor latihan lebih tinggi'], ['Tidak perlu; 14 dari 14 berarti sempurna']]);
+      else if (r === 7) ask(`Suhu pada minggu ketiga adalah ${TEST.map((d) => d[2]).join(', ')}. Di antara rata-rata dan median, mana yang lebih menggambarkan suhu kebun?`, [[`Rata-ratanya ${dec(mean(TEST.map((d) => d[2])))} °C dan mediannya ${median(TEST.map((d) => d[2]))} °C. Median lebih tepat, karena tidak terpengaruh bacaan rusak 85 °C`, true], ['Rata-ratanya 31 °C dan mediannya 37,1 °C. Rata-rata lebih tepat'], ['Keduanya 31 °C'], ['Rata-rata, karena memakai semua data']]);
+      else ask('Aturan B cocok 14 dari 14 pada data latihan, tetapi tidak sempurna pada minggu ketiga. Mengapa mesin harus diuji dengan data yang tidak dipakai untuk belajar?', [['Aturan bisa cocok karena kebetulan di contoh, sedangkan data baru memuat keadaan lain, seperti sensor yang rusak', true], ['Karena data latihan selalu salah'], ['Supaya skor latihan lebih tinggi'], ['Tidak perlu diuji, karena 14 dari 14 berarti sempurna']]);
     }
     render();
   },
@@ -108,14 +108,14 @@ function categoryRound(wrap, ctx, { readings, done }) {
   const pick = {};
   let finished = false;
   const stage = el('div');
-  const msg = el('p', { class: 'reveal info' }, 'Kurang dari 300 rendah, 300–699 sedang, 700 atau lebih tinggi.');
+  const msg = el('p', { class: 'reveal info' }, 'Angka di bawah 300 berarti rendah, 300–699 berarti sedang, dan 700 ke atas berarti tinggi.');
   const draw = (bad = []) => stage.replaceChildren(el('div', { class: 'ab-lapisan' }, readings.map((v, i) => el('div', { class: `ab-lap-baris ${bad.includes(i) ? 'salah' : ''}` }, el('span', null, `Bacaan sensor cahaya: ${v}`),
     el('div', { class: 'seg' }, ['rendah', 'sedang', 'tinggi'].map((c) => onTap(el('button', { class: `seg-btn ${pick[i] === c ? 'on' : ''}`, type: 'button', 'data-i': i, 'data-c': c }, c), () => { if (!finished) { pick[i] = c; draw(); } })))))));
   draw();
   wrap.append(el('p', { class: 'prompt' }, 'Pak Darto ingin penyiram kebun menyala otomatis. Sensor cahaya memberi angka 0 sampai 1000, lalu komputer mengubahnya menjadi kategori rendah, sedang, atau tinggi. Pilih kategori untuk setiap bacaan.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
     if (finished) return;
     const bad = readings.map((v, i) => (pick[i] !== category(v) ? i : -1)).filter((i) => i >= 0);
-    if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `${bad.length} belum tepat.`; ctx.mistake(); return; }
+    if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `Ada ${bad.length} pilihan yang belum tepat.`; ctx.mistake(); return; }
     finished = true; msg.className = 'reveal'; msg.textContent = 'Benar. Komputer hanya tahu angka dan kategori ini, bukan penyebabnya.'; done();
   }, 'primary')), msg);
 }
@@ -127,7 +127,7 @@ function countRound(wrap, ctx, { done }) {
   let focus = 0;
   let finished = false;
   const stage = el('div');
-  const msg = el('p', { class: 'reveal info' }, 'Aturan: siram jika kelembapan < T. Hitung hari yang keputusannya sama dengan Pak Darto.');
+  const msg = el('p', { class: 'reveal info' }, 'Aturannya adalah siram jika kelembapan < T. Hitung hari yang keputusannya sama dengan keputusan Pak Darto.');
   function draw(bad = []) {
     stage.replaceChildren(el('div', { class: 'ps-samping' }, table(TRAIN), el('table', { class: 'kls-tabel ps-skor' }, el('thead', null, el('tr', null, el('th', null, 'T'), el('th', null, 'Cocok (dari 14)'))),
       el('tbody', null, ...Ts.map((T, i) => el('tr', null, el('td', null, T), el('td', null, onTap(el('button', { class: `ck-isi ${focus === i ? 'fokus' : ''} ${bad.includes(i) ? 'salah' : ''}`, type: 'button', 'data-i': i }, vals[i] ?? '…'), () => { focus = i; draw(); }))))))));
@@ -135,11 +135,11 @@ function countRound(wrap, ctx, { done }) {
   draw();
   const pad = el('div', { class: 'keys keypad' }, [...'1234567890'].map((d) => onTap(el('button', { class: 'key', type: 'button' }, d), () => { if (finished) return; const v = Number(String(vals[focus] ?? '') + d); vals[focus] = v > 14 ? Number(d) : v; draw(); })),
     onTap(el('button', { class: 'key wide', type: 'button', 'aria-label': 'hapus' }, '⌫'), () => { vals[focus] = undefined; draw(); }));
-  wrap.append(el('p', { class: 'prompt' }, 'Mesin belajar dari contoh keputusan Pak Darto. Aturannya: siram jika kelembapan tanah di bawah ambang T. Coba beberapa nilai T dan hitung berapa hari yang cocok dengan keputusan Pak Darto.'), stage, el('div', { class: 'kode-baris' }, pad, button('Periksa', () => {
+  wrap.append(el('p', { class: 'prompt' }, 'Mesin belajar dari contoh keputusan Pak Darto. Aturannya adalah siram jika kelembapan tanah di bawah ambang T. Coba beberapa nilai T dan hitung berapa hari yang cocok dengan keputusan Pak Darto.'), stage, el('div', { class: 'kode-baris' }, pad, button('Periksa', () => {
     if (finished) return;
     const bad = Ts.map((T, i) => (vals[i] !== score(TRAIN, { T, second: 'none' }) ? i : -1)).filter((i) => i >= 0);
-    if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `${bad.length} isian belum tepat.`; ctx.mistake(); return; }
-    finished = true; msg.className = 'reveal'; msg.textContent = 'Benar: 9, 11, 13, 10. Ambang terbaik T = 40 (T = 41 sama baiknya).'; done();
+    if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `Ada ${bad.length} isian yang belum tepat.`; ctx.mistake(); return; }
+    finished = true; msg.className = 'reveal'; msg.textContent = 'Benar, hasilnya adalah 9, 11, 13, dan 10. Ambang yang terbaik adalah T = 40, dan T = 41 sama baiknya.'; done();
   }, 'primary')), msg);
 }
 
@@ -152,21 +152,21 @@ function sliderRound(wrap, ctx, { done }) {
   function draw() {
     const s = score(TRAIN, r);
     msg.className = finished ? 'reveal' : 'reveal info';
-    if (!finished) msg.textContent = `T = ${r.T}: cocok ${s} dari 14. Geser sampai skornya terbaik, lalu ketuk baris hari yang masih meleset.`;
+    if (!finished) msg.textContent = `Dengan T = ${r.T}, ada ${s} dari 14 hari yang cocok. Geser sampai skornya terbaik, lalu ketuk baris hari yang masih meleset.`;
     stage.replaceChildren(ruleControls(r, draw, { second: false }), table(TRAIN, { rule: r, onRow: tap }));
   }
   function tap(h) {
     if (finished) return;
     if (score(TRAIN, r) < 13) { msg.className = 'reveal bad'; msg.textContent = 'Geser dulu ambangnya sampai skornya terbaik.'; return; }
-    if (h !== 10) { msg.className = 'reveal bad'; msg.textContent = `Hari ${h} sudah cocok.`; ctx.mistake(); return; }
+    if (h !== 10) { msg.className = 'reveal bad'; msg.textContent = `Keputusan untuk hari ${h} sudah cocok.`; ctx.mistake(); return; }
     finished = true;
     msg.className = 'reveal';
-    msg.textContent = `Hari 10: mendung, cahaya rendah, dan sore hujan. Pak Darto tahu tanah akan basah.`;
+    msg.textContent = `Pada hari 10, langit mendung, cahayanya rendah, dan sorenya hujan. Pak Darto tahu bahwa tanah akan basah.`;
     draw();
     done();
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Geser ambang T dan lihat keputusan mesin berubah. Cari nilai T yang membuat paling banyak hari cocok dengan keputusan Pak Darto.'), stage, msg);
+  wrap.append(el('p', { class: 'prompt' }, 'Geser ambang T dan lihat bagaimana keputusan mesin berubah. Cari nilai T yang membuat paling banyak hari cocok dengan keputusan Pak Darto.'), stage, msg);
 }
 
 // Add a second condition until the rule matches all 14 days.
@@ -177,14 +177,14 @@ function secondRound(wrap, ctx, { done }) {
   const msg = el('p', { class: 'reveal info' });
   function draw() {
     const s = score(TRAIN, r);
-    if (!finished) { msg.className = 'reveal info'; msg.textContent = `${ruleText(r)}: cocok ${s} dari 14.`; }
+    if (!finished) { msg.className = 'reveal info'; msg.textContent = `Aturannya adalah ${ruleText(r)}. Aturan ini cocok untuk ${s} dari 14 hari.`; }
     stage.replaceChildren(ruleControls(r, draw), table(TRAIN, { rule: r }));
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Dengan ambang saja, hari 10 belum cocok. Pilih syarat tambahan dari sensor kedua supaya hari 10 juga cocok.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
+  wrap.append(el('p', { class: 'prompt' }, 'Jika hanya memakai ambang, hari 10 belum cocok. Pilih syarat tambahan dari sensor kedua supaya hari 10 juga cocok.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
     if (finished) return;
-    if (r.second === 'none' || score(TRAIN, r) < 14) { msg.className = 'reveal bad'; msg.textContent = `Baru ${score(TRAIN, r)} dari 14. Coba syarat lain.`; ctx.mistake(); return; }
-    finished = true; msg.className = 'reveal'; msg.textContent = `${ruleText(r)}: cocok 14 dari 14.`; done();
+    if (r.second === 'none' || score(TRAIN, r) < 14) { msg.className = 'reveal bad'; msg.textContent = `Baru ${score(TRAIN, r)} dari 14 hari yang cocok. Coba syarat yang lain.`; ctx.mistake(); return; }
+    finished = true; msg.className = 'reveal'; msg.textContent = `Tepat. Aturan "${ruleText(r)}" cocok untuk 14 dari 14 hari.`; done();
   }, 'primary')), msg);
 }
 
@@ -194,14 +194,14 @@ function brokenRound(wrap, ctx, { done }) {
   const got = [];
   let finished = false;
   const stage = el('div');
-  const msg = el('p', { class: 'reveal info' }, 'Ketuk dua bacaan yang berasal dari sensor rusak.');
+  const msg = el('p', { class: 'reveal info' }, 'Ketuk dua bacaan yang berasal dari sensor yang rusak.');
   function draw() { stage.replaceChildren(table(TEST, { onCell: tap, hi: got })); }
   function tap(h, c) {
     if (finished || got.includes(`${h}-${c}`)) return;
     if (!want.includes(`${h}-${c}`)) { msg.className = 'reveal bad'; msg.textContent = 'Bacaan itu masih masuk akal.'; ctx.mistake(); return; }
     got.push(`${h}-${c}`);
     ctx.sound.good();
-    if (got.length === 2) { finished = true; msg.className = 'reveal'; msg.textContent = 'Hari 17 kelembapan 0% (kemarin 52%, Pak Darto tidak menyiram) dan hari 18 suhu 85 °C: mustahil untuk kebun.'; done(); }
+    if (got.length === 2) { finished = true; msg.className = 'reveal'; msg.textContent = 'Pada hari 17, kelembapannya 0%, padahal kemarin 52%. Pada hari 18, suhunya 85 °C. Kedua bacaan itu mustahil terjadi di kebun.'; done(); }
     draw();
   }
   draw();
@@ -237,13 +237,13 @@ function createTeams(root, ctx) {
     const box = el('div');
     const draw = () => box.replaceChildren(ruleControls(r, draw, { range: true }), table(TRAIN, { rule: r }), el('p', { class: 'reveal info' }, `${ruleText(r)} · latihan ${score(TRAIN, r)}/14`));
     draw();
-    wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${k + 1}: buat aturan penyiram dari data 14 hari ini. Data uji minggu berikutnya masih disembunyikan.`), box,
+    wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${k + 1}, buat aturan penyiram dari data 14 hari ini. Data uji minggu berikutnya masih disembunyikan.`), box,
       el('div', { class: 'kode-baris' }, button(k + 1 < n ? 'Simpan aturan, tim berikutnya ➜' : 'Simpan aturan dan uji semua ➜', () => { rules.push({ ...r }); k++; if (k < n) make(); else reveal(); }, 'primary')));
   }
   function reveal() {
     const best = Math.max(...rules.map((r) => score(TEST, r)));
     ctx.sound.win();
-    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Hasil pada data baru (minggu ketiga):'), table(TEST),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Ini adalah hasil pada data baru, yaitu minggu ketiga:'), table(TEST),
       el('div', { class: 'ab-lapisan' }, rules.map((r, i) => el('div', { class: `ab-lap-baris ${score(TEST, r) === best ? 'menang' : ''}` }, el('span', null, `Tim ${i + 1}: ${ruleText(r)}`), el('b', null, `latihan ${score(TRAIN, r)}/14 · uji ${score(TEST, r)}/7${score(TEST, r) === best ? ' 🏆' : ''}`)))),
       el('p', { class: 'reveal info' }, 'Pemenang ditentukan oleh skor pada data uji, bukan data latihan.'), el('div', { class: 'kode-baris' }, button('Main lagi', setup, 'primary')));
   }

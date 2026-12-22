@@ -90,7 +90,7 @@ export function treePlayer(fn, n, { lokal = false, onEnd = null, speed = 350 } =
       el('p', { class: 'rk-hitung' }, `${FN[fn][0]}(${n}) · pemanggilan: ${made}`, k >= tree.events.length ? el('b', null, ` · hasil ${tree.root.ret}`) : null),
       el('div', { class: 'rk-pohon-wadah' }, treeView(tree, k, { name: FN[fn][0] })),
       ...(fn === 'memo' ? [el('p', { class: 'rk-memo' }, el('small', null, lokal ? 'memo (lokal, dibuat baru setiap pemanggilan)' : 'memo'), el('code', null, lokal ? '{}' : pyRepr(lastRet ? lastRet.memo : new PyDict())))] : []),
-      k >= tree.events.length ? el('p', { class: 'sk-beres' }, `✓ Selesai: ${tree.count} pemanggilan.`) : el('p', { class: 'rk-ket' }, 'Kotak kuning menunggu hasil; angka di bawahnya adalah nilai kembalian.'));
+      k >= tree.events.length ? el('p', { class: 'sk-beres' }, `✓ Selesai: ${tree.count} pemanggilan.`) : el('p', { class: 'rk-ket' }, 'Kotak kuning menunggu hasil, dan angka di bawahnya adalah nilai kembalian.'));
   };
   function go(d) { k = Math.min(tree.events.length, k + d); draw(); if (k >= tree.events.length) { stop(); onEnd?.(tree); } }
   function stop() { if (timer) { clearInterval(timer); timer = null; } }
@@ -103,15 +103,15 @@ export function treePlayer(fn, n, { lokal = false, onEnd = null, speed = 350 } =
 // Every recursive call is a clone card; Si Pengulang scores whenever an
 // answer that was already known gets computed again.
 const HEAD39 = {
-  fak: ['Klon Faktorial', 'Fungsi rekursif memanggil dirinya sendiri untuk masalah yang lebih kecil. Setiap pemanggilan seperti klon baru yang ditumpuk di menara. Kasus dasar adalah saat fungsi berhenti memanggil dirinya, di sini n == 0. Tumpuk klon sampai kasus dasar, lalu antar nilai kembaliannya naik satu per satu.', 'Ingin klon menumpuk tanpa henti!'],
+  fak: ['Klon Faktorial', 'Fungsi rekursif memanggil dirinya sendiri untuk masalah yang lebih kecil. Setiap pemanggilan seperti klon baru yang ditumpuk di menara. Kasus dasar adalah ketika fungsi berhenti memanggil dirinya, di sini n == 0. Tumpuk klon sampai kasus dasar, lalu antar nilai kembaliannya naik satu per satu.', 'Ingin klon menumpuk tanpa henti!'],
   runtuh: ['Menara Runtuh', 'Tanpa kasus dasar yang tercapai, klon menumpuk tanpa henti sampai Python menyerah. Hitung urutan tampil untuk faktorial yang benar, lalu cari mengapa faktorial(-1) membuat menara runtuh.', 'Menyelinapkan faktorial(-1)…'],
   digit: ['Klon Pemecah Digit', 'Fungsi jumlah_digit melepas satu digit terakhir dengan n % 10 dan sisanya dikirim ke klon berikutnya dengan n // 10. Tumpuk klon sampai tinggal satu digit, lalu antar nilainya naik sambil dijumlahkan.', 'Mengacak digit 2026!'],
-  banyak: ['Rakit banyak_digit', 'Setiap fungsi rekursif butuh dua bagian: kasus dasar yang berhenti, dan langkah rekursif yang memanggil masalah lebih kecil. Susun fungsi banyak_digit dari kartu baris yang tepat, dan buang kartu yang salah.', 'Menukar kartu baris!'],
-  tangga: ['Naik Tangga', 'Berapa cara menaiki anak tangga bila setiap langkah naik 1 atau 2? Cara menaiki n anak tangga sama dengan cara(n − 1) ditambah cara(n − 2). Temukan semua cara menaiki 4 anak tangga dengan menekan naik 1 dan naik 2.', '"Pasti cuma ada dua cara!"'],
+  banyak: ['Rakit banyak_digit', 'Setiap fungsi rekursif membutuhkan dua bagian, yaitu kasus dasar yang berhenti dan langkah rekursif yang memanggil masalah lebih kecil. Susun fungsi banyak_digit dari kartu baris yang tepat, dan buang kartu yang salah.', 'Menukar kartu baris!'],
+  tangga: ['Naik Tangga', 'Berapa cara menaiki anak tangga jika setiap langkah naik 1 atau 2? Cara menaiki n anak tangga sama dengan cara(n − 1) ditambah cara(n − 2). Temukan semua cara menaiki 4 anak tangga dengan menekan naik 1 dan naik 2.', '"Pasti cuma ada dua cara!"'],
   pohon: ['Pohon Klon', 'Setiap klon cara(n) memanggil dua klon anak, sehingga pemanggilannya bercabang seperti pohon. Banyak klon menghitung hal yang sama berulang-ulang. Tumbuhkan pohon cara(6), lalu hitung klon yang kembar.', 'Siap menghitung ulang cara(2)…'],
-  memo: ['Papan Memo', 'Memo adalah papan catatan hasil yang sudah dihitung. Sebelum menghitung, klon memeriksa papan memo. Bila hasilnya sudah ada, klon langsung memakainya. Jalankan cara_memo dan hitung berapa klon yang dihemat.', 'Menunggu klon yang lupa melihat memo!'],
+  memo: ['Papan Memo', 'Memo adalah papan catatan hasil yang sudah dihitung. Sebelum menghitung, klon memeriksa papan memo. Jika hasilnya sudah ada, klon langsung memakainya. Jalankan cara_memo dan hitung berapa klon yang dihemat.', 'Menunggu klon yang lupa melihat memo!'],
   dodi: ['Memo Dodi', 'Dodi menaruh memo di dalam fungsi, sehingga setiap klon membuat papan memo baru yang kosong. Bandingkan memo bersama dengan memo milik Dodi, lalu lihat apakah masih ada penghematan.', '"Taruh saja memo di dalam fungsi!"'],
-  kura: ['Kura-Kura Fraktal', 'Rekursi juga bisa menggambar. Kura-kura menggambar pohon fraktal: setiap cabang menumbuhkan dua cabang yang lebih kecil sampai kedalaman 0. Jadilah kura-kura: ketuk perintah maju dan belok sesuai kode.', 'Mengacak arah kura-kura!'],
+  kura: ['Kura-Kura Fraktal', 'Rekursi juga bisa menggambar. Kura-kura menggambar pohon fraktal. Setiap cabang menumbuhkan dua cabang yang lebih kecil sampai kedalaman 0. Jadilah kura-kura. Ketuk perintah maju dan belok sesuai kode.', 'Mengacak arah kura-kura!'],
   bos: ['Tabel dari Bawah', 'Hasil yang sama bisa dihitung tanpa rekursi, dengan mengisi tabel dari anak tangga terkecil ke atas. Rakit fungsi cara_tabel tanpa rekursi, lalu isi tabelnya.', '"Tanpa klon, mana bisa?"'],
 };
 const msg39 = (t) => el('p', { class: 'reveal info' }, t);
@@ -121,7 +121,7 @@ export const KLON = {
     hints: ['Kasus dasar: faktorial(0) langsung mengembalikan 1.', 'faktorial(1) = 1 × faktorial(0).', 'faktorial(2) = 2 × faktorial(1).', 'faktorial(3) = 3 × faktorial(2).', 'faktorial(4) = 4 × faktorial(3).'],
     wrong: (cur) => `n = ${cur}, jadi klon berikutnya faktorial(${cur} - 1).` },
   digit: { name: 'jumlah_digit', code: DIGIT_SCREEN, labels: ['5', '6', '7', '8', '8'], chain: [2026, 202, 20, 2], push: ['202', '20', '2', '6', '26', '226'], vals: ['2', '2', '4', '10'], chips: ['2', '2', '4', '10', '6', '0', '20'],
-    hints: ['jumlah_digit(2) adalah kasus dasar: 2 < 10, jadi kembalikan 2.', '20 % 10 = 0, ditambah nilai dari klon di atasnya.', '202 % 10 = 2, ditambah nilai dari klon di atasnya.', '2026 % 10 = 6, ditambah nilai dari klon di atasnya.'],
+    hints: ['jumlah_digit(2) adalah kasus dasar, karena 2 < 10. Jadi, kembalikan 2.', '20 % 10 = 0, ditambah nilai dari klon di atasnya.', '202 % 10 = 2, ditambah nilai dari klon di atasnya.', '2026 % 10 = 6, ditambah nilai dari klon di atasnya.'],
     wrong: (cur) => `n // 10 membuang digit terakhir: ${cur} // 10 = ${Math.floor(cur / 10)}.` },
 };
 const klonCard = (name, arg, extra = null, cls = '') => el('div', { class: `kl39-klon ${cls}` }, el('b', null, `${name}(${arg})`), extra);
@@ -137,10 +137,10 @@ function klonRound(area, ctx, { oops, done }, kind) {
   dnd(live, (tag, t) => {
     if (t.dataset.drop !== 'menara' || stack.length >= K.chain.length) return;
     const want = K.chain[stack.length]; const cur = stack[stack.length - 1];
-    if (tag.dataset.drag !== String(want)) { oops(); shake(tag); say(msg, 'bad', tag.dataset.drag === '-1' && cur === 0 ? 'n = 0 sudah kasus dasar: klon ini tidak memanggil lagi.' : K.wrong(cur)); return; }
+    if (tag.dataset.drag !== String(want)) { oops(); shake(tag); say(msg, 'bad', tag.dataset.drag === '-1' && cur === 0 ? 'n = 0 sudah menjadi kasus dasar, jadi klon ini tidak memanggil lagi.' : K.wrong(cur)); return; }
     stack.push(want); ctx.sound.tap(); draw();
-    if (stack.length < K.chain.length) { say(msg, 'info', `${K.name}(${want}) belum kasus dasar. Klon berikutnya?`); return; }
-    say(msg, 'info', `${K.name}(${want}) adalah kasus dasar! Sekarang antar nilai kembalian naik, dari puncak ke bawah.`); setTimeout(carry, 1300);
+    if (stack.length < K.chain.length) { say(msg, 'info', `${K.name}(${want}) belum menjadi kasus dasar. Apa klon berikutnya?`); return; }
+    say(msg, 'info', `${K.name}(${want}) adalah kasus dasar! Sekarang antar nilai kembalian dari puncak ke bawah.`); setTimeout(carry, 1300);
   });
   function carry() {
     const view = (mk) => el('div', { class: 'kl39-menara' }, K.chain.slice().reverse().map((a, i) => klonCard(K.name, a, el('span', null, '→ ', mk()), i === 0 ? 'atas' : '')));
@@ -153,7 +153,7 @@ function klonRound(area, ctx, { oops, done }, kind) {
 
 // Misi 1b: choir orders, then faktorial(-1) collapses.
 function runtuhRound(area, ctx, { oops, done }) {
-  const msg = msg39('Paduan suara: berapa urutan tampil untuk 4 kelompok, dan untuk 5 kelompok?');
+  const msg = msg39('Untuk paduan suara, berapa urutan tampil untuk 4 kelompok dan untuk 5 kelompok?');
   const box = el('div', { class: 'kl39-kolom' }); const out = layar();
   fill(box, fillBoard(ctx, { oops, msg, view: rowsView([['4 kelompok: faktorial(4) = ', '_', ' urutan'], ['5 kelompok: faktorial(5) = ', '_', ' urutan']]), chips: ['24', '120', '16', '25', '20', '60'], want: ['24', '120'],
     hints: ['4 × 3 × 2 × 1.', '5 × faktorial(4) = 5 × 24.'], done: () => { say(msg, 'info', 'Si Pengulang menyelinapkan faktorial(-1). Tekan tombolnya dan amati menara klon.'); setTimeout(minus, 900); } }));
@@ -175,18 +175,18 @@ function runtuhRound(area, ctx, { oops, done }) {
   function pickLine() {
     area.querySelector('.kl39-dua > .mk-kode').replaceWith(codeView(FAK, { labels: lab(1, 4), cls: 'ketuk', onLine: (i) => {
       if (i !== 1) { oops(); say(msg, 'bad', i === 3 ? 'Baris 4 membuat klon baru. Baris mana yang seharusnya berkata cukup?' : 'Baris ini tidak memutuskan kapan berhenti.'); return; }
-      ctx.sound.good(); say(msg, '', 'Kasus dasar n == 0 tidak pernah tercapai: -1, -2, -3, … terus menjauh dari 0. Python menghentikannya dengan RecursionError.'); done();
+      ctx.sound.good(); say(msg, '', 'Kasus dasar n == 0 tidak pernah tercapai, karena -1, -2, -3, … terus menjauh dari 0. Python menghentikannya dengan RecursionError.'); done();
     } }));
   }
 }
 
 // Misi 2b: assemble banyak_digit from line cards.
 const BANYAK_TILES = [['if', 'if n < 10:'], ['base', 'return 1'], ['rec', 'return 1 + banyak_digit(n // 10)'],
-  ['if0', 'if n == 0:', 'banyak_digit(7) harus 1. Kasus dasarnya bilangan satu digit.'], ['basen', 'return n', 'Bilangan satu digit punya 1 digit, bukan n digit.'], ['recm', 'return 1 + banyak_digit(n - 1)', 'n - 1 tidak melepas digit. Yang melepas digit terakhir adalah n // 10.']];
+  ['if0', 'if n == 0:', 'banyak_digit(7) harus 1. Kasus dasarnya adalah bilangan satu digit.'], ['basen', 'return n', 'Bilangan satu digit memiliki 1 digit, bukan n digit.'], ['recm', 'return 1 + banyak_digit(n - 1)', 'n - 1 tidak melepas digit. Yang melepas digit terakhir adalah n // 10.']];
 function banyakRound(area, ctx, { oops, done }) {
   const msg = msg39('Rakit banyak_digit dari kartu baris, dari atas ke bawah.'); const out = layar();
   area.append(el('div', { class: 'kl39-dua' }, tileSlots(ctx, { oops, msg, build: ['def banyak_digit(n):', ['if', 1], ['base', 2], ['rec', 1], 'print(banyak_digit(2026))'], tiles: BANYAK_TILES,
-    onFull: () => play(out, run(['def banyak_digit(n):', '    if n < 10:', '        return 1', '    return 1 + banyak_digit(n // 10)', 'print(banyak_digit(2026))']).out, { end: () => { say(msg, '', 'Klon 2026, 202, 20, 2: empat klon, jadi 4 digit. Kasus dasar mengembalikan 1, setiap klon di bawahnya menambah 1.'); done(); } }) }),
+    onFull: () => play(out, run(['def banyak_digit(n):', '    if n < 10:', '        return 1', '    return 1 + banyak_digit(n // 10)', 'print(banyak_digit(2026))']).out, { end: () => { say(msg, '', 'Klonnya 2026, 202, 20, dan 2. Ada empat klon, jadi ada 4 digit. Kasus dasar mengembalikan 1, dan setiap klon di bawahnya menambah 1.'); done(); } }) }),
   el('div', { class: 'kl39-kolom' }, el('small', null, 'Layar'), out)), msg);
 }
 
@@ -205,7 +205,7 @@ function tanggaRound(area, ctx, { oops, done }) {
   const step = (s) => {
     if (busy || found.length >= TANGGA.length) return;
     path.push(s); const pos = path.reduce((a, b) => a + b, 0); ctx.sound.tap(); draw();
-    if (pos > 4) { oops(); say(msg, 'bad', 'Kelewatan! Tangganya hanya 4 anak tangga. Mulai lagi dari bawah.'); busy = true; setTimeout(() => { path = []; busy = false; draw(); }, 700); return; }
+    if (pos > 4) { oops(); say(msg, 'bad', 'Langkahnya terlalu jauh! Tangganya hanya 4 anak tangga. Mulai lagi dari bawah.'); busy = true; setTimeout(() => { path = []; busy = false; draw(); }, 700); return; }
     if (pos < 4) return;
     const seq = path.join('+'); busy = true;
     if (found.includes(seq)) say(msg, 'info', `${seq} sudah tercatat. Coba urutan lain.`);
@@ -237,15 +237,15 @@ function pohonRound(area, ctx, { oops, done }) {
   const draw = () => fill(treeBox, node(T.root));
   function tap(nd, card) {
     if (open.size === internal.length) return;
-    if (!nd.kids.length) { say(msg, 'info', `cara(${nd.arg}) adalah kasus dasar: langsung mengembalikan ${nd.ret}.`); return; }
+    if (!nd.kids.length) { say(msg, 'info', `cara(${nd.arg}) adalah kasus dasar, jadi langsung mengembalikan ${nd.ret}.`); return; }
     if (open.has(nd.id)) return;
     open.add(nd.id); ctx.sound.tap(); draw();
     if (open.size < internal.length) { say(msg, 'info', `cara(${nd.arg}) memanggil cara(${nd.arg - 1}) dan cara(${nd.arg - 2}).`); return; }
-    say(msg, 'info', 'Pohon lengkap. Klon berwarna sama punya argumen sama. Hitung kembarannya.');
+    say(msg, 'info', 'Pohon lengkap. Klon berwarna sama memiliki argumen sama. Hitung kembarannya.');
     fill(side, fillBoard(ctx, { oops, msg, view: rowsView([['pemanggilan seluruhnya: ', '_'], ['cara(2): ', '_', ' kali'], ['cara(1): ', '_', ' kali'], ['cara(3): ', '_', ' kali'], ['cara(4): ', '_', ' kali'], ['cara(6) = ', '_']]),
       chips: ['15', '5', '3', '3', '2', '13', '8', '6'], want: ['15', '5', '3', '3', '2', '13'],
-      hints: ['Hitung semua kotak di pohon.', 'Cari semua kotak cara(2) yang warnanya sama.', 'Cari semua kotak cara(1).', 'Cari semua kotak cara(3).', 'Cari semua kotak cara(4).', 'Nilai yang dikembalikan klon paling bawah: 8 + 5.'],
-      done: () => { say(msg, '', `Hanya 6 argumen berbeda, tetapi ada 15 klon: Si Pengulang mendapat 15 − 6 = 9 poin. Untuk cara(30): ${fmtNum(calls('cara', 30))} klon!`); done(); } }));
+      hints: ['Hitung semua kotak di pohon.', 'Cari semua kotak cara(2) yang warnanya sama.', 'Cari semua kotak cara(1).', 'Cari semua kotak cara(3).', 'Cari semua kotak cara(4).', 'Nilai yang dikembalikan klon paling bawah adalah 8 + 5.'],
+      done: () => { say(msg, '', `Hanya ada 6 argumen berbeda, tetapi klonnya 15. Si Pengulang mendapat 15 − 6 = 9 poin. Untuk cara(30), klonnya ${fmtNum(calls('cara', 30))}!`); done(); } }));
   }
   draw();
   area.append(el('div', { class: 'kl39-dua' }, treeBox, side), msg);
@@ -253,7 +253,7 @@ function pohonRound(area, ctx, { oops, done }) {
 
 // Misi 5: the memo keeper decides for every call: memo or compute.
 function memoRound(area, ctx, { oops, done }) {
-  const msg = msg39('cara_memo(6) dipanggil. Periksa papan memo: ambil dari memo, atau hitung?');
+  const msg = msg39('cara_memo(6) dipanggil. Periksa papan memo. Apakah hasilnya diambil dari memo atau dihitung?');
   const T = build('memo', 6); const ev = T.events; let k = 0; let made = 0; let fromMemo = 0; let memo = new PyDict();
   const board = el('div', { class: 'kl39-kolom' }); const cur = el('div', { class: 'kl39-kolom' });
   const chain = [];
@@ -273,9 +273,9 @@ function memoRound(area, ctx, { oops, done }) {
     if (c === 'memo' && !e.node.memo) { oops(); say(msg, 'bad', `Belum ada kunci ${a} di papan memo, jadi harus dihitung.`); return; }
     made++; if (c === 'memo') fromMemo++; ctx.sound.tap();
     chain.push(a); k++;
-    say(msg, 'info', c === 'memo' ? `memo[${a}] = ${memo.get(a)} langsung dikembalikan.` : a <= 2 ? `cara_memo(${a}) kasus dasar: ${a}, lalu disimpan di memo.` : `cara_memo(${a}) memanggil cara_memo(${a - 1}) dulu.`);
+    say(msg, 'info', c === 'memo' ? `memo[${a}] = ${memo.get(a)} langsung dikembalikan.` : a <= 2 ? `cara_memo(${a}) adalah kasus dasar bernilai ${a}, lalu disimpan di memo.` : `cara_memo(${a}) memanggil cara_memo(${a - 1}) dulu.`);
     advance();
-    if (k >= ev.length) { say(msg, '', `${made} klon, ${fromMemo} di antaranya dari memo. Memo akhir ${pyRepr(memo)}. Si Pengulang tidak mendapat poin.`); done(); }
+    if (k >= ev.length) { say(msg, '', `Ada ${made} klon, dan ${fromMemo} di antaranya dari memo. Isi memo akhirnya ${pyRepr(memo)}. Si Pengulang tidak mendapat poin.`); done(); }
   }
   draw();
   area.append(el('div', { class: 'kl39-dua' }, el('div', { class: 'kl39-kolom' }, codeView(MEMO().slice(0, 5), { labels: lab(12, 5) }), board), cur), msg);
@@ -283,12 +283,12 @@ function memoRound(area, ctx, { oops, done }) {
 
 // Misi 5b: n = 30 with a shared memo, and Dodi's local memo.
 function dodiRound(area, ctx, { oops, done }) {
-  const msg = msg39('Isi banyak klon untuk setiap pabrik.');
+  const msg = msg39('Isi jumlah klon untuk setiap pabrik.');
   const box = el('div', { class: 'kl39-kolom' });
-  area.append(el('div', { class: 'kl39-dua' }, el('div', { class: 'kl39-kolom' }, el('small', null, 'Pabrik Dodi: memo di dalam fungsi'), codeView(MEMO(true).slice(0, 5), { labels: lab(13, 5), warn: [1] })), box), msg);
+  area.append(el('div', { class: 'kl39-dua' }, el('div', { class: 'kl39-kolom' }, el('small', null, 'Pabrik Dodi, memo di dalam fungsi'), codeView(MEMO(true).slice(0, 5), { labels: lab(13, 5), warn: [1] })), box), msg);
   fill(box, fillBoard(ctx, { oops, msg, view: rowsView([['cara_memo(30) pertama kali: ', '_', ' klon'], ['cara_memo(30) dipanggil lagi: ', '_', ' klon'], ['Dodi, cara_memo(6): ', '_', ' klon']]),
     chips: [String(calls('memo', 30)), '1', String(calls('memo', 6, { lokal: true })), '9', '30', fmtNum(calls('cara', 30))], want: [String(calls('memo', 30)), '1', String(calls('memo', 6, { lokal: true }))],
-    hints: ['Setiap n dihitung sekali dan setiap n di atas 2 sekali lagi mengambil dari memo: 2 × 30 − 3.', 'Jawabannya sudah ada di papan memo sejak panggilan pertama.', 'memo = {} dibuat baru dan kosong di setiap klon, jadi tidak ada yang tersimpan: sama dengan cara(6).'],
+    hints: ['Setiap n dihitung sekali dan setiap n di atas 2 sekali lagi mengambil dari memo, jadi 2 × 30 − 3.', 'Jawabannya sudah ada di papan memo sejak panggilan pertama.', 'memo = {} dibuat baru dan kosong di setiap klon, jadi tidak ada yang tersimpan. Hasilnya sama dengan cara(6).'],
     done: () => { say(msg, '', `Memo bersama: ${calls('memo', 30)} klon, bukan ${fmtNum(calls('cara', 30))}. Memo Dodi hilang bersama klonnya, jadi Si Pengulang tetap mendapat 9 poin.`); done(); } }));
 }
 
@@ -313,14 +313,14 @@ function kuraRound(area, ctx, { oops, done }) {
   function press(k) {
     if (i >= OPS.length) return;
     const [want, , d] = OPS[i];
-    if (k !== want) { oops(); say(msg, 'bad', `Baris yang menyala: ${POHON_SCREEN[OPS[i][1]].trim()}. Perintah apa itu?`); return; }
+    if (k !== want) { oops(); say(msg, 'bad', `Baris yang menyala adalah ${POHON_SCREEN[OPS[i][1]].trim()}. Perintah apa itu?`); return; }
     if (k === 'maju' || k === 'mundur') moved++;
     i++; ctx.sound.tap(); draw();
     if (i < OPS.length) { say(msg, 'info', `Kedalaman ${2 - d}${OPS[i][2] !== d ? ' (klon berganti)' : ''}. Lanjutkan.`); return; }
     say(msg, 'info', 'Kura-kura kembali ke titik awal, menghadap ke atas. Sekarang ramalkan pohon(t, 8, 3).'); btns.remove();
     setTimeout(() => fill(side, fillBoard(ctx, { oops, msg, view: rowsView([['pohon(t, 8, 3): ', '_', ' garis'], ['panjang seluruhnya: ', '_'], ['pohon dipanggil: ', '_', ' kali']]), chips: ['7', '24', '15', '3', '14', '8'], want: ['7', '24', '15'],
-      hints: ['Kedalaman 2 punya 3 garis; kedalaman 3 menambah dua pohon kedalaman 2 di ujung batang: 1 + 3 + 3.', '8 + 2 × 4 + 4 × 2.', '7 klon yang menggambar ditambah 8 klon kedalaman 0 yang langsung berhenti.'],
-      done: () => { fill(pic, turtleView(turtle(8, 3))); say(msg, '', 'Garis per kedalaman 1, 3, 7, 15: 2ᵈ − 1. Setiap klon menggambar batang lalu menyerahkan cabang kepada dua klon yang lebih kecil.'); done(); } })), 1200);
+      hints: ['Kedalaman 2 memiliki 3 garis. Kedalaman 3 menambah dua pohon kedalaman 2 di ujung batang, jadi 1 + 3 + 3.', '8 + 2 × 4 + 4 × 2.', 'Ada 7 klon yang menggambar, ditambah 8 klon kedalaman 0 yang langsung berhenti.'],
+      done: () => { fill(pic, turtleView(turtle(8, 3))); say(msg, '', 'Jumlah garis setiap kedalaman adalah 1, 3, 7, 15, yaitu 2ᵈ − 1. Setiap klon menggambar batang lalu menyerahkan cabang kepada dua klon yang lebih kecil.'); done(); } })), 1200);
   }
   draw();
   fill(side, pic, btns);
@@ -329,7 +329,7 @@ function kuraRound(area, ctx, { oops, done }) {
 
 // Misi Bos: the bottom-up table.
 const TABEL_TILES = [['for', 'for i in range(3, n + 1):'], ['isi', 't[i] = t[i - 1] + t[i - 2]'], ['ret', 'return t'],
-  ['forn', 'for i in range(n):', 't[0], t[1], dan t[2] sudah diisi. Mulai dari 3 sampai n.'], ['rek', 't[i] = cara(i - 1) + cara(i - 2)', 'Tanpa klon! Ambil jawaban kecil dari tabel t.'], ['prt', 'print(t)', 'Fungsi harus mengembalikan tabelnya, bukan mencetak.']];
+  ['forn', 'for i in range(n):', 't[0], t[1], dan t[2] sudah diisi. Mulailah dari 3 sampai n.'], ['rek', 't[i] = cara(i - 1) + cara(i - 2)', 'Tanpa klon! Ambil jawaban kecil dari tabel t.'], ['prt', 'print(t)', 'Fungsi harus mengembalikan tabelnya, bukan mencetak.']];
 function bosRound(area, ctx, { oops, done }) {
   const msg = msg39('Rakit cara_tabel dari kartu baris. Tanpa rekursi!');
   const box = el('div', { class: 'kl39-kolom' });
@@ -339,25 +339,25 @@ function bosRound(area, ctx, { oops, done }) {
   function table() {
     const view = (mk) => el('div', { class: 'kl39-tabel' }, ['0', '1', '2', null, null, null, null].map((v, i) => el('div', null, el('small', null, `t[${i}]`), v ?? mk())));
     fill(box, fillBoard(ctx, { oops, msg, view, chips: ['3', '5', '8', '13', '4', '6', '7'], want: ['3', '5', '8', '13'], hints: ['t[3] = t[2] + t[1].', 't[4] = t[3] + t[2].', 't[5] = t[4] + t[3].', 't[6] = t[5] + t[4].'],
-      done: () => { say(msg, '', 't = [0, 1, 2, 3, 5, 8, 13]. Tabel dihitung dari bawah, setiap nilai sekali: tidak ada klon, tidak ada poin untuk Si Pengulang.'); done(); } }));
+      done: () => { say(msg, '', 't = [0, 1, 2, 3, 5, 8, 13]. Tabel dihitung dari bawah, dan setiap nilai dihitung sekali. Tidak ada klon, jadi tidak ada poin untuk Si Pengulang.'); done(); } }));
   }
 }
 
 export default {
   id: 'sma-39-rekursi-memo',
   title: 'Rekursi dan Memoisasi',
-  topic: 'Fungsi rekursif di Python: kasus dasar, nilai kembalian yang naik, RecursionError, pohon pemanggilan, pemanggilan berulang, memoisasi dengan dictionary, dan pohon fraktal dengan kura-kura',
+  topic: 'Fungsi rekursif di Python, kasus dasar, nilai kembalian yang naik, RecursionError, pohon pemanggilan, pemanggilan berulang, memoisasi dengan dictionary, dan pohon fraktal dengan kura-kura',
   jenjang: 'sma',
   age: '16–18 th',
   icon: '🌳',
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Telusuri faktorial dan jumlah digit, tumbuhkan pohon pemanggilan tangga perpustakaan, hemat pemanggilan dengan memo, lalu gambar pohon fraktal sebagai kura-kura.',
+  goal: 'Murid menelusuri faktorial dan jumlah digit, lalu menumbuhkan pohon pemanggilan tangga perpustakaan. Murid juga menghemat pemanggilan dengan memo, lalu menggambar pohon fraktal sebagai kura-kura.',
   extraModes: [
-    { id: 'pohon', icon: '🌲', label: 'Pohon Pemanggilan', desc: 'Pilih fungsi dan n: setiap pemanggilan menambah kotak, nilai kembalian naik, dan memo terisi.', create: createTree },
+    { id: 'pohon', icon: '🌲', label: 'Pohon Pemanggilan', desc: 'Pilih fungsi dan n. Setiap pemanggilan menambah kotak, nilai kembalian naik, dan memo terisi.', create: createTree },
     { id: 'kura', icon: '🐢', label: 'Kura-kura Fraktal', desc: 'Kura-kura menggambar pohon langkah demi langkah. Geser kedalaman 1–7 dan coba tanpa baris 32.', create: createTurtle },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak Banyak Pemanggilan', desc: 'Satu tim memilih fungsi dan n, tim lain menebak banyak pemanggilannya. Tebakan terdekat mendapat poin.', create: createTeams },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak Banyak Pemanggilan', desc: 'Satu tim memilih fungsi dan n, dan tim lain menebak jumlah pemanggilannya. Tebakan terdekat mendapat poin.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kl39-main' });
@@ -437,7 +437,7 @@ function createTeams(root, ctx) {
     function step() {
       if (t >= turns) { finishBoard(wrap, ctx, { title: 'Tebak Banyak Pemanggilan selesai', pts, again: () => pickTeams(wrap, 'Tebak Banyak Pemanggilan', start) }); return; }
       const boss = t % nT; const offer = ctx.rand.shuffle(PILIHAN.map((_, i) => i).filter((i) => !used.has(i))).slice(0, 4);
-      wrap.replaceChildren(scoreBar(pts, boss), el('p', { class: 'prompt' }, `Tim ${boss + 1}: pilih fungsi dan n`), el('div', { class: 'seg rk-pilih' }, offer.map((i) => onTap(el('button', { class: 'seg-btn', type: 'button' }, `${FN[PILIHAN[i][0]][0]}(${PILIHAN[i][1]})`), () => { used.add(i); ctx.sound.tap(); guess(boss, ...PILIHAN[i]); }))));
+      wrap.replaceChildren(scoreBar(pts, boss), el('p', { class: 'prompt' }, `Tim ${boss + 1}, pilih fungsi dan n`), el('div', { class: 'seg rk-pilih' }, offer.map((i) => onTap(el('button', { class: 'seg-btn', type: 'button' }, `${FN[PILIHAN[i][0]][0]}(${PILIHAN[i][1]})`), () => { used.add(i); ctx.sound.tap(); guess(boss, ...PILIHAN[i]); }))));
     }
     function guess(boss, fn, n) {
       const right = calls(fn, n); const g = {}; const others = Array.from({ length: nT }, (_, k) => k).filter((k) => k !== boss || nT === 1);
@@ -454,7 +454,7 @@ function createTeams(root, ctx) {
         ctx.sound.good();
         const winners = others.filter((k, j) => dist[j] === best).map((k) => `Tim ${k + 1}`).join(', ');
         const p = (fn === 'cara' && n > 8) ? el('div', { class: 'rk-angka' }, el('small', null, 'banyak pemanggilan'), el('b', null, fmtNum(right))) : treePlayer(fn, n);
-        wrap.replaceChildren(scoreBar(pts, -1), el('p', { class: 'prompt' }, `${FN[fn][0]}(${n}) memanggil ${fmtNum(right)} kali`), p, el('p', { class: 'reveal' }, `Paling dekat: ${winners}${best === 0 ? ' (tepat, +2)' : ' (+1)'}.`), button('Lanjut ➜', () => { p.stop?.(); t++; step(); }, 'primary'));
+        wrap.replaceChildren(scoreBar(pts, -1), el('p', { class: 'prompt' }, `${FN[fn][0]}(${n}) memanggil ${fmtNum(right)} kali`), p, el('p', { class: 'reveal' }, `Tebakan paling dekat dari ${winners}${best === 0 ? ' dan tepat, jadi mendapat 2 poin' : ', jadi mendapat 1 poin'}.`), button('Lanjut ➜', () => { p.stop?.(); t++; step(); }, 'primary'));
         if (p.querySelector) p.querySelector('.sk-tombol button:nth-child(3)')?.click();
       }
       redraw();

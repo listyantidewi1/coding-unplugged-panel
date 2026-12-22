@@ -81,7 +81,7 @@ export const paudLangkah = makeSequence({
   tasks: [
     {
       title: 'Memakai sepatu', icon: '👟',
-      prompt: 'Memakai sepatu ada langkah-langkahnya. Langkah mana yang dikerjakan dulu? Seret setiap gambar ke nomor 1 sampai 4, lalu tekan Coba.',
+      prompt: 'Memakai sepatu dilakukan langkah demi langkah. Langkah mana yang dikerjakan dulu? Seret setiap gambar ke nomor 1 sampai 4, lalu tekan Coba.',
       steps: [
         { icon: '🧦', label: 'memakai kaus kaki' },
         { icon: '🦶', label: 'memasukkan kaki ke sepatu' },
@@ -89,7 +89,7 @@ export const paudLangkah = makeSequence({
         { icon: '🚶', label: 'berdiri dan berjalan' },
       ],
       ok: 'Sepatu terpasang rapi. Ayo berangkat!',
-      oops: (i) => (i === 0 ? 'Ups! Kaus kakinya jadi di luar sepatu!' : 'Ups! Langkahnya tertukar, sepatunya belum siap.'),
+      oops: (i) => (i === 0 ? 'Ups! Kaus kakinya ada di luar sepatu!' : 'Ups! Langkahnya tertukar, jadi sepatunya belum siap.'),
     },
     {
       title: 'Menggosok gigi', icon: '🪥',
@@ -100,7 +100,7 @@ export const paudLangkah = makeSequence({
         { icon: '😁', label: 'menggosok gigi' },
         { icon: '🥛', label: 'berkumur' },
       ],
-      ok: 'Gigi bersih dan wangi!',
+      ok: 'Giginya sudah bersih dan wangi!',
     },
     {
       title: 'Membereskan mainan', icon: '🧸',
@@ -115,12 +115,12 @@ export const paudLangkah = makeSequence({
   ],
   questions: [
     {
-      prompt: 'Langkah mencuci tangan ini ada yang hilang. Langkah apa yang lupa dikerjakan? Ketuk jawabanmu.',
+      prompt: 'Satu langkah mencuci tangan ini hilang. Langkah apa yang lupa dikerjakan? Ketuk jawabanmu.',
       subject: '💧 basahi tangan → ❓ → 👐 gosok tangan → 🚿 bilas → 🧻 keringkan',
       options: [['🧼', 'memakai sabun'], ['🍚', 'makan'], ['🛏️', 'tidur']],
     },
     {
-      prompt: 'Langkah memakai baju ini ada yang hilang. Langkah apa yang lupa dikerjakan? Ketuk jawabanmu.',
+      prompt: 'Satu langkah memakai baju ini hilang. Langkah apa yang lupa dikerjakan? Ketuk jawabanmu.',
       subject: '👕 ambil baju → ❓ → 🔘 kancingkan → 🪞 berkaca',
       options: [['🙆', 'masukkan kepala dan tangan'], ['👟', 'pakai sepatu'], ['🥣', 'sarapan']],
     },
@@ -149,7 +149,7 @@ export const paudKacangHijau = makeSequence({
         { icon: '🌱', label: 'kecambah berdaun' },
       ],
       ok: 'Kacang hijaumu tumbuh!',
-      oops: (i) => (i === 1 ? 'Ups! Bijinya di gelas kosong, tidak ada air.' : 'Ups! Kacang hijau tidak tumbuh seperti itu.'),
+      oops: (i) => (i === 1 ? 'Ups! Bijinya ada di gelas kosong yang tidak berisi air.' : 'Ups! Kacang hijau tidak tumbuh seperti itu.'),
     },
     {
       title: 'Menanam bunga', icon: '🌻',
@@ -170,7 +170,7 @@ export const paudKacangHijau = makeSequence({
       columns: 1,
     },
     {
-      prompt: 'Bagaimana jika kapasnya tidak pernah dibasahi atau disiram? Apa yang terjadi pada bijinya? Ketuk jawabanmu.',
+      prompt: 'Bagaimana jika kapasnya tidak pernah disiram? Apa yang terjadi pada bijinya? Ketuk jawabanmu.',
       subject: '🫘 + 🥛 kering … ❓',
       options: [['🫘', 'biji tetap kering dan tidak tumbuh'], ['🌳', 'tumbuh jadi pohon besar'], ['🌸', 'berubah jadi bunga']],
     },

@@ -82,7 +82,7 @@ function paintRound(wrap, ctx, rows, name, next) {
     if (wrong) { ctx.mistake(); shake(grid.node); }
   }, 'small');
   wrap.append(
-    el('p', { class: 'prompt' }, 'Gambar ini disimpan sebagai kode angka. Di kiri setiap baris ada kodenya, dan tabel warna menunjukkan arti setiap angka. Pilih warna, lalu ketuk piksel untuk mewarnainya sesuai kode. Tekan Periksa untuk mengecek setiap baris.'),
+    el('p', { class: 'prompt' }, 'Gambar ini disimpan sebagai kode angka. Kodenya ada di sebelah kiri setiap baris, dan tabel warna menunjukkan arti setiap angka. Pilih warna, lalu ketuk piksel untuk mewarnainya sesuai kode. Tekan Periksa untuk memeriksa setiap baris.'),
     el('div', { class: 'pix-layout' }, grid.node, el('div', { class: 'pix-side' }, pal.node, legend(), check)),
     msg);
 }
@@ -114,9 +114,9 @@ function resolutionView({ onSize } = {}) {
 
 const QUESTIONS = [
   { q: 'Gambar gunungan sudah jadi. Hitung piksel yang berwarna kuning. Ada berapa piksel kuning? Ketuk jawabanmu.', a: 8, opts: [6, 8, 10, 12] },
-  { q: 'Geser penggeser resolusi dan amati gambarnya. Makin banyak piksel, gambar makin jelas. Tetapi, angka yang harus disimpan menjadi makin apa? Ketuk jawabanmu.', a: 'banyak', opts: ['banyak', 'sedikit', 'sama saja'], view: true },
-  { q: 'Lihat tabel: setiap warna ditulis dengan 2 bit, jadi setiap piksel butuh 2 bit. Gambar 6 × 6 punya 36 piksel. Berapa bit untuk seluruh gambar? Ketuk jawabanmu.', a: 72, opts: [12, 36, 72, 144], legend: true },
-  { q: 'Dengan 2 bit, kita bisa membuat 4 kode warna. Kalau kita ingin 8 warna, berapa bit yang dibutuhkan setiap piksel? Ketuk jawabanmu.', a: 3, opts: [2, 3, 4, 8], legend: true },
+  { q: 'Geser penggeser resolusi dan amati gambarnya. Makin banyak pikselnya, makin jelas gambarnya. Namun, apa yang terjadi pada jumlah angka yang harus disimpan? Ketuk jawabanmu.', a: 'banyak', opts: ['banyak', 'sedikit', 'sama saja'], view: true },
+  { q: 'Lihat tabelnya. Setiap warna ditulis dengan 2 bit, jadi setiap piksel membutuhkan 2 bit. Gambar 6 × 6 memiliki 36 piksel. Berapa bit yang dibutuhkan untuk seluruh gambar? Ketuk jawabanmu.', a: 72, opts: [12, 36, 72, 144], legend: true },
+  { q: 'Dengan 2 bit, kita bisa membuat 4 kode warna. Kalau kita ingin memakai 8 warna, berapa bit yang dibutuhkan setiap piksel? Ketuk jawabanmu.', a: 3, opts: [2, 3, 4, 8], legend: true },
 ];
 
 export default {
@@ -131,7 +131,7 @@ export default {
   maxPlayers: 4,
   goal: 'Murid mewarnai gambar dari kode warna, menghitung piksel, membandingkan resolusi, dan menghitung bit yang dibutuhkan sebuah gambar.',
   extraModes: [
-    { id: 'pasangan', icon: '👫', label: 'Berpasangan', desc: 'Satu anak menggambar dan hanya mengirim kodenya, lalu temannya menggambar ulang dari kode itu.', create: createPair },
+    { id: 'pasangan', icon: '👫', label: 'Berpasangan', desc: 'Satu anak menggambar, lalu hanya mengirim kodenya. Temannya menggambar ulang dari kode itu.', create: createPair },
     { id: 'kreasi', icon: '✏️', label: 'Karyaku', desc: 'Buat gambar 6 × 6 dengan empat warna dan lihat kode angkanya muncul langsung.', create: createOwn },
   ],
   create(root, ctx) {
@@ -162,7 +162,7 @@ function createOwn(root) {
   const pal = swatches(COLORS, NAMES, (v) => { pen = v; });
   const grid = paintGrid({ rows: 6, cols: 6, colors: COLORS, label: (r, g) => g.row(r).join(' '), brush: () => pen, onChange: () => grid.relabel() });
   wrap.append(
-    el('p', { class: 'prompt' }, 'Buat gambar 6 × 6 dengan keempat warna: pilih warna, lalu ketuk piksel. Kode angka setiap baris langsung muncul di kiri.'),
+    el('p', { class: 'prompt' }, 'Buat gambar 6 × 6 dengan keempat warna. Pilih warna, lalu ketuk pikselnya. Kode angka setiap baris langsung muncul di sebelah kiri.'),
     el('div', { class: 'pix-layout' }, grid.node, el('div', { class: 'pix-side' }, pal.node,
       button('Hapus semua', () => grid.fill(new Array(36).fill(0)), 'small ghost'),
       el('p', { class: 'small-note' }, '36 piksel × 2 bit = 72 bit'))));
@@ -186,8 +186,8 @@ function createPair(root, ctx) {
   b.lock();
   const cover = el('div', { class: 'cover' }, '🙈 Gambar disembunyikan');
   cover.hidden = true;
-  const leftMsg = el('p', { class: 'prompt' }, 'Anak 1: buat gambar dengan memilih warna dan mengetuk piksel. Setelah selesai, tekan tombol kirim. Gambarmu disembunyikan, dan temanmu hanya menerima kodenya.');
-  const rightMsg = el('p', { class: 'prompt' }, 'Anak 2: tunggu kode dari temanmu. Setelah kode datang, warnai piksel sesuai kode itu, lalu tekan Bandingkan.');
+  const leftMsg = el('p', { class: 'prompt' }, 'Anak 1, buat gambar dengan memilih warna dan mengetuk piksel. Setelah selesai, tekan tombol kirim. Gambarmu akan disembunyikan, dan temanmu hanya menerima kodenya.');
+  const rightMsg = el('p', { class: 'prompt' }, 'Anak 2, tunggu kode dari temanmu. Setelah kode datang, warnai piksel sesuai kode itu, lalu tekan Bandingkan.');
   const result = el('p', { class: 'reveal' });
   const sendBtn = button('Sembunyikan & kirim kode ➜', () => {
     sent = Array.from({ length: 6 }, (_, r) => a.row(r));
@@ -211,7 +211,7 @@ function createPair(root, ctx) {
       b.labels[r].classList.toggle('right', !bad);
       if (bad) wrong++;
     });
-    result.textContent = wrong ? `${wrong} baris berbeda. Kode mana yang salah dibaca?` : 'Sama persis! 🎉';
+    result.textContent = wrong ? `Ada ${wrong} baris yang berbeda. Kode mana yang salah dibaca?` : 'Sama persis! 🎉';
     result.classList.toggle('bad', wrong > 0);
     if (wrong) ctx.sound.bad(); else ctx.sound.win();
     compareBtn.hidden = true;
@@ -227,8 +227,8 @@ function createPair(root, ctx) {
     result.textContent = '';
     sendBtn.hidden = false;
     againBtn.hidden = true;
-    leftMsg.textContent = 'Anak 1: buat gambar dengan memilih warna dan mengetuk piksel. Setelah selesai, tekan tombol kirim. Gambarmu disembunyikan, dan temanmu hanya menerima kodenya.';
-    rightMsg.textContent = 'Anak 2: tunggu kode dari temanmu. Setelah kode datang, warnai piksel sesuai kode itu, lalu tekan Bandingkan.';
+    leftMsg.textContent = 'Anak 1, buat gambar dengan memilih warna dan mengetuk piksel. Setelah selesai, tekan tombol kirim. Gambarmu akan disembunyikan, dan temanmu hanya menerima kodenya.';
+    rightMsg.textContent = 'Anak 2, tunggu kode dari temanmu. Setelah kode datang, warnai piksel sesuai kode itu, lalu tekan Bandingkan.';
   }, 'small ghost');
   compareBtn.hidden = true;
   againBtn.hidden = true;

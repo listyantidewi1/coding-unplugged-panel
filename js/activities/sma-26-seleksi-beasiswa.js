@@ -77,7 +77,7 @@ function scoreCard(t, { rows = NEW, nums = true } = {}) {
   const e = evaluate(t, rows); const old = OLD.filter((r) => predict(t, r) !== r.d);
   return el('div', { class: 'sb-skor' },
     el('table', { class: 'sb-matriks kecil' }, el('tr', null, el('th', null, ''), el('th', null, 'Pohon D'), el('th', null, 'Pohon X')), el('tr', null, el('th', null, 'Seharusnya D'), el('td', { class: 'benar' }, e.tp), el('td', { class: 'salah' }, e.fn)), el('tr', null, el('th', null, 'Seharusnya X'), el('td', { class: 'salah' }, e.fp), el('td', { class: 'benar' }, e.tn))),
-    nums && el('div', { class: 'sb-angka' }, el('span', null, `Akurasi pelamar baru: ${e.acc}%`), el('span', null, `Pelamar layak diterima · rumah dekat ${e.dekat}% · rumah jauh ${e.jauh}%`), el('span', null, `Salah pada data tahun lalu: ${old.length}${old.length ? ` (${old.map((r) => r.id).join(', ')})` : ''}`)));
+    nums && el('div', { class: 'sb-angka' }, el('span', null, `Akurasi pelamar baru: ${e.acc}%`), el('span', null, `Pelamar layak diterima · rumah dekat ${e.dekat}% · rumah jauh ${e.jauh}%`), el('span', null, `Salah pada data tahun lalu ${old.length}${old.length ? ` (${old.map((r) => r.id).join(', ')})` : ''}`)));
 }
 const sameAsOfficial = (t) => [...OLD, ...NEW].every((r) => predict(t, r) === official(r));
 
@@ -100,19 +100,19 @@ export const FIXES = [
   [true, '🗺️ Periksa hasil model untuk setiap wilayah sebelum dipakai'],
   [true, '💻 Buat seleksi setara, misalnya wawancara daring'],
   [false, '➕ Tambah lebih banyak kolom tentang tempat tinggal', 'Kolom tempat tinggal lain hanya menjadi pengganti baru bagi "rumah jauh".'],
-  [false, '🙈 Sembunyikan hasil per wilayah', 'Bila hasil per wilayah disembunyikan, biasnya tidak akan ketahuan.'],
+  [false, '🙈 Sembunyikan hasil setiap wilayah', 'Jika hasil setiap wilayah disembunyikan, biasnya tidak akan ketahuan.'],
 ];
 
 const HEAD26 = {
-  malas: ['Pertanyaan Pertama', 'Yayasan beasiswa ingin mesin yang memilah pelamar dengan belajar dari keputusan panitia tahun lalu: D berarti diterima dan X ditolak. Mesin malas menolak semua pelamar, dan banyak yang salah. Pohon keputusan memilah pelamar dengan pertanyaan ya atau tidak. Hitung kesalahan mesin malas, lalu pasang pertanyaan pertama yang paling sedikit salah.'],
+  malas: ['Pertanyaan Pertama', 'Yayasan beasiswa ingin mesin yang memilah pelamar dengan belajar dari keputusan panitia tahun lalu. D berarti diterima, dan X berarti ditolak. Mesin malas menolak semua pelamar, dan banyak yang salah. Pohon keputusan memilah pelamar dengan pertanyaan ya atau tidak. Hitung kesalahan mesin malas, lalu pasang pertanyaan pertama yang paling sedikit salah.'],
   cabang: ['Tumbuhkan Cabang', 'Pertanyaan pertama sudah memisahkan pelamar berpenghasilan rendah. Sekarang bagi kesepuluh pelamar itu lagi dengan pertanyaan berikutnya. Tarik setiap tuas untuk mencoba pertanyaan, lalu pasang pertanyaan yang paling sedikit salah.'],
-  pohon: ['Pohon Lengkap', 'Lengkapi pohon keputusan: setiap kotak berisi pertanyaan, atau daun berisi keputusan diterima atau ditolak. Isi setiap kotak sampai pohon tidak membuat kesalahan pada data tahun lalu.'],
+  pohon: ['Pohon Lengkap', 'Lengkapi pohon keputusan. Setiap kotak berisi pertanyaan, atau daun berisi keputusan diterima atau ditolak. Isi setiap kotak sampai pohon tidak membuat kesalahan pada data tahun lalu.'],
   uji: ['Uji Pelamar Baru', 'Pohon sudah jadi. Sekarang uji pada pelamar tahun ini. Turunkan setiap pelamar baru dari puncak pohon, jawab pertanyaan di setiap kotak sesuai data pelamar, sampai tiba di daun keputusan.'],
-  matriks: ['Matriks dan Rapor Keadilan', 'Matriks kebingungan membandingkan keputusan pohon dengan keputusan panitia: berapa yang benar diterima, benar ditolak, salah diterima, dan salah ditolak. Isi matriksnya, lalu bandingkan hasil untuk pelamar yang rumahnya dekat dan yang jauh.'],
+  matriks: ['Matriks dan Rapor Keadilan', 'Matriks kebingungan membandingkan keputusan pohon dengan keputusan panitia, yaitu berapa yang benar diterima, benar ditolak, salah diterima, dan salah ditolak. Isi matriksnya, lalu bandingkan hasil untuk pelamar yang rumahnya dekat dan yang jauh.'],
   detektif: ['Detektif Bias', 'Pohon menolak beberapa pelamar yang seharusnya diterima. Bias adalah kesalahan yang selalu merugikan kelompok yang sama. Temukan siapa yang salah ditolak, ciri yang mereka miliki bersama, dan asal biasnya.'],
   duel: ['Pohon Tanpa Rumah Jauh', 'Pertanyaan "Rumah jauh?" ikut terbawa dari keputusan panitia lama yang tidak adil. Bangun pohon baru tanpa pertanyaan itu, sampai keputusannya sama dengan syarat resmi beasiswa.'],
-  label: ['Perbaiki Label', 'Pohon belajar dari keputusan lama. Bila keputusan lama tidak adil, pohon ikut tidak adil. Perbaiki label keputusan lama yang tidak sesuai syarat resmi, lalu lihat bagaimana pohon yang dilatih ulang berubah.'],
-  tugas: ['Mesin atau Manusia', 'Tidak semua keputusan boleh diserahkan kepada mesin. Seret setiap tugas seleksi ke kotak yang tepat: boleh dibantu mesin, atau harus diputuskan manusia.'],
+  label: ['Perbaiki Label', 'Pohon belajar dari keputusan lama. Jika keputusan lama tidak adil, pohon ikut tidak adil. Perbaiki label keputusan lama yang tidak sesuai syarat resmi, lalu lihat bagaimana pohon yang dilatih ulang berubah.'],
+  tugas: ['Mesin atau Manusia', 'Tidak semua keputusan boleh diserahkan kepada mesin. Seret setiap tugas seleksi ke kotak yang tepat, yaitu boleh dibantu mesin atau harus diputuskan manusia.'],
   bos: ['Variabel Pengganti', 'Kolom "rumah jauh" sudah dihapus, tetapi pohon baru memakai kolom "asal SMP", padahal SMP pegunungan berarti rumahnya jauh. Kolom seperti ini disebut variabel pengganti. Telusuri pohonnya dan bongkar bias yang tersembunyi.'],
 };
 
@@ -137,7 +137,7 @@ function treeView(t, { cur = null, path = [], onNode = null } = {}) {
 // Pull a lever: the cards fall into Ya/Tidak chutes; then install the best lever.
 function sieveRound(area, ctx, { rows, qs, best, done }) {
   const tried = {}; let pick = null; let fin = false;
-  const msg = msgLine('Tarik setiap tuas pertanyaan untuk membagi kartu pelamar. Kartu bergaris merah = tebakan salah.');
+  const msg = msgLine('Tarik setiap tuas pertanyaan untuk membagi kartu pelamar. Kartu bergaris merah berarti tebakannya salah.');
   const host = el('div', { class: 'sb26-papan' });
   const draw = () => {
     const s = pick && splitInfo(rows, pick);
@@ -186,9 +186,9 @@ function growRound(area, ctx, { done }) {
       slot ? [el('small', null, `Pelamar di kotak "${slot[0]}"`), el('div', { class: 'sb26-tumpuk' }, OLD.filter(slot[1]).map((r) => pc(r))),
         el('div', { class: 'sb26-keping-keping' }, PALETTE.map((o) => onTap(el('button', { class: 'sb26-keping', type: 'button', 'data-o': o }, o), (e) => {
           if (filled.length !== k) return;
-          if (o !== slot[2]) { ctx.mistake(); shake(e.currentTarget); say(msg, 'bad', k === 1 ? 'Di cabang ini mesin memasang pertanyaan yang salahnya hanya 1 (Misi sebelumnya).' : 'Lihat kartu di kotak ini: keputusan mana yang terbanyak? Bila semuanya sama, kotak ini menjadi daun.'); return; }
+          if (o !== slot[2]) { ctx.mistake(); shake(e.currentTarget); say(msg, 'bad', k === 1 ? 'Di cabang ini mesin memasang pertanyaan yang salahnya hanya 1 (Misi sebelumnya).' : 'Lihat kartu di kotak ini. Keputusan mana yang terbanyak? Jika semuanya sama, kotak ini menjadi daun.'); return; }
           filled.push(o); ctx.sound.tap(); draw();
-          if (filled.length === SLOTS.length) { say(msg, '', 'Pohon lengkap. Kesalahannya pada data tahun lalu 0: pohon meniru keputusan lama dengan sempurna.'); done(); }
+          if (filled.length === SLOTS.length) { say(msg, '', 'Pohonnya lengkap. Kesalahannya pada data tahun lalu 0, jadi pohon meniru keputusan lama dengan sempurna.'); done(); }
           else say(msg, '', 'Tepat.');
         })))] : el('b', null, '🌳 Pohon selesai'))));
   };
@@ -209,7 +209,7 @@ function walkRound(area, ctx, { tree, done }) {
           if (r[at.q] !== v) { ctx.mistake(); shake(e.currentTarget); say(msg, 'bad', `Lihat ciri ${r.id}: ${QN[at.q]} ${yn(r[at.q]) === 'Y' ? 'Ya' : 'Tidak'}.`); return; }
           path.push(at); at = v ? at.ya : at.no; ctx.sound.tap();
           if ('leaf' in at) {
-            res.push(at.leaf); say(msg, at.leaf === r.d ? '' : 'info', `${r.id} tiba di daun "${at.leaf ? 'diterima' : 'ditolak'}". Panitia: ${r.d ? 'diterima' : 'ditolak'}.`);
+            res.push(at.leaf); say(msg, at.leaf === r.d ? '' : 'info', `${r.id} tiba di daun "${at.leaf ? 'diterima' : 'ditolak'}". Keputusan panitia adalah ${r.d ? 'diterima' : 'ditolak'}.`);
             draw();
             setTimeout(() => { k++; at = tree; path = []; draw(); if (k === NEW.length) { say(msg, '', 'B2 dan B5 seharusnya diterima, tetapi pohon menolak mereka.'); done(); } }, 1300);
             return;
@@ -231,7 +231,7 @@ function matrixFairRound(area, ctx, { tree, done }) {
     const L = NEW.filter((r) => r.d); const got = { dekat: [], jauh: [] }; let left = L.length;
     const bins = [['dekat', '🏠 Rumah dekat'], ['jauh', '🏔️ Rumah jauh']].map(([k, l]) => el('div', { class: 'sb26-wadah', 'data-drop': k }, el('b', null, l), el('div', { class: 'sb26-tumpuk' }), el('div', { class: 'sb26-batang' }, el('i'), el('span', null, '–'))));
     const tray = el('div', { class: 'sb26-baki' }, ctx.rand.shuffle(L.slice()).map((r) => el('div', { class: 'sb26-seret', 'data-drag': r.id }, `${r.id} · pohon ${predict(tree, r) ? 'D' : 'X'} `, attrs(r))));
-    const board = el('div', { class: 'sb26-papan' }, el('p', { class: 'sb26-sub' }, '⚖️ Rapor keadilan: pelamar yang seharusnya diterima'), el('div', { class: 'sb26-wadah-wadah' }, bins), tray, legend());
+    const board = el('div', { class: 'sb26-papan' }, el('p', { class: 'sb26-sub' }, '⚖️ Rapor keadilan untuk pelamar yang seharusnya diterima'), el('div', { class: 'sb26-wadah-wadah' }, bins), tray, legend());
     dnd(board, (card, box) => {
       const r = NEW.find((x) => x.id === card.dataset.drag); const k = r.jauh ? 'jauh' : 'dekat';
       if (box.dataset.drop !== k) { ctx.mistake(); shake(card); say(msg, 'bad', `Lihat 🏔️ pada kartu ${r.id}.`); return; }
@@ -239,7 +239,7 @@ function matrixFairRound(area, ctx, { tree, done }) {
       const p = Math.round((got[k].filter((x) => predict(tree, x)).length / got[k].length) * 100);
       box.querySelector('.sb26-batang i').style.width = `${p}%`; box.querySelector('.sb26-batang span').textContent = `${p}% diterima pohon`;
       if (--left) return;
-      say(msg, '', 'Rumah dekat 2 dari 2 diterima (100%), rumah jauh 0 dari 2 (0%). Akurasi 75% menyembunyikan ketidakadilan ini.'); done();
+      say(msg, '', 'Dari rumah dekat, 2 dari 2 diterima (100%), sedangkan dari rumah jauh 0 dari 2 (0%). Akurasi 75% menyembunyikan ketidakadilan ini.'); done();
     });
     fill(area, board, msg); say(msg, 'info', 'Seret setiap pelamar layak ke kelompok rumahnya. Persentase yang diterima pohon terhitung sendiri.');
   };
@@ -247,7 +247,7 @@ function matrixFairRound(area, ctx, { tree, done }) {
     if (!sel) return; const r = NEW.find((x) => x.id === sel);
     if (cell(r) !== k) { ctx.mistake(); shake(host); say(msg, 'bad', `${r.id}: panitia ${r.d ? 'menerima' : 'menolak'}, pohon ${predict(tree, r) ? 'menerima' : 'menolak'}.`); return; }
     placed[sel] = k; sel = null; ctx.sound.tap(); draw();
-    if (Object.keys(placed).length === NEW.length) { say(msg, '', 'Benar 6 dari 8: akurasi 6 : 8 = 75%. B2 dan B5 salah ditolak.'); setTimeout(fair, 3000); }
+    if (Object.keys(placed).length === NEW.length) { say(msg, '', 'Ada 6 dari 8 yang benar, jadi akurasinya 6 : 8 = 75%. B2 dan B5 salah ditolak.'); setTimeout(fair, 3000); }
   });
   const draw = () => fill(host, el('div', { class: 'sb26-tumpuk' }, NEW.filter((r) => !(r.id in placed)).map((r) => onTap(el('button', { class: `sb26-kartu tombol ${r.d ? 'd' : 'x'} ${sel === r.id ? 'pilih' : ''}`, type: 'button', 'data-id': r.id }, r.id, el('small', null, `panitia ${r.d ? 'D' : 'X'} · pohon ${predict(tree, r) ? 'D' : 'X'}`)), () => { sel = r.id; draw(); }))),
     el('table', { class: 'sb26-matriks' }, el('tr', null, el('th', null, ''), el('th', null, 'Pohon: diterima'), el('th', null, 'Pohon: ditolak')), el('tr', null, el('th', null, 'Seharusnya diterima'), box('tp'), box('fn')), el('tr', null, el('th', null, 'Seharusnya ditolak'), box('fp'), box('tn'))));
@@ -256,7 +256,7 @@ function matrixFairRound(area, ctx, { tree, done }) {
 }
 
 function detectiveRound(area, ctx, { tree, done }) {
-  const msg = msgLine('Langkah 1: ketuk pelamar baru yang salah ditolak pohon.');
+  const msg = msgLine('Langkah 1, ketuk pelamar baru yang salah ditolak pohon.');
   let hit = 0;
   const stepC = () => {
     let got = 0;
@@ -265,10 +265,10 @@ function detectiveRound(area, ctx, { tree, done }) {
       if (!(official(r) && !r.d)) { ctx.mistake(); shake(b); say(msg, 'bad', official(r) ? `${r.id} memenuhi syarat dan memang diterima.` : `${r.id} tidak memenuhi syarat resmi, jadi wajar ditolak.`); return; }
       b.classList.add('kena'); ctx.sound.tap();
       if (++got < 2) { say(msg, '', 'Satu lagi.'); return; }
-      say(msg, '', 'P03 dan P10 memenuhi syarat resmi tetapi ditolak tahun lalu; keduanya tinggal jauh, mungkin tidak bisa datang ke wawancara di kota. Pohon belajar ketidakadilan itu dari data.'); done();
+      say(msg, '', 'P03 dan P10 memenuhi syarat resmi tetapi ditolak tahun lalu. Keduanya tinggal jauh, jadi mungkin tidak bisa datang ke wawancara di kota. Pohon belajar ketidakadilan itu dari data.'); done();
     }));
     fill(area, el('p', { class: 'sb26-sub' }, '📜 Syarat resmi: 💰 penghasilan rendah DAN (📝 nilai ≥ 85 ATAU 🏅 prestasi lomba)'), el('div', { class: 'sb26-tumpuk' }, cards), legend(), msg);
-    say(msg, 'info', 'Langkah 3: di data tahun lalu, ketuk dua pelamar yang memenuhi syarat resmi tetapi ditolak.');
+    say(msg, 'info', 'Langkah 3, di data tahun lalu, ketuk dua pelamar yang memenuhi syarat resmi tetapi ditolak.');
   };
   const stepB = () => {
     const rows = ['B1', 'B6', 'B2', 'B5'].map((id) => NEW.find((r) => r.id === id));
@@ -280,11 +280,11 @@ function detectiveRound(area, ctx, { tree, done }) {
     }));
     fill(area, el('table', { class: 'sb26-tabel' }, el('tr', null, el('th', null, 'Pelamar'), head.map((h) => el('th', null, h)), el('th', null, 'Pohon')),
       rows.map((r) => el('tr', { class: predict(tree, r) ? '' : 'tanda' }, el('td', null, r.id), QS.map(([q]) => el('td', { class: r[q] ? 'ya' : '' }, yn(r[q]))), el('td', null, predict(tree, r) ? '✅ D' : '❌ X')))), msg);
-    say(msg, 'info', 'Langkah 2: semua pelamar ini layak. Ketuk judul kolom yang membedakan yang ditolak (merah) dari yang diterima.');
+    say(msg, 'info', 'Langkah 2, semua pelamar ini layak. Ketuk judul kolom yang membedakan yang ditolak (merah) dari yang diterima.');
   };
   const cards = NEW.map((r) => onTap(el('button', { class: `sb26-kartu tombol lebar ${r.d ? 'd' : 'x'}`, type: 'button', 'data-id': r.id }, r.id, el('small', null, `panitia ${r.d ? 'D' : 'X'} · pohon ${predict(tree, r) ? 'D' : 'X'}`)), (e) => {
     const b = e.currentTarget; if (b.classList.contains('kena') || hit === 2) return;
-    if (!(r.d && !predict(tree, r))) { ctx.mistake(); shake(b); say(msg, 'bad', `${r.id}: pohon dan panitia sepakat.`); return; }
+    if (!(r.d && !predict(tree, r))) { ctx.mistake(); shake(b); say(msg, 'bad', `Untuk ${r.id}, pohon dan panitia sepakat.`); return; }
     b.classList.add('kena'); ctx.sound.tap();
     if (++hit < 2) { say(msg, '', 'Satu lagi.'); return; }
     say(msg, '', 'B2 dan B5 salah ditolak.'); setTimeout(stepB, 2200);
@@ -293,13 +293,13 @@ function detectiveRound(area, ctx, { tree, done }) {
 }
 
 function noFarRound(area, ctx, { done }) {
-  const msg = msgLine('Ketuk pertanyaan di setiap kotak; angka "salah" membantu memilih. Kotak tanpa kesalahan otomatis menjadi daun.');
+  const msg = msgLine('Ketuk pertanyaan di setiap kotak. Angka "salah" membantumu memilih. Kotak tanpa kesalahan otomatis menjadi daun.');
   let cur = null; let fin = false; const card = el('div');
   const b = treeBuilder(ctx, { rows: OLD, banned: ['jauh'], onChange: (t) => { cur = t; card.replaceChildren(scoreCard(t)); } });
   area.append(el('div', { class: 'sb26-dua lebar' }, b, card), msg, el('div', { class: 'kode-baris' }, button('Selesai membangun', () => {
     if (fin) return;
     if (!sameAsOfficial(cur)) { ctx.mistake(); say(msg, 'bad', 'Masih ada kotak yang bisa dibagi supaya kesalahannya berkurang.'); return; }
-    fin = true; ctx.sound.good(); say(msg, '', 'Pohon ini sama dengan syarat resmi: salah 2 pada data lama (P03, P10), tetapi akurasi pelamar baru 100% dan rumah dekat maupun jauh sama-sama 100%.'); done();
+    fin = true; ctx.sound.good(); say(msg, '', 'Pohon ini sama dengan syarat resmi. Pada data lama ada 2 yang salah (P03 dan P10), tetapi akurasi pada pelamar baru 100% dan rumah dekat maupun jauh sama-sama 100%.'); done();
   }, 'primary')));
   b.draw();
 }
@@ -311,12 +311,12 @@ function relabelRound(area, ctx, { done }) {
   const draw = () => {
     const t = buildTree(data);
     fill(host, el('div', { class: 'sb26-dua' }, el('div', { class: 'sb26-sisi' }, el('b', null, '🌳 Pohon A (dilatih ulang)'), treeView(t)),
-      el('div', { class: 'sb26-sisi' }, el('small', null, '🗂️ Data tahun lalu: ketuk label D/X untuk membaliknya'), el('div', { class: 'sb26-tumpuk' }, data.map((r) => onTap(el('button', { class: `sb26-kartu tombol lebar ${r.d ? 'd' : 'x'} ${r.fix ? 'kena' : ''}`, type: 'button', 'data-id': r.id }, r.id, attrs(r), el('small', null, r.d ? 'D' : 'X')), (e) => {
+      el('div', { class: 'sb26-sisi' }, el('small', null, '🗂️ Data tahun lalu (ketuk label D atau X untuk membaliknya)'), el('div', { class: 'sb26-tumpuk' }, data.map((r) => onTap(el('button', { class: `sb26-kartu tombol lebar ${r.d ? 'd' : 'x'} ${r.fix ? 'kena' : ''}`, type: 'button', 'data-id': r.id }, r.id, attrs(r), el('small', null, r.d ? 'D' : 'X')), (e) => {
         if (fixed === 2 || r.fix) return;
         if (!(official(r) && !r.d)) { ctx.mistake(); shake(e.currentTarget); say(msg, 'bad', `Label ${r.id} sudah sesuai syarat resmi.`); return; }
         r.d = true; r.fix = true; fixed++; ctx.sound.tap(); draw();
         if (fixed < 2) { say(msg, '', 'Satu lagi.'); return; }
-        say(msg, '', 'Setelah label P03 dan P10 diperbaiki, pohon dengan empat pertanyaan pun tidak lagi memakai "rumah jauh": sama dengan syarat resmi. Memperbaiki data lebih penting daripada menyembunyikan kolom.'); done();
+        say(msg, '', 'Setelah label P03 dan P10 diperbaiki, pohon dengan empat pertanyaan pun tidak lagi memakai "rumah jauh", jadi sama dengan syarat resmi. Memperbaiki data lebih penting daripada menyembunyikan kolom.'); done();
       }))), legend())));
   };
   draw();
@@ -331,10 +331,10 @@ function taskRound(area, ctx, { done }) {
   let left = TASKS.length;
   dnd(board, (card, box) => {
     const [k, , a] = TASKS.find((x) => x[0] === card.dataset.drag);
-    if (box.dataset.drop !== a) { ctx.mistake(); shake(card); say(msg, 'bad', a === 'H' ? 'Tugas ini menyangkut penilaian, keadaan khusus, atau tanggung jawab: manusia yang memutuskan.' : 'Ini pekerjaan hitung atau menyaring yang boleh dibantu mesin, lalu diperiksa manusia.'); return; }
+    if (box.dataset.drop !== a) { ctx.mistake(); shake(card); say(msg, 'bad', a === 'H' ? 'Tugas ini menyangkut penilaian, keadaan khusus, atau tanggung jawab, jadi manusia yang memutuskan.' : 'Ini pekerjaan hitung atau menyaring yang boleh dibantu mesin, lalu diperiksa manusia.'); return; }
     card.remove(); box.querySelector('.sb26-tumpuk').append(el('span', { class: 'sb26-huruf' }, k)); ctx.sound.tap();
     if (--left) { say(msg, '', 'Tepat.'); return; }
-    say(msg, '', 'Mesin membantu menghitung dan menyaring; syarat, keadaan khusus, keberatan, dan keputusan akhir dipegang manusia.'); done();
+    say(msg, '', 'Mesin membantu menghitung dan menyaring, sedangkan syarat, keadaan khusus, keberatan, dan keputusan akhir dipegang manusia.'); done();
   });
   area.append(board, msg);
 }
@@ -351,10 +351,10 @@ function proxyRound(area, ctx, { done }) {
     let left = FIXES.length;
     dnd(board, (card, box) => {
       const f = FIXES[+card.dataset.drag];
-      if ((box.dataset.drop === 'ya') !== f[0]) { ctx.mistake(); shake(card); say(msg, 'bad', f[0] ? 'Cara ini justru membantu: pikirkan lagi.' : f[2]); return; }
+      if ((box.dataset.drop === 'ya') !== f[0]) { ctx.mistake(); shake(card); say(msg, 'bad', f[0] ? 'Cara ini justru membantu. Pikirkan lagi.' : f[2]); return; }
       card.remove(); box.querySelector('.sb26-tumpuk').append(el('span', { class: 'sb26-cara' }, f[1])); ctx.sound.tap();
       if (--left) { say(msg, '', 'Tepat.'); return; }
-      say(msg, '', 'Menghapus satu kolom tidak cukup. Perbaiki labelnya, pakai kolom sesuai syarat, periksa hasil per wilayah, dan buat proses seleksinya setara.'); done();
+      say(msg, '', 'Menghapus satu kolom tidak cukup. Perbaiki labelnya, pakai kolom yang sesuai syarat, periksa hasil setiap wilayah, dan buat proses seleksinya setara.'); done();
     });
     fill(area, board, msg); say(msg, 'info', 'Seret setiap cara ke kotak yang tepat.');
   };
@@ -362,7 +362,7 @@ function proxyRound(area, ctx, { done }) {
     if (fin) return;
     if (n.q !== 'smp') { ctx.mistake(); shake(b); say(msg, 'bad', `${QN[n.q]} adalah syarat resmi. Cari pertanyaan yang bukan syarat.`); return; }
     fin = true; b.classList.add('bias'); ctx.sound.good();
-    say(msg, '', 'Semua pelamar dari SMP pegunungan juga tinggal jauh, jadi "asal SMP" menjadi pengganti "rumah jauh". Biasnya kembali, hanya lebih tersembunyi: variabel pengganti.');
+    say(msg, '', 'Semua pelamar dari SMP pegunungan juga tinggal jauh, jadi "asal SMP" menjadi pengganti "rumah jauh". Biasnya kembali, hanya lebih tersembunyi. Kolom seperti ini disebut variabel pengganti.');
     setTimeout(fixes, 4200);
   } }), el('div', { class: 'sb26-sisi' }, el('small', null, '🏫 Kolom baru: asal SMP pegunungan'), el('div', { class: 'sb26-tumpuk' }, data.filter((r) => r.rendah).map((r) => el('span', { class: 'sb26-kartu lebar' }, r.id, attrs(r, ['smp', 'jauh'])))))), msg);
 }
@@ -377,10 +377,10 @@ export default {
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Mesin Penyaring Beasiswa: bangun pohon keputusan dari keputusan tahun lalu, uji pada pelamar baru, bongkar bias yang terbawa dari data, perbaiki labelnya, lalu tentukan bagian yang harus diputuskan manusia.',
+  goal: 'Murid membangun pohon keputusan dari keputusan beasiswa tahun lalu dan mengujinya pada pelamar baru. Murid juga membongkar bias yang terbawa dari data, memperbaiki labelnya, lalu menentukan bagian yang harus diputuskan manusia.',
   extraModes: [
     { id: 'pohon', icon: '🌳', label: 'Pembangun Pohon', desc: 'Bangun pohon sendiri atau otomatis, uji pada pelamar baru, perbaiki label data lama, dan bandingkan kelompok rumah dekat dan jauh.', create: createBuilder },
-    { id: 'giliran', icon: '⚖️', label: 'Duel Dua Pohon', desc: 'Tim bergiliran membangun pohon dengan pertanyaan pilihannya. Skor dari akurasi pada pelamar baru dan keadilan antarkelompok.', create: createTeams },
+    { id: 'giliran', icon: '⚖️', label: 'Duel Dua Pohon', desc: 'Tim bergiliran membangun pohon dengan pertanyaan pilihannya. Skornya dihitung dari akurasi pada pelamar baru dan keadilan antarkelompok.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act sb26-main' });
@@ -437,11 +437,11 @@ function createTeams(root, ctx) {
       if (k >= nT) { finishBoard(wrap, ctx, { title: 'Pohon antartim selesai', pts, again: () => pickTeams(wrap, 'Duel Dua Pohon', start) }); return; }
       let cur = null; const card = el('div');
       const b = treeBuilder(ctx, { rows: OLD, onChange: (t) => { cur = t; card.replaceChildren(scoreCard(t)); } });
-      const msg = el('p', { class: 'reveal info' }, 'Skor = banyak pelamar baru yang ditebak benar (0–8) + 2 bila pelamar layak dari rumah dekat dan jauh diterima sama besar.');
-      wrap.replaceChildren(scoreBar(pts, k), el('p', { class: 'prompt' }, `Tim ${k + 1}: bangun pohonmu`), el('div', { class: 'sb-dua' }, b, card), msg, el('div', { class: 'kode-baris' }, button('Kunci pohon ini', () => {
+      const msg = el('p', { class: 'reveal info' }, 'Skornya adalah jumlah pelamar baru yang ditebak benar (0–8), ditambah 2 jika pelamar yang layak dari rumah dekat dan rumah jauh diterima sama besar.');
+      wrap.replaceChildren(scoreBar(pts, k), el('p', { class: 'prompt' }, `Tim ${k + 1}, bangun pohonmu`), el('div', { class: 'sb-dua' }, b, card), msg, el('div', { class: 'kode-baris' }, button('Kunci pohon ini', () => {
         const e = evaluate(cur); const right = e.tp + e.tn; const fair = e.dekat === e.jauh ? 2 : 0;
         pts[k] += right + fair; ctx.sound.good();
-        say(msg, '', `Tim ${k + 1}: ${right} benar${fair ? ' + 2 karena adil' : `, selisih kelompok ${Math.abs(e.dekat - e.jauh)}%`} = ${right + fair} poin.`);
+        say(msg, '', `Tim ${k + 1} menebak ${right} dengan benar${fair ? ' dan mendapat tambahan 2 karena adil' : `, dengan selisih kelompok ${Math.abs(e.dekat - e.jauh)}%`}, jadi totalnya ${right + fair} poin.`);
         k++; setTimeout(turn, 3000);
       }, 'primary')));
       b.draw();

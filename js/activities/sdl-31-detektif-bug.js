@@ -181,7 +181,7 @@ function portionsView(orders, opts) {
       el('div', null, el('b', null, `🍛 diserahkan: ${r.served}`), bar(r.served, 'serah')),
       el('div', null, el('b', null, `🙏 "Maaf, habis": ${r.sorry}`), bar(r.sorry, 'maaf')),
       el('div', null, el('b', null, `sisa = ${r.sisa}`)),
-      el('small', null, `Diharapkan: ${want.served} diserahkan dan ${want.sorry} kali "Maaf, habis".`)),
+      el('small', null, `Hasil yang diharapkan adalah ${want.served} porsi diserahkan dan ${want.sorry} kali "Maaf, habis".`)),
   };
 }
 
@@ -197,24 +197,24 @@ const bugOpts = (right) => textOpts(right, BUGS.filter((b) => b !== right));
 
 // Worksheet questions in order.
 const PLAN = [
-  { kasus: 1, prompt: 'Kasus 1. Robot pengantar harus membawa nampan dari kantin ke Kelas 5A, tetapi programnya punya bug. Telusuri programnya baris demi baris. Robot mulai di C1 menghadap ke atas. Di mana robot dan ke mana ia menghadap sesudah baris 3? Ketuk jawabanmu.', opts: textOpts('C6, ke atas', ['C4, ke atas', 'A4, ke kiri', 'C5, ke atas']) },
+  { kasus: 1, prompt: 'Di Kasus 1, robot pengantar harus membawa nampan dari kantin ke Kelas 5A, tetapi programnya memiliki bug. Telusuri programnya baris demi baris. Robot mulai di C1 dan menghadap ke atas. Sesudah baris 3, di mana robot berada dan ke mana ia menghadap? Ketuk jawabanmu.', opts: textOpts('C6, ke atas', ['C4, ke atas', 'A4, ke kiri', 'C5, ke atas']) },
   { kasus: 1, prompt: 'Lanjutkan sampai baris terakhir. Di mana nampan ditaruh? Ketuk jawabanmu.', opts: textOpts('perpustakaan (C6)', ['Kelas 5A (A4)', 'kantin (C1)', 'B6']) },
   { kasus: 1, prompt: 'Bandingkan posisi robot dengan harapan di setiap baris. Baris mana yang pertama kali berbeda dari harapan? Ketuk jawabanmu.', ...nums([2, 3, 4, 5], 3) },
   { kasus: 1, prompt: 'Bug apa yang terjadi di program ini? Ketuk jawabanmu.', opts: bugOpts('urutan tertukar') },
-  { kasus: 1, prompt: 'Bagaimana cara memperbaiki programnya? Ketuk jawabanmu.', opts: textOpts('Tukar baris 3 dan 4: BELOK KIRI, lalu MAJU 2.', ['Ganti MAJU 2 menjadi MAJU 1.', 'Ganti BELOK KIRI menjadi BELOK KANAN.']), fix: true },
-  { kasus: 2, prompt: 'Kasus 2. Robot harus membagikan satu mangkuk soto ke setiap meja, lalu kembali ke kantin. Telusuri programnya. Meja mana yang tidak kebagian soto? Ketuk jawabanmu.', opts: textOpts('meja 4', ['meja 1', 'meja 3', 'semua kebagian']) },
+  { kasus: 1, prompt: 'Bagaimana cara memperbaiki programnya? Ketuk jawabanmu.', opts: textOpts('Tukar baris 3 dan 4 menjadi BELOK KIRI, lalu MAJU 2.', ['Ganti MAJU 2 menjadi MAJU 1.', 'Ganti BELOK KIRI menjadi BELOK KANAN.']), fix: true },
+  { kasus: 2, prompt: 'Di Kasus 2, robot harus membagikan satu mangkuk soto ke setiap meja, lalu kembali ke kantin. Telusuri programnya. Meja mana yang tidak kebagian soto? Ketuk jawabanmu.', opts: textOpts('meja 4', ['meja 1', 'meja 3', 'semua kebagian']) },
   { kasus: 2, prompt: 'Berapa mangkuk yang dibawa robot kembali ke kantin? Ketuk jawabanmu.', ...nums([0, 1, 2, 3], 1) },
   { kasus: 2, prompt: 'Baris mana yang salah, dan apa jenis bugnya? Ketuk jawabanmu.', opts: textOpts('baris 2, jumlah ulangan salah', ['baris 4, urutan tertukar', 'baris 6, variabel lupa diubah']) },
   { kasus: 2, prompt: 'Bagaimana cara memperbaiki programnya? Ketuk jawabanmu.', opts: textOpts('ULANGI 4 KALI', ['AMBIL 3 mangkuk', 'MAJU 2']), fix: true },
-  { kasus: 3, prompt: 'Kasus 3. Harga soto 8.000. Program kasir menyerahkan soto jika uangnya cukup. Seorang pembeli membayar dengan uang pas 8.000. Apa hasil program? Ketuk jawabanmu.', opts: textOpts('"Uang kurang"', ['serahkan soto']) },
+  { kasus: 3, prompt: 'Di Kasus 3, harga soto adalah 8.000. Program kasir menyerahkan soto jika uangnya cukup. Seorang pembeli membayar dengan uang pas 8.000. Apa hasil programnya? Ketuk jawabanmu.', opts: textOpts('"Uang kurang"', ['serahkan soto']) },
   { kasus: 3, prompt: 'Baris mana yang salah, dan apa jenis bugnya? Ketuk jawabanmu.', opts: textOpts('baris 2, syarat terbalik', ['baris 3, urutan tertukar', 'baris 5, jumlah ulangan salah']) },
   { kasus: 3, prompt: 'Bagaimana cara memperbaiki programnya? Ketuk jawabanmu.', opts: textOpts('JIKA uang ≥ 8.000 MAKA', ['JIKA uang > 8.000 MAKA', 'JIKA uang = 8.000 MAKA', 'JIKA uang ≤ 8.000 MAKA']), fix: '≥' },
   { kasus: 3, prompt: 'Seorang teman menyarankan JIKA uang > 8.000. Kasus uji mana yang membuktikan saran itu masih salah? Ketuk jawabanmu.', opts: textOpts('8.000', ['10.000', '5.000']), fix: '>', columns: 3 },
-  { kasus: 4, orders: 5, prompt: 'Kasus 4. Kantin punya 20 porsi nasi goreng hari ini. Program ini menyerahkan nasi goreng selama masih ada sisa. Uji dengan 5 pesanan. Berapa porsi yang diserahkan, dan apakah bugnya terlihat? Ketuk jawabanmu.', opts: textOpts('5 diserahkan, bug tidak terlihat', ['5 diserahkan, bug terlihat', '20 diserahkan, bug tidak terlihat']) },
-  { kasus: 4, orders: 22, prompt: 'Sekarang uji dengan 22 pesanan. Apa hasil program? Ketuk jawabanmu.', opts: textOpts('22 diserahkan, 0 kali "Maaf, habis"', ['20 diserahkan, 2 kali "Maaf, habis"', '0 diserahkan, 22 kali "Maaf, habis"']) },
+  { kasus: 4, orders: 5, prompt: 'Di Kasus 4, kantin memiliki 20 porsi nasi goreng hari ini. Program ini menyerahkan nasi goreng selama masih ada sisa. Uji dengan 5 pesanan. Berapa porsi yang diserahkan, dan apakah bugnya terlihat? Ketuk jawabanmu.', opts: textOpts('5 diserahkan, bug tidak terlihat', ['5 diserahkan, bug terlihat', '20 diserahkan, bug tidak terlihat']) },
+  { kasus: 4, orders: 22, prompt: 'Sekarang uji dengan 22 pesanan. Apa hasil programnya? Ketuk jawabanmu.', opts: textOpts('22 diserahkan, 0 kali "Maaf, habis"', ['20 diserahkan, 2 kali "Maaf, habis"', '0 diserahkan, 22 kali "Maaf, habis"']) },
   { kasus: 4, orders: 22, prompt: 'Berapa isi kotak sisa di akhir program, dan apa jenis bugnya? Ketuk jawabanmu.', opts: textOpts('20, variabel lupa diubah', ['0, variabel lupa diubah', '−2, syarat terbalik']) },
-  { kasus: 4, orders: 22, prompt: 'Bagaimana cara memperbaiki programnya? Ketuk jawabanmu.', opts: textOpts('Tambah KURANGI sisa 1 tepat setelah SERAHKAN nasi goreng.', ['Tambah KURANGI sisa 1 setelah TAMPILKAN "Maaf, habis".', 'Ganti JIKA sisa > 0 menjadi JIKA sisa ≥ 0.']), fix: true },
-  { kasus: 5, tests: [2, 3, 4], prompt: 'Soal 5. Aturan baru: pembeli 3 porsi atau lebih mendapat potongan. Programmer mungkin salah menulis > padahal seharusnya ≥. Kasus uji mana yang bisa menemukan bug itu? Ketuk jawabanmu.', opts: textOpts('3 porsi', ['2 porsi', '4 porsi', '10 porsi']) },
+  { kasus: 4, orders: 22, prompt: 'Bagaimana cara memperbaiki programnya? Ketuk jawabanmu.', opts: textOpts('Tambahkan KURANGI sisa 1 tepat setelah SERAHKAN nasi goreng.', ['Tambahkan KURANGI sisa 1 setelah TAMPILKAN "Maaf, habis".', 'Ganti JIKA sisa > 0 menjadi JIKA sisa ≥ 0.']), fix: true },
+  { kasus: 5, tests: [2, 3, 4], prompt: 'Ada aturan baru, yaitu pembeli 3 porsi atau lebih mendapat potongan. Programmer mungkin salah menulis > padahal seharusnya ≥. Kasus uji mana yang bisa menemukan bug itu? Ketuk jawabanmu.', opts: textOpts('3 porsi', ['2 porsi', '4 porsi', '10 porsi']) },
   { kasus: 5, tests: [2, 3, 4], prompt: 'Kamu hanya boleh memilih tiga kasus uji. Tiga kasus uji mana yang paling baik untuk menguji aturan potongan ini? Ketuk jawabanmu.', opts: textOpts('2, 3, dan 4 porsi', ['1, 2, dan 10 porsi', '4, 5, dan 6 porsi', '3, 3, dan 3 porsi']) },
 ];
 
@@ -255,7 +255,7 @@ function round(wrap, ctx, p, next) {
     after = () => { holder.querySelectorAll('.tutup').forEach((td) => td.classList.remove('tutup')); reveal(); };
   } else if (p.kasus === 4) {
     const box = code(L4(false));
-    const slot = el('div', { class: 'dtb-kiri' }, el('p', { class: 'dtb-tugas' }, `Hari ini 20 porsi. Ada ${p.orders} pesanan.`));
+    const slot = el('div', { class: 'dtb-kiri' }, el('p', { class: 'dtb-tugas' }, `Hari ini ada 20 porsi dan ${p.orders} pesanan.`));
     holder.append(box, slot);
     after = () => {
       if (p.fix) box.replaceWith(code(L4(true)));
@@ -263,7 +263,7 @@ function round(wrap, ctx, p, next) {
       setTimeout(next, 1700);
     };
   } else {
-    holder.append(el('p', { class: 'dtb-tugas' }, 'Aturan baru: pembeli 3 porsi atau lebih mendapat potongan Rp2.000.'));
+    holder.append(el('p', { class: 'dtb-tugas' }, 'Menurut aturan baru, pembeli 3 porsi atau lebih mendapat potongan Rp2.000.'));
     after = () => { holder.append(rulesTable(p.tests)); setTimeout(next, 1800); };
   }
   let options, columns;
@@ -282,7 +282,7 @@ export default {
   source: null,
   rounds: PLAN.length,
   maxPlayers: 4,
-  goal: 'Murid menelusuri program dengan tabel jejak, menemukan baris pertama yang berbeda dari harapan, menamai jenis bug, memperbaikinya, dan merancang kasus uji di nilai batas.',
+  goal: 'Murid menelusuri program dengan tabel jejak dan menemukan baris pertama yang berbeda dari harapan. Murid lalu menamai jenis bugnya, memperbaikinya, dan merancang kasus uji di nilai batas.',
   extraModes: [
     { id: 'jejak', icon: '🔎', label: 'Penjejak Langkah', desc: 'Jalankan keempat kasus baris demi baris dan uji programnya dengan nilai pilihanmu sendiri.', create: createTracer },
     { id: 'selipkan', icon: '🔁', label: 'Selipkan Bug', desc: 'Satu tim menyelipkan bug ke sebuah program. Tim lain mencari baris yang salah dan jenis bugnya.', create: createPlant },
@@ -334,7 +334,7 @@ function createTracer(root, ctx) {
         light(box, r.line); map.step(r, bad && i === first);
         tr.add([r.line, r.text, want.rows[i]?.text ?? '–', bad ? '✗' : '✓'], bad);
         i++;
-        if (i >= got.rows.length) { light(box, null); if (first >= 0) light(box, first + 1, 'beda'); info.textContent = first >= 0 ? `Nampan ditaruh di ${PLACES[got.put] ?? got.put}. Baris pertama yang berbeda: baris ${first + 1}.` : `✅ Nampan sampai di ${PLACES[got.put]}.`; if (first >= 0) ctx.sound.bad(); else ctx.sound.good(); }
+        if (i >= got.rows.length) { light(box, null); if (first >= 0) light(box, first + 1, 'beda'); info.textContent = first >= 0 ? `Nampannya ditaruh di ${PLACES[got.put] ?? got.put}. Baris pertama yang berbeda dari harapan adalah baris ${first + 1}.` : `✅ Nampannya sampai di ${PLACES[got.put]}.`; if (first >= 0) ctx.sound.bad(); else ctx.sound.good(); }
       }, 'primary');
       host.replaceChildren(el('div', { class: 'dtb-kiri' }, box, el('div', { class: 'row' }, stepBtn, fixBtn)), map.node, tr.node);
     } else if (kasus === 2) {
@@ -342,7 +342,7 @@ function createTracer(root, ctx) {
       const box = code(L2(n));
       const view = tablesView();
       const tr = traceTable(['Putaran', 'Robot di', 'Mangkuk dibawa']);
-      const go = button('▶ Jalankan', () => { stop = playBowls(view, box, tr, n, { done: (r) => { info.textContent = r.missed.length ? `Meja ${r.missed.join(', ')} tidak kebagian. ${r.back} mangkuk dibawa kembali.` : '✅ Semua meja kebagian.'; } }); }, 'primary');
+      const go = button('▶ Jalankan', () => { stop = playBowls(view, box, tr, n, { done: (r) => { info.textContent = r.missed.length ? `Meja ${r.missed.join(', ')} tidak kebagian, dan ${r.back} mangkuk dibawa kembali.` : '✅ Semua meja kebagian.'; } }); }, 'primary');
       host.replaceChildren(el('div', { class: 'dtb-kiri' }, box, el('div', { class: 'row' }, go, fixBtn)), el('div', { class: 'dtb-kiri' }, view.node, tr.node));
     } else if (kasus === 3) {
       const op = fixed ? '≥' : '<';
@@ -360,7 +360,7 @@ function createTracer(root, ctx) {
     } else {
       let orders = 22;
       const slot = el('div', { class: 'dtb-kiri' });
-      const go = button('▶ Uji', () => { const v = portionsView(orders, { dec: fixed }); slot.replaceChildren(v.node); const want = runPortions(orders, { dec: true }); info.textContent = v.r.served === want.served ? 'Hasil sesuai harapan untuk kasus uji ini.' : '✗ Bug ketahuan: hasil berbeda dari harapan.'; }, 'primary');
+      const go = button('▶ Uji', () => { const v = portionsView(orders, { dec: fixed }); slot.replaceChildren(v.node); const want = runPortions(orders, { dec: true }); info.textContent = v.r.served === want.served ? 'Hasilnya sesuai harapan untuk kasus uji ini.' : '✗ Bugnya ketahuan, karena hasilnya berbeda dari harapan.'; }, 'primary');
       host.replaceChildren(el('div', { class: 'dtb-kiri' }, code(L4(fixed)), fixBtn),
         el('div', { class: 'dtb-kiri' }, stepper(ctx, 'pesanan', orders, [-5, -1, 1, 5], 1, 40, (v) => { orders = v; }), go, slot));
     }
@@ -388,11 +388,11 @@ function createPlant(root, ctx) {
   let turn = 0;
   function start() {
     const a = turn % 2, b = 1 - a;
-    const head = el('p', { class: 'prompt' }, `Tim ${a + 1}: pilih sebuah program, lalu selipkan satu bug ke dalamnya. Tim ${b + 1} jangan melihat layar dulu.`);
+    const head = el('p', { class: 'prompt' }, `Tim ${a + 1}, pilih sebuah program, lalu selipkan satu bug ke dalamnya. Tim ${b + 1} jangan melihat layar dulu.`);
     const list = el('div', { class: 'dtb-pilihan' }, POOL.flatMap((p) => p.bugs.map((bug) => onTap(el('button', { class: 'dtb-pilih', type: 'button' }, el('b', null, p.name), el('span', null, `bug: ${bug.type}`)), () => { ctx.sound.tap(); hunt(p, bug); }))));
     wrap.replaceChildren(head, list);
     function hunt(p, bug) {
-      head.textContent = `Tim ${b + 1}: program "${p.name}" punya satu bug. Ketuk baris bugnya, lalu pilih jenisnya.`;
+      head.textContent = `Tim ${b + 1}, program "${p.name}" memiliki satu bug. Ketuk baris yang salah, lalu pilih jenisnya.`;
       let line = null, type = null;
       const box = code(bug.lines);
       box.querySelectorAll('[data-line]').forEach((r) => onTap(r, () => { line = Number(r.dataset.line); light(box, line, 'dipilih'); ctx.sound.tap(); }));
@@ -405,7 +405,7 @@ function createPlant(root, ctx) {
         const right = line === bug.line && type === bug.type;
         if (right) { score[b] += 2; ctx.sound.win(); } else { if (line === bug.line || type === bug.type) score[b] += 1; ctx.sound.bad(); }
         light(box, bug.line, 'beda');
-        info.textContent = `${right ? '✅ Tepat!' : `Jawaban: baris ${bug.line}, ${bug.type}.`} Program yang benar: ${p.ok.map((l) => l.t ?? l).join(' · ')}. Skor · Tim 1: ${score[0]} · Tim 2: ${score[1]}`;
+        info.textContent = `${right ? '✅ Tepat!' : `Belum tepat. Bugnya ada di baris ${bug.line}, yaitu ${bug.type}.`} Program yang benar adalah sebagai berikut: ${p.ok.map((l) => l.t ?? l).join(' · ')}. Skor · Tim 1: ${score[0]} · Tim 2: ${score[1]}`;
         ok.remove();
         wrap.append(button('🔁 Tukar peran', () => { turn++; start(); }, 'primary'));
       }, 'primary');

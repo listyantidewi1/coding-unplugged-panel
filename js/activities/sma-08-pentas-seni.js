@@ -106,7 +106,7 @@ function timeline(host, ctx, { staff = 'banyak', days = 20, onPlace, onDone, onB
   });
   function remove(t) {
     const dep = KODE.filter((s) => placed[s] && pre(s).includes(t));
-    if (dep.length) { say(info, 'bad', `${t} tidak bisa diangkat: ${dep.join(', ')} sudah dijadwalkan sesudahnya.`); return; }
+    if (dep.length) { say(info, 'bad', `${t} tidak bisa diangkat, karena ${dep.join(', ')} sudah dijadwalkan sesudahnya.`); return; }
     delete placed[t]; draw();
   }
   const info = el('p', { class: 'reveal info' });
@@ -116,8 +116,8 @@ function timeline(host, ctx, { staff = 'banyak', days = 20, onPlace, onDone, onB
     if (placed[t]) { say(info, 'bad', `${t} sudah dijadwalkan. Ketuk balok ${t} untuk mengangkatnya.`); return; }
     const len = TUGAS[t][1];
     const bad = pre(t).filter((p) => !placed[p] || finish(p) >= d);
-    if (bad.length) { ctx.mistake(); shake(grid); say(info, 'bad', `${t} (${TUGAS[t][0]}) belum boleh mulai hari ${d}: prasyarat ${bad.map((p) => (placed[p] ? `${p} selesai hari ${finish(p)}` : `${p} belum dijadwalkan`)).join(', ')}.`); if (onBad) onBad(t, bad); return; }
-    if (d + len - 1 > days) { say(info, 'bad', `${t} butuh ${len} hari, melewati hari ${days}.`); return; }
+    if (bad.length) { ctx.mistake(); shake(grid); say(info, 'bad', `${t} (${TUGAS[t][0]}) belum boleh mulai hari ${d}, karena prasyarat ${bad.map((p) => (placed[p] ? `${p} selesai hari ${finish(p)}` : `${p} belum dijadwalkan`)).join(', ')}.`); if (onBad) onBad(t, bad); return; }
+    if (d + len - 1 > days) { say(info, 'bad', `${t} membutuhkan ${len} hari, melewati hari ${days}.`); return; }
     if (staff !== 'banyak') {
       const clash = KODE.find((s) => placed[s] && placed[s].row === r && !(finish(s) < d || placed[s].start > d + len - 1));
       if (clash) { ctx.mistake(); shake(grid); say(info, 'bad', `Orang ${r + 1} sedang mengerjakan ${clash} pada hari itu.`); if (onBad) onBad(t, [clash]); return; }
@@ -152,7 +152,7 @@ const readyOf = (got) => KODE.filter((t) => !got.includes(t) && pre(t).every((p)
 function orderRound(wrap, ctx, { done }) {
   const got = [];
   const out = el('div', { class: 'au-status' }, '…');
-  const msg = el('p', { class: 'reveal info' }, 'Lingkaran hijau bergaris: tugas yang sudah siap (semua panah masuknya selesai). Ketuk salah satu.');
+  const msg = el('p', { class: 'reveal info' }, 'Lingkaran hijau bergaris adalah tugas yang sudah siap, karena semua panah masuknya sudah selesai. Ketuk salah satu.');
   const box = dagBox({}, (t, b) => {
     if (got.includes(t)) return;
     const miss = pre(t).filter((p) => !got.includes(p));
@@ -160,7 +160,7 @@ function orderRound(wrap, ctx, { done }) {
     got.push(t); ctx.sound.tap();
     b.innerHTML = dagSvg({ lit: got, tap: true, ready: readyOf(got) });
     out.textContent = got.join(', ');
-    if (got.length === KODE.length) { say(msg, '', 'Urutan sah! Ada 1.816 urutan sah yang berbeda.'); done(); }
+    if (got.length === KODE.length) { say(msg, '', 'Urutannya sah! Ada 1.816 urutan sah yang berbeda.'); done(); }
   });
   box.innerHTML = dagSvg({ tap: true, ready: readyOf(got) });
   wrap.append(box, out, msg);
@@ -168,7 +168,7 @@ function orderRound(wrap, ctx, { done }) {
 
 function pathRound(wrap, ctx, { want, prompt, done, dur = {} }) {
   const got = [];
-  const msg = el('p', { class: 'reveal info' }, 'Ketuk tugas-tugas jalur kritis dari A sampai L.');
+  const msg = el('p', { class: 'reveal info' }, 'Ketuk tugas-tugas di jalur kritis dari A sampai L.');
   const box = dagBox({}, (t, b) => {
     if (got.includes(t)) return;
     if (t !== want[got.length]) { ctx.mistake(); shake(b); say(msg, 'bad', `${t} bukan tugas berikutnya di jalur terpanjang. Jumlahkan lama tugas di setiap jalur.`); return; }
@@ -185,7 +185,7 @@ function scheduleRound(wrap, ctx, { staff, days, target, prompt, done }) {
   const msg = el('p', { class: 'reveal hint' }, staff === 'banyak' ? 'Ketuk hari mulai di baris setiap tugas. Ketuk balok untuk mengangkatnya.' : 'Pilih kartu tugas, lalu ketuk hari mulai di baris seorang panitia.');
   let tl;
   wrap.append(el('p', { class: 'prompt' }, prompt), host, el('div', { class: 'kode-baris' }, button('Ulang', () => tl.reset())), msg);
-  tl = timeline(host, ctx, { staff, days, onDone(end) { if (end > target) { ctx.mistake(); say(msg, 'bad', `Sah, tetapi pentas hari ke-${end}. Bisa hari ke-${target}: angkat balok dan geser lebih awal.`); return; } tl.enabled = false; say(msg, '', `Jadwal sah: pentas hari ke-${end}.`); done(); } });
+  tl = timeline(host, ctx, { staff, days, onDone(end) { if (end > target) { ctx.mistake(); say(msg, 'bad', `Jadwalnya sah, tetapi pentasnya hari ke-${end}, padahal bisa hari ke-${target}. Angkat balok dan geser lebih awal.`); return; } tl.enabled = false; say(msg, '', `Jadwalnya sah, dan pentasnya hari ke-${end}.`); done(); } });
 }
 
 // ---- Papan Proyek Pentas: the missions ----
@@ -198,7 +198,7 @@ function proposalRound(wrap, ctx, { proposals, done }) {
   const graph = el('div', { class: 'ps8-graf' });
   const row = el('div', { class: 'pp8-usulan' });
   const ctl = el('div', { class: 'kode-baris' });
-  const msg = el('p', { class: 'reveal info' }, 'Kartu usulan dimainkan satu per satu. Siap: semua panah yang masuk sudah selesai.');
+  const msg = el('p', { class: 'reveal info' }, 'Kartu usulan dimainkan satu per satu. Sebuah tugas siap jika semua panah yang masuk sudah selesai.');
   const draw = () => {
     const seq = proposals[p];
     const doneT = seq.slice(0, k);
@@ -215,18 +215,18 @@ function proposalRound(wrap, ctx, { proposals, done }) {
     if (ok !== !miss.length) { ctx.mistake(); shake(row); say(msg, 'bad', miss.length ? `${t} masih menunggu ${miss.join(', ')}.` : `Semua prasyarat ${t} (${pre(t).join(', ') || 'tidak ada'}) sudah selesai.`); return; }
     ctx.sound.tap();
     if (!ok) {
-      say(msg, 'bad', `Usulan ${p + 1} ditolak: ${t} dikerjakan sebelum ${miss.join(' dan ')}.`);
+      say(msg, 'bad', `Usulan ${p + 1} ditolak, karena ${t} dikerjakan sebelum ${miss.join(' dan ')}.`);
       setTimeout(advance, 2400);
       return;
     }
     k++;
     draw();
-    if (k === seq.length) { say(msg, 'info', `Usulan ${p + 1} sah: semua 12 kartu siap pada gilirannya.`); setTimeout(advance, 2000); }
+    if (k === seq.length) { say(msg, 'info', `Usulan ${p + 1} sah, karena semua 12 kartu siap pada gilirannya.`); setTimeout(advance, 2000); }
   }
   function advance() {
     p++;
     k = 0;
-    if (p >= proposals.length) { say(msg, '', 'Semua usulan diperiksa. Urutan sah selalu menaruh setiap tugas sesudah semua prasyaratnya: urutan topologis.'); fill(ctl); done(); return; }
+    if (p >= proposals.length) { say(msg, '', 'Semua usulan sudah diperiksa. Urutan yang sah selalu menaruh setiap tugas sesudah semua prasyaratnya. Urutan seperti ini disebut urutan topologis.'); fill(ctl); done(); return; }
     draw();
     say(msg, 'info', `Usulan ${p + 1}.`);
   }
@@ -241,7 +241,7 @@ function eventRound(wrap, ctx, { events, showSlack = false, done }) {
   const graph = el('div', { class: 'ps8-graf' });
   const card = el('div', { class: 'pp8-kejadian' });
   const opts = el('div', { class: 'seg pp8-opsi' });
-  const msg = el('p', { class: 'reveal info' }, `Pentas semula hari ke-${base.end}. Jalur kritis ${base.critical.join(' → ')}.`);
+  const msg = el('p', { class: 'reveal info' }, `Semula pentasnya hari ke-${base.end}. Jalur kritisnya ${base.critical.join(' → ')}.`);
   const CH = [[-2, '⏪ maju 2'], [-1, '⏪ maju 1'], [0, '✅ aman'], [1, '⏩ mundur 1'], [2, '⏩ mundur 2'], [3, '⏩ mundur 3']];
   const draw = (after = null) => {
     const [t, d] = events[e];
@@ -253,11 +253,11 @@ function eventRound(wrap, ctx, { events, showSlack = false, done }) {
     const [t, d] = events[e];
     const after = cpm({ [t]: d });
     const want = after.end - base.end;
-    if (v !== want) { ctx.mistake(); shake(opts); say(msg, 'bad', `Belum. Kelonggaran ${t} semula ${base.slack[t]} hari, dan lamanya berubah ${d - TUGAS[t][1] > 0 ? '+' : ''}${d - TUGAS[t][1]} hari. Periksa juga jalur lain lewat ${t}.`); return; }
+    if (v !== want) { ctx.mistake(); shake(opts); say(msg, 'bad', `Belum tepat. Kelonggaran ${t} semula ${base.slack[t]} hari, dan lamanya berubah ${d - TUGAS[t][1] > 0 ? '+' : ''}${d - TUGAS[t][1]} hari. Periksa juga jalur lain lewat ${t}.`); return; }
     ctx.sound.good();
     draw(after);
     const path = after.critical.join(' → ');
-    say(msg, 'info', `${want === 0 ? 'Aman' : want > 0 ? `Mundur ${want} hari` : `Maju ${-want} hari`}: pentas hari ke-${after.end}. Jalur kritis kini ${path}.`);
+    say(msg, 'info', `${want === 0 ? 'Aman' : want > 0 ? `Mundur ${want} hari` : `Maju ${-want} hari`}, jadi pentasnya hari ke-${after.end}. Jalur kritisnya sekarang ${path}.`);
     e++;
     if (e === events.length) { setTimeout(() => { say(msg, '', 'Tugas dengan kelonggaran boleh terlambat sebanyak kelonggarannya. Tugas di jalur kritis tidak boleh terlambat sehari pun, dan jalur kritis bisa berpindah.'); done(); }, 1600); return; }
     setTimeout(() => draw(), 2600);
@@ -271,16 +271,16 @@ function cycleRound(wrap, ctx, { extra, done }) {
   const want = [...new Set(findCycle(extra))];
   const picked = new Set();
   const graph = el('div', { class: 'ps8-graf' });
-  const msg = el('p', { class: 'reveal info' }, 'Aturan baru: E (susunan acara) baru boleh dibuat setelah H (menjual tiket) selesai. Rencana macet. Ketuk tugas-tugas yang saling menunggu melingkar, lalu periksa.');
+  const msg = el('p', { class: 'reveal info' }, 'Ada aturan baru. E (susunan acara) baru boleh dibuat setelah H (menjual tiket) selesai. Rencananya menjadi macet. Ketuk tugas-tugas yang saling menunggu melingkar, lalu periksa.');
   const draw = (red = []) => { graph.innerHTML = dagSvg({ extra, lit: [...picked], red, tap: true }); };
   graph.addEventListener('pointerdown', (ev) => { const g = ev.target.closest('[data-t]'); if (!g) return; ev.preventDefault(); const t = g.dataset.t; if (picked.has(t)) picked.delete(t); else picked.add(t); ctx.sound.tap(); draw(); });
   const check = onTap(el('button', { class: 'btn primary', type: 'button', 'data-aksi': 'periksa' }, '🔍 Periksa lingkaran'), () => {
     const ok = picked.size === want.length && want.every((t) => picked.has(t));
-    if (!ok) { ctx.mistake(); shake(graph); say(msg, 'bad', picked.size ? `Belum tepat. Mulai dari E dan ikuti panah keluar sampai kembali ke E.` : 'Ketuk dulu tugas-tugasnya.'); return; }
+    if (!ok) { ctx.mistake(); shake(graph); say(msg, 'bad', picked.size ? `Belum tepat. Mulai dari E dan ikuti panah keluar sampai kembali ke E.` : 'Ketuk tugas-tugasnya dulu.'); return; }
     draw(want);
     const c = findCycle(extra).slice(0, -1);
     const i = Math.max(0, c.indexOf('E'));
-    say(msg, '', `Siklus ${[...c.slice(i), ...c.slice(0, i), c[i]].join(' → ')}: E menunggu H, H menunggu G, G menunggu E. Tidak ada yang boleh mulai, jadi tidak ada urutan sah sama sekali.`);
+    say(msg, '', `Siklus ${[...c.slice(i), ...c.slice(0, i), c[i]].join(' → ')} terjadi karena E menunggu H, H menunggu G, dan G menunggu E. Tidak ada yang boleh mulai, jadi tidak ada urutan sah sama sekali.`);
     check.remove();
     done();
   });
@@ -289,11 +289,11 @@ function cycleRound(wrap, ctx, { extra, done }) {
 }
 
 const HEAD08 = {
-  urut: ['Urutan Sah', 'Panitia pentas seni punya dua belas tugas, dari rapat tema sampai gladi resik. Panah di graf berarti sebuah tugas harus menunggu tugas lain selesai (prasyarat). Di misi ini satu orang mengerjakan semua tugas. Ketuk tugas yang sudah siap satu per satu sampai semua selesai, tanpa mendahului prasyaratnya.'],
-  usul: ['Periksa Usulan', 'Dua anggota panitia mengusulkan urutan kerja. Urutan hanya sah bila setiap tugas dikerjakan setelah semua prasyaratnya selesai. Mainkan kartu usulan satu per satu dan tandai setiap tugas siap atau belum siap, lalu putuskan apakah usulannya sah.'],
-  waktu: ['Garis Waktu', 'Panitia ingin tahu kapan pentas paling cepat bisa digelar. Setiap tugas punya lama pengerjaan dalam hari. Letakkan setiap tugas di garis waktu dengan mengetuk hari mulainya. Tugas baru boleh mulai setelah semua prasyaratnya selesai.'],
+  urut: ['Urutan Sah', 'Panitia pentas seni memiliki dua belas tugas, dari rapat tema sampai gladi resik. Panah di graf berarti sebuah tugas harus menunggu tugas lain selesai (prasyarat). Di misi ini satu orang mengerjakan semua tugas. Ketuk tugas yang sudah siap satu per satu sampai semua selesai, tanpa mendahului prasyaratnya.'],
+  usul: ['Periksa Usulan', 'Dua anggota panitia mengusulkan urutan kerja. Urutan hanya sah jika setiap tugas dikerjakan setelah semua prasyaratnya selesai. Mainkan kartu usulan satu per satu dan tandai setiap tugas siap atau belum siap, lalu putuskan apakah usulannya sah.'],
+  waktu: ['Garis Waktu', 'Panitia ingin tahu kapan pentas paling cepat bisa digelar. Setiap tugas memiliki lama pengerjaan dalam hari. Letakkan setiap tugas di garis waktu dengan mengetuk hari mulainya. Tugas baru boleh mulai setelah semua prasyaratnya selesai.'],
   kritis: ['Spidol Jalur Kritis', 'Jalur kritis adalah rangkaian tugas dari awal sampai akhir yang jumlah harinya terbesar. Tugas di jalur ini tidak boleh terlambat sehari pun, karena hari pentas ikut mundur. Tandai tugas-tugas jalur kritis dari A sampai L.'],
-  kejadian: ['Kartu Kejadian', 'Di lapangan, lama sebuah tugas bisa berubah. Bila tugas itu di jalur kritis, hari pentas ikut bergeser. Bila tugas itu punya hari longgar, pentas bisa tetap aman. Baca kartu kejadian, lalu tentukan apakah hari pentas aman, maju, atau mundur.'],
+  kejadian: ['Kartu Kejadian', 'Di lapangan, lama sebuah tugas bisa berubah. Jika tugas itu di jalur kritis, hari pentas ikut bergeser. Jika tugas itu memiliki hari longgar, pentas bisa tetap aman. Baca kartu kejadian, lalu tentukan apakah hari pentas aman, maju, atau mundur.'],
   siklus: ['Rencana Mustahil', 'Sebuah aturan baru membuat beberapa tugas saling menunggu melingkar, sehingga tidak ada yang bisa mulai dan rencana macet total. Temukan tugas-tugas yang membentuk lingkaran itu, lalu tekan Periksa lingkaran.'],
   boss: ['Panitia Dua Orang', 'Kali ini hanya dua orang panitia yang bekerja, dan setiap orang hanya bisa mengerjakan satu tugas dalam satu waktu. Atur tugas di baris kedua panitia tanpa mendahului prasyarat. Pentas paling cepat bisa digelar hari ke-19. Bisakah kamu mencapainya?'],
 };
@@ -308,9 +308,9 @@ export default {
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid menjadi panitia pentas yang menempel kartu tugas di papan panah: menyusun dan memeriksa urutan kerja yang sah, meletakkan tugas di garis waktu, menandai jalur kritis, menghadapi kartu kejadian yang mengubah lama tugas, membongkar rencana yang mengandung siklus, dan menjadwalkan panitia dua orang.',
+  goal: 'Murid menjadi panitia pentas yang menempel kartu tugas di papan panah. Murid menyusun dan memeriksa urutan kerja yang sah, meletakkan tugas di garis waktu, dan menandai jalur kritis. Murid juga menghadapi kartu kejadian yang mengubah lama tugas, membongkar rencana yang mengandung siklus, dan menjadwalkan panitia dua orang.',
   extraModes: [
-    { id: 'jadwal', icon: '🗓️', label: 'Garis Waktu', desc: 'Pilih banyak panitia (1, 2, 3, atau cukup banyak), lalu letakkan kartu tugas di garis waktu. Pemeriksa menolak tugas yang mendahului prasyaratnya atau bentrok pada satu orang.', create: createTimeline },
+    { id: 'jadwal', icon: '🗓️', label: 'Garis Waktu', desc: 'Pilih jumlah panitia (1, 2, 3, atau cukup banyak), lalu letakkan kartu tugas di garis waktu. Pemeriksa menolak tugas yang mendahului prasyaratnya atau bentrok pada satu orang.', create: createTimeline },
     { id: 'kritis', icon: '🔥', label: 'Jalur Kritis dan Siklus', desc: 'Ubah lama tugas dan lihat jalur kritis serta kelonggaran berpindah. Tambah aturan E menunggu H untuk melihat siklus.', create: createCritical },
     { id: 'giliran', icon: '🔁', label: 'Jadwal Bergiliran', desc: 'Tim bergantian meletakkan satu kartu tugas di garis waktu dua orang. Peletakan yang melanggar membuat tim kehilangan giliran.', create: createTeams },
   ],
@@ -328,12 +328,12 @@ export default {
       wrap.classList.toggle('pp8-jadwal', [2, 7, 9].includes(r));
       if (r === 0) { head('urut', 1); orderRound(wrap, ctx, { done: () => next(4600) }); }
       else if (r === 1) { head('usul', 1); proposalRound(wrap, ctx, { proposals: ['ABDCEGHIFKJL'.split(''), 'ACEFJBDIGHKL'.split('')], done: () => next(4600) }); }
-      else if (r === 2) { head('waktu', 2); scheduleRound(wrap, ctx, { staff: 'banyak', days: 20, target: 16, prompt: 'Panitia cukup banyak: setiap tugas punya barisnya sendiri. Ketuk hari mulai.', done: () => next(4600) }); }
+      else if (r === 2) { head('waktu', 2); scheduleRound(wrap, ctx, { staff: 'banyak', days: 20, target: 16, prompt: 'Panitianya cukup banyak, jadi setiap tugas memiliki barisnya sendiri. Ketuk hari mulainya.', done: () => next(4600) }); }
       else if (r === 3) { head('kejadian', 3); eventRound(wrap, ctx, { events: [['I', 8], ['G', 5]], done: () => next(5200) }); }
-      else if (r === 4) { head('kritis', 2); pathRound(wrap, ctx, { want: cpm().critical, prompt: 'Ketuk tugas jalur kritis dari A sampai L: jalur yang jumlah harinya terbesar.', done: () => next(4600) }); }
+      else if (r === 4) { head('kritis', 2); pathRound(wrap, ctx, { want: cpm().critical, prompt: 'Ketuk tugas di jalur kritis dari A sampai L, yaitu jalur yang jumlah harinya terbesar.', done: () => next(4600) }); }
       else if (r === 5) { head('kejadian', 3); eventRound(wrap, ctx, { events: [['D', 7], ['C', 4], ['F', 6]], done: () => next(5200) }); }
       else if (r === 6) { head('siklus', 4); cycleRound(wrap, ctx, { extra: { E: ['H'] }, done: () => next(5600) }); }
-      else if (r === 7) { head('waktu', 2); scheduleRound(wrap, ctx, { staff: 3, days: 20, target: 16, prompt: 'Panitia tiga orang. Pilih kartu tugas, lalu ketuk hari mulai di baris seorang panitia. Bisakah tetap hari ke-16?', done: () => next(4600) }); }
+      else if (r === 7) { head('waktu', 2); scheduleRound(wrap, ctx, { staff: 3, days: 20, target: 16, prompt: 'Panitianya tiga orang. Pilih kartu tugas, lalu ketuk hari mulai di baris seorang panitia. Bisakah pentasnya tetap hari ke-16?', done: () => next(4600) }); }
       else if (r === 8) { head('kejadian', 3); eventRound(wrap, ctx, { events: extraEvents, showSlack: true, done: () => next(5200) }); }
       else { head('boss', 'Bos'); scheduleRound(wrap, ctx, { staff: 2, days: 22, target: 19, prompt: 'Pilih kartu tugas, lalu ketuk hari mulai di baris seorang panitia. Ada 35 hari kerja untuk 2 orang.', done: () => next(5200) }); }
     }
@@ -348,7 +348,7 @@ function createTimeline(root, ctx) {
   const host = el('div', { class: 'ps8-papan' });
   const best = { 1: 35, 2: 19, 3: 16, banyak: 16 };
   const msg = el('p', { class: 'reveal hint' });
-  function reset() { host.replaceChildren(); msg.textContent = `Paling cepat dengan pilihan ini: hari ke-${best[staff]}.`; timeline(host, ctx, { staff, days: staff === 1 ? 36 : 22, onDone: (end) => { ctx.sound.win(); say(msg, '', `Jadwal sah: pentas hari ke-${end} (paling cepat ${best[staff]}).`); } }); seg(); }
+  function reset() { host.replaceChildren(); msg.textContent = `Dengan pilihan ini, pentas paling cepat hari ke-${best[staff]}.`; timeline(host, ctx, { staff, days: staff === 1 ? 36 : 22, onDone: (end) => { ctx.sound.win(); say(msg, '', `Jadwalnya sah. Pentasnya hari ke-${end}, dan yang paling cepat hari ke-${best[staff]}.`); } }); seg(); }
   const segBox = el('div', { class: 'seg' });
   function seg() { segBox.replaceChildren(...[[1, '1 orang'], [2, '2 orang'], [3, '3 orang'], ['banyak', 'Cukup banyak']].map(([v, l]) => onTap(el('button', { class: `seg-btn ${staff === v ? 'on' : ''}`, type: 'button' }, l), () => { staff = v; reset(); }))); }
   wrap.append(el('p', { class: 'prompt' }, 'Garis waktu pentas seni'), segBox, host, msg);
@@ -364,7 +364,7 @@ function createCritical(root, ctx) {
   function draw() {
     const extra = cyc ? { E: ['H'] } : {};
     if (cyc) {
-      out.replaceChildren(el('div', { class: 'ps8-graf', html: dagSvg({ extra, red: findCycle(extra) }) }), el('p', { class: 'reveal bad' }, `Siklus: ${findCycle(extra).join(' → ')}. Tidak ada urutan sah.`));
+      out.replaceChildren(el('div', { class: 'ps8-graf', html: dagSvg({ extra, red: findCycle(extra) }) }), el('p', { class: 'reveal bad' }, `Terjadi siklus ${findCycle(extra).join(' → ')}, jadi tidak ada urutan yang sah.`));
       return;
     }
     const c = cpm(dur);
@@ -389,7 +389,7 @@ function createTeams(root, ctx) {
     team = 0;
     const head = el('div');
     const host = el('div', { class: 'ps8-papan' });
-    const drawHead = () => head.replaceChildren(scoreBar(pts, team), el('p', { class: 'prompt' }, `Giliran Tim ${team + 1}: letakkan satu kartu (panitia dua orang)`));
+    const drawHead = () => head.replaceChildren(scoreBar(pts, team), el('p', { class: 'prompt' }, `Giliran Tim ${team + 1}, letakkan satu kartu (panitia dua orang)`));
     wrap.replaceChildren(head, host);
     drawHead();
     timeline(host, ctx, {
@@ -397,7 +397,7 @@ function createTeams(root, ctx) {
       days: 22,
       onPlace() { pts[team]++; ctx.sound.good(); team = (team + 1) % n; drawHead(); },
       onBad() { team = (team + 1) % n; drawHead(); },
-      onDone(end) { setTimeout(() => finishBoard(wrap, ctx, { title: `Jadwal lengkap: pentas hari ke-${end} (paling cepat 19). Satu poin untuk setiap kartu yang sah.`, pts, again: () => pickTeams(wrap, 'Jadwal Bergiliran', start) }), 1500); },
+      onDone(end) { setTimeout(() => finishBoard(wrap, ctx, { title: `Jadwalnya lengkap. Pentasnya hari ke-${end}, dan yang paling cepat hari ke-19. Satu poin untuk setiap kartu yang sah.`, pts, again: () => pickTeams(wrap, 'Jadwal Bergiliran', start) }), 1500); },
     });
   }
   pickTeams(wrap, 'Jadwal Bergiliran', start);

@@ -31,7 +31,7 @@ export function runTiles(prog, n, { stop = false } = {}) {
       if (c === 'M') st.x++;
       else if (c === 'P') { st.x = 0; st.y++; }
       if (st.x > n + 2 || st.y > n + 1) {
-        st.error = 'Robot keluar dari teras dan selasar, jadi robot berhenti.';
+        st.error = 'Robot akan keluar dari teras dan selasar, jadi robot berhenti.';
         st.steps.push({ x: Math.min(st.x, n), y: Math.min(st.y, n), path: p, iters, runs: st.runs, error: st.error });
         return;
       }
@@ -157,23 +157,23 @@ const pic = (key) => miniTiles(patternSet(key, 6));
 
 // Worksheet questions 1–6. After a right answer the robot runs the program.
 const PLAN = [
-  { prog: Q1, prompt: 'Soal 1. Robot pengecat menjalankan program di atas pada teras ubin. Ubin mana saja yang akan dicat? Ketuk gambar pola yang benar.', pics: ['baris1', 'tegak', 'datar', 'tepi'] },
+  { prog: Q1, prompt: 'Robot pengecat menjalankan program di atas pada teras ubin. Ubin mana saja yang akan dicat? Ketuk gambar pola yang benar.', pics: ['baris1', 'tegak', 'datar', 'tepi'] },
   { prog: Q1, prompt: 'Bayangkan program yang sama ditulis tanpa kartu ULANGI, jadi setiap perintah ditulis satu per satu. Berapa kartu yang dibutuhkan? Ketuk jawabanmu.', nums: [3, 6, 7, 12], ans: 12 },
-  { prog: Q1, prompt: 'Sekarang hitung kartu pada program di atas yang memakai ULANGI. Kartu ULANGI dihitung satu kartu. Berapa jumlahnya? Ketuk jawabanmu.', nums: [2, 3, 6, 12], ans: 3 },
-  { prog: Q2, prompt: 'Soal 2. Program ini punya ULANGI di dalam ULANGI. Baca programnya dengan teliti. Pola apa yang dicat robot? Ketuk gambar pola yang benar.', pics: ['tegak', 'datar', 'catur', 'tepi'] },
+  { prog: Q1, prompt: 'Sekarang hitung kartu pada program di atas yang memakai ULANGI. Kartu ULANGI dihitung sebagai satu kartu. Berapa jumlah kartunya? Ketuk jawabanmu.', nums: [2, 3, 6, 12], ans: 3 },
+  { prog: Q2, prompt: 'Program ini memiliki ULANGI di dalam ULANGI. Baca programnya dengan teliti. Pola apa yang dicat robot? Ketuk gambar pola yang benar.', pics: ['tegak', 'datar', 'catur', 'tepi'] },
   { prog: Q2, prompt: 'Hitung berapa kali perintah WARNAI dijalankan robot dari awal sampai selesai. Ingat, ULANGI di dalam ikut diulang oleh ULANGI di luar. Ketuk jawabanmu.', nums: [6, 9, 18, 36], ans: 18 },
-  { prog: Q2, prompt: 'Hitung kartu yang tertulis di program ini. Setiap kartu ULANGI dihitung satu. Berapa jumlahnya? Ketuk jawabanmu.', nums: [4, 6, 10, 18], ans: 6 },
+  { prog: Q2, prompt: 'Hitung kartu yang tertulis di program ini. Setiap kartu ULANGI dihitung satu. Berapa jumlah kartunya? Ketuk jawabanmu.', nums: [4, 6, 10, 18], ans: 6 },
   { prog: Q2, prompt: 'Jika program ini ditulis tanpa ULANGI, setiap perintah yang dijalankan harus ditulis satu per satu. Berapa kartu yang dibutuhkan? Ketuk jawabanmu.', nums: [18, 36, 54, 60], ans: 60 },
-  { prog: Q3, prompt: 'Soal 3. Baca program ini dengan teliti, termasuk kartu di antara kedua ULANGI. Pola apa yang dicat robot? Ketuk gambar pola yang benar.', pics: ['catur', 'tegak', 'datar', 'lebar'] },
-  { prog: Q3, prompt: 'Di program ini ada kartu MAJU tepat sesudah PINDAH BARIS yang pertama. Apa gunanya kartu itu? Ketuk jawabanmu.',
+  { prog: Q3, prompt: 'Baca program ini dengan teliti, termasuk kartu di antara kedua ULANGI. Pola apa yang dicat robot? Ketuk gambar pola yang benar.', pics: ['catur', 'tegak', 'datar', 'lebar'] },
+  { prog: Q3, prompt: 'Di program ini ada kartu MAJU tepat sesudah PINDAH BARIS yang pertama. Apa kegunaan kartu itu? Ketuk jawabanmu.',
     texts: ['menggeser awal baris genap satu ubin ke kanan', 'membuat robot mengecat dua kali', 'membawa robot ke baris berikutnya'] },
-  { target: 'datar', play: Q4A, prompt: 'Soal 4a. Lihat pola target di atas: garis-garis mendatar. Program mana yang membuat pola ini? Ketuk program yang benar.',
+  { target: 'datar', play: Q4A, prompt: 'Pola target di atas berupa garis-garis mendatar. Program mana yang membuat pola ini? Ketuk program yang benar.',
     progs: [Q4A, [L(6, L(6, 'W', 'M'), 'P')], [L(3, L(3, 'W', 'M', 'M'), 'P', 'P')], [L(3, L(6, 'W', 'M'), 'P')]] },
-  { target: 'tepi', play: Q4B, prompt: 'Soal 4b. Lihat pola target di atas: hanya ubin di tepi kiri dan kanan yang dicat. Program mana yang membuat pola ini tanpa mengecat selasar di luar teras? Ketuk program yang benar.',
+  { target: 'tepi', play: Q4B, prompt: 'Di pola target di atas, hanya ubin di tepi kiri dan kanan yang dicat. Program mana yang membuat pola ini tanpa mengecat selasar di luar teras? Ketuk program yang benar.',
     progs: [Q4B, [L(6, 'W', L(6, 'M'), 'W', 'P')], [L(6, 'W', L(4, 'M'), 'W', 'P')], [L(5, 'W', L(5, 'M'), 'W', 'P')]] },
-  { prog: Q3, prompt: 'Soal 5. Program papan catur perlu 63 kartu jika ditulis tanpa ULANGI, tetapi hanya 12 kartu dengan ULANGI. Berapa kartu yang dihemat? Ketuk jawabanmu.', nums: [45, 51, 53, 75], ans: 51 },
-  { prog: Q4B, prompt: 'Sekarang program pola tepi. Jika ditulis tanpa ULANGI, berapa kartu yang dibutuhkan? Ketuk jawabanmu.', nums: [8, 36, 42, 48], ans: 48 },
-  { prog: Q6, prompt: 'Soal 6. Program Raka salah: robot ikut mengecat selasar di luar teras. Teras hanya 6 kolom. Di kolom berapa robot mengecat selasar? Ketuk jawabanmu.', nums: [5, 6, 7, 8], ans: 7 },
+  { prog: Q3, prompt: 'Program papan catur memerlukan 63 kartu jika ditulis tanpa ULANGI, tetapi hanya memerlukan 12 kartu jika memakai ULANGI. Berapa kartu yang dihemat? Ketuk jawabanmu.', nums: [45, 51, 53, 75], ans: 51 },
+  { prog: Q4B, prompt: 'Sekarang perhatikan program pola tepi. Jika ditulis tanpa ULANGI, berapa kartu yang dibutuhkan? Ketuk jawabanmu.', nums: [8, 36, 42, 48], ans: 48 },
+  { prog: Q6, prompt: 'Program Raka salah, karena robot ikut mengecat selasar di luar teras. Teras itu hanya memiliki 6 kolom. Di kolom ke berapa robot mengecat selasar? Ketuk jawabanmu.', nums: [5, 6, 7, 8], ans: 7 },
   { prog: Q6, prompt: 'Selama program Raka berjalan, berapa kali robot mengecat selasar? Ketuk jawabanmu.', nums: [1, 3, 6, 18], ans: 6 },
   { prog: Q6, play: Q2, prompt: 'Bagaimana cara memperbaiki program Raka supaya robot tidak mengecat selasar lagi? Ketuk jawabanmu.',
     texts: ['ganti ULANGI 4 di dalam menjadi ULANGI 3', 'ganti ULANGI 6 di luar menjadi ULANGI 5', 'hapus satu MAJU'] },
@@ -202,10 +202,10 @@ export default {
   source: null,
   rounds: PLAN.length,
   maxPlayers: 4,
-  goal: 'Murid menjalankan dan menulis program dengan ULANGI di dalam ULANGI untuk pola ubin, menghitung perintah yang dijalankan dan kartu yang dihemat, serta memperbaiki program yang mengecat selasar.',
+  goal: 'Murid menjalankan dan menulis program dengan ULANGI di dalam ULANGI untuk pola ubin. Murid juga menghitung perintah yang dijalankan dan kartu yang dihemat, serta memperbaiki program yang mengecat selasar.',
   extraModes: [
     { id: 'editor', icon: '🤖', label: 'Editor Robot', desc: 'Susun program sendiri dengan ULANGI di dalam ULANGI, lalu lihat robot mengecat teras sesuai programmu.', create: createEditor },
-    { id: 'pola', icon: '🎨', label: 'Pola Tim', desc: 'Satu tim membuat pola ubin. Tim lain menulis program terpendek untuk pola itu. Setelah itu peran ditukar.', create: createTeamPattern },
+    { id: 'pola', icon: '🎨', label: 'Pola Tim', desc: 'Satu tim membuat pola ubin. Tim lain menulis program terpendek untuk pola itu. Setelah itu, kedua tim bertukar peran.', create: createTeamPattern },
     { id: 'target', icon: '🎯', label: 'Pola Target', desc: 'Layar menunjukkan sebuah pola target. Buat program yang mengecat pola itu dengan kartu sesedikit mungkin.', create: createTarget },
   ],
   create(root, ctx) {
@@ -256,7 +256,7 @@ function editor(ctx) {
       return box;
     };
     list.replaceChildren(...(prog.length ? prog.map((c, i) => card(c, prog, i, [i])) : [el('span', { class: 'ubt-kosong' }, 'Ketuk kartu di bawah untuk menyusun program.')]));
-    count.textContent = `Kartu ditulis: ${countCards(prog)}`;
+    count.textContent = `Jumlah kartu: ${countCards(prog)}`;
     closeBtn.disabled = !openPath.length;
   };
   const add = (c) => {
@@ -315,8 +315,8 @@ function runner(ctx, board, getView, getN, cnt, info, { check } = {}) {
       done: () => {
         board.lock(false);
         if (!r.error) board.light([]);
-        const parts = [`🟫 ${r.painted.size} ubin dicat. ${cards} kartu ditulis, ${r.runs} perintah dijalankan.`];
-        if (!r.error) parts.push(`Tanpa ULANGI perlu ${r.runs} kartu, jadi ${Math.max(0, r.runs - cards)} kartu dihemat.`);
+        const parts = [`🟫 Ada ${r.painted.size} ubin yang dicat. Programmu memakai ${cards} kartu dan menjalankan ${r.runs} perintah.`];
+        if (!r.error) parts.push(`Tanpa ULANGI, program ini memerlukan ${r.runs} kartu. Jadi, kamu menghemat ${Math.max(0, r.runs - cards)} kartu.`);
         if (r.error) parts.push(`⛔ ${r.error}`);
         info.textContent = parts.join(' ');
         if (check) check(r, cards);
@@ -381,13 +381,13 @@ function createTeamPattern(root, ctx) {
       },
     });
     let fixed = false;
-    const head = el('p', { class: 'prompt' }, `Tim ${a + 1}: ketuk ubin untuk membuat sebuah pola, lalu tekan Pola siap. Tim ${b + 1} akan menulis program untuk pola itu.`);
+    const head = el('p', { class: 'prompt' }, `Tim ${a + 1}, ketuk ubin untuk membuat sebuah pola, lalu tekan Pola siap. Tim ${b + 1} akan menulis program untuk pola itu.`);
     const info = el('p', { class: 'ubt-info' });
     const lockBtn = button('Pola siap ✓', () => {
       if (!pattern.size) { shake(view.node); return; }
       fixed = true;
       lockBtn.remove();
-      head.textContent = `Tim ${b + 1}: tulis program dengan kartu sesedikit mungkin yang mengecat pola ini, lalu tekan Jalankan untuk mengujinya.`;
+      head.textContent = `Tim ${b + 1}, tulis program yang mengecat pola ini dengan kartu sesedikit mungkin, lalu tekan Jalankan untuk mengujinya.`;
       const goal = miniTiles(pattern);
       const cnt = counters();
       const board = editor(ctx);
@@ -396,7 +396,7 @@ function createTeamPattern(root, ctx) {
         check: (r, cards) => {
           const right = !r.error && sameSet(r.painted, pattern);
           if (right) { score[b]++; ctx.sound.win(); } else ctx.sound.bad();
-          info.textContent += ` ${right ? `✅ Pola sama persis dengan ${cards} kartu!` : '✗ Pola belum sama. Coba perbaiki programnya.'} Skor · Tim 1: ${score[0]} · Tim 2: ${score[1]}`;
+          info.textContent += ` ${right ? `✅ Polanya sama persis, dan programmu memakai ${cards} kartu!` : '✗ Polanya belum sama. Coba perbaiki programnya.'} Skor · Tim 1: ${score[0]} · Tim 2: ${score[1]}`;
           if (right && !wrap.querySelector('.ubt-tukar')) wrap.append(button('🔁 Tukar peran', () => { turn++; start(); }, 'primary ubt-tukar'));
         },
       });
@@ -439,12 +439,12 @@ function createTarget(root, ctx) {
         const right = !r.error && sameSet(r.painted, goal);
         if (right) ctx.sound.win(); else ctx.sound.bad();
         info.textContent += right
-          ? ` ✅ Benar! ${cards <= t.best ? `⭐ Bintang tambahan: ${cards} kartu, sama hemat dengan kunci atau lebih.` : `Program di kunci hanya ${t.best} kartu. Bisakah lebih hemat?`}`
-          : ' ✗ Pola belum sama dengan target.';
+          ? ` ✅ Benar! ${cards <= t.best ? `⭐ Kamu mendapat bintang tambahan! Programmu memakai ${cards} kartu, sama hemat atau lebih hemat daripada program di kunci.` : `Program di kunci hanya memakai ${t.best} kartu. Bisakah programmu lebih hemat?`}`
+          : ' ✗ Polanya belum sama dengan target.';
       },
     });
     wrap.replaceChildren(
-      el('p', { class: 'prompt' }, `Pola target: ${PATTERNS[t.key].label}. Ubin bergaris adalah ubin yang harus dicat. Susun program dengan kartu sesedikit mungkin, lalu tekan Jalankan untuk memeriksanya.`),
+      el('p', { class: 'prompt' }, `Pola targetnya adalah ${PATTERNS[t.key].label}. Ubin bergaris adalah ubin yang harus dicat. Susun program dengan kartu sesedikit mungkin, lalu tekan Jalankan untuk memeriksanya.`),
       el('div', { class: 'ubt-atas' }, view.node, el('div', { class: 'ubt-kanan' }, board.node, cnt.node,
         el('div', { class: 'row' }, run.go, button('Pola berikutnya ⏭', () => { idx++; start(); }, 'small')))), info);
   }

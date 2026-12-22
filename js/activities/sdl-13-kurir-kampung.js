@@ -87,7 +87,7 @@ function villageMap(ctx, { signs, target = 'H', cut = new Set(), editable = true
   }
   function drawChooser() {
     if (!selected || !editable) { chooser.replaceChildren(el('small', { class: 'small-note' }, editable ? 'Ketuk kampung untuk mengisi papannya.' : '')); return; }
-    chooser.replaceChildren(el('b', null, `Papan ${PLACES[selected].n}: oper ke`),
+    chooser.replaceChildren(el('b', null, `Di papan ${PLACES[selected].n}, paket dioper ke`),
       ...neighbours(selected, cut).map(({ to, w }) => button(`${PLACES[to].n} (${w})`, () => {
         signs[selected] = to;
         ctx.sound.tap();
@@ -141,9 +141,9 @@ function villageMap(ctx, { signs, target = 'H', cut = new Set(), editable = true
 
 const END_TEXT = {
   sampai: (r) => `sampai, ${r.time} menit`,
-  kosong: (r) => `tertahan di ${PLACES[r.at].n}: papannya kosong`,
-  putus: (r) => `tertahan di ${PLACES[r.at].n}: jalannya putus`,
-  putar: () => `berputar-putar, sudah dioper ${MAX_HOPS} kali`,
+  kosong: (r) => `paket tertahan di ${PLACES[r.at].n} karena papannya kosong`,
+  putus: (r) => `paket tertahan di ${PLACES[r.at].n} karena jalannya putus`,
+  putar: () => `paket berputar-putar dan sudah dioper ${MAX_HOPS} kali`,
 };
 
 // Fill (or fix) the signs, then send packets from every village.
@@ -169,7 +169,7 @@ function signRound(wrap, ctx, { signs, cut = new Set(), prompt, done, extra = 3 
         busy = false;
         const optimum = starts.reduce((s, v) => s + best[v], 0);
         total.className = ok ? 'reveal' : 'reveal bad';
-        total.textContent = ok ? `Semua paket sampai, total ${sum} menit. Tidak ada yang lebih cepat! 🎉` : `Ada paket yang lambat atau tidak sampai. Periksa papannya lagi.${sum ? ` (Total ${sum} menit, terbaik ${optimum} menit.)` : ''}`;
+        total.textContent = ok ? `Semua paket sampai dengan total waktu ${sum} menit. Tidak ada cara yang lebih cepat! 🎉` : `Ada paket yang lambat atau tidak sampai. Periksa papannya lagi.${sum ? ` Totalnya ${sum} menit, padahal waktu terbaiknya ${optimum} menit.` : ''}`;
         if (ok) done(); else ctx.mistake();
         return;
       }
@@ -228,9 +228,9 @@ function routeRound(wrap, ctx, { from, prompt, done }) {
 const SIDES = ['U', 'T', 'S', 'B'];
 const SIDE_NAME = ['Utara', 'Timur', 'Selatan', 'Barat'];
 export const RULES = {
-  A: { label: 'A: Boleh masuk asal bagian di depanmu kosong.', need: 1, limit: 4, check: 'bersamaan', turn: 'bebas' },
+  A: { label: 'A: Mobil boleh masuk asalkan bagian di depannya kosong.', need: 1, limit: 4, check: 'bersamaan', turn: 'bebas' },
   B: { label: 'B: Paling banyak 3 mobil di bundaran.', need: 1, limit: 3, check: 'bergantian', turn: 'bebas' },
-  C: { label: 'C: Boleh masuk bila bagian di depanmu dan bagian sesudahnya kosong.', need: 2, limit: 4, check: 'bersamaan', turn: 'bebas' },
+  C: { label: 'C: Mobil boleh masuk bila bagian di depannya dan bagian sesudahnya kosong.', need: 2, limit: 4, check: 'bersamaan', turn: 'bebas' },
 };
 
 // One roundabout. Sections 0..3 = U, T, S, B, clockwise. A car from side i
@@ -309,7 +309,7 @@ function roundaboutView(ctx, { rule, cars = [1, 1, 1, 1], onEnd }) {
       ended = true;
       clearInterval(timer);
       status.className = 'reveal bad';
-      status.textContent = `MACET! Keempat bagian penuh dan semua saling menunggu (giliran ${sim.turns}).`;
+      status.textContent = `MACET! Pada giliran ${sim.turns}, keempat bagian penuh dan semua mobil saling menunggu.`;
       ctx.sound.bad();
       onEnd?.('macet');
     } else if (sim.finished()) {
@@ -330,9 +330,9 @@ function roundaboutView(ctx, { rule, cars = [1, 1, 1, 1], onEnd }) {
 }
 
 const BOUNDARY = {
-  A: { q: 'Kamu sudah menjalankan bundaran dengan Aturan A. Apa yang terjadi? Ketuk jawabanmu.', opts: [['Macet total: setiap mobil menunggu bagian di depannya yang terisi', true], ['Semua mobil keluar dengan lancar'], ['Hanya mobil dari Utara yang tertahan']] },
-  B: { q: 'Dengan Aturan B, bisakah bundaran macet? Ketuk jawabanmu.', opts: [['Tidak: selalu ada satu bagian kosong, jadi mobil di belakangnya bisa maju', true], ['Ya, sama seperti Aturan A']] },
-  C: { q: 'Dengan Aturan C, bisakah bundaran macet? Ketuk jawabanmu.', opts: [['Ya: kalau semua memeriksa bersamaan, semua melihat kosong lalu masuk bersamaan', true], ['Tidak pernah, karena mobil memeriksa dua bagian']] },
+  A: { q: 'Kamu sudah menjalankan bundaran dengan Aturan A. Apa yang terjadi? Ketuk jawabanmu.', opts: [['Macet total, karena setiap mobil menunggu bagian di depannya yang terisi', true], ['Semua mobil keluar dengan lancar'], ['Hanya mobil dari Utara yang tertahan']] },
+  B: { q: 'Dengan Aturan B, bisakah bundaran macet? Ketuk jawabanmu.', opts: [['Tidak, karena selalu ada satu bagian kosong sehingga mobil di belakangnya bisa maju', true], ['Ya, sama seperti Aturan A']] },
+  C: { q: 'Dengan Aturan C, bisakah bundaran macet? Ketuk jawabanmu.', opts: [['Ya, karena semua mobil bisa memeriksa bersamaan, melihat bagian yang kosong, lalu masuk bersamaan', true], ['Tidak pernah, karena mobil memeriksa dua bagian']] },
 };
 
 export default {
@@ -345,7 +345,7 @@ export default {
   source: { name: 'CS Unplugged: Routing and Deadlock', url: 'https://www.csunplugged.org/en/topics/' },
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid mencari rute tercepat di peta berbobot, mengisi dan memperbarui papan petunjuk seperti router, serta menguji aturan masuk bundaran untuk mencegah kebuntuan.',
+  goal: 'Murid mencari rute tercepat di peta, lalu mengisi dan memperbarui papan petunjuk seperti router. Murid juga menguji aturan masuk bundaran untuk mencegah kebuntuan.',
   extraModes: [
     { id: 'papan', icon: '🪧', label: 'Papan Petunjuk', desc: 'Isi papan petunjuk setiap kampung, kirim paket dari kampung mana pun, lalu buat banjir dan lihat apakah paket tetap sampai.', create: createSigns },
     { id: 'bundaran', icon: '🚗', label: 'Bundaran', desc: 'Uji aturan masuk bundaran A, B, atau C, atau susun aturanmu sendiri, lalu lihat apakah mobil bisa macet.', create: createRoundabout },
@@ -362,21 +362,21 @@ export default {
       const r = ctx.round;
       let solved = false;
       const next = () => { if (!solved) { solved = true; if (ctx.solved()) setTimeout(render, 2600); } };
-      if (r === 0) routeRound(wrap, ctx, { from: 'A', prompt: 'Paket dari Asri harus sampai ke Harapan secepat mungkin. Angka di setiap jalan adalah waktu tempuhnya dalam menit. Jalan terpendek dari Asri adalah ke Cempaka (3 menit), tetapi itu belum tentu jalur tercepat ke Harapan. Ketuk kampung satu per satu, mulai dari Asri sampai Harapan, lewat jalur yang total waktunya paling sedikit.', done: next });
-      else if (r === 1) live = signRound(wrap, ctx, { signs: {}, prompt: 'Setiap kampung punya papan petunjuk: "Paket ke Harapan, oper ke …". Kurir hanya membaca papan di kampungnya. Isi papan setiap kampung dengan kampung tetangga yang membawa paket paling cepat ke Harapan. Mulailah dari kampung yang dekat dengan Harapan.', done: next });
+      if (r === 0) routeRound(wrap, ctx, { from: 'A', prompt: 'Paket dari Asri harus sampai ke Harapan secepat mungkin. Angka di setiap jalan adalah waktu tempuhnya dalam menit. Jalan yang paling singkat dari Asri adalah jalan ke Cempaka (3 menit). Namun, jalan itu belum tentu menjadi jalur tercepat ke Harapan. Ketuk kampung satu per satu, mulai dari Asri sampai Harapan, lewat jalur yang total waktunya paling sedikit.', done: next });
+      else if (r === 1) live = signRound(wrap, ctx, { signs: {}, prompt: 'Setiap kampung memiliki papan petunjuk yang bertuliskan "Paket ke Harapan, oper ke …". Kurir hanya membaca papan di kampungnya. Isi papan setiap kampung dengan kampung tetangga yang membawa paket paling cepat ke Harapan. Mulailah dari kampung yang dekat dengan Harapan.', done: next });
       else if (r === 2) {
         const sub = el('div', { class: 'kurir-sub' });
         const map = villageMap(ctx, { signs: KEY, editable: false });
         sub.append(map.node);
         choice(wrap, {
-          prompt: 'Paket dari Cempaka berangkat. Setiap kurir hanya membaca papan di kampungnya, lalu mengoper paket ke kampung yang tertulis. Ikuti papannya satu per satu. Lewat kampung mana saja paketnya? Ketuk jawabanmu.', subject: sub, ctx, onRight: next, columns: 2,
+          prompt: 'Paket dari Cempaka sudah berangkat. Setiap kurir hanya membaca papan di kampungnya, lalu mengoper paket ke kampung yang tertulis. Ikuti papannya satu per satu. Lewat kampung mana saja paketnya? Ketuk jawabanmu.', subject: sub, ctx, onRight: next, columns: 2,
           options: [['Cempaka → Durian → Flamboyan → Harapan, 12 menit', true], ['Cempaka → Embung → Flamboyan → Harapan, 13 menit'], ['Cempaka → Embung → Gading → Harapan, 14 menit'], ['Cempaka → Asri → Bambu → Durian → Flamboyan → Harapan']].map(([label, correct]) => ({ label, correct })),
         });
       } else if (r === 3) live = signRound(wrap, ctx, { signs: { ...KEY }, cut: new Set(['DF']), prompt: 'Banjir! Jalan antara Durian dan Flamboyan putus. Beberapa papan sekarang menunjuk ke jalan yang tidak bisa dilewati. Perbarui papan yang perlu diganti, lalu kirim paket untuk mengujinya.', done: next });
       else if (r === 4) {
         choice(wrap, {
           prompt: 'Setelah banjir, papan Durian ditulis "oper ke Bambu", padahal papan Bambu masih "oper ke Durian". Ikuti kedua papan itu. Apa yang terjadi pada paket dari Durian? Ketuk jawabanmu.', ctx, onRight: next, columns: 1,
-          options: [['Paket bolak-balik antara Durian dan Bambu terus dan tidak pernah sampai', true], ['Paket sampai, hanya sedikit lebih lambat'], ['Paket langsung kembali ke Durian dan berhenti']].map(([label, correct]) => ({ label, correct })),
+          options: [['Paketnya terus bolak-balik antara Durian dan Bambu dan tidak pernah sampai', true], ['Paketnya sampai, tetapi sedikit lebih lambat'], ['Paketnya langsung kembali ke Durian dan berhenti']].map(([label, correct]) => ({ label, correct })),
         });
       } else if (r <= 7) {
         const id = 'ABC'[r - 5];
@@ -391,11 +391,11 @@ export default {
           },
         });
         box.append(live.node);
-        wrap.append(el('p', { class: 'prompt' }, `Bundaran Harapan dengan Aturan ${id}. Keempat mobil datang dari empat arah bersamaan. Baca aturannya, lalu tekan Giliran! berkali-kali untuk menjalankan bundaran giliran demi giliran dan amati apa yang terjadi.`), box, q);
+        wrap.append(el('p', { class: 'prompt' }, `Ini adalah Bundaran Harapan dengan Aturan ${id}. Keempat mobil datang dari empat arah bersamaan. Baca aturannya, lalu tekan Giliran! berkali-kali untuk menjalankan bundaran ini. Amati apa yang terjadi pada setiap giliran.`), box, q);
       } else if (r === 8) {
         choice(wrap, {
           prompt: 'Kebuntuan terjadi jika semua saling menunggu sehingga tidak ada yang bisa bergerak. Mana yang termasuk kebuntuan? Ketuk jawabanmu.', ctx, onRight: next, columns: 1,
-          options: [['Kakak memegang pensil dan menunggu penghapus dari adik; adik memegang penghapus dan menunggu pensil dari kakak', true], ['Antre membeli bakso dan dilayani satu per satu'], ['Dua kurir lewat jalan yang berbeda dan sampai bersamaan']].map(([label, correct]) => ({ label, correct })),
+          options: [['Kakak memegang pensil dan menunggu penghapus dari adik, sedangkan adik memegang penghapus dan menunggu pensil dari kakak', true], ['Antre membeli bakso dan dilayani satu per satu'], ['Dua kurir lewat jalan yang berbeda dan sampai bersamaan']].map(([label, correct]) => ({ label, correct })),
         });
       } else {
         // Only roads on the fastest routes, so some sign really has to change.
@@ -452,7 +452,7 @@ function createSigns(root, ctx) {
       let sum = 0;
       let bad = 0;
       const step = () => {
-        if (k >= starts.length) { info.className = bad ? 'reveal bad' : 'reveal'; info.textContent = `Total ${sum} menit${bad ? `, ${bad} paket tidak sampai` : ', semua sampai'}.`; return; }
+        if (k >= starts.length) { info.className = bad ? 'reveal bad' : 'reveal'; info.textContent = `Total waktunya ${sum} menit${bad ? `, dan ${bad} paket tidak sampai` : ', dan semua paket sampai'}.`; return; }
         const r = send(signs, starts[k++], target, cut);
         if (r.end === 'sampai') sum += r.time; else bad++;
         log.prepend(el('li', null, `${pathText(r.path)} · ${END_TEXT[r.end](r)}`));
@@ -483,7 +483,7 @@ function createRoundabout(root, ctx) {
   const opt = (label, on, fn) => button(label, () => { fn(); go(); }, on ? 'small on' : 'small');
   function go() {
     live?.destroy();
-    const rule = pick === 'mine' ? { ...mine, label: `Aturanku: ${mine.need === 2 ? 'depan dan sesudahnya kosong' : 'depan kosong'}, paling banyak ${mine.limit} mobil, ${mine.turn === 'lampu' ? 'lampu bergantian' : mine.turn === 'bendera' ? 'bendera giliran' : 'tanpa giliran'}, periksa ${mine.check}.` } : RULES[pick];
+    const rule = pick === 'mine' ? { ...mine, label: `Aturanku: mobil boleh masuk jika ${mine.need === 2 ? 'bagian depan dan sesudahnya kosong' : 'bagian depan kosong'}, paling banyak ${mine.limit} mobil, ${mine.turn === 'lampu' ? 'lampu bergantian' : mine.turn === 'bendera' ? 'bendera giliran' : 'tanpa giliran'}, periksa ${mine.check}.` } : RULES[pick];
     live = roundaboutView(ctx, { rule, cars: many ? [3, 3, 3, 3] : [1, 1, 1, 1] });
     const rows = [el('div', { class: 'row wrap' },
       ['A', 'B', 'C'].map((k) => opt(`Aturan ${k}`, pick === k, () => { pick = k; })), opt('Aturanku', pick === 'mine', () => { pick = 'mine'; }),

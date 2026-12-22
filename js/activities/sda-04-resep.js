@@ -6,7 +6,7 @@
 import { el, button, choice, orderBoard, shake, onTap } from '../core/kit.js';
 
 const STEPS = [
-  { key: 'seduh', icon: '🫖', label: 'Seduh teh di teko, tunggu 3 menit' },
+  { key: 'seduh', icon: '🫖', label: 'Seduh teh di teko dan tunggu 3 menit' },
   { key: 'angkat', icon: '🏷️', label: 'Angkat kantong teh' },
   { key: 'gula', icon: '🥄', label: 'Masukkan gula, aduk sampai larut' },
   { key: 'es', icon: '🧊', label: 'Masukkan es batu ke gelas' },
@@ -29,9 +29,9 @@ export function cook(order) {
       s.kantong = false;
     }
     if (k === 'gula') {
-      if (s.gelas !== 'kosong') { s.endap = true; oops = 'Gula dimasukkan ke teh yang sudah dingin karena es. Gula tidak larut dan mengendap di dasar gelas!'; }
-      else if (s.teko === 'kosong') oops = 'Gula masuk ke teko kosong. Belum ada teh panas!';
-      else if (s.kantong) oops = 'Kantong teh masih di teko. Angkat dulu kantongnya, baru masukkan gula.';
+      if (s.gelas !== 'kosong') { s.endap = true; oops = 'Gulanya dimasukkan ke teh yang sudah dingin karena es. Akibatnya, gula tidak larut dan mengendap di dasar gelas!'; }
+      else if (s.teko === 'kosong') oops = 'Gulanya masuk ke teko yang kosong. Belum ada teh panas di sana!';
+      else if (s.kantong) oops = 'Kantong tehnya masih ada di teko. Angkat dulu kantongnya, lalu masukkan gula.';
       s.manis = true;
     }
     if (k === 'es') {
@@ -40,7 +40,7 @@ export function cook(order) {
     }
     if (k === 'tuang') {
       if (s.teko === 'kosong') { s.gelas = 'air'; oops = 'Tehnya belum diseduh. Gelas hanya berisi air putih!'; }
-      else if (s.kantong) { s.gelas = 'teh'; oops = 'Kantong teh masih di teko dan ikut tertuang ke gelas!'; }
+      else if (s.kantong) { s.gelas = 'teh'; oops = 'Kantong tehnya masih ada di teko dan ikut tertuang ke gelas!'; }
       else s.gelas = 'teh';
       s.teko = 'kosong';
     }
@@ -124,27 +124,27 @@ function orderRound(wrap, ctx, { prompt, extra }, next) {
 
 const QUESTIONS = [
   {
-    prompt: 'Bayangkan gula baru dimasukkan SETELAH teh dituang ke gelas berisi es. Apa yang terjadi pada gulanya? Ketuk jawabanmu.',
+    prompt: 'Bayangkan gulanya baru dimasukkan SETELAH teh dituang ke gelas yang berisi es. Apa yang terjadi pada gulanya? Ketuk jawabanmu.',
     options: [['⬇️', 'gula mengendap di dasar gelas'], ['🍯', 'teh menjadi lebih manis'], ['💧', 'es batu langsung mencair']],
   },
   {
-    prompt: 'Bayangkan kantong teh TIDAK diangkat, tetapi dibiarkan di teko lama sekali. Apa yang terjadi pada tehnya? Ketuk jawabanmu.',
+    prompt: 'Bayangkan kantong tehnya TIDAK diangkat dan dibiarkan lama sekali di teko. Apa yang terjadi pada tehnya? Ketuk jawabanmu.',
     options: [['😖', 'teh sangat pekat dan pahit'], ['🧊', 'teh menjadi dingin'], ['🍬', 'teh menjadi manis']],
   },
   {
-    prompt: 'Ada langkah yang boleh dipindah lebih awal dan es tehnya tetap jadi. Langkah mana itu? Ketuk jawabanmu.',
+    prompt: 'Ada satu langkah yang boleh dipindahkan lebih awal, dan es tehnya tetap jadi. Langkah mana itu? Ketuk jawabanmu.',
     options: [['🧊', 'masukkan es batu ke gelas'], ['🫗', 'tuang teh manis ke gelas berisi es']],
   },
 ];
 
 const PLAN = [
-  { kind: 'urut', prompt: 'Pak Joko ingin membuat es teh manis, tetapi kartu resepnya tercampur. Seret setiap kartu ke nomor 1 sampai 6 menurut urutan yang benar, lalu tekan Coba untuk melihat hasilnya di dapur.' },
+  { kind: 'urut', prompt: 'Pak Joko ingin membuat es teh manis, tetapi kartu resepnya tercampur. Seret setiap kartu ke nomor 1 sampai 6 menurut urutan yang benar. Setelah itu, tekan Coba untuk melihat hasilnya di dapur.' },
   { kind: 'tanya', q: 0 },
   { kind: 'tanya', q: 1 },
   { kind: 'tanya', q: 2 },
   {
-    kind: 'urut', prompt: 'Susun resepnya lagi, tetapi kali ini es batu harus dimasukkan ke gelas di langkah pertama. Apakah es tehnya tetap jadi? Seret kartunya, lalu tekan Coba.',
-    extra: { ok: (order) => STEPS[order[0]].key === 'es', msg: 'Es teh jadi, tetapi es batu belum di langkah pertama. Coba pindahkan!' },
+    kind: 'urut', prompt: 'Susun resepnya lagi. Kali ini, es batu harus dimasukkan ke gelas di langkah pertama. Apakah es tehnya tetap jadi? Seret kartunya, lalu tekan Coba.',
+    extra: { ok: (order) => STEPS[order[0]].key === 'es', msg: 'Es tehnya jadi, tetapi es batunya belum ada di langkah pertama. Coba pindahkan!' },
   },
 ];
 
@@ -205,7 +205,7 @@ function createSwap(root, ctx) {
       draw();
     }, picked));
     draw();
-    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Tim lain menutup mata dulu! Ini resep yang benar. Ketuk dua kartu untuk menukar tempatnya secara diam-diam.'), holder, msg);
+    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Tim lain menutup mata dulu! Ini adalah resep yang benar. Ketuk dua kartu untuk menukar tempatnya secara diam-diam.'), holder, msg);
   }
   function hunt(order) {
     const k = kitchen();
@@ -230,7 +230,7 @@ function createSwap(root, ctx) {
       });
     }, 'primary');
     wrap.replaceChildren(
-      el('p', { class: 'prompt' }, 'Buka mata! Dua kartu resep sudah ditukar. Tekan Coba untuk melihat akibatnya di dapur, lalu ketuk dua kartu yang tertukar untuk mengembalikannya.'),
+      el('p', { class: 'prompt' }, 'Buka mata! Dua kartu resep sudah ditukar. Tekan Coba untuk melihat akibatnya di dapur. Lalu, ketuk dua kartu yang tertukar untuk mengembalikannya.'),
       el('div', { class: 'order-layout resep-layout' }, holder, el('div', { class: 'order-side' }, k.node, run)));
   }
   hide();

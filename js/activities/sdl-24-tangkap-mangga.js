@@ -182,18 +182,18 @@ const T2 = trace(KELAS6, SEQ2), T3 = trace(DIKA, SEQ3);
 
 // Worksheet questions in order.
 const PLAN = [
-  { rules: KELAS6, prompt: 'Soal 1a. Ini kartu aturan permainan Tangkap Mangga. Setiap aturan berjalan KETIKA sebuah kejadian terjadi. Kejadian mana yang terjadi karena pemain melakukan sesuatu? Ketuk jawabanmu.', opts: opts(EVENTS.kiri, [EVENTS.matang, EVENTS.mulai, EVENTS['busuk=3']]) },
-  { rules: KELAS6, prompt: 'Soal 1b. Kejadian mana yang terjadi sendiri, tanpa pemain melakukan apa-apa? Ketuk jawabanmu.', opts: opts(EVENTS['busuk=3'], [EVENTS.kanan, EVENTS.kiri]) },
-  { rules: KELAS6, seq: SEQ2, upto: 1, prompt: 'Soal 2. Tabel di bawah mencatat kejadian permainan satu per satu. Keranjang mulai di lajur 3. Pada kejadian K1, mangga matang 🥭 jatuh di lajur 3. Apa yang terjadi? Ketuk jawabanmu.', opts: opts('tertangkap, skor menjadi 1', ['lewat, skor tetap 0', 'busuk menjadi 1']) },
-  { rules: KELAS6, seq: SEQ2, upto: 4, prompt: 'Lanjutkan tabelnya. Pada K4, mangga busuk 🟤 jatuh di lajur 2. Sesudah K4, berapa skor dan berapa busuk? Ketuk jawabanmu.', opts: opts(`skor ${T2[4].vars.skor}, busuk ${T2[4].vars.busuk}`, ['skor 3, busuk 1', 'skor 2, busuk 0', 'skor 1, busuk 1']) },
+  { rules: KELAS6, prompt: 'Ini adalah kartu aturan permainan Tangkap Mangga. Setiap aturan berjalan KETIKA sebuah kejadian terjadi. Kejadian mana yang terjadi karena pemain melakukan sesuatu? Ketuk jawabanmu.', opts: opts(EVENTS.kiri, [EVENTS.matang, EVENTS.mulai, EVENTS['busuk=3']]) },
+  { rules: KELAS6, prompt: 'Kejadian mana yang terjadi sendiri tanpa tindakan pemain? Ketuk jawabanmu.', opts: opts(EVENTS['busuk=3'], [EVENTS.kanan, EVENTS.kiri]) },
+  { rules: KELAS6, seq: SEQ2, upto: 1, prompt: 'Tabel di bawah mencatat kejadian permainan satu per satu. Keranjang mulai di lajur 3. Pada kejadian K1, mangga matang 🥭 jatuh di lajur 3. Apa yang terjadi? Ketuk jawabanmu.', opts: opts('tertangkap, skor menjadi 1', ['lewat, skor tetap 0', 'busuk menjadi 1']) },
+  { rules: KELAS6, seq: SEQ2, upto: 4, prompt: 'Lanjutkan tabelnya. Pada K4, mangga busuk 🟤 jatuh di lajur 2. Sesudah K4, berapa skornya dan berapa jumlah mangga busuknya? Ketuk jawabanmu.', opts: opts(`skor ${T2[4].vars.skor}, busuk ${T2[4].vars.busuk}`, ['skor 3, busuk 1', 'skor 2, busuk 0', 'skor 1, busuk 1']) },
   { rules: KELAS6, seq: SEQ2, upto: 7, prompt: 'Pada K7, mangga matang 🥭 jatuh di lajur 5, sedangkan keranjang ada di lajur 4. Apa yang terjadi? Ketuk jawabanmu.', opts: opts('lewat, skor tetap', ['tertangkap', 'keranjang pindah ke lajur 5']) },
   { rules: KELAS6, seq: SEQ2, upto: 10, prompt: 'Pada K10, pemain menekan tombol, tetapi keranjang tidak berpindah. Aturan nomor berapa yang menyebabkannya? Ketuk jawabanmu.', opts: opts('aturan 3 (lajur keranjang sudah 5)', ['aturan 2', 'aturan 6', 'aturan 4']) },
-  { rules: KELAS6, seq: SEQ2, prompt: 'Telusuri tabel sampai habis. Berapa skor akhirnya, dan pada kejadian ke berapa permainan selesai? Ketuk jawabanmu.', opts: opts(`skor ${T2.at(-1).vars.skor}, selesai di K12`, ['skor 4, selesai di K13', 'skor 3, selesai di K13', 'skor 2, selesai di K12']) },
-  { rules: DIKA, seq: SEQ3, upto: 3, prompt: 'Soal 3. Dika membuat permainan yang sama, tetapi kartu aturannya sedikit berbeda. Bandingkan dengan aturan kelas 6. Keranjang mulai di lajur 3. Sesudah tombol ▶ ditekan tiga kali, keranjang ada di lajur berapa? Ketuk jawabanmu.', nums: [4, 5, 6], ans: T3[3].lajur },
-  { rules: DIKA, seq: SEQ3, upto: 3, prompt: 'Lajurnya hanya ada 5. Apa yang dilihat pemain di layar? Ketuk jawabanmu.', opts: opts('keranjangnya menghilang dari layar', ['keranjang berhenti di lajur 5', 'permainan selesai']) },
-  { rules: DIKA, seq: SEQ3, prompt: 'Telusuri permainan Dika sampai habis. Berapa busuk di akhir, dan apakah permainannya selesai? Ketuk jawabanmu.', opts: opts(`busuk ${T3.at(-1).vars.busuk}, permainan tidak selesai`, ['busuk 3, permainan selesai', 'busuk 4, permainan selesai']) },
+  { rules: KELAS6, seq: SEQ2, prompt: 'Telusuri tabelnya sampai habis. Berapa skor akhirnya, dan pada kejadian ke berapa permainan selesai? Ketuk jawabanmu.', opts: opts(`skor ${T2.at(-1).vars.skor}, selesai di K12`, ['skor 4, selesai di K13', 'skor 3, selesai di K13', 'skor 2, selesai di K12']) },
+  { rules: DIKA, seq: SEQ3, upto: 3, prompt: 'Dika membuat permainan yang sama, tetapi kartu aturannya sedikit berbeda. Bandingkan dengan aturan kelas 6. Keranjang mulai di lajur 3. Sesudah tombol ▶ ditekan tiga kali, keranjang ada di lajur berapa? Ketuk jawabanmu.', nums: [4, 5, 6], ans: T3[3].lajur },
+  { rules: DIKA, seq: SEQ3, upto: 3, prompt: 'Permainan ini hanya memiliki 5 lajur. Apa yang dilihat pemain di layar? Ketuk jawabanmu.', opts: opts('keranjangnya menghilang dari layar', ['keranjang berhenti di lajur 5', 'permainan selesai']) },
+  { rules: DIKA, seq: SEQ3, prompt: 'Telusuri permainan Dika sampai habis. Berapa jumlah mangga busuk di akhir, dan apakah permainannya selesai? Ketuk jawabanmu.', opts: opts(`busuk ${T3.at(-1).vars.busuk}, permainan tidak selesai`, ['busuk 3, permainan selesai', 'busuk 4, permainan selesai']) },
   { rules: DIKA, seq: SEQ3, prompt: 'Apa yang perlu ditambahkan Dika supaya permainannya benar? Ketuk jawabanmu.', opts: opts('JIKA batas pada kedua tombol, dan aturan 6 (busuk = 3)', ['aturan 4 saja', 'aturan permainan dimulai']) },
-  { rules: KELAS6, prompt: 'Soal 4. Kelas 6 ingin menambah satu kartu aturan baru. Kartu aturan harus berbentuk KETIKA (kejadian) MAKA (aksi). Kartu mana yang benar bentuknya? Ketuk jawabanmu.',
+  { rules: KELAS6, prompt: 'Kelas 6 ingin menambah satu kartu aturan baru. Kartu aturan harus berbentuk KETIKA (kejadian) MAKA (aksi). Kartu mana yang bentuknya benar? Ketuk jawabanmu.',
     opts: opts('KETIKA mangga emas menyentuh keranjang MAKA TAMBAH skor 5', ['KETIKA TAMBAH skor 5 MAKA mangga emas menyentuh keranjang', 'KETIKA skor MAKA 10']) },
 ];
 
@@ -231,7 +231,7 @@ export default {
   source: null,
   rounds: PLAN.length,
   maxPlayers: 4,
-  goal: 'Murid menjalankan permainan dari kartu aturan KETIKA … MAKA … dengan tabel skor, menemukan aturan yang hilang, dan membuat aturan baru beserta urutan kejadian untuk mengujinya.',
+  goal: 'Murid menjalankan permainan dari kartu aturan KETIKA … MAKA … dengan tabel skor. Murid juga menemukan aturan yang hilang, lalu membuat aturan baru beserta urutan kejadian untuk mengujinya.',
   extraModes: [
     { id: 'main', icon: '🎮', label: 'Susun dan Main', desc: 'Susun kartu aturan permainanmu sendiri, lalu mainkan dengan tombol ◀ ▶ untuk melihat apakah aturannya bekerja.', create: createPlay },
     { id: 'langkah', icon: '⏭', label: 'Kejadian Satu per Satu', desc: 'Jalankan kejadian permainan satu per satu dengan tombol Langkah, dan lihat aturan mana yang berjalan setiap kali.', create: createSteps },
@@ -331,7 +331,7 @@ function createPlay(root, ctx) {
     area.replaceChildren(game.node, el('div', { class: 'row' }, button('✏️ Ubah aturan', edit, 'small')));
   };
   edit();
-  wrap.append(el('p', { class: 'prompt' }, 'Ketuk bagian KETIKA atau MAKA pada kartu aturan untuk mengubahnya. Lalu tekan Main dan gerakkan keranjang dengan tombol ◀ ▶ untuk menangkap mangga matang.'), area, info);
+  wrap.append(el('p', { class: 'prompt' }, 'Ketuk bagian KETIKA atau MAKA pada kartu aturan untuk mengubahnya. Setelah itu, tekan Main dan gerakkan keranjang dengan tombol ◀ ▶ untuk menangkap mangga matang.'), area, info);
   return { destroy() { game?.stop(); } };
 }
 
@@ -339,8 +339,8 @@ function createSteps(root, ctx) {
   const wrap = el('div', { class: 'act tangkap-mangga' });
   root.append(wrap);
   const SETS = {
-    s2: { label: 'Soal 2 (kartu kelas 6)', rules: KELAS6, seq: SEQ2 },
-    s3: { label: 'Soal 3 (aturan Dika)', rules: DIKA, seq: SEQ3 },
+    s2: { label: 'Kartu kelas 6', rules: KELAS6, seq: SEQ2 },
+    s3: { label: 'Aturan Dika', rules: DIKA, seq: SEQ3 },
     s4: { label: 'Tantangan (nyawa)', rules: NYAWA, seq: SEQ2 },
   };
   const holder = el('div');
@@ -362,7 +362,7 @@ function createSteps(root, ctx) {
   };
   const tabs = el('div', { class: 'row' }, Object.entries(SETS).map(([k, s]) => { const b = button(s.label, () => pick(k), 'small'); b.dataset.k = k; return b; }));
   pick('s2');
-  wrap.append(el('p', { class: 'prompt' }, 'Pilih salah satu permainan di atas: kartu kelas 6, aturan Dika, atau tantangan nyawa. Tekan Langkah untuk menjalankan kejadian satu per satu, dan perhatikan aturan mana yang berjalan serta bagaimana lajur, skor, dan busuk berubah.'), tabs, holder);
+  wrap.append(el('p', { class: 'prompt' }, 'Pilih salah satu permainan di atas, yaitu kartu kelas 6, aturan Dika, atau tantangan nyawa. Tekan Langkah untuk menjalankan kejadian satu per satu. Perhatikan aturan mana yang berjalan dan bagaimana lajur, skor, dan busuk berubah.'), tabs, holder);
 }
 
 // Bergiliran: both teams play the same rules and the same mangoes.

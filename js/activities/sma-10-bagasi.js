@@ -75,11 +75,11 @@ function dpBoard(host, ctx, { from = 6, onDone }) {
         ...r.map((x, k) => el('span', { class: ['bg-dp-sel', i === row && k === col ? 'kini' : '', i === row - 1 && k === col ? 'atas' : '', i === row - 1 && w <= col && k === col - w ? 'kiri' : ''].join(' ') }, x ?? ''))]));
     if (row > OLEH.length) { ask.replaceChildren(); return; }
     ask.replaceChildren(button(`Tidak bawa: ${up}`, () => pick(up), 'primary'), w <= col ? button(`Bawa: ${v} + ${left} = ${v + left}`, () => pick(v + left), 'primary') : button(`Bawa: tidak muat (${w} kg > ${col} kg)`, () => pick(null)));
-    say(msg, 'info', `Baris ${row} (${nm}), bagasi ${col} kg: pilih yang lebih besar.`);
+    say(msg, 'info', `Baris ${row} (${nm}), bagasi ${col} kg. Pilih yang lebih besar.`);
   }
   function pick(x) {
     const want = T[row][col];
-    if (x !== want) { ctx.mistake(); shake(grid); say(msg, 'bad', x === null ? 'Tidak muat, jadi hanya bisa "tidak bawa".' : `Pilih yang lebih besar: ${want}.`); return; }
+    if (x !== want) { ctx.mistake(); shake(grid); say(msg, 'bad', x === null ? 'Tidak muat, jadi hanya bisa "tidak bawa".' : `Pilih yang lebih besar, yaitu ${want}.`); return; }
     mine[row][col] = x;
     ctx.sound.tap();
     col++;
@@ -145,7 +145,7 @@ function robotRound(wrap, ctx, { key, robot, rule, done }) {
     const want = g.order[k];
     if (i !== want) {
       ctx.mistake(); shake(b);
-      say(msg, 'bad', ratio ? `${items[i][0]}: ${items[i][2]} : ${items[i][1]} = ${fmtNum(items[i][2] / items[i][1], 1)} per kg. Ada yang lebih besar.` : `${items[i][0]} bernilai ${items[i][2]}. Ada yang lebih besar.`);
+      say(msg, 'bad', ratio ? `Nilai ${items[i][0]} adalah ${items[i][2]} : ${items[i][1]} = ${fmtNum(items[i][2] / items[i][1], 1)} per kg. Ada yang lebih besar.` : `${items[i][0]} bernilai ${items[i][2]}. Ada yang lebih besar.`);
       return;
     }
     const fit = g.steps[k][1];
@@ -154,7 +154,7 @@ function robotRound(wrap, ctx, { key, robot, rule, done }) {
     k++;
     ctx.sound.tap();
     draw();
-    if (k < g.order.length) say(msg, fit ? 'info' : 'bad', fit ? `${items[i][0]} masuk: ${w0 + items[i][1]} kg.` : `${items[i][0]} tidak muat: ${w0} + ${items[i][1]} > ${CAP}. Robot melewatinya.`);
+    if (k < g.order.length) say(msg, fit ? 'info' : 'bad', fit ? `${items[i][0]} masuk: ${w0 + items[i][1]} kg.` : `${items[i][0]} tidak muat karena ${w0} + ${items[i][1]} > ${CAP}. Robot melewatinya.`);
     else { say(msg, '', `${robot}: ${nama(items, take)}. ${g.w} kg, nilai ${g.v}.`); done(); }
   }
   wrap.append(stage, msg);
@@ -169,7 +169,7 @@ function beatRound(wrap, ctx, { items = OLEH, cap = CAP, done }) {
   const bag = [];
   let finished = false;
   const stage = el('div', { class: 'kb10-meja' });
-  const msg = el('p', { class: 'reveal info' }, `Ketuk oleh-oleh untuk memasukkan atau mengeluarkannya. Batas ${cap} kg.`);
+  const msg = el('p', { class: 'reveal info' }, `Ketuk oleh-oleh untuk memasukkan atau mengeluarkannya. Batasnya ${cap} kg.`);
   const chip = (who, v, me = false) => el('span', { class: `kb10-skor ${me ? 'aku' : ''} ${me && v > Math.max(ra, rb) ? 'menang' : ''}` }, who, el('b', null, v));
   function draw() {
     fill(stage, el('div', { class: 'kb10-papan-skor' }, chip('🤖 Robot A', ra), chip('🤖 Robot B', rb), chip('🧑 Tim kamu', vOf(items, bag), true)),
@@ -180,20 +180,20 @@ function beatRound(wrap, ctx, { items = OLEH, cap = CAP, done }) {
     if (finished) return;
     const at = bag.indexOf(i);
     if (at >= 0) bag.splice(at, 1);
-    else if (wOf(items, bag) + items[i][1] > cap) { ctx.sound.bad(); shake(b); say(msg, 'bad', `Tidak muat: ${wOf(items, bag)} + ${items[i][1]} > ${cap} kg.`); return; }
+    else if (wOf(items, bag) + items[i][1] > cap) { ctx.sound.bad(); shake(b); say(msg, 'bad', `Tidak muat, karena ${wOf(items, bag)} + ${items[i][1]} > ${cap} kg.`); return; }
     else bag.push(i);
     ctx.sound.tap();
     draw();
     const v = vOf(items, bag);
     if (v === best) { finished = true; say(msg, '', `Nilai ${best}: ${nama(items, bag)}. Robot A kalah ${best - ra}, Robot B kalah ${best - rb}.`); done(); }
-    else if (v > Math.max(ra, rb)) say(msg, 'info', `Nilai ${v}: kedua robot sudah kalah. Bisakah lebih tinggi lagi?`);
+    else if (v > Math.max(ra, rb)) say(msg, 'info', `Nilaimu ${v}, jadi kedua robot sudah kalah. Bisakah lebih tinggi lagi?`);
     else say(msg, 'info', `Nilai ${v}, ${wOf(items, bag)} kg.`);
   }
   wrap.append(stage, el('div', { class: 'kode-baris' }, button('🧳 Serahkan koper', () => {
     if (finished) return;
     ctx.mistake(); shake(stage);
     const v = vOf(items, bag);
-    say(msg, 'bad', v <= Math.max(ra, rb) ? `Nilai ${v}: robot masih menang.` : `Nilai ${v} belum yang terbaik.`);
+    say(msg, 'bad', v <= Math.max(ra, rb) ? `Nilaimu ${v}, jadi robot masih menang.` : `Nilaimu ${v}, tetapi itu belum yang terbaik.`);
   }, 'primary')), msg);
   draw();
 }
@@ -213,9 +213,9 @@ function codeRound(wrap, ctx, { member, done }) {
   let phase = heavy ? 'coret' : 'pilih';
   let finished = false;
   const grid = el('div', { class: 'kb10-kode-grid' });
-  const msg = el('p', { class: 'reveal info' }, heavy ? `Ada ${heavy} kode yang lebih dari ${CAP} kg. Coret semuanya.` : 'Ketuk kode bernilai terbesar.');
+  const msg = el('p', { class: 'reveal info' }, heavy ? `Ada ${heavy} kode yang beratnya lebih dari ${CAP} kg. Coret semuanya.` : 'Ketuk kode yang nilainya terbesar.');
   const legend = el('div', { class: 'kb10-legenda' }, items.map((it, i) => el('span', { style: { '--c': KB_COL[i] } }, el('b', null, i + 1), `${it[3]} ${it[1]} kg · ${it[2]}`)));
-  const who = `Kode diawali ${member}: kue kering ${member[0] === '1' ? 'dibawa' : 'tidak dibawa'}, sirup ${member[1] === '1' ? 'dibawa' : 'tidak dibawa'}.`;
+  const who = `Kodenya diawali ${member}, artinya kue kering ${member[0] === '1' ? 'dibawa' : 'tidak dibawa'} dan sirup ${member[1] === '1' ? 'dibawa' : 'tidak dibawa'}.`;
   function draw() {
     fill(grid, codes.map((x, n) => {
       const st = crossed.has(n) ? 'coret' : finished && x.v === best && x.w <= CAP ? 'juara' : '';
@@ -230,16 +230,16 @@ function codeRound(wrap, ctx, { member, done }) {
     if (finished || crossed.has(n)) return;
     const x = codes[n];
     if (phase === 'coret') {
-      if (x.w <= CAP) { ctx.mistake(); shake(t); peek.add(n); draw(); say(msg, 'bad', `${x.c}: ${x.w} kg, masih sah.`); return; }
+      if (x.w <= CAP) { ctx.mistake(); shake(t); peek.add(n); draw(); say(msg, 'bad', `Kode ${x.c} beratnya ${x.w} kg, jadi masih sah.`); return; }
       crossed.add(n); ctx.sound.tap(); draw();
       if (crossed.size < heavy) { say(msg, 'info', `${x.c}: ${x.w} kg, dicoret. Sisa ${heavy - crossed.size}.`); return; }
       phase = 'pilih';
-      say(msg, 'info', `${16 - heavy} kode sah. Sekarang ketuk yang nilainya terbesar.`);
+      say(msg, 'info', `Ada ${16 - heavy} kode yang sah. Sekarang ketuk kode yang nilainya terbesar.`);
       return;
     }
-    if (x.v !== best) { ctx.mistake(); shake(t); peek.add(n); draw(); say(msg, 'bad', `${x.c}: nilai ${x.v}. Ada yang lebih besar.`); return; }
+    if (x.v !== best) { ctx.mistake(); shake(t); peek.add(n); draw(); say(msg, 'bad', `Nilai kode ${x.c} adalah ${x.v}. Ada yang lebih besar.`); return; }
     finished = true; ctx.sound.good(); draw();
-    say(msg, '', `${16 - heavy} sah, terbaik ${best} (${nama(items, x.list)}). Empat anggota tim: 64 kode, 28 sah.`);
+    say(msg, '', `Ada ${16 - heavy} kode yang sah, dan nilai terbaiknya ${best} (${nama(items, x.list)}). Jika empat anggota tim digabung, ada 64 kode dan 28 di antaranya sah.`);
     done();
   }
   wrap.append(el('p', { class: 'kb10-siapa' }, who), legend, grid, msg);
@@ -266,7 +266,7 @@ function machineRound(wrap, ctx, { done }) {
   let n = 6;
   let finished = false;
   const view = el('div', { class: 'kb10-mesin' });
-  const msg = el('p', { class: 'reveal info' }, 'Mesin memeriksa 10⁸ kode per detik. Cari banyak oleh-oleh paling sedikit yang membuat mesin bekerja lebih dari setahun.');
+  const msg = el('p', { class: 'reveal info' }, 'Mesin memeriksa 10⁸ kode per detik. Cari jumlah oleh-oleh paling sedikit yang membuat mesin bekerja lebih dari setahun.');
   const draw = () => {
     const codes = 2 ** n;
     fill(view, el('span', null, '📦 ', el('b', null, n), ' oleh-oleh'), el('span', null, '🔢 2', el('sup', null, n), ' = ', el('b', null, codes < 1e7 ? fmtNum(codes) : sci(codes)), ' kode'), el('span', { class: codes / RATE > YEAR ? 'lewat' : '' }, '⏱️ ', el('b', null, lama(codes / RATE))));
@@ -275,9 +275,9 @@ function machineRound(wrap, ctx, { done }) {
   wrap.append(view, el('div', { class: 'kode-baris' }, button('−5', () => step(-5)), button('−1', () => step(-1)), button('+1', () => step(1)), button('+5', () => step(5)),
     button('🔒 Kunci', () => {
       if (finished) return;
-      if (n === goal) { finished = true; ctx.sound.good(); say(msg, '', `${goal} oleh-oleh: ${lama(2 ** goal / RATE)}. Tambah satu oleh-oleh, waktunya berlipat dua: 30 butuh 11 detik, 60 butuh 365 tahun.`); done(); return; }
+      if (n === goal) { finished = true; ctx.sound.good(); say(msg, '', `Untuk ${goal} oleh-oleh, waktunya ${lama(2 ** goal / RATE)}. Setiap tambahan satu oleh-oleh membuat waktunya berlipat dua. Untuk 30 oleh-oleh dibutuhkan 11 detik, sedangkan untuk 60 oleh-oleh dibutuhkan 365 tahun.`); done(); return; }
       ctx.mistake(); shake(view);
-      say(msg, 'bad', 2 ** n / RATE <= YEAR ? 'Belum setahun.' : `Sudah lebih dari setahun, tetapi ${n - 1} oleh-oleh juga.`);
+      say(msg, 'bad', 2 ** n / RATE <= YEAR ? 'Belum setahun.' : `Waktunya sudah lebih dari setahun, tetapi untuk ${n - 1} oleh-oleh juga begitu.`);
     }, 'primary')), msg);
   draw();
 }
@@ -324,8 +324,8 @@ function memoryRound(wrap, ctx, { items = OLEH, cap = CAP, from, to, trace = fal
         })]));
   }
   function prompt() {
-    if (phase === 'isi') { const [nm, w, v] = items[row - 1]; say(msg, 'info', `Baris ${row}, ${nm}, kolom ${col} kg: tidak bawa (biru) atau bawa (hijau, +${v})?${col === w ? ` Kolom 0 sampai ${w - 1} disalin dari atas karena ${w} kg tidak muat.` : ''}`); }
-    else say(msg, 'info', `Telusuri dari ${T[ti][tk]}: sama dengan sel atas berarti ${items[ti - 1][0].toLowerCase()} tidak dibawa; berbeda berarti dibawa.`);
+    if (phase === 'isi') { const [nm, w, v] = items[row - 1]; say(msg, 'info', `Baris ${row}, ${nm}, kolom ${col} kg. Pilih tidak bawa (biru) atau bawa (hijau, +${v}).${col === w ? ` Kolom 0 sampai ${w - 1} disalin dari atas karena ${w} kg tidak muat.` : ''}`); }
+    else say(msg, 'info', `Telusuri dari ${T[ti][tk]}. Jika nilainya sama dengan sel di atasnya, ${items[ti - 1][0].toLowerCase()} tidak dibawa. Jika berbeda, berarti dibawa.`);
   }
   function pick(kind, cell) {
     const c = cands();
@@ -346,7 +346,7 @@ function memoryRound(wrap, ctx, { items = OLEH, cap = CAP, from, to, trace = fal
       return;
     }
     const keep = T[ti][tk] === T[ti - 1][tk];
-    if ((kind === 'atas') !== keep) { ctx.mistake(); shake(cell); say(msg, 'bad', keep ? `${T[ti][tk]} sama dengan sel di atasnya, jadi ${items[ti - 1][0].toLowerCase()} tidak dibawa.` : `${T[ti][tk]} berbeda dari ${T[ti - 1][tk]} di atasnya, jadi ${items[ti - 1][0].toLowerCase()} dibawa: geser ${items[ti - 1][1]} kg ke kiri.`); return; }
+    if ((kind === 'atas') !== keep) { ctx.mistake(); shake(cell); say(msg, 'bad', keep ? `${T[ti][tk]} sama dengan sel di atasnya, jadi ${items[ti - 1][0].toLowerCase()} tidak dibawa.` : `${T[ti][tk]} berbeda dari ${T[ti - 1][tk]} di atasnya, jadi ${items[ti - 1][0].toLowerCase()} dibawa. Geser ${items[ti - 1][1]} kg ke kiri.`); return; }
     ctx.sound.tap();
     if (!keep) { taken.push(ti - 1); tk -= items[ti - 1][1]; }
     ti--;
@@ -363,9 +363,9 @@ function memoryRound(wrap, ctx, { items = OLEH, cap = CAP, from, to, trace = fal
 // Misi 5: event cards answered by tapping one cell of the finished board.
 const KARTU10 = [
   { q: 'Petugas bandara: batas bagasi turun jadi 6 kg.', sel: [6, 6], a: '24: kue kering, kopi bubuk, kerupuk.' },
-  { q: 'Troli bandara hanya kuat 9 kg. Batas jadi 9 kg.', sel: [6, 9], a: '28: kopi bubuk, kerupuk, sarung dan baju.' },
-  { q: 'Sarung dan baju tertinggal di rumah. Batas tetap 10 kg.', sel: [5, 10], a: '27: kue kering, gula pasir, kopi bubuk.' },
-  { q: 'Kue kering habis di toko. Batas tetap 10 kg.', sel: null, a: 'Setiap sel boleh memakai kue kering di baris 1, jadi papan tidak tahu nilai tanpa kue. Perlu papan baru: 28.' },
+  { q: 'Troli bandara hanya kuat 9 kg. Batas jadi 9 kg.', sel: [6, 9], a: 'Nilainya 28, yaitu kopi bubuk, kerupuk, sarung dan baju.' },
+  { q: 'Sarung dan baju tertinggal di rumah. Batasnya tetap 10 kg.', sel: [5, 10], a: '27: kue kering, gula pasir, kopi bubuk.' },
+  { q: 'Kue kering habis di toko. Batasnya tetap 10 kg.', sel: null, a: 'Setiap sel boleh memakai kue kering di baris 1, jadi papan tidak tahu nilai tanpa kue. Papan baru diperlukan, dan hasilnya 28.' },
 ];
 function eventRound10(wrap, ctx, { done }) {
   const items = OLEH;
@@ -390,7 +390,7 @@ function eventRound10(wrap, ctx, { done }) {
     const ok = p ? e.sel && e.sel[0] === p[0] && e.sel[1] === p[1] : !e.sel;
     if (!ok) {
       ctx.mistake(); shake(node);
-      say(msg, 'bad', p ? `Sel itu (${T[p[0]][p[1]]}) menjawab: ${p[0]} oleh-oleh pertama, batas ${p[1]} kg.` : 'Jawabannya ada di papan.');
+      say(msg, 'bad', p ? `Sel itu (${T[p[0]][p[1]]}) menjawab pertanyaan untuk ${p[0]} oleh-oleh pertama dengan batas ${p[1]} kg.` : 'Jawabannya ada di papan.');
       return;
     }
     ctx.sound.good();
@@ -416,7 +416,7 @@ function knifeRound(wrap, ctx, { done }) {
   let phase = 'isi';
   const stage = el('div', { class: 'kb10-meja' });
   const tools = el('div', { class: 'kode-baris' });
-  const msg = el('p', { class: 'reveal info' }, 'Robot B kini boleh memotong. Ketuk oleh-oleh dari nilai per kg terbesar.');
+  const msg = el('p', { class: 'reveal info' }, 'Robot B sekarang boleh memotong. Ketuk oleh-oleh dari nilai per kg terbesar.');
   function draw() {
     fill(stage, el('div', { class: 'kb10-rak' }, items.map((it, i) => {
       const b = balok(it, i, { state: take.includes(i) ? 'masuk' : i === cutIdx && phase !== 'potong' ? 'masuk' : '', badge: `${fmtNum(it[2] / it[1], 1)}/kg` });
@@ -428,7 +428,7 @@ function knifeRound(wrap, ctx, { done }) {
       fill(tools, button('−', () => { cutKg = Math.max(1, cutKg - 1); ctx.sound.tap(); draw(); }), el('span', { class: 'kb10-pisau' }, `✂️ ${it[0]}: `, el('b', null, `${cutKg} kg`), ` = ${it[2]} × ${cutKg} : ${it[1]} = ${fmtNum((it[2] * cutKg) / it[1], 1)}`), button('+', () => { cutKg = Math.min(it[1], cutKg + 1); ctx.sound.tap(); draw(); }),
         button('Masukkan potongan', () => {
           const room = CAP - wOf(items, take);
-          if (cutKg !== room) { ctx.mistake(); shake(stage); say(msg, 'bad', cutKg > room ? `Tidak muat: sisa ruang ${room} kg.` : `Masih ada ruang ${room - cutKg} kg.`); return; }
+          if (cutKg !== room) { ctx.mistake(); shake(stage); say(msg, 'bad', cutKg > room ? `Tidak muat, karena sisa ruangnya ${room} kg.` : `Masih ada ruang ${room - cutKg} kg.`); return; }
           phase = 'tanya'; ctx.sound.good(); draw(); ask();
         }, 'primary'));
     } else if (phase === 'isi') fill(tools);
@@ -436,7 +436,7 @@ function knifeRound(wrap, ctx, { done }) {
   function tap(i, b) {
     if (phase !== 'isi') return;
     const want = order[take.length];
-    if (i !== want) { ctx.mistake(); shake(b); say(msg, 'bad', `${items[i][0]}: ${fmtNum(items[i][2] / items[i][1], 1)} per kg. Ada yang lebih besar.`); return; }
+    if (i !== want) { ctx.mistake(); shake(b); say(msg, 'bad', `Nilai ${items[i][0]} adalah ${fmtNum(items[i][2] / items[i][1], 1)} per kg. Ada yang lebih besar.`); return; }
     ctx.sound.tap();
     const room = CAP - wOf(items, take);
     if (items[i][1] <= room) { take.push(i); draw(); say(msg, 'info', `${items[i][0]} masuk. Sisa ruang ${CAP - wOf(items, take)} kg.`); return; }
@@ -445,17 +445,17 @@ function knifeRound(wrap, ctx, { done }) {
   }
   function ask() {
     const v = vOf(items, take) + (items[cutIdx][2] * cutKg) / items[cutIdx][1];
-    say(msg, 'info', `Nilai ${fmtNum(v, 1)}: tidak ada koper, utuh atau dipotong, yang lebih dari ini. Apa artinya untuk koper utuh bernilai 34 di Misi 2?`);
+    say(msg, 'info', `Nilainya ${fmtNum(v, 1)}. Tidak ada koper, utuh atau dipotong, yang nilainya lebih dari ini. Apa artinya untuk koper utuh yang bernilai 34 di Misi 2?`);
     const opts = ctx.rand.shuffle([
-      ['34 pasti terbaik: nilai koper utuh selalu bulat, dan 35 > 34,4', true],
-      ['Belum pasti: mungkin ada koper utuh bernilai 35', false],
-      ['34 kalah: 34,4 lebih besar, jadi ada isi utuh yang lebih baik', false],
+      ['34 pasti terbaik, karena nilai koper utuh selalu bulat dan 35 > 34,4', true],
+      ['Belum pasti, karena mungkin ada koper utuh bernilai 35', false],
+      ['34 kalah, karena 34,4 lebih besar sehingga ada isi utuh yang lebih baik', false],
     ]);
     fill(tools, opts.map(([l, ok]) => button(l, (ev) => {
       if (phase !== 'tanya') return;
       if (!ok) { ctx.mistake(); shake(ev?.currentTarget || tools); say(msg, 'bad', 'Koper utuh tidak bisa melebihi 34,4, dan nilainya bilangan bulat.'); return; }
       phase = 'selesai'; ctx.sound.good(); fill(tools);
-      say(msg, '', 'Batas atas 34,4 dan nilai bulat: 34 pasti terbaik. Pemotongan memberi bukti tanpa mencoba 64 kode.');
+      say(msg, '', 'Batas atasnya 34,4 dan nilainya bilangan bulat, jadi 34 pasti yang terbaik. Pemotongan memberi bukti tanpa mencoba 64 kode.');
       done();
     })));
   }
@@ -485,14 +485,14 @@ function randomShop(rand) {
 }
 
 const HEAD10 = {
-  robot: ['Robot Rakus', 'Rani hanya punya sisa bagasi 10 kg, dan setiap oleh-oleh punya berat serta nilai kegembiraan bagi keluarga. Tujuannya nilai total terbesar tanpa melebihi 10 kg. Robot rakus selalu mengambil oleh-oleh menurut satu aturan sederhana. Tebak oleh-oleh yang diambil robot berikutnya sebelum robot bergerak.'],
-  lawan: ['Kalahkan Robot', 'Robot rakus tidak selalu menemukan isi koper terbaik. Isi koper tanpa melewati batas berat dengan nilai lebih tinggi daripada kedua robot. Cari isi koper dengan nilai terbaik.'],
-  semua: ['Periksa Semua', 'Cara yang pasti benar adalah mencoba semua kemungkinan isi koper. Setiap kemungkinan ditulis sebagai kode: angka 1 berarti oleh-oleh dibawa dan 0 berarti tidak. Timmu memeriksa 16 kode. Coret kode yang terlalu berat, lalu ketuk kode dengan nilai terbaik.'],
-  mesin: ['Mesin Pemeriksa', 'Mencoba semua kemungkinan menjadi sangat lama bila oleh-olehnya banyak, karena setiap oleh-oleh baru menggandakan banyak kode. Hitung berapa oleh-oleh sampai mesin pemeriksa bekerja lebih dari setahun.'],
-  papan: ['Papan Ingatan', 'Pemrograman dinamis mengisi papan ingatan supaya tidak perlu mencoba semua kode. Setiap sel menyimpan nilai terbaik untuk batas berat di kolomnya dengan oleh-oleh sampai barisnya. Untuk sel kuning, pilih yang lebih besar: ketuk sel biru (oleh-oleh ini tidak dibawa) atau sel hijau (dibawa, ditambah nilainya).'],
-  jejak: ['Papan Ingatan', 'Sel kanan bawah papan ingatan berisi nilai terbaik, tetapi kita juga perlu tahu isi kopernya. Isi baris terakhir dengan mengetuk sel biru atau hijau, lalu telusuri mundur dari sel kanan bawah: bila nilai berubah dari baris di atasnya, oleh-oleh itu dibawa.'],
-  kejadian: ['Kartu Kejadian', 'Papan ingatan yang sudah terisi bisa menjawab banyak pertanyaan baru tanpa menghitung ulang. Jawab setiap kartu kejadian dengan mengetuk satu sel papan, atau nyatakan tidak bisa dibaca bila papan tidak menyimpan jawabannya.'],
-  boss: ['Boleh Dipotong', 'Bayangkan oleh-oleh boleh dipotong, misalnya separuh kue. Ambil dulu yang nilai per kg-nya terbesar. Berapa nilai tertinggi yang bisa dicapai? Nilai itu adalah batas atas: koper berisi oleh-oleh utuh tidak mungkin melebihinya.'],
+  robot: ['Robot Rakus', 'Rani hanya memiliki sisa bagasi 10 kg, dan setiap oleh-oleh memiliki berat serta nilai kegembiraan bagi keluarga. Tujuannya adalah nilai total terbesar tanpa melebihi 10 kg. Robot rakus selalu mengambil oleh-oleh menurut satu aturan sederhana. Tebak oleh-oleh yang diambil robot berikutnya sebelum robot bergerak.'],
+  lawan: ['Kalahkan Robot', 'Robot rakus tidak selalu menemukan isi koper terbaik. Isi koper dengan nilai yang lebih tinggi daripada kedua robot, tanpa melewati batas berat. Cari isi koper dengan nilai terbaik.'],
+  semua: ['Periksa Semua', 'Cara yang pasti benar adalah mencoba semua kemungkinan isi koper. Setiap kemungkinan ditulis sebagai kode. Angka 1 berarti oleh-oleh dibawa dan 0 berarti tidak. Timmu memeriksa 16 kode. Coret kode yang terlalu berat, lalu ketuk kode dengan nilai terbaik.'],
+  mesin: ['Mesin Pemeriksa', 'Mencoba semua kemungkinan menjadi sangat lama jika oleh-olehnya banyak, karena setiap oleh-oleh baru menggandakan jumlah kode. Hitung berapa oleh-oleh sampai mesin pemeriksa bekerja lebih dari setahun.'],
+  papan: ['Papan Ingatan', 'Pemrograman dinamis mengisi papan ingatan supaya tidak perlu mencoba semua kode. Setiap sel menyimpan nilai terbaik untuk batas berat di kolomnya dengan oleh-oleh sampai barisnya. Untuk sel kuning, pilih yang lebih besar. Ketuk sel biru jika oleh-oleh ini tidak dibawa, atau sel hijau jika dibawa dan ditambah nilainya.'],
+  jejak: ['Papan Ingatan', 'Sel kanan bawah papan ingatan berisi nilai terbaik, tetapi kita juga perlu tahu isi kopernya. Isi baris terakhir dengan mengetuk sel biru atau hijau, lalu telusuri mundur dari sel kanan bawah. Jika nilainya berbeda dari baris di atasnya, oleh-oleh itu dibawa.'],
+  kejadian: ['Kartu Kejadian', 'Papan ingatan yang sudah terisi bisa menjawab banyak pertanyaan baru tanpa menghitung ulang. Jawab setiap kartu kejadian dengan mengetuk satu sel papan, atau nyatakan bahwa jawabannya tidak bisa dibaca jika papan tidak menyimpan jawabannya.'],
+  boss: ['Boleh Dipotong', 'Bayangkan oleh-oleh boleh dipotong, misalnya separuh kue. Ambil dulu yang nilai per kg-nya terbesar. Berapa nilai tertinggi yang bisa dicapai? Nilai itu adalah batas atas, karena koper berisi oleh-oleh utuh tidak mungkin melebihinya.'],
 };
 
 export default {
@@ -505,11 +505,11 @@ export default {
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid mencoba dua cara rakus untuk mengisi bagasi 10 kg dan menemukan di mana keduanya gagal, menghitung banyak kemungkinan bila mencoba semua, mengisi tabel pemrograman dinamis dan menelusuri isinya, serta membandingkan ketiga cara.',
+  goal: 'Murid mencoba dua cara rakus untuk mengisi bagasi 10 kg dan menemukan di mana keduanya gagal. Murid juga menghitung jumlah kemungkinan jika mencoba semua, mengisi tabel pemrograman dinamis dan menelusuri isinya, serta membandingkan ketiga cara.',
   extraModes: [
     { id: 'koper', icon: '🧳', label: 'Koper Virtual', desc: 'Masukkan atau keluarkan oleh-oleh, jalankan cara rakus langkah demi langkah, dan bandingkan dengan nilai terbaik. Pakai daftar contoh atau daftar acak.', create: createSuitcase },
     { id: 'dp', icon: '📋', label: 'Tabel Pemrograman Dinamis', desc: 'Isi tabel baris demi baris. Layar menyorot dua sel yang dibandingkan dan memeriksa jawabannya.', create: createTable },
-    { id: 'giliran', icon: '🔁', label: 'Koper Bergiliran', desc: 'Setiap tim punya koper sendiri dan bergantian memasukkan atau mengeluarkan satu oleh-oleh. Setelah enam putaran nilai koper dibandingkan.', create: createTeams },
+    { id: 'giliran', icon: '🔁', label: 'Koper Bergiliran', desc: 'Setiap tim memiliki koper sendiri dan bergantian memasukkan atau mengeluarkan satu oleh-oleh. Setelah enam putaran, nilai koper dibandingkan.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act bagasi kb10-main' });
@@ -522,7 +522,7 @@ export default {
       const next = (wait = 4800) => { if (!solved) { solved = true; if (ctx.solved()) setTimeout(render, wait); } };
       const head = (key, no) => wrap.append(misiHead(no, ...HEAD10[key], '🧳'));
       if (r === 0) { head('robot', 1); robotRound(wrap, ctx, { key: byValue, robot: 'Robot A', rule: 'nilai terbesar dulu', done: () => next() }); }
-      else if (r === 1) { head('robot', 1); robotRound(wrap, ctx, { key: byRatio, robot: 'Robot B', rule: 'nilai per kg terbesar dulu', done: () => next() }); }
+      else if (r === 1) { head('robot', 1); robotRound(wrap, ctx, { key: byRatio, robot: 'Robot B', rule: 'dahulukan nilai per kg terbesar', done: () => next() }); }
       else if (r === 2) { head('lawan', 2); beatRound(wrap, ctx, { done: () => next() }); }
       else if (r === 3) { head('semua', 3); codeRound(wrap, ctx, { member: '10', done: () => next(5200) }); }
       else if (r === 4) { head('papan', 4); memoryRound(wrap, ctx, { from: 2, to: 4, done: () => next() }); }
@@ -559,7 +559,7 @@ function createSuitcase(root, ctx) {
   wrap.append(el('p', { class: 'prompt' }, 'Koper virtual (batas 10 kg)'),
     el('div', { class: 'seg' }, onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Daftar contoh'), () => { items = OLEH; reset(); }), onTap(el('button', { class: 'seg-btn', type: 'button' }, '🎲 Daftar acak'), () => { items = randomItems(ctx); reset(); }),
       onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Rakus: nilai terbesar'), () => showGreedy(byValue, 'Rakus nilai')), onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Rakus: nilai per kg'), () => showGreedy(byRatio, 'Rakus nilai per kg')),
-      onTap(el('button', { class: 'seg-btn', type: 'button' }, '⭐ Terbaik'), () => { const d = dp(items, CAP); s.set(d.take); const b = brute(items, CAP); out.textContent = `Terbaik ${d.best} (pemrograman dinamis); dari ${b.total} kemungkinan ada ${b.valid} yang sah.`; })),
+      onTap(el('button', { class: 'seg-btn', type: 'button' }, '⭐ Terbaik'), () => { const d = dp(items, CAP); s.set(d.take); const b = brute(items, CAP); out.textContent = `Nilai terbaiknya ${d.best} menurut pemrograman dinamis. Dari ${b.total} kemungkinan, ada ${b.valid} yang sah.`; })),
     host, out);
   reset();
 }
@@ -583,7 +583,7 @@ function createTeams(root, ctx) {
     const w = (b) => [...b].reduce((s, i) => s + OLEH[i][1], 0);
     const v = (b) => [...b].reduce((s, i) => s + OLEH[i][2], 0);
     function play() {
-      if (t >= n * TURNS) return finishBoard(wrap, ctx, { title: 'Enam putaran selesai. Nilai terbaik yang mungkin: 34.', pts: bags.map(v), unit: 'nilai', again: () => pickTeams(wrap, 'Koper Bergiliran', start) });
+      if (t >= n * TURNS) return finishBoard(wrap, ctx, { title: 'Enam putaran selesai. Nilai terbaik yang mungkin adalah 34.', pts: bags.map(v), unit: 'nilai', again: () => pickTeams(wrap, 'Koper Bergiliran', start) });
       const team = t % n;
       const bag = bags[team];
       const msg = el('p', { class: 'reveal hint' }, 'Ketuk satu oleh-oleh untuk dimasukkan atau dikeluarkan.');
@@ -591,7 +591,7 @@ function createTeams(root, ctx) {
       wrap.replaceChildren(scoreBar(bags.map(v), team), el('p', { class: 'prompt' }, `Putaran ${Math.floor(t / n) + 1}/${TURNS} · koper Tim ${team + 1}`),
         el('div', { class: 'bg-rak' }, OLEH.map((it, i) => onTap(card(it, i, { on: bag.has(i) }), () => {
           if (locked) return;
-          if (!bag.has(i) && w(bag) + it[1] > CAP) { ctx.sound.bad(); say(msg, 'bad', `Tidak muat: ${w(bag)} + ${it[1]} > 10 kg.`); return; }
+          if (!bag.has(i) && w(bag) + it[1] > CAP) { ctx.sound.bad(); say(msg, 'bad', `Tidak muat, karena ${w(bag)} + ${it[1]} > 10 kg.`); return; }
           locked = true;
           if (bag.has(i)) bag.delete(i); else bag.add(i);
           ctx.sound.tap(); t++; setTimeout(play, 700);

@@ -112,9 +112,9 @@ export default {
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid membuat indeks kata, menjawab pencarian dengan DAN, ATAU, dan tanda kutip, menghitung peringkat dari kecocokan kata dan tautan, memilih kata kunci yang jitu, dan menjelaskan mengapa hasil teratas belum tentu benar.',
+  goal: 'Murid membuat indeks kata, menjawab pencarian dengan DAN, ATAU, dan tanda kutip, serta menghitung peringkat dari kecocokan kata dan tautan. Murid juga memilih kata kunci yang jitu dan menjelaskan mengapa hasil teratas belum tentu benar.',
   extraModes: [
-    { id: 'mesin', icon: '🔎', label: 'Mesin Pencari Mini', desc: 'Ketik pencarian dengan DAN, ATAU, TANPA, dan tanda kutip. Atur bobot tautan dan nyalakan halaman kosong buatan Dodo.', create: createEngine },
+    { id: 'mesin', icon: '🔎', label: 'Mesin Pencari Mini', desc: 'Susun pencarian dengan DAN, ATAU, TANPA, dan tanda kutip. Atur bobot tautan dan nyalakan halaman kosong buatan Dodo.', create: createEngine },
     { id: 'sasaran', icon: '🎯', label: 'Kata Kunci Jitu', desc: 'Tim bergiliran menulis pencarian yang menemukan halaman sasaran dengan hasil sesedikit mungkin.', create: createTarget },
   ],
   create(root, ctx) {
@@ -129,16 +129,16 @@ export default {
       let solved = false;
       const next = () => { if (!solved) { solved = true; if (ctx.solved()) setTimeout(render, 2400); } };
       const ask = (prompt, opts, columns = 1, subject = null, onRight = next) => choice(wrap, { prompt, subject, ctx, shuffle: true, onRight, columns, options: opts.map(([l, correct]) => ({ label: String(l), correct })) });
-      if (r === 0) pickRound(wrap, ctx, { prompt: `Perayap membuat indeks. Ketuk semua halaman yang memuat kata "${word}" (hanya kata yang persis sama).`, want: results(word), done: next,
+      if (r === 0) pickRound(wrap, ctx, { prompt: `Perayap sedang membuat indeks. Ketuk semua halaman yang memuat kata "${word}". Hanya kata yang persis sama yang dihitung.`, want: results(word), done: next,
         after: (w) => { const p = PAGES.find((x) => x.id === results(word)[0]); const n = count(p, [word]); choice(w, { prompt: `Berapa kali "${word}" muncul di ${p.id} (judul dan isi)?`, ctx, columns: 4, onRight: next, options: [1, 2, 3, 4].map((k) => ({ label: String(k), correct: k === n })) }); } });
-      else if (r === 1) ask('Mengapa mesin pencari membuat indeks lebih dulu, bukan membaca semua halaman setiap kali ada yang mencari?', [['Membaca miliaran halaman setiap pencarian terlalu lama; indeks cukup dibuka seperti indeks buku', true], ['Supaya halaman web tidak rusak'], ['Karena halaman web tidak boleh dibaca'], ['Supaya hasilnya selalu benar']]);
+      else if (r === 1) ask('Mengapa mesin pencari membuat indeks lebih dulu, bukan membaca semua halaman setiap kali ada yang mencari?', [['Membaca miliaran halaman untuk setiap pencarian terlalu lama, sedangkan indeks cukup dibuka seperti indeks buku', true], ['Supaya halaman web tidak rusak'], ['Karena halaman web tidak boleh dibaca'], ['Supaya hasilnya selalu benar']]);
       else if (r === 2) pickRound(wrap, ctx, { prompt: `Mesin pencari mencari ${op[0]}. Ketuk semua halaman yang muncul sebagai hasilnya.`, want: op[1], done: next, legend: true });
-      else if (r === 3) ask('Pencarian air DAN terjun memberi H2, H7, H8, tetapi "air terjun" hanya H2, H8. Mengapa H7 hilang?', [['H7 memuat "terjun dari bukit" dan "air minum": kedua kata ada, tetapi tidak berurutan', true], ['H7 tidak memuat kata air'], ['Tanda kutip membuang halaman yang panjang'], ['H7 tidak punya tautan masuk']], 1, cards({ mark: [['air'], ['terjun']], small: true }));
-      else if (r === 4) ask('Dibandingkan pencarian satu kata, hasil DAN selalu … dan hasil ATAU selalu …', [['DAN lebih sedikit atau sama; ATAU lebih banyak atau sama', true], ['DAN lebih banyak; ATAU lebih sedikit'], ['Keduanya selalu sama banyak'], ['DAN selalu kosong; ATAU selalu semua halaman']]);
+      else if (r === 3) ask('Pencarian air DAN terjun menghasilkan H2, H7, dan H8, sedangkan "air terjun" hanya menghasilkan H2 dan H8. Mengapa H7 hilang?', [['H7 memuat "terjun dari bukit" dan "air minum". Kedua katanya ada, tetapi tidak berurutan', true], ['H7 tidak memuat kata air'], ['Tanda kutip membuang halaman yang panjang'], ['H7 tidak memiliki tautan masuk']], 1, cards({ mark: [['air'], ['terjun']], small: true }));
+      else if (r === 4) ask('Dibandingkan dengan pencarian satu kata, hasil DAN selalu … dan hasil ATAU selalu …', [['lebih sedikit atau sama, sedangkan ATAU lebih banyak atau sama', true], ['lebih banyak, sedangkan ATAU lebih sedikit'], ['Keduanya selalu sama banyak'], ['kosong, sedangkan ATAU berisi semua halaman']]);
       else if (r === 5) linksRound(wrap, ctx, { done: next });
       else if (r === 6) ask('Pencarian pantai murah (harus memuat kedua kata). Skor akhir = kecocokan + 3 × tautan masuk. Bagaimana peringkatnya?', [['Kecocokan saja: H6 (7), H1 (4). Skor akhir: H1 (10), H6 (7)', true], ['Kecocokan saja: H1, H6. Skor akhir: H6, H1'], ['Keduanya: H6 (7), H1 (4)'], ['Keduanya: H1, H8, H6']], 1, cards({ small: true }),
-        () => { wrap.replaceChildren(); ask('Mengapa tautan membuat peringkat lebih baik untuk pencarian ini?', [['H6 hanya mengulang kata kunci dan tidak ditautkan siapa pun; H1 ditautkan halaman lain, termasuk situs resmi', true], ['Halaman dengan tautan selalu lebih pendek'], ['Tanda seru menurunkan skor'], ['H1 memuat kata pantai lebih banyak']]); });
-      else if (r === 7) ask('Rani mencari "air terjun" DAN murah, hasilnya hanya H2, lalu langsung berangkat. Apa yang terlewat?', [['Pengumuman di H8 (situs resmi, bertanggal): Lembah Kabut ditutup sementara sejak 1 Oktober', true], ['H6 menawarkan promo lebih murah'], ['H7 juga air terjun'], ['Tidak ada; hasil satu-satunya pasti benar']], 1, cards({ lit: results('"air terjun" DAN murah'), small: true }));
+        () => { wrap.replaceChildren(); ask('Mengapa tautan membuat peringkat lebih baik untuk pencarian ini?', [['H6 hanya mengulang kata kunci dan tidak ditautkan siapa pun, sedangkan H1 ditautkan halaman lain, termasuk situs resmi', true], ['Halaman dengan tautan selalu lebih pendek'], ['Tanda seru menurunkan skor'], ['H1 memuat kata pantai lebih banyak']]); });
+      else if (r === 7) ask('Rani mencari "air terjun" DAN murah. Hasilnya hanya H2, lalu Rani langsung berangkat. Apa yang terlewat oleh Rani?', [['Pengumuman di H8, situs resmi yang bertanggal, bahwa Lembah Kabut ditutup sementara sejak 1 Oktober', true], ['H6 menawarkan promo lebih murah'], ['H7 juga air terjun'], ['Tidak ada, karena hasil satu-satunya pasti benar']], 1, cards({ lit: results('"air terjun" DAN murah'), small: true }));
       else if (r === 8) targetRound(wrap, ctx, { target, done: next });
       else dodoRound(wrap, ctx, { done: next });
     }
@@ -151,7 +151,7 @@ function pickRound(wrap, ctx, { prompt, want, done, after, legend = false }) {
   const picked = [];
   let finished = false;
   const stage = el('div');
-  const msg = el('p', { class: 'reveal info' }, legend ? 'DAN: kedua kata. ATAU: salah satu atau keduanya. "…": berurutan persis.' : 'Huruf besar dan kecil dianggap sama.');
+  const msg = el('p', { class: 'reveal info' }, legend ? 'DAN berarti kedua kata ada. ATAU berarti salah satu atau keduanya ada. Tanda "…" berarti katanya berurutan persis.' : 'Huruf besar dan kecil dianggap sama.');
   const draw = (lit = []) => stage.replaceChildren(cards({ picked, lit, onPick: (id) => { if (finished) return; const i = picked.indexOf(id); if (i >= 0) picked.splice(i, 1); else picked.push(id); ctx.sound.tap(); draw(); } }));
   draw();
   const check = el('div', { class: 'kode-baris' }, button('Periksa', () => {
@@ -159,13 +159,13 @@ function pickRound(wrap, ctx, { prompt, want, done, after, legend = false }) {
     if (!same(picked, want)) {
       const extra = picked.filter((x) => !want.includes(x));
       msg.className = 'reveal bad';
-      msg.textContent = extra.length ? `${extra.join(', ')} tidak termasuk. Baca lagi kata demi kata.` : `Masih ada ${want.length - picked.length} halaman yang terlewat.`;
+      msg.textContent = extra.length ? `${extra.join(', ')} tidak termasuk hasil. Baca lagi kata demi kata.` : `Masih ada ${want.length - picked.length} halaman yang terlewat.`;
       ctx.mistake();
       return;
     }
     finished = true;
     msg.className = 'reveal';
-    msg.textContent = `Benar: ${want.join(', ')}.`;
+    msg.textContent = `Benar, halamannya adalah ${want.join(', ')}.`;
     draw(want);
     if (after) { check.remove(); after(wrap); } else done();
   }, 'primary'));
@@ -188,11 +188,11 @@ function linksRound(wrap, ctx, { done }) {
   }
   draw();
   const pad = el('div', { class: 'keys keypad' }, [...'0123456789'].map((d) => onTap(el('button', { class: 'key', type: 'button' }, d), () => { if (finished) return; vals[focus] = Number(d); focus = Math.min(focus + 1, 7); draw(); })));
-  wrap.append(el('p', { class: 'prompt' }, 'Setiap tautan seperti satu "suara" dari halaman lain. Ketuk kotak di bawah setiap halaman, ketuk angka banyak tautan yang masuk ke halaman itu, lalu tekan Periksa.'), stage, el('div', { class: 'kode-baris' }, pad, button('Periksa', () => {
+  wrap.append(el('p', { class: 'prompt' }, 'Setiap tautan seperti satu "suara" dari halaman lain. Ketuk kotak di bawah setiap halaman, ketuk angka jumlah tautan yang masuk ke halaman itu, lalu tekan Periksa.'), stage, el('div', { class: 'kode-baris' }, pad, button('Periksa', () => {
     if (finished) return;
     const bad = IDS.map((id, i) => (vals[i] !== want[id] ? i : -1)).filter((i) => i >= 0);
-    if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `${bad.length} isian belum tepat.`; ctx.mistake(); return; }
-    finished = true; msg.className = 'reveal'; msg.textContent = 'Benar: H8 paling banyak ditautkan (4). H6 dan H7 tidak ditautkan sama sekali.'; done();
+    if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `Ada ${bad.length} isian yang belum tepat.`; ctx.mistake(); return; }
+    finished = true; msg.className = 'reveal'; msg.textContent = 'Benar. H8 paling banyak ditautkan, yaitu 4 kali. H6 dan H7 tidak ditautkan sama sekali.'; done();
   }, 'primary')), msg);
 }
 
@@ -243,7 +243,7 @@ function targetRound(wrap, ctx, { target, done }) {
     const n = termCount(q);
     const best = termCount(TARGETS[target]);
     finished = true; msg.className = 'reveal';
-    msg.textContent = n <= best ? `Jitu! ${q} hanya menemukan ${target} dengan ${n} kata.` : `Benar, hasilnya hanya ${target}. Bisa lebih pendek: ${TARGETS[target]}.`;
+    msg.textContent = n <= best ? `Jitu! ${q} hanya menemukan ${target} dengan ${n} kata.` : `Benar, hasilnya hanya ${target}. Pencarian yang lebih pendek adalah ${TARGETS[target]}.`;
     done();
   }, 'primary')), msg);
 }
@@ -255,13 +255,13 @@ function dodoRound(wrap, ctx, { done }) {
   const shown = el('span', { class: 'ck-isi fokus lebar' }, '…');
   const pad = el('div', { class: 'keys keypad' }, [...'1234567890'].map((d) => onTap(el('button', { class: 'key', type: 'button' }, d), () => { if (finished || val.length >= 2) return; val += d; shown.textContent = val; })),
     onTap(el('button', { class: 'key wide', type: 'button', 'aria-label': 'hapus' }, '⌫'), () => { val = val.slice(0, -1); shown.textContent = val || '…'; }));
-  wrap.append(el('p', { class: 'prompt' }, 'Tantangan: Dodo membuat lima halaman kosong yang semuanya menautkan ke H6. Berapa skor akhir H6 untuk pencarian pantai murah?'),
+  wrap.append(el('p', { class: 'prompt' }, 'Sekarang ada tantangan! Dodo membuat lima halaman kosong yang semuanya menautkan ke H6. Berapa skor akhir H6 untuk pencarian pantai murah?'),
     el('div', { class: 'mp-dodo' }, ...DODO.map((d) => el('span', { class: 'mp-kosong' }, `${d.id} ➜ H6`))),
     el('div', { class: 'kode-baris' }, el('b', null, 'Skor H6 = '), shown, pad, button('Periksa', () => {
       if (finished) return;
       if (Number(val) !== rank('pantai murah', { dodo: true })[0].total) { msg.className = 'reveal bad'; msg.textContent = 'Belum tepat. Hitung tautan masuk H6 yang baru.'; ctx.mistake(); return; }
       finished = true; msg.className = 'reveal';
-      msg.textContent = '7 + 3 × 5 = 22: H6 naik ke peringkat pertama. Tidak adil! Perbaikan: tautan dari halaman tanpa tautan masuk tidak dihitung, tautan dari halaman penting bernilai lebih besar.';
+      msg.textContent = '7 + 3 × 5 = 22, jadi H6 naik ke peringkat pertama. Ini tidak adil! Perbaikannya, tautan dari halaman tanpa tautan masuk tidak dihitung, dan tautan dari halaman penting bernilai lebih besar.';
       done();
     }, 'primary')), msg);
 }
@@ -313,14 +313,14 @@ function createTarget(root, ctx) {
   function newTarget() { target = ctx.rand.pick(IDS.filter((x) => x !== target)); turn = 0; best.length = 0; play(); }
   function play() {
     let q = '';
-    const msg = el('p', { class: 'reveal info' }, 'Hasil harus memuat sasaran. Semakin sedikit hasil, semakin baik.');
+    const msg = el('p', { class: 'reveal info' }, 'Hasilnya harus memuat halaman sasaran. Makin sedikit hasilnya, makin baik.');
     const stage = el('div');
     const draw = () => stage.replaceChildren(cards({ lit: q ? results(q) : [], picked: [target], small: true }));
     const qb = queryBuilder((t) => { q = t; draw(); }, { extra: ['tiket', 'anak', 'hutan', 'bukit', 'kuliner', 'resmi', 'ditutup', 'kampung', 'parasut'] });
     draw();
-    wrap.replaceChildren(el('p', { class: 'prompt' }, `Giliran Tim ${turn + 1}: susun pencarian yang menemukan ${target} (berbingkai biru), lalu tekan Cari.`), qb, stage, el('div', { class: 'kode-baris' }, button('Cari', () => {
+    wrap.replaceChildren(el('p', { class: 'prompt' }, `Giliran Tim ${turn + 1}, susun pencarian yang menemukan ${target} (berbingkai biru), lalu tekan Cari.`), qb, stage, el('div', { class: 'kode-baris' }, button('Cari', () => {
       const res = results(q);
-      if (!res.includes(target)) { msg.className = 'reveal bad'; msg.textContent = res.length ? `Hasil ${res.join(', ')} tidak memuat ${target}.` : 'Tidak ada hasil.'; ctx.mistake(); return; }
+      if (!res.includes(target)) { msg.className = 'reveal bad'; msg.textContent = res.length ? `Hasilnya adalah ${res.join(', ')}, dan ${target} tidak ada di dalamnya.` : 'Tidak ada hasil.'; ctx.mistake(); return; }
       best[turn] = { q, n: res.length };
       ctx.sound.good();
       turn++;

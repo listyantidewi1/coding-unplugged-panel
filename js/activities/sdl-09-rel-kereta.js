@@ -121,7 +121,7 @@ function playRound(wrap, ctx, input, next, { prompt, label, net = NETWORK } = {}
       ctx.mistake();
       net[r].forEach(([a, b], k) => { if (marks[r][k] !== before(cur[b], cur[a])) shake(y.posts[r][k]); });
       msg.className = 'reveal bad';
-      msg.textContent = 'Periksa lagi: nomor lebih kecil harus ke rel kiri.';
+      msg.textContent = 'Periksa lagi. Nomor yang lebih kecil harus pindah ke rel kiri.';
       return;
     }
     swaps += marks[r].filter(Boolean).length;
@@ -141,7 +141,7 @@ function playRound(wrap, ctx, input, next, { prompt, label, net = NETWORK } = {}
   }, 'primary');
   focus();
   wrap.append(
-    el('p', { class: 'prompt' }, prompt || 'Gerbong masuk dari atas dan harus keluar urut dari kecil ke besar. Di setiap pos, nomor yang lebih kecil harus pindah ke rel kiri. Ketuk pos yang harus MENUKAR gerbong di baris yang menyala, lalu tekan Jalankan baris.'),
+    el('p', { class: 'prompt' }, prompt || 'Gerbong-gerbong ini masuk dari atas dan harus keluar dengan urut dari kecil ke besar. Di setiap pos, nomor yang lebih kecil harus pindah ke rel kiri. Ketuk pos yang harus MENUKAR gerbong di baris yang menyala, lalu tekan Jalankan baris.'),
     y.node, el('div', { class: 'row' }, go, counter), msg);
 }
 
@@ -177,10 +177,10 @@ export default {
   source: { name: 'CS Unplugged: Sorting Networks', url: 'https://www.csunplugged.org/en/topics/sorting-networks/' },
   rounds: 7,
   maxPlayers: 4,
-  goal: 'Murid menjalankan gerbong melalui pos wesel, melihat bahwa semua urutan keluar terurut, mencoba rel yang rusak, dan merancang rel 3 jalur.',
+  goal: 'Murid menjalankan gerbong melalui pos wesel dan melihat bahwa semua gerbong keluar dengan urut. Murid juga mencoba rel yang rusak dan merancang rel 3 jalur.',
   extraModes: [
     { id: 'jelajah', icon: '🛤️', label: 'Peta Rel', desc: 'Susun urutan gerbong sendiri atau tekan Acak, pilih muatan angka, huruf, atau kota, lalu tekan Jalan. Coba juga hapus pos dan lihat akibatnya.', create: createExplore },
-    { id: 'rancang', icon: '🛠️', label: 'Rancang Rel', desc: 'Rancang rel 3 atau 4 jalur sendiri: pasang pos, lalu uji apakah semua urutan gerbong keluar urut.', create: createDesign },
+    { id: 'rancang', icon: '🛠️', label: 'Rancang Rel', desc: 'Rancang rel 3 atau 4 jalur sendiri. Pasang posnya, lalu uji apakah semua urutan gerbong keluar urut.', create: createDesign },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act rel' });
@@ -206,12 +206,12 @@ export default {
             ],
           });
         }, 900);
-        wrap.append(el('p', { class: 'prompt' }, 'Ini rel yang rusak. Perhatikan gerbong 2, 1, 3, 4, 5, 6 bergerak melewatinya, lalu lihat urutan keluarnya.'), y.node, ask);
+        wrap.append(el('p', { class: 'prompt' }, 'Ini rel yang rusak. Perhatikan ketika gerbong 2, 1, 3, 4, 5, 6 bergerak melewatinya, lalu lihat urutan keluarnya.'), y.node, ask);
       } else if (r === 3) {
         choice(wrap, {
-          prompt: 'Rel ini punya 12 pos, tetapi gerbong hanya melewati 5 baris. Mengapa cara ini lebih cepat daripada satu petugas yang membandingkan gerbong satu per satu? Ketuk jawabanmu.', ctx, onRight: next, columns: 1,
+          prompt: 'Rel ini memiliki 12 pos, tetapi gerbong hanya melewati 5 baris. Mengapa cara ini lebih cepat daripada satu petugas yang membandingkan gerbong satu per satu? Ketuk jawabanmu.', ctx, onRight: next, columns: 1,
           options: ctx.rand.shuffle([
-            { label: 'Pos dalam satu baris menghubungkan rel yang berbeda, jadi bekerja bersamaan', correct: true },
+            { label: 'Pos-pos dalam satu baris menghubungkan rel yang berbeda, jadi semuanya bisa bekerja bersamaan', correct: true },
             { label: 'Gerbongnya lebih cepat daripada petugas' },
             { label: 'Rel ini tidak perlu membandingkan gerbong' },
           ]),
@@ -272,7 +272,7 @@ function createExplore(root, ctx) {
         stop = animate({ ...y, posts: NETWORK.map((row, r) => row.map((_, k) => y.posts[r][k]).filter((_, k) => !removed.has(`${r}-${k}`))) }, live, input, (out) => {
           const ok = sorted(out);
           msg.className = ok ? 'reveal' : 'reveal bad';
-          msg.textContent = ok ? `Keluar berurutan: ${out.join(', ')}` : `Tidak urut: ${out.join(', ')}`;
+          msg.textContent = ok ? `Keluar berurutan: ${out.join(', ')}` : `Gerbong keluar tidak urut, yaitu ${out.join(', ')}`;
           if (ok) ctx.sound.win(); else ctx.sound.bad();
         });
       }, 'primary'),
@@ -320,7 +320,7 @@ function createDesign(root, ctx) {
       el('span', { class: 'open-count' }, `Pos: ${posts.length}`));
     const out = results ? el('div', { class: 'perm-chips' }, results.map((x) => el('span', { class: `chip-perm ${x.ok ? 'ok' : 'bad'}` }, x.p.join('-')))) : null;
     const note = results ? el('p', { class: results.every((x) => x.ok) ? 'reveal' : 'reveal bad' },
-      results.every((x) => x.ok) ? `Berhasil untuk semua ${results.length} urutan dengan ${posts.length} pos!` : `${results.filter((x) => !x.ok).length} urutan gagal.`) : null;
+      results.every((x) => x.ok) ? `Rancanganmu berhasil untuk semua ${results.length} urutan dengan ${posts.length} pos!` : `${results.filter((x) => !x.ok).length} urutan gagal.`) : null;
     wrap.replaceChildren(el('p', { class: 'prompt' }, 'Ketuk dua kotak "+" di bawah untuk memasang pos baru di antara dua rel. Setelah itu, tekan Uji semua urutan untuk memeriksa rancanganmu.'), y.node, bar, out, note);
   }
   draw();

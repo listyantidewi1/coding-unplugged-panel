@@ -38,7 +38,7 @@ export const CARDS = [
   [27, '@umi_kulsum', 'foto', 'Lampu hias sepanjang jalan', '#FESTIVALWANASARI #kulinerwanasari'],
   [28, '@bayu_aji', 'foto', 'Ke pameran batik, terjebak macet dulu', '#batikwanasari #macetalunalun'],
   [29, '@nanda.r', 'video', 'Ketoprak semalam suntuk', '#PanggungRakyat #paradebudaya'],
-  [30, '@eka_putri', 'foto', 'Pulang jam sebelas, capek tapi senang', '#FestivalWanasari'],
+  [30, '@eka_putri', 'foto', 'Pulang jam sebelas, capek tetapi senang', '#FestivalWanasari'],
   [31, '@joko_wsr', 'foto', 'Wahana bianglala antre panjang', '#festivalwanasari'],
   [32, '@vina_l', 'teks', 'Pawai pelajar berbaju adat', '#paradebudaya #panggungrakyat'],
   [33, '@heru_s', 'foto', 'Hujan pun tetap ramai', '#festivalwanasari #KULINERWANASARI'],
@@ -84,7 +84,7 @@ export const ranking = (totals) => Object.entries(totals).sort((a, b) => b[1] - 
 export function pairs(cards = CARDS) { const n = {}; for (const c of cards) { const t = [...new Set(tagsOf(c))].sort(); for (let i = 0; i < t.length; i++) for (let j = i + 1; j < t.length; j++) { const k = `${t[i]} + ${t[j]}`; n[k] = (n[k] || 0) + 1; } } return n; }
 export const TRAITS = [['1', 'Selama festival, setiap menit muncul ribuan unggahan baru.', 'KE'], ['2', 'Unggahan setahun dari seluruh Indonesia berukuran ratusan terabita.', 'VO'], ['3', 'Unggahan berisi teks, foto, video, dan lokasi.', 'RA'], ['4', 'Tiga akun baru mengunggah kalimat yang sama berulang kali.', 'BE'], ['5', 'Hasil hitungan dipakai untuk menambah kantong parkir dan tempat sampah tahun depan.', 'NI']];
 export const TRAIT_NAME = { VO: 'volume', KE: 'kecepatan', RA: 'keragaman', BE: 'kebenaran', NI: 'nilai' };
-export const PRIVACY = [['a', 'Jumlah unggahan setiap tagar per jam', 'A', 'Angka gabungan, tidak menunjuk orang.'], ['b', 'Daftar akun yang mengunggah tagar macetalunalun beserta lokasi dan jam unggahannya', 'T', 'Menunjuk orang tertentu, lengkap dengan lokasi dan waktunya.'], ['c', 'Peta keramaian per kotak 500 m × 500 m; kotak dengan kurang dari 20 unggahan tidak ditampilkan', 'A', 'Digabung per wilayah, dan kotak yang sepi disembunyikan.'], ['d', 'Foto-foto unggahan asli yang menampakkan wajah pengunjung', 'T', 'Wajah adalah data pribadi; fotonya juga milik pengunggah.'], ['e', 'Riwayat lokasi unggahan satu akun selama seminggu', 'T', 'Bisa menunjukkan rumah, sekolah, dan kebiasaan seseorang.']];
+export const PRIVACY = [['a', 'Jumlah unggahan setiap tagar dalam satu jam', 'A', 'Ini angka gabungan, jadi tidak menunjuk orang.'], ['b', 'Daftar akun yang mengunggah tagar macetalunalun beserta lokasi dan jam unggahannya', 'T', 'Data ini menunjuk orang tertentu, lengkap dengan lokasi dan waktunya.'], ['c', 'Peta keramaian untuk setiap kotak 500 m × 500 m, dan kotak dengan kurang dari 20 unggahan tidak ditampilkan', 'A', 'Datanya digabung menurut wilayah, dan kotak yang sepi disembunyikan.'], ['d', 'Foto-foto unggahan asli yang menampakkan wajah pengunjung', 'T', 'Wajah adalah data pribadi, dan fotonya juga milik pengunggah.'], ['e', 'Riwayat lokasi unggahan satu akun selama seminggu', 'T', 'Data ini bisa menunjukkan rumah, sekolah, dan kebiasaan seseorang.']];
 
 // --- view pieces ---
 const G = ['Kelompok 1', 'Kelompok 2', 'Kelompok 3', 'Kelompok 4'];
@@ -105,22 +105,22 @@ const SERVERS = ['Server 1', 'Server 2', 'Server 3', 'Server 4'];
 export const REDUCE_DECOYS = [24, 16, 10];
 export const FAKE_IDS = [47, 48, 50, 52, 53, 55, 57, 59];
 export const RACES = [
-  [{ head: '60 kartu, 12 detik per kartu', lanes: [['🧑 1 orang', '60 kartu × 12 detik', '12 menit', 12], ['🖥 4 server', '15 kartu × 12 detik + 4 menit kirim, jumlah, lapor', '7 menit', 7]], extra: ['⚡ Lebih cepat', '12 menit ÷ 7 menit', '≈ 1,7 kali'], chips: ['12 menit', '7 menit', '≈ 1,7 kali', '3 menit', '48 menit', '4 kali'], end: 'Bukan 4 kali: kirim, jumlah, dan lapor tetap 4 menit. Untuk data kecil, waktu tambahan itu terasa besar.' }],
-  [{ head: '60.000 kartu, 12 detik per kartu', lanes: [['🧑 1 orang', '60.000 kartu × 12 detik', '200 jam', 200], ['🖥 4 server', '15.000 kartu × 12 detik + 4 menit', '≈ 50 jam', 50]], extra: ['⚡ Lebih cepat', '200 jam ÷ 50 jam', '≈ 4 kali'], chips: ['200 jam', '≈ 50 jam', '≈ 4 kali', '20 jam', '5 jam', '1,7 kali'], end: 'Untuk data besar, waktu tambahan 4 menit hampir tidak terasa: empat server hampir 4 kali lebih cepat.' },
-    { head: '60 juta unggahan, satu komputer 10.000 unggahan per detik', lanes: [['💻 1 komputer', '60.000.000 ÷ 10.000 per detik', '100 menit', 6000], ['🏢 100 komputer', '600.000 unggahan per komputer', '60 detik', 60]], chips: ['100 menit', '60 detik', '6 menit', '1 detik', '10 jam'], end: 'Pusat data sungguhan bekerja seperti ini: ribuan komputer, masing-masing mengerjakan satu bagian.' }],
+  [{ head: '60 kartu, 12 detik untuk setiap kartu', lanes: [['🧑 1 orang', '60 kartu × 12 detik', '12 menit', 12], ['🖥 4 server', '15 kartu × 12 detik + 4 menit kirim, jumlah, lapor', '7 menit', 7]], extra: ['⚡ Lebih cepat', '12 menit ÷ 7 menit', '≈ 1,7 kali'], chips: ['12 menit', '7 menit', '≈ 1,7 kali', '3 menit', '48 menit', '4 kali'], end: 'Tidak menjadi 4 kali lebih cepat, karena mengirim, menjumlah, dan melapor tetap memerlukan 4 menit. Untuk data kecil, waktu tambahan itu terasa besar.' }],
+  [{ head: '60.000 kartu, 12 detik untuk setiap kartu', lanes: [['🧑 1 orang', '60.000 kartu × 12 detik', '200 jam', 200], ['🖥 4 server', '15.000 kartu × 12 detik + 4 menit', '≈ 50 jam', 50]], extra: ['⚡ Lebih cepat', '200 jam ÷ 50 jam', '≈ 4 kali'], chips: ['200 jam', '≈ 50 jam', '≈ 4 kali', '20 jam', '5 jam', '1,7 kali'], end: 'Untuk data besar, waktu tambahan 4 menit hampir tidak terasa, jadi empat server hampir 4 kali lebih cepat.' },
+    { head: '60 juta unggahan, satu komputer 10.000 unggahan per detik', lanes: [['💻 1 komputer', '60.000.000 ÷ 10.000 per detik', '100 menit', 6000], ['🏢 100 komputer', '600.000 unggahan per komputer', '60 detik', 60]], chips: ['100 menit', '60 detik', '6 menit', '1 detik', '10 jam'], end: 'Pusat data sungguhan bekerja seperti ini. Ada ribuan komputer, dan masing-masing mengerjakan satu bagian.' }],
 ];
 export const HEAT = [['Alun-alun', 230], ['Pasar', 142], ['Stan kuliner', 87], ['Jembatan', 64], ['Sawah utara', 15], ['Parkir timur', 41], ['Gang Kenanga', 12], ['Balai desa', 25], ['Kebun tebu', 9], ['Terminal', 76], ['Tepi sungai', 3], ['Pos ronda', 18]];
 const HEAD31 = {
-  map: ['Tahap Map', 'Dinas Pariwisata ingin tahu tagar festival yang paling banyak dibicarakan. Unggahannya terlalu banyak untuk dihitung satu orang, jadi pekerjaan dibagi dengan map–reduce. Tahap map: setiap kelompok membaca bagiannya dan mencatat setiap tagar yang muncul. Ketuk setiap tagar pada 15 kartu bagian A, dan Pencatat menuliskannya dengan huruf kecil.'],
-  ejaan: ['Gabungkan Ejaan', 'Orang menulis tagar yang sama dengan ejaan berbeda, misalnya huruf besar atau kecil. Bila tidak digabung, hitungannya terpecah dan hasilnya salah. Ketuk dua ejaan dari tagar yang sama untuk menggabungkannya.'],
+  map: ['Tahap Map', 'Dinas Pariwisata ingin tahu tagar festival yang paling banyak dibicarakan. Unggahannya terlalu banyak untuk dihitung satu orang, jadi pekerjaan dibagi dengan map–reduce. Pada tahap map, setiap kelompok membaca bagiannya dan mencatat setiap tagar yang muncul. Ketuk setiap tagar pada 15 kartu bagian A, dan Pencatat menuliskannya dengan huruf kecil.'],
+  ejaan: ['Gabungkan Ejaan', 'Orang menulis tagar yang sama dengan ejaan berbeda, misalnya huruf besar atau kecil. Jika tidak digabung, hitungannya terpecah dan hasilnya salah. Ketuk dua ejaan dari tagar yang sama untuk menggabungkannya.'],
   kurir: ['Kurir Kertas', 'Setelah map, kertas tagar dikirim ke beberapa server supaya setiap tagar dihitung oleh satu server saja. Aturannya menurut huruf pertama tagar. Seret setiap kertas tagar ke server yang tepat.'],
   imbang: ['Seimbangkan Beban', 'Satu server menerima jauh lebih banyak kertas daripada yang lain, sehingga semua harus menunggunya. Pindahkan tagar antarserver sampai setiap server menerima 20 sampai 26 kertas.'],
-  reduce: ['Penjumlah', 'Tahap reduce: setiap server menjumlahkan hitungan satu tagar dari keempat bagian, A + B + C + D. Seret jumlah yang tepat ke setiap tagar untuk menemukan tagar terpopuler.'],
+  reduce: ['Penjumlah', 'Pada tahap reduce, setiap server menjumlahkan hitungan satu tagar dari keempat bagian, yaitu A + B + C + D. Seret jumlah yang tepat ke setiap tagar untuk menemukan tagar terpopuler.'],
   siluman: ['Tangkap Akun Siluman', 'Mahadata bisa dikotori akun siluman yang mengunggah berulang-ulang untuk menaikkan sebuah tagar. Ciri-cirinya, misalnya, unggahan yang hampir sama dalam waktu berdekatan. Ketuk delapan unggahan dari akun siluman di bagian D.'],
-  balap1: ['Balapan di Atas Kertas', 'Apakah bekerja bersama benar-benar lebih cepat? Satu orang membaca semua kartu, sedangkan empat server membagi kartunya tetapi butuh waktu tambahan untuk mengirim dan menjumlahkan. Seret waktu yang tepat ke setiap lintasan, lalu tonton balapannya.'],
+  balap1: ['Balapan di Atas Kertas', 'Apakah bekerja bersama benar-benar lebih cepat? Satu orang membaca semua kartu, sedangkan empat server membagi kartunya tetapi membutuhkan waktu tambahan untuk mengirim dan menjumlahkan. Seret waktu yang tepat ke setiap lintasan, lalu tonton balapannya.'],
   balap2: ['Balapan Mahadata', 'Sekarang datanya seribu kali lebih banyak. Waktu tambahan untuk mengirim dan menjumlahkan tetap sama, tetapi waktu membaca ikut membesar. Seret waktunya, lalu tonton balapannya.'],
-  ciri: ['Lima Ciri Mahadata', 'Mahadata dikenali dari lima ciri: volume (ukurannya sangat besar), kecepatan (datang terus-menerus), keragaman (berbagai bentuk), kebenaran (bisa berisi data palsu), dan nilai (kegunaannya). Seret setiap kartu ciri ke pernyataannya.'],
-  bos: ['Gerbang Privasi', 'Data festival juga menyimpan jejak orang. Data gabungan boleh dibagikan, tetapi data yang bisa menunjuk satu orang harus ditahan. Kotak peta yang sepi juga berbahaya, karena orang di dalamnya mudah dikenali. Loloskan, tahan, dan tutup dengan tepat.'],
+  ciri: ['Lima Ciri Mahadata', 'Mahadata dikenali dari lima ciri, yaitu volume (ukurannya sangat besar), kecepatan (datang terus-menerus), keragaman (berbagai bentuk), kebenaran (bisa berisi data palsu), dan nilai (kegunaannya). Seret setiap kartu ciri ke pernyataannya.'],
+  bos: ['Gerbang Privasi', 'Data festival juga menyimpan jejak orang. Data gabungan boleh dibagikan, tetapi data yang bisa menunjuk satu orang harus ditahan. Kotak peta yang sepi juga berbahaya, karena orang di dalamnya mudah dikenali. Tentukan data mana yang diloloskan, ditahan, atau ditutup.'],
 };
 const msg31 = (t) => el('p', { class: 'reveal info' }, t);
 const bar = (frac, cls = '') => el('div', { class: `md31-batang ${cls}` }, el('i', { style: { width: `${Math.min(100, frac * 100)}%` } }));
@@ -142,7 +142,7 @@ function mapRound(area, ctx, { done }) {
     r.classList.remove('kedip'); void r.offsetWidth; r.classList.add('kedip');
     if (left) return;
     clearInterval(timer);
-    say(msg, '', `Map bagian A selesai: ${TAGS.map((x) => `${SHORT[x]} ${tally[x]}`).join(', ')}. Komputer Tunggal baru sampai kartu ${soloN} dari 60.`); done();
+    say(msg, '', `Map bagian A selesai dengan hasil ${TAGS.map((x) => `${SHORT[x]} ${tally[x]}`).join(', ')}. Komputer Tunggal baru sampai kartu ke-${soloN} dari 60.`); done();
   }))))));
   area.append(solo, el('div', { class: 'md31-dua' }, grid, el('div', { class: 'md31-catat' }, el('b', null, '📝 Pencatat bagian A'), TAGS.map((t) => rows[t]))), msg);
 }
@@ -165,7 +165,7 @@ function mergeRound(area, ctx, { oops, done }) {
       if (sel.low !== g.low) { oops(); shake(e.currentTarget); say(msg, 'bad', `#${sel.id} dan #${g.id} adalah tagar yang berbeda, bukan beda huruf besar-kecil saja.`); return; }
       sel.k += g.k; sel.n += g.n; sel.id = sel.low; groups = groups.filter((x) => x !== g); sel = null; ctx.sound.tap();
       if (groups.length > focus.length) { say(msg, '', 'Tergabung.'); draw(); return; }
-      draw(); say(msg, '', 'Setelah disamakan, festivalwanasari 26 kali dan langsung menjadi trending nomor 1; panggungrakyat turun ke nomor 3.'); done();
+      draw(); say(msg, '', 'Setelah disamakan, festivalwanasari muncul 26 kali dan langsung menjadi trending nomor 1, sedangkan panggungrakyat turun ke nomor 3.'); done();
     })));
   };
   draw();
@@ -188,8 +188,8 @@ function courierRound(area, ctx, { oops, done }) {
     const t = slip.dataset.drag; const i = +box.dataset.drop;
     if (ruleGroup(t) !== i) { oops(); shake(slip); box.classList.remove('merah'); void box.offsetWidth; box.classList.add('merah'); say(msg, 'bad', `#${t} berawalan "${t[0]}", jadi bukan untuk ${SERVERS[i]} (${RULE[i]}).`); return; }
     slip.classList.add('locked'); box.querySelector('.md31-server-isi').append(slip); load[i] += tot[t]; drawLoad(); ctx.sound.tap(); left--;
-    if (left) { say(msg, '', `#${t}: ${tot[t]} kertas ke ${SERVERS[i]}.`); return; }
-    say(msg, '', 'Semua kertas sampai: 35, 29, 25, dan 7 kertas. Server 1 kebanjiran, Server 4 lebih banyak menganggur.'); done();
+    if (left) { say(msg, '', `Ada ${tot[t]} kertas #${t} yang masuk ke ${SERVERS[i]}.`); return; }
+    say(msg, '', 'Semua kertas sudah sampai, yaitu 35, 29, 25, dan 7 kertas. Server 1 kebanjiran, sedangkan Server 4 lebih banyak menganggur.'); done();
   });
   drawLoad();
   area.append(board, msg);
@@ -198,14 +198,14 @@ function courierRound(area, ctx, { oops, done }) {
 // Misi 2: move whole tags between servers until no server carries more than 26.
 function balanceRound(area, ctx, { done }) {
   const tot = count(CARDS); let over = false;
-  const msg = msg31('Beban sekarang 35, 29, 25, 7. Seret tagar ke server lain. Satu tagar harus tetap utuh di satu server supaya bisa dijumlahkan.');
+  const msg = msg31('Bebannya sekarang 35, 29, 25, dan 7. Seret tagar ke server lain. Satu tagar harus tetap utuh di satu server supaya bisa dijumlahkan.');
   const meters = [0, 1, 2, 3].map(() => el('div', { class: 'md31-muatan' }));
   const servers = [0, 1, 2, 3].map((i) => serverBox(i, meters[i]));
   servers.forEach((s) => s.querySelector('small').remove());
   for (const t of TAGS) servers[ruleGroup(t)].querySelector('.md31-server-isi').append(el('div', { class: 'md31-kertas kecil', 'data-drag': t }, el('b', null, `#${SHORT[t]}`), el('small', null, `${tot[t]} kertas`)));
   const loadsNow = () => servers.map((s) => [...s.querySelectorAll('[data-drag]')].reduce((a, x) => a + tot[x.dataset.drag], 0));
   const drawLoad = () => { const L = loadsNow(); meters.forEach((m, i) => { m.classList.toggle('cukup', L[i] >= 20 && L[i] <= 26); fill(m, bar(L[i] / 40), el('small', null, `${L[i]} kertas`)); }); return L; };
-  const board = el('div', { class: 'md31-papan' }, el('div', { class: 'md31-server-server' }, servers), el('div', { class: 'md31-pita' }, el('span', null, '🎯 Sasaran setiap server: 20–26 kertas (rata-rata 96 ÷ 4 = 24)')));
+  const board = el('div', { class: 'md31-papan' }, el('div', { class: 'md31-server-server' }, servers), el('div', { class: 'md31-pita' }, el('span', null, '🎯 Sasaran setiap server adalah 20–26 kertas (rata-rata 96 ÷ 4 = 24)')));
   dnd(board, (chip, box) => {
     if (over || chip.closest('.md31-server') === box) return;
     box.querySelector('.md31-server-isi').append(chip); ctx.sound.tap();
@@ -246,15 +246,15 @@ function reduceRound(area, ctx, { oops, done }) {
 // Misi 3: three look-alike accounts pumped #panggungrakyat; catch all eight posts.
 function fakeRound(area, ctx, { oops, done }) {
   const cards = partCards(3); let left = FAKE_IDS.length; const found = new Set();
-  const msg = msg31('panggungrakyat naik ke nomor 3. Selidiki bagian D: ketuk setiap unggahan dari akun siluman.');
+  const msg = msg31('panggungrakyat naik ke nomor 3. Selidiki bagian D dengan mengetuk setiap unggahan dari akun siluman.');
   const trend = el('div', { class: 'md31-trend-kecil' });
   const drawTrend = (cleaned) => { const R = ranking(count(cleaned ? clean(true) : CARDS)).slice(0, 4); fill(trend, el('b', null, cleaned ? '📈 Setelah dibersihkan' : '📈 Trending sekarang'), R.map(([t, n], i) => el('div', { class: `md31-tkecil ${t === 'panggungrakyat' ? 'curiga' : ''}` }, el('em', null, String(i + 1)), el('span', null, `#${t}`), el('b', null, String(n))))); };
   const grid = el('div', { class: 'md31-unggah-unggah' }, cards.map((c) => onTap(el('button', { class: 'md31-unggah', type: 'button', 'data-n': c[0] }, el('span', { class: 'md31-akun' }, `${c[0]} · ${c[1]}`), el('span', null, c[3]), el('small', null, c[4])), (e) => {
     if (!left || found.has(c[0])) return;
-    if (!FAKE_IDS.includes(c[0])) { oops(); shake(e.currentTarget); say(msg, 'bad', `${c[1]} unggahan asli: isinya berbeda dari yang lain.`); return; }
+    if (!FAKE_IDS.includes(c[0])) { oops(); shake(e.currentTarget); say(msg, 'bad', `${c[1]} adalah unggahan asli, karena isinya berbeda dari yang lain.`); return; }
     found.add(c[0]); e.currentTarget.classList.add('palsu'); ctx.sound.tap(); left--;
-    if (left) { say(msg, '', `Tertangkap ${found.size} dari 8.`); return; }
-    drawTrend(true); say(msg, '', 'Delapan kalimat sama dari tiga akun yang dibuat sehari sebelum festival. Setelah dibuang: festivalwanasari 26, kulinerwanasari 17, macetalunalun 12.'); done();
+    if (left) { say(msg, '', `Kamu sudah menangkap ${found.size} dari 8.`); return; }
+    drawTrend(true); say(msg, '', 'Ada delapan kalimat yang sama dari tiga akun yang dibuat sehari sebelum festival. Setelah dibuang, hasilnya festivalwanasari 26, kulinerwanasari 17, dan macetalunalun 12.'); done();
   })));
   drawTrend(false);
   area.append(el('div', { class: 'md31-dua' }, grid, trend), msg);
@@ -263,7 +263,7 @@ function fakeRound(area, ctx, { oops, done }) {
 // Misi 4: fill the lane times, then watch the race.
 function raceRound(area, ctx, { oops, stages, done }) {
   let s = 0;
-  const msg = msg31('Seret waktu ke setiap lintasan. Waktu tambahan (kirim, jumlah, lapor) selalu 4 menit.');
+  const msg = msg31('Seret waktu ke setiap lintasan. Waktu tambahan untuk mengirim, menjumlah, dan melapor selalu 4 menit.');
   function stage() {
     const st = stages[s]; let left = st.lanes.length + (st.extra ? 1 : 0); let busy = false;
     const runners = [];
@@ -289,24 +289,24 @@ function raceRound(area, ctx, { oops, stages, done }) {
 
 // Misi 5: match each trait card to the statement it describes.
 function traitRound(area, ctx, { oops, done }) {
-  const msg = msg31('VO volume, KE kecepatan, RA keragaman, BE kebenaran, NI nilai.'); let left = TRAITS.length;
+  const msg = msg31('VO berarti volume, KE kecepatan, RA keragaman, BE kebenaran, dan NI nilai.'); let left = TRAITS.length;
   const rows = TRAITS.map(([k, t]) => el('div', { class: 'md31-ciri-baris', 'data-drop': k }, el('span', { class: 'md31-ciri-slot' }, '?'), el('span', null, t)));
   const tray = el('div', { class: 'md31-ciri-ciri' }, ctx.rand.shuffle(Object.entries(TRAIT_NAME)).map(([k, n]) => el('div', { class: `md31-ciri c-${k}`, 'data-drag': k }, el('b', null, k), el('small', null, n))));
   const board = el('div', { class: 'md31-papan' }, el('div', { class: 'md31-ciri-daftar' }, rows), tray);
   dnd(board, (card, row) => {
     if (!left || row.classList.contains('isi')) return;
     const want = TRAITS.find((x) => x[0] === row.dataset.drop)[2];
-    if (card.dataset.drag !== want) { oops(); shake(card); say(msg, 'bad', 'Belum tepat. Ukurannya, kecepatan datangnya, bentuknya, benar-tidaknya, atau manfaatnya?'); return; }
+    if (card.dataset.drag !== want) { oops(); shake(card); say(msg, 'bad', 'Belum tepat. Apakah ini tentang ukurannya, kecepatan datangnya, bentuknya, kebenarannya, atau manfaatnya?'); return; }
     card.classList.add('locked'); row.querySelector('.md31-ciri-slot').replaceWith(card); row.classList.add('isi'); ctx.sound.tap(); left--;
     if (left) { say(msg, '', `${want}: ${TRAIT_NAME[want]}.`); return; }
-    say(msg, '', 'Lima ciri lengkap: volume, kecepatan, keragaman, kebenaran, dan nilai.'); done();
+    say(msg, '', 'Kelima cirinya lengkap, yaitu volume, kecepatan, keragaman, kebenaran, dan nilai.'); done();
   });
   area.append(board, msg);
 }
 
 // Misi Bos: the privacy gate, then hide the quiet squares on the crowd map.
 function privacyBoss(area, ctx, { oops, done }) {
-  const msg = msg31('Dinas Pariwisata meminta lima data. Seret setiap permintaan: lewat gerbang atau ditahan.'); let left = PRIVACY.length;
+  const msg = msg31('Dinas Pariwisata meminta lima data. Seret setiap permintaan supaya lewat gerbang atau ditahan.'); let left = PRIVACY.length;
   const bins = [['A', '✅ Lewat gerbang'], ['T', '⛔ Ditahan']].map(([k, l]) => el('div', { class: `md31-gerbang g-${k}`, 'data-drop': k }, el('b', null, l), el('div', { class: 'md31-gerbang-isi' })));
   const tray = el('div', { class: 'md31-baki satu' }, ctx.rand.shuffle(PRIVACY.slice()).map(([k, t]) => el('div', { class: 'md31-minta', 'data-drag': k }, t)));
   const board = el('div', { class: 'md31-dua' }, tray, el('div', { class: 'md31-gerbang-gerbang' }, bins));
@@ -321,13 +321,13 @@ function privacyBoss(area, ctx, { oops, done }) {
   area.append(board, msg);
   function heat() {
     let hide = HEAT.filter((h) => h[1] < 20).length;
-    say(msg, 'info', 'Peta keramaian lolos dengan satu syarat: kotak dengan kurang dari 20 unggahan harus ditutup. Ketuk kotak itu.');
+    say(msg, 'info', 'Peta keramaian lolos dengan satu syarat, yaitu kotak dengan kurang dari 20 unggahan harus ditutup. Ketuk kotak itu.');
     const map = el('div', { class: 'md31-peta' }, HEAT.map(([name, n]) => onTap(el('button', { class: 'md31-sel', type: 'button', 'data-n': n, style: { '--panas': Math.min(1, n / 200) } }, el('b', null, String(n)), el('small', null, name)), (e) => {
       const b = e.currentTarget; if (!hide || b.classList.contains('tutup')) return;
-      if (n >= 20) { oops(); shake(b); say(msg, 'bad', `${name}: ${n} unggahan cukup ramai, tidak menunjuk orang tertentu.`); return; }
+      if (n >= 20) { oops(); shake(b); say(msg, 'bad', `${name} memiliki ${n} unggahan. Itu cukup ramai, jadi tidak menunjuk orang tertentu.`); return; }
       b.classList.add('tutup'); ctx.sound.tap(); hide--;
       if (hide) return;
-      say(msg, '', 'Peta aman dibagikan: tempat sepi disembunyikan, sehingga tidak ada pengunggah yang bisa dikenali. Pusat data selesai!'); done();
+      say(msg, '', 'Petanya aman dibagikan. Tempat yang sepi disembunyikan, sehingga tidak ada pengunggah yang bisa dikenali. Pusat data selesai!'); done();
     })));
     area.replaceChildren(map, msg);
   }
@@ -336,24 +336,24 @@ function privacyBoss(area, ctx, { oops, done }) {
 // Before the reducer table: every tagar as one bar built from its four parts.
 function adegan31() {
   const per = PARTS.map((_, p) => count(partCards(p))); const order = TAGS.slice().sort((a, b) => ruleGroup(a) - ruleGroup(b) || a.localeCompare(b));
-  return { judul: 'Kartu kemunculan dari empat bagian', ket: 'Setiap warna adalah satu bagian data. Panjang batang = semua kemunculan tagar itu.',
+  return { judul: 'Kartu kemunculan dari empat bagian', ket: 'Setiap warna adalah satu bagian data. Panjang batang menunjukkan semua kemunculan tagar itu.',
     isi: grafikTumpuk(order.map((t) => ({ label: `#${t}`, nilai: per.map((c) => c[t] || 0) })), ['A', 'B', 'C', 'D'].map((b, i) => ({ label: `bagian ${b}`, warna: ['#2563eb', '#db2777', '#d97706', '#059669'][i] })), { lebar: 20 }) };
 }
 
 export default {
   id: 'sma-31-mahadata',
   title: 'Menghitung Trending Topik',
-  topic: 'Mahadata dan map–reduce: membersihkan data, membagi beban, waktu paralel, ciri mahadata, dan privasi',
+  topic: 'Mahadata dan map–reduce, membersihkan data, membagi beban, waktu paralel, ciri mahadata, dan privasi',
   jenjang: 'sma',
   age: '16–18 th',
   icon: '📈',
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Pusat Data Trending: jadilah server yang menghitung 60 unggahan Festival Budaya Wanasari dengan map–reduce, seimbangkan beban, tangkap akun siluman, balapan melawan Komputer Tunggal, dan jaga privasi warga.',
+  goal: 'Murid menjadi server yang menghitung 60 unggahan Festival Budaya Wanasari dengan map–reduce. Murid juga menyeimbangkan beban, menangkap akun siluman, balapan melawan Komputer Tunggal, dan menjaga privasi warga.',
   extraModes: [
     { id: 'simulasi', icon: '🗂', label: 'Simulasi Map–Reduce', desc: 'Empat pekerja memproses 60 kartu bersamaan. Nyalakan atau matikan "Samakan huruf" dan "Buang akun palsu", atur pembagian tagar, dan bandingkan waktunya.', create: createSim },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Map Antartim', desc: 'Tim bergiliran memetakan satu kartu: tulis tagarnya dengan huruf kecil dan kirim ke kelompok yang benar. Setiap tagar benar 1 poin.', create: createTeams },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Map Antartim', desc: 'Tim bergiliran memetakan satu kartu. Tulis tagarnya dengan huruf kecil dan kirim ke kelompok yang benar. Setiap tagar yang benar mendapat 1 poin.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act md31-main' });
@@ -402,11 +402,11 @@ function createSim(root, ctx) {
       const fresh = []; const hot = [];
       parts.forEach((pc, p) => { if (done[p] < pc.length) { const c = pc[done[p]++]; fresh[p] = c; for (const t of tagsOf(c, opt.lower)) { tally[t] = (tally[t] || 0) + 1; load[groupOf(t)]++; hot.push(t); } } });
       drawWorkers(fresh); drawReducers(hot); drawTrend(); tick++;
-      if (parts.every((pc, p) => done[p] >= pc.length)) { clearInterval(timer); timer = null; ctx.sound.good(); say(msg, '', `Selesai dalam ${tick} langkah paralel. Beban: ${load.join(', ')} kertas.${opt.lower ? '' : ' Huruf tidak disamakan: tagar yang sama terpecah!'}`); }
+      if (parts.every((pc, p) => done[p] >= pc.length)) { clearInterval(timer); timer = null; ctx.sound.good(); say(msg, '', `Selesai dalam ${tick} langkah paralel. Bebannya ${load.join(', ')} kertas.${opt.lower ? '' : ' Hurufnya tidak disamakan, jadi tagar yang sama terpecah!'}`); }
     };
     const msg = el('p', { class: 'reveal info' }, 'Setiap langkah, keempat pekerja membaca satu kartu bersamaan.');
     const tog = (key, label) => onTap(el('button', { class: `seg-btn ${opt[key] ? 'on' : ''}`, type: 'button' }, `${opt[key] ? '☑' : '☐'} ${label}`), () => { opt[key] = !opt[key]; ctx.sound.tap(); start(); });
-    const custom = el('div', { class: 'mr-atur' }, opt.custom ? [el('small', null, 'Ketuk tagar untuk memindahkan kelompoknya:'), ...TAGS.map((t) => onTap(el('button', { class: `mr-chip g${assign[t]}`, type: 'button' }, `${SHORT[t]} → ${assign[t] + 1}`), () => { assign[t] = (assign[t] + 1) % 4; start(); }))] : []);
+    const custom = el('div', { class: 'mr-atur' }, opt.custom ? [el('small', null, 'Ketuk tagar untuk memindahkan kelompoknya.'), ...TAGS.map((t) => onTap(el('button', { class: `mr-chip g${assign[t]}`, type: 'button' }, `${SHORT[t]} → ${assign[t] + 1}`), () => { assign[t] = (assign[t] + 1) % 4; start(); }))] : []);
     wrap.replaceChildren(
       el('p', { class: 'prompt' }, 'Simulasi map–reduce'),
       el('div', { class: 'mr-kendali' }, tog('lower', 'Samakan huruf'), tog('dropFake', 'Buang akun palsu'), tog('custom', 'Atur pembagian sendiri'), button('▶ Jalankan', () => { if (!timer && tick === 0) timer = setInterval(step, 450); }, 'primary'), button('⏭ Satu langkah', () => { if (!timer) step(); }), button('↺ Ulang', start)),
@@ -417,10 +417,10 @@ function createSim(root, ctx) {
     const box = el('div', { class: 'mr-waktu' });
     const draw = () => {
       const one = nCards * 12; const four = (nCards / 4) * 12 + 240;
-      box.replaceChildren(el('b', null, 'Pembanding waktu (12 detik per kartu):'), el('div', { class: 'seg' }, [60, 600, 60000].map((n) => onTap(el('button', { class: `seg-btn ${n === nCards ? 'on' : ''}`, type: 'button' }, `${fmtNum(n)} kartu`), () => { nCards = n; draw(); }))),
+      box.replaceChildren(el('b', null, 'Pembanding waktu (12 detik untuk setiap kartu)'), el('div', { class: 'seg' }, [60, 600, 60000].map((n) => onTap(el('button', { class: `seg-btn ${n === nCards ? 'on' : ''}`, type: 'button' }, `${fmtNum(n)} kartu`), () => { nCards = n; draw(); }))),
         el('div', { class: 'mr-bbaris' }, el('span', null, '1 orang'), el('div', { class: 'mr-batang' }, el('i', { style: { width: '100%' } })), el('b', null, fmtDur(one))),
         el('div', { class: 'mr-bbaris' }, el('span', null, '4 kelompok'), el('div', { class: 'mr-batang' }, el('i', { style: { width: `${(four / one) * 100}%` } })), el('b', null, fmtDur(four))),
-        el('small', null, `${fmtNum(one / four, 1)} kali lebih cepat. Waktu tambahan 4 menit (pengelompokan, reduce, laporan) terasa besar untuk data kecil dan kecil untuk data besar.`));
+        el('small', null, `Empat server ${fmtNum(one / four, 1)} kali lebih cepat. Waktu tambahan 4 menit (pengelompokan, reduce, laporan) terasa besar untuk data kecil dan kecil untuk data besar.`));
     };
     draw();
     return box;
@@ -436,14 +436,14 @@ function createTeams(root, ctx) {
     function turn() {
       if (k >= deck.length) { finishBoard(wrap, ctx, { title: 'Map antartim selesai', pts, again: () => pickTeams(wrap, 'Map Antartim', start) }); return; }
       const t = k % nT; const c = deck[k]; const raw = tagsOf(c, false); const pick = {};
-      const msg = el('p', { class: 'reveal info' }, `Tim ${t + 1}: kirim setiap tagar (huruf kecil) ke kelompoknya. a–f 1, g–m 2, n–r 3, s–z 4.`);
+      const msg = el('p', { class: 'reveal info' }, `Tim ${t + 1}, kirim setiap tagar (huruf kecil) ke kelompoknya. Huruf a–f ke 1, g–m ke 2, n–r ke 3, dan s–z ke 4.`);
       const rows = el('div', { class: 'mr-pilih' });
       const draw = () => rows.replaceChildren(...raw.map((r, i) => { const low = r.toLowerCase(); const g = ruleGroup(low); return el('div', { class: `mr-pbaris ${i in pick ? (pick[i] === g ? 'beres' : 'salah') : ''}` }, el('span', null, i in pick ? `#${r} → #${low}` : `#${r}`), i in pick ? el('b', null, `${G[g]}${pick[i] === g ? ' ✓' : ` (bukan ${pick[i] + 1})`}`) : el('div', { class: 'seg' }, G.map((_, j) => onTap(el('button', { class: 'seg-btn', type: 'button' }, `${j + 1} (${RULE[j]})`), () => {
         if (i in pick) return; pick[i] = j; const ok = j === g; if (ok) pts[t] += 1; ctx.sound[ok ? 'good' : 'bad'](); draw(); wrap.querySelector('.pb-skor')?.replaceWith(scoreBar(pts, t));
         if (Object.keys(pick).length === raw.length) { say(msg, '', `Kartu ${c[0]} selesai.`); k++; setTimeout(turn, 2200); }
       })))); }));
       draw();
-      wrap.replaceChildren(scoreBar(pts, t), el('p', { class: 'prompt' }, `Tim ${t + 1}: kartu ${c[0]}`), el('div', { class: 'mr-tumpuk kecil satu' }, el('div', { class: 'mr-kartu besar' }, el('b', null, c[0]), el('span', { class: 'mr-akun' }, c[1]), el('span', null, `${c[2]} · ${c[3]}`), el('span', { class: 'mr-tagar' }, c[4]))), rows, msg);
+      wrap.replaceChildren(scoreBar(pts, t), el('p', { class: 'prompt' }, `Tim ${t + 1}, kartu ${c[0]}`), el('div', { class: 'mr-tumpuk kecil satu' }, el('div', { class: 'mr-kartu besar' }, el('b', null, c[0]), el('span', { class: 'mr-akun' }, c[1]), el('span', null, `${c[2]} · ${c[3]}`), el('span', { class: 'mr-tagar' }, c[4]))), rows, msg);
     }
     turn();
   }

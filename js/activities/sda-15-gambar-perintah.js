@@ -108,19 +108,19 @@ function picture(prog, start, size = 7) {
 const FLAG = C('U4 R3 D2 L3');
 // Worksheet questions 1–5. The grid plays the program after a right answer.
 const PLAN = [
-  { prog: C('R3 U3 L3 D3'), start: [0, 0], prompt: 'Pensil robot mengikuti program ini: setiap panah menunjukkan arah, dan angkanya menunjukkan berapa kotak pensil bergerak. Ikuti programnya dengan jarimu. Berapa kotak panjang setiap sisi persegi? Ketuk jawabanmu.', opts: [2, 3, 4, 6], ans: 3 },
+  { prog: C('R3 U3 L3 D3'), start: [0, 0], prompt: 'Pensil robot mengikuti program ini. Setiap panah menunjukkan arah. Angkanya menunjukkan berapa kotak pensil itu bergerak. Ikuti programnya dengan jarimu. Berapa kotak panjang setiap sisi persegi? Ketuk jawabanmu.', opts: [2, 3, 4, 6], ans: 3 },
   { prog: C('R3 U3 L3 D3'), start: [0, 0], prompt: 'Bayangkan setiap panah hanya boleh membuat pensil bergerak satu kotak. Berapa panah yang diperlukan untuk menggambar persegi yang sama? Ketuk jawabanmu.', opts: [4, 9, 12, 16], ans: 12 },
-  { prog: C('U1 R1 U1 R1 U1 R1'), start: [0, 0], prompt: 'Ikuti program tangga ini dengan jarimu: naik satu kotak, ke kanan satu kotak, dan seterusnya. Ada berapa anak tangga yang tergambar? Ketuk jawabanmu.', opts: [2, 3, 4, 6], ans: 3 },
-  { prog: C('U1 R1 U1 R1 U1 R1'), start: [0, 0], prompt: 'Kita ingin tangga dengan jumlah anak tangga yang sama, tetapi setiap anak tangga lebih besar: tinggi 2 kotak dan lebar 2 kotak. Program mana yang benar? Ketuk jawabanmu.',
+  { prog: C('U1 R1 U1 R1 U1 R1'), start: [0, 0], prompt: 'Ikuti program tangga ini dengan jarimu. Pensil naik satu kotak, bergerak ke kanan satu kotak, dan seterusnya. Ada berapa anak tangga yang tergambar? Ketuk jawabanmu.', opts: [2, 3, 4, 6], ans: 3 },
+  { prog: C('U1 R1 U1 R1 U1 R1'), start: [0, 0], prompt: 'Kita ingin membuat tangga yang lebih besar dengan jumlah anak tangga yang sama. Setiap anak tangga memiliki tinggi 2 kotak dan lebar 2 kotak. Program mana yang benar? Ketuk jawabanmu.',
     progOpts: [C('U2 R2 U2 R2 U2 R2'), C('U2 R1 U2 R1 U2 R1'), C('U1 R2 U1 R2 U1 R2'), C('U2 R2 U2 R2')], play: C('U2 R2 U2 R2 U2 R2') },
-  { prog: C('D4 R2'), start: [0, 4], size: 5, prompt: 'Pensil mulai dari titik ●. Ikuti programnya dengan jarimu di kisi. Huruf apa yang tergambar? Ketuk jawabanmu.', opts: ['L', 'J', 'T', 'V'], ans: 'L' },
+  { prog: C('D4 R2'), start: [0, 4], size: 5, prompt: 'Pensil mulai dari titik ●. Ikuti programnya dengan jarimu di kertas berpetak. Huruf apa yang tergambar? Ketuk jawabanmu.', opts: ['L', 'J', 'T', 'V'], ans: 'L' },
   { prog: C('D4 U2 R3 U2 D4'), start: [0, 4], size: 5, prompt: 'Pensil mulai dari titik ●. Ikuti programnya dengan jarimu. Pensil boleh melewati garis yang sudah ada. Huruf apa yang tergambar? Ketuk jawabanmu.', opts: ['H', 'A', 'N', 'M'], ans: 'H' },
-  { prog: C('R3 up D2 L3 down R3'), start: [0, 2], size: 4, prompt: 'Program ini punya perintah angkat pensil dan turunkan pensil. Saat pensil diangkat, pensil bergerak tanpa menggambar. Tanda apa yang tergambar? Ketuk jawabanmu.', opts: ['=', '+', '−', '÷'], ans: '=' },
-  { prog: C('R3 D2 L3 R3'), start: [0, 2], size: 4, prompt: 'Raka ingin menggambar tanda sama dengan, tetapi lupa mengangkat pensil. Programnya: ➡️ 3, ⬇️ 2, ⬅️ 3, ➡️ 3. Gambar mana yang jadi? Ketuk jawabanmu.',
+  { prog: C('R3 up D2 L3 down R3'), start: [0, 2], size: 4, prompt: 'Program ini memiliki perintah angkat pensil dan turunkan pensil. Ketika diangkat, pensil bergerak tanpa menggambar. Tanda apa yang tergambar? Ketuk jawabanmu.', opts: ['=', '+', '−', '÷'], ans: '=' },
+  { prog: C('R3 D2 L3 R3'), start: [0, 2], size: 4, prompt: 'Raka ingin menggambar tanda sama dengan, tetapi ia lupa mengangkat pensil. Programnya adalah ➡️ 3, ⬇️ 2, ⬅️ 3, ➡️ 3. Gambar mana yang dihasilkan? Ketuk jawabanmu.',
     picOpts: [C('R3 D2 L3 R3'), C('R3 up D2 L3 down R3'), C('R3 D2 L3 U2'), C('D2 R3 U2')] },
-  { prog: FLAG, start: [0, 0], size: 5, blank: true, prompt: 'Kita ingin menggambar bendera: tiang setinggi 4 kotak dan kain selebar 3 kotak, setinggi 2 kotak, di ujung atas tiang. Program mana yang benar? Ketuk jawabanmu.', target: FLAG,
+  { prog: FLAG, start: [0, 0], size: 5, blank: true, prompt: 'Kita ingin menggambar bendera. Tiangnya setinggi 4 kotak. Kainnya selebar 3 kotak dan setinggi 2 kotak, di ujung atas tiang. Program mana yang benar? Ketuk jawabanmu.', target: FLAG,
     progOpts: [FLAG, C('U4 R3 D4 L3'), C('U2 R3 D2 L3'), C('R3 U4 L3 D2')] },
-  { prog: FLAG, start: [0, 0], size: 5, prompt: 'Temanmu menulis program lain: ⬆️ 2, ➡️ 3, ⬆️ 2, ⬅️ 3, ⬇️ 4. Bandingkan dengan program di atas. Pernyataan mana yang benar? Ketuk jawabanmu.',
+  { prog: FLAG, start: [0, 0], size: 5, prompt: 'Temanmu menulis program lain, yaitu ⬆️ 2, ➡️ 3, ⬆️ 2, ⬅️ 3, ⬇️ 4. Bandingkan dengan program di atas. Pernyataan mana yang benar? Ketuk jawabanmu.',
     opts: ['gambarnya sama, programnya berbeda', 'gambarnya berbeda, programnya sama', 'gambar dan programnya sama'], ans: 'gambarnya sama, programnya berbeda', play: C('U2 R3 U2 L3 D4') },
 ];
 
@@ -159,7 +159,7 @@ export default {
   extraModes: [
     { id: 'kisi', icon: '✏️', label: 'Kisi Pensil Robot', desc: 'Susun kartu arah dan angka sendiri, lalu lihat pensil robot menggambarnya di kisi.', create: createGrid },
     { id: 'target', icon: '🎯', label: 'Tiru Gambar', desc: 'Tulis program yang membuat gambar sama persis dengan gambar target.', create: createTarget },
-    { id: 'dikte', icon: '🗣️', label: 'Program Dibacakan', desc: 'Satu tim membacakan programnya, tim lain menyusun kartu dari yang didengar, lalu kedua gambar dibandingkan.', create: createDictate },
+    { id: 'dikte', icon: '🗣️', label: 'Program Dibacakan', desc: 'Satu tim membacakan programnya, dan tim lain menyusun kartu dari yang didengar. Setelah itu, kedua gambar dibandingkan.', create: createDictate },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act gambar-perintah' });
@@ -189,7 +189,7 @@ function editor(ctx, { max = 16 } = {}) {
       });
       return el('span', { class: 'gp-kartu', 'data-i': i }, DIR[c.d][2], num, del);
     }) : [el('span', { class: 'gp-kosong' }, 'Ketuk kartu di bawah. Ketuk angka pada kartu untuk mengubahnya.')]));
-    count.textContent = `Banyak perintah: ${prog.length}`;
+    count.textContent = `Jumlah perintah: ${prog.length}`;
   };
   const add = (c) => {
     if (locked) return;
@@ -228,13 +228,13 @@ function createGrid(root, ctx) {
       done: () => {
         running = false; ed.lock(false); ed.light(-1);
         const over = res.steps.filter((s) => s.kind === 'timpa').length;
-        info.textContent = res.out ? '⛔ Pensil sampai di tepi kisi, jadi pensil berhenti.'
-          : `Selesai: ${res.lines.size} garis kotak tergambar${over ? `, ${over} kali menimpa garis yang sudah ada` : ''}.`;
+        info.textContent = res.out ? '⛔ Pensilnya sampai di tepi kertas, jadi pensil itu berhenti.'
+          : `Selesai! Ada ${res.lines.size} garis kotak yang tergambar${over ? ` dan ${over} kali pensil melewati garis yang sudah ada` : ''}.`;
         ctx.sound.good();
       },
     });
   }, 'primary');
-  wrap.append(el('p', { class: 'prompt' }, 'Susun programmu: ketuk kartu arah, lalu pilih angkanya untuk berapa kotak pensil bergerak. Tekan Jalankan, dan pensil robot menggambar di kisi.'),
+  wrap.append(el('p', { class: 'prompt' }, 'Susun programmu sendiri. Ketuk kartu arah, lalu pilih angkanya. Angka itu menunjukkan berapa kotak pensil bergerak. Tekan Jalankan, dan pensil robot akan menggambar di kertas berpetak.'),
     el('div', { class: 'gp-tata' }, g.node, el('div', { class: 'gp-kanan' }, ed.node,
       el('div', { class: 'row' }, go, button('Hapus gambar', () => { stop?.(); running = false; ed.lock(false); g.clear(); }, 'small'), button('Kosongkan program', () => ed.clear(), 'small')),
       el('div', { class: 'row' }, el('span', { class: 'label' }, 'Contoh:'),
@@ -278,7 +278,7 @@ function createTarget(root, ctx) {
     }, 'primary');
     const tg = grid(8, t.start);
     tg.drawAll(runDraw(t.prog, t.start));
-    wrap.replaceChildren(el('p', { class: 'prompt' }, `Tulis program yang menggambar ${t.name} sama persis dengan gambar target. Pensil mulai dari titik ●. Susun kartu arah dan angka, lalu jalankan.`),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, `Tulis program yang menggambar ${t.name} sama persis dengan gambar target. Pensil mulai dari titik ●. Susun kartu arah dan angka, lalu tekan Jalankan.`),
       el('div', { class: 'gp-tata' }, el('div', { class: 'gp-target' }, el('div', { class: 'label' }, 'Target'), tg.node),
         el('div', { class: 'gp-target' }, el('div', { class: 'label' }, 'Gambarmu'), g.node),
         el('div', { class: 'gp-kanan' }, ed.node, el('div', { class: 'row' }, go, button('Target lain ▶', () => { stop?.(); idx++; show(); }, 'small')), info)));
@@ -303,7 +303,7 @@ function createDictate(root, ctx) {
       if (!ed.prog.length) { shake(ed.node); return; }
       phaseB(ed.prog.slice(), a, b);
     }, 'primary');
-    wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${a}: susun program secara diam-diam. Tim ${b} jangan melihat layar! Setelah selesai, Tim ${a} membacakan programnya.`),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${a}, susun program secara diam-diam. Tim ${b} jangan melihat layar, ya! Setelah selesai, Tim ${a} membacakan programnya.`),
       el('div', { class: 'gp-tata' }, g.node, el('div', { class: 'gp-kanan' }, ed.node, el('div', { class: 'row' }, preview, hide))));
   }
   function phaseB(progA, a, b) {
@@ -316,15 +316,15 @@ function createDictate(root, ctx) {
       ga.drawAll(ra); gb.drawAll(rb);
       const same = sameDrawing(ra.lines, rb.lines);
       const sameProg = progText(progA) === progText(ed.prog);
-      wrap.replaceChildren(el('p', { class: 'prompt' }, same ? '✅ Gambarnya sama!' : '✗ Gambarnya berbeda. Bandingkan kedua program kartu demi kartu dan cari perintah yang berbeda.'),
+      wrap.replaceChildren(el('p', { class: 'prompt' }, same ? '✅ Gambarnya sama!' : '✗ Gambarnya berbeda. Bandingkan kedua program itu kartu demi kartu, lalu cari perintah yang berbeda.'),
         el('div', { class: 'gp-tata' },
           el('div', { class: 'gp-target' }, el('div', { class: 'label' }, `Tim ${a}`), ga.node, el('div', { class: 'gp-prog-teks' }, progText(progA))),
           el('div', { class: 'gp-target' }, el('div', { class: 'label' }, `Tim ${b}`), gb.node, el('div', { class: 'gp-prog-teks' }, progText(ed.prog)))),
-        el('p', { class: 'gp-info' }, same && !sameProg ? 'Gambarnya sama walaupun programnya berbeda.' : same ? 'Programnya juga sama persis.' : ''),
+        el('p', { class: 'gp-info' }, same && !sameProg ? 'Gambarnya sama meskipun programnya berbeda.' : same ? 'Programnya juga sama persis.' : ''),
         button('🔁 Tukar peran', () => { turn++; phaseA(); }, 'primary'));
       if (same) ctx.sound.win(); else ctx.sound.bad();
     }, 'primary');
-    wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${b}: dengarkan Tim ${a} membacakan programnya, lalu susun kartu yang sama persis. Setelah itu, bandingkan gambarnya.`), read, ed.node, show);
+    wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${b}, dengarkan Tim ${a} membacakan programnya. Lalu, susun kartu yang sama persis. Setelah itu, bandingkan gambarnya.`), read, ed.node, show);
   }
   phaseA();
 }

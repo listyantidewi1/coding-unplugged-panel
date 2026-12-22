@@ -33,28 +33,28 @@ export const toyCode = (secret, period) => String((secret * period) % 100).padSt
 // [langkah, aktor, teks]; aktor: P penyerang, S server, H ponsel, K Sekar
 export const SCEN = {
   A: [['P', 'Penyerang memasukkan surel dan kata sandi Sekar (dari data forum yang bocor)'], ['S', 'Server memeriksa: kata sandi cocok'], ['S', 'Server mengizinkan masuk'], ['P', 'Penyerang memindahkan saldo', 'bobol']],
-  B: [['P', 'Penyerang memasukkan surel dan kata sandi Sekar'], ['S', 'Server memeriksa: kata sandi cocok'], ['S', 'Server mengirim kode sekali pakai ke ponsel Sekar dan meminta kode itu'], ['P', 'Penyerang tidak punya kodenya: serangan berhenti', 'aman'], ['H', 'Ponsel Sekar menerima kode yang tidak ia minta: tanda kata sandinya bocor']],
+  B: [['P', 'Penyerang memasukkan surel dan kata sandi Sekar'], ['S', 'Server memeriksa: kata sandi cocok'], ['S', 'Server mengirim kode sekali pakai ke ponsel Sekar dan meminta kode itu'], ['P', 'Penyerang tidak memiliki kodenya, jadi serangan berhenti', 'aman'], ['H', 'Ponsel Sekar menerima kode yang tidak ia minta, dan itu tanda kata sandinya bocor']],
   C: [['P', 'Penyerang memasukkan surel dan kata sandi Sekar'], ['S', 'Server memeriksa: kata sandi cocok'], ['S', 'Server mengirim kode sekali pakai ke ponsel Sekar dan meminta kode itu'], ['P', 'Penyerang menelepon Sekar, mengaku petugas, dan meminta kodenya'], ['K', 'Sekar menyebutkan kodenya', 'pilih'], ['P', 'Penyerang masuk dan memindahkan saldo', 'bobol']],
 };
 export const ACTORS = [['P', '🕵', 'Penyerang'], ['S', '🖥', 'Server dompet digital'], ['H', '📱', 'Ponsel Sekar'], ['K', '👧', 'Sekar']];
 
 export const MESSAGES = [
-  ['1', 'Telepon: "Saya petugas dompet digital. Akun Anda akan diblokir karena ada transaksi mencurigakan. Untuk membatalkan, sebutkan kode 6 angka yang baru masuk ke SMS Anda."', 'P', 'Mengaku petugas, membuat panik dengan ancaman blokir, dan meminta kode. Tutup telepon dan hubungi layanan resmi lewat aplikasi.'],
-  ['2', 'SMS: "Kode verifikasi Anda 482913. JANGAN BERIKAN KODE INI KEPADA SIAPA PUN, termasuk petugas kami." (Sekar tidak sedang masuk ke aplikasi.)', 'A', 'Pesannya asli, tetapi kode yang tidak diminta berarti ada orang lain yang memakai kata sandi Sekar. Jangan berikan kode, ganti kata sandi, periksa perangkat.'],
-  ['3', 'Pesan dari akun teman: "Eh, aku salah memasukkan nomor, kode OTP-nya terkirim ke ponselmu. Tolong kirimkan ke aku, ya, cepat!"', 'P', 'Minta kode dan terburu-buru; akun teman mungkin dibajak. Jangan kirim; hubungi teman lewat telepon langsung.'],
-  ['4', 'Pesan: "Selamat! Anda memenangkan saldo Rp5.000.000. Klik dompet-hadiah.example lalu masukkan nomor ponsel dan kode yang masuk."', 'P', 'Hadiah tidak masuk akal, situs bukan situs resmi, dan minta kode. Jangan klik; hapus dan laporkan.'],
-  ['5', 'Penjual di loka pasar: "Transfer langsung ke rekening saya saja, di luar aplikasi, supaya dapat diskon 20%."', 'P', 'Bayar di luar sistem loka pasar dengan iming-iming diskon. Bayar hanya lewat sistem resmi, supaya uang tertahan sampai barang diterima.'],
+  ['1', 'Telepon: "Saya petugas dompet digital. Akun Anda akan diblokir karena ada transaksi mencurigakan. Untuk membatalkan, sebutkan kode 6 angka yang baru masuk ke SMS Anda."', 'P', 'Penelepon mengaku petugas, membuat panik dengan ancaman blokir, dan meminta kode. Tutup telepon dan hubungi layanan resmi lewat aplikasi.'],
+  ['2', 'SMS: "Kode verifikasi Anda 482913. JANGAN BERIKAN KODE INI KEPADA SIAPA PUN, termasuk petugas kami." (Sekar tidak sedang masuk ke aplikasi.)', 'A', 'Pesannya asli, tetapi kode yang tidak diminta berarti ada orang lain yang memakai kata sandi Sekar. Jangan berikan kodenya, ganti kata sandi, dan periksa perangkat.'],
+  ['3', 'Pesan dari akun teman: "Eh, aku salah memasukkan nomor, kode OTP-nya terkirim ke ponselmu. Tolong kirimkan ke aku, ya, cepat!"', 'P', 'Pesannya meminta kode dan terburu-buru, jadi akun teman mungkin dibajak. Jangan kirim kodenya, dan hubungi teman lewat telepon langsung.'],
+  ['4', 'Pesan: "Selamat! Anda memenangkan saldo Rp5.000.000. Klik dompet-hadiah.example lalu masukkan nomor ponsel dan kode yang masuk."', 'P', 'Hadiahnya tidak masuk akal, situsnya bukan situs resmi, dan pesannya meminta kode. Jangan klik tautannya. Hapus dan laporkan.'],
+  ['5', 'Penjual di loka pasar: "Transfer langsung ke rekening saya saja, di luar aplikasi, supaya dapat diskon 20%."', 'P', 'Penjual meminta pembayaran di luar sistem loka pasar dengan iming-iming diskon. Bayar hanya lewat sistem resmi, supaya uang tertahan sampai barang diterima.'],
 ];
 export const AUTH = [['1', 'Kode lewat SMS', 'R'], ['2', 'Aplikasi autentikator', 'P'], ['3', 'Kunci keamanan fisik', 'S'], ['4', 'Biometrik (sidik jari atau wajah)', 'Q']];
-export const AUTH_TEXT = { P: 'Kode 6 angka dibuat di ponsel setiap 30 detik dan bisa dipakai tanpa sinyal', Q: 'Mudah dan cepat, tetapi tidak bisa diganti bila bocor, sehingga sebaiknya tetap digabung dengan PIN', R: 'Kode dikirim operator seluler; penipu bisa membajak nomor dengan kartu SIM pengganti', S: 'Benda kecil yang dicolokkan atau ditempelkan ke perangkat dan hanya mau bekerja di situs asli' };
+export const AUTH_TEXT = { P: 'Kode 6 angka dibuat di ponsel setiap 30 detik dan bisa dipakai tanpa sinyal', Q: 'Mudah dan cepat, tetapi tidak bisa diganti jika bocor, sehingga sebaiknya tetap digabung dengan PIN', R: 'Kode dikirim operator seluler, tetapi penipu bisa membajak nomor dengan kartu SIM pengganti', S: 'Benda kecil yang dicolokkan atau ditempelkan ke perangkat dan hanya mau bekerja di situs asli' };
 export const ATTACKS = [['1', 'Data situs lain bocor, dan kata sandimu sama', 'R'], ['2', 'Penyerang mencoba miliaran tebakan pada berkas kata sandi yang dicuri', 'T'], ['3', 'Penelepon mengaku petugas dan meminta kode OTP', 'Q'], ['4', 'Situs palsu yang tampak sama persis dengan situs asli', 'U'], ['5', 'Nomor ponselmu dibajak dengan kartu SIM pengganti', 'P'], ['6', 'Ponselmu hilang dalam keadaan tidak terkunci', 'S']];
 export const DEFENSES = { P: 'Aplikasi autentikator atau kunci fisik, bukan SMS', Q: 'Tidak pernah memberikan kode, lalu menghubungi layanan resmi lewat aplikasi', R: 'Kata sandi berbeda untuk setiap akun, dibuat dan disimpan manajer kata sandi', S: 'Kunci layar, PIN aplikasi, dan mengeluarkan perangkat dari jarak jauh', T: 'Kata sandi panjang dan acak, misalnya frasa sandi lima kata', U: 'Kunci keamanan fisik, atau memeriksa alamat situs sebelum memasukkan apa pun' };
 // [kunci, pengaturan, pilihan[], indeks benar, alasan]
 export const SETTINGS = [
   ['a', 'PIN transaksi', ['123456', 'Tanggal lahir: 140309', '6 angka acak'], 2, '123456 dan tanggal lahir mudah ditebak.'],
-  ['b', 'Dua langkah saat masuk dari perangkat baru', ['NYALA', 'MATI'], 0, 'Kata sandi yang bocor belum cukup untuk masuk.'],
+  ['b', 'Dua langkah ketika masuk dari perangkat baru', ['NYALA', 'MATI'], 0, 'Kata sandi yang bocor belum cukup untuk masuk.'],
   ['c', 'Pemberitahuan setiap transaksi', ['NYALA', 'MATI'], 0, 'Transaksi yang tidak dikenal segera ketahuan.'],
-  ['d', 'Batas transaksi harian', ['Rp500.000', 'Rp20.000.000'], 0, 'Cukup untuk belanja Sekar dan membatasi kerugian bila dibobol.'],
+  ['d', 'Batas transaksi harian', ['Rp500.000', 'Rp20.000.000'], 0, 'Cukup untuk belanja Sekar dan membatasi kerugian jika dibobol.'],
   ['e', 'Tampilkan saldo di layar kunci', ['NYALA', 'MATI'], 1, 'Orang lain tidak perlu melihat saldo.'],
   ['f', 'Izinkan aplikasi membaca daftar kontak', ['NYALA', 'MATI'], 1, 'Tidak diperlukan untuk kebutuhan Sekar.'],
   ['g', 'Perangkat tidak dikenal, masuk 3 hari lalu', ['Biarkan', 'Keluarkan, lalu ganti kata sandi'], 1, 'Ada orang lain yang memegang akunnya.'],
@@ -78,7 +78,7 @@ function makeSim(ctx, { scen, onEnd, choose = true }) {
     for (const L of Object.values(lanes)) L.classList.remove('aktif');
     lanes[a].classList.add('aktif');
     if (flag === 'pilih' && choose) {
-      ctrl.replaceChildren(button('Sekar menyebutkan kodenya', () => { log.append(el('li', null, text)); lanes.K.querySelector('.dl-isi').textContent = `"${toyCode(37, period)}"`; i++; ctx.sound.bad(); step(); }), button('Sekar menutup telepon', () => { log.append(el('li', null, 'Sekar menutup telepon dan menghubungi layanan resmi lewat aplikasi')); ctx.sound.good(); end('aman', 'Serangan gagal: kode tidak pernah diberikan.'); }, 'primary'));
+      ctrl.replaceChildren(button('Sekar menyebutkan kodenya', () => { log.append(el('li', null, text)); lanes.K.querySelector('.dl-isi').textContent = `"${toyCode(37, period)}"`; i++; ctx.sound.bad(); step(); }), button('Sekar menutup telepon', () => { log.append(el('li', null, 'Sekar menutup telepon dan menghubungi layanan resmi lewat aplikasi')); ctx.sound.good(); end('aman', 'Serangannya gagal, karena kode tidak pernah diberikan.'); }, 'primary'));
       return;
     }
     log.append(el('li', null, text));
@@ -87,11 +87,11 @@ function makeSim(ctx, { scen, onEnd, choose = true }) {
     i++;
     if (flag === 'bobol') { ctx.sound.bad(); end('bobol', 'Akun dibobol: saldo dipindahkan.'); return; }
     if (flag === 'aman' && i >= steps.length) { end('aman', 'Serangan gagal.'); return; }
-    if (i >= steps.length) { end('aman', 'Serangan gagal di langkah 4: penyerang tidak punya kodenya. Kode yang tidak diminta adalah tanda bahaya.'); return; }
+    if (i >= steps.length) { end('aman', 'Serangannya gagal di langkah 4, karena penyerang tidak memiliki kodenya. Kode yang tidak diminta adalah tanda bahaya.'); return; }
     ctrl.replaceChildren(button(`▶ Langkah ${i + 1}`, step, 'primary'));
   }
   ctrl.replaceChildren(button('▶ Langkah 1', step, 'primary'));
-  otp.replaceChildren(el('small', null, 'Kode sekali pakai muncul saat server memintanya.'));
+  otp.replaceChildren(el('small', null, 'Kode sekali pakai muncul ketika server memintanya.'));
   return { el: el('div', { class: 'dl-sim-wadah' }, root, ctrl), next: () => { period++; if (otp.querySelector('b')) drawOtp(); } };
 }
 
@@ -110,8 +110,8 @@ function settingsScreen(ctx, { check = true, onDone } = {}) {
   const save = button('Simpan pengaturan', () => {
     if (Object.keys(pick).length < SETTINGS.length) { say(msg, 'bad', 'Masih ada pengaturan yang belum dipilih.'); shake(host); return; }
     const wrong = SETTINGS.filter((s) => pick[s[0]] !== s[3]);
-    if (check && wrong.length) { ctx.mistake(); shake(host); say(msg, 'bad', `${wrong.length} pengaturan belum paling aman: ${wrong.map((w) => w[0]).join(', ')}.`); return; }
-    locked = true; save.disabled = true; draw(); ctx.sound.good(); say(msg, wrong.length ? 'bad' : '', wrong.length ? `Skor ${score()}/8. Baca alasan di baris merah.` : 'Skor 8/8: akun Sekar terlindungi.'); onDone?.();
+    if (check && wrong.length) { ctx.mistake(); shake(host); say(msg, 'bad', `Ada ${wrong.length} pengaturan yang belum paling aman, yaitu ${wrong.map((w) => w[0]).join(', ')}.`); return; }
+    locked = true; save.disabled = true; draw(); ctx.sound.good(); say(msg, wrong.length ? 'bad' : '', wrong.length ? `Skornya ${score()} dari 8. Baca alasan di baris yang merah.` : 'Skor 8/8: akun Sekar terlindungi.'); onDone?.();
   }, 'primary');
   return el('div', { class: 'dl-ponsel-wadah' }, el('div', { class: 'dl-ponsel' }, el('b', { class: 'dl-ponsel-judul' }, '⚙ Pengaturan Keamanan · Dompet Digital (rekaan)'), meter, host), save, msg);
 }
@@ -122,16 +122,16 @@ export const ONLINE_WANT = ['10⁶', '20', '50.000', '5,7'];
 export const TOY_CHIPS = ['37', '74', '11', '111', '47', '03'];
 export const PODIUM = ['3', '2', '1'];
 export const HABITS = [['h1', '🤐 Kode OTP, PIN, dan sandi tidak diberikan kepada siapa pun', true], ['h2', '🔐 Nyalakan dua langkah', true], ['h3', '🗝 Sandi berbeda untuk setiap akun, simpan di manajer kata sandi', true], ['h4', '🔍 Periksa alamat situs sebelum masuk', true], ['h5', '🔔 Pemberitahuan transaksi menyala', true], ['x1', '📝 Simpan PIN di catatan ponsel', false, 'Catatan biasa bisa dibaca siapa pun yang memegang ponsel.'], ['x2', '🎂 Pakai tanggal lahir sebagai PIN', false, 'Tanggal lahir mudah ditebak.'], ['x3', '🎁 Klik tautan hadiah untuk memastikan', false, 'Tautan hadiah adalah jalan masuk penipuan.']];
-export const GRANNY = [['tutup', '📵 Tutup telepon', 0], ['buka', '📱 Buka aplikasi resmi sendiri', 1], ['cek', '🔍 Periksa transaksi, lalu ganti sandi bila perlu', 2], ['sebut', '🔢 Sebutkan kode supaya cepat selesai', -1, 'Kode tidak boleh diberikan kepada siapa pun, termasuk "petugas".'], ['balik', '☎️ Telepon balik nomor si penelepon', -1, 'Nomor itu milik penipu; hubungi layanan lewat aplikasi resmi.']];
+export const GRANNY = [['tutup', '📵 Tutup telepon', 0], ['buka', '📱 Buka aplikasi resmi sendiri', 1], ['cek', '🔍 Periksa transaksi, lalu ganti sandi jika perlu', 2], ['sebut', '🔢 Sebutkan kode supaya cepat selesai', -1, 'Kode tidak boleh diberikan kepada siapa pun, termasuk "petugas".'], ['balik', '☎️ Telepon balik nomor si penelepon', -1, 'Nomor itu milik penipu, jadi hubungi layanan lewat aplikasi resmi.']];
 const HEAD33 = {
-  hitung: ['Hitung Waktu Bobol', 'Akun dompet digital Sekar dibobol karena ia memakai satu kata sandi di semua akun. Waktu menebak kata sandi bergantung pada banyak kemungkinan: banyak pilihan karakter dipangkatkan panjang sandi. Setel kalkulator sesuai kartu sandi, tanpa mengetik sandinya, lalu uji di mesin pembobol.'],
-  langsung: ['Tebakan Langsung', 'Bila penyerang menebak langsung di aplikasi, aplikasi membatasi hanya 20 tebakan per jam. Seret angka ke rumus untuk menghitung berapa tahun yang dibutuhkan untuk menebak PIN 6 angka.'],
+  hitung: ['Hitung Waktu Bobol', 'Akun dompet digital Sekar dibobol karena ia memakai satu kata sandi di semua akun. Waktu menebak kata sandi bergantung pada jumlah kemungkinan, yaitu jumlah pilihan karakter dipangkatkan panjang sandi. Setel kalkulator sesuai kartu sandi, tanpa mengetik sandinya, lalu uji di mesin pembobol.'],
+  langsung: ['Tebakan Langsung', 'Jika penyerang menebak langsung di aplikasi, aplikasi membatasi hanya 20 tebakan per jam. Seret angka ke rumus untuk menghitung berapa tahun yang dibutuhkan untuk menebak PIN 6 angka.'],
   drama: ['Drama Pencurian Akun', 'Kode sekali pakai (OTP) dikirim ke ponsel pemilik setiap kali ada yang masuk, jadi kata sandi saja tidak cukup. Jalankan skenario A tanpa OTP dan skenario B dengan OTP, lalu tunjuk langkah tempat serangan B berhenti.'],
-  dramaC: ['Penelepon Misterius', 'Skenario C: penyerang sudah punya kata sandi Sekar, lalu menelepon berpura-pura menjadi petugas dan meminta kode OTP. Tentukan apa yang harus dilakukan Sekar, lalu hitung kode sekali pakai mainan.'],
+  dramaC: ['Penelepon Misterius', 'Di skenario C, penyerang sudah memiliki kata sandi Sekar, lalu menelepon berpura-pura menjadi petugas dan meminta kode OTP. Tentukan apa yang harus dilakukan Sekar, lalu hitung kode sekali pakai mainan.'],
   telepon: ['Telepon Berdering', 'Lima pesan masuk ke ponsel Sekar. Penipu sering memakai hadiah, ancaman, atau desakan waktu. Putuskan apakah setiap pesan asli atau penipuan. Penipuan yang dipercaya akan menguras saldo.'],
-  gembok: ['Pilih Gembok', 'Ada beberapa cara masuk akun: PIN, sidik jari, kode SMS, aplikasi autentikator, dan kunci keamanan fisik. Seret setiap cara ke penjelasannya, lalu susun podium dari yang paling tahan situs palsu.'],
-  benteng: ['Atur Benteng Akun', 'Akun dompet digital Sekar punya banyak pengaturan keamanan. Pilih pengaturan yang tepat untuk setiap baris. Setiap pengaturan yang tepat menambah satu bata benteng.'],
-  duel1: ['Duel Serangan I', 'Duel serangan: setiap serangan punya pertahanan yang tepat. Seret kartu pertahanan ke serangannya sebelum waktunya habis.'],
+  gembok: ['Pilih Gembok', 'Ada beberapa cara untuk masuk ke akun, yaitu PIN, sidik jari, kode SMS, aplikasi autentikator, dan kunci keamanan fisik. Seret setiap cara ke penjelasannya, lalu susun podium dari yang paling tahan situs palsu.'],
+  benteng: ['Atur Benteng Akun', 'Akun dompet digital Sekar memiliki banyak pengaturan keamanan. Pilih pengaturan yang tepat untuk setiap baris. Setiap pengaturan yang tepat menambah satu bata benteng.'],
+  duel1: ['Duel Serangan I', 'Ini duel serangan. Setiap serangan memiliki pertahanan yang tepat. Seret kartu pertahanan ke serangannya sebelum waktunya habis.'],
   duel2: ['Duel Serangan II', 'Tiga serangan lagi datang. Seret pertahanan yang tepat ke setiap serangan sebelum waktunya habis.'],
   bos: ['Uji Nenek', 'Nenek Sekar juga memakai dompet digital dan sering ditelepon orang asing. Susun poster lima kebiasaan aman yang mudah diingat, lalu bantu Nenek menghadapi penelepon.'],
 };
@@ -160,10 +160,10 @@ function calcRound(area, ctx, { oops, done }) {
   };
   function test() {
     if (over) return; const [k, t, wk, wl, ans] = CRACK[i];
-    if (kind !== wk || len !== wl) { oops(); shake(calc); say(msg, 'bad', `Kalkulator belum sesuai kartu ${k}: "${t}".`); return; }
+    if (kind !== wk || len !== wl) { oops(); shake(calc); say(msg, 'bad', `Kalkulatornya belum sesuai dengan kartu ${k}, yaitu "${t}".`); return; }
     const c = cards[i]; c.querySelector('.dl33-cap').textContent = `⏱ ${fmtTime(space(wk, wl) / RATE)}`; c.classList.add('beres', /tahun/.test(ans) ? 'kuat' : /detik/.test(ans) ? 'lemah' : 'sedang'); ctx.sound.tap(); i++;
     if (i < CRACK.length) { say(msg, '', `${t}: ${ans}.`); draw(); return; }
-    over = true; draw(); say(msg, '', 'Panjang lebih penting daripada rumit: 12 karakter acak bertahan 10.000 tahun, dan frasa 5 kata 310 tahun.'); done();
+    over = true; draw(); say(msg, '', 'Panjang lebih penting daripada rumit. Sandi 12 karakter acak bertahan 10.000 tahun, dan frasa 5 kata bertahan 310 tahun.'); done();
   }
   draw();
   area.append(el('div', { class: 'dl33-dua' }, el('div', { class: 'dl33-sandi-sandi' }, cards), calc), msg);
@@ -178,7 +178,7 @@ function formulaRound(area, ctx, { oops, msg, lines, chips, want, hints, done })
   const host = el('div', { class: 'dl33-papan' }, rows, tray);
   dnd(host, (chip, blank) => {
     if (k >= want.length) return;
-    if (+blank.dataset.drop !== k) { say(msg, 'info', 'Isi dari kiri ke kanan.'); return; }
+    if (+blank.dataset.drop !== k) { say(msg, 'info', 'Isilah dari kiri ke kanan.'); return; }
     if (chip.dataset.drag !== want[k]) { oops(); shake(chip); say(msg, 'bad', hints[k]); return; }
     blank.textContent = want[k]; blank.classList.add('isi'); chip.remove(); ctx.sound.tap(); k++;
     if (k < want.length) { say(msg, '', 'Tepat.'); return; }
@@ -192,7 +192,7 @@ function onlineRound(area, ctx, { oops, done }) {
   formulaRound(area, ctx, { oops, msg, chips: ONLINE_CHIPS, want: ONLINE_WANT,
     lines: [['PIN 6 angka: ', '_', ' kemungkinan'], ['÷ ', '_', ' tebakan per jam = ', '_', ' jam'], ['50.000 jam ÷ 8.760 jam setahun ≈ ', '_', ' tahun']],
     hints: ['Ada berapa PIN 6 angka? 10 × 10 × 10 × 10 × 10 × 10.', 'Berapa tebakan per jam langsung di aplikasi?', '1.000.000 ÷ 20.', '50.000 ÷ 8.760.'],
-    done: () => { say(msg, '', 'Berkas curian: 0,0001 detik. Langsung di aplikasi: 5,7 tahun. Karena itu sandi yang bocor dari berkas jauh lebih berbahaya.'); done(); } });
+    done: () => { say(msg, '', 'Dari berkas curian, PIN tertebak dalam 0,0001 detik. Langsung di aplikasi, dibutuhkan 5,7 tahun. Karena itu sandi yang bocor dari berkas jauh lebih berbahaya.'); done(); } });
 }
 
 // Misi 2: scenarios A and B on the stage, then point at the step where B stops.
@@ -201,7 +201,7 @@ function dramaRound(area, ctx, { oops, done }) {
   const s1 = makeSim(ctx, { scen: 'A', onEnd: () => setTimeout(showB, 1600) });
   area.append(s1.el, msg);
   function showB() {
-    say(msg, 'info', 'Skenario B: akun dengan dua langkah.');
+    say(msg, 'info', 'Di skenario B, akunnya memakai dua langkah.');
     const s2 = makeSim(ctx, { scen: 'B', onEnd: () => setTimeout(pickStep, 1600) });
     area.replaceChildren(s2.el, msg);
   }
@@ -210,24 +210,24 @@ function dramaRound(area, ctx, { oops, done }) {
     const list = el('div', { class: 'dl33-langkah' }, SCEN.B.map(([a, t], j) => onTap(el('button', { class: 'dl33-lk', type: 'button', 'data-j': j }, el('b', null, `${j + 1}`), el('span', null, `${ACTORS.find((x) => x[0] === a)[1]} ${t}`)), (e) => {
       if (over) return;
       if (j !== 3) { oops(); shake(e.currentTarget); say(msg, 'bad', j < 3 ? 'Di langkah ini penyerang masih maju.' : 'Serangan sudah berhenti sebelum langkah ini.'); return; }
-      over = true; e.currentTarget.classList.add('on'); ctx.sound.tap(); say(msg, '', 'Langkah 4: penyerang tidak punya kodenya. Kode yang tidak diminta di langkah 5 adalah tanda kata sandi Sekar bocor.'); done();
+      over = true; e.currentTarget.classList.add('on'); ctx.sound.tap(); say(msg, '', 'Jawabannya langkah 4, karena penyerang tidak memiliki kodenya. Kode yang tidak diminta di langkah 5 adalah tanda kata sandi Sekar bocor.'); done();
     })));
     area.replaceChildren(list, msg);
   }
 }
 
 function dramaC(area, ctx, { oops, rob, done }) {
-  const msg = msg33('Skenario C: penyerang punya kata sandinya, lalu menelepon Sekar.');
+  const msg = msg33('Di skenario C, penyerang memiliki kata sandinya, lalu menelepon Sekar.');
   const run = () => {
     const s = makeSim(ctx, { scen: 'C', onEnd: (kind) => {
-      if (kind === 'bobol') { rob(); ctx.mistake(); say(msg, 'bad', 'Saldo terkuras! Dua langkah tidak menolong bila kodenya diberikan. Ulangi skenario C.'); setTimeout(run, 2600); return; }
-      say(msg, '', 'Sekar menutup telepon: kode tidak pernah diberikan.'); setTimeout(codes, 1800);
+      if (kind === 'bobol') { rob(); ctx.mistake(); say(msg, 'bad', 'Saldonya terkuras! Dua langkah tidak menolong jika kodenya diberikan. Ulangi skenario C.'); setTimeout(run, 2600); return; }
+      say(msg, '', 'Sekar menutup telepon, jadi kode tidak pernah diberikan.'); setTimeout(codes, 1800);
     } });
     area.replaceChildren(s.el, msg);
   };
   run();
   function codes() {
-    say(msg, 'info', 'Kode mainan: rahasia 37, kode = dua angka terakhir dari 37 × nomor periode (satu periode 30 detik).');
+    say(msg, 'info', 'Untuk kode mainan ini, rahasianya 37. Kodenya adalah dua angka terakhir dari 37 × nomor periode, dan satu periode berlangsung 30 detik.');
     area.replaceChildren();
     formulaRound(area, ctx, { oops, msg, chips: TOY_CHIPS, want: ['37', '74', '11'],
       lines: [['Periode 1: 37 × 1 = 37 → kode ', '_'], ['Periode 2: 37 × 2 = 74 → kode ', '_'], ['Periode 3: 37 × 3 = 111 → kode ', '_']],
@@ -250,7 +250,7 @@ function phoneRound(area, ctx, { oops, rob, done }) {
     if (busy) return; const [, , a, why] = order[i];
     if (v !== a) { if (a === 'P') { rob(); oops(); say(msg, 'bad', `Tertipu! Saldo berkurang Rp50.000. ${why}`); } else { oops(); say(msg, 'bad', why); } shake(screen); return; }
     busy = true; ctx.sound.tap(); screen.querySelector('.dl33-gelembung').classList.add(a === 'P' ? 'tipu' : 'asli'); say(msg, '', why); i++;
-    setTimeout(() => { if (i < order.length) show(); else { say(msg, '', 'Aturannya satu kalimat: kode OTP, PIN, dan kata sandi tidak diberikan kepada siapa pun, termasuk yang mengaku petugas.'); done(); } }, 2600);
+    setTimeout(() => { if (i < order.length) show(); else { say(msg, '', 'Aturannya cukup satu kalimat, yaitu kode OTP, PIN, dan kata sandi tidak diberikan kepada siapa pun, termasuk yang mengaku petugas.'); done(); } }, 2600);
   }
   show();
   area.append(el('div', { class: 'dl33-hp' }, el('b', null, '📱 Ponsel Sekar'), count, screen), msg);
@@ -274,22 +274,22 @@ function rowBoard(area, ctx, { oops, msg, items, rows, check, done, extra }) {
 }
 
 function lockRound(area, ctx, { oops, done }) {
-  const msg = msg33('Mana yang dikirim operator, dibuat di ponsel, berupa benda kecil, atau memakai tubuh?');
+  const msg = msg33('Apakah cara ini dikirim operator, dibuat di ponsel, berupa benda kecil, atau memakai tubuh?');
   rowBoard(area, ctx, { oops, msg, items: AUTH.map(([k, n]) => [k, n]), rows: ctx.rand.shuffle(Object.entries(AUTH_TEXT)),
     check: (k, L) => (AUTH.find((a) => a[0] === k)[2] !== L ? 'Belum cocok.' : ''),
     done: () => setTimeout(podium, 1500) });
   function podium() {
-    say(msg, 'info', 'Situs palsu meniru halaman masuk. Susun podium: moda mana yang paling tahan?'); let k = 0;
+    say(msg, 'info', 'Situs palsu meniru halaman masuk. Susun podium dari cara yang paling tahan.'); let k = 0;
     const slots = ['🥇', '🥈', '🥉'].map((m, j) => el('div', { class: `dl33-podium p${j}`, 'data-drop': String(j) }, el('b', null, m)));
     const tray = el('div', { class: 'dl33-baki' }, ctx.rand.shuffle(PODIUM.slice()).map((x) => el('div', { class: 'dl33-kartu', 'data-drag': x }, AUTH.find((a) => a[0] === x)[1])));
     const host = el('div', { class: 'dl33-papan' }, el('div', { class: 'dl33-podium-podium' }, slots[1], slots[0], slots[2]), tray);
     dnd(host, (card, slot) => {
       if (k >= 3) return;
-      const j = +slot.dataset.drop; if (j !== k) { say(msg, 'info', 'Mulai dari juara 1.'); return; }
+      const j = +slot.dataset.drop; if (j !== k) { say(msg, 'info', 'Mulailah dari juara 1.'); return; }
       if (card.dataset.drag !== PODIUM[j]) { oops(); shake(card); say(msg, 'bad', 'Mana yang hanya mau bekerja di situs asli? Mana yang kodenya bisa diketik ke situs palsu atau dibajak lewat SIM?'); return; }
       card.classList.add('locked'); slot.append(card); slot.classList.add('isi'); ctx.sound.tap(); k++;
       if (k < 3) return;
-      say(msg, '', 'Kunci fisik menolak situs palsu; kode aplikasi masih bisa diketik ke situs palsu; SMS bisa dibajak lewat SIM pengganti. Tetap saja, SMS jauh lebih baik daripada tanpa dua langkah.'); done();
+      say(msg, '', 'Kunci fisik menolak situs palsu. Kode aplikasi masih bisa diketik ke situs palsu, dan SMS bisa dibajak lewat SIM pengganti. Namun, SMS tetap jauh lebih baik daripada tanpa dua langkah.'); done();
     });
     area.replaceChildren(host, msg);
   }
@@ -311,7 +311,7 @@ function fortRound(area, ctx, { oops, done }) {
 
 // Misi 6: attacks arrive with a 20-second fuse; drag the matching defence onto them.
 function duelRound(area, ctx, { oops, rob, attacks, done }) {
-  const msg = msg33('Seret kartu pertahanan ke serangan. Waktu habis: saldo berkurang Rp50.000.'); let i = 0; let timer = null; let t0 = 0; let busy = false; let blocked = 0;
+  const msg = msg33('Seret kartu pertahanan ke serangan. Jika waktunya habis, saldo berkurang Rp50.000.'); let i = 0; let timer = null; let t0 = 0; let busy = false; let blocked = 0;
   const stage = el('div', { class: 'dl33-serangan' });
   const tray = el('div', { class: 'dl33-baki tiga' }, ctx.rand.shuffle(Object.keys(DEFENSES)).map((L) => el('div', { class: 'dl33-kartu tameng', 'data-drag': L }, `🛡 ${DEFENSES[L]}`)));
   const host = el('div', { class: 'dl33-papan' }, stage, tray);
@@ -326,7 +326,7 @@ function duelRound(area, ctx, { oops, rob, attacks, done }) {
       if (f <= 0 && !busy) { busy = true; clearInterval(timer); rob(); ctx.mistake(); say(msg, 'bad', `Waktu habis! Pertahanannya: ${DEFENSES[a[2]]}.`); setTimeout(nextOne, 2600); }
     }, 200);
   }
-  function nextOne() { i++; if (i < attacks.length) show(); else { say(msg, '', `${blocked} dari ${attacks.length} serangan tertangkis. Setiap serangan punya pertahanan yang tepat, bukan satu pertahanan untuk semua.`); done(); } }
+  function nextOne() { i++; if (i < attacks.length) show(); else { say(msg, '', `Kamu menangkis ${blocked} dari ${attacks.length} serangan. Setiap serangan memiliki pertahanan yang tepat, bukan satu pertahanan untuk semua.`); done(); } }
   dnd(host, (card, target) => {
     if (busy || !target.classList.contains('dl33-musuh')) return;
     const a = ATTACKS.find((x) => x[0] === target.dataset.drop);
@@ -354,14 +354,14 @@ function grannyBoss(area, ctx, { oops, done }) {
   });
   area.append(host, msg);
   function call() {
-    say(msg, 'info', 'Telepon Nenek berdering: "Saya petugas dompet digital. Sebutkan kode yang baru masuk ke SMS Ibu." Ketuk tindakan Nenek secara berurutan.'); let k = 0;
+    say(msg, 'info', 'Telepon Nenek berdering. Penelepon berkata, "Saya petugas dompet digital. Sebutkan kode yang baru masuk ke SMS Ibu." Ketuk tindakan Nenek secara berurutan.'); let k = 0;
     const steps = el('ol', { class: 'dl33-urut' });
     const opts = el('div', { class: 'dl33-opsi lebar' }, ctx.rand.shuffle(GRANNY.slice()).map(([key, t, pos, why]) => onTap(el('button', { class: 'dl33-pil', type: 'button', 'data-k': key }, t), (e) => {
       if (k >= 3 || e.currentTarget.classList.contains('on')) return;
       if (pos !== k) { oops(); shake(e.currentTarget); say(msg, 'bad', why || 'Belum urutannya.'); return; }
       e.currentTarget.classList.add('on'); steps.append(el('li', null, t)); ctx.sound.tap(); k++;
       if (k < 3) return;
-      say(msg, '', 'Nenek lulus uji: tutup telepon, buka aplikasi resmi sendiri, periksa. Dompet Sekar dan Nenek aman!'); done();
+      say(msg, '', 'Nenek lulus uji. Nenek menutup telepon, membuka aplikasi resmi sendiri, lalu memeriksanya. Dompet Sekar dan Nenek aman!'); done();
     })));
     area.replaceChildren(el('div', { class: 'dl33-dua' }, el('div', { class: 'dl33-nenek' }, el('b', null, '👵 Nenek'), steps), opts), msg);
   }
@@ -370,19 +370,19 @@ function grannyBoss(area, ctx, { oops, done }) {
 export default {
   id: 'sma-33-dua-langkah',
   title: 'Satu Sandi Tidak Cukup',
-  topic: 'Keamanan akun: kekuatan kata sandi, manajer kata sandi, autentikasi dua langkah, modus minta kode OTP, dan dompet digital',
+  topic: 'Keamanan akun, kekuatan kata sandi, manajer kata sandi, autentikasi dua langkah, modus minta kode OTP, dan dompet digital',
   jenjang: 'sma',
   age: '16–18 th',
   icon: '🔐',
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Jaga Dompet Sekar: saldo Rp300.000 diincar penipu dari segala arah. Hitung waktu bobol sandi, peragakan pencurian akun, tangkis pesan penipuan, pilih gembok, bangun benteng akun, dan menangkan duel serangan.',
+  goal: 'Murid menjaga dompet digital Sekar yang diincar penipu dari segala arah. Murid menghitung waktu untuk membobol sandi, memeragakan pencurian akun, dan menangkis pesan penipuan. Murid juga memilih gembok, membangun benteng akun, dan memenangkan duel serangan.',
   extraModes: [
-    { id: 'kalkulator', icon: '🧮', label: 'Kalkulator Kekuatan Sandi', desc: 'Pilih jenis karakter dan panjang (tanpa mengetik kata sandi) untuk melihat banyak kemungkinan dan waktu menebaknya.', create: createCalc },
+    { id: 'kalkulator', icon: '🧮', label: 'Kalkulator Kekuatan Sandi', desc: 'Pilih jenis karakter dan panjang (tanpa mengetik kata sandi) untuk melihat jumlah kemungkinan dan waktu menebaknya.', create: createCalc },
     { id: 'simulasi', icon: '📲', label: 'Simulasi Masuk Akun', desc: 'Jalankan skenario A, B, dan C langkah demi langkah. Di skenario C pilih apakah Sekar menyebutkan kodenya.', create: createSim },
-    { id: 'pengaturan', icon: '⚙️', label: 'Pengaturan Akun', desc: 'Layar pengaturan dompet digital rekaan dengan delapan pengaturan dan skor keamanan.', create: createSettings },
-    { id: 'giliran', icon: '⚔️', label: 'Serangan dan Pertahanan', desc: 'Tim penyerang memilih kartu serangan, tim pembela memilih pertahanan dalam 20 detik. Peran bergantian.', create: createTeams },
+    { id: 'pengaturan', icon: '⚙️', label: 'Pengaturan Akun', desc: 'Atur delapan pengaturan di layar dompet digital rekaan dan lihat skor keamanannya.', create: createSettings },
+    { id: 'giliran', icon: '⚔️', label: 'Serangan dan Pertahanan', desc: 'Tim penyerang memilih kartu serangan, dan tim pembela memilih pertahanan dalam 20 detik. Peran bergantian.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act dl33-main' });
@@ -423,10 +423,10 @@ function createCalc(root, ctx) {
       el('div', { class: 'seg dl-jenis' }, KINDS.map(([k, l, c]) => onTap(el('button', { class: `seg-btn ${k === kind ? 'on' : ''}`, type: 'button' }, `${l} (${fmtNum(c)})`), () => { kind = k; len = k === 'frasa' ? 5 : k === 'pin' ? 6 : 8; ctx.sound.tap(); draw(); }))),
       el('div', { class: 'dl-panjang' }, button('−', () => { if (len > 1) { len--; draw(); } }), el('b', null, `${len} ${K[3]}`), button('+', () => { if (len < (kind === 'frasa' ? 8 : 24)) { len++; draw(); } })),
       el('div', { class: 'dl-hasil' },
-        el('div', null, el('span', null, 'Banyak kemungkinan'), el('b', null, `${fmtNum(K[2])}${SUP_POW(len)} ≈ ${sci(n)}`)),
+        el('div', null, el('span', null, 'Jumlah kemungkinan'), el('b', null, `${fmtNum(K[2])}${SUP_POW(len)} ≈ ${sci(n)}`)),
         el('div', null, el('span', null, 'Berkas curian (10¹⁰ tebakan/detik)'), el('b', { class: off > YEAR * 100 ? 'kuat' : off < 86400 ? 'lemah' : 'sedang' }, fmtTime(off)), el('div', { class: 'dl-batang' }, el('i', { style: { width: `${Math.min(100, Math.max(2, (lg / full) * 100))}%` } }))),
         el('div', null, el('span', null, 'Langsung di aplikasi (20 tebakan/jam)'), el('b', null, onlineText(n)))),
-      el('small', { class: 'dl-catatan' }, 'Waktu untuk mencoba semua kemungkinan; rata-rata penyerang menemukannya sekitar separuh waktu itu. Kata sandi berpola (nama, tahun, tanda seru) ditebak jauh lebih cepat.'));
+      el('small', { class: 'dl-catatan' }, 'Ini adalah waktu untuk mencoba semua kemungkinan. Rata-rata penyerang menemukannya dalam sekitar separuh waktu itu. Kata sandi yang berpola (nama, tahun, tanda seru) ditebak jauh lebih cepat.'));
   }
   draw();
 }
@@ -459,9 +459,9 @@ function createTeams(root, ctx) {
       clearInterval(timer);
       if (k >= total) { finishBoard(wrap, ctx, { title: 'Serangan dan pertahanan selesai', pts, again: () => pickTeams(wrap, 'Serangan dan Pertahanan', start) }); return; }
       const att = k % nT; const def = (k + 1) % nT;
-      const msg = el('p', { class: 'reveal info' }, `Tim ${att + 1} (penyerang): pilih satu kartu serangan.`);
+      const msg = el('p', { class: 'reveal info' }, `Tim ${att + 1} menjadi penyerang. Pilih satu kartu serangan.`);
       const area = el('div', { class: 'dl-kol' });
-      wrap.replaceChildren(scoreBar(pts, def), el('p', { class: 'prompt' }, `Ronde ${k + 1}: Tim ${att + 1} menyerang, Tim ${def + 1} bertahan`), area, msg);
+      wrap.replaceChildren(scoreBar(pts, def), el('p', { class: 'prompt' }, `Ronde ${k + 1}, Tim ${att + 1} menyerang dan Tim ${def + 1} bertahan`), area, msg);
       area.replaceChildren(...ATTACKS.map(([n, t, d]) => onTap(el('button', { class: 'dl-item serang', type: 'button' }, el('b', null, n), el('span', null, t)), () => defend([n, t, d]))));
       function defend(a) {
         let left = 20; let done = false;
@@ -469,11 +469,11 @@ function createTeams(root, ctx) {
         const finish = (L) => {
           if (done) return; done = true; clearInterval(timer);
           const ok = L === a[2]; if (ok) pts[def] += 2; else pts[att] += 1; ctx.sound[ok ? 'good' : 'bad']();
-          say(msg, ok ? '' : 'bad', `${ok ? `Pertahanan tepat: Tim ${def + 1} +2.` : `${L ? 'Belum tepat' : 'Waktu habis'}: Tim ${att + 1} +1.`} Pertahanan untuk "${a[1]}": ${DEFENSES[a[2]]}.`);
+          say(msg, ok ? '' : 'bad', `${ok ? `Pertahanannya tepat. Tim ${def + 1} mendapat 2 poin.` : `${L ? 'Belum tepat' : 'Waktunya habis'}. Tim ${att + 1} mendapat 1 poin.`} Pertahanan untuk "${a[1]}" adalah ${DEFENSES[a[2]]}.`);
           wrap.querySelector('.pb-skor')?.replaceWith(scoreBar(pts, def)); k++; setTimeout(turn, 3600);
         };
         area.replaceChildren(el('div', { class: 'dl-item serang pilih' }, el('b', null, a[0]), el('span', null, a[1])), clock, el('div', { class: 'dl33-baki dua' }, ctx.rand.shuffle(Object.keys(DEFENSES)).map((L) => onTap(el('button', { class: 'dl-item', type: 'button' }, el('b', null, L), el('span', null, DEFENSES[L])), () => finish(L)))));
-        say(msg, '', `Tim ${def + 1} (pembela): pilih pertahanan dalam 20 detik.`);
+        say(msg, '', `Tim ${def + 1} menjadi pembela. Pilih pertahanan dalam 20 detik.`);
         timer = setInterval(() => { if (!wrap.isConnected) { clearInterval(timer); return; } left--; clock.textContent = String(left); if (left <= 0) finish(null); }, 1000);
       }
     }

@@ -75,7 +75,7 @@ function towerBoard(host, ctx, { map: m, backup = false, max = Infinity, onChang
   function draw() {
     box.innerHTML = mapSvg(m, { towers, backup });
     const h = hits(m, towers); const ok = m.ids.filter((v) => h[v] >= (backup ? 2 : 1)).length;
-    info.textContent = `📡 ${towers.length} menara · ${ok} dari ${m.ids.length} desa terlayani${backup ? ' dua kali' : ''}${towers.length ? ` · menara: ${[...towers].sort().join(', ')}` : ''}`;
+    info.textContent = `📡 ${towers.length} menara · ${ok} dari ${m.ids.length} desa terlayani${backup ? ' dua kali' : ''}${towers.length ? ` · menara di ${[...towers].sort().join(', ')}` : ''}`;
   }
   box.addEventListener('pointerdown', (e) => {
     const g = e.target.closest('[data-v]');
@@ -124,8 +124,8 @@ function reachRound(wrap, ctx, { map: m, done }) {
     tried[v] = m.area(v).length;
     ctx.sound.tap();
     draw();
-    say(msg, 'info', `Menara di ${v} menyalakan ${m.area(v).join(', ')}: ${tried[v]} desa.`);
-    if (goal.every((x) => tried[x])) { fin = true; say(msg, '', `Paling banyak ${top} desa, dari menara di ${goal.join(', ')}. Jadi 12 desa butuh paling sedikit 12 : ${top} = ${Math.ceil(m.ids.length / top)} menara.`); done(); }
+    say(msg, 'info', `Menara di ${v} menyalakan ${m.area(v).join(', ')}, yaitu ${tried[v]} desa.`);
+    if (goal.every((x) => tried[x])) { fin = true; say(msg, '', `Satu menara menyalakan paling banyak ${top} desa, yaitu menara di ${goal.join(', ')}. Jadi, 12 desa membutuhkan paling sedikit 12 : ${top} = ${Math.ceil(m.ids.length / top)} menara.`); done(); }
   });
   wrap.append(tally, box, msg);
   draw();
@@ -143,13 +143,13 @@ function verifyRound(wrap, ctx, { map: m, props, done }) {
   const msg = el('p', { class: 'reveal info' });
   function draw() {
     const p = props[n];
-    fill(card, el('div', { class: 'pp8-kejadian' }, el('small', null, `📋 Usulan ${n + 1} dari ${props.length}`), el('b', null, `${p.who}: menara di ${p.t.join(', ')}`)));
+    fill(card, el('div', { class: 'pp8-kejadian' }, el('small', null, `📋 Usulan ${n + 1} dari ${props.length}`), el('b', null, `${p.who} mengusulkan menara di ${p.t.join(', ')}`)));
     box.innerHTML = mapSvg(m, { towers: p.t, dark: !shown, marks });
   }
   function finish(text) {
     shown = true; wait = true; draw(); ctx.sound.good(); say(msg, '', text); n++;
     if (n === props.length) { fill(tools); done(); return; }
-    setTimeout(() => { if (!box.isConnected) return; marks = []; shown = false; wait = false; draw(); say(msg, 'info', 'Ketuk setiap desa yang masih gelap, atau nyatakan sah.'); }, 2800);
+    setTimeout(() => { if (!box.isConnected) return; marks = []; shown = false; wait = false; draw(); say(msg, 'info', 'Ketuk setiap desa yang masih gelap, atau nyatakan bahwa usulannya sah.'); }, 2800);
   }
   tapMap(box, (v) => {
     if (wait || marks.includes(v)) return;
@@ -158,25 +158,25 @@ function verifyRound(wrap, ctx, { map: m, props, done }) {
     if (lit.has(v)) { ctx.mistake(); shake(box); const by = p.t.filter((t) => m.area(t).includes(v)); say(msg, 'bad', `${v} dilayani menara ${by.join(', ')}.`); return; }
     marks.push(v); ctx.sound.tap(); draw();
     const dark = m.ids.filter((x) => !lit.has(x));
-    if (marks.length === dark.length) finish(`Tidak sah: ${dark.join(', ')} gelap. Cukup periksa ${m.ids.length} desa sekali.`);
+    if (marks.length === dark.length) finish(`Usulannya tidak sah, karena ${dark.join(', ')} masih gelap. Untuk memeriksanya, ${m.ids.length} desa cukup dilihat satu kali.`);
     else say(msg, 'info', `${v} gelap. Ada lagi?`);
   });
   fill(tools, button('✓ Sah, semua menyala', () => {
     if (wait) return;
     const p = props[n];
     const dark = m.ids.filter((x) => !served(m, p.t).has(x));
-    if (dark.length) { ctx.mistake(); shake(box); say(msg, 'bad', 'Belum: masih ada desa yang gelap.'); return; }
-    finish(`Sah: ${p.t.length} menara menyalakan semua ${m.ids.length} desa.`);
+    if (dark.length) { ctx.mistake(); shake(box); say(msg, 'bad', 'Belum sah, karena masih ada desa yang gelap.'); return; }
+    finish(`Usulannya sah, karena ${p.t.length} menara menyalakan semua ${m.ids.length} desa.`);
   }, 'primary'));
   wrap.append(card, box, tools, msg);
-  say(msg, 'info', 'Ketuk setiap desa yang masih gelap, atau nyatakan sah.');
+  say(msg, 'info', 'Ketuk setiap desa yang masih gelap, atau nyatakan bahwa usulannya sah.');
   draw();
 }
 
 // Misi 3: predict the greedy robot (most dark villages, ties to the earliest letter).
 function robotRound14(wrap, ctx, { map: m, done }) {
   const steps = greedy(m);
-  const msg = el('p', { class: 'reveal info' }, '🤖 Robot membangun menara di desa yang menyalakan paling banyak desa gelap (seri: huruf paling awal). Ketuk pilihannya.');
+  const msg = el('p', { class: 'reveal info' }, '🤖 Robot membangun menara di desa yang menyalakan paling banyak desa gelap. Jika jumlahnya sama, robot memilih huruf yang paling awal. Ketuk pilihannya.');
   const b = towerBoard(wrap, ctx, {
     map: m,
     locked: () => b.done,
@@ -188,10 +188,10 @@ function robotRound14(wrap, ctx, { map: m, done }) {
     },
     onChange(towers, all) {
       const s = steps[towers.length - 1];
-      if (!all) { say(msg, 'info', `Menara ${towers.length} di ${s.v}: menyalakan ${s.nw.join(', ')}. Masih gelap: ${s.left.join(', ')}.`); return; }
+      if (!all) { say(msg, 'info', `Menara ke-${towers.length} di ${s.v} menyalakan ${s.nw.join(', ')}. Yang masih gelap adalah ${s.left.join(', ')}.`); return; }
       b.done = true;
       const k = best(m).k;
-      say(msg, '', `Robot: ${towers.length} menara (${towers.join(', ')}).${towers.length > k ? ` Paling sedikit ${k}: robot tidak pernah memikirkan ulang pilihannya.` : ''}`);
+      say(msg, '', `Robot memakai ${towers.length} menara (${towers.join(', ')}).${towers.length > k ? ` Padahal yang paling sedikit ${k}, karena robot tidak pernah memikirkan ulang pilihannya.` : ''}`);
       done();
     },
   });
@@ -204,8 +204,8 @@ function fewestRound(wrap, ctx, { map: m, max = Infinity, start = [], intro, win
   const msg = el('p', { class: 'reveal info' }, intro);
   let fin = false;
   const check = (towers, all) => {
-    if (!all) { say(msg, towers.length >= max ? 'bad' : 'info', towers.length >= max ? `Masih gelap: ${m.ids.filter((v) => !served(m, towers).has(v)).join(', ')}. Bongkar satu menara dan coba lagi.` : intro); return; }
-    if (towers.length > k) { say(msg, 'info', `Semua menyala dengan ${towers.length} menara. Bisa lebih hemat?`); return; }
+    if (!all) { say(msg, towers.length >= max ? 'bad' : 'info', towers.length >= max ? `Yang masih gelap adalah ${m.ids.filter((v) => !served(m, towers).has(v)).join(', ')}. Bongkar satu menara dan coba lagi.` : intro); return; }
+    if (towers.length > k) { say(msg, 'info', `Semua desa menyala dengan ${towers.length} menara. Bisakah lebih hemat?`); return; }
     fin = true; ctx.sound.good(); say(msg, '', win([...towers].sort())); done();
   };
   const b = towerBoard(wrap, ctx, { map: m, max, locked: () => fin, onChange: (t, all) => check(t, all) });
@@ -227,11 +227,11 @@ function eventRound14(wrap, ctx, { events, done }) {
     const tools = el('div', { class: 'kode-baris' });
     fill(area, el('div', { class: 'pp8-kejadian' }, el('small', null, `🃏 Kartu kejadian ${n + 1} dari ${events.length}`), el('b', null, ev.text), el('span', null, 'Susunan lama: D, E, F (3 menara).')), el('div', { class: 'mb-peta kecil', html: mapSvg(ev.map, { towers: ['D', 'E', 'F'], cut: ev.cut || [], fresh: ev.fresh || [] }) }), tools, msg);
     fill(tools, [['⬆️ Naik', 'naik'], ['⬇️ Turun', 'turun'], ['➡️ Tetap', 'tetap']].map(([l, v]) => button(l, (e) => {
-      if (v !== dir) { ctx.mistake(); shake(e?.currentTarget || tools); say(msg, 'bad', 'Periksa lagi desa yang terdampak. Coba lagi.'); return; }
+      if (v !== dir) { ctx.mistake(); shake(e?.currentTarget || tools); say(msg, 'bad', 'Belum tepat. Periksa lagi desa yang terdampak.'); return; }
       ctx.sound.good();
       fill(area);
       const after = () => { n++; if (n < events.length) setTimeout(() => { if (area.isConnected) show(); }, 3000); else done(); };
-      const r = fewestRound(area, ctx, { map: ev.map, start: ['D', 'E', 'F'], intro: `Tebakan benar: ${k} menara. Atur ulang menaranya.`, win: (t) => `${t.join(', ')}: ${k} menara. ${ev.why}`, done: after });
+      const r = fewestRound(area, ctx, { map: ev.map, start: ['D', 'E', 'F'], intro: `Tebakanmu benar, yaitu ${k} menara. Atur ulang menaranya.`, win: (t) => `${t.join(', ')}: ${k} menara. ${ev.why}`, done: after });
       const h = hits(ev.map, ['D', 'E', 'F']);
       if (ev.map.ids.every((x) => h[x] >= 1) && k === 3) r.now();
     })));
@@ -243,9 +243,9 @@ const PETA_LONGSOR = makeMap(DESA, JALAN.filter((x) => x !== 'EH'));
 const PETA_HL = makeMap(DESA, [...JALAN, 'HL']);
 const PETA_M = makeMap({ ...DESA, M: [640, 140] }, [...JALAN, 'JM']);
 const KEJADIAN14 = {
-  longsor: { text: 'Longsor memutus jalan E–H.', map: PETA_LONGSOR, cut: [['E', 'H']], why: 'H kini hanya terjangkau dari H atau I, jadi 3 menara tidak cukup lagi.' },
-  hl: { text: 'Jalan baru dibuka antara H dan L.', map: PETA_HL, fresh: [['H', 'L']], why: 'D, E, F tetap menyalakan semua desa; kini D, F, L juga bisa.' },
-  m: { text: 'Desa baru, M, berdiri di dekat J.', map: PETA_M, fresh: [['J', 'M']], why: '13 desa, dan satu menara paling banyak menyalakan 4, jadi 3 menara (12 desa) tidak cukup.' },
+  longsor: { text: 'Longsor memutus jalan E–H.', map: PETA_LONGSOR, cut: [['E', 'H']], why: 'H sekarang hanya terjangkau dari H atau I, jadi 3 menara tidak cukup lagi.' },
+  hl: { text: 'Jalan baru dibuka antara H dan L.', map: PETA_HL, fresh: [['H', 'L']], why: 'D, E, dan F tetap menyalakan semua desa. Sekarang D, F, dan L juga bisa.' },
+  m: { text: 'Desa baru, M, berdiri di dekat J.', map: PETA_M, fresh: [['J', 'M']], why: 'Sekarang ada 13 desa, dan satu menara menyalakan paling banyak 4 desa, jadi 3 menara (12 desa) tidak cukup.' },
 };
 
 // Web variation: three proposals for a random map, one of them valid.
@@ -262,27 +262,27 @@ function proposals14(m, rand) {
 
 const HEAD14 = {
   jangkau: ['Peta Jangkauan', 'Dua belas desa belum mendapat sinyal. Menara BTS yang dibangun di sebuah desa melayani desa itu dan semua desa yang terhubung langsung dengannya. Coba pasang menara di berbagai desa dan lihat desa yang menyala karena terlayani.'],
-  verifikasi: ['Meja Verifikasi', 'Perusahaan mengusulkan letak menara. Usulan hanya bagus bila semua desa terlayani. Periksa usulan ini dan temukan desa yang masih gelap.'],
+  verifikasi: ['Meja Verifikasi', 'Perusahaan mengusulkan letak menara. Usulan hanya bagus jika semua desa terlayani. Periksa usulan ini dan temukan desa yang masih gelap.'],
   robot: ['Robot Rakus', 'Robot rakus selalu membangun menara di desa yang akan menyalakan paling banyak desa gelap. Tebak desa tempat robot membangun menara berikutnya.'],
-  tiga: ['Tantangan Hemat', 'Setiap menara sangat mahal, jadi menaranya harus sesedikit mungkin. Ketuk desa untuk memasang atau mencabut menara. Berhasil bila semua desa menyala dengan menara sesedikit mungkin.'],
-  kejadian: ['Kartu Kejadian', 'Peta berubah di lapangan, misalnya longsor memutus jalan, jalan baru dibuka, atau desa baru berdiri. Tebak apakah banyak menara yang dibutuhkan naik, turun, atau tetap, lalu atur ulang menaranya.'],
+  tiga: ['Tantangan Hemat', 'Setiap menara sangat mahal, jadi menaranya harus sesedikit mungkin. Ketuk desa untuk memasang atau mencabut menara. Berhasil jika semua desa menyala dengan menara sesedikit mungkin.'],
+  kejadian: ['Kartu Kejadian', 'Peta berubah di lapangan, misalnya longsor memutus jalan, jalan baru dibuka, atau desa baru berdiri. Tebak apakah jumlah menara yang dibutuhkan naik, turun, atau tetap, lalu atur ulang menaranya.'],
   boss: ['Menara Cadangan', 'Supaya sinyal tidak hilang ketika satu menara rusak, setiap desa harus dilayani paling sedikit dua menara. Atur menara supaya syarat ini terpenuhi dengan menara sesedikit mungkin.'],
 };
 
 export default {
   id: 'sma-14-menara-bts',
   title: 'Menara BTS Dua Belas Desa',
-  topic: 'Himpunan dominasi: memeriksa usulan, cara rakus, dan batas bawah',
+  topic: 'Himpunan dominasi, memeriksa usulan, cara rakus, dan batas bawah',
   jenjang: 'sma',
   age: '16–18 th',
   icon: '📡',
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid menentukan daerah layanan menara, memeriksa usulan dengan cepat, menjalankan cara rakus, membuktikan batas bawah dan menemukan susunan terbaik, menghitung banyak pilihan, serta menjelaskan sifat mudah diperiksa, sulit dicari.',
+  goal: 'Murid menentukan daerah layanan menara, memeriksa usulan dengan cepat, dan menjalankan cara rakus. Murid juga membuktikan batas bawah, menemukan susunan terbaik, menghitung jumlah pilihan, serta menjelaskan masalah yang mudah diperiksa tetapi sulit dicari.',
   extraModes: [
     { id: 'peta', icon: '🗺️', label: 'Peta Menara', desc: 'Bangun dan bongkar menara bebas, jalankan cara rakus langkah demi langkah, nyalakan mode cadangan, tunjukkan susunan terbaik, dan buat peta acak 12–20 desa.', create: createMap },
-    { id: 'giliran', icon: '🔁', label: 'Menara Bergiliran', desc: 'Tim bergantian membangun satu menara. Setiap desa baru yang menyala menjadi poin tim, menara yang tidak menyalakan desa baru −1.', create: createTeams },
+    { id: 'giliran', icon: '🔁', label: 'Menara Bergiliran', desc: 'Tim bergantian membangun satu menara. Setiap desa baru yang menyala menjadi poin tim, sedangkan menara yang tidak menyalakan desa baru mengurangi 1 poin.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act menara-bts nd14-main' });
@@ -299,17 +299,17 @@ export default {
       if (r === 0) { head('jangkau', 1); reachRound(wrap, ctx, { map: m, done: () => next(5200) }); }
       else if (r === 1) { head('verifikasi', 2); verifyRound(wrap, ctx, { map: m, props: [{ who: 'Pak Kades', t: ['A', 'D', 'F'] }, { who: 'Karang taruna', t: ['B', 'C', 'E', 'I'] }], done: () => next() }); }
       else if (r === 2) { head('robot', 3); robotRound14(wrap, ctx, { map: m, done: () => next(5200) }); }
-      else if (r === 3) { head('tiga', 4); fewestRound(wrap, ctx, { map: m, max: 3, intro: 'Batas 3 menara: 2 menara paling banyak 8 desa, jadi 3 adalah batas bawah.', win: (t) => `${t.join(', ')}: 12 desa menyala. Dari ${choose(12, 3)} pilihan 3 desa, hanya ini yang berhasil.`, done: () => next(5600) }); }
+      else if (r === 3) { head('tiga', 4); fewestRound(wrap, ctx, { map: m, max: 3, intro: 'Batasnya 3 menara. Dua menara hanya menyalakan paling banyak 8 desa, jadi 3 adalah batas bawah.', win: (t) => `Menara di ${t.join(', ')} menyalakan 12 desa. Dari ${choose(12, 3)} pilihan 3 desa, hanya ini yang berhasil.`, done: () => next(5600) }); }
       else if (r === 4) { head('kejadian', 5); eventRound14(wrap, ctx, { events: [KEJADIAN14.longsor], done: () => next(5600) }); }
       else if (r === 5) { head('kejadian', 5); eventRound14(wrap, ctx, { events: [KEJADIAN14.hl, KEJADIAN14.m], done: () => next(5600) }); }
       else if (r === 6) { head('verifikasi', 2); verifyRound(wrap, ctx, { map: acak, props: acakProps, done: () => next() }); }
       else if (r === 7) { head('robot', 3); robotRound14(wrap, ctx, { map: acak, done: () => next(5200) }); }
-      else if (r === 8) { const k = best(acak).k; head('tiga', 4); fewestRound(wrap, ctx, { map: acak, max: k, intro: `Peta baru, ${acak.ids.length} desa. Batas ${k} menara.`, win: (t) => `${t.join(', ')}: semua menyala. Untuk 50 desa dan 10 menara ada sekitar 10¹⁰ pilihan (100 detik); 100 desa dan 20 menara sekitar 5 × 10²⁰ (170.000 tahun).`, done: () => next(5600) }); }
+      else if (r === 8) { const k = best(acak).k; head('tiga', 4); fewestRound(wrap, ctx, { map: acak, max: k, intro: `Peta baru, ${acak.ids.length} desa. Batas ${k} menara.`, win: (t) => `Menara di ${t.join(', ')} menyalakan semua desa. Untuk 50 desa dan 10 menara ada sekitar 10¹⁰ pilihan (100 detik). Untuk 100 desa dan 20 menara ada sekitar 5 × 10²⁰ pilihan (170.000 tahun).`, done: () => next(5600) }); }
       else {
         head('boss', 'Bos');
-        const msg = el('p', { class: 'reveal info' }, '12 desa × 2 layanan = 24, dan satu menara paling banyak 4 layanan: paling sedikit 6. Tetapi 6 ternyata tidak cukup. Susun 7 menara.');
+        const msg = el('p', { class: 'reveal info' }, 'Dibutuhkan 12 desa × 2 layanan = 24 layanan, dan satu menara memberi paling banyak 4 layanan, jadi paling sedikit 6 menara. Namun, 6 ternyata tidak cukup. Susun 7 menara.');
         let fin = false;
-        towerBoard(wrap, ctx, { map: m, backup: true, max: 7, locked: () => fin, onChange(towers, all) { if (all) { fin = true; ctx.sound.good(); say(msg, '', `${[...towers].sort().join(', ')}: setiap desa dilayani dua menara. 6 tidak cukup, jadi 7 paling sedikit; ada ${best(m, 2).sols.length} susunan seperti ini.`); next(5600); } } });
+        towerBoard(wrap, ctx, { map: m, backup: true, max: 7, locked: () => fin, onChange(towers, all) { if (all) { fin = true; ctx.sound.good(); say(msg, '', `${[...towers].sort().join(', ')} membuat setiap desa dilayani dua menara. Enam menara tidak cukup, jadi yang paling sedikit adalah 7. Ada ${best(m, 2).sols.length} susunan seperti ini.`); next(5600); } } });
         wrap.append(msg);
       }
     }
@@ -331,7 +331,7 @@ function createMap(root, ctx) {
   function reset() {
     clearInterval(timer);
     host.replaceChildren();
-    b = towerBoard(host, ctx, { map: m, backup, onChange(towers, all) { if (all) { const k = best(m, backup ? 2 : 1).k; say(out, towers.length === k ? '' : 'info', `Semua terlayani dengan ${towers.length} menara${towers.length === k ? ': paling sedikit!' : `; paling sedikit ${k}`}.`); if (towers.length === k) ctx.sound.win(); } } });
+    b = towerBoard(host, ctx, { map: m, backup, onChange(towers, all) { if (all) { const k = best(m, backup ? 2 : 1).k; say(out, towers.length === k ? '' : 'info', `Semua desa terlayani dengan ${towers.length} menara${towers.length === k ? ', dan itu yang paling sedikit!' : `, sedangkan yang paling sedikit ${k}.`}`); if (towers.length === k) ctx.sound.win(); } } });
     out.textContent = '';
     drawTools();
   }
@@ -345,9 +345,9 @@ function createMap(root, ctx) {
       onTap(el('button', { class: 'seg-btn', type: 'button' }, '▶️ Cara rakus'), () => {
         clearInterval(timer); b.reset();
         const steps = greedy(m); let k = 0;
-        timer = setInterval(() => { if (!wrap.isConnected || k >= steps.length) { clearInterval(timer); if (wrap.isConnected) say(out, '', `Cara rakus: ${steps.length} menara (${steps.map((s) => s.v).join(', ')}); paling sedikit ${best(m).k}.`); return; } const s = steps[k++]; b.set([...b.towers, s.v]); say(out, 'info', `Menara ${k} di ${s.v}: desa baru ${s.nw.join(', ')}.`); }, 1000);
+        timer = setInterval(() => { if (!wrap.isConnected || k >= steps.length) { clearInterval(timer); if (wrap.isConnected) say(out, '', `Cara rakus: ${steps.length} menara (${steps.map((s) => s.v).join(', ')}); paling sedikit ${best(m).k}.`); return; } const s = steps[k++]; b.set([...b.towers, s.v]); say(out, 'info', `Menara ke-${k} di ${s.v} menyalakan desa baru ${s.nw.join(', ')}.`); }, 1000);
       }),
-      onTap(el('button', { class: 'seg-btn', type: 'button' }, '🏁 Terbaik'), () => { clearInterval(timer); const r = best(m, backup ? 2 : 1); b.set(r.sols[0]); say(out, '', `Paling sedikit ${r.k} menara; ada ${r.sols.length} susunan seperti ini (dari ${fmtNum(choose(m.ids.length, r.k))} pilihan ${r.k} desa).`); }),
+      onTap(el('button', { class: 'seg-btn', type: 'button' }, '🏁 Terbaik'), () => { clearInterval(timer); const r = best(m, backup ? 2 : 1); b.set(r.sols[0]); say(out, '', `Paling sedikit dibutuhkan ${r.k} menara. Ada ${r.sols.length} susunan seperti ini (dari ${fmtNum(choose(m.ids.length, r.k))} pilihan ${r.k} desa).`); }),
       onTap(el('button', { class: 'seg-btn', type: 'button' }, '↩️ Bongkar semua'), () => { clearInterval(timer); b.reset(); out.textContent = ''; }));
   }
   wrap.append(el('p', { class: 'prompt' }, 'Peta menara BTS'), tools, host, out);
@@ -364,7 +364,7 @@ function createTeams(root, ctx) {
     let team = 0;
     let fin = false;
     const head = el('div');
-    const msg = el('p', { class: 'reveal hint' }, 'Ketuk satu desa untuk membangun menara. Setiap desa baru yang menyala +1; menara yang tidak menyalakan desa baru −1.');
+    const msg = el('p', { class: 'reveal hint' }, 'Ketuk satu desa untuk membangun menara. Setiap desa baru yang menyala menambah 1 poin. Menara yang tidak menyalakan desa baru mengurangi 1 poin.');
     const drawHead = () => head.replaceChildren(scoreBar(pts, team), el('p', { class: 'prompt' }, `Giliran Tim ${team + 1}`));
     wrap.replaceChildren(head);
     drawHead();
@@ -376,13 +376,13 @@ function createTeams(root, ctx) {
         const before = served(m, towers.filter((x) => x !== v));
         const nw = m.area(v).filter((x) => !before.has(x)).length;
         pts[team] += nw || -1;
-        say(msg, nw ? '' : 'bad', nw ? `Tim ${team + 1}: ${nw} desa baru, +${nw}.` : `Tim ${team + 1}: tidak ada desa baru, −1.`);
+        say(msg, nw ? '' : 'bad', nw ? `Tim ${team + 1} menyalakan ${nw} desa baru dan mendapat ${nw} poin.` : `Tim ${team + 1} tidak menyalakan desa baru, jadi poinnya berkurang 1.`);
         if (nw) ctx.sound.good(); else ctx.sound.bad();
         team = (team + 1) % n; drawHead();
         if (all) {
           fin = true;
           const k = best(m).k;
-          setTimeout(() => finishBoard(wrap, ctx, { title: `Semua desa terlayani dengan ${towers.length} menara; paling sedikit ${k}.`, pts, again: () => pickTeams(wrap, 'Menara Bergiliran', start) }), 2600);
+          setTimeout(() => finishBoard(wrap, ctx, { title: `Semua desa terlayani dengan ${towers.length} menara, sedangkan yang paling sedikit ${k}.`, pts, again: () => pickTeams(wrap, 'Menara Bergiliran', start) }), 2600);
         }
       },
     });
