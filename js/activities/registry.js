@@ -166,6 +166,22 @@ import paudTanyaDulu from './paud-36-tanya-dulu.js';
 import sdaTanamPadi from './sda-14-tanam-padi.js';
 import sdaGambarPerintah from './sda-15-gambar-perintah.js';
 import sdaGerakBernama from './sda-16-gerak-bernama.js';
+import sdaAntre from './sda-17-antre-puskesmas.js';
+import sdaPerahuKertas from './sda-18-perahu-kertas.js';
+import sdaKalender from './sda-19-rahasia-kalender.js';
+import sdaRobotSurat from './sda-20-robot-surat.js';
+import sdaKucingHilang from './sda-21-kucing-hilang.js';
+import sdaTebakStempel from './sda-22-tebak-stempel.js';
+import sdaPohonTanya from './sda-23-pohon-tanya.js';
+import sdaPapanSkor from './sda-24-papan-skor.js';
+import sdaDudukDiMana from './sda-25-duduk-di-mana.js';
+import sdaPenjagaSawah from './sda-26-penjaga-sawah.js';
+import sdaBajuKarnaval from './sda-27-baju-karnaval.js';
+import sdaBonekaJari from './sda-28-boneka-jari.js';
+import sdaKerjaBakti from './sda-29-kerja-bakti.js';
+import sdaPapanPermainan from './sda-30-papan-permainan.js';
+import sdaIzinFoto from './sda-31-izin-foto.js';
+import sdaFotoGabungan from './sda-32-foto-gabungan.js';
 import sdlUbinTeras from './sdl-19-ubin-teras.js';
 import sdlPilahSampah from './sdl-20-pilah-sampah.js';
 import sdlCelengan from './sdl-21-celengan.js';
@@ -257,6 +273,10 @@ export const activities = [
   paudMesinAjaib, paudLaguGambar, paudBusHalte, paudPemilikPayung,
   paudMenariBerdua, paudSiangMalam, paudLayarIstirahat, paudTanyaDulu,
   sdaTanamPadi, sdaGambarPerintah, sdaGerakBernama,
+  sdaAntre, sdaPerahuKertas, sdaKalender, sdaRobotSurat,
+  sdaKucingHilang, sdaTebakStempel, sdaPohonTanya, sdaPapanSkor,
+  sdaDudukDiMana, sdaPenjagaSawah, sdaBajuKarnaval, sdaBonekaJari,
+  sdaKerjaBakti, sdaPapanPermainan, sdaIzinFoto, sdaFotoGabungan,
   sdlUbinTeras, sdlPilahSampah, sdlCelengan, sdlSampaiPenuh, sdlRobotLabirin, sdlTangkapMangga, sdlMotifTenun, sdlDaftarBelanja, sdlSyaratWahana, sdlSegiBanyak,
   sdlKuisBuatanku, sdlLampuPenyeberangan, sdlDetektifBug, sdlCeritaInteraktif,
   smaRapikanKode,

@@ -283,7 +283,7 @@ export const PENGANTAR = {
   "Ayo kita cari apa yang membingungkan di panel lift, rancang panel yang lebih baik, lalu uji rancanganmu pada teman."
  ],
  "sda-14-tanam-padi": [
-  "Musim tanam sudah tiba di Desa Sukamakmur (rekaan). Pak Darto harus menanam bibit padi di banyak petak sawah. Biasanya, beliau menanam sambil membungkuk dari pagi sampai siang. Karena itu, tahun ini beliau mencoba memakai robot penanam padi milik kelompok tani. Robot itu hanya mengerti dua kartu perintah. Kartu <b>MAJU</b> menyuruh robot pindah satu petak ke depan. Kartu <b>TANAM</b> menyuruh robot menanam satu bibit di petak tempat ia berada.",
+  "Musim tanam sudah tiba di Desa Sukamakmur (rekaan). Pak Darto harus menanam bibit padi di banyak petak sawah. Biasanya, beliau menanam sambil membungkuk dari pagi sampai siang. Karena itu, tahun ini beliau mencoba memakai robot penanam padi milik kelompok tani. Robot itu hanya mengerti perintah dari kartu. Kartu <b>MAJU</b> menyuruh robot pindah satu petak ke depan. Kartu <b>TANAM</b> menyuruh robot menanam satu bibit di petak tempat ia berada.",
   "Sawah Pak Darto panjang. Kalau setiap kartu ditulis satu per satu, programnya akan menjadi panjang sekali. Karena itu, pemrogram meringkas perintah yang sama dengan kartu <b>ULANGI … KALI</b>. Namun, angka ulangannya harus tepat. Kalau angkanya kurang, akan ada petak yang tidak ditanami. Kalau urutan kartunya salah, bibit bisa jatuh di pematang.",
   "Ayo, tulis program untuk robot itu. Ringkas programnya dengan kartu ULANGI, lalu hitung bibit yang ditanam. Setelah itu, temukan kesalahan pada program yang membuat ada petak yang terlewat."
  ],
@@ -296,6 +296,86 @@ export const PENGANTAR = {
   "Kelas 3 akan menampilkan senam kreasi di pentas seni akhir semester. Bu Guru menuliskan urutan gerakannya di karton besar. Ternyata ada rangkaian gerakan yang muncul berkali-kali, misalnya tangan ke atas, kaki dibuka, lalu tepuk. Setiap kali rangkaian itu muncul, Bu Guru harus menulis ketiga gerakannya lagi, dan kartonnya cepat penuh.",
   "Bu Guru lalu memberi nama pada rangkaian itu: <b>Bintang</b>. Artinya cukup ditulis sekali. Setelah itu, setiap kali ada tulisan \"Bintang\", semua murid tahu harus melakukan ketiga gerakannya. Pemrogram komputer juga memberi nama pada sekumpulan perintah. Kumpulan perintah yang diberi nama disebut <b>prosedur</b>. Kalau isinya perlu diubah, cukup diubah di satu tempat.",
   "Ayo jalankan tarian yang memakai gerakan bernama, hitung gerakan yang dihemat, ubah arti sebuah gerakan, lalu buat gerakan bernamamu sendiri."
+ ],
+ "sda-17-antre-puskesmas": [
+  "Pagi ini, Deni batuk. Ibu mengajaknya ke puskesmas di Desa Sukamakmur (rekaan). Ternyata, ruang tunggu sudah ramai. Di dekat pintu masuk, ada kotak berisi kartu nomor antrean. Setiap pasien yang datang mengambil satu kartu, lalu duduk di bangku.",
+  "Bu Dian, perawat puskesmas, memanggil pasien satu per satu. Pasien yang datang lebih dulu dipanggil lebih dulu. Pasien yang baru datang menunggu di belakang. Susunan giliran seperti ini disebut <b>antrean</b>. Dengan antrean, semua orang mendapat giliran, dan tidak ada yang berebut.",
+  "Komputer juga memakai antrean. Mesin pencetak, misalnya, mencetak kertas yang dikirim lebih dulu. Ayo, bantu Bu Dian mengatur antrean pagi ini. Tulis nomor antrean setiap pasien, lalu majukan antreannya. Setelah itu, buat aturan yang adil untuk pasien gawat darurat."
+ ],
+ "sda-18-perahu-kertas": [
+  "Hujan baru saja reda di Desa Sukamakmur (rekaan). Air mengalir deras di parit depan rumah Farel. Farel ingin membuat perahu kertas, lalu melayarkannya di parit itu. Ia menemukan petunjuk melipat perahu di buku lama milik kakaknya.",
+  "Farel melipat kertas sambil membaca petunjuk itu satu per satu. Namun, perahunya tidak jadi. Kertasnya malah kusut. Ternyata, satu baris petunjuk luntur terkena tetesan air. Satu langkah hilang!",
+  "Petunjuk yang berurutan seperti itu mirip dengan program komputer. Komputer mengerjakan langkah satu per satu, tepat seperti yang tertulis. Kalau satu langkah hilang, hasilnya menjadi salah. Ayo, cari langkah yang hilang di petunjuk Farel. Lalu, tulis langkah itu supaya temanmu berhasil membuat perahu."
+ ],
+ "sda-19-rahasia-kalender": [
+  "Di dinding kelas 2 tergantung sebuah kalender besar. Bu Laksmi menempelkan stiker pada tanggal kegiatan kelas. Ada stiker buku, stiker bola, dan stiker bus. Namun, stiker itu menutupi angka tanggalnya.",
+  "Komang ingin tahu tanggal berapa kelasnya naik bus ke museum. Ia tidak perlu melepas stiker itu karena kalender memiliki pola rahasia. Kalau kita melangkah ke kanan, tanggalnya berubah dengan aturan yang tetap. Kalau kita melangkah ke bawah, tanggalnya juga berubah dengan aturan yang tetap.",
+  "Orang yang menemukan pola dapat mengetahui banyak hal tanpa menghitung satu per satu. Komputer juga bekerja dengan pola dan aturan seperti itu. Ayo, temukan pola rahasia kalender! Isi tanggal yang tertutup, lalu cari tanggal tiga minggu lagi tanpa menunjuk satu per satu."
+ ],
+ "sda-20-robot-surat": [
+  "Di kantor pos kampung ada robot kecil bernama Popo. Setiap pagi, Pak Usman menitipkan surat kepada Popo. Popo lalu mengantarkan surat itu ke rumah warga.",
+  "Popo hanya mengerti tiga perintah, yaitu MAJU, BELOK KIRI, dan BELOK KANAN. Kiri dan kanan itu dihitung dari arah hadap Popo sendiri. Kalau Popo menghadap ke arahmu, kanan Popo tidak sama dengan kananmu. Robot sungguhan juga bergerak menurut arah hadapnya sendiri.",
+  "Wayan ingin membantu Pak Usman menulis program untuk Popo. Namun, satu perintah yang keliru membuat surat sampai ke rumah yang salah. Ayo, bantu Wayan! Jalankan program Popo, tulis program baru, lalu cari perintah yang keliru."
+ ],
+ "sda-21-kucing-hilang": [
+  "Tari tinggal di Gang Melati, Desa Sukamakmur (rekaan). Sejak hari Minggu sore, Moli, kucing kesayangannya, tidak pulang. Moli belum pernah pergi selama itu. Tari ingin menempel poster supaya tetangga ikut mencari Moli.",
+  "Tari menulis cerita yang panjang tentang Moli. Namun, orang yang lewat hanya membaca poster sebentar. Poster yang terlalu panjang tidak akan dibaca sampai habis. Jadi, Tari harus memilih informasi yang penting saja, yaitu informasi yang membantu orang mengenali Moli.",
+  "Pembuat peta dan pembuat aplikasi juga memilih hal yang penting. Mereka menyimpan hal yang berguna dan meninggalkan hal yang tidak perlu. Ayo, bantu Tari! Pilih informasi yang penting, lalu buat poster yang singkat dan jelas."
+ ],
+ "sda-22-tebak-stempel": [
+  "Kelas Zahra ingin menghias pojok baca dengan kain bercap. Bu Maya membawa stempel dari pelepah pisang, belimbing, dan daun. Ia juga membawa selembar kain panjang yang berkotak-kotak. Setiap kotak di kain itu akan diisi satu cap.",
+  "Supaya polanya rapi, Bu Maya menulis program cap. Program itu berisi kartu CAP, kartu GESER, dan kartu ULANGI. Mesin cap kain di pabrik juga bekerja dengan program seperti itu. Zahra penasaran, seperti apa kain itu nanti? Ternyata, hasilnya bisa ditebak sebelum kain dicap.",
+  "Pemrogram juga membaca program dulu dan menebak hasilnya sebelum menjalankannya. Dengan begitu, kesalahan terlihat sebelum cat telanjur menempel di kain. Ayo, baca programnya, tebak hasilnya, lalu buktikan dengan stempel!"
+ ],
+ "sda-23-pohon-tanya": [
+  "Pagi itu, kelas Ucok memungut daun yang gugur di halaman sekolah. Ada daun yang lebar, ada yang sempit, dan ada yang tepinya bergerigi. Ucok memegang sehelai daun, tetapi ia tidak tahu namanya.",
+  "Bu Indah tidak langsung memberi tahu. Beliau menggambar pohon tanya di papan tulis. Pohon tanya berisi pertanyaan yang jawabannya hanya ya atau tidak. Setiap jawaban membawa kita ke cabang berikutnya, sampai nama daun itu ditemukan.",
+  "Komputer juga dapat mengenali benda dengan bertanya selangkah demi selangkah seperti itu. Buku pengenal tumbuhan memakai pertanyaan bercabang yang sama. Ayo, ikuti pohon tanya untuk enam daun, lalu buat pohon tanyamu sendiri!"
+ ],
+ "sda-24-papan-skor": [
+  "Hari Sabtu, kelas Reza bermain lempar gelang di halaman sekolah. Gelang yang masuk ke botol dekat bernilai 1 poin. Gelang yang masuk ke botol jauh bernilai 3 poin. Gelang yang meleset tidak menambah poin.",
+  "Reza menjadi penjaga papan skor Tim Merah. Papan skor itu hanya memuat satu angka. Setiap kali gelang masuk, Reza menghapus angka lama, lalu menulis angka baru. Kalau ia lupa sekali saja, skor timnya menjadi salah sampai akhir.",
+  "Komputer juga menyimpan angka yang berubah-ubah, misalnya skor dalam permainan. Tempat penyimpanan seperti itu disebut variabel. Isinya selalu satu nilai, yaitu nilai yang paling baru. Ayo, jaga papan skor, cari angka yang lupa diganti, lalu mainkan permainannya!"
+ ],
+ "sda-25-duduk-di-mana": [
+  "Malam Minggu ini ada layar tancap di lapangan Desa Sukamakmur (rekaan). Layar tancap adalah acara menonton film bersama di lapangan. Layarnya kain putih yang dibentangkan di antara dua tiang bambu.",
+  "Ani, Budi, Cici, dan Dito mendapat empat kursi di baris depan. Kursi itu bernomor 1 sampai 4, dari kiri ke kanan. Namun, Pak Hasan tidak langsung menunjukkan kursi mereka. Beliau memberi beberapa petunjuk. Dari petunjuk itu, mereka harus mencari kursi masing-masing.",
+  "Komputer dapat memecahkan teka-teki seperti ini. Caranya, komputer memeriksa setiap petunjuk, lalu membuang susunan yang tidak cocok. Susunan yang tersisa adalah jawabannya. Ayo, periksa petunjuk, pecahkan teka-teki kursi, lalu buat teka-tekimu sendiri!"
+ ],
+ "sda-26-penjaga-sawah": [
+  "Padi di sawah Pak Darma mulai menguning. Burung pipit datang berkelompok untuk memakan bulir padi. Pak Darma tidak dapat menjaga sawah sepanjang hari.",
+  "Karena itu, Pak Darma membuat orang-orangan sawah otomatis bernama Si Jaga. Si Jaga tidak bergerak terus-menerus. Ia diam dan menunggu. Begitu ada kejadian, Si Jaga menjalankan aturan yang cocok. Contohnya, ketika burung hinggap, tangan Si Jaga bergoyang.",
+  "Banyak alat bekerja dengan cara seperti itu. Bel sekolah berbunyi ketika tombolnya ditekan. Pintu toko terbuka ketika ada orang datang. Nyoman, anak Pak Darma, ingin mengenal semua aturan Si Jaga. Ayo, baca aturan itu bersama Nyoman, lalu tambahkan aturan yang masih kurang!"
+ ],
+ "sda-27-baju-karnaval": [
+  "Sekolah Dea akan mengikuti karnaval hari kemerdekaan. Regu Dea berisi enam anak. Bu Hasna, guru mereka, membuka peti kostum sekolah.",
+  "Di dalam peti ada tiga macam atasan dan dua macam bawahan. Atasan adalah baju untuk badan bagian atas. Bawahan dipakai dari pinggang ke bawah. Setiap macam baju tersedia dalam jumlah banyak. Bu Hasna ingin setiap anak memakai pasangan baju yang berbeda. Apakah pasangannya cukup untuk enam anak?",
+  "Dea mencatat semua pasangan, tetapi catatannya acak. Ada pasangan yang ditulis dua kali, dan ada pasangan yang terlewat. Komputer juga sering harus mencoba semua kemungkinan. Supaya tidak ada yang terlewat, komputer mencoba dengan urutan yang rapi. Ayo, bantu Dea mencatat semua pasangan baju dengan rapi!"
+ ],
+ "sda-28-boneka-jari": [
+  "Elok dan Johan akan tampil di pentas boneka jari. Elok memainkan Kelinci, dan Johan memainkan Gajah.",
+  "Setiap boneka memiliki naskah. Naskah itu berupa deret kartu perintah. Guru bertepuk untuk memberi ketukan. Pada setiap ketukan, setiap boneka menjalankan satu kartu.",
+  "Saat latihan, Kelinci dan Gajah berbicara pada ketukan yang sama. Suara mereka bertabrakan, dan penonton menjadi bingung. Komputer juga sering menjalankan dua program sekaligus. Supaya tidak bertabrakan, salah satu program harus menunggu. Ayo, bantu Elok dan Johan menaruh kartu TUNGGU di tempat yang tepat!"
+ ],
+ "sda-29-kerja-bakti": [
+  "Besok ada lomba kebersihan kelas. Kelas Ilham dan Uli mengadakan kerja bakti. Pak Anwar menulis enam pekerjaan di papan tulis.",
+  "Waktu kerja bakti hanya 30 menit. Jika pekerjaan dikerjakan satu per satu, waktunya tidak cukup. Karena itu, kelas dibagi menjadi dua kelompok. Kedua kelompok bekerja pada waktu yang sama. Namun, ada satu aturan. Lantai harus selesai disapu dahulu, baru boleh dipel.",
+  "Komputer juga sering membagi pekerjaan besar menjadi beberapa bagian. Bagian-bagian itu dikerjakan bersamaan supaya cepat selesai. Ayo, bantu Ilham dan Uli membagi pekerjaan dengan cermat!"
+ ],
+ "sda-30-papan-permainan": [
+  "Kelas Seno dan Titi mendapat tugas membuat permainan papan. Seno menggambar jalan berpetak dari MULAI sampai SELESAI. Ia menambahkan petak jembatan dan petak lumpur.",
+  "Namun, papan saja belum cukup. Sebuah permainan memerlukan aturan yang jelas. Tanpa aturan, para pemain akan bingung. Karena itu, Seno menulis aturannya pada kartu.",
+  "Permainan di komputer juga dibuat dengan cara itu. Pembuatnya menulis aturan yang diulang sampai permainan selesai. Ayo, mainkan papan Seno, lalu buat papanmu sendiri!"
+ ],
+ "sda-31-izin-foto": [
+  "Sore ini Aldi dipinjami ponsel Ayah. Ia senang karena boleh memotret. Aldi pun berkeliling di taman bermain dekat rumahnya.",
+  "Aldi memotret Koko yang sedang bermain bola. Koko terkejut dan menutup wajahnya. Ternyata tidak semua orang senang difoto. Foto di ponsel juga mudah tersebar kepada banyak orang.",
+  "Karena itu, pemotret yang baik selalu meminta izin. Izin dulu, baru foto. Ayo, bantu Aldi memotret dengan sopan!"
+ ],
+ "sda-32-foto-gabungan": [
+  "Paman Wira memperlihatkan sebuah foto di ponselnya. Di foto itu, seekor ikan berdiri di atas pohon! Mila dan Oki tertawa, lalu menjadi ragu.",
+  "Foto di layar ternyata mudah diubah. Dua gambar dapat digunting, lalu digabung menjadi satu. Hasilnya disebut foto gabungan. Foto gabungan boleh dibuat untuk bercanda. Namun, ada juga orang yang membuatnya untuk menipu.",
+  "Karena itu, kita perlu memeriksa foto yang aneh. Ayo, belajar memeriksa foto dengan tiga pertanyaan!"
  ],
  "sdl-01-lampu-gapura": [
   "Menjelang 17 Agustus, Karang Taruna di kampungmu menghias gapura dengan bendera, umbul-umbul, dan lima lampu bulat yang berjajar. Kak Bima, ketua panitia, punya ide: lampu-lampu itu dipakai untuk menampilkan angka, misalnya tanggal dan bulan kemerdekaan, supaya warga yang lewat bisa membacanya. Masalahnya, lampunya hanya lima, dan setiap lampu hanya bisa <b>menyala</b> atau <b>mati</b>. Bagaimana lima lampu bisa menampilkan angka sampai puluhan?",
@@ -1138,6 +1218,22 @@ export const KATEGORI = {
  "paud-33-menari-berdua": "coding",
  "paud-34-siang-malam": "coding",
  "paud-35-layar-istirahat": "literasi",
- "paud-36-tanya-dulu": "literasi"
+ "paud-36-tanya-dulu": "literasi",
+ "sda-17-antre-puskesmas": "ct",
+ "sda-18-perahu-kertas": "coding",
+ "sda-19-rahasia-kalender": "ct",
+ "sda-20-robot-surat": "coding",
+ "sda-21-kucing-hilang": "ct",
+ "sda-22-tebak-stempel": "coding",
+ "sda-23-pohon-tanya": "ct",
+ "sda-24-papan-skor": "coding",
+ "sda-25-duduk-di-mana": "ct",
+ "sda-26-penjaga-sawah": "coding",
+ "sda-27-baju-karnaval": "ct",
+ "sda-28-boneka-jari": "coding",
+ "sda-29-kerja-bakti": "ct",
+ "sda-30-papan-permainan": "coding",
+ "sda-31-izin-foto": "literasi",
+ "sda-32-foto-gabungan": "literasi"
 };
 export const PENGAYAAN = ["sda-08-timbangan", "sda-09-gambar-rahasia", "sda-13-tombol-lift", "sdl-01-lampu-gapura", "sdl-02-piksel-warna", "sdl-03-sandi-senter", "sdl-04-hemat-kuota", "sdl-05-anyaman-rusak", "sdl-09-rel-kereta", "sdl-13-kurir-kampung", "sdl-14-merpati-pos", "sdl-15-mesin-kantin", "sma-14-menara-bts", "sma-15-pipa-air", "sma-17-plat-nomor", "sma-21-sandi-berkunci", "sma-22-arisan-jujur", "smp-04-lagu-mampat", "smp-05-angka-cek", "smp-06-tebak-huruf", "smp-13-meja-bundar", "smp-16-gerbang-tol", "smp-18-sandi-geser", "smp-19-aplikasi-jadwal"];
