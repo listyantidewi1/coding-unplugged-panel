@@ -63,7 +63,7 @@ const HEAD45 = {
   tabel: ['Tabel Kurung', 'Fungsi kurung_seimbang mengembalikan True jika semua kurung berpasangan dengan benar, dan False jika tidak. Cap hasil setiap rumus, lalu uji versi Dodi yang lupa memeriksa apakah tumpukan kosong.', 'Dodi lupa memeriksa kosong()!'],
   raksasa: ['Antrean Raksasa', 'Antrean yang dibuat dengan list memakai pop(0) untuk melayani. Setelah pasien terdepan diambil, semua pasien lain harus bergeser satu tempat. Layani dengan pop(0) dan hitung geserannya jika pasiennya ratusan ribu.', 'Pasiennya ratusan ribu!'],
   waktu: ['Geser atau Tidak', 'deque dari library collections dibuat khusus untuk antrean. popleft() hanya memindahkan penanda depan, sehingga tidak ada yang bergeser. Bandingkan jumlah geseran pop(0) dengan popleft().', 'Antreanku makin panjang…'],
-  ganti: ['Ganti Mesin Diam-Diam', 'Program loket memakai kelas Antrean hanya lewat method-nya. Karena itu, isi kelas bisa diganti dengan deque tanpa mengubah program loket. Ganti isi kelas Antrean dengan deque.', 'Program loket jangan sampai rusak!'],
+  ganti: ['Ganti Mesin Diam-Diam', 'Program loket memakai kelas Antrean hanya lewat metodenya. Karena itu, isi kelas bisa diganti dengan deque tanpa mengubah program loket. Ganti isi kelas Antrean dengan deque.', 'Program loket jangan sampai rusak!'],
   bos: ['Dua Tumpukan Jadi Antrean', 'Antrean juga bisa dibuat dari dua tumpukan, masuk dan keluar. Jika tumpukan keluar kosong, semua isi tumpukan masuk dituang ke sana sehingga urutannya terbalik. Jadilah AntreanDuaTumpukan untuk setiap perintah datang dan layani.', 'Antrean dari dua tumpukan? Mustahil!'],
 };
 const msg45 = (t) => el('p', { class: 'reveal info' }, t);

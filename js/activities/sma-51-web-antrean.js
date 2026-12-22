@@ -114,12 +114,12 @@ const HEAD51 = {
   klik: ['Tiga Klik Pertama', 'Sekarang halaman sudah jadi. Setiap klik tombol Ambil nomor menambah variabel terakhir dan menampilkan nomor warga di layar. Klik Ambil nomor tiga kali dan amati nilai terakhir serta layarnya.', 'getElementById menyerahkanku tanpa protes!'],
   tangkap: ['Tangkap Si Null', 'getElementById mencari elemen dengan id tertentu. Jika id di JavaScript berbeda satu huruf saja dengan id di HTML, hasilnya null, artinya tidak ada apa-apa, dan tombol tidak bekerja. Cari baris yang menghasilkan null, lalu perbaiki id-nya.', 'Garis bawah atau tanda hubung? Hihi.'],
   petugas: ['Tombol Petugas', 'Petugas perlu tombol Panggil untuk memanggil nomor berikutnya. Penangan kejadian adalah fungsi yang dijalankan ketika tombol diklik. Lengkapi id, jenis kejadian, dan syaratnya, lalu jalankan kejadian 1–5.', 'Panggil terus, walau antrean kosong!'],
-  sisa: ['Antrean Habis', 'Bagaimana kalau petugas memanggil terus padahal semua warga sudah dilayani? Syarat dipanggil < terakhir mencegah nomor hantu. Jalankan kejadian 6–9, lalu ramalkan apa yang terjadi kalau Dodi menggantinya menjadi if (true).', 'Dodi menulis true, aku senang!'],
-  bangun: ['Kapan Kode Bangun?', 'Urutan baca peramban penting. Kalau script ditaruh di head, kode berjalan sebelum tombol dibuat, sehingga getElementById mendapat null. Pindahkan script ke head, muat ulang, dan amati galatnya.', 'Tombolnya belum lahir ketika kode jalan!'],
-  ulang: ['Tombol Muat Ulang', 'Variabel JavaScript hanya hidup selama halaman terbuka. Kalau tablet dimuat ulang, nomor kembali ke nol dan warga bisa mendapat nomor ganda. Ambil nomor sampai A5, lalu tekan Muat Ulang dan lihat akibatnya.', 'Muat ulang, semua lupa!'],
-  uji: ['Penulis lawan Penguji', 'Petugas ingin tombol Ulangi untuk memanggil nomor yang sama sekali lagi. Satu pemain menyusun penangannya, pemain lain menjadi penguji yang mencari kejadian yang membuatnya salah, misalnya Ulangi sebelum ada panggilan.', 'Ulangi sebelum ada panggilan? Coba saja!'],
+  sisa: ['Antrean Habis', 'Bagaimana jika petugas memanggil terus, padahal semua warga sudah dilayani? Syarat dipanggil < terakhir mencegah nomor hantu. Jalankan kejadian 6–9, lalu ramalkan apa yang terjadi jika Dodi menggantinya menjadi if (true).', 'Dodi menulis true, aku senang!'],
+  bangun: ['Kapan Kode Bangun?', 'Urutan baca peramban penting. Jika script ditaruh di head, kode berjalan sebelum tombol dibuat, sehingga getElementById mendapat null. Pindahkan script ke head, muat ulang, dan amati error-nya.', 'Tombolnya belum lahir ketika kode jalan!'],
+  ulang: ['Tombol Muat Ulang', 'Variabel JavaScript hanya hidup selama halaman terbuka. Jika tablet dimuat ulang, nomor kembali ke nol dan warga bisa mendapat nomor ganda. Ambil nomor sampai A5, lalu tekan Muat Ulang dan lihat akibatnya.', 'Muat ulang, semua lupa!'],
+  uji: ['Penulis lawan Penguji', 'Petugas ingin tombol Ulangi untuk memanggil nomor yang sama sekali lagi. Satu pemain menyusun penangannya, dan pemain lain menjadi penguji yang mencari kejadian yang membuatnya salah, misalnya Ulangi sebelum ada panggilan.', 'Ulangi sebelum ada panggilan? Coba saja!'],
   bug: ['Bug Tersembunyi', 'Halaman antrean ini tidak bekerja dan konsol menunjukkan error. Kesalahan satu huruf di HTML atau JavaScript sudah cukup untuk merusaknya. Ketuk baris penyebabnya.', 'Satu huruf saja sudah cukup.'],
-  bos: ['Nomor yang Tak Terlupa', 'localStorage adalah tempat simpan kecil di peramban yang tetap ada walau halaman dimuat ulang. Susun kode yang menyimpan dan membaca nomor terakhir di localStorage, supaya antrean tidak kembali ke nol.', 'Muat ulang menghapus semuanya!'],
+  bos: ['Nomor yang Tak Terlupa', 'localStorage adalah tempat simpan kecil di peramban yang tetap ada meskipun halaman dimuat ulang. Susun kode yang menyimpan dan membaca nomor terakhir di localStorage, supaya antrean tidak kembali ke nol.', 'Muat ulang menghapus semuanya!'],
 };
 const msg51 = (t) => el('p', { class: 'reveal info' }, t);
 const dua51 = (...k) => el('div', { class: 'tp51-dua' }, ...k);
@@ -159,17 +159,17 @@ const IDS51 = { sa: 'nomor-anda', btn: 'tombol-ambil', sd: 'nomor-dipanggil' };
 function pohonRound(area, ctx, { oops, done }) {
   const msg = msg51('Baca HTML dari atas. Tempelkan setiap kartu elemen ke tempatnya di pohon.'); const kiri = kol51(); const kanan = kol51(); const got = new Set();
   const htmlWin = (line) => { const s = Math.max(0, Math.min(HTML1.length - 8, line - 3)); return codeView(HTML1.slice(s, s + 8), { labels: lab(s + 1, 8), hl: [line - 1 - s], cls: 'html' }); };
-  const susun = tileSlots(ctx, { oops, msg, build: NODE51.map(([id, , ind]) => [id, ind]), tiles: NODE51.map(([id, t]) => [id, t]), order: 'Peramban membaca HTML dari atas ke bawah: kartu ini muncul lebih belakang.',
-    onFull: () => { say(msg, 'info', 'Pohon jadi! Sekarang jadilah Penjaga Pohon: ketuk elemen yang bisa ditemukan getElementById.'); fill(kiri, halaman51(muat(HTML1, JS2))); fill(kanan, pohonTap()); } });
+  const susun = tileSlots(ctx, { oops, msg, build: NODE51.map(([id, , ind]) => [id, ind]), tiles: NODE51.map(([id, t]) => [id, t]), order: 'Peramban membaca HTML dari atas ke bawah, dan kartu ini muncul lebih belakang.',
+    onFull: () => { say(msg, 'info', 'Pohon jadi! Sekarang jadilah Penjaga Pohon. Ketuk elemen yang bisa ditemukan getElementById.'); fill(kiri, halaman51(muat(HTML1, JS2))); fill(kanan, pohonTap()); } });
   susun.classList.add('tp51-susun');
   new MutationObserver(() => { const n = susun.querySelectorAll('.mk-slot.isi').length; if (n < NODE51.length) fill(kiri, htmlWin(NODE51[n][3])); }).observe(susun, { subtree: true, childList: true });
   const pohonTap = () => el('div', { class: 'tp51-pohon' }, NODE51.map(([id, t, ind]) => onTap(el('button', { type: 'button', class: `tp51-node ${got.has(id) ? 'dapat' : ''}`, 'data-id': id, style: { marginLeft: `${ind * 1.4}em` } }, t), () => tap(id))));
   function tap(id) {
     if (got.size >= 3 || got.has(id)) return;
-    if (!IDS51[id]) { oops(); say(msg, 'bad', `${NODE51.find((n) => n[0] === id)[1]} tidak memiliki id: getElementById tidak bisa menemukannya.`); return; }
+    if (!IDS51[id]) { oops(); say(msg, 'bad', `${NODE51.find((n) => n[0] === id)[1]} tidak memiliki id, jadi getElementById tidak bisa menemukannya.`); return; }
     got.add(id); ctx.sound.tap(); fill(kanan, pohonTap());
     if (got.size < 3) { say(msg, 'info', `getElementById("${IDS51[id]}") → ketemu.`); return; }
-    say(msg, '', 'Hanya dua span dan tombol yang memiliki id, karena hanya mereka yang diubah atau diklik kode. Si Null muncul jika id-nya salah tulis.'); done();
+    say(msg, '', 'Hanya dua span dan tombol yang memiliki id, karena hanya elemen itu yang diubah atau diklik kode. Si Null muncul jika id-nya salah tulis.'); done();
   }
   fill(kiri, htmlWin(2)); fill(kanan, susun);
   area.append(dua51(kiri, kanan), msg);
@@ -183,14 +183,14 @@ function klikRound(area, ctx, { oops, done }) {
     fill(kanan, halaman51(S, siap && n < 3 ? klik : null), siap ? konsol51(S) : null); };
   function klik(id) {
     if (id !== 'tombol-ambil' || n >= 3) return; last = S.klik(id); n++; ctx.sound.tap(); draw();
-    if (n < 3) { say(msg, 'info', `Klik ${n}: terakhir menjadi ${S.vars().terakhir}, lalu baris 6 meledak. Klik lagi.`); return; }
-    say(msg, 'info', 'Tiga klik. Apa yang terlihat?');
+    if (n < 3) { say(msg, 'info', `Pada klik ${n}, terakhir menjadi ${S.vars().terakhir}, lalu baris 6 meledak. Klik lagi.`); return; }
+    say(msg, 'info', 'Sudah tiga klik. Apa yang terlihat?');
     fill(kanan, halaman51(S), fillBoard(ctx, { oops, msg, view: rowsView([['terakhir = ', '_'], ['Nomor Anda: ', '_'], ['error di baris ', '_']]), chips: ['3', '0', '"-"', '"A3"', '6', '5'], want: ['3', '"-"', '6'],
       hints: ['Baris 5 tetap berjalan sebelum error.', 'Baris 6 gagal, jadi tulisannya tidak pernah diganti.', 'Lihat baris merah dan konsol.'],
-      done: () => { say(msg, '', 'Error hanya menghentikan satu klik: terakhir terus bertambah, layar tetap "-". Si Null menang ronde ini!'); done(); } }));
+      done: () => { say(msg, '', 'Error hanya menghentikan satu klik. Nilai terakhir terus bertambah, tetapi layar tetap "-". Si Null menang ronde ini!'); done(); } }));
   }
   draw();
-  kanan.append(fillBoard(ctx, { oops, msg, view: rowsView([['layarNomor = ', '_']]), chips: ['null', '<span#nomor-anda>', '"-"'], want: ['null'], hints: ['Cari "nomor_anda" di HTML: tidak ada. getElementById mengembalikan null tanpa error.'],
+  kanan.append(fillBoard(ctx, { oops, msg, view: rowsView([['layarNomor = ', '_']]), chips: ['null', '<span#nomor-anda>', '"-"'], want: ['null'], hints: ['Tidak ada "nomor_anda" di HTML. getElementById mengembalikan null tanpa error.'],
     done: () => { siap = true; draw(); say(msg, 'info', '👻 Si Null masuk ke layarNomor tanpa error. Sekarang klik Ambil nomor tiga kali.'); } }));
   area.append(dua51(kiri, kanan), msg);
 }
@@ -222,7 +222,7 @@ function tangkapRound(area, ctx, { oops, done }) {
     say(msg, 'info', `Berhasil: ${S.teks['nomor-anda']}. Sari mencoba versinya sendiri…`);
     fill(kiri, jsView(JS_SARI.slice(3), { dari: 4, warn: [5] }));
     kanan.append(fillBoard(ctx, { oops, msg, view: rowsView([['versi Sari, klik 1 dan klik 2: ', '_']]), chips: [jawabSari, 'A1 dan A2', 'A01 dan A02', 'A11 dan A21'], want: [jawabSari],
-      hints: ['Sari tidak menaikkan terakhir, dan "A" + 0 sudah menjadi teks sebelum + 1 disambung.'], done: () => { say(msg, '', `"A" + terakhir + 1 menyambung teks: ${sari[0].anda} selamanya. Tulis "A" + (terakhir + 1) jika perlu menjumlah dulu.`); done(); } }));
+      hints: ['Sari tidak menaikkan terakhir, dan "A" + 0 sudah menjadi teks sebelum + 1 disambung.'], done: () => { say(msg, '', `"A" + terakhir + 1 menyambung teks, jadi hasilnya selalu ${sari[0].anda}. Tulis "A" + (terakhir + 1) jika perlu menjumlahkan dulu.`); done(); } }));
   }
   draw();
   area.append(dua51(kiri, kanan), msg);
@@ -240,13 +240,13 @@ function acara51(ctx, { oops, msg, html, js, seq, from = 0, to = seq.length, ram
     const w = k < to && ramal(seq[k]) && !tebak ? want() : null;
     fill(kanan, el('div', { class: 'tp51-strip', 'data-tombol': k < to ? seq[k] : '' }, seq.slice(from, to).map((b, j) => el('code', { class: from + j === k ? 'aktif' : from + j < k ? 'beres' : '' }, `${from + j + 1}. ${b}`))),
       halaman51(S, k < to ? klik : null),
-      w !== null ? el('div', { class: 'tp51-ramal', 'data-want': w }, el('b', null, 'Sedang dipanggil sesudah klik ini?'), el('div', { class: 'tp51-tombol' }, pool.map((o) => onTap(el('button', { type: 'button', class: 'tp51-pilih', 'data-v': o }, o), () => jawab(o, w))))) : null);
+      w !== null ? el('div', { class: 'tp51-ramal', 'data-want': w }, el('b', null, 'Apa isi Sedang dipanggil sesudah klik ini?'), el('div', { class: 'tp51-tombol' }, pool.map((o) => onTap(el('button', { type: 'button', class: 'tp51-pilih', 'data-v': o }, o), () => jawab(o, w))))) : null);
   };
   function jawab(o, w) { if (tebak) return; if (o !== w) { oops(); say(msg, 'bad', hint(S)); return; } tebak = true; ctx.sound.tap(); draw(); say(msg, 'info', `Ramalan dicatat: ${w}. Sekarang klik tombolnya.`); }
   function klik(id) {
     if (k >= to) return;
     if (id !== ID51[seq[k]]) { oops(); say(msg, 'bad', `Kejadian ${k + 1} adalah klik ${seq[k]}.`); return; }
-    if (ramal(seq[k]) && !tebak) { say(msg, 'info', 'Ramalkan dulu tulisannya, baru klik.'); return; }
+    if (ramal(seq[k]) && !tebak) { say(msg, 'info', 'Ramalkan dulu tulisannya, lalu klik.'); return; }
     last = S.klik(id, seq[k]); k++; tebak = false; ctx.sound.tap(); draw();
     if (k < to) { say(msg, 'info', `Kejadian ${k + 1}: ${seq[k]}.`); return; }
     onEnd(S);
@@ -255,7 +255,7 @@ function acara51(ctx, { oops, msg, html, js, seq, from = 0, to = seq.length, ram
   return dua51(kiri, kanan);
 }
 const POOL51 = ['A1', 'A2', 'A3', 'A4', 'A5', 'Tidak ada antrean'];
-const hintPanggil = (S) => { const v = S.vars(); return v.dipanggil < v.terakhir ? 'Masih ada yang menunggu: dipanggil bertambah 1 dan nomornya tampil.' : 'dipanggil < terakhir bernilai false: antrean kosong.'; };
+const hintPanggil = (S) => { const v = S.vars(); return v.dipanggil < v.terakhir ? 'Masih ada yang menunggu, jadi dipanggil bertambah 1 dan nomornya tampil.' : 'dipanggil < terakhir bernilai false: antrean kosong.'; };
 const kodePanggil = (last) => jsView(JS3.slice(11, 16), { dari: 12, hl: last ? last.langkah.map((x) => x.baris) : [] });
 
 // Misi 4: wire the Panggil button, then events 1–5.
@@ -263,20 +263,20 @@ function petugasRound(area, ctx, { oops, done }) {
   const msg = msg51('HTML baris 12 sudah memiliki <button id="tombol-panggil">. Lengkapi kodenya.'); const box = kol51();
   fill(box, fillBoard(ctx, { oops, msg, view: codeFill(['let dipanggil = 0;', 'const tombolPanggil =', ['  document.getElementById(', '_', ');'], ['tombolPanggil.addEventListener(', '_', ','], '  function () {', ['  if (', '_', ') {'], '    dipanggil = dipanggil + 1; …', '  } else { … "Tidak ada antrean" }'], { labels: ['8', '9', '', '11', '', '12', '13', '15'] }),
     chips: ['"tombol-panggil"', '"tombolPanggil"', '"click"', '"klik"', 'dipanggil < terakhir', 'dipanggil <= terakhir'], want: ['"tombol-panggil"', '"click"', 'dipanggil < terakhir'],
-    hints: ['id persis seperti di HTML: tombol-panggil.', 'Nama kejadiannya click.', 'Panggil hanya jika masih ada yang menunggu: dipanggil harus lebih kecil.'],
+    hints: ['Tulis id persis seperti di HTML, yaitu tombol-panggil.', 'Nama kejadiannya click.', 'Panggil hanya jika masih ada yang menunggu, jadi dipanggil harus lebih kecil.'],
     done: () => { say(msg, 'info', 'Tombol terpasang. Jalankan kejadian 1: Ambil.');
       fill(box, acara51(ctx, { oops, msg, html: HTML2, js: JS3, seq: SEMBILAN, from: 0, to: 5, ramal: (b) => b === 'Panggil', pool: POOL51, hint: hintPanggil, kode: kodePanggil,
-        onEnd: () => { say(msg, '', 'Lima kejadian beres. Penangan Panggil hanya menaikkan dipanggil jika ada yang menunggu.'); done(); } })); } }));
+        onEnd: () => { say(msg, '', 'Lima kejadian sudah beres. Penangan Panggil hanya menaikkan dipanggil jika ada yang menunggu.'); done(); } })); } }));
   area.append(box, msg);
 }
 
 // Misi 4b: events 6–9, then Dodi's if (true).
 function sisaRound(area, ctx, { oops, done }) {
-  const msg = msg51('Lanjut dari kejadian 6. Antrean mulai habis.'); const box = kol51(); const dodi = urutan(HTML2, JS_DODI, SEMBILAN).rows;
+  const msg = msg51('Lanjutkan dari kejadian 6. Antrean mulai habis.'); const box = kol51(); const dodi = urutan(HTML2, JS_DODI, SEMBILAN).rows;
   fill(box, acara51(ctx, { oops, msg, html: HTML2, js: JS3, seq: SEMBILAN, from: 5, to: 9, ramal: (b) => b === 'Panggil', pool: POOL51, hint: hintPanggil, kode: kodePanggil,
     onEnd: () => { say(msg, 'info', 'Sembilan kejadian beres. Dodi mengganti baris 12 menjadi if (true). Ramalkan!');
       fill(box, dua51(jsView(JS_DODI.slice(11, 15), { dari: 12, warn: [12] }), fillBoard(ctx, { oops, msg, view: rowsView([['versi Dodi, kejadian 7 → ', '_'], ['versi Dodi, kejadian 9 → ', '_']]),
-        chips: uniq([dodi[6].panggil, dodi[8].panggil, 'Tidak ada antrean', 'A3']), want: [dodi[6].panggil, dodi[8].panggil], hints: ['true selalu benar: dipanggil naik walau antrean kosong.', 'Nomor yang belum diambil siapa pun ikut dipanggil.'],
+        chips: uniq([dodi[6].panggil, dodi[8].panggil, 'Tidak ada antrean', 'A3']), want: [dodi[6].panggil, dodi[8].panggil], hints: ['true selalu benar, jadi dipanggil naik meskipun antrean kosong.', 'Nomor yang belum diambil siapa pun ikut dipanggil.'],
         done: () => { say(msg, '', 'Dodi memanggil nomor hantu. Syarat dipanggil < terakhir menjaga antrean tetap jujur.'); done(); } }))); } }));
   area.append(box, msg);
 }
@@ -297,10 +297,10 @@ function bangunRound(area, ctx, { oops, done }) {
   }
   function klik(id) {
     if (id !== 'tombol-ambil') return;
-    if (fase === 2) { S.klik(id); fase = 3; ctx.sound.tap(); say(msg, 'info', 'Tidak terjadi apa-apa! Ketika kode jalan di head, tombol belum dibuat, jadi addEventListener gagal. Tunda kodenya.');
+    if (fase === 2) { S.klik(id); fase = 3; ctx.sound.tap(); say(msg, 'info', 'Tidak terjadi apa-apa! Ketika kode berjalan di head, tombol belum dibuat, jadi addEventListener gagal. Tunda kodenya.');
       kanan_(fillBoard(ctx, { oops, msg, view: codeFill([['<script src="antrean.js" ', '_', '>']]), chips: ['defer', 'lang="id"', 'hidden'], want: ['defer'], hints: ['Atribut yang menunda skrip sampai seluruh HTML selesai dibaca.'],
         done: () => { fase = 4; say(msg, 'info', 'defer ditambahkan. Tekan Muat Ulang lagi.'); } })); return; }
-    if (fase === 5) { S.klik(id); fase = 6; ctx.sound.tap(); kanan_(); say(msg, '', `Nomor Anda: ${S.teks['nomor-anda']}. defer menunda kode sampai seluruh HTML dibaca, jadi tombol sudah ada ketika kode bangun.`); done(); }
+    if (fase === 5) { S.klik(id); fase = 6; ctx.sound.tap(); kanan_(); say(msg, '', `Nomor Anda sekarang ${S.teks['nomor-anda']}. defer menunda kode sampai seluruh HTML dibaca, jadi tombol sudah ada ketika kode berjalan.`); done(); }
   }
   fill(kiri, outline); kanan_();
   area.append(dua51(kiri, kanan), msg);
@@ -313,16 +313,16 @@ function ulangRound(area, ctx, { oops, done }) {
     fill(kanan, hp ? el('small', null, '📱 ponsel warga') : null, hp ? halaman51(hp, fase === 5 ? klikHp : null) : null, extra); };
   function klik(id) {
     if (id !== 'tombol-ambil') return; S.klik(id); ctx.sound.tap();
-    if (fase === 0) { draw(); if (S.vars().terakhir < 5) return; fase = 1; say(msg, 'info', 'Sudah A5. Listrik berkedip: tekan Muat Ulang.'); return; }
-    if (fase === 3) { fase = 4; say(msg, 'info', `${S.teks['nomor-anda']} lagi: nomor ganda! Bu Rina membuka alamat yang sama di ponselnya.`); hp = muat(HTML1, JS2);
+    if (fase === 0) { draw(); if (S.vars().terakhir < 5) return; fase = 1; say(msg, 'info', 'Nomornya sudah A5. Listrik berkedip, jadi tekan Muat Ulang.'); return; }
+    if (fase === 3) { fase = 4; say(msg, 'info', `${S.teks['nomor-anda']} muncul lagi, jadi ada nomor ganda! Bu Rina membuka alamat yang sama di ponselnya.`); hp = muat(HTML1, JS2);
       draw(fillBoard(ctx, { oops, msg, view: rowsView([['ponsel Bu Rina, klik pertama → ', '_'], ['nomor bersama harus disimpan di ', '_']]), chips: ['A1', 'A2', 'server', 'tablet petugas'], want: ['A1', 'server'],
-        hints: ['Ponsel menjalankan salinan kodenya sendiri, mulai dari terakhir = 0.', 'Satu tempat yang dibaca semua perangkat.'], done: () => { fase = 5; say(msg, 'info', 'Buktikan: klik Ambil nomor di ponsel.'); draw(); } })); }
+        hints: ['Ponsel menjalankan salinan kodenya sendiri, mulai dari terakhir = 0.', 'Diperlukan satu tempat yang dibaca semua perangkat.'], done: () => { fase = 5; say(msg, 'info', 'Buktikan dengan mengklik Ambil nomor di ponsel.'); draw(); } })); }
   }
-  function klikHp(id) { if (fase !== 5 || id !== 'tombol-ambil') return; hp.klik(id); fase = 6; ctx.sound.tap(); draw(); say(msg, '', `Ponsel menampilkan ${hp.teks['nomor-anda']}. Variabel hidup di satu tab saja: muat ulang atau perangkat lain mulai dari nol.`); done(); }
+  function klikHp(id) { if (fase !== 5 || id !== 'tombol-ambil') return; hp.klik(id); fase = 6; ctx.sound.tap(); draw(); say(msg, '', `Ponsel menampilkan ${hp.teks['nomor-anda']}. Variabel hanya hidup di satu tab. Setelah dimuat ulang atau di perangkat lain, nomornya mulai dari nol.`); done(); }
   function muatUlang() {
     if (fase !== 1) { say(msg, 'info', fase === 0 ? 'Ambil nomor sampai A5 dulu.' : 'Halaman sudah dimuat ulang.'); return; }
     S = muat(HTML1, JS2); fase = 2; ctx.sound.tap(); say(msg, 'info', 'Halaman dimuat ulang. Ramalkan nomor warga keenam.');
-    draw(fillBoard(ctx, { oops, msg, view: rowsView([['warga keenam mendapat ', '_']]), chips: ['A6', 'A1', 'A0'], want: ['A1'], hints: ['Muat ulang menjalankan kode dari baris 1 lagi: let terakhir = 0.'], done: () => { fase = 3; say(msg, 'info', 'Buktikan: klik Ambil nomor di tablet.'); draw(); } }));
+    draw(fillBoard(ctx, { oops, msg, view: rowsView([['warga keenam mendapat ', '_']]), chips: ['A6', 'A1', 'A0'], want: ['A1'], hints: ['Muat ulang menjalankan kode dari baris 1 lagi, yaitu let terakhir = 0.'], done: () => { fase = 3; say(msg, 'info', 'Buktikan dengan mengklik Ambil nomor di tablet.'); draw(); } }));
   }
   draw();
   area.append(dua51(kiri, kanan), msg);
@@ -334,10 +334,10 @@ function ujiRound(area, ctx, { oops, done }) {
   const msg = msg51('Susun penangan tombol Ulangi panggilan.'); const box = kol51(); const { html, js } = pasangTugas('ulang', []); let t = 0;
   const ujian = () => { const seq = UJI51[t]; say(msg, 'info', `Uji ${t + 1}: ${seq.join(', ')}. Klik sesuai urutan.`);
     fill(box, acara51(ctx, { oops, msg, html, js, seq, ramal: (b) => b === 'Ulangi', pool: ['-', 'Panggilan ulang: A0', 'Panggilan ulang: A1', 'Panggilan ulang: A2'],
-      hint: (S) => (S.vars().dipanggil > 0 ? 'Ulangi menampilkan nomor yang terakhir dipanggil.' : 'dipanggil masih 0: syarat if salah, jadi tulisan tidak berubah.'),
+      hint: (S) => (S.vars().dipanggil > 0 ? 'Ulangi menampilkan nomor yang terakhir dipanggil.' : 'dipanggil masih 0, sehingga syarat if salah dan tulisan tidak berubah.'),
       onEnd: () => { t++; if (t < UJI51.length) { setTimeout(ujian, 900); return; } say(msg, '', 'Kedua uji lolos. Penguji menang jika menemukan urutan yang membuat penangan salah.'); done(); } })); };
   fill(box, tileSlots(ctx, { oops, msg, build: ['const tombolUlang =', '  document.getElementById("tombol-ulang");', 'tombolUlang.addEventListener(', '  "click", function () {', ['c', 1], ['t', 2], '  }', '});'],
-    tiles: [['c', 'if (dipanggil > 0) {'], ['t', 'layarPanggil.textContent =\n  "Panggilan ulang: A" + dipanggil;'], ['x1', 'if (dipanggil >= 0) {', 'Sebelum ada panggilan, dipanggil masih 0: belum ada yang bisa diulang.'], ['x2', 'layarPanggil.textContent =\n  "Panggilan ulang: A" + terakhir;', 'Yang diulang nomor yang terakhir dipanggil, bukan yang terakhir diambil.']],
+    tiles: [['c', 'if (dipanggil > 0) {'], ['t', 'layarPanggil.textContent =\n  "Panggilan ulang: A" + dipanggil;'], ['x1', 'if (dipanggil >= 0) {', 'Sebelum ada panggilan, dipanggil masih 0, jadi belum ada yang bisa diulang.'], ['x2', 'layarPanggil.textContent =\n  "Panggilan ulang: A" + terakhir;', 'Yang diulang adalah nomor yang terakhir dipanggil, bukan yang terakhir diambil.']],
     onFull: () => setTimeout(ujian, 700) }));
   area.append(box, msg);
 }
@@ -358,8 +358,8 @@ function bugRound(area, ctx, { oops, done }) {
     ketemu = true; ctx.sound.tap(); draw(); say(msg, 'info', 'Ketemu! Apa penyebabnya?');
     kiri.hidden = true;
     const merah = jsT ? jsView(B.js.slice(jsT - 1, jsT), { dari: jsT, warn: [jsT] }) : codeView(B.html.slice(htT - 1, htT), { labels: lab(htT, 1), cls: 'html', warn: [0] });
-    const akhir = () => { const F = muat(HTML1, JS2); kiri.hidden = false; kanan.hidden = true; say(msg, 'info', 'Halaman diperbaiki. Klik Ambil nomor.'); fill(kiri, halaman51(F, (id) => { if (id !== 'tombol-ambil' || F.teks['nomor-anda'] !== '-') return; F.klik(id); ctx.sound.tap(); fill(kiri, halaman51(F)); say(msg, '', `Nomor Anda: ${F.teks['nomor-anda']}. Satu huruf bisa membuat Si Null lolos, dan konsol menunjukkan jejaknya.`); done(); })); };
-    const perbaikan = () => { say(msg, 'info', 'Penyebabnya tepat. Sekarang pilih perbaikannya.'); fill(kanan, merah, fillBoard(ctx, { oops, msg, view: rowsView([['perbaikan: ', '_']]), chips: rand2(B.fix, FIXES.find((f) => f !== B.fix && !f.startsWith(B.fix.split(' ')[0]))), want: [B.fix], hints: ['Perbaikan yang mengubah baris merah itu.'], done: akhir })); };
+    const akhir = () => { const F = muat(HTML1, JS2); kiri.hidden = false; kanan.hidden = true; say(msg, 'info', 'Halaman diperbaiki. Klik Ambil nomor.'); fill(kiri, halaman51(F, (id) => { if (id !== 'tombol-ambil' || F.teks['nomor-anda'] !== '-') return; F.klik(id); ctx.sound.tap(); fill(kiri, halaman51(F)); say(msg, '', `Nomor Anda sekarang ${F.teks['nomor-anda']}. Satu huruf bisa membuat Si Null lolos, dan konsol menunjukkan jejaknya.`); done(); })); };
+    const perbaikan = () => { say(msg, 'info', 'Penyebabnya sudah tepat. Sekarang pilih perbaikannya.'); fill(kanan, merah, fillBoard(ctx, { oops, msg, view: rowsView([['perbaikan: ', '_']]), chips: rand2(B.fix, FIXES.find((f) => f !== B.fix && !f.startsWith(B.fix.split(' ')[0]))), want: [B.fix], hints: ['Pilih perbaikan yang mengubah baris merah itu.'], done: akhir })); };
     fill(kanan, merah, fillBoard(ctx, { oops, msg, view: rowsView([['penyebab: ', '_']]), chips: [...SEBAB], want: [B.sebab], hints: ['Bandingkan baris merah dengan pasangannya di HTML atau JavaScript.'], done: perbaikan }));
   }
   const rand2 = (a, b) => (ctx.rand.next() < 0.5 ? [a, b] : [b, a]);
@@ -378,39 +378,39 @@ function bosRound(area, ctx, { oops, done }) {
     fill(kanan, codeView(['function perbaruiLayar() {', '  layarNomor.textContent =', '    "A" + String(terakhir)', '      .padStart(3, "0");', '}']), extra); };
   function ambil() {
     if (fase === 0 || fase === 2) { mem++; store = String(mem); tampil = pad(mem); ctx.sound.tap(); }
-    else { say(msg, 'info', fase === 1 ? 'Sudah tiga. Tekan Muat Ulang.' : 'Ramalkan dulu.'); return; }
+    else { say(msg, 'info', fase === 1 ? 'Sudah tiga nomor. Tekan Muat Ulang.' : 'Ramalkan dulu.'); return; }
     if (fase === 0) { draw(); if (mem === 3) { fase = 1; say(msg, 'info', 'Tiga nomor diambil. Tekan Muat Ulang.'); } return; }
-    fase = 3; say(msg, 'info', `${tampil}! Nomornya selamat. Satu pertanyaan tentang padStart.`);
+    fase = 3; say(msg, 'info', `${tampil}! Nomornya selamat. Ada satu pertanyaan tentang padStart.`);
     draw(fillBoard(ctx, { oops, msg, view: rowsView([['String(7).padStart(3, "0") → ', '_'], ['String(1234).padStart(3, "0") → ', '_']]), chips: ['"007"', '"1234"', '"234"', '"700"'], want: ['"007"', '"1234"'],
-      hints: ['padStart menambah "0" di depan sampai panjangnya 3.', 'Teks yang sudah 4 karakter dibiarkan, tidak dipotong.'], done: () => { say(msg, '', 'Nomor selamat dari muat ulang dan selalu tiga angka. Antar-perangkat tetap perlu server.'); done(); } }));
+      hints: ['padStart menambah "0" di depan sampai panjangnya 3.', 'Teks yang sudah 4 karakter dibiarkan, tidak dipotong.'], done: () => { say(msg, '', 'Nomor selamat dari muat ulang dan selalu tiga angka. Supaya sama di semua perangkat, tetap diperlukan server.'); done(); } }));
   }
   function muatUlang() {
     if (fase !== 1) { say(msg, 'info', fase === 0 ? 'Ambil tiga nomor dulu.' : 'Halaman sudah dimuat ulang.'); return; }
     mem = Number(store || 0); tampil = '-'; fase = 4; ctx.sound.tap(); say(msg, 'info', 'Dimuat ulang. Baris 1 membaca localStorage. Ramalkan nomor berikutnya.');
     draw(fillBoard(ctx, { oops, msg, view: rowsView([['Ambil berikutnya → ', '_']]), chips: ['A004', 'A001', 'A4', 'A0031'], want: ['A004'], hints: ['terakhir dibaca lagi dari localStorage, lalu ditambah 1 dan diberi nol di depan.'],
-      done: () => { fase = 2; say(msg, 'info', 'Buktikan: klik Ambil nomor.'); draw(); } }));
+      done: () => { fase = 2; say(msg, 'info', 'Buktikan dengan mengklik Ambil nomor.'); draw(); } }));
   }
   fill(box, tileSlots(ctx, { oops, msg, build: ['let terakhir = Number(', '  localStorage.getItem("terakhir") || 0);', 'tombolAmbil.addEventListener(', '  "click", function () {', ['t', 1], ['s', 1], ['p', 1], '});'],
     tiles: [['t', 'terakhir = terakhir + 1;'], ['s', 'localStorage.setItem("terakhir", terakhir);'], ['p', 'perbaruiLayar();'], ['x', 'terakhir = 0;', 'Itu menghapus nomor yang baru dibaca dari localStorage.']],
-    order: 'Naikkan dulu, simpan, baru tampilkan.', onFull: () => { say(msg, 'info', 'Penangan siap. Klik Ambil nomor tiga kali.'); fill(box, dua51(kiri, kanan)); draw(); } }));
+    order: 'Naikkan dulu, simpan, lalu tampilkan.', onFull: () => { say(msg, 'info', 'Penangan siap. Klik Ambil nomor tiga kali.'); fill(box, dua51(kiri, kanan)); draw(); } }));
   area.append(box, msg);
 }
 
 export default {
   id: 'sma-51-web-antrean',
   title: 'Aplikasi Web Nomor Antrean',
-  topic: 'Aplikasi web sederhana dengan HTML dan JavaScript: id, pohon DOM, getElementById, penangan kejadian, textContent, keadaan aplikasi, letak <script>, dan pesan error di konsol',
+  topic: 'Aplikasi web sederhana dengan HTML dan JavaScript, id, pohon DOM, getElementById, penangan kejadian, textContent, keadaan aplikasi, letak <script>, dan pesan error di konsol',
   jenjang: 'sma',
   age: '16–18 th',
   icon: '🎫',
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Telusuri aplikasi nomor antrean kantor desa klik demi klik, temukan mengapa nomornya tidak tampil, tambahkan tombol untuk petugas, lalu selidiki kapan kode JavaScript dijalankan.',
+  goal: 'Murid menelusuri aplikasi nomor antrean kantor desa klik demi klik, lalu menemukan mengapa nomornya tidak tampil. Murid juga menambahkan tombol untuk petugas, lalu menyelidiki kapan kode JavaScript dijalankan.',
   extraModes: [
     { id: 'tiruan', icon: '🖥️', label: 'Halaman Tiruan', desc: 'Sunting HTML dan JavaScript, tekan Jalankan, lalu klik tombol di halaman. Konsol dan pohon DOM menunjukkan apa yang terjadi.', create: createSandbox },
     { id: 'telusur', icon: '🔎', label: 'Penelusur Kejadian', desc: 'Setiap klik menyorot baris penangan yang dijalankan, lengkap dengan nilai terakhir dan dipanggil.', create: createTrace },
-    { id: 'giliran', icon: '🧪', label: 'Penulis dan Penguji', desc: 'Satu tim menyusun penangan tombol baru, tim lain menyusun urutan klik untuk mengujinya.', create: createTeams },
+    { id: 'giliran', icon: '🧪', label: 'Penulis dan Penguji', desc: 'Satu tim menyusun penangan tombol baru, dan tim lain menyusun urutan klik untuk mengujinya.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act web-antrean tp51-main' }); root.append(wrap);
@@ -520,7 +520,7 @@ function createSandbox(root, ctx) {
     host.replaceChildren(frame); gambar(); ctx.sound.tap();
   };
   const pakai = ([h, j]) => { taH.value = h.join('\n'); taJ.value = j.join('\n'); jalankan(); };
-  wrap.append(el('p', { class: 'prompt' }, 'Halaman tiruan: antrean.html dan antrean.js'),
+  wrap.append(el('p', { class: 'prompt' }, 'Halaman tiruan antrean.html dan antrean.js'),
     el('div', { class: 'wa-atur' }, el('div', { class: 'seg' }, Object.entries(CONTOH).map(([k, v]) => onTap(el('button', { class: 'seg-btn', type: 'button' }, k), () => pakai(v)))), button('▶ Jalankan', jalankan, 'primary')),
     el('div', { class: 'wa-tiga lebar' }, el('div', { class: 'wa-sunting' }, el('small', null, 'antrean.html'), taH, el('small', null, 'antrean.js'), taJ),
       el('div', { class: 'wa-kanan' }, host, kon), tree),

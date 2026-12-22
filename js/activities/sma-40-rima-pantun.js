@@ -64,7 +64,7 @@ const pantunView = (key, ver = null) => el('div', { class: 'ri-pantun' }, el('sm
 // punctuation, capitals and invisible spaces.
 const HEAD40 = {
   gunting: ['Gunting Kartu Huruf', 'Panitia lomba pantun ingin program yang memeriksa rima. Program mengambil potongan teks dengan indeks. s[-1] adalah huruf terakhir, dan s[-2:] adalah dua huruf terakhir. Geser jendela potongan dengan mengetuk kartu awal dan kartu akhir.', 'Menyembunyikan koma di ujung kata!'],
-  method: ['Mesin Pengubah Teks', 'Python memiliki method untuk mengubah teks, misalnya upper() menjadi huruf kapital, strip() membuang spasi di tepi, dan split() memecah kalimat menjadi kata. Seret hasil setiap method ke tempatnya.', 'Menukar hasil mesin!'],
+  method: ['Mesin Pengubah Teks', 'Python memiliki metode untuk mengubah teks, misalnya upper() menjadi huruf kapital, strip() membuang spasi di tepi, dan split() memecah kalimat menjadi kata. Seret hasil setiap method ke tempatnya.', 'Menukar hasil mesin!'],
   v1: ['Mesin Versi Pertama', 'Pantun yang baik berima a-b-a-b. Artinya, bunyi akhir baris 1 sama dengan baris 3, dan baris 2 sama dengan baris 4. Mesin versi pertama hanya mengambil dua huruf terakhir setiap baris. Ambil dua kartu terakhir setiap baris, lalu jatuhkan putusan.', 'Tanda baca diselipkan di ujung baris!'],
   untung: ['Lulus karena Untung?', 'Sebuah pantun lulus pemeriksaan, tetapi belum tentu karena mesinnya benar. Jalankan mesin pada pantun 3, lalu periksa apakah pantun itu lulus karena alasan yang tepat.', '"Mesinnya pasti sudah benar!"'],
   kapital: ['Serangan Huruf Kapital', 'Si Pengecoh mengubah baris ketiga menjadi huruf kapital. Bagi Python, "AH" dan "ah" berbeda, jadi mesin menolak pantun yang sebenarnya benar. Ramalkan bunyi baris kapital, lalu pasang perbaikannya dengan lower().', 'Baris ketiga diubah jadi KAPITAL!'],
@@ -117,11 +117,11 @@ function guntingRound(area, ctx, { oops, done }) {
 // Misi 1b: string methods.
 export const METHOD = ['s.upper()', 's.rstrip(",")', '"hati! ".strip()', '"Ilmu dicari sepenuh hati".split()', '"-".join(["ah", "ti", "ah", "ti"])', 'len(s)'];
 function methodRound(area, ctx, { oops, done }) {
-  const msg = msg40('s = "menyerah,". Seret hasil ke setiap method, dari atas.');
+  const msg = msg40('s = "menyerah,". Seret hasil ke setiap metode, mulai dari atas.');
   const want = METHOD.map((e) => evalS(S40, e));
   area.append(fillBoard(ctx, { oops, msg, view: codeFill(METHOD.map((e) => [e, '  →  ', '_'])), chips: [...want, "'MENYERAH'", "'hati'", "'ahtiahti'"], want,
     hints: ['upper() mengubah semua huruf menjadi kapital, dan komanya tetap ada.', 'rstrip(",") membuang koma di ujung kanan.', 'strip() tanpa argumen hanya membuang spasi di kedua ujung, dan tanda serunya tetap ada.', 'split() memecah di spasi menjadi list kata.', 'join menyambung isi list dengan "-" di antaranya.', 'Koma juga satu karakter.'],
-    done: () => { say(msg, '', 'Method teks tidak mengubah s, tetapi membuat teks baru.'); done(); } }), msg);
+    done: () => { say(msg, '', 'Metode teks tidak mengubah s, tetapi membuat teks baru.'); done(); } }), msg);
 }
 
 // Misi 2: the first machine takes the last two cards of every line.
@@ -167,8 +167,8 @@ function kapitalRound(area, ctx, { oops, done }) {
     hints: ['rstrip membuang koma, tetapi tidak mengubah huruf kapital.', '"AH" tidak sama dengan "ah" bagi Python.'], done: fix }));
   area.append(box, msg);
   function fix() {
-    say(msg, 'info', 'Pasang method yang membuat semua huruf menjadi kecil.');
-    fill(box, fillBoard(ctx, { oops, msg, view: codeFill([['bunyi.append(b.rstrip(".,!?;:")', '_', '[-2:])']], { labels: ['5'] }), chips: ['.lower()', '.upper()', '.strip()', '.title()'], want: ['.lower()'], hints: ['Method yang membuat semua huruf kecil adalah lower().'],
+    say(msg, 'info', 'Pasang metode yang membuat semua huruf menjadi kecil.');
+    fill(box, fillBoard(ctx, { oops, msg, view: codeFill([['bunyi.append(b.rstrip(".,!?;:")', '_', '[-2:])']], { labels: ['5'] }), chips: ['.lower()', '.upper()', '.strip()', '.title()'], want: ['.lower()'], hints: ['Metode yang membuat semua huruf kecil adalah lower().'],
       done: () => { const R = periksa('rina2', PANTUN.p2.join('\n')); fill(box, codeView([`bunyi.append(${RINA2})`], { labels: ['5'] }), el('code', { class: 'rp40-bunyi' }, `bunyi = ${R.bunyi}`)); say(msg, '', 'Sekarang AH menjadi ah, dan pantun 2 lulus.'); done(); } }));
   }
 }
