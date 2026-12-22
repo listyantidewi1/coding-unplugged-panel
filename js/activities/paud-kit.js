@@ -94,8 +94,9 @@ export function duaTim(cls, { sembunyi, tebak, tirai = true }) {
       t.selesai = (poin, pesan) => {
         skor[b] += poin;
         if (poin) ctx.sound.win(); else ctx.sound.bad();
-        wrap.querySelector('.pk-skor')?.remove();
-        wrap.append(el('p', { class: 'reveal' }, `${pesan} ${t.b} mendapat ${poin} poin.`), papanSkor(),
+        // The question is answered, so its text makes room for the result.
+        for (const x of wrap.querySelectorAll(':scope > .prompt, :scope > .pk-kabar, :scope > .pk-skor')) x.remove();
+        wrap.append(el('p', { class: `reveal ${poin ? '' : 'info'}` }, `${pesan} ${t.b} mendapat ${poin} poin.`), papanSkor(),
           button('🔁 Tukar peran', () => { giliran++; mulai(); }, 'primary'));
       };
       sembunyi(wrap, t);

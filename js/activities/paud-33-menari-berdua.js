@@ -4,6 +4,7 @@
 import { button, el, gb, kabar, kartu, langkah, onTap, pilihAngka, ronde, shake, tanya } from './paud-kit.js';
 
 const GERAK = { tepuk: ['👏', 'tepuk'], lompat: ['⬆️', 'lompat'], putar: ['🔄', 'putar'], tos: ['✋', 'tos'] };
+const KERJA = { tepuk: 'bertepuk', lompat: 'melompat', putar: 'berputar', tos: 'melakukan tos' };
 const TEMPO = 1000;
 
 // The stage: both dancers above, both rows of cards below, columns are beats.
@@ -57,10 +58,10 @@ function sama(pilih) {
     const bawah = el('div', { class: 'tri-bawah' });
     const mulai = tombolMulai(p, ctx, () => {
       if (bawah.childElementCount) return;
-      teks.textContent = `Pada ketukan ke berapa Nala dan Tegar sama-sama melakukan ${GERAK[gerak][1]}? Ketuk angkanya.`;
+      teks.textContent = `Pada ketukan ke berapa Nala dan Tegar sama-sama ${KERJA[gerak]}? Ketuk angkanya.`;
       bawah.append(pilihAngka(nala.map((_, i) => i + 1), ke, {
-        benar() { p.kolom[ke - 1].classList.add('sama'); pesan.ok(`Benar. Pada ketukan ${ke}, keduanya melakukan ${GERAK[gerak][1]}.`); next(2200); },
-        salah(n) { ctx.mistake(); pesan.salah(`Pada ketukan ${n}, Nala melakukan ${GERAK[nala[n - 1]][1]} dan Tegar melakukan ${GERAK[tegar[n - 1]][1]}.`); },
+        benar() { p.kolom[ke - 1].classList.add('sama'); pesan.ok(`Benar. Pada ketukan ${ke}, keduanya ${KERJA[gerak]}.`); next(2200); },
+        salah(n) { ctx.mistake(); pesan.salah(`Pada ketukan ${n}, Nala ${KERJA[nala[n - 1]]} dan Tegar ${KERJA[tegar[n - 1]]}.`); },
       }));
     });
     wrap.append(teks, p.node, mulai, bawah, pesan.node);
@@ -94,7 +95,7 @@ function perbaiki(pilih) {
     const p = panggung(nala, tegar, { onKartu(s, i) {
       if (!bisa) { pesan.info('Lihat dulu tariannya. Ketuk "Mulai".'); return; }
       const dari = p.deret.tegar.indexOf('tos');
-      if (i !== tuju) { ctx.mistake(); shake(p.sel[s][i]); pesan.salah(`Pada ketukan ${i + 1}, Nala melakukan ${GERAK[nala[i]][1]}, bukan tos.`); return; }
+      if (i !== tuju) { ctx.mistake(); shake(p.sel[s][i]); pesan.salah(`Pada ketukan ${i + 1}, Nala ${KERJA[nala[i]]}, bukan melakukan tos.`); return; }
       bisa = false;
       mulai.remove();
       const ganti = p.deret.tegar[tuju];
