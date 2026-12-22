@@ -95,7 +95,7 @@ function shortenRound(wrap, ctx, { target, best, prompt, maxBlocks }, next) {
     g.perform(mine, ctx.sound, () => {
       go.disabled = false;
       if (mine.join() !== target.join()) {
-        msg.textContent = `Belum sama. Senam Bu Guru ${target.length} gerakan, senammu ${mine.length} gerakan.`;
+        msg.textContent = `Belum sama. Senam Bu Guru memiliki ${target.length} gerakan, sedangkan senammu memiliki ${mine.length} gerakan.`;
         msg.className = 'reveal bad';
         ctx.mistake();
         shake(ed.list);
@@ -104,8 +104,8 @@ function shortenRound(wrap, ctx, { target, best, prompt, maxBlocks }, next) {
       const n = cards(ed.blocks);
       msg.className = 'reveal';
       msg.textContent = n <= best
-        ? `Hebat! Versi panjang ${target.length} kartu, versi singkat hanya ${n} kartu.`
-        : `Benar! Kamu memakai ${n} kartu. Bisa lebih singkat lagi, cukup ${best} kartu.`;
+        ? `Hebat! Versi panjangnya memakai ${target.length} kartu, dan versi singkatmu hanya memakai ${n} kartu.`
+        : `Benar! Kamu memakai ${n} kartu. Programmu bisa lebih singkat lagi, yaitu cukup dengan ${best} kartu.`;
       next();
     });
   }, 'primary');
@@ -138,7 +138,7 @@ function lengthenRound(wrap, ctx, block, next) {
   })));
   const g = gym();
   wrap.append(
-    el('p', { class: 'prompt' }, 'Ini senam versi singkat dengan blok ulangi. Tulis versi panjangnya: ketuk gerakan di bawah satu per satu untuk mengisi semua kotak, sesuai urutan senamnya.'),
+    el('p', { class: 'prompt' }, 'Ini adalah senam versi singkat dengan blok ulangi. Tulis versi panjangnya. Ketuk gerakan di bawah satu per satu sesuai urutan senamnya sampai semua kotak terisi.'),
     el('div', { class: 'ublock static' }, el('span', { class: 'repeat-word' }, `ulangi ${block.count} kali (`), block.moves.map((m) => el('span', { class: 'slot move-slot filled' }, MOVES[m].icon)), el('span', { class: 'repeat-word' }, ')')),
     slots, el('div', { class: 'senam-layout' }, g.node, palette));
 }
@@ -152,12 +152,12 @@ function randomTarget(rand) {
     const m = rand.pick(KEYS.filter((k) => !unit.includes(k)));
     blocks.push({ count: rand.int(2, 3), moves: [m] });
   }
-  return { target: expand(blocks), best: cards(blocks), maxBlocks: 2, prompt: 'Senam ini ditulis satu per satu dan panjang sekali. Ringkas dengan blok ulangi: isi blok dengan gerakan yang berulang, pilih berapa kali diulang, lalu tekan Senam! untuk mencoba.' };
+  return { target: expand(blocks), best: cards(blocks), maxBlocks: 2, prompt: 'Senam ini ditulis satu per satu, sehingga panjang sekali. Ringkas senam ini dengan blok ulangi. Isi bloknya dengan gerakan yang berulang, lalu pilih berapa kali diulang. Tekan Senam! untuk mencobanya.' };
 }
 
 const PLAN = [
-  { kind: 'ringkas', target: expand([{ count: 4, moves: ['atas', 'samping'] }]), best: 2, maxBlocks: 1, prompt: 'Senam Bu Guru ditulis satu per satu dan panjang sekali. Ringkas dengan blok ulangi: isi blok dengan gerakan yang berulang, pilih berapa kali diulang, lalu tekan Senam! untuk mencoba.' },
-  { kind: 'ringkas', target: expand([{ count: 3, moves: ['jongkok', 'lompat'] }, { count: 2, moves: ['tepuk'] }]), best: 3, maxBlocks: 2, prompt: 'Senam ini punya dua bagian yang berulang. Ringkas dengan DUA blok ulangi: tekan + blok ulangi untuk menambah blok kedua, isi gerakannya, lalu tekan Senam!' },
+  { kind: 'ringkas', target: expand([{ count: 4, moves: ['atas', 'samping'] }]), best: 2, maxBlocks: 1, prompt: 'Senam Bu Guru ditulis satu per satu, sehingga panjang sekali. Ringkas senam ini dengan blok ulangi. Isi bloknya dengan gerakan yang berulang, lalu pilih berapa kali diulang. Tekan Senam! untuk mencobanya.' },
+  { kind: 'ringkas', target: expand([{ count: 3, moves: ['jongkok', 'lompat'] }, { count: 2, moves: ['tepuk'] }]), best: 3, maxBlocks: 2, prompt: 'Senam ini memiliki dua bagian yang berulang. Ringkas senam ini dengan DUA blok ulangi. Tekan + blok ulangi untuk menambah blok kedua. Isi gerakannya, lalu tekan Senam!' },
   { kind: 'panjang', block: { count: 2, moves: ['tepuk', 'tepuk', 'lompat'] } },
   { kind: 'hitung' },
 ];
@@ -204,7 +204,7 @@ function createFree(root, ctx) {
   const info = el('p', { class: 'reveal' });
   const ed = programEditor(ctx, { maxBlocks: 3, onChange: (b) => { info.textContent = `Semuanya ${expand(b).length} gerakan`; } });
   wrap.append(
-    el('p', { class: 'prompt' }, 'Buat senammu sendiri dengan blok ulangi: isi blok dengan gerakan, pilih berapa kali diulang, lalu tekan Senam! dan bersenam bersama teman-teman.'),
+    el('p', { class: 'prompt' }, 'Buat senammu sendiri dengan blok ulangi. Isi bloknya dengan gerakan, lalu pilih berapa kali diulang. Tekan Senam! dan bersenamlah bersama teman-teman.'),
     el('div', { class: 'senam-layout' }, g.node, el('div', { class: 'senam-side' }, ed.list, ed.palette, info,
       el('div', { class: 'row' }, button('▶ Senam!', () => g.perform(expand(ed.blocks), ctx.sound), 'primary'), button('Hapus', () => ed.clear(), 'ghost')))));
   return { destroy() { g.stop(); } };

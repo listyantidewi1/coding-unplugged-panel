@@ -111,7 +111,7 @@ function round(wrap, ctx, p, next) {
     const again = button('▶ Lihat lagi', () => r.move(ROBI_RULES[s]), 'small');
     wrap.append(ruleTable(ROBI_RULES));
     choice(wrap, {
-      prompt: 'Lihat gerakan Robi, lalu cocokkan dengan aturan di atas. Bunyi apa yang tadi membuat Robi bergerak seperti itu? Ketuk jawabanmu.',
+      prompt: 'Lihat gerakan Robi, lalu cocokkan dengan aturan di atas. Bunyi apa yang membuat Robi bergerak seperti itu? Ketuk jawabanmu.',
       subject: el('div', { class: 'kbl-stage' }, r.node, again),
       ctx, onRight: () => { SOUNDS[s].play(ctx.sound); next(); }, columns: 4,
       options: ['bel', 'tepuk', 'kentongan', 'peluit'].map((k) => ({ icon: SOUNDS[k].icon(), label: SOUNDS[k].short, correct: k === s })),
@@ -141,7 +141,7 @@ export default {
   source: null,
   rounds: 8,
   maxPlayers: 4,
-  goal: 'Anak menjalankan aturan "kalau terdengar bunyi ini, maka bergerak begitu", tahu bahwa robot diam bila tidak ada aturan untuk bunyi itu, dan membuat aturannya sendiri.',
+  goal: 'Anak menjalankan aturan "kalau terdengar bunyi ini, maka bergerak begitu". Anak memahami bahwa robot diam bila tidak ada aturan untuk suatu bunyi, lalu membuat aturannya sendiri.',
   extraModes: [
     { id: 'aturan', icon: '🤖', label: 'Aturan Robi', desc: 'Susun aturan bunyi dan gerak, lalu ketuk bunyinya. Seluruh kelas bergerak bersama Robi.', create: createRules },
     { id: 'tebak', icon: '🙈', label: 'Tebak Aturan', desc: 'Satu anak menyusun aturan rahasia, lalu teman menebak aturannya dari gerakan Robi.', create: createGuess },
@@ -171,7 +171,7 @@ function ruleBoard(ctx, { hidden = false, onChange = () => {} } = {}) {
       btn.classList.add('ring');
       setTimeout(() => btn.classList.remove('ring'), 600);
       // Robi only reacts once the sound has happened.
-      setTimeout(() => (rules[k] ? r.move(rules[k]) : r.still('Tidak ada aturan, Robi diam saja.')), 450);
+      setTimeout(() => (rules[k] ? r.move(rules[k]) : r.still('Tidak ada aturan untuk bunyi ini. Jadi, Robi diam saja.')), 450);
     });
     return el('div', { class: 'kbl-row', 'data-s': k }, btn, el('span', { class: 'kbl-arrow' }, '➡️'), slot);
   });
@@ -217,7 +217,7 @@ function createRules(root, ctx) {
   const board = ruleBoard(ctx);
   board.set(ROBI_RULES);
   wrap.append(
-    el('p', { class: 'prompt' }, 'Buat aturan untuk Robi: seret kartu gerak ke samping setiap bunyi. Lalu ketuk sebuah bunyi, dan bergeraklah bersama Robi!'),
+    el('p', { class: 'prompt' }, 'Buat aturan untuk Robi! Seret kartu gerak ke samping setiap bunyi. Lalu, ketuk sebuah bunyi dan bergeraklah bersama Robi!'),
     board.node,
     el('div', { class: 'row' },
       button('Aturan Robi', () => { board.clear(); board.set(ROBI_RULES); }, 'small'),
@@ -235,12 +235,12 @@ function createGuess(root, ctx) {
   function start() {
     wrap.replaceChildren();
     const maker = turn % 2, guesser = 1 - maker;
-    const head = el('p', { class: 'prompt' }, `Tim ${maker + 1}: susun aturan rahasia untuk Robi dengan menyeret kartu gerak ke samping bunyi. Tim ${guesser + 1} jangan melihat dulu!`);
+    const head = el('p', { class: 'prompt' }, `Tim ${maker + 1}, susun aturan rahasia untuk Robi. Seret kartu gerak ke samping setiap bunyi. Tim ${guesser + 1} jangan melihat dulu, ya!`);
     const board = ruleBoard(ctx);
     const ready = button('🙈 Tutup kartu', () => {
       if (!Object.keys(board.rules).length) { shake(board.node); return; }
       board.hide(true);
-      head.textContent = `Tim ${guesser + 1}: ketuk bunyi, lihat Robi, lalu tebak aturannya.`;
+      head.textContent = `Tim ${guesser + 1}, ketuk bunyinya dan lihat gerakan Robi. Lalu, tebak aturannya.`;
       ready.remove();
       wrap.querySelector('.kbl-actions').append(guessRow());
     }, 'primary');

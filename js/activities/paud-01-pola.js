@@ -123,7 +123,7 @@ function renderBeda(body, p, ctx, next) {
     }
   }));
   body.append(
-    el('p', { class: 'prompt' }, 'Bentuk-bentuk ini seharusnya berulang, tetapi ada satu bentuk yang salah. Cari bentuk yang tidak sesuai dengan polanya, lalu ketuk bentuk itu.'),
+    el('p', { class: 'prompt' }, 'Bentuk-bentuk ini seharusnya berulang. Namun, ada satu bentuk yang salah. Cari bentuk itu, lalu ketuk.'),
     el('div', { class: 'seq', style: { '--count': items.length } }, items));
 }
 

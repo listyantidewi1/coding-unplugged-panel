@@ -55,7 +55,7 @@ function sortRound(wrap, ctx, next) {
     ctx.sound.tap();
     if (--left === 0) next();
   });
-  wrap.append(el('p', { class: 'prompt' }, 'Petugas kebun binatang sedang mendata hewan baru. Seret setiap hewan ke kolom kelompoknya. Setiap kali hewan masuk, tabel dan piktogram di sampingnya ikut bertambah.'), area);
+  wrap.append(el('p', { class: 'prompt' }, 'Petugas kebun binatang sedang mendata hewan baru. Seret setiap hewan ke kolom kelompoknya. Setiap kali ada hewan yang masuk, tabel dan piktogram di sampingnya ikut bertambah.'), area);
 }
 
 const QUESTIONS = [
@@ -96,7 +96,7 @@ function vennRound(wrap, ctx, next) {
     ctx.sound.tap();
     if (--left === 0) next();
   });
-  wrap.append(el('p', { class: 'prompt' }, 'Hewan baru datang: 🐢 kura-kura! Kura-kura berkaki empat DAN bisa hidup di air, jadi ia masuk ke dua kelompok sekaligus. Seret setiap hewan ke tempatnya di dalam lingkaran. Bagian tengah untuk hewan yang masuk ke kedua kelompok.'), area);
+  wrap.append(el('p', { class: 'prompt' }, 'Ada hewan yang baru datang, yaitu 🐢 kura-kura! Kura-kura berkaki empat DAN bisa hidup di air. Jadi, ia masuk ke dua kelompok sekaligus. Seret setiap hewan ke tempatnya di dalam lingkaran. Bagian tengah adalah tempat hewan yang masuk ke kedua kelompok.'), area);
 }
 
 export default {
@@ -109,7 +109,7 @@ export default {
   source: null,
   rounds: 6,
   maxPlayers: 4,
-  goal: 'Murid mengelompokkan hewan, mencatatnya dalam tabel dan piktogram, menjawab pertanyaan dari data, dan menaruh hewan yang cocok untuk dua kelompok di irisan diagram.',
+  goal: 'Murid mengelompokkan hewan, mencatatnya dalam tabel dan piktogram, lalu menjawab pertanyaan dari data. Murid juga menaruh hewan yang cocok untuk dua kelompok di bagian tengah diagram.',
   extraModes: [{ id: 'tanya', icon: '❓', label: 'Buat Pertanyaan', desc: 'Satu tim menyusun pertanyaan dari data kebun binatang, lalu tim lain menjawabnya dengan membaca piktogram.', create: createAsk }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act hewan' });
@@ -155,7 +155,7 @@ function createAsk(root, ctx) {
     }
     const ask = button('Tanyakan!', () => answer(form.text(...picked), form.answer(...picked)), 'primary');
     wrap.replaceChildren(
-      el('p', { class: 'prompt' }, 'Tim penanya: susun pertanyaan dari data kebun binatang. Pilih bentuk pertanyaannya, pilih kelompok hewannya, lalu tekan Tanyakan!'),
+      el('p', { class: 'prompt' }, 'Tim penanya, susun pertanyaan dari data kebun binatang. Pilih bentuk pertanyaannya, lalu pilih kelompok hewannya. Setelah itu, tekan Tanyakan!'),
       el('div', { class: 'label' }, 'Bentuk pertanyaan'), formRow, el('div', { class: 'label' }, 'Kelompok'), groupRow, preview, ask);
     draw();
   }
@@ -164,7 +164,7 @@ function createAsk(root, ctx) {
     const result = el('p', { class: 'reveal' });
     const nums = [...new Set([n, n + 1, Math.max(0, n - 1), n + 2])].sort((a, b) => a - b);
     choice(wrap, {
-      prompt: `Tim penjawab: ${q} Baca piktogramnya untuk mencari jawaban, lalu ketuk angka yang benar.`,
+      prompt: `Tim penjawab, jawab pertanyaan ini. ${q} Baca piktogramnya, lalu ketuk angka yang benar.`,
       subject: pictogram(COUNT).node, ctx, columns: nums.length,
       onRight() { ctx.sound.win(); result.textContent = `Benar, ${n}!`; },
       options: nums.map((x) => ({ label: String(x), correct: x === n })),

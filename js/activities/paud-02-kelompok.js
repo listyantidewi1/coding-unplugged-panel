@@ -20,7 +20,7 @@ const RULES = {
     of: (t) => t.color,
   },
   gelinding: {
-    prompt: 'Sekarang kelompokkan mainan yang sama dengan cara lain: mana yang bisa menggelinding, dan mana yang tidak bisa?',
+    prompt: 'Sekarang kelompokkan mainan yang sama dengan cara lain. Mana yang bisa menggelinding? Mana yang tidak bisa menggelinding?',
     bins: [{ key: 'ya', label: 'BISA menggelinding', icon: '⚽' }, { key: 'tidak', label: 'TIDAK BISA menggelinding', icon: '🧱' }],
     of: (t) => (t.rolls ? 'ya' : 'tidak'),
   },
@@ -28,7 +28,7 @@ const RULES = {
 
 // Odd-one-out sets: the first item breaks the shared property.
 const ODD = [
-  { prompt: 'Semua benda ini bentuknya bulat, kecuali satu. Benda mana yang tidak bulat? Ketuk benda itu.', items: [['📦', 'kotak'], ['⚽', 'bola'], ['🍊', 'jeruk'], ['🔵', 'kelereng']] },
+  { prompt: 'Semua benda ini berbentuk bulat, kecuali satu. Benda mana yang tidak bulat? Ketuk benda itu.', items: [['📦', 'kotak'], ['⚽', 'bola'], ['🍊', 'jeruk'], ['🔵', 'kelereng']] },
   { prompt: 'Semua benda ini bisa dimakan, kecuali satu. Benda mana yang tidak bisa dimakan? Ketuk benda itu.', items: [['👟', 'sepatu'], ['🍌', 'pisang'], ['🍚', 'nasi'], ['🍉', 'semangka']] },
   { prompt: 'Semua hewan ini bisa terbang, kecuali satu. Hewan mana yang tidak bisa terbang? Ketuk hewan itu.', items: [['🐟', 'ikan'], ['🐦', 'burung'], ['🦋', 'kupu-kupu'], ['🐝', 'lebah']] },
 ];
@@ -76,7 +76,7 @@ export default {
   source: null,
   rounds: 4,
   maxPlayers: 4,
-  goal: 'Anak mengelompokkan mainan menurut warna, lalu menurut aturan lain, menemukan benda yang tidak cocok, dan menebak aturan sebuah kelompok.',
+  goal: 'Anak mengelompokkan mainan menurut warna, lalu menurut aturan yang lain. Anak juga menemukan benda yang tidak cocok dan menebak aturan sebuah kelompok.',
   create(root, ctx) {
     const wrap = el('div', { class: 'act paud-kelompok' });
     root.append(wrap);

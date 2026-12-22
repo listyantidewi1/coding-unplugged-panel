@@ -89,7 +89,7 @@ function rhythmRound(wrap, ctx, unit, count, next) {
   }, 'primary');
   check.disabled = true;
   wrap.append(
-    el('p', { class: 'prompt' }, 'Lihat deretan gerakan ini. Ada beberapa gerakan yang diulang terus. Pilih gerakan yang diulang untuk mengisi kotak ulangi, lalu pilih berapa kali diulang. Tekan Menari untuk mencoba.'),
+    el('p', { class: 'prompt' }, 'Lihat deretan gerakan ini. Ada beberapa gerakan yang diulang terus. Pilih gerakan yang diulang untuk mengisi kotak ulangi. Lalu, pilih berapa kali gerakan itu diulang. Tekan Menari untuk mencobanya.'),
     el('div', { class: 'chain long' }, long.map((m, i) => el('span', { class: i % unit.length === unit.length - 1 ? 'gap-after' : '' }, MOVES[m].icon))),
     el('div', { class: 'dance-row' }, d.node, el('div', { class: 'dance-side' }, block.node, block.palette, el('div', { class: 'row' }, listen, check))));
 }
@@ -145,7 +145,7 @@ function createDance(root, ctx) {
   const go = button('▶ Menari', () => { if (answer) d.perform(expand(answer.unit, answer.count), ctx.sound); }, 'primary');
   go.disabled = true;
   wrap.append(
-    el('p', { class: 'prompt' }, 'Buat tarianmu sendiri! Pilih tiga gerakan, lalu pilih berapa kali gerakan itu diulang. Tekan tombol menari, lalu ikuti tokohnya bersama teman-teman.'),
+    el('p', { class: 'prompt' }, 'Buat tarianmu sendiri! Pilih tiga gerakan, lalu pilih berapa kali gerakan itu diulang. Tekan tombol Menari, lalu ikuti tokohnya bersama teman-temanmu.'),
     el('div', { class: 'dance-row' }, d.node, el('div', { class: 'dance-side' }, block.node, block.palette,
       el('div', { class: 'row' }, go, button('Hapus', () => block.clear(), 'ghost')))));
   root.append(wrap);

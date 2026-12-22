@@ -79,7 +79,7 @@ function walkRound(wrap, ctx, gates, answers, title, next) {
   });
   d.current(0);
   wrap.append(
-    el('p', { class: 'prompt' }, `${title}: ${factText(gates, answers)}. Dimas berangkat ke sekolah dan melewati beberapa gerbang pertanyaan. Di setiap gerbang, pilih cabang YA atau TIDAK yang sesuai dengan keadaan hari ini. Seret Dimas ke cabang itu, atau ketuk cabangnya.`),
+    el('p', { class: 'prompt' }, `${title}: ${factText(gates, answers)}. Dimas berangkat ke sekolah dan melewati beberapa gerbang pertanyaan. Di setiap gerbang, pilih cabang YA atau TIDAK sesuai keadaan hari ini. Seret Dimas ke cabang itu, atau ketuk cabangnya.`),
     d.node, log);
 }
 
@@ -108,7 +108,7 @@ function guessRound(wrap, ctx, gates, answers, next) {
   check.disabled = true;
   const did = gates.map((g, i) => (answers[i] ? g.ya : g.tidak));
   wrap.append(
-    el('p', { class: 'prompt' }, 'Tebak keadaan harinya! Dimas sudah sampai di sekolah. Lihat apa saja yang Dimas lakukan di jalan, lalu jawab setiap pertanyaan gerbang dengan ya atau tidak, dan tekan Periksa.'),
+    el('p', { class: 'prompt' }, 'Tebak keadaan harinya! Dimas sudah sampai di sekolah. Lihat apa saja yang Dimas lakukan di jalan. Lalu, jawab setiap pertanyaan gerbang dengan ya atau tidak, dan tekan Periksa.'),
     el('div', { class: 'did big' }, el('b', null, 'Dimas: '), did.map(([i, t]) => el('span', { class: 'did-item' }, `${i} ${t}`))),
     d.node, el('div', { class: 'guess-rows' }, rows.map((r) => r.node)), check);
 }
@@ -198,7 +198,7 @@ function createCoin(root, ctx, gates = BASE) {
   }
   const stageHolder = el('div', { class: 'gates-holder' });
   wrap.append(
-    el('p', { class: 'prompt' }, 'Tekan Lempar koin di setiap gerbang. Jika koin menunjukkan gambar, Dimas mengambil cabang YA. Jika angka, Dimas mengambil cabang TIDAK. Tim bergiliran, dan perjalanan Dimas untuk setiap tim dicatat di bawah.'),
+    el('p', { class: 'prompt' }, 'Tekan Lempar koin di setiap gerbang. Jika koin menunjukkan gambar, Dimas mengambil cabang YA. Jika koin menunjukkan angka, Dimas mengambil cabang TIDAK. Setiap tim mendapat giliran. Perjalanan Dimas untuk setiap tim dicatat di bawah.'),
     stageHolder, el('div', { class: 'coin-row' }, coin, flip, say), logs);
   fresh();
 }

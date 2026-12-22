@@ -48,7 +48,7 @@ export default {
   rounds: 5,
   maxPlayers: 4,
   goal: 'Anak mengenali arti ikon tombol, memilih tampilan yang mudah dipakai, dan merancang tombol yang bisa ditebak temannya.',
-  extraModes: [{ id: 'rancang', icon: '✏️', label: 'Rancang Tombol', desc: 'Satu tim menggambar tombol untuk tugas rahasia, lalu tim lain menebak tombol itu untuk apa.', create: createDesign }],
+  extraModes: [{ id: 'rancang', icon: '✏️', label: 'Rancang Tombol', desc: 'Satu tim menggambar tombol untuk sebuah tugas rahasia, lalu tim lain menebak kegunaan tombol itu.', create: createDesign }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act tombol' });
     root.append(wrap);
@@ -115,7 +115,7 @@ function createDesign(root, ctx) {
     const colors = el('div', { class: 'row' }, ['#0f172a', '#dc2626', '#2563eb', '#16a34a', '#eab308'].map((c) =>
       onTap(el('button', { class: 'swatch', type: 'button', style: { background: c }, 'aria-label': 'warna' }), () => { color = c; })));
     wrap.replaceChildren(
-      el('p', { class: 'prompt' }, `Gambar tombol untuk tugas ini: ${task[1]}. Buat gambarnya mudah ditebak, tetapi jangan beri tahu tim lain!`),
+      el('p', { class: 'prompt' }, `Gambar tombol untuk tugas "${task[1]}". Buat gambar yang mudah ditebak. Jangan beri tahu tim lain, ya!`),
       el('div', { class: 'draw-layout' }, el('div', { class: 'draw-frame' }, canvas),
         el('div', { class: 'draw-side' }, colors,
           button('Hapus', () => g.clearRect(0, 0, canvas.width, canvas.height), 'ghost'),

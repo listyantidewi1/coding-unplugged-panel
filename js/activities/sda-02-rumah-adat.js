@@ -102,7 +102,7 @@ function colourRound(wrap, ctx, house, next) {
     tools.querySelectorAll('.crayon').forEach((b) => b.classList.toggle('on', b === e.currentTarget));
   })));
   wrap.append(
-    el('p', { class: 'prompt' }, `Ini ${house.name} dari ${house.from}. Rumah ini tersusun dari bangun datar. Pilih krayon salah satu bangun datar, lalu ketuk semua bangun datar yang bentuknya sama untuk mewarnainya. Tabel di samping menghitungnya.`),
+    el('p', { class: 'prompt' }, `Ini adalah ${house.name} dari ${house.from}. Rumah ini tersusun dari bangun datar. Pilih satu krayon bangun datar. Lalu, ketuk semua bangun datar yang bentuknya sama untuk mewarnainya. Tabel di samping akan menghitungnya.`),
     el('div', { class: 'house-layout' }, el('div', { class: 'house-frame' }, svg), el('div', { class: 'house-side' }, tools, tab.node)));
 }
 
@@ -200,7 +200,7 @@ function buildRound(wrap, ctx, next) {
   done.disabled = true;
   const b = buildBoard(pieces, ctx, (placed) => { done.disabled = placed.length < pieces.length; });
   wrap.append(
-    el('p', { class: 'prompt' }, 'Rumahnya dibongkar menjadi potongan bangun datar. Seret semua potongan ke dalam bingkai untuk menyusun sebuah rumah, lalu tekan Selesai.'),
+    el('p', { class: 'prompt' }, 'Rumahnya dibongkar menjadi potongan bangun datar. Seret semua potongan ke dalam bingkai untuk menyusun sebuah rumah. Setelah itu, tekan Selesai.'),
     b.node, done);
 }
 
@@ -260,6 +260,6 @@ function createFree(root, ctx) {
   // Pieces dragged out of the frame land in a hidden tray: they leave the drawing.
   b.tray.hidden = true;
   wrap.append(
-    el('p', { class: 'prompt' }, 'Gambar rumah adat daerahmu! Tekan bangun datar untuk menambahkannya, lalu seret ke tempatnya di dalam bingkai. Untuk membuang potongan, seret ke luar bingkai.'),
+    el('p', { class: 'prompt' }, 'Gambar rumah adat daerahmu! Ketuk bangun datar untuk menambahkannya. Lalu, seret potongan itu ke tempatnya di dalam bingkai. Untuk membuang potongan, seret potongan itu ke luar bingkai.'),
     el('div', { class: 'house-layout' }, b.node, el('div', { class: 'house-side' }, adders, tab)));
 }

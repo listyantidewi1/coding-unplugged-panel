@@ -28,7 +28,7 @@ export function ruleOf(unit) {
 // The worksheet's puzzles first: torn cells are the `holes` indices.
 const WORKSHEET = [
   { prompt: 'Kain batik ini sobek di bagian ujung. Motifnya berulang dengan aturan yang sama. Bentuk apa yang hilang? Ketuk bentuk di bawah untuk menambal kotak yang kosong.', seq: ['kawung', 'kawung', 'wajik', 'kawung', 'kawung', 'wajik', 'kawung', 'kawung', 'wajik'], holes: [7, 8], palette: ['kawung', 'wajik', 'tumpal'] },
-  { prompt: 'Kain ini sobek di dua tempat. Lihat aturan motifnya dari bagian yang masih utuh, lalu ketuk bentuk di bawah untuk menambal kedua kotak yang kosong.', seq: ['tumpal', 'kotak', 'kotak', 'tumpal', 'kotak', 'kotak', 'tumpal', 'kotak', 'kotak', 'tumpal'], holes: [7, 8], palette: ['tumpal', 'kotak', 'kawung'] },
+  { prompt: 'Kain ini sobek di dua tempat. Lihat aturan motifnya dari bagian yang masih utuh. Lalu, ketuk bentuk di bawah untuk menambal kedua kotak yang kosong.', seq: ['tumpal', 'kotak', 'kotak', 'tumpal', 'kotak', 'kotak', 'tumpal', 'kotak', 'kotak', 'tumpal'], holes: [7, 8], palette: ['tumpal', 'kotak', 'kawung'] },
   { type: 'sama' },
   { type: 'tingkat' },
 ];
@@ -76,7 +76,7 @@ function patchRound(wrap, ctx, p, next) {
     }
     strip.palette.remove();
     choice(after, {
-      prompt: 'Kainnya utuh lagi! Sekarang tulis aturannya dengan huruf. Bentuk pertama diberi huruf A, bentuk berbeda diberi huruf B, lalu C. Aturan mana yang cocok? Ketuk jawabanmu.',
+      prompt: 'Kainnya utuh lagi! Sekarang tulis aturannya dengan huruf. Bentuk pertama diberi huruf A. Bentuk yang berbeda diberi huruf B, lalu C. Aturan mana yang cocok? Ketuk jawabanmu.',
       ctx, onRight: next, columns: 3,
       options: ['A A B', 'A B B', 'A B C'].map((r) => ({ label: r, correct: r === ruleOf(unit) })),
     });
@@ -111,7 +111,7 @@ function levelRound(wrap, ctx, next) {
     next();
   });
   wrap.append(
-    el('p', { class: 'prompt' }, 'Ini motif bertingkat: setiap baris punya aturan, dan barisnya juga berganti dengan aturan. Lihat baris pertama dan kedua, lalu ketuk bentuk di bawah untuk mengisi baris ketiga.'),
+    el('p', { class: 'prompt' }, 'Ini adalah motif bertingkat. Setiap baris memiliki aturan, dan barisnya juga berganti menurut aturan. Lihat baris pertama dan kedua. Lalu, ketuk bentuk di bawah untuk mengisi baris ketiga.'),
     el('div', { class: 'kain', style: { '--count': 6 } }, r1.map((n) => motif(n))),
     el('div', { class: 'kain', style: { '--count': 6 } }, r2.map((n) => motif(n))),
     strip.node);
@@ -167,11 +167,11 @@ function createDesign(root, ctx) {
       const unit = picked.slice(0, 3);
       const repeats = picked.every((n, i) => n === unit[i % 3]);
       if (!repeats) { msg.textContent = 'Motifmu belum berulang. Tiga bentuk pertama harus diulang tiga kali.'; shake(cloth); return; }
-      if (!RULES.includes(ruleOf(unit))) { msg.textContent = 'Pakai paling sedikit dua bentuk yang berbeda.'; shake(cloth); return; }
+      if (!RULES.includes(ruleOf(unit))) { msg.textContent = 'Motifmu perlu memakai paling sedikit dua bentuk yang berbeda.'; shake(cloth); return; }
       guess(picked);
     }, 'primary');
     wrap.replaceChildren(
-      el('p', { class: 'prompt' }, 'Tim lain menutup mata dulu! Susun motif sembilan bentuk yang berulang dengan mengetuk bentuk di bawah. Kalau salah, ketuk bentuk di kain untuk menghapusnya.'),
+      el('p', { class: 'prompt' }, 'Tim lain menutup mata dulu! Ketuk bentuk di bawah untuk menyusun motif berulang dari sembilan bentuk. Kalau ada yang salah, ketuk bentuk di kain untuk menghapusnya.'),
       cloth, pal, el('div', { class: 'row' }, done, button('Hapus semua', () => { picked.length = 0; draw(); msg.textContent = ''; }, 'ghost')), msg);
     draw();
   }
@@ -183,7 +183,7 @@ function createDesign(root, ctx) {
       prompt: 'Buka mata! Lihat motif buatan tim temanmu. Apa aturannya jika ditulis dengan huruf A, B, dan C? Ketuk jawabanmu.',
       subject: el('div', { class: 'kain', style: { '--count': 9 } }, picked.map((n) => motif(n))),
       ctx, columns: 4,
-      onRight() { ctx.sound.win(); result.textContent = `Benar! Aturannya ${rule}.`; },
+      onRight() { ctx.sound.win(); result.textContent = `Benar! Aturannya adalah ${rule}.`; },
       options: RULES.map((r) => ({ label: r, correct: r === rule })),
     });
     wrap.append(result, button('Motif baru', compose, 'primary'));

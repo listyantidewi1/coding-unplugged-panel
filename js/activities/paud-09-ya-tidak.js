@@ -52,7 +52,7 @@ function writeRound(wrap, ctx, thing, next) {
   }, 'primary');
   check.disabled = true;
   wrap.append(
-    el('p', { class: 'prompt' }, `Tulis kode untuk ${thing.label}. Jawab setiap pertanyaan di atas kotak. Ketuk kotak sekali untuk ${YA} ya, ketuk lagi untuk ${TIDAK} tidak. Lalu tekan Periksa.`),
+    el('p', { class: 'prompt' }, `Tulis kode untuk ${thing.label}. Jawab setiap pertanyaan di atas kotak. Ketuk kotak sekali untuk ${YA} ya. Ketuk sekali lagi untuk ${TIDAK} tidak. Lalu, tekan Periksa.`),
     el('div', { class: 'code-layout' },
       el('div', { class: 'thing' }, el('span', { class: 'thing-icon' }, thing.icon), el('span', null, thing.label)),
       el('div', { class: 'code-grid' }, header(), el('div', { class: 'code-row' }, cells))),
@@ -62,7 +62,7 @@ function writeRound(wrap, ctx, thing, next) {
 function readRound(wrap, ctx, code, optionLabels, next) {
   const answer = THINGS.find((t) => t.code.join() === code.join());
   choice(wrap, {
-    prompt: `Tebak bendanya! Baca kodenya: ${YA} berarti ya, ${TIDAK} berarti tidak. Benda mana yang cocok dengan kode ini? Ketuk benda itu.`,
+    prompt: `Tebak bendanya! Baca kodenya. ${YA} berarti ya, dan ${TIDAK} berarti tidak. Benda mana yang cocok dengan kode ini? Ketuk benda itu.`,
     subject: el('div', { class: 'code-grid' }, header(), el('div', { class: 'code-row' }, code.map((b) => el('span', { class: 'code-cell' }, b ? YA : TIDAK)))),
     ctx, onRight: next, columns: 3,
     options: ctx.rand.shuffle(optionLabels.map((l) => byLabel(l)).map((t) => ({ icon: t.icon, label: t.label, correct: t === answer }))),
@@ -120,7 +120,7 @@ function createSecret(root, ctx) {
       ctx, columns: 4,
       onRight() {
         ctx.sound.win();
-        result.textContent = `Benar! Benda rahasianya ${secret.label}.`;
+        result.textContent = `Benar! Benda rahasianya adalah ${secret.label}.`;
       },
       options: THINGS.map((t) => ({ icon: t.icon, label: t.label, correct: t === secret })),
     });
