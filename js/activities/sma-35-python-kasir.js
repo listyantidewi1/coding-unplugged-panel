@@ -229,7 +229,7 @@ function changeDrawer(host, ctx, K, done) {
     const want = Math.floor(sisa / P[d]);
     if (n < want) { ctx.mistake(); shake(right); say(msg, 'bad', `Masih cukup untuk ${P[d]} lagi: // mengambil sebanyak mungkin.`); return; }
     got.push(n); sisa %= P[d]; n = 0; d++; ctx.sound.good();
-    if (d === P.length) { fin = true; draw(); say(msg, sisa ? 'hint' : '', `Kembalian ${K}: ${got.map((c, i) => `${c} × ${P[i]}`).join(', ')}${sisa ? `, sisa ${sisa}: koperasi tidak punya koin ${sisa}, jadi pembeli perlu diberi tahu` : ''}.`); done(); return; }
+    if (d === P.length) { fin = true; draw(); say(msg, sisa ? 'hint' : '', `Kembalian ${K}: ${got.map((c, i) => `${c} × ${P[i]}`).join(', ')}${sisa ? `, sisa ${sisa}: koperasi tidak memiliki koin ${sisa}, jadi pembeli perlu diberi tahu` : ''}.`); done(); return; }
     say(msg, 'hint', `sisa = ${sisa}. Baris ${d * 2 + 1}: ambil ${P[d] >= 1000 ? 'lembar' : 'koin'} ${P[d]} sebanyak mungkin.`); draw();
   }
   draw();
@@ -286,7 +286,7 @@ function createTeams(root, ctx) {
         el('div', { class: 'seg' }, [20000, 50000, 100000].map((u) => onTap(el('button', { class: `seg-btn ${inp[2] === u ? 'on' : ''}`, type: 'button' }, String(u)), () => { inp[2] = u; make(); })))), button('Masukan siap', guess, 'primary'));
       function guess() {
         const V = varsOf(inp.map(String)); let k = 0; let got = 0; const keys = ['diskon', 'kembalian'];
-        say(msg, '', `Tim ${guesser + 1}: tebak nilai dan tipe ${keys.join(' dan ')} untuk ${inp[0]} buku, ${inp[1]} pulpen, uang ${inp[2]}.`);
+        say(msg, '', `Tim ${guesser + 1}, tebak nilai dan tipe ${keys.join(' dan ')} untuk ${inp[0]} buku, ${inp[1]} pulpen, uang ${inp[2]}.`);
         const ask1 = () => { if (k >= keys.length) return reveal(); const n = keys[k]; const right = `${show(V[n])} · ${pyType(V[n])}`;
           body.replaceChildren(pyCode(KASIR(), { cls: 'pk-kecil' }), el('p', { class: 'prompt' }, n), el('div', { class: 'seg pk-tebak' }, vtOpts(V[n]).sort().map((o) => onTap(el('button', { class: 'seg-btn', type: 'button' }, o), () => { if (o === right) { got++; ctx.sound.good(); } else ctx.sound.bad(); k++; ask1(); })))); };
         const reveal = () => { pts[guesser] += got; const out = run(KASIR(), inp.map(String)).out; body.replaceChildren(el('pre', { class: 'pk-keluaran' }, out.join('\n'))); say(msg, got === 2 ? '' : 'bad', `Tim ${guesser + 1} benar ${got} dari 2 (+${got}).`); wrap.querySelector('.pb-skor')?.replaceWith(scoreBar(pts, -1)); turn++; setTimeout(step, 5200); };

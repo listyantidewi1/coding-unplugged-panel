@@ -62,12 +62,12 @@ export default {
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Telusuri program iuran kas Laras dengan dua perulangan bersarang, hitung berapa kali setiap baris dijalankan, temukan akibat nilai awal di tempat yang salah, lalu buat rekap per murid.',
+  goal: 'Murid menelusuri program iuran kas Laras yang memakai dua perulangan bersarang dan menghitung berapa kali setiap baris dijalankan. Murid juga menemukan akibat nilai awal yang diletakkan di tempat yang salah, lalu membuat rekap untuk setiap murid.',
   extraModes: [
-    { id: 'jejak', icon: '🔎', label: 'Tabel Jejak Otomatis', desc: 'Program berjalan langkah demi langkah. Sel iuran yang dibaca menyala, tabel jejak terisi, dan setiap baris program punya penghitung.', create: createTrace },
+    { id: 'jejak', icon: '🔎', label: 'Tabel Jejak Otomatis', desc: 'Program berjalan langkah demi langkah. Sel iuran yang dibaca menyala, tabel jejak terisi, dan setiap baris program memiliki penghitung.', create: createTrace },
     { id: 'pindah', icon: '↕️', label: 'Pindahkan Baris', desc: 'Pindahkan baris semua ← 0 atau belum ← 0, jalankan ulang, lalu bandingkan keluarannya dengan yang benar.', create: createMove },
     { id: 'data', icon: '✏️', label: 'Ubah Data', desc: 'Ganti isi tabel iuran, tebak keluaran programnya, lalu jalankan program untuk memeriksa tebakanmu.', create: createData },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Ubah dan Tebak', desc: 'Satu tim mengubah satu sel iuran, tim lain menebak total "Seluruhnya" sebelum program dijalankan.', create: createTeams },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Ubah dan Tebak', desc: 'Satu tim mengubah satu sel iuran, lalu tim lain menebak total "Seluruhnya" sebelum program dijalankan.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act iuran-kas' });
@@ -82,27 +82,27 @@ export default {
       const ask = (prompt, opts, columns = 1, subject = null, onRight = next) => choice(wrap, { prompt, subject, ctx, shuffle: true, onRight, columns, options: opts.map(([l, correct]) => ({ label: String(l), correct })) });
       const then = (fn) => () => { wrap.replaceChildren(); fn(); };
       const opt = (right, wrong) => [...new Set([right, ...wrong])].sort((a, b) => a.localeCompare(b, 'id', { numeric: true }));
-      if (r === 0) rowsChoose(wrap, ctx, { prompt: 'Isi tabel jejak minggu 1: berapa isi total dan belum setelah iuran setiap murid diperiksa?', info: 'Baris 6 menambah total; baris 8 menambah belum bila bayar = 0.', rows: w1.map(([i, t, b]) => [i, `i = ${i} ${NAMES[i - 1]} (bayar ${BAYAR[0][i - 1]})`, opt(`${t} · ${b}`, [`${t} · ${b ? 0 : 1}`, `${t + 2000} · ${b}`, `${BAYAR[0][i - 1]} · ${b}`]), `${t} · ${b}`]), done: then(() => ask('Apa keluaran baris 9 untuk minggu 1?', [[ok.out[0], true], ['Minggu 1 10000 0'], ['Minggu 1 8000 4'], ['Minggu 1 2000 1']], 2, duesView(BAYAR, { m: 1 }))) });
+      if (r === 0) rowsChoose(wrap, ctx, { prompt: 'Isi tabel jejak untuk minggu 1. Berapa isi total dan belum setelah iuran setiap murid diperiksa?', info: 'Baris 6 menambah total, dan baris 8 menambah belum jika bayar = 0.', rows: w1.map(([i, t, b]) => [i, `i = ${i} ${NAMES[i - 1]} (bayar ${BAYAR[0][i - 1]})`, opt(`${t} · ${b}`, [`${t} · ${b ? 0 : 1}`, `${t + 2000} · ${b}`, `${BAYAR[0][i - 1]} · ${b}`]), `${t} · ${b}`]), done: then(() => ask('Apa keluaran baris 9 untuk minggu 1?', [[ok.out[0], true], ['Minggu 1 10000 0'], ['Minggu 1 8000 4'], ['Minggu 1 2000 1']], 2, duesView(BAYAR, { m: 1 }))) });
       else if (r === 1) {
         const tr = lasTracer(laras(), BAYAR, { onEnd: () => setTimeout(then(() => rowsChoose(wrap, ctx, { prompt: 'Apa saja yang ditampilkan program sampai selesai?', rows: [...ok.out.slice(0, 4).map((o, k) => [k, `Minggu ${k + 1}`, opt(o.replace(`Minggu ${k + 1} `, ''), ['8000 1', '6000 2', '16000 0', '10000 0', '8000 2'].filter((w) => w !== o.replace(`Minggu ${k + 1} `, '')).slice(0, 3)), o.replace(`Minggu ${k + 1} `, '')]), ['s', 'Seluruhnya', opt(ok.out[4].replace('Seluruhnya ', ''), ['40000', '16000', '34000']), ok.out[4].replace('Seluruhnya ', '')]], done: next })), 1400) });
         wrap.append(el('p', { class: 'prompt' }, 'Jalankan program kas kelas buatan Laras dengan tombol Otomatis atau Sampai selesai.'), tr);
       } else if (r === 2) rowsChoose(wrap, ctx, { prompt: 'Hitung uang yang seharusnya terkumpul, kekurangannya, dan berapa kali setiap baris dijalankan.', rows: [['a', 'Seharusnya terkumpul (5 murid × 4 minggu × Rp2.000)', opt('40000', ['36000', '20000', '10000']), '40000'], ['k', 'Kekurangan', opt('4000', ['8000', '2000', '0']), '4000'], ['b6', 'Baris 6 (total ← total + …) dijalankan', opt(`${lineRuns(ok, 5)} kali`, ['4 kali', '5 kali', '9 kali']), `${lineRuns(ok, 5)} kali`], ['b9', 'Baris 9 (TAMPILKAN "Minggu" …) dijalankan', opt(`${lineRuns(ok, 8)} kali`, ['5 kali', '20 kali', '1 kali']), `${lineRuns(ok, 8)} kali`]], done: next });
-      else if (r === 3) { const big = runAll(laras({ murid: 32 }), { vars: { bayar: Array.from({ length: 4 }, () => Array(32).fill(2000)) } }); rowsChoose(wrap, ctx, { prompt: 'Program dipakai untuk seluruh kelas yang berisi 32 murid, jadi baris 5 menjadi UNTUK i DARI 1 SAMPAI 32.', rows: [['b6', 'Baris 6 dijalankan', opt(`${lineRuns(big, 5)} kali`, ['32 kali', '36 kali', '64 kali']), `${lineRuns(big, 5)} kali`], ['u', 'Uang bila semua membayar tepat waktu', opt(big.out[4].replace('Seluruhnya ', ''), ['64000', '128000', '40000']), big.out[4].replace('Seluruhnya ', '')]], done: next }); }
-      else if (r === 4) rowsChoose(wrap, ctx, { prompt: 'Variabel mana yang pencacah dan mana yang akumulator?', info: 'Pencacah bertambah 1; akumulator bertambah sebesar suatu nilai.', rows: [['semua', 'semua ← semua + total', ['pencacah', 'akumulator'], 'akumulator'], ['total', 'total ← total + bayar[m][i]', ['pencacah', 'akumulator'], 'akumulator'], ['belum', 'belum ← belum + 1', ['pencacah', 'akumulator'], 'pencacah']],
-        done: then(() => ask('Apa beda cara pencacah dan akumulator bertambah?', [['Pencacah bertambah 1 setiap kali sesuatu terjadi; akumulator bertambah sebesar suatu nilai, misalnya uang yang dibayar', true], ['Pencacah selalu dimulai dari 1, akumulator dari 0'], ['Tidak ada bedanya'], ['Akumulator hanya dipakai di luar perulangan']])) });
+      else if (r === 3) { const big = runAll(laras({ murid: 32 }), { vars: { bayar: Array.from({ length: 4 }, () => Array(32).fill(2000)) } }); rowsChoose(wrap, ctx, { prompt: 'Program dipakai untuk seluruh kelas yang berisi 32 murid, jadi baris 5 menjadi UNTUK i DARI 1 SAMPAI 32.', rows: [['b6', 'Baris 6 dijalankan', opt(`${lineRuns(big, 5)} kali`, ['32 kali', '36 kali', '64 kali']), `${lineRuns(big, 5)} kali`], ['u', 'Uang yang terkumpul jika semua membayar tepat waktu', opt(big.out[4].replace('Seluruhnya ', ''), ['64000', '128000', '40000']), big.out[4].replace('Seluruhnya ', '')]], done: next }); }
+      else if (r === 4) rowsChoose(wrap, ctx, { prompt: 'Variabel mana yang menjadi pencacah, dan mana yang menjadi akumulator?', info: 'Pencacah bertambah 1; akumulator bertambah sebesar suatu nilai.', rows: [['semua', 'semua ← semua + total', ['pencacah', 'akumulator'], 'akumulator'], ['total', 'total ← total + bayar[m][i]', ['pencacah', 'akumulator'], 'akumulator'], ['belum', 'belum ← belum + 1', ['pencacah', 'akumulator'], 'pencacah']],
+        done: then(() => ask('Apa perbedaan cara bertambahnya pencacah dan akumulator?', [['Pencacah bertambah 1 setiap kali sesuatu terjadi, sedangkan akumulator bertambah sebesar suatu nilai, misalnya uang yang dibayar', true], ['Pencacah selalu dimulai dari 1, sedangkan akumulator dari 0'], ['Tidak ada bedanya'], ['Akumulator hanya dipakai di luar perulangan']])) });
       else if (r === 5) {
-        const tr = lasTracer(laras({ semua: 'minggu' }), BAYAR, { onEnd: () => setTimeout(then(() => ask('Wahyu memindahkan semua ← 0 ke dalam perulangan minggu. Apa yang tampil untuk "Seluruhnya", dan mengapa?', [[`${bugS.vars.semua}: semua dikosongkan setiap awal minggu, sehingga uang minggu 1–3 terhapus`, true], ['36000: tidak ada bedanya'], ['0: semua tidak pernah bertambah'], ['144000: semua dijumlahkan empat kali']])), 1400) });
-        wrap.append(el('p', { class: 'prompt' }, 'Program Wahyu: semua ← 0 di dalam perulangan minggu'), tr);
+        const tr = lasTracer(laras({ semua: 'minggu' }), BAYAR, { onEnd: () => setTimeout(then(() => ask('Wahyu memindahkan semua ← 0 ke dalam perulangan minggu. Apa yang ditampilkan untuk "Seluruhnya", dan mengapa?', [[`${bugS.vars.semua}, karena semua dikosongkan setiap awal minggu, sehingga uang minggu 1–3 terhapus`, true], ['36000, karena tidak ada bedanya'], ['0, karena semua tidak pernah bertambah'], ['144000, karena semua dijumlahkan empat kali']])), 1400) });
+        wrap.append(el('p', { class: 'prompt' }, 'Program Wahyu dengan semua ← 0 di dalam perulangan minggu'), tr);
       } else if (r === 6) {
-        const tr = lasTracer(laras({ belum: 'atas' }), BAYAR, { onEnd: () => setTimeout(then(() => ask('belum ← 0 dipindah ke atas, di luar kedua perulangan. Nilai belum minggu 1–4, dan benarkah?', [[`${bugB.out.slice(0, 4).map((o) => o.split(' ').pop()).join(', ')}: tidak benar, belum menumpuk dari minggu sebelumnya (seharusnya 1, 2, 2, 0)`, true], ['1, 2, 2, 0: benar'], ['1, 3, 5, 5: benar, karena Dedi belum membayar'], ['0, 0, 0, 0: belum tidak pernah bertambah']])), 1400) });
-        wrap.append(el('p', { class: 'prompt' }, 'Program Wahyu yang lain: belum ← 0 di luar kedua perulangan'), tr);
-      } else if (r === 7) ask('Di mana nilai awal sebuah akumulator atau pencacah harus diletakkan?', [['Tepat sebelum perulangan yang menjumlahkan atau menghitungnya: semua sebelum perulangan minggu; total dan belum di dalam perulangan minggu, sebelum perulangan murid', true], ['Selalu di baris paling atas program'], ['Di dalam perulangan yang paling dalam'], ['Di mana saja, hasilnya sama']], 1, codeView(laras(), { hl: [0, 2, 3] }));
-      else if (r === 8) rowsChoose(wrap, ctx, { prompt: 'Bendahara ingin rekap per murid. Lengkapi program dengan perulangan murid di bagian luar dan perulangan minggu di dalamnya.', rows: [['a', 'jumlah ← …', ['0', '2000', 'bayar[m][i]'], '0'], ['b', 'UNTUK m DARI 1 SAMPAI …', ['4', '5', '32'], '4'], ['c', 'jumlah ← …', ['jumlah + bayar[m][i]', 'jumlah + 1', 'bayar[m][i]'], 'jumlah + bayar[m][i]'], ['d', 'JIKA jumlah … 8000 MAKA', ['<', '>', '='], '<']],
+        const tr = lasTracer(laras({ belum: 'atas' }), BAYAR, { onEnd: () => setTimeout(then(() => ask('Baris belum ← 0 dipindahkan ke atas, di luar kedua perulangan. Berapa nilai belum pada minggu 1 sampai 4, dan apakah nilainya benar?', [[`${bugB.out.slice(0, 4).map((o) => o.split(' ').pop()).join(', ')}. Nilainya tidak benar, karena belum menumpuk dari minggu sebelumnya. Seharusnya 1, 2, 2, 0`, true], ['1, 2, 2, 0, dan nilainya benar'], ['1, 3, 5, 5, dan nilainya benar karena Dedi belum membayar'], ['0, 0, 0, 0, karena belum tidak pernah bertambah']])), 1400) });
+        wrap.append(el('p', { class: 'prompt' }, 'Program Wahyu yang lain dengan belum ← 0 di luar kedua perulangan'), tr);
+      } else if (r === 7) ask('Di mana nilai awal sebuah akumulator atau pencacah harus diletakkan?', [['Tepat sebelum perulangan yang menjumlahkan atau menghitungnya. Jadi, semua diletakkan sebelum perulangan minggu, sedangkan total dan belum diletakkan di dalam perulangan minggu, sebelum perulangan murid', true], ['Selalu di baris paling atas program'], ['Di dalam perulangan yang paling dalam'], ['Di mana saja, hasilnya sama']], 1, codeView(laras(), { hl: [0, 2, 3] }));
+      else if (r === 8) rowsChoose(wrap, ctx, { prompt: 'Bendahara membutuhkan rekap untuk setiap murid. Lengkapi program dengan perulangan murid di bagian luar dan perulangan minggu di dalamnya.', rows: [['a', 'jumlah ← …', ['0', '2000', 'bayar[m][i]'], '0'], ['b', 'UNTUK m DARI 1 SAMPAI …', ['4', '5', '32'], '4'], ['c', 'jumlah ← …', ['jumlah + bayar[m][i]', 'jumlah + 1', 'bayar[m][i]'], 'jumlah + bayar[m][i]'], ['d', 'JIKA jumlah … 8000 MAKA', ['<', '>', '='], '<']],
         done: then(() => { const rek = run(REKAP); ask('Apa keluaran program rekap?', [[rek.out.join(' · '), true], ['Dedi 8000'], ['Budi 6000 · Cici 6000 · Dedi 0'], ['Ani 8000 · Budi 6000 · Cici 6000 · Dedi 8000 · Eli 8000']], 1, codeView(REKAP)); }) });
       else {
         const k5 = run(KALI()); const k3 = run(KALI(true));
-        ask('Tabel perkalian: apa keluaran baris ketiga, dan berapa kali TAMPILKAN b × k dijalankan?', [[`${k5.out[2]} · ${lineRuns(k5, 2)} kali`, true], [`3 6 9 12 15 · 5 kali`], ['1 2 3 4 5 · 25 kali'], ['3 4 5 6 7 · 25 kali']], 1, codeView(KALI()),
-          then(() => ask('Baris kedua diubah menjadi UNTUK k DARI 1 SAMPAI b. Bentuk keluarannya?', [[`Segitiga: baris 1 berisi 1 angka sampai baris 5 berisi 5 angka; TAMPILKAN dijalankan ${lineRuns(k3, 2)} kali`, true], ['Persegi 5 × 5, 25 kali'], ['Satu baris berisi 15 angka'], ['Segitiga terbalik, 10 kali']], 1, el('pre', { class: 'ik-keluaran' }, k3.out.join('\n')))));
+        ask('Ini adalah program tabel perkalian. Apa keluaran baris ketiga, dan berapa kali TAMPILKAN b × k dijalankan?', [[`${k5.out[2]} · ${lineRuns(k5, 2)} kali`, true], [`3 6 9 12 15 · 5 kali`], ['1 2 3 4 5 · 25 kali'], ['3 4 5 6 7 · 25 kali']], 1, codeView(KALI()),
+          then(() => ask('Baris kedua diubah menjadi UNTUK k DARI 1 SAMPAI b. Bagaimana bentuk keluarannya?', [[`Segitiga: baris 1 berisi 1 angka sampai baris 5 berisi 5 angka; TAMPILKAN dijalankan ${lineRuns(k3, 2)} kali`, true], ['Persegi 5 × 5, 25 kali'], ['Satu baris berisi 15 angka'], ['Segitiga terbalik, 10 kali']], 1, el('pre', { class: 'ik-keluaran' }, k3.out.join('\n')))));
       }
     }
     render();
@@ -112,7 +112,7 @@ export default {
 function createTrace(root, ctx) {
   const wrap = el('div', { class: 'act iuran-kas' });
   root.append(wrap);
-  wrap.append(el('p', { class: 'prompt' }, 'Tabel jejak otomatis: jalankan program kas dan lihat isi setiap variabel setelah setiap baris.'), lasTracer(laras()));
+  wrap.append(el('p', { class: 'prompt' }, 'Ini adalah tabel jejak otomatis. Jalankan program kas dan lihat isi setiap variabel setelah setiap baris.'), lasTracer(laras()));
 }
 
 function createMove(root, ctx) {
@@ -157,7 +157,7 @@ function createTeams(root, ctx) {
       if (k >= total) { finishBoard(wrap, ctx, { title: 'Ubah dan tebak selesai', pts, again: () => pickTeams(wrap, 'Ubah dan Tebak', start) }); return; }
       const maker = k % nT; const guesser = (k + 1) % nT;
       const data = BAYAR.map((r) => [...r]); let changed = null;
-      const msg = el('p', { class: 'reveal info' }, `Tim ${maker + 1}: ketuk satu sel untuk mengganti nilainya, lalu Serahkan.`);
+      const msg = el('p', { class: 'reveal info' }, `Tim ${maker + 1}, ketuk satu sel untuk mengganti nilainya, lalu tekan Serahkan.`);
       const host = el('div', { class: 'ik-pilih' });
       const draw = () => host.replaceChildren(duesView(data, { onCell: (m, i) => { if (changed && (changed[0] !== m || changed[1] !== i)) { data[changed[0]][changed[1]] = BAYAR[changed[0]][changed[1]]; } changed = [m, i]; data[m][i] = VALUES[(VALUES.indexOf(data[m][i]) + 1) % VALUES.length]; draw(); }, m: changed ? changed[0] + 1 : null, i: changed ? changed[1] + 1 : null }), button('Serahkan ke tim lawan', guess, 'primary'));
       draw();
@@ -165,11 +165,11 @@ function createTeams(root, ctx) {
       function guess() {
         const res = run(laras(), data); const right = res.vars.semua;
         const cand = [...new Set([right, right + 2000, right - 2000, right + 4000, 36000].filter((x) => x >= 0))].slice(0, 4).sort((a, b) => a - b);
-        say(msg, '', `Tim ${guesser + 1}: berapa yang tampil untuk "Seluruhnya"?`);
+        say(msg, '', `Tim ${guesser + 1}, berapa yang ditampilkan untuk "Seluruhnya"?`);
         host.replaceChildren(duesView(data, { m: changed ? changed[0] + 1 : null, i: changed ? changed[1] + 1 : null }), el('div', { class: 'opts', style: { '--cols': 4 } }, cand.map((c) => onTap(el('button', { class: 'opt', type: 'button' }, el('span', { class: 'opt-label' }, String(c))), (e) => {
           if (host.classList.contains('selesai')) return; host.classList.add('selesai');
           const okk = c === right; if (okk) pts[guesser] += 2; e.currentTarget.classList.add(okk ? 'right' : 'wrong'); ctx.sound[okk ? 'good' : 'bad']();
-          say(msg, okk ? '' : 'bad', `${okk ? `Tepat! Tim ${guesser + 1} +2.` : 'Belum tepat.'} Keluaran: ${res.out.join(' · ')}`);
+          say(msg, okk ? '' : 'bad', `${okk ? `Tepat! Tim ${guesser + 1} mendapat 2 poin.` : 'Belum tepat.'} Keluarannya: ${res.out.join(' · ')}`);
           wrap.querySelector('.pb-skor')?.replaceWith(scoreBar(pts, maker)); k++; setTimeout(turn, 4600);
         }))));
       }

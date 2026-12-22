@@ -3749,7 +3749,7 @@ code.beda { background: #fee2e2 !important; color: #991b1b !important; }
 .sk-galat.batas { border-color: #d97706; background: #fffbeb; color: #92400e; }
 .sk-beres { margin: 0; padding: 0.3em 0.7em; border-radius: 0.6em; background: #dcfce7; color: #14532d; font-weight: 800; }
 .sk-var i { font-style: normal; font-size: 0.65em; color: #64748b; }
-.sk-var .t-bulat { border-color: #2563eb; } .sk-var .t-desimal { border-color: #0891b2; } .sk-var .t-teks { border-color: #9333ea; } .sk-var .t-benar-salah { border-color: #16a34a; } .sk-var .t-larik { border-color: #ea580c; }
+.sk-var .t-bulat { border-color: #2563eb; } .sk-var .t-desimal { border-color: #0891b2; } .sk-var .t-teks { border-color: #9333ea; } .sk-var .t-benar-salah { border-color: #16a34a; } .sk-var .t-array { border-color: #ea580c; }
 .sk-var .ubah { background: #fef9c3; box-shadow: 0 0 0 3px #facc15; }
 .sk-tumpukan { margin: 0; font-family: ui-monospace, monospace; color: #7c2d12; }
 .sk-keluaran { display: flex; flex-direction: column; gap: 0.2em; }

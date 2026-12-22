@@ -125,7 +125,7 @@ function reachRound(wrap, ctx, { map: m, done }) {
     ctx.sound.tap();
     draw();
     say(msg, 'info', `Menara di ${v} menyalakan ${m.area(v).join(', ')}: ${tried[v]} desa.`);
-    if (goal.every((x) => tried[x])) { fin = true; say(msg, '', `Paling banyak ${top} desa, dari menara di ${goal.join(', ')}. Jadi 12 desa butuh paling sedikit 12 : ${top} = ${Math.ceil(m.ids.length / top)} menara.`); done(); }
+    if (goal.every((x) => tried[x])) { fin = true; say(msg, '', `Paling banyak ${top} desa, dari menara di ${goal.join(', ')}. Jadi 12 desa membutuhkan paling sedikit 12 : ${top} = ${Math.ceil(m.ids.length / top)} menara.`); done(); }
   });
   wrap.append(tally, box, msg);
   draw();
@@ -262,9 +262,9 @@ function proposals14(m, rand) {
 
 const HEAD14 = {
   jangkau: ['Peta Jangkauan', 'Dua belas desa belum mendapat sinyal. Menara BTS yang dibangun di sebuah desa melayani desa itu dan semua desa yang terhubung langsung dengannya. Coba pasang menara di berbagai desa dan lihat desa yang menyala karena terlayani.'],
-  verifikasi: ['Meja Verifikasi', 'Perusahaan mengusulkan letak menara. Usulan hanya bagus bila semua desa terlayani. Periksa usulan ini dan temukan desa yang masih gelap.'],
+  verifikasi: ['Meja Verifikasi', 'Perusahaan mengusulkan letak menara. Usulan hanya bagus jika semua desa terlayani. Periksa usulan ini dan temukan desa yang masih gelap.'],
   robot: ['Robot Rakus', 'Robot rakus selalu membangun menara di desa yang akan menyalakan paling banyak desa gelap. Tebak desa tempat robot membangun menara berikutnya.'],
-  tiga: ['Tantangan Hemat', 'Setiap menara sangat mahal, jadi menaranya harus sesedikit mungkin. Ketuk desa untuk memasang atau mencabut menara. Berhasil bila semua desa menyala dengan menara sesedikit mungkin.'],
+  tiga: ['Tantangan Hemat', 'Setiap menara sangat mahal, jadi menaranya harus sesedikit mungkin. Ketuk desa untuk memasang atau mencabut menara. Berhasil jika semua desa menyala dengan menara sesedikit mungkin.'],
   kejadian: ['Kartu Kejadian', 'Peta berubah di lapangan, misalnya longsor memutus jalan, jalan baru dibuka, atau desa baru berdiri. Tebak apakah banyak menara yang dibutuhkan naik, turun, atau tetap, lalu atur ulang menaranya.'],
   boss: ['Menara Cadangan', 'Supaya sinyal tidak hilang ketika satu menara rusak, setiap desa harus dilayani paling sedikit dua menara. Atur menara supaya syarat ini terpenuhi dengan menara sesedikit mungkin.'],
 };
@@ -307,7 +307,7 @@ export default {
       else if (r === 8) { const k = best(acak).k; head('tiga', 4); fewestRound(wrap, ctx, { map: acak, max: k, intro: `Peta baru, ${acak.ids.length} desa. Batas ${k} menara.`, win: (t) => `${t.join(', ')}: semua menyala. Untuk 50 desa dan 10 menara ada sekitar 10¹⁰ pilihan (100 detik); 100 desa dan 20 menara sekitar 5 × 10²⁰ (170.000 tahun).`, done: () => next(5600) }); }
       else {
         head('boss', 'Bos');
-        const msg = el('p', { class: 'reveal info' }, '12 desa × 2 layanan = 24, dan satu menara paling banyak 4 layanan: paling sedikit 6. Tetapi 6 ternyata tidak cukup. Susun 7 menara.');
+        const msg = el('p', { class: 'reveal info' }, '12 desa × 2 layanan = 24, dan satu menara paling banyak 4 layanan: paling sedikit 6. Namun, 6 ternyata tidak cukup. Susun 7 menara.');
         let fin = false;
         towerBoard(wrap, ctx, { map: m, backup: true, max: 7, locked: () => fin, onChange(towers, all) { if (all) { fin = true; ctx.sound.good(); say(msg, '', `${[...towers].sort().join(', ')}: setiap desa dilayani dua menara. 6 tidak cukup, jadi 7 paling sedikit; ada ${best(m, 2).sols.length} susunan seperti ini.`); next(5600); } } });
         wrap.append(msg);
@@ -376,7 +376,7 @@ function createTeams(root, ctx) {
         const before = served(m, towers.filter((x) => x !== v));
         const nw = m.area(v).filter((x) => !before.has(x)).length;
         pts[team] += nw || -1;
-        say(msg, nw ? '' : 'bad', nw ? `Tim ${team + 1}: ${nw} desa baru, +${nw}.` : `Tim ${team + 1}: tidak ada desa baru, −1.`);
+        say(msg, nw ? '' : 'bad', nw ? `Tim ${team + 1}: ${nw} desa baru, +${nw}.` : `Tim ${team + 1}, tidak ada desa baru, −1.`);
         if (nw) ctx.sound.good(); else ctx.sound.bad();
         team = (team + 1) % n; drawHead();
         if (all) {

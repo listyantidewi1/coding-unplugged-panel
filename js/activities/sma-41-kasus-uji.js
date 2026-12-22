@@ -52,11 +52,11 @@ const HEAD41 = {
   batas: ['Jaga Perbatasan', 'Bug paling sering bersembunyi di batas kelas, misalnya umur 4 dan 5. Nilai batas adalah umur tepat di kedua sisi setiap batas. Tancapkan bendera di kedua sisi setiap batas kelas.', 'Bug suka bersembunyi di perbatasan!'],
   tembak: ['Tembak Mesin Tiket', 'Jalankan fungsi tarif dengan kartu nilai batas, bandingkan dengan harga yang diharapkan, lalu cap LULUS atau GAGAL. Kartu yang GAGAL menunjukkan bug. Bongkar bugnya.', 'Bug pertama bersembunyi di satu umur saja!'],
   kombi: ['Kombinasi Hari Libur', 'Hari libur menambah harga, jadi kelas umur juga harus diuji bersama hari libur. Uji gabungan kelas umur dan hari libur, lalu bongkar bug kedua.', 'Bug kedua menunggu hari libur…'],
-  rudi: ['Uji Gaya Rudi', 'Rudi menulis uji dengan assert. assert berhenti di kegagalan pertama dan menampilkan pesannya, sehingga kegagalan berikutnya tidak terlihat. Ramalkan apa yang tampil saat assert gagal.', 'assert berhenti di kegagalan pertama!'],
+  rudi: ['Uji Gaya Rudi', 'Rudi menulis uji dengan assert. assert berhenti di kegagalan pertama dan menampilkan pesannya, sehingga kegagalan berikutnya tidak terlihat. Ramalkan apa yang tampil ketika assert gagal.', 'assert berhenti di kegagalan pertama!'],
   rina: ['Uji Gaya Rina', 'Rina menulis semua kasus uji dalam tabel, lalu memeriksa semuanya dan melaporkan setiap yang gagal. Ketuk kasus yang gagal di tabel Rina, lalu bandingkan dengan cara Rudi.', 'Menyembunyikan kegagalan kedua…'],
   dulu: ['Uji Lebih Dulu', 'Ada aturan baru: anggota museum mendapat setengah harga. Pada uji lebih dulu, uji ditulis sebelum kodenya ada, jadi aturan yang belum jelas harus ditanyakan dulu. Ajukan pertanyaan yang tepat, lalu tulis empat assert.', 'Aturan baru: anggota setengah harga!'],
   mutan: ['Berburu Mutan', 'Mutan adalah versi program yang satu karakternya diubah diam-diam, misalnya < menjadi <=. Uji yang baik bisa menangkap mutan. Tembakkan kartu uji sampai mutan ketahuan, dengan tembakan sesedikit mungkin.', 'Satu karakter di mesin diam-diam diubah!'],
-  bos: ['Umur Pecahan', 'Petugas mengetik umur 12.5. Umur pecahan bisa jatuh di celah antara dua kelas bila syaratnya ditulis kurang hati-hati. Uji umur pecahan, lalu perbaiki kondisi batasnya.', 'Petugas mengetik umur 12.5!'],
+  bos: ['Umur Pecahan', 'Petugas mengetik umur 12.5. Umur pecahan bisa jatuh di celah antara dua kelas jika syaratnya ditulis kurang hati-hati. Uji umur pecahan, lalu perbaiki kondisi batasnya.', 'Petugas mengetik umur 12.5!'],
 };
 const msg41 = (t) => el('p', { class: 'reveal info' }, t);
 const papanTarif = () => el('table', { class: 'pb41-papan' }, el('tr', null, el('th', { colspan: '2' }, '🏛️ Papan tarif')), [['0–4 tahun', 'gratis'], ['5–12 tahun', 'Rp5.000'], ['13–59 tahun', 'Rp15.000'], ['13–59, kartu pelajar', 'Rp8.000'], ['60 tahun ke atas', 'Rp7.500'], ['hari libur, berbayar', '+ Rp2.000'], ['umur < 0 atau > 120', 'None']].map(([a, b]) => el('tr', null, el('td', null, a), el('td', null, b))));
@@ -83,7 +83,7 @@ function pitaRound(area, ctx, { oops, done }) {
     if (+band.dataset.drop !== want) { oops(); shake(tag); say(msg, 'bad', `Umur ${u} masuk rentang ${PITA[want][1]}.`); return; }
     tag.classList.add('locked'); tag.append(el('code', null, ` → ${py(aturan(u, false, false))}`)); band.querySelector('.pb41-isi').append(tag); ctx.sound.tap(); n++;
     if (n < PITA.length) { say(msg, 'info', 'Tepat. Satu wakil mewakili seluruh pitanya.'); return; }
-    tray.remove(); say(msg, 'info', 'Masukan pelajar dan libur juga punya kelas. Lengkapi hitungannya.');
+    tray.remove(); say(msg, 'info', 'Masukan pelajar dan libur juga memiliki kelas. Lengkapi hitungannya.');
     fill(box, fillBoard(ctx, { oops, msg, view: rowsView([['tarif(30, True, False) → ', '_'], ['tarif(30, False, True) → ', '_'], ['kombinasi kelas: 4 × 2 × 2 = ', '_'], ['semua umur 0–120: 121 × 2 × 2 = ', '_']]), chips: ['8000', '17000', '16', '484', '15000', '8', '242'], want: ['8000', '17000', '16', '484'],
       hints: ['Dewasa dengan kartu pelajar.', 'Dewasa pada hari libur: 15000 + 2000.', '4 kelas valid, pelajar ya/tidak, libur ya/tidak.', '121 umur, dikali 2 dan 2.'], done: () => { say(msg, '', '16 uji mewakili semua kelas, jauh lebih hemat daripada 484.'); done(); } }));
   });
@@ -266,7 +266,7 @@ function bosRound(area, ctx, { oops, done }) {
 }
 
 // The ticket board as a queue at the museum gate, before the tariff table.
-const adegan41 = () => ({ judul: 'Antrean di gerbang museum', ket: 'Tinggi batang = harga tiket. Hari libur, setiap tiket berbayar naik Rp2.000. Umur yang mustahil tidak punya harga.',
+const adegan41 = () => ({ judul: 'Antrean di gerbang museum', ket: 'Tinggi batang = harga tiket. Hari libur, setiap tiket berbayar naik Rp2.000. Umur yang mustahil tidak memiliki harga.',
   isi: grafikBatang([['0–4 th', '👶', 0, 'gratis'], ['5–12 th', '🧒', 5000, 'Rp5.000'], ['13–59 th', '🧑', 15000, 'Rp15.000'], ['13–59, pelajar', '🎒', 8000, 'Rp8.000'], ['60 th ke atas', '👵', 7500, 'Rp7.500'], ['umur < 0 atau > 120', '🚫', 0, 'None']]
     .map(([label, ikon, nilai, teks], i) => ({ label, ikon, nilai, teks, warna: ['#a8a29e', '#f59e0b', '#ea580c', '#0d9488', '#7c3aed', '#9ca3af'][i] })), { tinggi: 6 }) });
 
@@ -338,7 +338,7 @@ function createTester(root, ctx) {
         el('p', { class: 'ku-ringkas' }, `${failed} dari ${cases.filter((c) => c.set).length} uji gagal`),
         cases[edit] ? caseEditor(cases[edit], (age) => { if (age) cases[edit].set = cases[edit].set; draw(); }, { anggota: ang }) : null,
         el('div', { class: 'sk-tombol' }, button('+ Kasus baru', () => { cases.push({ u: 30, p: false, l: false, a: false, h: null, set: false }); edit = cases.length - 1; draw(); }, 'primary'), button('Hapus kasus ini', () => { cases.splice(edit, 1); edit = Math.max(0, edit - 1); draw(); })))),
-      el('p', { class: 'ku-ket' }, 'Harapan diisi dari aturan. Bila harapanmu berbeda dari aturan, layar memberi catatan.'));
+      el('p', { class: 'ku-ket' }, 'Harapan diisi dari aturan. Jika harapanmu berbeda dari aturan, layar memberi catatan.'));
   };
   draw();
 }
@@ -371,21 +371,21 @@ function createTeams(root, ctx) {
     function step() {
       if (t >= turns) { finishBoard(wrap, ctx, { title: 'Berburu Mutan selesai', pts, again: () => pickTeams(wrap, 'Berburu Mutan', start) }); return; }
       const boss = t % nT;
-      wrap.replaceChildren(scoreBar(pts, boss), el('p', { class: 'prompt' }, `Tim ${boss + 1}: pilih mutan diam-diam (tim lain jangan melihat)`), el('div', { class: 'ku-mutan' }, MUTAN.map(([id, desc], k) => onTap(el('button', { class: 'ku-kartu', type: 'button' }, el('b', null, id), el('small', null, desc)), () => { ctx.sound.tap(); hunt(boss, k); }))));
+      wrap.replaceChildren(scoreBar(pts, boss), el('p', { class: 'prompt' }, `Tim ${boss + 1}, pilih mutan diam-diam (tim lain jangan melihat)`), el('div', { class: 'ku-mutan' }, MUTAN.map(([id, desc], k) => onTap(el('button', { class: 'ku-kartu', type: 'button' }, el('b', null, id), el('small', null, desc)), () => { ctx.sound.tap(); hunt(boss, k); }))));
     }
     function hunt(boss, k) {
       const [id, desc, code, line] = MUTAN[k]; const hunters = Array.from({ length: nT }, (_, i) => i).filter((i) => i !== boss); let turn = 0; let used = 0; const log = []; const c = { u: 30, p: false, l: false, h: null, set: false };
       const MAX = 8;
       const draw = (msg = '', cls = 'info') => {
         const who = hunters[turn % hunters.length];
-        wrap.replaceChildren(scoreBar(pts, who), el('p', { class: 'prompt' }, `Tim ${who + 1}: tulis kasus uji (${used} dari ${MAX})`), el('div', { class: 'ku-dua' }, pyCode(codeOf('benar').map((x, i) => (i === 0 ? x : '    ……')).slice(0, 1).concat(['    # isi fungsi disembunyikan: salah satu mutan']), { cls: 'ku-kecil' }),
+        wrap.replaceChildren(scoreBar(pts, who), el('p', { class: 'prompt' }, `Tim ${who + 1}, tulis kasus uji (${used} dari ${MAX})`), el('div', { class: 'ku-dua' }, pyCode(codeOf('benar').map((x, i) => (i === 0 ? x : '    ……')).slice(0, 1).concat(['    # isi fungsi disembunyikan: salah satu mutan']), { cls: 'ku-kecil' }),
           el('table', { class: 'ku-tabel' }, el('tr', null, ['tim', 'panggilan', 'harapan', 'hasil', ''].map((h) => el('th', null, h))), log.map((g) => el('tr', { class: g.ok ? 'lulus' : 'gagal' }, el('td', null, `Tim ${g.who + 1}`), el('td', null, el('code', null, g.call)), el('td', null, g.h), el('td', null, g.got), el('td', null, g.ok ? '✓' : '✗'))))),
           caseEditor(c, () => draw()), button('▶ Jalankan uji', () => {
             if (!c.set) { draw('Pilih harapan dulu.', 'bad'); return; }
             const rule = py(aturan(c.u, c.p, c.l)); if (py(c.h) !== rule) { ctx.sound.bad(); draw(`Harapanmu tidak sesuai aturan (seharusnya ${rule}). Hitung lagi dari aturan; uji ini tidak dihitung.`, 'bad'); return; }
             used++; const got = hasil(id, c.u, c.p, c.l); const ok = got === rule; log.push({ who, call: call(c.u, c.p, c.l), h: rule, got, ok });
             if (!ok) { const p = Math.max(1, 6 - used); pts[who] += p; ctx.sound.good(); return done(`Mutan tertangkap oleh Tim ${who + 1} setelah ${used} uji: +${p}.`); }
-            if (used >= MAX) { pts[boss] += 3; return done(`Mutan lolos dari ${MAX} uji: Tim ${boss + 1} +3.`); }
+            if (used >= MAX) { pts[boss] += 3; return done(`Mutan lolos dari ${MAX} uji: Tim ${boss + 1} mendapat 3 poin.`); }
             turn++; c.set = false; ctx.sound.tap(); draw('Lulus. Mutan belum tertangkap.');
           }, 'primary'), el('p', { class: `reveal ${cls}` }, msg || 'Harapan dihitung dari aturan tarif.'));
       };

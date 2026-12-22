@@ -43,10 +43,10 @@ const HEAD36 = {
   jalan: ['Jalankan Perulangan Bersarang', 'Program rekap memakai perulangan bersarang: perulangan luar menelusuri hari, dan perulangan dalam menelusuri stan. Tunjuk sel tabel penjualan yang dibaca di setiap langkah, lalu hitung jumlah berikutnya.', 'Penunjuk h dan s hilang!'],
   hitung: ['Hitung Eksekusi', 'Pada perulangan bersarang, baris di dalam perulangan dalam dijalankan jauh lebih sering daripada baris di luar. Hitung berapa kali setiap baris program dijalankan.', 'Penghitung baris rusak!'],
   dodi: ['Bug Dodi', 'Program Dodi memberi total yang salah karena satu baris diletakkan di tempat yang keliru. Ramal keluaran program Dodi, lalu pindahkan baris yang salah tempat.', 'jumlah = 0 dipindah diam-diam!'],
-  terlaris: ['Cari Hari Terlaris', 'Untuk mencari hari terlaris, program menyimpan calon terlaris dan menggantinya bila menemukan total yang lebih besar. Pindahkan mahkota ke calon terlaris di setiap putaran.', 'Mahkotanya tertukar!'],
+  terlaris: ['Cari Hari Terlaris', 'Untuk mencari hari terlaris, program menyimpan calon terlaris dan menggantinya jika menemukan total yang lebih besar. Pindahkan mahkota ke calon terlaris di setiap putaran.', 'Mahkotanya tertukar!'],
   stan: ['Total Setiap Stan', 'Sekarang hitung total setiap stan selama tiga hari. Urutan perulangannya terbalik: stan di luar, hari di dalam. Susun baris program dari kartu, lalu cari stan terlaris.', 'Baris program berserakan!'],
-  henti: ['Putaran Tak Berujung', 'Perulangan while berjalan selama syaratnya benar. Bila baris yang mengubah syarat lupa dijorokkan ke dalam perulangan, program tidak pernah berhenti. Jalankan program Sari dan temukan baris yang lupa dijorokkan.', 'Satu jorokan dicuri!'],
-  batas: ['Lewat Batas', 'Syarat while yang kurang lengkap bisa membuat program membaca kotak di luar list dan berhenti dengan galat. Tunjuk kotak yang dibaca di setiap pemeriksaan, lalu perbaiki syaratnya.', 'Ambang dinaikkan ke 500!'],
+  henti: ['Putaran Tak Berujung', 'Perulangan while berjalan selama syaratnya benar. Jika baris yang mengubah syarat lupa dijorokkan ke dalam perulangan, program tidak pernah berhenti. Jalankan program Sari dan temukan baris yang lupa dijorokkan.', 'Satu jorokan dicuri!'],
+  batas: ['Lewat Batas', 'Syarat while yang kurang lengkap bisa membuat program membaca kotak di luar list dan berhenti dengan error. Tunjuk kotak yang dibaca di setiap pemeriksaan, lalu perbaiki syaratnya.', 'Ambang dinaikkan ke 500!'],
   bos: ['Target Donasi dan Stan Naik Terus', 'Sebagian hasil bazar disumbangkan. Program menghitung donasi sampai target tercapai, lalu mencari stan yang penjualannya naik setiap hari. Hitung donasi terkumpul, lalu temukan stan itu.', 'Bug terakhir menunggu!'],
 };
 const msg36 = (t) => el('p', { class: 'reveal info' }, t);
@@ -63,14 +63,14 @@ export const COUNT_WANT = ['3', '12', '3', '30'];
 export const DODI = ['jumlah = 0', 'total_hari = []', 'for h in range(len(hari)):', '    for s in range(len(stan)):', '        jumlah = jumlah + penjualan[h][s]', '    total_hari.append(jumlah)', '    print(hari[h], jumlah)'];
 export const DODI_CHIPS = ['310', '320', '470', '630', '790', '1100'];
 export const DODI_WANT = ['310', '630', '1100'];
-const DODI_GAPS = { g1: [2, 'Tepat: jumlah dinolkan setiap hari baru, sebelum perulangan stan.'], g2: [3, 'Di dalam perulangan stan, jumlah dinolkan setiap stan, jadi hanya berisi satu angka. Kamis menjadi 45.'], g3: [5, 'Terlambat: jumlah sudah ditambahkan ke total_hari sebelum dinolkan.'] };
+const DODI_GAPS = { g1: [2, 'Tepat. jumlah dinolkan setiap hari baru, sebelum perulangan stan.'], g2: [3, 'Di dalam perulangan stan, jumlah dinolkan setiap stan, jadi hanya berisi satu angka. Kamis menjadi 45.'], g3: [5, 'Terlambat: jumlah sudah ditambahkan ke total_hari sebelum dinolkan.'] };
 export const TERLARIS = ['terlaris = 0', 'for h in range(1, len(hari)):', '    if total_hari[h] > total_hari[terlaris]:', '        terlaris = h', 'print("Hari terlaris:", hari[terlaris])'];
 export const STAN_BUILD = ['total_stan = []', ['fs', 0], ['j0', 1], ['fh', 1], ['acc', 2], '    total_stan.append(jumlah)'];
-export const STAN_TILES = [['fs', 'for s in range(len(stan)):'], ['j0', 'jumlah = 0'], ['fh', 'for h in range(len(hari)):'], ['acc', 'jumlah = jumlah + penjualan[h][s]'], ['x1', 'jumlah = jumlah + penjualan[s][h]', 'penjualan[s][h] membaca baris ke-s. Saat s = 3 tidak ada hari ke-3: IndexError.'], ['x2', 'for s in range(len(hari)):', 'Ada 4 stan, jadi s berjalan sebanyak len(stan).']];
+export const STAN_TILES = [['fs', 'for s in range(len(stan)):'], ['j0', 'jumlah = 0'], ['fh', 'for h in range(len(hari)):'], ['acc', 'jumlah = jumlah + penjualan[h][s]'], ['x1', 'jumlah = jumlah + penjualan[s][h]', 'penjualan[s][h] membaca baris ke-s. Ketika s = 3 tidak ada hari ke-3: IndexError.'], ['x2', 'for s in range(len(hari)):', 'Ada 4 stan, jadi s berjalan sebanyak len(stan).']];
 export const SARI_OUT = [['k', 'Kamis belum mencapai 400'], ['j', 'Jumat belum mencapai 400'], ['s', 'Hari pertama mencapai 400: Sabtu'], ['x1', 'Sabtu belum mencapai 400', 'Sabtu 470, sudah mencapai 400, jadi syarat while False.'], ['x2', 'Hari pertama mencapai 400: Jumat', 'Jumat 320, belum mencapai 400.']];
 const SARI_TAP = { 0: 'Baris ini dijalankan sekali sebelum perulangan.', 1: 'Baris ini dijalankan sekali sebelum perulangan.', 2: 'Baris ini dijalankan sekali sebelum perulangan.', 3: 'Syarat while-nya benar. Apa yang seharusnya mengubah i di setiap putaran?', 4: 'print ini sudah di dalam perulangan.', 6: 'Baris ini memang dijalankan sekali setelah perulangan selesai.' };
 export const FIXED500 = ['i = 0', 'while i < len(total_hari) and total_hari[i] < 500:', '    print(hari[i], "belum mencapai 500")', '    i = i + 1', 'if i < len(hari):', '    print("Hari pertama mencapai 500:", hari[i])', 'else:', '    print("Tidak ada hari yang mencapai 500")'];
-export const COND = [['cek', 'i < len(total_hari)'], ['nilai', 'total_hari[i] < 500'], ['x1', 'i <= len(total_hari)', 'Dengan <=, i = 3 masih lolos, lalu total_hari[3] dibaca dan galat.']];
+export const COND = [['cek', 'i < len(total_hari)'], ['nilai', 'total_hari[i] < 500'], ['x1', 'i <= len(total_hari)', 'Dengan <=, i = 3 masih lolos, lalu total_hari[3] dibaca dan error.']];
 export const DONASI_CORE = ['target = 300', 'terkumpul = 0', 'i = 0', 'while terkumpul < target and i < len(hari):', '    terkumpul = terkumpul + total_hari[i] * 30 // 100', '    i = i + 1'];
 export const DON_CHIPS = ['93', '96', '141', '189', '330', '310'];
 export const DON_WANT = ['93', '189', '330'];
@@ -126,8 +126,8 @@ function setelRound(area, ctx, { oops, done }) {
     if (busy) return; out = pyList(`list(range(${a}, ${b}, ${s}))`); const ok = JSON.stringify(out) === JSON.stringify(SETEL[t][0]);
     if (!ok) { oops(); draw(); say(msg, 'bad', `Hasilnya [${out.join(', ')}], belum sama dengan target.`); return; }
     ctx.sound.good(); busy = true; draw(); t++;
-    if (t < SETEL.length) { say(msg, 'info', `Tepat: range(${a}, ${b}, ${s}). Target berikutnya!`); setTimeout(() => { busy = false; out = null; draw(); }, 1800); return; }
-    say(msg, '', 'Satu list bisa dibuat dengan beberapa range. range(a, a) selalu kosong, dan langkah negatif butuh a > b.'); done();
+    if (t < SETEL.length) { say(msg, 'info', `Tepat. range(${a}, ${b}, ${s}). Target berikutnya!`); setTimeout(() => { busy = false; out = null; draw(); }, 1800); return; }
+    say(msg, '', 'Satu list bisa dibuat dengan beberapa range. range(a, a) selalu kosong, dan langkah negatif membutuhkan a > b.'); done();
   }
   draw();
 }
@@ -181,7 +181,7 @@ function hitungRound(area, ctx, { oops, done }) {
   const msg = msg36('Seret angka ke penghitung di samping baris. 3 hari, 4 stan.');
   const at = { 2: 0, 4: 1, 6: 2 };
   area.append(fillBoard(ctx, { oops, msg, chips: COUNT_CHIPS, want: COUNT_WANT, cls: 'rb36-lebar',
-    view: (mk) => el('div', { class: 'rb36-tumpuk' }, codeView(CORE, { after: (i) => (i in at ? el('span', { class: 'rb36-hitung' }, '×', mk()) : null) }), el('div', { class: 'mk-rumus' }, el('div', null, 'Bila 5 hari dan 6 stan, baris 5 dijalankan ', mk(), ' kali'))),
+    view: (mk) => el('div', { class: 'rb36-tumpuk' }, codeView(CORE, { after: (i) => (i in at ? el('span', { class: 'rb36-hitung' }, '×', mk()) : null) }), el('div', { class: 'mk-rumus' }, el('div', null, 'Jika 5 hari dan 6 stan, baris 5 dijalankan ', mk(), ' kali'))),
     hints: ['Baris ini ada di perulangan luar: sekali untuk setiap hari.', 'Di perulangan dalam: 3 hari × 4 stan.', 'print ada di perulangan luar.', '5 × 6.'],
     done: () => { say(msg, '', 'Baris di perulangan luar jalan 3 kali; baris di perulangan dalam jalan 3 × 4 = 12 kali. 5 hari × 6 stan = 30.'); done(); } }), msg);
 }
@@ -315,11 +315,11 @@ function batasRound(area, ctx, { oops, done }) {
       if (!slot.classList.contains('mk-slot') || slot.classList.contains('isi')) return;
       if (+slot.dataset.drop !== got) { say(msg, 'info', 'Isi syarat kiri dulu.'); return; }
       const id = card.dataset.drag; const want = got === 0 ? 'cek' : 'nilai';
-      if (id !== want) { oops(); shake(card); say(msg, 'bad', COND.find((c) => c[0] === id)[2] || (got === 0 ? 'and memeriksa dari kiri. Bila total_hari[i] di kiri, saat i = 3 ia dibaca dulu dan galat.' : 'Syarat ini sudah dipakai di kiri.')); return; }
+      if (id !== want) { oops(); shake(card); say(msg, 'bad', COND.find((c) => c[0] === id)[2] || (got === 0 ? 'and memeriksa dari kiri. Jika total_hari[i] di kiri, ketika i = 3 ia dibaca dulu dan error.' : 'Syarat ini sudah dipakai di kiri.')); return; }
       card.classList.add('locked'); slot.replaceChildren(card); slot.classList.add('isi'); got++; ctx.sound.tap();
       if (got < 2) { say(msg, 'info', 'Tepat. Sekarang syarat kanan.'); return; }
       tray.remove();
-      play(out, runPy([...PRE, ...FIXED500]).out, { end: () => { say(msg, '', 'and berhenti di False pertama: saat i = 3, i < len(total_hari) sudah False, jadi total_hari[3] tidak pernah dibaca.'); done(); } });
+      play(out, runPy([...PRE, ...FIXED500]).out, { end: () => { say(msg, '', 'and berhenti di False pertama: ketika i = 3, i < len(total_hari) sudah False, jadi total_hari[3] tidak pernah dibaca.'); done(); } });
     });
     say(msg, 'info', 'Seret dua syarat ke while … and …. Urutannya penting.');
     fill(area, host, msg);
@@ -360,7 +360,7 @@ function bosRound(area, ctx, { oops, done }) {
 
 // The bazaar's three days as a picture, shown before the penjualan table.
 const PENJUALAN36 = [[120, 85, 60, 45], [150, 95, 40, 35], [210, 130, 75, 55]];
-const adegan36 = () => ({ judul: 'Bazar Amal, tiga hari', ket: 'Tinggi batang = penjualan (ribu rupiah). Setiap stan punya tiga batang: Kamis, Jumat, Sabtu.',
+const adegan36 = () => ({ judul: 'Bazar Amal, tiga hari', ket: 'Tinggi batang = penjualan (ribu rupiah). Setiap stan memiliki tiga batang: Kamis, Jumat, Sabtu.',
   isi: grafikKelompok(STAN.map((n, s) => ({ label: n, ikon: ['🍰', '🥤', '🧺', '📚'][s], nilai: PENJUALAN36.map((h) => h[s]) })), HARI.map((h, i) => ({ label: h, warna: ['#60a5fa', '#f59e0b', '#10b981'][i] })), { tinggi: 7 }) });
 
 export default {
@@ -375,7 +375,7 @@ export default {
   maxPlayers: 4,
   goal: 'Ramal isi range, telusuri perulangan bersarang pada data penjualan bazar, cari hari dan stan terlaris, perbaiki perulangan while Sari, lalu lengkapi program target donasi.',
   extraModes: [
-    { id: 'jejak', icon: '🔁', label: 'Penelusur Perulangan', desc: 'Kode dan tabel penjualan berdampingan: sel yang dibaca menyala dan setiap baris punya penghitung. Coba program Dodi dan Sari.', create: createTrace },
+    { id: 'jejak', icon: '🔁', label: 'Penelusur Perulangan', desc: 'Kode dan tabel penjualan berdampingan: sel yang dibaca menyala dan setiap baris memiliki penghitung. Coba program Dodi dan Sari.', create: createTrace },
     { id: 'range', icon: '🔢', label: 'Peramal range', desc: 'Atur a, b, dan langkah, tebak isinya, lalu lihat bilangannya sebagai kotak.', create: createRange },
     { id: 'donasi', icon: '💝', label: 'Target Donasi', desc: 'Geser target dan persen donasi. Grafik batang terkumpul bertambah setiap hari.', create: createDonasi },
     { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak print Berikutnya', desc: 'Sebelum layar maju, tim yang mendapat giliran menebak keluaran print berikutnya.', create: createTeams },
@@ -430,7 +430,7 @@ function createRange(root, ctx) {
     const wrongs = [[...v, b], v.slice(1), v.map((x) => x + 1)].map((w) => pyRepr(w));
     const opts = [...new Set([pyRepr(v), ...wrongs])].sort();
     wrap.replaceChildren(el('p', { class: 'prompt' }, `list(${src})`), el('div', { class: 'rb-atur' }, stepper(a, (x) => { a = x; shown = false; draw(); }, { min: -10, max: 20, label: 'a' }), stepper(b, (x) => { b = x; shown = false; draw(); }, { min: -10, max: 20, label: 'b' }), stepper(s, (x) => { s = x === 0 ? (s > 0 ? -1 : 1) : x; shown = false; draw(); }, { min: -5, max: 5, label: 'langkah' })),
-      shown ? el('div', { class: 'rb-kotak-kotak' }, v.length ? v.map((x) => el('span', null, String(x))) : el('em', null, 'kosong: []')) : el('div', { class: 'seg rb-tebak' }, opts.map((o) => onTap(el('button', { class: 'seg-btn', type: 'button' }, o), () => { if (o === pyRepr(v)) ctx.sound.good(); else ctx.sound.bad(); shown = true; draw(); say(wrap.querySelector('.reveal'), o === pyRepr(v) ? '' : 'bad', o === pyRepr(v) ? 'Tepat.' : `Belum tepat: isinya ${pyRepr(v)}. Ingat, berhenti sebelum b.`); }))),
+      shown ? el('div', { class: 'rb-kotak-kotak' }, v.length ? v.map((x) => el('span', null, String(x))) : el('em', null, 'kosong: []')) : el('div', { class: 'seg rb-tebak' }, opts.map((o) => onTap(el('button', { class: 'seg-btn', type: 'button' }, o), () => { if (o === pyRepr(v)) ctx.sound.good(); else ctx.sound.bad(); shown = true; draw(); say(wrap.querySelector('.reveal'), o === pyRepr(v) ? '' : 'bad', o === pyRepr(v) ? 'Tepat.' : `Belum tepat. isinya ${pyRepr(v)}. Ingat, berhenti sebelum b.`); }))),
       el('p', { class: 'reveal info' }, 'Tebak isinya dulu.'));
   };
   draw();
@@ -462,11 +462,11 @@ function createTeams(root, ctx) {
       const lines = progs[p]; const out = run(lines).out; if (k >= out.length) { p++; k = 0; step(); return; }
       const right = out[k]; const pool = [...new Set([right, ...run(REKAP()).out, ...run(REKAP(true)).out, ...run(SARI({ indent: true })).out, ...run(DONASI(300)).out, ...run(DONASI(400)).out].filter((x) => x.split(' ')[0] === right.split(' ')[0]))];
       const opts = [right, ...pool.filter((x) => x !== right).slice(0, 3)].sort();
-      const msg = el('p', { class: 'reveal info' }, `Tim ${team + 1}: keluaran print ke-${k + 1}?`);
+      const msg = el('p', { class: 'reveal info' }, `Tim ${team + 1}, keluaran print ke-${k + 1}?`);
       wrap.replaceChildren(scoreBar(pts, team), el('p', { class: 'prompt' }, `Program ${p + 1} dari ${progs.length}`), pyCode(lines, { cls: 'rb-kecil' }), el('pre', { class: 'rb-keluaran' }, out.slice(0, k).join('\n') || ' '),
         el('div', { class: 'seg rb-tebak' }, (opts.length > 1 ? opts : [right, `${right}0`]).map((o) => onTap(el('button', { class: 'seg-btn', type: 'button' }, o), () => {
           const ok = o === right; if (ok) { pts[team]++; ctx.sound.good(); } else ctx.sound.bad();
-          say(msg, ok ? '' : 'bad', ok ? `Tepat, Tim ${team + 1} +1.` : `Belum tepat: ${right}`); wrap.querySelector('.pb-skor')?.replaceWith(scoreBar(pts, -1)); wrap.querySelector('.rb-tebak')?.remove();
+          say(msg, ok ? '' : 'bad', ok ? `Tepat, Tim ${team + 1} mendapat 1 poin.` : `Belum tepat. ${right}`); wrap.querySelector('.pb-skor')?.replaceWith(scoreBar(pts, -1)); wrap.querySelector('.rb-tebak')?.remove();
           k++; team = (team + 1) % nT; setTimeout(step, 2600);
         }))), msg);
     }

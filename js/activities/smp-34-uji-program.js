@@ -19,7 +19,7 @@ export const PROGS = {
   asli: ['Versi yang dikumpulkan', fikri()],
   kutip: ['Tanda kutip baris 7 diperbaiki', fikri({ quote: true })],
   semua: ['Ketiga kesalahan diperbaiki', fikri({ quote: true, fix80: true, empty: true })],
-  setiap: ['Tantangan: setiap nilai diperiksa', fikri({ quote: true, fix80: true, empty: true, each: true })],
+  setiap: ['Tantangan, setiap nilai diperiksa', fikri({ quote: true, fix80: true, empty: true, each: true })],
 };
 // Expected result by the rules (not by any program).
 export function rule(d) {
@@ -40,7 +40,7 @@ export function parseList(s) {
   const a = t.split(/[,;\s]+/).filter(Boolean).map((x) => Number(x.replace(',', '.'))); return a.every((x) => Number.isFinite(x)) ? a.slice(0, 8) : null;
 }
 const same = (a, b) => a.replace(/\s+/g, ' ').trim().toLowerCase() === b.replace(/\s+/g, ' ').trim().toLowerCase();
-export const KINDS = { S: 'S (sintaks)', L: 'L (logika)', B: 'B (saat berjalan)' };
+export const KINDS = { S: 'S (sintaks)', L: 'L (logika)', B: 'B (ketika berjalan)' };
 
 // Test table: cases [[list, expected]] run on lines.
 function testTable(lines, cases, { onRemove = null } = {}) {
@@ -49,24 +49,24 @@ function testTable(lines, cases, { onRemove = null } = {}) {
   let pass = 0;
   const rows = cases.map(([d, want], k) => { const got = exec(lines, d); const ok = same(got.text, want); if (ok) pass++;
     return el('tr', { class: ok ? 'lolos' : 'gagal' }, el('td', null, String(k + 1)), el('td', null, el('code', null, listText(d))), el('td', null, want), el('td', null, got.text), el('td', null, ok ? '✓ lolos' : '✗ gagal'), onRemove ? el('td', null, onTap(el('button', { class: 'up-hapus', type: 'button', 'aria-label': 'Hapus kasus' }, '✕'), () => onRemove(k))) : null); });
-  return el('div', { class: 'up-hasil' }, el('table', { class: 'up-tabel' }, el('tr', null, ['No', 'daftar_nilai', 'Harapan', 'Hasil program', 'Status', ...(onRemove ? [''] : [])].map((h) => el('th', null, h))), rows), el('p', { class: pass === cases.length ? 'sk-beres' : 'sk-galat batas' }, `${pass} dari ${cases.length} kasus lolos.`));
+  return el('div', { class: 'up-hasil' }, el('table', { class: 'up-tabel' }, el('tr', null, ['No', 'daftar_nilai', 'Harapan', 'Hasil program', 'Status', ...(onRemove ? [''] : [])].map((h) => el('th', null, h))), rows), el('p', { class: pass === cases.length ? 'sk-beres' : 'sk-error batas' }, `${pass} dari ${cases.length} kasus sudah lolos.`));
 }
 
 export default {
   id: 'smp-34-uji-program',
   title: 'Uji Program',
-  topic: 'Pengujian dan debugging: kesalahan sintaks, logika, dan saat berjalan, kasus uji batas dan tidak wajar, laporan bug, dan uji regresi',
+  topic: 'Pengujian dan debugging: kesalahan sintaks, logika, dan ketika berjalan, kasus uji batas dan tidak wajar, laporan bug, dan uji regresi',
   jenjang: 'smp',
   age: '13–15 th',
   icon: '🧪',
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Golongkan kesalahan program, susun kasus uji batas dan tidak wajar untuk program predikat Fikri, jalankan semuanya, tulis laporan bug, lalu perbaiki dan uji ulang.',
+  goal: 'Murid menggolongkan kesalahan program dan menyusun kasus uji batas dan kasus tidak wajar untuk program predikat Fikri. Murid juga menjalankan semua kasus, menulis laporan bug, lalu memperbaiki dan menguji ulang programnya.',
   extraModes: [
-    { id: 'uji', icon: '🧪', label: 'Jalankan Kasus Uji', desc: 'Tambahkan kasus uji dan harapannya, lalu jalankan semuanya sekaligus. Kasus lolos hijau, gagal merah.', create: createRunner },
-    { id: 'laporan', icon: '📝', label: 'Formulir Laporan Bug', desc: 'Isi laporan bug untuk kasus yang gagal dan tampilkan di layar untuk dibahas bersama.', create: createReport },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Bug Tersembunyi', desc: 'Satu tim memilih program dengan bug tersembunyi, tim lain mencari bug itu dengan kasus uji sesedikit mungkin.', create: createTeams },
+    { id: 'uji', icon: '🧪', label: 'Jalankan Kasus Uji', desc: 'Tambahkan kasus uji dan hasil yang diharapkan, lalu jalankan semuanya sekaligus. Kasus yang lolos berwarna hijau, dan yang gagal berwarna merah.', create: createRunner },
+    { id: 'laporan', icon: '📝', label: 'Formulir Laporan Bug', desc: 'Isi laporan bug untuk kasus yang gagal, lalu tampilkan di layar untuk dibahas bersama.', create: createReport },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Bug Tersembunyi', desc: 'Satu tim memilih program dengan bug tersembunyi, lalu tim lain mencari bug itu dengan kasus uji sesedikit mungkin.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act uji-program' });
@@ -81,17 +81,17 @@ export default {
       const then = (fn) => () => { wrap.replaceChildren(); fn(); };
       const code = () => codeView(fikri(), { cls: 'up-kode' });
       const caseRow = (k) => { const d = CASES[k][0]; return [`c${k}`, `${k + 1}. ${listText(d)}`, k < 8 ? ['A', 'B', 'C', 'D'].map((p) => `${d[0]} ${p}`) : ['Nilai tidak valid', 'Belum ada nilai', '80 B', '80 C'], rule(d)]; };
-      if (r === 0) rowsChoose(wrap, ctx, { prompt: 'Ada tiga jenis kesalahan program. Golongkan setiap kesalahan ke S, L, atau B.', info: 'S: tidak bisa dijalankan sama sekali. L: berjalan sampai selesai, hasilnya salah. B: berhenti di tengah jalan dengan pesan galat.', rows: [['a', 'JIKA nilai ≥ 75 ditulis tanpa MAKA', KO, KINDS.S], ['b', 'Luas persegi dihitung dengan sisi + sisi', KO, KINDS.L], ['c', 'Membaca suhu[8] dari larik 7 kotak', KO, KINDS.B]], done: next });
-      else if (r === 1) rowsChoose(wrap, ctx, { prompt: 'Ada tiga jenis kesalahan program. Golongkan setiap kesalahan ke S, L, atau B.', rows: [['d', 'Potongan harga dihitung dua kali', KO, KINDS.L], ['e', 'TAMPILKAN "Halo tanpa tanda kutip penutup', KO, KINDS.S], ['f', 'Rata-rata dibagi jumlah murid yang ternyata 0', KO, KINDS.B]], done: next });
-      else if (r === 2) { wrap.append(code()); rowsChoose(wrap, ctx, { prompt: 'Fikri hanya menguji programnya dengan daftar nilai [95] dan [60].', rows: [['u', 'Predikat yang sudah diuji', ['A dan D', 'A dan B', 'semua predikat', 'B dan C'], 'A dan D'], ['b', 'Predikat yang belum pernah diuji', ['B dan C', 'A dan D', 'hanya B', 'tidak ada'], 'B dan C', 'Begitu pula batas-batasnya, nilai tidak wajar, dan daftar kosong.'], ['k', 'Kebiasaan setelah mengubah program', ['menguji ulang setelah setiap perubahan, sekecil apa pun', 'langsung mengumpulkan bila perubahannya kecil', 'menguji hanya baris yang diubah', 'meminta teman menebak hasilnya'], 'menguji ulang setelah setiap perubahan, sekecil apa pun']], done: next }); }
+      if (r === 0) rowsChoose(wrap, ctx, { prompt: 'Ada tiga jenis kesalahan program. Golongkan setiap kesalahan ke dalam S, L, atau B.', info: 'S berarti program tidak bisa dijalankan sama sekali. L berarti program berjalan sampai selesai, tetapi hasilnya salah. B berarti program berhenti di tengah jalan dengan pesan error.', rows: [['a', 'JIKA nilai ≥ 75 ditulis tanpa MAKA', KO, KINDS.S], ['b', 'Luas persegi dihitung dengan sisi + sisi', KO, KINDS.L], ['c', 'Membaca suhu[8] dari array 7 kotak', KO, KINDS.B]], done: next });
+      else if (r === 1) rowsChoose(wrap, ctx, { prompt: 'Ada tiga jenis kesalahan program. Golongkan setiap kesalahan ke dalam S, L, atau B.', rows: [['d', 'Potongan harga dihitung dua kali', KO, KINDS.L], ['e', 'TAMPILKAN "Halo tanpa tanda kutip penutup', KO, KINDS.S], ['f', 'Rata-rata dibagi jumlah murid yang ternyata 0', KO, KINDS.B]], done: next });
+      else if (r === 2) { wrap.append(code()); rowsChoose(wrap, ctx, { prompt: 'Fikri hanya menguji programnya dengan daftar nilai [95] dan [60].', rows: [['u', 'Predikat yang sudah diuji', ['A dan D', 'A dan B', 'semua predikat', 'B dan C'], 'A dan D'], ['b', 'Predikat yang belum pernah diuji', ['B dan C', 'A dan D', 'hanya B', 'tidak ada'], 'B dan C', 'Batas-batasnya, nilai yang tidak wajar, dan daftar kosong juga belum diuji.'], ['k', 'Kebiasaan setelah mengubah program', ['menguji ulang setelah setiap perubahan, sekecil apa pun', 'langsung mengumpulkan jika perubahannya kecil', 'menguji hanya baris yang diubah', 'meminta teman menebak hasilnya'], 'menguji ulang setelah setiap perubahan, sekecil apa pun']], done: next }); }
       else if (r === 3) rowsChoose(wrap, ctx, { prompt: 'Hasil yang diharapkan menurut aturan (A ≥ 90, B ≥ 80, C ≥ 70, selain itu D)', info: 'Tulis harapan menurut aturan, bukan menurut program Fikri.', rows: [2, 3, 4, 5, 6, 7].map(caseRow), done: next });
-      else if (r === 4) rowsChoose(wrap, ctx, { prompt: 'Siapkan kasus uji yang tidak wajar, daftar kosong, dan daftar berisi dua nilai.', info: 'Untuk daftar kosong, harapannya pesan "Belum ada nilai".', rows: [8, 9, 10, 11].map(caseRow), done: next });
+      else if (r === 4) rowsChoose(wrap, ctx, { prompt: 'Siapkan kasus uji yang tidak wajar, daftar kosong, dan daftar berisi dua nilai.', info: 'Untuk daftar kosong, hasil yang diharapkan adalah pesan "Belum ada nilai".', rows: [8, 9, 10, 11].map(caseRow), done: next });
       else if (r === 5) { const tr = tracer(fikri(), { opts: { input: { daftar_nilai: [95] } }, onEnd: () => setTimeout(then(() => rowsChoose(wrap, ctx, { prompt: 'Sebelum kasus uji mana pun dicoba, ada kesalahan di program Fikri.', rows: [['b', 'Baris penyebab', ['1', '5', '7', '10'], '7'], ['j', 'Jenis kesalahan', KO, KINDS.S], ['p', 'Perbaikan', ['TAMPILKAN "Nilai tidak valid"', 'TAMPILKAN Nilai tidak valid', 'hapus baris 7', 'TAMPILKAN "Nilai tidak valid'], 'TAMPILKAN "Nilai tidak valid"']], done: next })), 1600) }); wrap.append(el('p', { class: 'prompt' }, 'Jalankan program Fikri dengan [95]'), tr); }
-      else if (r === 6) { const lines = PROGS.kutip[1]; wrap.append(testTable(lines, CASES.map(([d]) => [d, rule(d)]))); pickSet(wrap, ctx, { prompt: 'Setelah tanda kutip diperbaiki: ketuk nomor kasus yang hasilnya berbeda dengan harapan', items: CASES.map(([d], k) => [String(k + 1), `${k + 1}. ${listText(d)}`]), right: ['5', '11', '12'], done: next, why: 'Kasus 5, 11, dan 12 gagal.' }); }
-      else if (r === 7) rowsChoose(wrap, ctx, { prompt: 'Cari penyebab setiap kasus uji yang gagal.', rows: [['5', `Kasus 5 [80] → ${exec(PROGS.kutip[1], [80]).text}`, ['baris 10 · logika', 'baris 5 · saat berjalan', 'baris 8 · logika', 'baris 7 · sintaks'], 'baris 10 · logika', 'rata > 80 seharusnya rata ≥ 80.'], ['12', `Kasus 12 [85, 75] → ${exec(PROGS.kutip[1], [85, 75]).text}`, ['baris 10 · logika', 'baris 5 · saat berjalan', 'baris 4 · logika', 'baris 12 · logika'], 'baris 10 · logika'], ['11', `Kasus 11 [ ] → ${exec(PROGS.kutip[1], []).text}`, ['baris 5 · saat berjalan', 'baris 10 · logika', 'baris 3 · sintaks', 'baris 6 · logika'], 'baris 5 · saat berjalan', 'PANJANG(daftar_nilai) = 0, jadi pembagian dengan nol.']], done: next });
-      else if (r === 8) rowsChoose(wrap, ctx, { prompt: 'Lengkapi laporan bug untuk kesalahan logika yang ditemukan.', cls: 'up-laporan', rows: [['j', 'Judul singkat', ['Rata-rata tepat 80 mendapat predikat C, seharusnya B', 'Program Fikri jelek', 'Ada bug', 'Fikri lupa menguji'], 'Rata-rata tepat 80 mendapat predikat C, seharusnya B', 'Laporan yang baik tidak menyalahkan orang.'], ['m', 'Langkah memunculkan bug', ['Jalankan dengan daftar_nilai [80] atau [85, 75]', 'Jalankan programnya', 'Coba beberapa nilai', 'Jalankan dengan [95]'], 'Jalankan dengan daftar_nilai [80] atau [85, 75]', 'Bisa diulang oleh orang lain.'], ['h', 'Harapan · sebenarnya', ['80 B · 80 C', '80 C · 80 B', '80 A · 80 B', 'B · salah'], '80 B · 80 C'], ['p', 'Baris, jenis, dan usul perbaikan', ['Baris 10, logika: ganti rata > 80 menjadi rata ≥ 80', 'Baris 8, logika: ganti ≥ 90 menjadi > 90', 'Baris 5, saat berjalan: bagi dengan 2', 'Baris 10, sintaks: tambah MAKA'], 'Baris 10, logika: ganti rata > 80 menjadi rata ≥ 80']], done: next });
-      else { wrap.append(testTable(PROGS.semua[1], CASES.map(([d]) => [d, rule(d)]))); ask('Setelah memperbaiki, mengapa semua kasus uji harus dijalankan lagi, bukan hanya yang tadinya gagal?', [['Perbaikan bisa merusak bagian lain yang sebelumnya benar; menjalankan ulang semua kasus (uji regresi) memastikan tidak ada kesalahan baru', true], ['Supaya komputer mengingat kasus ujinya'], ['Karena kasus yang lolos bisa berubah sendiri tanpa perubahan program'], ['Tidak perlu, cukup kasus yang gagal']], 1, null,
-        then(() => { const t = exec(PROGS.semua[1], [105, 95]).text; const u = exec(PROGS.semua[1], [-5, 85]).text; ask(`Tantangan: [105, 95] menghasilkan "${t}" dan [−5, 85] menghasilkan "${u}". Mengapa lolos, dan bagaimana memperbaikinya?`, [['Baris pemeriksaan hanya memeriksa rata-rata, bukan setiap nilai; periksa setiap n di dalam perulangan dan tolak bila ada n < 0 ATAU n > 100', true], ['Karena 105 dibulatkan menjadi 100; bulatkan setiap nilai lebih dulu'], ['Karena daftar berisi dua nilai; batasi daftar menjadi satu nilai'], ['Tidak ada masalah, rata-ratanya memang wajar']], 1, codeView(PROGS.setiap[1], { cls: 'up-kode' })); })); }
+      else if (r === 6) { const lines = PROGS.kutip[1]; wrap.append(testTable(lines, CASES.map(([d]) => [d, rule(d)]))); pickSet(wrap, ctx, { prompt: 'Tanda kutipnya sudah diperbaiki. Ketuk nomor kasus yang hasilnya berbeda dengan harapan', items: CASES.map(([d], k) => [String(k + 1), `${k + 1}. ${listText(d)}`]), right: ['5', '11', '12'], done: next, why: 'Kasus 5, 11, dan 12 gagal.' }); }
+      else if (r === 7) rowsChoose(wrap, ctx, { prompt: 'Cari penyebab setiap kasus uji yang gagal.', rows: [['5', `Kasus 5 [80] → ${exec(PROGS.kutip[1], [80]).text}`, ['baris 10 · logika', 'baris 5 · ketika berjalan', 'baris 8 · logika', 'baris 7 · sintaks'], 'baris 10 · logika', 'rata > 80 seharusnya rata ≥ 80.'], ['12', `Kasus 12 [85, 75] → ${exec(PROGS.kutip[1], [85, 75]).text}`, ['baris 10 · logika', 'baris 5 · ketika berjalan', 'baris 4 · logika', 'baris 12 · logika'], 'baris 10 · logika'], ['11', `Kasus 11 [ ] → ${exec(PROGS.kutip[1], []).text}`, ['baris 5 · ketika berjalan', 'baris 10 · logika', 'baris 3 · sintaks', 'baris 6 · logika'], 'baris 5 · ketika berjalan', 'PANJANG(daftar_nilai) = 0, jadi terjadi pembagian dengan nol.']], done: next });
+      else if (r === 8) rowsChoose(wrap, ctx, { prompt: 'Lengkapi laporan bug untuk kesalahan logika yang ditemukan.', cls: 'up-laporan', rows: [['j', 'Judul singkat', ['Rata-rata tepat 80 mendapat predikat C, seharusnya B', 'Program Fikri jelek', 'Ada bug', 'Fikri lupa menguji'], 'Rata-rata tepat 80 mendapat predikat C, seharusnya B', 'Laporan yang baik tidak menyalahkan orang.'], ['m', 'Langkah memunculkan bug', ['Jalankan dengan daftar_nilai [80] atau [85, 75]', 'Jalankan programnya', 'Coba beberapa nilai', 'Jalankan dengan [95]'], 'Jalankan dengan daftar_nilai [80] atau [85, 75]', 'Laporan yang baik bisa diulang oleh orang lain.'], ['h', 'Harapan · sebenarnya', ['80 B · 80 C', '80 C · 80 B', '80 A · 80 B', 'B · salah'], '80 B · 80 C'], ['p', 'Baris, jenis, dan usul perbaikan', ['Baris 10, logika: ganti rata > 80 menjadi rata ≥ 80', 'Baris 8, logika: ganti ≥ 90 menjadi > 90', 'Baris 5, ketika berjalan: bagi dengan 2', 'Baris 10, sintaks: tambah MAKA'], 'Baris 10, logika: ganti rata > 80 menjadi rata ≥ 80']], done: next });
+      else { wrap.append(testTable(PROGS.semua[1], CASES.map(([d]) => [d, rule(d)]))); ask('Setelah program diperbaiki, mengapa semua kasus uji harus dijalankan lagi, bukan hanya kasus yang tadinya gagal?', [['Karena perbaikan bisa merusak bagian lain yang sebelumnya benar. Menjalankan ulang semua kasus (uji regresi) memastikan tidak ada kesalahan baru', true], ['Supaya komputer mengingat kasus ujinya'], ['Karena kasus yang lolos bisa berubah sendiri tanpa perubahan program'], ['Itu tidak perlu, cukup kasus yang gagal']], 1, null,
+        then(() => { const t = exec(PROGS.semua[1], [105, 95]).text; const u = exec(PROGS.semua[1], [-5, 85]).text; ask(`Sekarang ada tantangan! [105, 95] menghasilkan "${t}" dan [−5, 85] menghasilkan "${u}". Mengapa keduanya lolos, dan bagaimana memperbaikinya?`, [['Karena yang diperiksa hanya rata-ratanya, bukan setiap nilai. Periksa setiap n di dalam perulangan dan tolak jika ada n < 0 ATAU n > 100', true], ['Karena 105 dibulatkan menjadi 100. Bulatkan setiap nilai lebih dulu'], ['Karena daftarnya berisi dua nilai. Batasi daftarnya menjadi satu nilai'], ['Tidak ada masalah, karena rata-ratanya memang wajar']], 1, codeView(PROGS.setiap[1], { cls: 'up-kode' })); })); }
     }
     render();
   },
@@ -126,14 +126,14 @@ function createReport(root, ctx) {
   root.append(wrap);
   const val = Object.fromEntries(REPORT.map(([k]) => [k, '']));
   const form = () => {
-    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Formulir laporan bug: isi setiap bagian, atau tekan Isi dengan contoh, lalu tekan Tampilkan di layar.'), el('small', null, 'Isian hanya tampil di layar ini dan tidak disimpan. Laporan yang baik bisa diulang orang lain, menyebut harapan dan hasil sebenarnya, dan tidak menyalahkan orang.'),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Ini adalah formulir laporan bug. Isi setiap bagiannya, atau tekan Isi dengan contoh, lalu tekan Tampilkan di layar.'), el('small', null, 'Isiannya hanya ditampilkan di layar ini dan tidak disimpan. Laporan yang baik bisa diulang orang lain, menyebut harapan dan hasil sebenarnya, dan tidak menyalahkan orang.'),
       el('div', { class: 'up-form' }, REPORT.map(([k, label]) => { const t = el('textarea', { rows: '2', 'aria-label': label, maxlength: '200' }); t.value = val[k]; t.addEventListener('input', () => { val[k] = t.value; }); return el('label', null, el('b', null, label), t); })),
       el('div', { class: 'up-tombol' }, button('Tampilkan di layar', show, 'primary'), button('Isi dengan contoh', () => { REPORT.forEach(([k, , ex]) => { val[k] = ex; }); form(); }), button('Kosongkan', () => { REPORT.forEach(([k]) => { val[k] = ''; }); form(); })));
   };
   const show = () => {
     const missing = REPORT.filter(([k]) => !val[k].trim()).map(([, l]) => l);
     wrap.replaceChildren(el('div', { class: 'up-kartu' }, el('h3', null, `🐞 ${val.judul || 'Laporan bug'}`), el('dl', null, REPORT.slice(1).map(([k, label]) => [el('dt', null, label), el('dd', null, val[k] || '–')]).flat())),
-      missing.length ? el('p', { class: 'sk-galat batas' }, `Belum diisi: ${missing.join(', ')}.`) : el('p', { class: 'sk-beres' }, 'Laporan lengkap.'),
+      missing.length ? el('p', { class: 'sk-error batas' }, `Bagian yang belum diisi: ${missing.join(', ')}.`) : el('p', { class: 'sk-beres' }, 'Laporan lengkap.'),
       el('div', { class: 'up-tombol' }, button('← Ubah laporan', form), button('🖨 Cetak', () => window.print())));
   };
   form();
@@ -162,23 +162,23 @@ function createTeams(root, ctx) {
     function turn() {
       if (k >= total) { finishBoard(wrap, ctx, { title: 'Bug tersembunyi selesai', pts, again: () => pickTeams(wrap, 'Bug Tersembunyi', start) }); return; }
       const maker = k % nT; const guesser = (k + 1) % nT; let m = null;
-      const msg = el('p', { class: 'reveal info' }, `Tim ${maker + 1}: pilih satu bug (tim lain jangan melihat), lalu Serahkan.`);
+      const msg = el('p', { class: 'reveal info' }, `Tim ${maker + 1}, pilih satu bug, lalu tekan Serahkan. Tim lain jangan melihat!`);
       const host = el('div', { class: 'up-giliran' }, el('div', { class: 'seg' }, MUTANTS.map(([t], i) => onTap(el('button', { class: 'seg-btn', type: 'button' }, t), (e) => { m = i; e.currentTarget.parentNode.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('on', b === e.currentTarget)); }))), button('Serahkan ke tim lawan', () => { if (m == null) { say(msg, 'bad', 'Pilih satu bug lebih dulu.'); return; } hunt(); }, 'primary'));
       wrap.replaceChildren(scoreBar(pts, maker), el('p', { class: 'prompt' }, `Ronde ${k + 1}: Tim ${maker + 1} menyembunyikan bug, Tim ${guesser + 1} mencarinya`), host, msg);
       function hunt() {
         const log = []; let over = false; const MAX = 8;
         const tryCase = (d) => {
           if (over) return; const got = exec(MUTANTS[m][1], d).text; const want = rule(d); const hit = !same(got, want); log.push([d, want, got, hit]); ctx.sound.tap();
-          if (hit) { over = true; const gain = Math.max(1, 6 - log.length); pts[guesser] += gain; ctx.sound.good(); say(msg, '', `Bug ditemukan dengan ${log.length} kasus uji! Tim ${guesser + 1} +${gain}. Bugnya: ${MUTANTS[m][0]}.`); }
-          else if (log.length >= MAX) { over = true; pts[maker] += 2; ctx.sound.bad(); say(msg, 'bad', `${MAX} kasus uji lolos semua. Tim ${maker + 1} +2. Bugnya: ${MUTANTS[m][0]}.`); }
+          if (hit) { over = true; const gain = Math.max(1, 6 - log.length); pts[guesser] += gain; ctx.sound.good(); say(msg, '', `Bug ditemukan dengan ${log.length} kasus uji! Tim ${guesser + 1} mendapat ${gain} poin. Bugnya adalah ${MUTANTS[m][0]}.`); }
+          else if (log.length >= MAX) { over = true; pts[maker] += 2; ctx.sound.bad(); say(msg, 'bad', `Semua ${MAX} kasus uji lolos. Tim ${maker + 1} mendapat 2 poin. Bugnya adalah ${MUTANTS[m][0]}.`); }
           draw(); if (over) { wrap.querySelector('.pb-skor')?.replaceWith(scoreBar(pts, maker)); k++; setTimeout(turn, 5200); }
         };
         const inp = el('input', { type: 'text', placeholder: 'misalnya 85, 75', 'aria-label': 'daftar_nilai', maxlength: '40' });
-        const draw = () => host.replaceChildren(el('p', null, 'Program dengan bug tersembunyi berjalan; harapan dihitung dari aturan.'),
+        const draw = () => host.replaceChildren(el('p', null, 'Program dengan bug tersembunyi sedang dijalankan. Hasil yang diharapkan dihitung dari aturan.'),
           el('div', { class: 'seg' }, PRESET_CASES.map((d) => onTap(el('button', { class: 'seg-btn', type: 'button' }, listText(d)), () => tryCase(d)))),
           el('div', { class: 'up-tambah' }, inp, button('Uji', () => { const d = parseList(inp.value); if (d) tryCase(d); })),
           el('table', { class: 'up-tabel' }, el('tr', null, ['daftar_nilai', 'Harapan', 'Hasil program', ''].map((h) => el('th', null, h))), log.map(([d, w, g, h]) => el('tr', { class: h ? 'gagal' : 'lolos' }, el('td', null, listText(d)), el('td', null, w), el('td', null, g), el('td', null, h ? '🐞 bug!' : '✓')))));
-        say(msg, '', `Tim ${guesser + 1}: coba kasus uji satu per satu (paling banyak ${MAX}). Makin sedikit kasus, makin besar poinnya.`);
+        say(msg, '', `Tim ${guesser + 1}, coba kasus uji satu per satu (paling banyak ${MAX}). Makin sedikit kasusnya, makin besar poinnya.`);
         draw();
       }
     }

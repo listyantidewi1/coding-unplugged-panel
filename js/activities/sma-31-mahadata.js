@@ -38,7 +38,7 @@ export const CARDS = [
   [27, '@umi_kulsum', 'foto', 'Lampu hias sepanjang jalan', '#FESTIVALWANASARI #kulinerwanasari'],
   [28, '@bayu_aji', 'foto', 'Ke pameran batik, terjebak macet dulu', '#batikwanasari #macetalunalun'],
   [29, '@nanda.r', 'video', 'Ketoprak semalam suntuk', '#PanggungRakyat #paradebudaya'],
-  [30, '@eka_putri', 'foto', 'Pulang jam sebelas, capek tapi senang', '#FestivalWanasari'],
+  [30, '@eka_putri', 'foto', 'Pulang jam sebelas, capek tetapi senang', '#FestivalWanasari'],
   [31, '@joko_wsr', 'foto', 'Wahana bianglala antre panjang', '#festivalwanasari'],
   [32, '@vina_l', 'teks', 'Pawai pelajar berbaju adat', '#paradebudaya #panggungrakyat'],
   [33, '@heru_s', 'foto', 'Hujan pun tetap ramai', '#festivalwanasari #KULINERWANASARI'],
@@ -112,12 +112,12 @@ export const RACES = [
 export const HEAT = [['Alun-alun', 230], ['Pasar', 142], ['Stan kuliner', 87], ['Jembatan', 64], ['Sawah utara', 15], ['Parkir timur', 41], ['Gang Kenanga', 12], ['Balai desa', 25], ['Kebun tebu', 9], ['Terminal', 76], ['Tepi sungai', 3], ['Pos ronda', 18]];
 const HEAD31 = {
   map: ['Tahap Map', 'Dinas Pariwisata ingin tahu tagar festival yang paling banyak dibicarakan. Unggahannya terlalu banyak untuk dihitung satu orang, jadi pekerjaan dibagi dengan map–reduce. Tahap map: setiap kelompok membaca bagiannya dan mencatat setiap tagar yang muncul. Ketuk setiap tagar pada 15 kartu bagian A, dan Pencatat menuliskannya dengan huruf kecil.'],
-  ejaan: ['Gabungkan Ejaan', 'Orang menulis tagar yang sama dengan ejaan berbeda, misalnya huruf besar atau kecil. Bila tidak digabung, hitungannya terpecah dan hasilnya salah. Ketuk dua ejaan dari tagar yang sama untuk menggabungkannya.'],
+  ejaan: ['Gabungkan Ejaan', 'Orang menulis tagar yang sama dengan ejaan berbeda, misalnya huruf besar atau kecil. Jika tidak digabung, hitungannya terpecah dan hasilnya salah. Ketuk dua ejaan dari tagar yang sama untuk menggabungkannya.'],
   kurir: ['Kurir Kertas', 'Setelah map, kertas tagar dikirim ke beberapa server supaya setiap tagar dihitung oleh satu server saja. Aturannya menurut huruf pertama tagar. Seret setiap kertas tagar ke server yang tepat.'],
   imbang: ['Seimbangkan Beban', 'Satu server menerima jauh lebih banyak kertas daripada yang lain, sehingga semua harus menunggunya. Pindahkan tagar antarserver sampai setiap server menerima 20 sampai 26 kertas.'],
   reduce: ['Penjumlah', 'Tahap reduce: setiap server menjumlahkan hitungan satu tagar dari keempat bagian, A + B + C + D. Seret jumlah yang tepat ke setiap tagar untuk menemukan tagar terpopuler.'],
   siluman: ['Tangkap Akun Siluman', 'Mahadata bisa dikotori akun siluman yang mengunggah berulang-ulang untuk menaikkan sebuah tagar. Ciri-cirinya, misalnya, unggahan yang hampir sama dalam waktu berdekatan. Ketuk delapan unggahan dari akun siluman di bagian D.'],
-  balap1: ['Balapan di Atas Kertas', 'Apakah bekerja bersama benar-benar lebih cepat? Satu orang membaca semua kartu, sedangkan empat server membagi kartunya tetapi butuh waktu tambahan untuk mengirim dan menjumlahkan. Seret waktu yang tepat ke setiap lintasan, lalu tonton balapannya.'],
+  balap1: ['Balapan di Atas Kertas', 'Apakah bekerja bersama benar-benar lebih cepat? Satu orang membaca semua kartu, sedangkan empat server membagi kartunya tetapi membutuhkan waktu tambahan untuk mengirim dan menjumlahkan. Seret waktu yang tepat ke setiap lintasan, lalu tonton balapannya.'],
   balap2: ['Balapan Mahadata', 'Sekarang datanya seribu kali lebih banyak. Waktu tambahan untuk mengirim dan menjumlahkan tetap sama, tetapi waktu membaca ikut membesar. Seret waktunya, lalu tonton balapannya.'],
   ciri: ['Lima Ciri Mahadata', 'Mahadata dikenali dari lima ciri: volume (ukurannya sangat besar), kecepatan (datang terus-menerus), keragaman (berbagai bentuk), kebenaran (bisa berisi data palsu), dan nilai (kegunaannya). Seret setiap kartu ciri ke pernyataannya.'],
   bos: ['Gerbang Privasi', 'Data festival juga menyimpan jejak orang. Data gabungan boleh dibagikan, tetapi data yang bisa menunjuk satu orang harus ditahan. Kotak peta yang sepi juga berbahaya, karena orang di dalamnya mudah dikenali. Loloskan, tahan, dan tutup dengan tepat.'],
@@ -436,14 +436,14 @@ function createTeams(root, ctx) {
     function turn() {
       if (k >= deck.length) { finishBoard(wrap, ctx, { title: 'Map antartim selesai', pts, again: () => pickTeams(wrap, 'Map Antartim', start) }); return; }
       const t = k % nT; const c = deck[k]; const raw = tagsOf(c, false); const pick = {};
-      const msg = el('p', { class: 'reveal info' }, `Tim ${t + 1}: kirim setiap tagar (huruf kecil) ke kelompoknya. a–f 1, g–m 2, n–r 3, s–z 4.`);
+      const msg = el('p', { class: 'reveal info' }, `Tim ${t + 1}, kirim setiap tagar (huruf kecil) ke kelompoknya. a–f 1, g–m 2, n–r 3, s–z 4.`);
       const rows = el('div', { class: 'mr-pilih' });
       const draw = () => rows.replaceChildren(...raw.map((r, i) => { const low = r.toLowerCase(); const g = ruleGroup(low); return el('div', { class: `mr-pbaris ${i in pick ? (pick[i] === g ? 'beres' : 'salah') : ''}` }, el('span', null, i in pick ? `#${r} → #${low}` : `#${r}`), i in pick ? el('b', null, `${G[g]}${pick[i] === g ? ' ✓' : ` (bukan ${pick[i] + 1})`}`) : el('div', { class: 'seg' }, G.map((_, j) => onTap(el('button', { class: 'seg-btn', type: 'button' }, `${j + 1} (${RULE[j]})`), () => {
         if (i in pick) return; pick[i] = j; const ok = j === g; if (ok) pts[t] += 1; ctx.sound[ok ? 'good' : 'bad'](); draw(); wrap.querySelector('.pb-skor')?.replaceWith(scoreBar(pts, t));
         if (Object.keys(pick).length === raw.length) { say(msg, '', `Kartu ${c[0]} selesai.`); k++; setTimeout(turn, 2200); }
       })))); }));
       draw();
-      wrap.replaceChildren(scoreBar(pts, t), el('p', { class: 'prompt' }, `Tim ${t + 1}: kartu ${c[0]}`), el('div', { class: 'mr-tumpuk kecil satu' }, el('div', { class: 'mr-kartu besar' }, el('b', null, c[0]), el('span', { class: 'mr-akun' }, c[1]), el('span', null, `${c[2]} · ${c[3]}`), el('span', { class: 'mr-tagar' }, c[4]))), rows, msg);
+      wrap.replaceChildren(scoreBar(pts, t), el('p', { class: 'prompt' }, `Tim ${t + 1}, kartu ${c[0]}`), el('div', { class: 'mr-tumpuk kecil satu' }, el('div', { class: 'mr-kartu besar' }, el('b', null, c[0]), el('span', { class: 'mr-akun' }, c[1]), el('span', null, `${c[2]} · ${c[3]}`), el('span', { class: 'mr-tagar' }, c[4]))), rows, msg);
     }
     turn();
   }

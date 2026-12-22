@@ -228,13 +228,13 @@ function timeRound(wrap, ctx, { mode, n0 = 1e6, deadline = 600, done }) {
     if (!right) { ctx.mistake(); say(msg, 'bad', `Ramalanmu belum tepat. Lihat waktunya: yang lolos ${truth.join(' dan ') || 'tidak ada'}. Ketuk ulang ramalanmu, lalu jalankan lagi.`); shown = false; setTimeout(draw, 2600); return; }
     finished = true;
     draw();
-    say(msg, '', `Tepat: ${truth.join(' dan ')} lolos. Mesin A butuh ${fmt(stepsA(n))} langkah ≈ ${fmtTime(stepsA(n) / SPEED)}.`);
+    say(msg, '', `Tepat. ${truth.join(' dan ')} lolos. Mesin A membutuhkan ${fmt(stepsA(n))} langkah ≈ ${fmtTime(stepsA(n) / SPEED)}.`);
     done();
   }
   function lock() {
     const best = STOPS.filter((n) => stepsA(n) / SPEED <= deadline).at(-1);
     const n = STOPS[k];
-    if (n !== best) { ctx.mistake(); shake(head); say(msg, 'bad', stepsA(n) / SPEED > deadline ? `Pada n = ${fmt(n)} Mesin A butuh ${fmtTime(stepsA(n) / SPEED)}: lewat tenggat.` : `Mesin A masih lolos pada n yang lebih besar. Naikkan lagi.`); return; }
+    if (n !== best) { ctx.mistake(); shake(head); say(msg, 'bad', stepsA(n) / SPEED > deadline ? `Pada n = ${fmt(n)} Mesin A membutuhkan ${fmtTime(stepsA(n) / SPEED)}: lewat tenggat.` : `Mesin A masih lolos pada n yang lebih besar. Naikkan lagi.`); return; }
     finished = true;
     ctx.sound.good();
     draw();
@@ -280,14 +280,14 @@ function duelRound(wrap, ctx, { a, b, ns, done }) {
 
 const digitSum = (c) => [...String(c)].reduce((t, d) => t + Number(d), 0);
 const HEAD06 = {
-  mesinA: ['Mesin A: Semua Pasangan', 'Server harus menemukan pendaftar yang terdaftar dua kali, yaitu dua kartu dengan kode yang sama (kode kembar). Mesin A membandingkan pendaftar ke-1 dengan semua yang lain, lalu ke-2 dengan sisanya, dan seterusnya. Setiap perbandingan dicatat dengan satu turus. Tekan Bandingkan bila kodenya beda, atau Kembar bila sama.'],
+  mesinA: ['Mesin A: Semua Pasangan', 'Server harus menemukan pendaftar yang terdaftar dua kali, yaitu dua kartu dengan kode yang sama (kode kembar). Mesin A membandingkan pendaftar ke-1 dengan semua yang lain, lalu ke-2 dengan sisanya, dan seterusnya. Setiap perbandingan dicatat dengan satu turus. Tekan Bandingkan jika kodenya beda, atau Kembar jika sama.'],
   mesinB: ['Mesin B: Urutkan, Lalu Tetangga', 'Mesin B lebih cerdik: kartu dijajarkan dulu dari kode terkecil, sehingga kode kembar pasti bersebelahan. Setelah itu mesin hanya membandingkan kartu yang bertetangga. Ketuk kartu dari kode terkecil untuk menjajarkannya.'],
   laci: ['Laci Hash', 'Mesin C memakai laci hash. Setiap kartu dimasukkan ke laci menurut aturan, misalnya angka terakhir kodenya. Kode kembar pasti masuk laci yang sama, jadi kartu hanya perlu dibandingkan dengan isi lacinya sendiri. Ketuk nomor laci untuk setiap kartu yang datang.'],
   waktu: ['Mesin Waktu', 'Bayangkan pendaftar se-provinsi, yaitu 1.000.000 orang, dan data ganda harus diperiksa setiap 10 menit. Server mengerjakan 10⁸ langkah per detik. Lihat berapa langkah dan berapa detik yang dibutuhkan setiap mesin, lalu tentukan mesin mana yang selesai sebelum tenggat.'],
-  batas: ['Batas Mesin A', 'Mesin A paling sederhana, tetapi langkahnya tumbuh sangat cepat. Ubah n dengan tombol − dan +, lalu cari n terbesar yang masih selesai dalam tenggat 10 menit. Tekan Kunci n bila sudah yakin.'],
-  tumbuh: ['Kartu Pertumbuhan', 'Rumus seperti n, n², dan 2ⁿ menyatakan berapa langkah yang dibutuhkan untuk n data. Bila datanya sangat banyak, yang menentukan adalah seberapa cepat langkahnya tumbuh. Bayangkan n = 1.000.000, lalu susun enam kartu dari yang tumbuh paling lambat.'],
+  batas: ['Batas Mesin A', 'Mesin A paling sederhana, tetapi langkahnya tumbuh sangat cepat. Ubah n dengan tombol − dan +, lalu cari n terbesar yang masih selesai dalam tenggat 10 menit. Tekan Kunci n jika sudah yakin.'],
+  tumbuh: ['Kartu Pertumbuhan', 'Rumus seperti n, n², dan 2ⁿ menyatakan berapa langkah yang dibutuhkan untuk n data. Jika datanya sangat banyak, yang menentukan adalah seberapa cepat langkahnya tumbuh. Bayangkan n = 1.000.000, lalu susun enam kartu dari yang tumbuh paling lambat.'],
   duel: ['Duel Kartu', 'Dua rumus langkah beradu untuk nilai n yang tertulis. Hitung keduanya, lalu ketuk kartu rumus yang hasilnya lebih besar, atau sama. Perhatikan bahwa pemenangnya bisa berubah ketika n makin besar.'],
-  boss: ['Laci Macet', 'Laci hash hanya cepat bila kartu tersebar rata ke semua laci. Di sini semua pendaftar datang dari satu wilayah, dan aturan laci memakai dua angka pertama kode. Ketuk laci untuk setiap kartu yang datang, lalu lihat apa yang terjadi pada isi laci dan banyak perbandingannya.'],
+  boss: ['Laci Macet', 'Laci hash hanya cepat jika kartu tersebar rata ke semua laci. Di sini semua pendaftar datang dari satu wilayah, dan aturan laci memakai dua angka pertama kode. Ketuk laci untuk setiap kartu yang datang, lalu lihat apa yang terjadi pada isi laci dan banyak perbandingannya.'],
 };
 
 export default {
@@ -300,7 +300,7 @@ export default {
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid menjadi tim server yang memburu kode kembar dengan tiga mesin (semua pasangan, urutkan lalu tetangga, laci hash) sambil memberi turus setiap langkah, memakai mesin waktu untuk melihat mesin mana yang lolos tenggat saat pendaftarnya sejuta, mengurutkan kartu pertumbuhan, dan memperbaiki aturan laci yang membuat semua kode masuk satu laci.',
+  goal: 'Murid menjadi tim server yang memburu kode kembar dengan tiga mesin (semua pasangan, urutkan lalu tetangga, laci hash) sambil memberi turus setiap langkah, memakai mesin waktu untuk melihat mesin mana yang lolos tenggat ketika pendaftarnya sejuta, mengurutkan kartu pertumbuhan, dan memperbaiki aturan laci yang membuat semua kode masuk satu laci.',
   extraModes: [
     { id: 'kalkulator', icon: '📈', label: 'Kalkulator Pertumbuhan', desc: 'Geser n dari 10 sampai 1.000.000. Layar menghitung langkah dan waktu cara A, B, dan C serta menggambar grafiknya, dengan sumbu biasa atau logaritma.', create: createCalc },
     { id: 'laci', icon: '🗄️', label: 'Laci Hash', desc: 'Kartu pendaftar masuk ke laci menurut aturan yang dipilih (angka terakhir, dua angka pertama, atau rumus pengaduk) dengan penghitung perbandingan.', create: createDrawers },
@@ -324,15 +324,15 @@ export default {
       else if (r === 1) {
         head('mesinB', 1);
         const sorted = [...KODE].sort((x, y) => x - y);
-        tapOrder(wrap, ctx, { prompt: 'Ketuk kartu dari kode terkecil.', items: KODE.map(String), order: sorted.map(String), hint: 'Mengurutkan 12 kartu butuh paling banyak 33 perbandingan.', done: () => {
+        tapOrder(wrap, ctx, { prompt: 'Ketuk kartu dari kode terkecil.', items: KODE.map(String), order: sorted.map(String), hint: 'Mengurutkan 12 kartu membutuhkan paling banyak 33 perbandingan.', done: () => {
           wrap.replaceChildren();
           head('mesinB', 1);
           scanRound(wrap, ctx, { codes: sorted, pairs: sorted.slice(1).map((_, i) => [i, i + 1]), labels: sorted.map((_, i) => `${i + 1}`), manualFirst: 99, done: () => next(5200), end: (k) => `${k} perbandingan tetangga. Kode kembar pasti bersebelahan setelah diurutkan. Total paling banyak 33 + 11 = 44, bukan 66.` });
         } });
-      } else if (r === 2) { head('laci', 2); drawerRound(wrap, ctx, { codes: KODE, labels: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], rule: (c) => c % 10, explain: (c) => `Aturan: angka terakhir. ${c} masuk laci ${c % 10}.`, prompt: 'Aturan laci: angka terakhir kode. Ketuk laci untuk kartu yang datang.', done: () => next(5200), end: ({ cmp, steps, dup }) => `${cmp} perbandingan + 12 langkah memilih laci = ${steps} langkah. Kembar tertangkap saat pendaftar ${dup} datang.` }); }
+      } else if (r === 2) { head('laci', 2); drawerRound(wrap, ctx, { codes: KODE, labels: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], rule: (c) => c % 10, explain: (c) => `Aturan: angka terakhir. ${c} masuk laci ${c % 10}.`, prompt: 'Aturan laci: angka terakhir kode. Ketuk laci untuk kartu yang datang.', done: () => next(5200), end: ({ cmp, steps, dup }) => `${cmp} perbandingan + 12 langkah memilih laci = ${steps} langkah. Kembar tertangkap ketika pendaftar ${dup} datang.` }); }
       else if (r === 3) { head('tumbuh', 4); tapOrder(wrap, ctx, { prompt: 'Ketuk dari yang tumbuh paling lambat.', items: ctx.rand.shuffle(GROWTH.map((g) => g[0])), order: GROWTH.map((g) => g[0]), hint: 'Untuk n = 1.000.000: log₂ n ≈ 20, n log₂ n ≈ 20 juta, n² = 10¹², dan 2ⁿ jauh lebih besar lagi.', cls: 'pd-rumus', done: () => next() }); }
       else if (r === 4) { head('waktu', 3); timeRound(wrap, ctx, { mode: 'pilih', n0: 1e6, deadline: 600, done: () => next(5600) }); }
-      else if (r === 5) { head('laci', 2); drawerRound(wrap, ctx, { codes: mix, labels: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], rule: (c) => digitSum(c) % 10, explain: (c) => `Rumus pengaduk: jumlahkan angkanya. ${[...String(c)].join(' + ')} = ${digitSum(c)}, angka terakhirnya ${digitSum(c) % 10}.`, prompt: 'Rumus pengaduk: jumlahkan keempat angka kode; laci = angka terakhir jumlahnya.', done: () => next(5200), end: ({ cmp, steps }) => `${cmp} perbandingan + ${mix.length} langkah memilih laci = ${steps} langkah. Semua pasangan butuh ${mix.length * (mix.length - 1) / 2}.` }); }
+      else if (r === 5) { head('laci', 2); drawerRound(wrap, ctx, { codes: mix, labels: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], rule: (c) => digitSum(c) % 10, explain: (c) => `Rumus pengaduk: jumlahkan angkanya. ${[...String(c)].join(' + ')} = ${digitSum(c)}, angka terakhirnya ${digitSum(c) % 10}.`, prompt: 'Rumus pengaduk: jumlahkan keempat angka kode; laci = angka terakhir jumlahnya.', done: () => next(5200), end: ({ cmp, steps }) => `${cmp} perbandingan + ${mix.length} langkah memilih laci = ${steps} langkah. Semua pasangan membutuhkan ${mix.length * (mix.length - 1) / 2}.` }); }
       else if (r === 6) { head('duel', 4); duelRound(wrap, ctx, { a: ['100n', (n) => 100 * n], b: ['n²', (n) => n * n], ns: [10, 100, 1000], done: () => next(5600) }); }
       else if (r === 7) { head('batas', 3); timeRound(wrap, ctx, { mode: 'batas', n0: 1000, deadline: 600, done: () => next(6000) }); }
       else if (r === 8) { head('duel', 4); duelRound(wrap, ctx, { a: ['5n', (n) => 5 * n], b: ['n log₂ n', (n) => n * Math.log2(n)], ns: [16, 32, 1024], done: () => next(5600) }); }
@@ -423,7 +423,7 @@ function createTeams(root, ctx) {
       t++;
       setTimeout(play, 3600);
     });
-    wrap.replaceChildren(scoreBar(pts, team), el('p', { class: 'prompt' }, `Tim ${team + 1}: untuk n = ${fmt(n)}, mana yang lebih besar?`), el('div', { class: 'opts', style: { '--cols': 2 } }, opt(la, fa, fb), opt(lb, fb, fa)), msg, pic);
+    wrap.replaceChildren(scoreBar(pts, team), el('p', { class: 'prompt' }, `Tim ${team + 1}, untuk n = ${fmt(n)}, mana yang lebih besar?`), el('div', { class: 'opts', style: { '--cols': 2 } }, opt(la, fa, fb), opt(lb, fb, fa)), msg, pic);
   }
   pickTeams(wrap, 'Mana Lebih Besar?', start);
 }

@@ -61,9 +61,9 @@ const HEAD48 = {
   sidang: ['Sidang Pertama untuk Q', 'Jalankan mesin untuk mangga Q. Hitung kuadrat jarak Q ke setiap mangga contoh, dudukkan tiga tetangga terdekat, lalu ketuk putusannya: matang atau belum.', 'Jarak ini milikku!'],
   jinak: ['Jinakkan Si Gram Raksasa', 'Berat ditulis dalam ratusan gram, sedangkan kekerasan hanya 0 sampai 10. Akibatnya jarak hampir hanya ditentukan berat. Menskalakan berarti membuat ukuran fitur sebanding. Bagi berat dengan 50, lalu ketuk tiga tetangga terdekat Q.', 'Jangan kecilkan aku!'],
   rudi: ['Rudi Lupa Menskalakan', 'Rudi menskalakan data contoh, tetapi lupa menskalakan mangga baru. Ketuk tetangga yang dipilih kode Rudi, lalu perbaiki kodenya.', 'Mangga baru tetap pakai gram, hehe.'],
-  k: ['Berapa Tetangga yang Didengar?', 'k adalah banyak tetangga yang didengar. Bila k terlalu kecil, satu mangga aneh bisa menyesatkan. Bila k terlalu besar, mangga yang jauh ikut bersuara. Adili mangga P dengan k = 1, 3, 5, dan 7.', 'Aku M6, matang tapi agak keras…'],
-  suara: ['Kotak Suara', 'Fungsi tebak menghitung suara dengan dictionary: setiap label punya kotak, dan setiap tetangga menjatuhkan satu token. Jatuhkan token setiap tetangga ke kotak suara, lalu ketuk putusan Hakim.', 'Kuncinya belum ada di dictionary!'],
-  seri: ['Suara Seri', 'Dengan k = 2, dua tetangga bisa punya dua label berbeda, sehingga suaranya seri. Seret dua token ke kotak suara dan lihat siapa yang menang. Itulah sebabnya k biasanya ganjil.', 'Seri! Hakim pasti bingung.'],
+  k: ['Berapa Tetangga yang Didengar?', 'k adalah banyak tetangga yang didengar. Jika k terlalu kecil, satu mangga aneh bisa menyesatkan. Jika k terlalu besar, mangga yang jauh ikut bersuara. Adili mangga P dengan k = 1, 3, 5, dan 7.', 'Aku M6, matang tetapi agak keras…'],
+  suara: ['Kotak Suara', 'Fungsi tebak menghitung suara dengan dictionary: setiap label memiliki kotak, dan setiap tetangga menjatuhkan satu token. Jatuhkan token setiap tetangga ke kotak suara, lalu ketuk putusan Hakim.', 'Kuncinya belum ada di dictionary!'],
+  seri: ['Suara Seri', 'Dengan k = 2, dua tetangga bisa memiliki dua label berbeda, sehingga suaranya seri. Seret dua token ke kotak suara dan lihat siapa yang menang. Itulah sebabnya k biasanya ganjil.', 'Seri! Hakim pasti bingung.'],
   duel: ['Duel Tebak k', 'Uji pemahamanmu: untuk mangga baru (340, 5), tebak putusan mesin dengan k yang tertulis sebelum layar menghitung.', 'Tebakanmu pasti meleset!'],
   bos: ['Ujian Tinggal Satu', 'Bagaimana mengukur ketepatan mesin dengan jujur? Uji tinggal satu: setiap mangga contoh ditebak oleh mangga lainnya, tanpa dirinya sendiri. Susun fungsi uji_tinggal_satu, lalu uji setiap mangga.', 'Ujiannya kubuat curang!'],
 };
@@ -124,7 +124,7 @@ function rakitRound(area, ctx, { oops, done }) {
   const msg = msg48('Juru Ukur dan Juru Urut dulu: lengkapi jarak dan tetangga.'); const box = el('div', { class: 'sn48-kolom' }); const out = layar();
   const tahapB = () => { say(msg, 'info', 'Sekarang Juru Suara: lengkapi tebak.');
     fill(box, fillBoard(ctx, { oops, msg, view: codeFill(['def tebak(data, x, k):', '  suara = {}', '  for d in tetangga(data, x, k):', '    label = d[2]', '    suara[label] = (', ['      ', '_', ')'], '  return max(suara, key=suara.get)'], { labels: ['13', '14', '15', '16', '17', '', '18'] }),
-      chips: ['suara.get(label, 0) + 1', 'suara[label] + 1', '1'], want: ['suara.get(label, 0) + 1'], hints: ['Label yang belum pernah muncul belum punya kunci: pakai get dengan nilai awal 0.'],
+      chips: ['suara.get(label, 0) + 1', 'suara[label] + 1', '1'], want: ['suara.get(label, 0) + 1'], hints: ['Label yang belum pernah muncul belum memiliki kunci: pakai get dengan nilai awal 0.'],
       done: () => { say(msg, 'info', 'Mesin dirakit. Sidang untuk q = (300, 8)…'); box.append(codeView(['q = (300, 8)', 'print(tebak(data, q, 1), tebak(data, q, 3))'], { labels: ['19', '20'] }), out);
         play(out, runPy(KODE1).out, { end: () => { say(msg, '', 'Keluarannya matang matang, padahal Q tampak belum! Sidang berikutnya akan membongkar sebabnya.'); done(); } }); } })); };
   fill(box, fillBoard(ctx, { oops, msg, view: codeFill(['def jarak(a, b):', '  return math.sqrt(', '    (a[0] - b[0]) ** 2', ['    + ', '_', ')'], 'def tetangga(data, x, k):', '  urut = sorted(data,', '    key=lambda d: jarak(d, x))', ['  return ', '_']], { labels: ['8', '9', '', '', '10', '11', '', '12'] }),
@@ -237,7 +237,7 @@ function suaraRound(area, ctx, { oops, done }) {
   fill(box, codeView(['tebak(data2, p2, 5)'], { labels: [''] }), kotakSuara(ctx, { oops, msg, T, onEnd: (host) => { say(msg, 'info', 'Kotak penuh. Hakim, max(suara, key=suara.get)?');
     host.lastChild.append(palu(PUTUSAN, (v) => { const p = host.querySelector('.sn48-tombol'); if (!p) return; if (v !== T.hasil) { oops(); say(msg, 'bad', 'max memilih kunci dengan suara terbanyak.'); return; } ctx.sound.tap(); p.remove();
       say(msg, 'info', `${T.hasil}. Bagaimana kalau baris 17 ditulis suara[label] = suara[label] + 1?`);
-      box.append(fillBoard(ctx, { oops, msg, view: rowsView([['putaran pertama berhenti dengan ', '_']]), chips: [KE, "KeyError: 'belum'", 'ValueError'], want: [KE], hints: ['Dictionary masih kosong saat tetangga pertama (M6, matang) datang.'],
+      box.append(fillBoard(ctx, { oops, msg, view: rowsView([['putaran pertama berhenti dengan ', '_']]), chips: [KE, "KeyError: 'belum'", 'ValueError'], want: [KE], hints: ['Dictionary masih kosong ketika tetangga pertama (M6, matang) datang.'],
         done: () => { say(msg, '', 'get(label, 0) memberi 0 untuk label baru, jadi suara pertamanya tercatat 1.'); done(); } })); }, T.hasil)); } }));
   area.append(box, msg);
 }
@@ -246,10 +246,10 @@ function suaraRound(area, ctx, { oops, done }) {
 function seriRound(area, ctx, { oops, done }) {
   const msg = msg48('k = 2 untuk p2. Jatuhkan dua token ke kotak suara.'); const box = el('div', { class: 'sn48-kolom' }); const T = tebak(D2_48, P2, 2); const T12 = tebak(D2_48, P2, 12);
   fill(box, codeView(['tebak(data2, p2, 2)'], { labels: [''] }), kotakSuara(ctx, { oops, msg, T, onEnd: (host) => { say(msg, 'info', 'Seri! max mengembalikan kunci mana?');
-    host.lastChild.append(palu(PUTUSAN, (v) => { const p = host.querySelector('.sn48-tombol'); if (!p) return; if (v !== T.hasil) { oops(); say(msg, 'bad', 'Saat seri, max memilih kunci pertama yang dimasukkan ke dictionary: label tetangga terdekat.'); return; } ctx.sound.tap(); p.remove();
+    host.lastChild.append(palu(PUTUSAN, (v) => { const p = host.querySelector('.sn48-tombol'); if (!p) return; if (v !== T.hasil) { oops(); say(msg, 'bad', 'Ketika seri, max memilih kunci pertama yang dimasukkan ke dictionary: label tetangga terdekat.'); return; } ctx.sound.tap(); p.remove();
       say(msg, 'info', `${T.hasil}: kunci pertama. Lalu k = 12, semua mangga ikut bersuara…`);
       box.append(fillBoard(ctx, { oops, msg, view: rowsView([['k = 12: selalu ', '_', ' lawan ', '_'], ['jadi hasilnya sama dengan k = ', '_']]), chips: [String(T12.suara.get('matang')), String(T12.suara.get('belum')), '1', '12', '5'], want: [String(T12.suara.get('matang')), String(T12.suara.get('belum')), '1'],
-        hints: ['Ada 6 mangga matang di data.', 'Ada 6 mangga belum di data.', 'Saat seri, label tetangga terdekat yang menang.'], done: () => { say(msg, '', 'k besar tidak otomatis lebih baik. Pilih k ganjil yang cukup kecil.'); done(); } })); }, T.hasil)); } }));
+        hints: ['Ada 6 mangga matang di data.', 'Ada 6 mangga belum di data.', 'Ketika seri, label tetangga terdekat yang menang.'], done: () => { say(msg, '', 'k besar tidak otomatis lebih baik. Pilih k ganjil yang cukup kecil.'); done(); } })); }, T.hasil)); } }));
   area.append(box, msg);
 }
 
@@ -390,7 +390,7 @@ function createTeams(root, ctx) {
     function step() {
       if (t >= turns) { finishBoard(wrap, ctx, { title: 'Tim Memilih k selesai', pts, again: () => pickTeams(wrap, 'Tim Memilih k', start) }); return; }
       const boss = t % nT; let x = [300, 5]; let k = 3;
-      const draw = () => wrap.replaceChildren(scoreBar(pts, boss), el('p', { class: 'prompt' }, `Tim ${boss + 1}: pilih mangga baru dan k`),
+      const draw = () => wrap.replaceChildren(scoreBar(pts, boss), el('p', { class: 'prompt' }, `Tim ${boss + 1}, pilih mangga baru dan k`),
         el('div', { class: 'mg-atur' }, stepper(x[0], (v) => { x = [v, x[1]]; draw(); }, { min: 220, max: 420, step: 10, label: 'berat' }), stepper(x[1], (v) => { x = [x[0], v]; draw(); }, { min: 1, max: 10, label: 'kekerasan' }),
           el('div', { class: 'seg' }, [1, 3, 5].map((v) => onTap(el('button', { class: `seg-btn ${k === v ? 'on' : ''}`, type: 'button' }, `k = ${v}`), () => { k = v; draw(); })))),
         el('div', null, bidang({ x, onPick: (v) => { x = [Math.round(v[0] / 10) * 10, v[1]]; draw(); } }), legenda()),
@@ -399,9 +399,9 @@ function createTeams(root, ctx) {
     }
     function guess(boss, x, k) {
       const who = (boss + 1) % nT; const T = tebak(skala(DATA), [x[0] / 50, x[1]], k); const msg = el('p', { class: 'reveal info' }, 'Tebak dulu, lalu layar menghitung dengan berat ÷ 50.');
-      const draw = (pick = null) => wrap.replaceChildren(scoreBar(pts, who), el('p', { class: 'prompt' }, `Tim ${who + 1}: tebak(data2, (${x[0]} / 50, ${x[1]}), ${k})`),
+      const draw = (pick = null) => wrap.replaceChildren(scoreBar(pts, who), el('p', { class: 'prompt' }, `Tim ${who + 1}, tebak(data2, (${x[0]} / 50, ${x[1]}), ${k})`),
         el('div', { class: 'mg-dua lebar' }, bidang({ x, k: pick ? k : 0, mode: 'skala' }), el('div', { class: 'mg-samping' },
-          pick == null ? el('div', { class: 'seg mg-pilih' }, ['matang', 'belum'].map((o) => onTap(el('button', { class: 'seg-btn', type: 'button' }, o), () => { const ok = o === T.hasil; if (ok) { pts[who] += 1; ctx.sound.good(); } else ctx.sound.bad(); say(msg, ok ? 'good' : 'bad', ok ? `Tepat: '${T.hasil}'. +1` : `Belum tepat: hasilnya '${T.hasil}'.`); draw(o); })))
+          pick == null ? el('div', { class: 'seg mg-pilih' }, ['matang', 'belum'].map((o) => onTap(el('button', { class: 'seg-btn', type: 'button' }, o), () => { const ok = o === T.hasil; if (ok) { pts[who] += 1; ctx.sound.good(); } else ctx.sound.bad(); say(msg, ok ? 'good' : 'bad', ok ? `Tepat. '${T.hasil}'. +1` : `Belum tepat. hasilnya '${T.hasil}'.`); draw(o); })))
             : el('div', { class: 'mg-samping' }, el('p', null, `Tetangga: ${T.tet.map((u) => `${NAMA[u.i]} (${dec(u.j2)}, ${u.d[2]})`).join(', ')}`), hasilView(T), button('Lanjut ➜', () => { t++; step(); }, 'primary')), msg)));
       draw();
     }

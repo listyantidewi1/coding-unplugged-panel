@@ -26,9 +26,9 @@ export const CASES = [
   [3, 'Ilustrasi berlisensi CC BY-NC dipakai di poster pameran karya di perpustakaan yang gratis dan tidak menjual apa pun, dengan atribusi lengkap.', 'B', 'HC', 'Nonkomersial dan atribusinya lengkap: syarat BY dan NC terpenuhi.', ''],
   [4, 'Ilustrasi CC BY-NC yang sama dicetak di kaos untuk dijual di bazar.', 'T', 'HC', 'Kaos yang dijual adalah penggunaan komersial, dan NC melarangnya.', 'Desain sendiri, karya CC BY atau CC0, atau izin tersendiri dari pencipta.'],
   [5, 'Foto berlisensi CC BY dipakai di salindia presentasi kelas, tanpa menyebut nama pemotretnya.', 'BS', 'HC', 'CC BY membolehkan semua penggunaan asalkan ada atribusi.', 'Syarat: cantumkan judul, pemotret, sumber, dan lisensinya.'],
-  [6, 'Dua paragraf dari buku sejarah dikutip di makalah tugas sekolah, dengan judul buku, nama penulis, dan halamannya.', 'B', 'HC', 'Pengutipan untuk pendidikan boleh bila sumbernya disebut dan tidak merugikan pencipta (UU Hak Cipta Pasal 44 ayat 1).', ''],
+  [6, 'Dua paragraf dari buku sejarah dikutip di makalah tugas sekolah, dengan judul buku, nama penulis, dan halamannya.', 'B', 'HC', 'Pengutipan untuk pendidikan boleh jika sumbernya disebut dan tidak merugikan pencipta (UU Hak Cipta Pasal 44 ayat 1).', ''],
   [7, 'Aplikasi pengolah gambar berbayar versi bajakan dipasang di laptop kelas untuk membuat poster.', 'T', 'HC', 'Program komputer dilindungi; bajakan berarti menggandakan tanpa izin, dan sering berisi program jahat.', 'Aplikasi gratis atau sumber terbuka, atau beli lisensi resmi.'],
-  [8, 'Bendahara bazar membagikan daftar pembeli (nama, nomor ponsel, dan alamat) kepada toko daring milik kakak kelas untuk promosi, tanpa memberi tahu pembeli.', 'T', 'PDP', 'Data pribadi diberikan untuk urusan pesanan, bukan untuk dibagikan.', 'Beri tahu pembeli tentang toko itu supaya mereka mendaftar sendiri bila berminat.'],
+  [8, 'Bendahara bazar membagikan daftar pembeli (nama, nomor ponsel, dan alamat) kepada toko daring milik kakak kelas untuk promosi, tanpa memberi tahu pembeli.', 'T', 'PDP', 'Data pribadi diberikan untuk urusan pesanan, bukan untuk dibagikan.', 'Beri tahu pembeli tentang toko itu supaya mereka mendaftar sendiri jika berminat.'],
   [9, 'Seorang murid mengunggah ulasan "Penjual stan sebelah itu penipu, barangnya sampah!" disertai hinaan dan foto wajah penjualnya.', 'T', 'ITE', 'Menuduh dan menghina supaya diketahui umum dapat melanggar UU ITE; foto wajah tanpa izin melanggar privasi.', 'Sampaikan keluhan langsung kepada penjual atau panitia, dengan fakta dan bahasa santun.'],
   [10, 'Foto suasana bazar yang menampakkan jelas wajah pengunjung, termasuk anak-anak SD, diunggah ke kanal sekolah.', 'BS', 'PDP', 'Wajah yang tampak jelas termasuk data pribadi, dan data anak perlu perlindungan khusus.', 'Syarat: minta izin orang yang tampak jelas (untuk anak, izin orang tua atau walinya), atau samarkan wajahnya.'],
 ];
@@ -77,7 +77,7 @@ function tableRound(wrap, ctx, { done }) {
   const cell = (name, on, col) => {
     const L = license(on); const ok = col === 'sell' ? L.sell : L.modify; const key = `${name}|${col}`;
     return el('td', { class: key in res ? (ok ? 'ya' : 'tidak') : '' }, key in res ? (ok ? '✓' : '✗') : el('div', { class: 'seg' }, [[true, '✓'], [false, '✗']].map(([v, l]) => onTap(el('button', { class: 'seg-btn', type: 'button' }, l), () => {
-      if (v !== ok) { ctx.mistake(); say(msg, 'bad', col === 'sell' ? 'Menjual kaos = komersial. Lisensi mana yang punya NC?' : 'Mengubah = membuat karya turunan. Lisensi mana yang punya ND?'); return; }
+      if (v !== ok) { ctx.mistake(); say(msg, 'bad', col === 'sell' ? 'Menjual kaos = komersial. Lisensi mana yang memiliki NC?' : 'Mengubah = membuat karya turunan. Lisensi mana yang memiliki ND?'); return; }
       res[key] = v; ctx.sound.tap(); draw();
       if (Object.keys(res).length === LICENSES.length * 2) { say(msg, '', 'NC melarang dijual, ND melarang diubah, SA mewajibkan hasil ubahan berlisensi sama.'); done(); }
     }))));
@@ -165,7 +165,7 @@ const HEAD29 = {
   sidang1: ['Sidang Kasus I', 'Inspektur bazar memeriksa cara kelas memakai karya orang lain. Untuk setiap kasus, lihat lisensinya dan cara pemakaiannya. Seret kasus 1–5 ke kotak putusan: boleh, boleh dengan syarat, atau tidak boleh. Lalu jawab keberatan Inspektur.'],
   sidang2: ['Sidang Kasus II', 'Lanjutkan sidang dengan kasus 6–10, termasuk perangkat lunak bajakan dan data pembeli. Seret setiap kasus ke kotak putusan, lalu jawab keberatan Inspektur.'],
   label: ['Label Pameran', 'Atribusi yang lengkap menyebut judul karya, nama pencipta, sumber, lisensi, dan perubahan yang dibuat. Temukan label pameran yang lengkap, lalu rakit label foto dari potongan-potongannya.'],
-  meja: ['Tiga Meja Hukum', 'Indonesia punya beberapa undang-undang untuk dunia digital: UU Hak Cipta, UU ITE, dan UU Pelindungan Data Pribadi. Seret setiap perbuatan dan kasus ke meja undang-undang yang mengaturnya.'],
+  meja: ['Tiga Meja Hukum', 'Indonesia memiliki beberapa undang-undang untuk dunia digital: UU Hak Cipta, UU ITE, dan UU Pelindungan Data Pribadi. Seret setiap perbuatan dan kasus ke meja undang-undang yang mengaturnya.'],
   pesanan: ['Lisensi Pesanan', 'Kini kelas menjadi pencipta. Dua pemesan ingin karyanya dibagikan dengan syarat tertentu. Baca keinginan mereka, lalu nyalakan lambang lisensi yang sesuai.'],
   periksa: ['Daftar Periksa', 'Sebelum memakai atau mengunggah karya, ada pertanyaan yang penting dan ada yang tidak berhubungan dengan hukum. Isi daftar periksa "Sebelum Memakai dan Mengunggah" dengan pertanyaan yang penting saja.'],
   bos: ['Inspeksi Stan', 'Inspektur datang ke stan kelas. Periksa delapan titik stan, dari musik video sampai sampul katalog, dan tentukan apakah setiap titik lolos atau melanggar.'],
@@ -420,7 +420,7 @@ function createTeams(root, ctx) {
     function turn() {
       if (k >= deck.length) { finishBoard(wrap, ctx, { title: 'Kasus antartim selesai', pts, again: () => pickTeams(wrap, 'Kasus Antartim', start) }); return; }
       const t = k % nT; const c = deck[k]; let stage = 0;
-      const msg = el('p', { class: 'reveal info' }, `Tim ${t + 1}: boleh, boleh dengan syarat, atau tidak boleh?`);
+      const msg = el('p', { class: 'reveal info' }, `Tim ${t + 1}, boleh, boleh dengan syarat, atau tidak boleh?`);
       const area = el('div');
       const reasons = ctx.rand.shuffle([c, ...ctx.rand.shuffle(CASES.filter((x) => x !== c && x[4] !== c[4])).slice(0, 2)]);
       const askReason = () => area.replaceChildren(el('div', { class: 'opts', style: { '--cols': 1 } }, reasons.map((x) => onTap(el('button', { class: 'opt', type: 'button' }, el('span', { class: 'opt-label' }, x[4])), (e) => {
@@ -429,9 +429,9 @@ function createTeams(root, ctx) {
       }))));
       area.replaceChildren(el('div', { class: 'hc-keranjang' }, VERDICT.map(([v, l]) => onTap(el('button', { class: `hc-kotak v-${v}`, type: 'button' }, l), () => {
         if (stage !== 0) return; stage = 1; const ok = v === c[2]; if (ok) pts[t] += 2; ctx.sound[ok ? 'good' : 'bad']();
-        say(msg, ok ? '' : 'bad', `${ok ? 'Tepat, +2.' : `Jawabannya: ${VERDICT.find((x) => x[0] === c[2])[1].toLowerCase()}.`} Sekarang pilih alasannya.`); wrap.replaceChildren(scoreBar(pts, t), el('p', { class: 'prompt' }, `Tim ${t + 1}: kasus ${c[0]}`), el('div', { class: 'hc-kasus' }, el('p', null, c[1])), area, msg); askReason();
+        say(msg, ok ? '' : 'bad', `${ok ? 'Tepat, +2.' : `Jawabannya: ${VERDICT.find((x) => x[0] === c[2])[1].toLowerCase()}.`} Sekarang pilih alasannya.`); wrap.replaceChildren(scoreBar(pts, t), el('p', { class: 'prompt' }, `Tim ${t + 1}, kasus ${c[0]}`), el('div', { class: 'hc-kasus' }, el('p', null, c[1])), area, msg); askReason();
       }))));
-      wrap.replaceChildren(scoreBar(pts, t), el('p', { class: 'prompt' }, `Tim ${t + 1}: kasus ${c[0]}`), el('div', { class: 'hc-kasus' }, el('p', null, c[1])), area, msg);
+      wrap.replaceChildren(scoreBar(pts, t), el('p', { class: 'prompt' }, `Tim ${t + 1}, kasus ${c[0]}`), el('div', { class: 'hc-kasus' }, el('p', null, c[1])), area, msg);
     }
     turn();
   }

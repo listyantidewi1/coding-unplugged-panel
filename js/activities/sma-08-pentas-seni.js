@@ -117,7 +117,7 @@ function timeline(host, ctx, { staff = 'banyak', days = 20, onPlace, onDone, onB
     const len = TUGAS[t][1];
     const bad = pre(t).filter((p) => !placed[p] || finish(p) >= d);
     if (bad.length) { ctx.mistake(); shake(grid); say(info, 'bad', `${t} (${TUGAS[t][0]}) belum boleh mulai hari ${d}: prasyarat ${bad.map((p) => (placed[p] ? `${p} selesai hari ${finish(p)}` : `${p} belum dijadwalkan`)).join(', ')}.`); if (onBad) onBad(t, bad); return; }
-    if (d + len - 1 > days) { say(info, 'bad', `${t} butuh ${len} hari, melewati hari ${days}.`); return; }
+    if (d + len - 1 > days) { say(info, 'bad', `${t} membutuhkan ${len} hari, melewati hari ${days}.`); return; }
     if (staff !== 'banyak') {
       const clash = KODE.find((s) => placed[s] && placed[s].row === r && !(finish(s) < d || placed[s].start > d + len - 1));
       if (clash) { ctx.mistake(); shake(grid); say(info, 'bad', `Orang ${r + 1} sedang mengerjakan ${clash} pada hari itu.`); if (onBad) onBad(t, [clash]); return; }
@@ -289,11 +289,11 @@ function cycleRound(wrap, ctx, { extra, done }) {
 }
 
 const HEAD08 = {
-  urut: ['Urutan Sah', 'Panitia pentas seni punya dua belas tugas, dari rapat tema sampai gladi resik. Panah di graf berarti sebuah tugas harus menunggu tugas lain selesai (prasyarat). Di misi ini satu orang mengerjakan semua tugas. Ketuk tugas yang sudah siap satu per satu sampai semua selesai, tanpa mendahului prasyaratnya.'],
-  usul: ['Periksa Usulan', 'Dua anggota panitia mengusulkan urutan kerja. Urutan hanya sah bila setiap tugas dikerjakan setelah semua prasyaratnya selesai. Mainkan kartu usulan satu per satu dan tandai setiap tugas siap atau belum siap, lalu putuskan apakah usulannya sah.'],
-  waktu: ['Garis Waktu', 'Panitia ingin tahu kapan pentas paling cepat bisa digelar. Setiap tugas punya lama pengerjaan dalam hari. Letakkan setiap tugas di garis waktu dengan mengetuk hari mulainya. Tugas baru boleh mulai setelah semua prasyaratnya selesai.'],
+  urut: ['Urutan Sah', 'Panitia pentas seni memiliki dua belas tugas, dari rapat tema sampai gladi resik. Panah di graf berarti sebuah tugas harus menunggu tugas lain selesai (prasyarat). Di misi ini satu orang mengerjakan semua tugas. Ketuk tugas yang sudah siap satu per satu sampai semua selesai, tanpa mendahului prasyaratnya.'],
+  usul: ['Periksa Usulan', 'Dua anggota panitia mengusulkan urutan kerja. Urutan hanya sah jika setiap tugas dikerjakan setelah semua prasyaratnya selesai. Mainkan kartu usulan satu per satu dan tandai setiap tugas siap atau belum siap, lalu putuskan apakah usulannya sah.'],
+  waktu: ['Garis Waktu', 'Panitia ingin tahu kapan pentas paling cepat bisa digelar. Setiap tugas memiliki lama pengerjaan dalam hari. Letakkan setiap tugas di garis waktu dengan mengetuk hari mulainya. Tugas baru boleh mulai setelah semua prasyaratnya selesai.'],
   kritis: ['Spidol Jalur Kritis', 'Jalur kritis adalah rangkaian tugas dari awal sampai akhir yang jumlah harinya terbesar. Tugas di jalur ini tidak boleh terlambat sehari pun, karena hari pentas ikut mundur. Tandai tugas-tugas jalur kritis dari A sampai L.'],
-  kejadian: ['Kartu Kejadian', 'Di lapangan, lama sebuah tugas bisa berubah. Bila tugas itu di jalur kritis, hari pentas ikut bergeser. Bila tugas itu punya hari longgar, pentas bisa tetap aman. Baca kartu kejadian, lalu tentukan apakah hari pentas aman, maju, atau mundur.'],
+  kejadian: ['Kartu Kejadian', 'Di lapangan, lama sebuah tugas bisa berubah. Jika tugas itu di jalur kritis, hari pentas ikut bergeser. Jika tugas itu memiliki hari longgar, pentas bisa tetap aman. Baca kartu kejadian, lalu tentukan apakah hari pentas aman, maju, atau mundur.'],
   siklus: ['Rencana Mustahil', 'Sebuah aturan baru membuat beberapa tugas saling menunggu melingkar, sehingga tidak ada yang bisa mulai dan rencana macet total. Temukan tugas-tugas yang membentuk lingkaran itu, lalu tekan Periksa lingkaran.'],
   boss: ['Panitia Dua Orang', 'Kali ini hanya dua orang panitia yang bekerja, dan setiap orang hanya bisa mengerjakan satu tugas dalam satu waktu. Atur tugas di baris kedua panitia tanpa mendahului prasyarat. Pentas paling cepat bisa digelar hari ke-19. Bisakah kamu mencapainya?'],
 };
@@ -328,7 +328,7 @@ export default {
       wrap.classList.toggle('pp8-jadwal', [2, 7, 9].includes(r));
       if (r === 0) { head('urut', 1); orderRound(wrap, ctx, { done: () => next(4600) }); }
       else if (r === 1) { head('usul', 1); proposalRound(wrap, ctx, { proposals: ['ABDCEGHIFKJL'.split(''), 'ACEFJBDIGHKL'.split('')], done: () => next(4600) }); }
-      else if (r === 2) { head('waktu', 2); scheduleRound(wrap, ctx, { staff: 'banyak', days: 20, target: 16, prompt: 'Panitia cukup banyak: setiap tugas punya barisnya sendiri. Ketuk hari mulai.', done: () => next(4600) }); }
+      else if (r === 2) { head('waktu', 2); scheduleRound(wrap, ctx, { staff: 'banyak', days: 20, target: 16, prompt: 'Panitia cukup banyak: setiap tugas memiliki barisnya sendiri. Ketuk hari mulai.', done: () => next(4600) }); }
       else if (r === 3) { head('kejadian', 3); eventRound(wrap, ctx, { events: [['I', 8], ['G', 5]], done: () => next(5200) }); }
       else if (r === 4) { head('kritis', 2); pathRound(wrap, ctx, { want: cpm().critical, prompt: 'Ketuk tugas jalur kritis dari A sampai L: jalur yang jumlah harinya terbesar.', done: () => next(4600) }); }
       else if (r === 5) { head('kejadian', 3); eventRound(wrap, ctx, { events: [['D', 7], ['C', 4], ['F', 6]], done: () => next(5200) }); }
@@ -389,7 +389,7 @@ function createTeams(root, ctx) {
     team = 0;
     const head = el('div');
     const host = el('div', { class: 'ps8-papan' });
-    const drawHead = () => head.replaceChildren(scoreBar(pts, team), el('p', { class: 'prompt' }, `Giliran Tim ${team + 1}: letakkan satu kartu (panitia dua orang)`));
+    const drawHead = () => head.replaceChildren(scoreBar(pts, team), el('p', { class: 'prompt' }, `Giliran Tim ${team + 1}, letakkan satu kartu (panitia dua orang)`));
     wrap.replaceChildren(head, host);
     drawHead();
     timeline(host, ctx, {

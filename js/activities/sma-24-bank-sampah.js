@@ -15,7 +15,7 @@ const rp = (x) => `Rp${Math.abs(x).toLocaleString('id-ID')}`;
 
 export const PERSONAS = [
   { id: 'sumi', icon: '👵', name: 'Mbah Sumi', role: '68 tahun, nasabah', rows: ['Menyetor botol dan kardus setiap Sabtu', 'Ponsel layar sentuh pemberian cucu; hanya bisa menelepon dan membuka pesan', 'Penglihatan kurang; tidak suka mengetik', 'Ingin tahu saldonya tanpa harus datang ke balai'], need: 'Mengetahui saldo tanpa membaca tulisan kecil dan tanpa mengetik' },
-  { id: 'arif', icon: '🧑', name: 'Mas Arif', role: '29 tahun, pengelola relawan', rows: ['Menimbang dan mencatat setoran setiap Sabtu pagi, lalu merekap di malam hari', 'Laptop tua dan ponsel; sinyal di balai dusun sering hilang', 'Sering salah hitung saat merekap 60 nasabah', 'Ingin rekap otomatis per nasabah dan per jenis sampah'], need: 'Mencatat cepat dan merekap otomatis, juga saat sinyal hilang' },
+  { id: 'arif', icon: '🧑', name: 'Mas Arif', role: '29 tahun, pengelola relawan', rows: ['Menimbang dan mencatat setoran setiap Sabtu pagi, lalu merekap di malam hari', 'Laptop tua dan ponsel; sinyal di balai dusun sering hilang', 'Sering salah hitung ketika merekap 60 nasabah', 'Ingin rekap otomatis per nasabah dan per jenis sampah'], need: 'Mencatat cepat dan merekap otomatis, juga ketika sinyal hilang' },
   { id: 'darmi', icon: '👩', name: 'Bu Darmi', role: '45 tahun, pengepul', rows: ['Membeli sampah terpilah setiap dua minggu dan mengirim mobil bak', 'Ponsel; lebih suka menelepon', 'Harus menebak berapa kilogram yang sudah terkumpul', 'Ingin tahu jumlah setiap jenis sampah sebelum mengirim mobil'], need: 'Mengetahui berat setiap jenis sampah yang sudah terkumpul' },
 ];
 
@@ -28,7 +28,7 @@ const RATING = [['luas', 'Terlalu luas'], ['sempit', 'Terlalu sempit'], ['tepat'
 
 export const IDEAS = [['A', 'Saldo dan nota setoran dikirim sebagai pesan suara dan pesan berhuruf besar.', ['besar-mudah']], ['B', 'Kamera ponsel menebak jenis sampah dari foto (fitur KA).', ['besar-sulit']], ['C', 'Rekap otomatis berat setiap jenis sampah untuk pengepul.', ['besar-mudah']], ['D', 'Timbangan digital yang langsung tersambung ke aplikasi.', ['besar-sulit']], ['E', 'Aplikasi tetap bisa mencatat tanpa sinyal, lalu mengirim datanya ketika sinyal kembali.', ['besar-sulit', 'besar-mudah']], ['F', 'Papan peringkat nasabah yang paling banyak menyetor, ditampilkan untuk semua warga.', ['kecil-mudah']]];
 const MATRIX = [['besar-mudah', 'Dampak besar · mudah dibuat'], ['besar-sulit', 'Dampak besar · sulit dibuat'], ['kecil-mudah', 'Dampak kecil · mudah dibuat'], ['kecil-sulit', 'Dampak kecil · sulit dibuat']];
-const IDEA_WHY = { A: 'Pesan suara dan huruf besar menjawab kesulitan Mbah Sumi dan mudah dibuat.', B: 'KA pengenal gambar butuh banyak foto latihan dan pengujian: sulit.', C: 'Rekap otomatis menolong Mas Arif dan Bu Darmi, dan cukup dengan menjumlahkan data.', D: 'Butuh perangkat keras dan sambungan khusus: sulit dan mahal.', E: 'Penting di balai yang sinyalnya hilang; lebih mudah daripada B dan D.', F: 'Mudah dibuat, tetapi tidak menjawab kebutuhan siapa pun dan membuka data nasabah.' };
+const IDEA_WHY = { A: 'Pesan suara dan huruf besar menjawab kesulitan Mbah Sumi dan mudah dibuat.', B: 'KA pengenal gambar membutuhkan banyak foto latihan dan pengujian: sulit.', C: 'Rekap otomatis menolong Mas Arif dan Bu Darmi, dan cukup dengan menjumlahkan data.', D: 'Membutuhkan perangkat keras dan sambungan khusus: sulit dan mahal.', E: 'Penting di balai yang sinyalnya hilang; lebih mudah daripada B dan D.', F: 'Mudah dibuat, tetapi tidak menjawab kebutuhan siapa pun dan membuka data nasabah.' };
 
 // The 20 test photos: actual kind, guessed kind, confidence (%). Matches the worksheet table.
 export const PHOTOS = [['botol', 'botol', 96], ['botol', 'botol', 93], ['botol', 'botol', 90], ['botol', 'botol', 88], ['botol', 'botol', 85], ['botol', 'botol', 78], ['botol', 'botol', 66], ['botol', 'gelas', 55], ['gelas', 'botol', 62], ['gelas', 'botol', 71], ['gelas', 'gelas', 74], ['gelas', 'gelas', 58], ['kardus', 'kardus', 97], ['kardus', 'kardus', 95], ['kardus', 'kardus', 92], ['kardus', 'kardus', 89], ['kardus', 'kardus', 81], ['kaleng', 'kaleng', 98], ['kaleng', 'kaleng', 94], ['kaleng', 'kaleng', 91]];
@@ -41,7 +41,7 @@ export function camera(limit) {
   return { asked, wrong: wrong.length, per, extra, bank, nasabah: bank - extra };
 }
 
-export const NEEDS = [[1, 'Sistem dapat mencatat setoran: nama nasabah, jenis sampah, berat, dan tanggal.', 'F'], [2, 'Nasabah dapat mendengarkan saldonya melalui pesan suara.', 'F'], [3, 'Aplikasi tetap bisa dipakai di balai dusun yang sinyalnya sering hilang.', 'N', 'keandalan'], [4, 'Sistem menghitung rekap berat setiap jenis sampah untuk pengepul.', 'F'], [5, 'Huruf di layar nasabah besar, dan setiap tombol punya ikon serta tulisan.', 'N', 'kemudahan penggunaan'], [6, 'Saldo seorang nasabah hanya dapat dilihat oleh nasabah itu dan pengelola.', 'N', 'keamanan dan privasi'], [7, 'Mencatat satu setoran tidak lebih dari 30 detik.', 'N', 'kecepatan'], [8, 'Pengelola dapat mengubah harga per kilogram setiap minggu.', 'F']];
+export const NEEDS = [[1, 'Sistem dapat mencatat setoran: nama nasabah, jenis sampah, berat, dan tanggal.', 'F'], [2, 'Nasabah dapat mendengarkan saldonya melalui pesan suara.', 'F'], [3, 'Aplikasi tetap bisa dipakai di balai dusun yang sinyalnya sering hilang.', 'N', 'keandalan'], [4, 'Sistem menghitung rekap berat setiap jenis sampah untuk pengepul.', 'F'], [5, 'Huruf di layar nasabah besar, dan setiap tombol memiliki ikon serta tulisan.', 'N', 'kemudahan penggunaan'], [6, 'Saldo seorang nasabah hanya dapat dilihat oleh nasabah itu dan pengelola.', 'N', 'keamanan dan privasi'], [7, 'Mencatat satu setoran tidak lebih dari 30 detik.', 'N', 'kecepatan'], [8, 'Pengelola dapat mengubah harga per kilogram setiap minggu.', 'F']];
 
 // Prototype components. good: helps the persona; bad: names the principle it breaks.
 export const PARTS = {
@@ -61,7 +61,7 @@ export const PARTS = {
     ['berat', '⚖️ Kolom berat (kg)', { good: true }],
     ['simpan', '✅ Tombol "Simpan" dengan konfirmasi', { good: true, btn: true, confirm: true }],
     ['batal', '↩ Tombol "Batalkan setoran terakhir"', { good: true, btn: true, undo: true }],
-    ['luring', '📶 Tanda "tersimpan di ponsel, dikirim saat ada sinyal"', { good: true }],
+    ['luring', '📶 Tanda "tersimpan di ponsel, dikirim ketika ada sinyal"', { good: true }],
     ['langsung', '💾 Simpan otomatis tanpa konfirmasi', { bad: 'Salah ketik langsung tersimpan.' }],
     ['form', '📝 Formulir 12 kolom (alamat, NIK, …)', { bad: 'Terlalu banyak ketukan dan data pribadi yang tidak perlu.' }],
   ],
@@ -76,7 +76,7 @@ export const PARTS = {
   ],
 };
 const SCREENS = [['saldo', '👵 Layar saldo Mbah Sumi'], ['catat', '🧑 Layar catat setoran Mas Arif'], ['rekap', '👩 Layar rekap Bu Darmi']];
-export const PRINCIPLES = ['Huruf cukup besar dan kontras', 'Setiap tombol punya ikon dan tulisan', 'Tugas utama selesai dengan sedikit ketukan', 'Ada konfirmasi sebelum data disimpan atau diubah', 'Ada cara membatalkan bila salah tekan'];
+export const PRINCIPLES = ['Huruf cukup besar dan kontras', 'Setiap tombol memiliki ikon dan tulisan', 'Tugas utama selesai dengan sedikit ketukan', 'Ada konfirmasi sebelum data disimpan atau diubah', 'Ada cara membatalkan jika salah tekan'];
 const MAIN = { saldo: ['angka'], catat: ['nasabah', 'jenis', 'berat', 'simpan'], rekap: ['jenis'] };
 // One mark per principle: true, false, or null (does not apply to this screen).
 export function checkScreen(scr, ids) {
@@ -163,9 +163,9 @@ const SLOT_NAME = { siapa: 'siapa yang dibantu', apa: 'apa yang ingin ia lakukan
 const IDEA_SHORT = { A: 'Saldo lewat pesan suara dan huruf besar', B: 'Kamera KA menebak jenis sampah', C: 'Rekap otomatis berat setiap jenis', D: 'Timbangan digital tersambung ke aplikasi', E: 'Tetap mencatat tanpa sinyal', F: 'Papan peringkat nasabah untuk semua warga' };
 const GRID = [['besar-mudah', '⬆ Dampak besar', '👍 mudah dibuat'], ['besar-sulit', '⬆ Dampak besar', '🧗 sulit dibuat'], ['kecil-mudah', '⬇ Dampak kecil', '👍 mudah dibuat'], ['kecil-sulit', '⬇ Dampak kecil', '🧗 sulit dibuat']];
 export const VOTE = ['A', 'C', 'E'];
-const VOTE_WHY = { B: 'B butuh ribuan foto latihan dan pengujian: terlalu sulit untuk prototipe pertama.', D: 'D butuh perangkat keras khusus: sulit dan mahal untuk prototipe pertama.', F: 'F dampaknya kecil dan tidak menjawab kebutuhan siapa pun.' };
+const VOTE_WHY = { B: 'B membutuhkan ribuan foto latihan dan pengujian: terlalu sulit untuk prototipe pertama.', D: 'D membutuhkan perangkat keras khusus: sulit dan mahal untuk prototipe pertama.', F: 'F dampaknya kecil dan tidak menjawab kebutuhan siapa pun.' };
 
-const N_SHORT = { 3: 'Tetap bisa dipakai saat sinyal hilang', 5: 'Huruf besar; tombol berikon dan bertulisan', 6: 'Saldo hanya dilihat nasabah dan pengelola', 7: 'Mencatat satu setoran ≤ 30 detik' };
+const N_SHORT = { 3: 'Tetap bisa dipakai ketika sinyal hilang', 5: 'Huruf besar; tombol berikon dan bertulisan', 6: 'Saldo hanya dilihat nasabah dan pengelola', 7: 'Mencatat satu setoran ≤ 30 detik' };
 const QUALITY = [['keandalan', '🛡️ Keandalan'], ['kemudahan penggunaan', '🙂 Kemudahan penggunaan'], ['keamanan dan privasi', '🔒 Keamanan dan privasi'], ['kecepatan', '⚡ Kecepatan']];
 
 export const SLIDES = [
@@ -194,7 +194,7 @@ const HEAD24 = {
   juri: ['Meja Juri Rumusan', 'Rumusan masalah yang baik menyebut siapa penggunanya, apa kebutuhannya, dan mengapa penting, tanpa langsung menyebut solusinya. Nilai setiap rumusan: terlalu luas, tepat, atau terlalu sempit. Lalu rakit rumusan untuk Mas Arif.'],
   ide: ['Papan Ide', 'Banyak ide muncul, tetapi waktu terbatas. Taruh setiap ide di matriks menurut dampaknya bagi pengguna dan kemudahan membuatnya, tempel 3 stiker suara untuk ide terbaik, lalu tandai risikonya.'],
   audit: ['Audit Kamera KA', 'Salah satu ide adalah kamera KA yang menebak jenis sampah dari foto. Tebakan KA bisa salah, dan salah tebak berarti saldo nasabah keliru. Bandingkan foto asli dengan tebakan KA, temukan tebakan yang salah, lalu hitung siapa yang rugi.'],
-  batas: ['Batas Keyakinan', 'KA memberi persentase keyakinan pada setiap tebakannya. Bila keyakinannya di bawah batas, KA harus bertanya kepada pengelola. Atur batas keyakinan supaya tebakan salah sedikit tetapi pengelola tidak terlalu sering ditanya, lalu jadilah pengelola.'],
+  batas: ['Batas Keyakinan', 'KA memberi persentase keyakinan pada setiap tebakannya. Jika keyakinannya di bawah batas, KA harus bertanya kepada pengelola. Atur batas keyakinan supaya tebakan salah sedikit tetapi pengelola tidak terlalu sering ditanya, lalu jadilah pengelola.'],
   rakit: ['Prototipe Kertas', 'Prototipe kertas adalah gambar sederhana layar aplikasi yang bisa diuji sebelum diprogram. Susun layar saldo untuk Mbah Sumi yang penglihatannya kurang dan tidak suka mengetik, sehingga memenuhi semua prinsip rancangan.'],
   uji: ['Uji Silang', 'Rancangan diuji dengan memerankan pengguna. Jalankan kartu skenario pada rancangan awal tim lain sebagai Mbah Sumi, hitung ketukannya, tandai masalahnya, lalu coba rancangan yang sudah diperbaiki.'],
   fn: ['Mesin Pemilah Kebutuhan', 'Daftar kebutuhan sistem ditulis untuk tim pemrogram. Kebutuhan fungsional menyebut apa yang dapat dilakukan sistem. Kebutuhan nonfungsional menyebut seberapa baik sistem bekerja, misalnya tetap jalan tanpa sinyal. Pilah setiap kartu kebutuhan.'],
@@ -224,7 +224,7 @@ function dusunRound(area, ctx, { done }) {
       if (pick.size < 2) return;
       if (pick.has('sumi') && pick.has('arif')) {
         fin = true; houses.forEach((x) => x.classList.toggle('bentrok', pick.has(x.dataset.p)));
-        say(msg, '', 'Mas Arif butuh layar padat untuk mencatat 60 setoran dengan cepat; Mbah Sumi butuh layar sangat sederhana berhuruf besar. Jalan keluarnya: layar yang berbeda untuk setiap pengguna.');
+        say(msg, '', 'Mas Arif membutuhkan layar padat untuk mencatat 60 setoran dengan cepat; Mbah Sumi membutuhkan layar sangat sederhana berhuruf besar. Jalan keluarnya: layar yang berbeda untuk setiap pengguna.');
         done(); return;
       }
       ctx.mistake(); shake(board);
@@ -236,7 +236,7 @@ function dusunRound(area, ctx, { done }) {
     const id = box.dataset.drop;
     if (card.dataset.drag !== id) { ctx.mistake(); shake(card); say(msg, 'bad', `Baca lagi petunjuk di ${HOUSE[id][1]}: ${HOUSE[id][2].toLowerCase()}.`); return; }
     card.remove(); box.classList.add('beres'); box.querySelector('.bs24-pin').textContent = `📌 ${HOUSE[id][3]}`; ctx.sound.tap();
-    say(msg, '', `Tepat: itu kebutuhan ${PERSONAS.find((p) => p.id === id).name}.`);
+    say(msg, '', `Tepat. itu kebutuhan ${PERSONAS.find((p) => p.id === id).name}.`);
     if (--left === 0) setTimeout(clash, 1500);
   });
   area.append(board, msg);
@@ -368,7 +368,7 @@ function auditRound(area, ctx, { done }) {
       const [a, g] = PHOTOS[+card.dataset.drag]; const d = PRICE[g] - PRICE[a]; const who = d > 0 ? 'bank' : 'nasabah';
       if (box.dataset.drop !== who) { ctx.mistake(); shake(card); say(msg, 'bad', `Dicatat ${KIND[g][1].toLowerCase()} (${rp(PRICE[g])}/kg) padahal ${KIND[a][1].toLowerCase()} (${rp(PRICE[a])}/kg): nasabah dibayar ${rp(d)} ${d > 0 ? 'lebih' : 'kurang'}. Siapa yang menanggung selisihnya?`); return; }
       tot[who] += Math.abs(d); card.remove(); box.querySelector('.bs24-uang').textContent = rp(tot[who]); box.querySelector('.bs24-isi').append(el('span', { class: 'bs24-chip' }, `${KIND[a][0]}→${KIND[g][0]}`)); ctx.sound.tap();
-      if (--left) { say(msg, '', `Tepat: selisih ${rp(Math.abs(d))}.`); return; }
+      if (--left) { say(msg, '', `Tepat. selisih ${rp(Math.abs(d))}.`); return; }
       say(msg, '', 'Dua gelas tercatat botol: nasabah dibayar Rp2.000 lebih, bank sampah rugi. Satu botol tercatat gelas: nasabah dibayar Rp1.000 kurang, nasabah yang rugi.'); done();
     });
     fill(area, board, msg);
@@ -419,7 +419,7 @@ function batasRound(area, ctx, { done }) {
           onTap(el('button', { class: 'bs-hp-btn', type: 'button', 'data-ya': '' }, '✓ Ya'), (e) => pickKind(g, e.currentTarget)),
           el('div', { class: 'bs24-ganti' }, el('small', null, '🔁 Ganti jenis:'), Object.keys(KIND).filter((k) => k !== g).map((k) => onTap(el('button', { class: 'bs-hp-btn', type: 'button', 'data-k': k }, KIND[k][0]), (e) => pickKind(k, e.currentTarget))))], 'bs24-hp'));
     };
-    say(msg, 'info', 'Setiap foto di bawah 75% sekarang bertanya. Tekan Ya bila tebakannya benar, atau ganti jenisnya.');
+    say(msg, 'info', 'Setiap foto di bawah 75% sekarang bertanya. Tekan Ya jika tebakannya benar, atau ganti jenisnya.');
     step();
   };
   const draw = () => {
@@ -495,14 +495,14 @@ function ujiRound(area, ctx, { done }) {
         if (fin) return;
         if (kg !== 35) { ctx.mistake(); shake(e.currentTarget); say(msg, 'bad', `Beratnya seharusnya 3,5 kg, bukan ${(kg / 10).toLocaleString('id-ID')} kg.`); return; }
         fin = true; ctx.sound.good(); say(msg, '', 'Perbaikan berhasil: setoran Pak Wiryo menjadi 3,5 kg (Rp5.250), dan perubahan beserta alasannya tercatat.'); done();
-      })], 'bs24-hp uji'), el('div', { class: 'bs24-skenario' }, el('b', null, '🎭 Mas Arif'), el('span', null, 'Rancangan baru punya tombol "Ubah setoran". Ubah beratnya menjadi 3,5 kg.'))));
+      })], 'bs24-hp uji'), el('div', { class: 'bs24-skenario' }, el('b', null, '🎭 Mas Arif'), el('span', null, 'Rancangan baru memiliki tombol "Ubah setoran". Ubah beratnya menjadi 3,5 kg.'))));
     say(msg, 'info', 'Coba rancangan yang sudah diperbaiki.'); draw();
   };
   const arif = () => {
-    say(msg, 'info', 'Sekarang kamu Mas Arif. Catat setoran Pak Wiryo, lalu perbaiki beratnya. Bila tidak bisa, tekan "Tidak bisa diselesaikan".');
+    say(msg, 'info', 'Sekarang kamu Mas Arif. Catat setoran Pak Wiryo, lalu perbaiki beratnya. Jika tidak bisa, tekan "Tidak bisa diselesaikan".');
     const nudge = () => say(msg, 'info', 'Coba dulu: catat setoran Pak Wiryo dan simpan, lalu cari cara mengubah beratnya.');
     protoRun(host, ctx, DRAFT, { ...SCENARIOS[1], minTry: 2, nudge }, (taps) => {
-      say(msg, 'info', `📝 Kartu masalah (setelah ${taps} ketukan): rancangan awal tidak punya cara mengubah setoran yang sudah tersimpan.`);
+      say(msg, 'info', `📝 Kartu masalah (setelah ${taps} ketukan): rancangan awal tidak memiliki cara mengubah setoran yang sudah tersimpan.`);
       setTimeout(() => protoRun(host, ctx, BETTER, { who: 'Mas Arif', task: 'Rancangan baru: buka tombol "Ubah setoran".', start: 'tersimpan', goal: 'ubah' }, fixArif), 3200);
     });
   };
@@ -559,7 +559,7 @@ function fnRound(area, ctx, { done }) {
 }
 
 function bosRound(area, ctx, { done }) {
-  const msg = msgLine('Seret empat kartu slide ke garis waktu dua menit. Juri menyala saat kriterianya terpenuhi.');
+  const msg = msgLine('Seret empat kartu slide ke garis waktu dua menit. Juri menyala ketika kriterianya terpenuhi.');
   const judges = KRITERIA.map(([k, l]) => el('div', { class: 'bs24-juri', 'data-k': k }, el('span', null, '🧑‍⚖️'), el('small', null, l)));
   const slots = ['0:00', '0:30', '1:00', '1:30'].map((t, j) => el('div', { class: 'bs24-slot', 'data-drop': j }, el('b', null, t)));
   const tray = el('div', { class: 'bs24-baki' }, ctx.rand.shuffle(SLIDES.map((s, i) => i)).map((i) => el('div', { class: 'bs24-kartu slide', 'data-drag': i }, el('b', null, SLIDES[i][1]), SLIDES[i][2])));
@@ -651,7 +651,7 @@ function createCamera(root, ctx) {
   function draw() {
     const r = camera(limit);
     wrap.replaceChildren(el('p', { class: 'prompt' }, 'Simulasi kamera KA pengenal sampah'),
-      el('div', { class: 'bs-batas' }, onTap(el('button', { class: 'seg-btn', type: 'button' }, '− 5'), () => { limit = Math.max(0, limit - 5); draw(); }), el('b', null, limit ? `Minta konfirmasi bila yakin < ${limit}%` : 'Tanpa konfirmasi: KA memutuskan sendiri'), onTap(el('button', { class: 'seg-btn', type: 'button' }, '+ 5'), () => { limit = Math.min(100, limit + 5); draw(); })),
+      el('div', { class: 'bs-batas' }, onTap(el('button', { class: 'seg-btn', type: 'button' }, '− 5'), () => { limit = Math.max(0, limit - 5); draw(); }), el('b', null, limit ? `Minta konfirmasi jika yakin < ${limit}%` : 'Tanpa konfirmasi: KA memutuskan sendiri'), onTap(el('button', { class: 'seg-btn', type: 'button' }, '+ 5'), () => { limit = Math.min(100, limit + 5); draw(); })),
       cameraPanel(limit),
       el('div', { class: 'bs-per-jenis' }, r.per.map(([k, ok, n]) => el('span', null, `${KIND[k][0]} ${KIND[k][1]}: ${ok}/${n} benar (${Math.round((ok / n) * 1000) / 10}%)`)), el('span', null, `Total: 17/20 = 85%`)),
       el('p', { class: 'reveal info' }, 'Ketepatan keseluruhan 85% menyembunyikan gelas plastik yang hanya 50% benar. Makin tinggi batasnya, makin aman, tetapi pengelola makin sering memeriksa.'));
@@ -670,7 +670,7 @@ function createTeams(root, ctx) {
       const a = k % nT; const sc = SCENARIOS[order[k % 3]];
       const msg = el('p', { class: 'reveal info' }, `Tim ${a + 1} memerankan ${sc.who}. Tim lain mengamati tanpa membantu.`);
       const host = el('div');
-      wrap.replaceChildren(scoreBar(pts, a), el('p', { class: 'prompt' }, `Tim ${a + 1}: kartu skenario`), host, msg);
+      wrap.replaceChildren(scoreBar(pts, a), el('p', { class: 'prompt' }, `Tim ${a + 1}, kartu skenario`), host, msg);
       draftRun(host, ctx, sc, (taps, reached, ms) => {
         const fast = reached && taps <= sc.min + 1; if (fast) pts[a]++;
         say(msg, '', `${reached ? `Selesai dalam ${taps} ketukan` : `Berhenti setelah ${taps} ketukan`}, ${Math.round(ms / 1000)} detik.${fast ? ' +1 poin karena cepat.' : ''} Sekarang: apa yang membingungkan?`);
@@ -682,7 +682,7 @@ function createTeams(root, ctx) {
             say(msg, ok ? '' : 'bad', ok ? `Tepat, +2 poin. Usul perbaikan dicatat untuk tim pembuat.` : `Temuan utamanya: ${sc.find[0][0].toLowerCase()}.`);
             k++; setTimeout(turn, 3000);
           })));
-          wrap.replaceChildren(scoreBar(pts, a), el('p', { class: 'prompt' }, `Tim ${a + 1}: bagian mana yang membingungkan ${sc.who}?`), area, msg);
+          wrap.replaceChildren(scoreBar(pts, a), el('p', { class: 'prompt' }, `Tim ${a + 1}, bagian mana yang membingungkan ${sc.who}?`), area, msg);
         }, 2200);
       }, { header: null });
     }

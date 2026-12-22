@@ -306,9 +306,9 @@ function proofRound(wrap, ctx, { done }) {
       if (k < s.tried) return;
       clearInterval(id);
       fill(machine, el('span', null, '💻 Semua ', el('b', null, s.tried), ' pembagian gagal'), el('span', null, 'selisih terkecil ', el('b', null, `${s.best} kg`)));
-      if (best > s.best) { fin = false; ctx.mistake(); say(msg, 'bad', `Benar, tidak ada. Tetapi kamu belum menemukan yang paling dekat (${s.best} kg). Cari dulu, lalu nyatakan lagi.`); return; }
+      if (best > s.best) { fin = false; ctx.mistake(); say(msg, 'bad', `Benar, tidak ada. Namun, kamu belum menemukan yang paling dekat (${s.best} kg). Cari dulu, lalu nyatakan lagi.`); return; }
       ctx.sound.good();
-      say(msg, '', `Selisih ${s.best} kg sudah paling dekat. Membuktikan "ada" cukup satu contoh; membuktikan "tidak ada" butuh memeriksa semua ${s.tried} pembagian.`);
+      say(msg, '', `Selisih ${s.best} kg sudah paling dekat. Membuktikan "ada" cukup satu contoh; membuktikan "tidak ada" membutuhkan memeriksa semua ${s.tried} pembagian.`);
       done();
     }, 40);
   }, 'primary')), msg);
@@ -319,7 +319,7 @@ const HEAD11 = {
   cari: ['Lomba Cari', 'Sekarang cari pembagianmu sendiri. Menemukan pembagian yang adil jauh lebih lama daripada memeriksanya. Pindahkan karung sampai kedua truk sama berat. Penghitung mencatat berapa pembagian yang sudah kamu coba.'],
   robot: ['Robot Penyeimbang', 'Robot penyeimbang memakai cara rakus: ambil karung terberat yang tersisa, lalu taruh di truk yang sedang lebih ringan. Tebak truk tujuan setiap karung sebelum robot bergerak, lalu lihat apakah hasilnya benar-benar adil.'],
   semesta: ['Kalkulator Alam Semesta', 'Mencoba semua pembagian pasti menemukan jawaban, tetapi setiap karung baru menggandakan banyak pembagian. Komputer memeriksa 10⁸ pembagian per detik. Perkirakan berapa lama untuk gudang yang lebih besar.'],
-  sudoku: ['Periksa Sudoku', 'Masalah yang mudah diperiksa tetapi sulit dicari ada di mana-mana, termasuk sudoku. Jawaban sudoku 4 × 4 benar bila setiap baris, kolom, dan kotak berisi 1, 2, 3, dan 4 tepat satu kali. Periksa jawaban ini dan ketuk kelompok yang salah.'],
+  sudoku: ['Periksa Sudoku', 'Masalah yang mudah diperiksa tetapi sulit dicari ada di mana-mana, termasuk sudoku. Jawaban sudoku 4 × 4 benar jika setiap baris, kolom, dan kotak berisi 1, 2, 3, dan 4 tepat satu kali. Periksa jawaban ini dan ketuk kelompok yang salah.'],
   boss: ['Buktikan Tidak Ada', 'Ketua kelompok tani yakin karung ini tidak bisa dibagi adil. Membuktikan bahwa pembagian adil tidak ada jauh lebih sulit daripada memeriksa sebuah usulan. Pindahkan karung antartruk, cari pembagian dengan selisih paling kecil, lalu tekan Nyatakan.'],
 };
 
@@ -398,7 +398,7 @@ function createTeams(root, ctx) {
       if (turn >= n * 2) return finishBoard(wrap, ctx, { title: 'Permainan selesai.', pts, again: () => pickTeams(wrap, 'Teka-teki Rahasia', start) });
       const maker = turn % n; const solver = (maker + 1) % n;
       const base = Array.from({ length: 7 }, () => ctx.rand.int(20, 70));
-      const msg = el('p', { class: 'reveal hint' }, `Tim ${maker + 1}: pilih karung untuk truk A secara rahasia (Tim ${solver + 1} jangan melihat), lalu ketuk Kunci. Makin mirip berat kedua truk, makin kecil karung penyeimbangnya dan makin sulit teka-tekinya.`);
+      const msg = el('p', { class: 'reveal hint' }, `Tim ${maker + 1}, pilih karung untuk truk A secara rahasia (Tim ${solver + 1} jangan melihat), lalu ketuk Kunci. Makin mirip berat kedua truk, makin kecil karung penyeimbangnya dan makin sulit teka-tekinya.`);
       wrap.replaceChildren(scoreBar(pts, maker), el('p', { class: 'prompt' }, `Tim ${maker + 1} membuat teka-teki`));
       const t = trucks(wrap, ctx, { ws: base });
       wrap.append(el('div', { class: 'kode-baris' }, button('Kunci', () => {
@@ -410,7 +410,7 @@ function createTeams(root, ctx) {
       }, 'primary')), msg);
     }
     function solve(ws, maker, solver) {
-      const msg = el('p', { class: 'reveal hint' }, `Layar menambah karung penyeimbang, lalu mengacak urutannya. Tim ${solver + 1}: temukan pembagian adil dalam ${LIMIT} percobaan.`);
+      const msg = el('p', { class: 'reveal hint' }, `Layar menambah karung penyeimbang, lalu mengacak urutannya. Tim ${solver + 1}, temukan pembagian adil dalam ${LIMIT} percobaan.`);
       let fin = false;
       wrap.replaceChildren(scoreBar(pts, solver), el('p', { class: 'prompt' }, `Tim ${solver + 1} mencari pembagian adil`));
       const lose = (text) => { fin = true; pts[maker]++; ctx.sound.bad(); say(msg, 'bad', text); turn++; setTimeout(make, 2200); };

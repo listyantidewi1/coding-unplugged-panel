@@ -140,7 +140,7 @@ function dijkstraRound(wrap, ctx, { edges, src = 'P', closed = new Set(), done, 
     const c = candidates(st);
     if (!c.includes(n)) {
       msg.className = 'reveal bad';
-      msg.textContent = st.done.has(n) ? `${n} sudah selesai.` : `${n} belum bisa dipilih: waktunya ${fmt(st.dist[n])}, padahal ${c.join(' atau ')} punya waktu sementara terkecil (${st.dist[c[0]]}).`;
+      msg.textContent = st.done.has(n) ? `${n} sudah selesai.` : `${n} belum bisa dipilih. Waktunya ${fmt(st.dist[n])}, padahal ${c.join(' atau ')} memiliki waktu sementara terkecil (${st.dist[c[0]]}).`;
       ctx.mistake();
       shake(stage);
       turn?.(false);
@@ -155,12 +155,12 @@ function dijkstraRound(wrap, ctx, { edges, src = 'P', closed = new Set(), done, 
       finished = true;
       draw();
       msg.className = 'reveal';
-      msg.textContent = `Semua tempat selesai dalam ${st.rows.length} langkah. ${NODES.filter((m) => m !== src).map((m) => `${m} ${fmt(st.dist[m])}`).join(', ')}.`;
+      msg.textContent = `Semua tempat selesai dalam ${st.rows.length} langkah. Waktu tercepatnya adalah ${NODES.filter((m) => m !== src).map((m) => `${m} ${fmt(st.dist[m])}`).join(', ')}.`;
       done?.(st);
       return;
     }
     msg.className = 'reveal info';
-    msg.textContent = `${n} selesai (${st.dist[n]}). ${parts.length ? parts.join('; ') : 'Tidak ada yang berubah'}.`;
+    msg.textContent = `${n} selesai (${st.dist[n]}). ${parts.length ? parts.join(', ') : 'Tidak ada yang berubah'}.`;
     draw();
   }
   draw();
@@ -187,11 +187,11 @@ function routeRound(wrap, ctx, { edges, src = 'P', to, closed = new Set(), label
     if (!e || closed.has(key(last, n))) { msg.className = 'reveal bad'; msg.textContent = e ? `Jalan ${label(last, n)} ditutup.` : `Tidak ada jalan langsung ${label(last, n)}.`; shake(stage); return; }
     path.push(n);
     ctx.sound.tap();
-    if (n !== to) { msg.className = 'reveal info'; msg.textContent = 'Ketuk tempat terakhir untuk mundur satu langkah.'; draw(); return; }
+    if (n !== to) { msg.className = 'reveal info'; msg.textContent = 'Ketuk tempat yang terakhir untuk mundur satu langkah.'; draw(); return; }
     const t = walkTime(edges, path, closed);
     if (t > st.dist[to]) {
       msg.className = 'reveal bad';
-      msg.textContent = `Rute ${path.join('–')} butuh ${t} menit. Ada rute yang lebih cepat. Coba lagi.`;
+      msg.textContent = `Rute ${path.join('–')} membutuhkan ${t} menit. Ada rute yang lebih cepat. Coba lagi.`;
       ctx.mistake();
       path = [src];
       draw();
@@ -233,16 +233,16 @@ function truckRound(wrap, ctx, { edges, closed = new Set(), showDeg = true, done
       finished = true;
       draw();
       msg.className = 'reveal';
-      msg.textContent = `Semua ${open.length} jalan dilewati tepat sekali: ${path.join('–')}, ${walkTime(edges, path, closed)} menit.`;
+      msg.textContent = `Semua ${open.length} jalan dilewati tepat sekali. Lintasannya adalah ${path.join('–')}, selama ${walkTime(edges, path, closed)} menit.`;
       done?.(path);
       return;
     }
     const left = neighbours(edges, n, closed).filter(([m]) => !used.includes(key(n, m)));
     if (!left.length) {
       msg.className = 'reveal bad';
-      msg.textContent = `Buntu di ${n}: masih ada ${open.length - used.length} jalan, tetapi semua jalan dari ${n} sudah dipakai. Tekan Mundur atau Ulangi.`;
+      msg.textContent = `Truk buntu di ${n}. Masih ada ${open.length - used.length} jalan yang belum dilewati, tetapi semua jalan dari ${n} sudah dipakai. Tekan Mundur atau Ulangi.`;
       ctx.mistake();
-    } else { msg.className = 'reveal info'; msg.textContent = `Truk di ${n}. Sisa ${open.length - used.length} jalan.`; }
+    } else { msg.className = 'reveal info'; msg.textContent = `Truk berada di ${n}. Masih tersisa ${open.length - used.length} jalan.`; }
     draw();
   }
   function node(n) {
@@ -253,7 +253,7 @@ function truckRound(wrap, ctx, { edges, closed = new Set(), showDeg = true, done
   function road(a, b) {
     if (finished || !path.length) return;
     const last = path.at(-1);
-    if (last !== a && last !== b) { msg.className = 'reveal bad'; msg.textContent = `Truk ada di ${last}; jalan ${label(a, b)} tidak terhubung ke sana.`; shake(stage); return; }
+    if (last !== a && last !== b) { msg.className = 'reveal bad'; msg.textContent = `Truk berada di ${last}, dan jalan ${label(a, b)} tidak terhubung ke sana.`; shake(stage); return; }
     move(last === a ? b : a);
   }
   draw();
@@ -267,7 +267,7 @@ function degreeRound(wrap, ctx, { edges, done }) {
   let focus = 'P';
   let finished = false;
   const row = el('div');
-  const msg = el('p', { class: 'reveal info' }, 'Hitung banyak jalan di setiap tempat. Ketuk kotak, lalu ketik angkanya.');
+  const msg = el('p', { class: 'reveal info' }, 'Hitung jumlah jalan di setiap tempat. Ketuk kotak, lalu ketik angkanya.');
   function draw(wrong = []) {
     row.replaceChildren(el('table', { class: 'kls-tabel ojek-tabel' }, el('thead', null, el('tr', null, el('th', null, 'Tempat'), ...NODES.map((n) => el('th', null, n)))),
       el('tbody', null, el('tr', null, el('th', null, 'Derajat'), ...NODES.map((n) => el('td', null, onTap(el('button', { class: `ck-isi ${focus === n ? 'fokus' : ''} ${wrong.includes(n) ? 'salah' : ''}`, type: 'button', 'data-k': n }, vals[n] ?? '…'), () => { focus = n; draw(); })))))));
@@ -280,13 +280,13 @@ function degreeRound(wrap, ctx, { edges, done }) {
     focus = NODES[(NODES.indexOf(focus) + 1) % NODES.length];
     draw();
   })));
-  wrap.append(el('p', { class: 'prompt' }, 'Derajat sebuah tempat adalah banyak jalan yang terhubung dengannya. Hitung derajat setiap tempat di peta.'), mapView(edges, {}), row, el('div', { class: 'kode-baris' }, pad, button('Periksa', () => {
+  wrap.append(el('p', { class: 'prompt' }, 'Derajat sebuah tempat adalah jumlah jalan yang terhubung dengannya. Hitung derajat setiap tempat di peta.'), mapView(edges, {}), row, el('div', { class: 'kode-baris' }, pad, button('Periksa', () => {
     if (finished) return;
     const wrong = NODES.filter((n) => vals[n] !== want[n]);
-    if (wrong.length) { draw(wrong); msg.className = 'reveal bad'; msg.textContent = `${wrong.length} kotak belum tepat.`; ctx.mistake(); return; }
+    if (wrong.length) { draw(wrong); msg.className = 'reveal bad'; msg.textContent = `Ada ${wrong.length} kotak yang belum tepat.`; ctx.mistake(); return; }
     finished = true;
     msg.className = 'reveal';
-    msg.textContent = `Benar. Derajat ganjil: ${NODES.filter((n) => want[n] % 2).join(' dan ')}.`;
+    msg.textContent = `Benar. Tempat yang berderajat ganjil adalah ${NODES.filter((n) => want[n] % 2).join(' dan ')}.`;
     done();
   }, 'primary')), msg);
 }
@@ -301,11 +301,11 @@ export default {
   source: null,
   rounds: 9,
   maxPlayers: 4,
-  goal: 'Murid memodelkan peta sebagai graf, menjalankan algoritma Dijkstra, menelusuri rute tercepat, menghitung ulang saat jalan ditutup, dan memakai derajat simpul untuk mencari lintasan yang melewati setiap jalan tepat sekali.',
+  goal: 'Murid memodelkan peta sebagai graf, menjalankan algoritma Dijkstra, dan menelusuri rute tercepat. Murid juga menghitung ulang rute ketika jalan ditutup dan memakai derajat simpul untuk mencari lintasan yang melewati setiap jalan tepat sekali.',
   extraModes: [
     { id: 'dijkstra', icon: '🗺️', label: 'Peta Dijkstra', desc: 'Pilih tempat awal, tutup atau buka jalan, lalu jalankan Dijkstra langkah demi langkah.', create: createExplorer },
-    { id: 'truk', icon: '🚛', label: 'Truk Sampah', desc: 'Gambar lintasan truk sampah, lalu tutup sebuah jalan dan lihat tempat berderajat ganjil berubah.', create: createTruck },
-    { id: 'tim', icon: '🎯', label: 'Dijkstra Bergiliran', desc: 'Dua tim bergantian memilih langkah Dijkstra di peta acak. Salah pilih memberi poin ke lawan.', create: createTeams },
+    { id: 'truk', icon: '🚛', label: 'Truk Sampah', desc: 'Gambar lintasan truk sampah, lalu tutup sebuah jalan dan lihat bagaimana tempat yang berderajat ganjil berubah.', create: createTruck },
+    { id: 'tim', icon: '🎯', label: 'Dijkstra Bergiliran', desc: 'Dua tim bergantian memilih langkah Dijkstra di peta acak. Pilihan yang salah memberi poin kepada lawan.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act ojek' });
@@ -316,14 +316,14 @@ export default {
       let solved = false;
       const next = () => { if (!solved) { solved = true; if (ctx.solved()) setTimeout(render, 2400); } };
       const ask = (prompt, opts, columns = 1, subject = null) => choice(wrap, { prompt, subject, ctx, shuffle: true, onRight: next, columns, options: opts.map(([l, correct]) => ({ label: String(l), correct })) });
-      if (r === 0) { wrap.append(el('p', { class: 'prompt' }, 'Ojek berangkat dari Pangkalan (P). Angka di jalan adalah waktu tempuh dalam menit. Jalankan algoritma Dijkstra: setiap langkah, pilih tempat yang belum selesai dengan waktu terkecil, lalu perbarui waktu tetangganya.')); dijkstraRound(wrap, ctx, { edges: EDGES, done: next }); }
+      if (r === 0) { wrap.append(el('p', { class: 'prompt' }, 'Ojek berangkat dari Pangkalan (P). Angka di jalan adalah waktu tempuh dalam menit. Jalankan algoritma Dijkstra. Pada setiap langkah, pilih tempat yang belum selesai dengan waktu terkecil, lalu perbarui waktu tetangganya.')); dijkstraRound(wrap, ctx, { edges: EDGES, done: next }); }
       else if (r === 1) { const to = ctx.rand.pick(['L', 'T', 'K', 'O']); routeRound(wrap, ctx, { edges: EDGES, to, labels: true, prompt: `Cari rute tercepat dari P ke ${to} (${NAMA[to]}). Mulai dari ${to}, telusuri balik catatan "lewat mana" sampai tiba di P, lalu ketuk tempatnya satu per satu.`, done: next }); }
-      else if (r === 2) ask('Ada jalan langsung P–A (4 menit) dan P–B (7 menit). Mengapa keduanya tidak dipakai?', [['Lewat Sekolah lebih cepat: P–S–A 3 menit, P–S–B 5 menit', true], ['Jalan langsung selalu lebih lambat'], ['Dijkstra tidak boleh memakai jalan panjang'], ['Karena P–A dan P–B ditutup']], 1, mapView(EDGES, { path: ['P', 'S', 'A'] }));
-      else if (r === 3) routeRound(wrap, ctx, { edges: EDGES, to: 'L', closed: new Set(['BS']), prompt: 'Jembatan S–B diperbaiki, jalannya ditutup. Cari rute tercepat P ke L sekarang.', done: next });
+      else if (r === 2) ask('Ada jalan langsung P–A (4 menit) dan P–B (7 menit). Mengapa keduanya tidak dipakai?', [['Karena lewat Sekolah lebih cepat, yaitu P–S–A 3 menit dan P–S–B 5 menit', true], ['Karena jalan langsung selalu lebih lambat'], ['Karena Dijkstra tidak boleh memakai jalan yang panjang'], ['Karena P–A dan P–B ditutup']], 1, mapView(EDGES, { path: ['P', 'S', 'A'] }));
+      else if (r === 3) routeRound(wrap, ctx, { edges: EDGES, to: 'L', closed: new Set(['BS']), prompt: 'Jembatan S–B sedang diperbaiki, sehingga jalannya ditutup. Sekarang cari rute tercepat dari P ke L.', done: next });
       else if (r === 4) degreeRound(wrap, ctx, { edges: EDGES, done: next });
-      else if (r === 5) ask('Tempat berderajat ganjil hanya P dan A. Jadi truk yang melewati setiap jalan tepat sekali harus …', [['Mulai di P dan berakhir di A (atau sebaliknya)', true], ['Mulai dan berakhir di P'], ['Mulai di tempat mana saja'], ['Tidak mungkin ada lintasannya']], 1, mapView(EDGES, { deg: degrees(EDGES) }));
+      else if (r === 5) ask('Tempat yang berderajat ganjil hanya P dan A. Jadi, truk yang melewati setiap jalan tepat sekali harus …', [['mulai di P dan berakhir di A, atau sebaliknya', true], ['mulai dan berakhir di P'], ['mulai di tempat mana saja'], ['menyerah, karena lintasannya tidak mungkin ada']], 1, mapView(EDGES, { deg: degrees(EDGES) }));
       else if (r === 6) { wrap.append(el('p', { class: 'prompt' }, 'Truk sampah harus melewati setiap jalan tepat satu kali. Ketuk tempat satu per satu untuk menggambar lintasannya. Perhatikan derajat setiap tempat.')); truckRound(wrap, ctx, { edges: EDGES, done: next }); }
-      else if (r === 7) ask(`Pool truk ada di P, jadi truk harus kembali dari A ke P. Total semua jalan ${total(EDGES)} menit. Jalan mana yang dilewati dua kali, dan berapa totalnya?`, [['A–S–P (3 menit), total 59 menit', true], ['A–P langsung (4 menit), total 60 menit'], ['A–K–B–P (14 menit), total 70 menit'], ['Tidak ada, total 56 menit']], 1);
+      else if (r === 7) ask(`Garasi truk ada di P, jadi truk harus kembali dari A ke P. Total waktu semua jalan adalah ${total(EDGES)} menit. Jalan mana yang dilewati dua kali, dan berapa totalnya?`, [['A–S–P (3 menit), total 59 menit', true], ['A–P langsung (4 menit), total 60 menit'], ['A–K–B–P (14 menit), total 70 menit'], ['Tidak ada, total 56 menit']], 1);
       else { const edges = randomEdges(ctx.rand); const to = ctx.rand.pick(['L', 'T', 'O', 'K', 'B']); routeRound(wrap, ctx, { edges, to, prompt: `Waktu tempuh berubah karena macet. Cari rute tercepat dari P ke ${to} di peta baru ini.`, done: next }); }
     }
     render();
@@ -343,13 +343,13 @@ function createExplorer(root, ctx) {
   function draw(note) {
     const finished = !candidates(st).length;
     wrap.replaceChildren(
-      el('div', { class: 'kode-baris' }, el('div', { class: 'seg' }, ...[['mulai', 'Ketuk tempat: jadi awal'], ['tutup', 'Ketuk jalan: tutup/buka']].map(([m, l]) => onTap(el('button', { class: `seg-btn ${mode === m ? 'on' : ''}`, type: 'button' }, l), () => { mode = m; draw(); })))),
+      el('div', { class: 'kode-baris' }, el('div', { class: 'seg' }, ...[['mulai', 'Ketuk tempat untuk memilih awal'], ['tutup', 'Ketuk jalan untuk menutup atau membuka']].map(([m, l]) => onTap(el('button', { class: `seg-btn ${mode === m ? 'on' : ''}`, type: 'button' }, l), () => { mode = m; draw(); })))),
       el('div', { class: 'ojek-samping' }, mapView(edges, { closed, labels: st.dist, arrows: st.prev, done: st.done, hi: finished ? [] : candidates(st),
         onNode: (n) => { if (mode === 'mulai') { src = n; reset(); } },
         onEdge: (a, b) => { if (mode === 'tutup') { const k = key(a, b); if (closed.has(k)) closed.delete(k); else closed.add(k); reset(); } } }), table(st)),
-      el('p', { class: 'reveal info' }, note || (finished ? `Selesai. Dari ${src}: ${NODES.filter((m) => m !== src).map((m) => `${m} ${fmt(st.dist[m])}`).join(', ')}.` : `Berikutnya: ${candidates(st).join(' atau ')} (waktu sementara terkecil).`)),
+      el('p', { class: 'reveal info' }, note || (finished ? `Selesai. Waktu tercepat dari ${src} adalah ${NODES.filter((m) => m !== src).map((m) => `${m} ${fmt(st.dist[m])}`).join(', ')}.` : `Berikutnya: ${candidates(st).join(' atau ')} (waktu sementara terkecil).`)),
       el('div', { class: 'kode-baris' },
-        button('Langkah ➜', () => { const c = candidates(st); if (!c.length) return; const { changes } = step(st, edges, c[0], closed); ctx.sound.tap(); draw(`${c[0]} selesai. ${changes.length ? changes.map(([m, d]) => `${m} → ${d}`).join(', ') : 'Tidak ada yang berubah.'}`); }, 'primary'),
+        button('Langkah ➜', () => { const c = candidates(st); if (!c.length) return; const { changes } = step(st, edges, c[0], closed); ctx.sound.tap(); draw(`${c[0]} selesai. ${changes.length ? changes.map(([m, d]) => `${m} menjadi ${d}`).join(', ') : 'Tidak ada yang berubah.'}`); }, 'primary'),
         button('Sampai selesai', () => { for (let c = candidates(st); c.length; c = candidates(st)) step(st, edges, c[0], closed); draw(); }, 'small'),
         button('Ulangi', reset, 'small'),
         button('Waktu acak', () => { edges = randomEdges(rand); reset(); }, 'small'),
@@ -368,7 +368,7 @@ function createTruck(root, ctx) {
     const deg = degrees(EDGES, closed);
     const odd = NODES.filter((n) => deg[n] % 2);
     wrap.append(el('div', { class: 'kode-baris' }, el('div', { class: 'seg' }, ...[[false, 'Jalankan truk'], [true, 'Tutup/buka jalan']].map(([m, l]) => onTap(el('button', { class: `seg-btn ${editing === m ? 'on' : ''}`, type: 'button' }, l), () => { editing = m; draw(); })))),
-      el('p', { class: 'reveal info' }, `Tempat ganjil: ${odd.join(', ') || 'tidak ada'} (${odd.length}). ${odd.length === 0 ? 'Truk bisa mulai di mana saja dan kembali ke tempat awal.' : odd.length === 2 ? `Truk harus mulai di ${odd[0]} atau ${odd[1]}.` : 'Lebih dari 2 tempat ganjil: tidak ada lintasan yang melewati setiap jalan tepat sekali.'}`));
+      el('p', { class: 'reveal info' }, `Tempat ganjil: ${odd.join(', ') || 'tidak ada'} (${odd.length}). ${odd.length === 0 ? 'Truk bisa mulai di mana saja dan kembali ke tempat awal.' : odd.length === 2 ? `Truk harus mulai di ${odd[0]} atau ${odd[1]}.` : 'Ada lebih dari 2 tempat ganjil, jadi tidak ada lintasan yang melewati setiap jalan tepat sekali.'}`));
     if (editing) wrap.append(mapView(EDGES, { closed, deg, onEdge: (a, b) => { const k = key(a, b); if (closed.has(k)) closed.delete(k); else closed.add(k); draw(); } }));
     else truckRound(wrap, ctx, { edges: EDGES, closed, done: () => ctx.sound.win() });
   }

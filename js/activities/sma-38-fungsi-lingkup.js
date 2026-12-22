@@ -53,8 +53,8 @@ const HEAD38 = {
   mesin: ['Rakit Mesin Piket', 'Fungsi adalah mesin yang ditulis sekali lalu dipanggil berulang. Parameter adalah lubang masukan mesin, misalnya hari dan urutannya. Isi empat lubang mesin fungsi piket, lalu jalankan untuk setiap hari.', 'Mesinnya ditinggal bolong!'],
   panggil: ['Panggilan Keempat', 'Setiap pemanggilan fungsi mengisi parameternya dengan nilai yang berbeda. Isi parameter pemanggilan keempat, lalu tambahkan hari Sabtu dan bandingkan banyak baris yang berubah dengan cara lama.', '"Menambah Sabtu pasti mengubah banyak baris!"'],
   kurir: ['Kurir Return', 'Fungsi bisa mengirim hasil kembali kepada pemanggilnya dengan return. Bingkai adalah catatan variabel milik satu pemanggilan fungsi. Isi bingkai petugas(3), lalu antar nilai kembaliannya ke tempat fungsi dipanggil.', 'Diam-diam menghapus baris K6…'],
-  menara: ['Menara Bingkai', 'Setiap kali fungsi dipanggil, bingkai baru ditumpuk di atas, dan saat return bingkai itu diambil. Fungsi yang memanggil fungsi lain membuat menara bingkai. Naikkan bingkai saat fungsi dipanggil dan ambil saat return.', 'Bingkai ditumpuk sembarangan!'],
-  global: ['Penjaga Global', 'Variabel yang dibuat di luar fungsi disebut global. Variabel yang dibuat di dalam fungsi disebut lokal dan hilang bersama bingkainya. Mengubah variabel global dari dalam fungsi menimbulkan galat. Tentukan bingkai pemilik total_tugas, lalu pasang dua perbaikan.', 'Mengubah variabel global dari dalam fungsi!'],
+  menara: ['Menara Bingkai', 'Setiap kali fungsi dipanggil, bingkai baru ditumpuk di atas, dan ketika return bingkai itu diambil. Fungsi yang memanggil fungsi lain membuat menara bingkai. Naikkan bingkai ketika fungsi dipanggil dan ambil ketika return.', 'Bingkai ditumpuk sembarangan!'],
+  global: ['Penjaga Global', 'Variabel yang dibuat di luar fungsi disebut global. Variabel yang dibuat di dalam fungsi disebut lokal dan hilang bersama bingkainya. Mengubah variabel global dari dalam fungsi menimbulkan error. Tentukan bingkai pemilik total_tugas, lalu pasang dua perbaikan.', 'Mengubah variabel global dari dalam fungsi!'],
   tinjau: ['Tinjauan Kode', 'Tinjauan kode membandingkan dua versi program dengan kriteria yang sama, seperti banyak baris, blok yang mirip, dan risiko salah salin. Isi tabel tinjauan untuk versi awal dan versi ringkas dengan kartu nilai.', '"Kode panjang juga jalan, kok!"'],
   bos: ['Mesin Penguji', 'Fungsi yang mengembalikan jadwal, bukan hanya mencetaknya, bisa diuji otomatis oleh mesin penguji. Rakit fungsi buat_jadwal yang mengembalikan jadwal, lalu uji tiga jadwal.', '"Periksa jadwal dengan mata saja, tidak usah mesin!"'],
 };
@@ -195,7 +195,7 @@ function panggilRound(area, ctx, { oops, done }) {
       if (where[s] !== h) { oops(); shake(tag); say(msg, 'bad', `${s} berindeks ${i}: ${i} % 6 = ${i % 6}, jadi hari ke-${(i % 6) + 1}.`); return; }
       tag.classList.add('locked'); bin.querySelector('.bf38-isi').append(tag); ctx.sound.tap(); placed++;
       if (placed < SISWA.length) { say(msg, 'info', 'Tepat.'); return; }
-      tray.remove(); ctx.sound.good(); say(msg, '', 'Satu baris diubah, jadwal enam hari langsung benar. Versi awal butuh sembilan perubahan.'); done();
+      tray.remove(); ctx.sound.good(); say(msg, '', 'Satu baris diubah, jadwal enam hari langsung benar. Versi awal membutuhkan sembilan perubahan.'); done();
     });
     fill(box, host);
   }
@@ -232,12 +232,12 @@ function kurirRound(area, ctx, { oops, done }) {
       if (t === 'layar') { oops(); shake(pkg); say(msg, 'bad', 'return tidak menampilkan apa pun. Nilainya dikirim ke baris yang memanggil: K7.'); return; }
       if (t !== 'regu') return;
       regu = "['Dodi', 'Iwan']"; phase = 'cetak'; hl = [6]; ctx.sound.good(); drawCode(); drawFrames();
-      play(out, run(PETUGAS()).out, { end: () => { say(msg, 'info', 'Bingkai hilang setelah return. Tapi lihat: Si Salin-Tempel menghapus K6!'); setTimeout(lose, 2200); } });
+      play(out, run(PETUGAS()).out, { end: () => { say(msg, 'info', 'Bingkai hilang setelah return. Namun, lihat: Si Salin-Tempel menghapus K6!'); setTimeout(lose, 2200); } });
     } else if (phase === 'none') {
       if (t !== 'regu') return;
       if (v !== 'None') { oops(); shake(pkg); say(msg, 'bad', v === 'list' ? 'Tanpa K6, hasil tertinggal di bingkai dan ikut hilang.' : 'Tidak ada list yang dikirim sama sekali.'); return; }
       regu = 'None'; phase = 'galat'; hl = []; ctx.sound.good(); drawCode(); drawFrames(); out.textContent = ' ';
-      say(msg, 'info', 'regu_kamis berisi None. Ketuk baris yang memunculkan galat.');
+      say(msg, 'info', 'regu_kamis berisi None. Ketuk baris yang memunculkan error.');
     }
   });
   function lose() {
@@ -248,9 +248,9 @@ function kurirRound(area, ctx, { oops, done }) {
   function tapLine(i) {
     if (phase !== 'galat') return;
     const N = run(PETUGAS(false)); const at = N.error.line - 2;
-    if (i !== at) { oops(); say(msg, 'bad', i === at - 1 ? 'K7 hanya menyimpan None ke regu_kamis. Itu belum galat.' : 'Baris ini berjalan tanpa masalah.'); return; }
-    phase = 'end'; hl = [i]; drawCode(); fill(left, el('div', { class: 'bf38-hitung merah' }, 'Bug: K6 · Galat: K8'));
-    play(out, [], { err: N.error.text, end: () => { say(msg, '', 'Bugnya di K6, galatnya baru muncul di K8. Letak galat tidak selalu sama dengan letak bug.'); done(); } });
+    if (i !== at) { oops(); say(msg, 'bad', i === at - 1 ? 'K7 hanya menyimpan None ke regu_kamis. Itu belum error.' : 'Baris ini berjalan tanpa masalah.'); return; }
+    phase = 'end'; hl = [i]; drawCode(); fill(left, el('div', { class: 'bf38-hitung merah' }, 'Bug: K6 · Error: K8'));
+    play(out, [], { err: N.error.text, end: () => { say(msg, '', 'Bugnya di K6, galatnya baru muncul di K8. Letak error tidak selalu sama dengan letak bug.'); done(); } });
   }
   drawCode(); drawFrames(); fill(left, muridBoard(pick));
   area.append(el('div', { class: 'bf38-daftar-daftar' }, listCard('siswa', SISWA)), host, msg);
@@ -309,7 +309,7 @@ function menaraRound(area, ctx, { oops, done }) {
       el('div', { class: 'bf38-bingkai atas' }, el('b', null, 'bingkai poin'), el('code', null, 'tugas = ', mk())),
       el('div', { class: 'bf38-bingkai' }, el('b', null, 'bingkai poin_regu'), el('code', null, 'daftar_tugas = [3 tugas]'), el('code', null, 'total = ', mk()), el('code', null, 't = ', mk())),
       el('div', { class: 'bf38-bingkai global' }, el('b', null, 'program utama (global)'), el('code', null, 'total = ', mk()), el('code', null, 'hasil = …')));
-    fill(rc, counter, el('small', null, 'Saat B3 pertama kali'), fillBoard(ctx, { oops, msg, view: snap, chips: ['"menyapu"', '0', '"menyapu"', '100', '2', '6', '"mengepel"'], want: ['"menyapu"', '0', '"menyapu"', '100'],
+    fill(rc, counter, el('small', null, 'Ketika B3 pertama kali'), fillBoard(ctx, { oops, msg, view: snap, chips: ['"menyapu"', '0', '"menyapu"', '100', '2', '6', '"mengepel"'], want: ['"menyapu"', '0', '"menyapu"', '100'],
       hints: ['Argumen pertama yang dikirim B11 adalah t = "menyapu".', 'Belum ada tugas yang dijumlahkan: total di poin_regu masih 0.', 'Perulangan B10 sedang di tugas pertama.', 'total milik program utama dibuat di B13 dan tidak disentuh fungsi.'],
       done: () => { ctx.sound.good(); setTimeout(() => { fill(rc, counter, live); advance(); }, 1400); } }));
   }
@@ -361,7 +361,7 @@ function globalRound(area, ctx, { oops, done }) {
 
 // Misi 6: code review table.
 export const TINJAU = () => [['Banyak baris', String(ORIG().length), String(RING().length)], ['Blok yang mirip', 'lima', 'tidak ada'], ['Menambah Sabtu', '5 diubah + 4 ditambah', 'R1 saja'], ['Risiko salah salin', 'tinggi', 'tidak ada'], ['Bisa diuji sendiri', 'seluruh program', 'petugas(3)']];
-const TINJAU_HINT = ['Hitung semua baris versi awal: baris 1 ditambah lima blok berisi 4 baris.', 'Versi ringkas: baris 1 ditambah R1–R8.', 'Senin sampai Jumat masing-masing punya blok sendiri yang mirip.', 'Versi ringkas hanya punya satu fungsi.', 'Ingat Misi 1: lima % 5 diubah dan satu blok empat baris ditambah.', 'Ingat Misi 2: hanya daftar hari yang berubah.', 'Bug Kamis lahir dari menyalin blok.', 'Tidak ada blok yang disalin di versi ringkas.', 'Versi awal tidak punya bagian yang bisa dipanggil sendiri.', 'Fungsi bisa dipanggil sendiri untuk diuji, misalnya untuk hari Kamis.'];
+const TINJAU_HINT = ['Hitung semua baris versi awal: baris 1 ditambah lima blok berisi 4 baris.', 'Versi ringkas: baris 1 ditambah R1–R8.', 'Senin sampai Jumat masing-masing memiliki blok sendiri yang mirip.', 'Versi ringkas hanya memiliki satu fungsi.', 'Ingat Misi 1: lima % 5 diubah dan satu blok empat baris ditambah.', 'Ingat Misi 2: hanya daftar hari yang berubah.', 'Bug Kamis lahir dari menyalin blok.', 'Tidak ada blok yang disalin di versi ringkas.', 'Versi awal tidak memiliki bagian yang bisa dipanggil sendiri.', 'Fungsi bisa dipanggil sendiri untuk diuji, misalnya untuk hari Kamis.'];
 function tinjauRound(area, ctx, { oops, done }) {
   const msg = msg38('Isi tabel dari kiri ke kanan, atas ke bawah.');
   const T = TINJAU();
@@ -373,7 +373,7 @@ function tinjauRound(area, ctx, { oops, done }) {
 // Misi Bos: build buat_jadwal, then test three schedules.
 const BOS_TILES = [['init', 'jadwal[hari] = []'], ['add', 'jadwal[hari].append(siswa[i])'], ['ret', 'return jadwal'],
   ['print', 'print(jadwal)', 'Mesin penguji tidak bisa membaca layar. Jadwal harus dikembalikan dengan return.'], ['ret1', 'return jadwal[hari]', 'Yang dikembalikan seluruh jadwal, bukan list satu hari.'],
-  ['add1', 'jadwal.append(siswa[i])', 'Dictionary tidak punya append. Tambahkan ke list hari itu: jadwal[hari].'], ['init1', 'jadwal = []', 'Ini mengganti dictionary dengan list kosong. Setiap hari butuh list kosongnya sendiri.']];
+  ['add1', 'jadwal.append(siswa[i])', 'Dictionary tidak memiliki append. Tambahkan ke list hari itu: jadwal[hari].'], ['init1', 'jadwal = []', 'Ini mengganti dictionary dengan list kosong. Setiap hari membutuhkan list kosongnya sendiri.']];
 const BOS_BUILD = ['    jadwal = {}', '    for hari in hari_sekolah:', ['init', 2], '    for i in range(len(siswa)):', '        hari = hari_sekolah[', '            i % len(hari_sekolah)]', ['add', 2], ['ret', 1]];
 export const UJI = () => {
   const J = BUG(); const lama = `{${HARI.map((h) => `"${h}": [${J[h].map((x) => `"${x}"`).join(', ')}]`).join(', ')}}`;
@@ -415,11 +415,11 @@ export default {
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Temukan bug salin-tempel di program jadwal piket, ringkas menjadi fungsi, bedakan menampilkan dan mengembalikan, telusuri tumpukan bingkai fungsi, lalu perbaiki galat variabel lokal dan global.',
+  goal: 'Temukan bug salin-tempel di program jadwal piket, ringkas menjadi fungsi, bedakan menampilkan dan mengembalikan, telusuri tumpukan bingkai fungsi, lalu perbaiki error variabel lokal dan global.',
   extraModes: [
-    { id: 'tumpukan', icon: '📚', label: 'Tumpukan Pemanggilan', desc: 'Setiap pemanggilan fungsi menambah bingkai berisi parameter dan variabel lokal, dan bingkai hilang saat return.', create: createStack },
+    { id: 'tumpukan', icon: '📚', label: 'Tumpukan Pemanggilan', desc: 'Setiap pemanggilan fungsi menambah bingkai berisi parameter dan variabel lokal, dan bingkai hilang ketika return.', create: createStack },
     { id: 'ringkas', icon: '✂️', label: 'Peringkas Kode', desc: 'Warnai blok yang berulang, susun versi ringkas, lalu bandingkan keluaran dan banyak barisnya.', create: createRingkas },
-    { id: 'bug', icon: '🐞', label: 'Sakelar Bug', desc: 'Nyalakan bug Kamis, hapus K6, atau jalankan program lokal-global, dan lihat galat beserta barisnya.', create: createBug },
+    { id: 'bug', icon: '🐞', label: 'Sakelar Bug', desc: 'Nyalakan bug Kamis, hapus K6, atau jalankan program lokal-global, dan lihat error beserta barisnya.', create: createBug },
     { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Ringkas Program', desc: 'Setiap tim mendapat program berulang dan memilih versi ringkasnya. Poin untuk keluaran yang sama dan baris paling sedikit.', create: createTeams },
   ],
   create(root, ctx) {
@@ -463,11 +463,11 @@ function versionMode(root, title, VERS, make) {
 }
 
 function createStack(root) {
-  versionMode(root, 'Tumpukan pemanggilan', [['poin', 'poin piket (B1–B15)', POIN, BL], ['k', 'petugas(3)', PETUGAS(), KL()], ['k6', 'petugas tanpa K6', PETUGAS(false), KL(false)], ['g', 'lokal-global (galat)', GLOBAL(), GL()], ['gg', 'dengan global', GLOBAL('global'), null], ['gr', 'dengan parameter dan return', GLOBAL('return'), null], ['r', 'versi ringkas', RING(), RL]], (v) => stackTracer(v[2], v[3]));
+  versionMode(root, 'Tumpukan pemanggilan', [['poin', 'poin piket (B1–B15)', POIN, BL], ['k', 'petugas(3)', PETUGAS(), KL()], ['k6', 'petugas tanpa K6', PETUGAS(false), KL(false)], ['g', 'lokal-global (error)', GLOBAL(), GL()], ['gg', 'dengan global', GLOBAL('global'), null], ['gr', 'dengan parameter dan return', GLOBAL('return'), null], ['r', 'versi ringkas', RING(), RL]], (v) => stackTracer(v[2], v[3]));
 }
 
 function createBug(root) {
-  const OUT = (lines, labels) => { const R = run(lines); const e = R.error; return el('div', { class: 'fl-bug-hasil' }, pyCode(lines, { labels, cls: 'fl-kecil', warn: e ? [e.line] : [] }), el('div', null, el('small', null, 'Keluaran'), el('pre', { class: 'fl-keluaran' }, R.out.join('\n') || ' '), e ? el('p', { class: 'fl-galat' }, `Baris ${labels?.[e.line] ?? e.line + 1}: ${e.text}`) : el('p', { class: 'fl-beres' }, 'Tanpa galat.'))); };
+  const OUT = (lines, labels) => { const R = run(lines); const e = R.error; return el('div', { class: 'fl-bug-hasil' }, pyCode(lines, { labels, cls: 'fl-kecil', warn: e ? [e.line] : [] }), el('div', null, el('small', null, 'Keluaran'), el('pre', { class: 'fl-keluaran' }, R.out.join('\n') || ' '), e ? el('p', { class: 'fl-galat' }, `Baris ${labels?.[e.line] ?? e.line + 1}: ${e.text}`) : el('p', { class: 'fl-beres' }, 'Tanpa error.'))); };
   versionMode(root, 'Sakelar bug', [['kb', 'bug Kamis menyala', () => OUT(ORIG(), null)], ['kf', 'bug Kamis diperbaiki', () => OUT(ORIG({ kamis: 3 }), null)], ['k6', 'K6 dihapus', () => OUT(PETUGAS(false), KL(false))], ['k', 'dengan K6', () => OUT(PETUGAS(), KL())], ['g', 'soal 5: tanpa global', () => OUT(GLOBAL(), GL())], ['gg', 'soal 5: global', () => OUT(GLOBAL('global'), null)], ['gr', 'soal 5: return', () => OUT(GLOBAL('return'), null)]], (v) => v[2]());
 }
 
@@ -515,14 +515,14 @@ function createTeams(root, ctx) {
     function step() {
       if (t >= turns) { finishBoard(wrap, ctx, { title: 'Ringkas Program selesai', pts, again: () => pickTeams(wrap, 'Ringkas Program', start) }); return; }
       const team = t % nT; const task = TUGAS[t % TUGAS.length]; const [name, orig, cands] = task; const order = ctx.rand.shuffle([0, 1, 2]);
-      const msg = el('p', { class: 'reveal info' }, `Tim ${team + 1}: pilih versi ringkas yang keluarannya sama dan barisnya paling sedikit.`);
+      const msg = el('p', { class: 'reveal info' }, `Tim ${team + 1}, pilih versi ringkas yang keluarannya sama dan barisnya paling sedikit.`);
       wrap.replaceChildren(scoreBar(pts, team), el('p', { class: 'prompt' }, `${name}: ${orig.length} baris berulang`), el('div', { class: 'fl-dua' }, el('div', null, pyCode(orig, { cls: 'fl-kecil' })), el('pre', { class: 'fl-keluaran' }, run(orig).out.join('\n'))),
         el('div', { class: 'fl-calon' }, order.map((k, j) => onTap(el('button', { class: 'fl-calon-btn', type: 'button' }, el('b', null, `Versi ${'ABC'[j]} · ${cands[k].length} baris`), pyCode(cands[k], { cls: 'fl-kecil' })), () => {
           if (wrap.querySelector('.fl-calon.beres')) return;
           const p = nilaiRingkas(task, k); pts[team] += p; if (p) ctx.sound.good(); else ctx.sound.bad();
           const R = run(cands[k]); wrap.querySelector('.fl-calon').classList.add('beres');
           wrap.querySelectorAll('.fl-calon-btn')[j].append(el('pre', { class: `fl-keluaran ${p ? '' : 'beda'}` }, R.out.join('\n')));
-          say(msg, p ? '' : 'bad', p === 2 ? `Keluaran sama dan paling ringkas: Tim ${team + 1} +2.` : p === 1 ? `Keluaran sama, tetapi ada versi yang lebih ringkas: Tim ${team + 1} +1.` : 'Keluarannya berbeda, jadi refaktor ini mengubah hasil: 0 poin.');
+          say(msg, p ? '' : 'bad', p === 2 ? `Keluaran sama dan paling ringkas: Tim ${team + 1} mendapat 2 poin.` : p === 1 ? `Keluaran sama, tetapi ada versi yang lebih ringkas: Tim ${team + 1} mendapat 1 poin.` : 'Keluarannya berbeda, jadi refaktor ini mengubah hasil: 0 poin.');
           wrap.querySelector('.pb-skor')?.replaceWith(scoreBar(pts, -1)); t++; setTimeout(step, 3600);
         }))), msg);
     }

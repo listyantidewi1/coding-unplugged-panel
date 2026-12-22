@@ -230,7 +230,7 @@ function sotoRound(wrap, ctx, { done }) {
       return;
     }
     fill(tools); ctx.sound.good();
-    say(msg, '', 'Selesai menit 8, kompor tidak pernah menganggur (menunggu di depan panci: menit 13). Saat kuah direbus dan tempe digoreng: soto menunggu, tempe berjalan, gado-gado siap. Begitulah sistem operasi memberi CPU ke proses lain saat satu proses menunggu.');
+    say(msg, '', 'Selesai menit 8, kompor tidak pernah menganggur (menunggu di depan panci: menit 13). Ketika kuah direbus dan tempe digoreng: soto menunggu, tempe berjalan, gado-gado siap. Begitulah sistem operasi memberi CPU ke proses lain ketika satu proses menunggu.');
     done();
   }
   fill(tools, button('👏 Menit berikutnya', () => tick(), 'primary'));
@@ -292,12 +292,12 @@ function distinctJobs(rand) {
 }
 
 const HEAD18 = {
-  peta: ['Peta Dapur', 'Warung Bu Sri hanya punya satu koki, sama seperti prosesor yang harus melayani banyak program bergantian. Setiap bagian warung mirip satu bagian komputer, misalnya koki mirip prosesor. Pasangkan setiap bagian warung dengan bagian komputer yang cocok.'],
+  peta: ['Peta Dapur', 'Warung Bu Sri hanya memiliki satu koki, sama seperti prosesor yang harus melayani banyak program bergantian. Setiap bagian warung mirip satu bagian komputer, misalnya koki mirip prosesor. Pasangkan setiap bagian warung dengan bagian komputer yang cocok.'],
   kompor: ['Dapur Satu Kompor', 'Lima pesanan masuk hampir bersamaan, dan Bu Sri hanya bisa memasak satu pesanan dalam satu waktu. Aturan giliran menentukan pesanan mana yang dimasak lebih dulu. Pilih pesanan menurut aturan yang tertulis, tepuk setiap menit, dan isi pita waktu. Di akhir, lihat rata-rata waktu tunggu pelanggan.'],
-  giliran: ['Bergiliran', 'Aturan bergiliran: setiap pesanan dimasak paling lama satu giliran, misalnya 2 menit. Bila belum selesai, pesanan kembali ke belakang papan antrean. Dengan cara ini tidak ada pelanggan yang menunggu terlalu lama sebelum pesanannya mulai dimasak.'],
+  giliran: ['Bergiliran', 'Aturan bergiliran: setiap pesanan dimasak paling lama satu giliran, misalnya 2 menit. Jika belum selesai, pesanan kembali ke belakang papan antrean. Dengan cara ini tidak ada pelanggan yang menunggu terlalu lama sebelum pesanannya mulai dimasak.'],
   kejadian: ['Kartu Kejadian Dapur', 'Keadaan dapur berubah, misalnya Bu Sri harus mencuci wajan setiap kali berganti pesanan. Tebak apakah waktu selesai semua pesanan naik, turun, atau tetap, lalu dapur memutar ulang untuk membuktikannya.'],
   soto: ['Kuah Soto', 'Kuah soto direbus sendiri di panci tanpa perlu ditunggui, seperti program yang menunggu data dari diska. Selama kuah mendidih, kompor bisa dipakai untuk pesanan lain. Atur urutan pekerjaan supaya kompor tidak pernah menganggur.'],
-  boss: ['Nasi Goreng yang Terlupa', 'Dengan aturan yang tersingkat dulu, pesanan pendek seperti es jeruk selalu didahulukan. Bila es jeruk datang terus, nasi goreng bisa tidak pernah dimasak. Ketuk pesanan yang dimasak lebih dulu, lalu tekan Menit berikutnya. Selamatkan nasi goreng supaya pelanggannya tidak menunggu selamanya.'],
+  boss: ['Nasi Goreng yang Terlupa', 'Dengan aturan yang tersingkat dulu, pesanan pendek seperti es jeruk selalu didahulukan. Jika es jeruk datang terus, nasi goreng bisa tidak pernah dimasak. Ketuk pesanan yang dimasak lebih dulu, lalu tekan Menit berikutnya. Selamatkan nasi goreng supaya pelanggannya tidak menunggu selamanya.'],
 };
 
 export default {
@@ -337,13 +337,13 @@ export default {
       const rrWin = (x) => `Tanggap rata-rata ${fmt1(x.avgResp)} menit dan tunggu rata-rata ${fmt1(x.avgWait)} menit, dengan ${x.switches} pergantian.`;
       if (r === 0) { head('peta', 1); matchRound(wrap, ctx, { done: () => next() }); }
       else if (r === 1) { head('kompor', 2); kitchenRound(wrap, ctx, { jobs: P, rule: 'fcfs', win: (x) => `Tunggu rata-rata ${fmt1(x.avgWait)} menit. Es jeruk yang cuma 1 menit ikut menunggu nasi goreng 6 menit.`, done: () => next(6400) }); }
-      else if (r === 2) { head('kompor', 2); kitchenRound(wrap, ctx, { jobs: P, rule: 'sjf', win: (x) => `Tunggu rata-rata ${fmt1(x.avgWait)} menit: dari 120 urutan, hanya B, D, E, C, A yang serendah ini (terburuk 8,8). Tetapi A menunggu 10 menit.`, done: () => next(6400) }); }
+      else if (r === 2) { head('kompor', 2); kitchenRound(wrap, ctx, { jobs: P, rule: 'sjf', win: (x) => `Tunggu rata-rata ${fmt1(x.avgWait)} menit: dari 120 urutan, hanya B, D, E, C, A yang serendah ini (terburuk 8,8). Namun, A menunggu 10 menit.`, done: () => next(6400) }); }
       else if (r === 3) { head('giliran', 3); kitchenRound(wrap, ctx, { jobs: P, rule: 'rr', q: 2, win: (x) => `${rrWin(x)} Setiap pesanan cepat tersentuh kompor.`, done: () => next(6400) }); }
       else if (r === 4) { head('kejadian', 4); eventRound18(wrap, ctx, { events: EVENTS, done: () => next(6000) }); }
       else if (r === 5) { head('soto', 5); sotoRound(wrap, ctx, { done: () => next(7000) }); }
       else if (r === 6) { head('kompor', 2); kitchenRound(wrap, ctx, { jobs: rj, rule: 'sjf', win: (x) => `Tunggu rata-rata ${fmt1(x.avgWait)} menit. Yang datang dulu: ${fmt1(schedule(rj, 'fcfs').avgWait)} menit.`, done: () => next(6400) }); }
       else if (r === 7) { head('giliran', 3); kitchenRound(wrap, ctx, { jobs: rj2, rule: 'rr', q: q7, win: rrWin, done: () => next(6400) }); }
-      else if (r === 8) { head('giliran', 3); kitchenRound(wrap, ctx, { jobs: P, rule: 'rr', q: 2, arrive: { A: 0, B: 1, C: 2, D: 3, E: 4 }, win: (x) => `Pesanan datang bergantian, menit 0 sampai 4. Tunggu rata-rata ${fmt1(x.avgWait)} menit, dihitung dari saat datang.`, done: () => next(6400) }); }
+      else if (r === 8) { head('giliran', 3); kitchenRound(wrap, ctx, { jobs: P, rule: 'rr', q: 2, arrive: { A: 0, B: 1, C: 2, D: 3, E: 4 }, win: (x) => `Pesanan datang bergantian, menit 0 sampai 4. Tunggu rata-rata ${fmt1(x.avgWait)} menit, dihitung dari ketika datang.`, done: () => next(6400) }); }
       else { head('boss', 'Bos'); starveRound(wrap, ctx, { done: () => next(7000) }); }
     }
     render();
@@ -400,7 +400,7 @@ function createTeams(root, ctx) {
       const min = Math.min(...jobs.filter((j) => left[j.id]).map((j) => left[j.id]));
       const good = left[id] === min;
       blocks.push([id, t, t + left[id]]); t += left[id]; left[id] = 0;
-      if (good) { pts[team]++; ctx.sound.good(); say(msg, '', `Tim ${team + 1}: ${id} (${t - blocks[blocks.length - 1][1]} menit) tersingkat, +1.`); } else { ctx.sound.bad(); say(msg, 'bad', `Tim ${team + 1}: masih ada yang ${min} menit.`); }
+      if (good) { pts[team]++; ctx.sound.good(); say(msg, '', `Tim ${team + 1}: ${id} (${t - blocks[blocks.length - 1][1]} menit) tersingkat, +1.`); } else { ctx.sound.bad(); say(msg, 'bad', `Tim ${team + 1}, masih ada yang ${min} menit.`); }
       team = (team + 1) % n; draw();
       if (jobs.every((j) => !left[j.id])) {
         const mine = blocks.reduce((s, [, a]) => s + a, 0) / jobs.length; const best = schedule(jobs, 'sjf').avgWait;

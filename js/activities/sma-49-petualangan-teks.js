@@ -93,15 +93,15 @@ const legenda = () => el('p', { class: 'tx-ket' }, '🟥 ruang buntu · 🟧 tid
 // rooms and a key behind its own gate.
 const HEAD49 = {
   peta: ['Peta dari Kode', 'Klub Informatika membuat permainan petualangan teks tentang hutan. Tujuannya membawa bibit dari persemaian dan menanamnya di bukit. Peta hutan disimpan dalam dictionary transisi: untuk setiap ruang dan arah, tertulis ruang tujuannya. Ketuk ruang tujuan yang ditulis dictionary transisi.', 'Petanya kusimpan di dalam kode, hihi.'],
-  jalan1: ['Jalan-Jalan di Hutan: 1–6', 'Satu sesi permainan adalah deretan perintah pemain, seperti utara atau ambil bibit. Untuk setiap perintah, ramalkan hasilnya: ketuk ruang tujuan, atau tombol hasilnya bila pemain tidak berpindah.', 'Ayo tersesat!'],
+  jalan1: ['Jalan-Jalan di Hutan: 1–6', 'Satu sesi permainan adalah deretan perintah pemain, seperti utara atau ambil bibit. Untuk setiap perintah, ramalkan hasilnya: ketuk ruang tujuan, atau tombol hasilnya jika pemain tidak berpindah.', 'Ayo tersesat!'],
   jalan2: ['Jalan-Jalan di Hutan: 7–12', 'Lanjutkan sesi permainan dari perintah 7 sampai bibit tertanam di bukit. Perhatikan perintah yang ditulis dengan huruf besar.', 'Ada perintah berhuruf besar, lho.'],
   dodi: ['Bug Dodi dan Kebun Kopi', 'Dodi menulis program dengan banyak if untuk setiap ruang, sehingga menambah ruang berarti mengubah kode. Jalankan versi Dodi, tunjuk bugnya, lalu tambahkan kebun kopi lewat dictionary transisi saja, tanpa mengubah kode.', 'Dodi: ruang = perintah, beres!'],
   jebak: ['Ruang Jebakan', 'Riska menambahkan air terjun ke peta, tetapi lupa memberi jalan keluar. Ruang seperti ini membuat pemain terjebak. Masuk ke air terjun, lalu coba keluar.', 'Riska: air terjun tanpa pintu keluar!'],
-  buntu: ['Buru Ruang Buntu', 'Fungsi ruang_buntu mencari ruang yang tidak punya jalan keluar, kecuali ruang tujuan akhir. Lengkapi fungsi itu, lalu periksa peta Riska.', 'Rawa dan semakku lolos pemeriksaan!'],
-  gerbang: ['Gerbang Berkunci', 'Versi 2 menambahkan gerbang berkunci: ruang bukit hanya bisa dimasuki bila pemain membawa kunci. Lengkapi pemeriksaan gerbang, lalu jalankan rute lama dan lihat apa yang berubah.', 'Gerbang bukit kukunci!'],
+  buntu: ['Buru Ruang Buntu', 'Fungsi ruang_buntu mencari ruang yang tidak memiliki jalan keluar, kecuali ruang tujuan akhir. Lengkapi fungsi itu, lalu periksa peta Riska.', 'Rawa dan semakku lolos pemeriksaan!'],
+  gerbang: ['Gerbang Berkunci', 'Versi 2 menambahkan gerbang berkunci: ruang bukit hanya bisa dimasuki jika pemain membawa kunci. Lengkapi pemeriksaan gerbang, lalu jalankan rute lama dan lihat apa yang berubah.', 'Gerbang bukit kukunci!'],
   cepat: ['Rute Tercepat', 'Di versi 2, kuncinya ada di air terjun. Menangkan permainan versi 2 dengan perintah sesedikit mungkin.', 'Kuncinya jauh di air terjun!'],
   rudi: ['Taklukkan Peta Rudi', 'Rudi menaruh kunci di bukit, padahal bukit hanya bisa dimasuki dengan kunci. Temukan masalah peta Rudi, lalu pindahkan kuncinya ke ruang yang tepat.', 'Rudi: kunci di bukit, aman!'],
-  bos: ['Berlomba dengan Matahari', 'Versi akhir punya batas waktu: matahari terbenam setelah 15 perintah. Susun pemeriksaan menang dan kalah di dalam perulangan permainan, lalu jalankan 15 perintah.', 'Matahari terbenam setelah 15 perintah!'],
+  bos: ['Berlomba dengan Matahari', 'Versi akhir memiliki batas waktu: matahari terbenam setelah 15 perintah. Susun pemeriksaan menang dan kalah di dalam perulangan permainan, lalu jalankan 15 perintah.', 'Matahari terbenam setelah 15 perintah!'],
 };
 const msg49 = (t) => el('p', { class: 'reveal info' }, t);
 
@@ -165,9 +165,9 @@ function petaRound(area, ctx, { oops, done }) {
     if (r !== w) { oops(); say(msg, 'bad', k === 3 ? 'Cari ruang yang dictionary jalannya kosong: {}.' : `Buka ${e.split('"')[1]} di tabel, lalu ambil arah "${e.split('"')[3]}".`); return; }
     k++; ctx.sound.tap(); draw();
     if (k < TANYA49.length) { say(msg, 'info', `${e} → ${w}.`); return; }
-    say(msg, 'info', 'Air terjun tidak punya jalan keluar. Dua ekspresi lagi.');
+    say(msg, 'info', 'Air terjun tidak memiliki jalan keluar. Dua ekspresi lagi.');
     kanan.append(fillBoard(ctx, { oops, msg, view: rowsView([['"barat" in transisi["pos"] → ', '_'], ['len(transisi["persemaian"]) → ', '_']]), chips: ['False', 'True', '3', '1'], want: ['False', '3'],
-      hints: ['pos hanya punya jalan utara.', 'persemaian punya selatan, utara, dan timur.'], done: () => { say(msg, '', 'Peta adalah data. Keadaan permainan: ruang, isi tas, dan barang yang tersisa.'); done(); } }));
+      hints: ['pos hanya memiliki jalan utara.', 'persemaian memiliki selatan, utara, dan timur.'], done: () => { say(msg, '', 'Peta adalah data. Keadaan permainan: ruang, isi tas, dan barang yang tersisa.'); done(); } }));
   }
   draw(); fill(box, el('div', { class: 'ek49-dua' }, kiri, kanan));
   area.append(box, msg);
@@ -177,10 +177,10 @@ function petaRound(area, ctx, { oops, done }) {
 function jalanRound(area, ctx, { oops, done }, from) {
   const msg = msg49(from ? 'Lanjutkan dari persemaian. Perhatikan perintah berhuruf besar.' : 'Kamu di pos. Ramalkan setiap perintah sebelum program menjalankannya.'); const box = el('div', { class: 'ek49-kolom' });
   fill(box, ramalKonsol(ctx, { oops, msg, m: PETA.v1, kode: V1, cmds: SESI, from, to: from + 6, onEnd: () => {
-    if (!from) { say(msg, 'info', 'Enam perintah beres.'); sisi49(box).append(fillBoard(ctx, { oops, msg, view: rowsView([['senter masuk tas di perintah ', '_']]), chips: ['3', '2', '9'], want: ['3'], hints: ['Lihat kapan tas berubah.'], done: () => { say(msg, '', 'Tas bertambah hanya saat ambil di ruang yang punya barang.'); done(); } })); return; }
+    if (!from) { say(msg, 'info', 'Enam perintah beres.'); sisi49(box).append(fillBoard(ctx, { oops, msg, view: rowsView([['senter masuk tas di perintah ', '_']]), chips: ['3', '2', '9'], want: ['3'], hints: ['Lihat kapan tas berubah.'], done: () => { say(msg, '', 'Tas bertambah hanya ketika ambil di ruang yang memiliki barang.'); done(); } })); return; }
     const n = sesi(V1, SESI).reduce((s, e) => s + e.out.filter((x) => x.startsWith('Kamu di')).length, 0);
     say(msg, 'info', 'Bibit tertanam. Kamu menang!');
-    sisi49(box).append(fillBoard(ctx, { oops, msg, view: rowsView([['"Kamu di" tercetak ', '_', ' kali'], ['agar "Timur" diterima: input("> ")', '_']]), chips: [String(n), '12', '.strip().lower()', '.upper()'], want: [String(n), '.strip().lower()'],
+    sisi49(box).append(fillBoard(ctx, { oops, msg, view: rowsView([['"Kamu di" tercetak ', '_', ' kali'], ['supaya "Timur" diterima: input("> ")', '_']]), chips: [String(n), '12', '.strip().lower()', '.upper()'], want: [String(n), '.strip().lower()'],
       hints: ['Sekali sebelum perintah pertama, lalu sekali setelah setiap perintah.', 'Buang spasi, lalu ubah menjadi huruf kecil.'], done: () => { say(msg, '', `Rute terpendek versi 1 hanya ${terpendek(PETA.v1).length} perintah: ${terpendek(PETA.v1).join(', ')}.`); done(); } }));
   } }));
   area.append(box, msg);
@@ -220,7 +220,7 @@ function jebakRound(area, ctx, { oops, done }) {
   fill(box, ramalKonsol(ctx, { oops, msg, m: PETA.v1, kode: V1, cmds: JEBAK49, from: 0, to: JEBAK49.length, onEnd: () => {
     say(msg, 'info', 'Terjebak selamanya! Beri air terjun jalan keluar.');
     box.append(fillBoard(ctx, { oops, msg, view: codeFill([['    "air terjun": {', '_', '},']], { labels: ['6'] }), chips: ['"barat": "sungai"', '"timur": "sungai"', '"barat": "bukit"'], want: ['"barat": "sungai"'], hints: ['Air terjun ada di timur sungai, jadi jalan pulangnya ke barat.'],
-      done: () => { say(msg, '', 'Versi 2 memakai baris ini: setiap ruang selain tujuan punya jalan keluar.'); done(); } }));
+      done: () => { say(msg, '', 'Versi 2 memakai baris ini: setiap ruang selain tujuan memiliki jalan keluar.'); done(); } }));
   } }));
   area.append(box, msg);
 }
@@ -229,10 +229,10 @@ function jebakRound(area, ctx, { oops, done }) {
 function buntuRound(area, ctx, { oops, done }) {
   const msg = msg49('Lengkapi pemeriksa ruang buntu.'); const box = el('div', { class: 'ek49-kolom' }); const out = layar(); const R = PETA.riska; const T = tidakSampai(R); const got = [];
   const hasil = runPy([...V1.slice(0, 8), ...BUNTU]).out[0]; const hasilR = runPy([...kodePeta(R).slice(0, R.ruang.length + 2), ...BUNTU]).out[0];
-  const riska = () => { say(msg, 'info', `Peta Riska lolos: ruang_buntu memberi ${hasilR}. Tetapi ketuk ruang yang tidak bisa mencapai bukit.`);
+  const riska = () => { say(msg, 'info', `Peta Riska lolos: ruang_buntu memberi ${hasilR}. Namun, ketuk ruang yang tidak bisa mencapai bukit.`);
     const kanan = el('div', { class: 'ek49-kolom' }); const draw = () => fill(kanan, peta49(R, { onRoom: got.length < T.length ? tap : null, cls: 'riska' }), el('p', { class: 'ek49-tas' }, `tertangkap: ${got.join(', ') || '-'}`));
     function tap(r) { if (got.includes(r)) return; if (!T.includes(r)) { oops(); say(msg, 'bad', `Dari ${r} masih ada jalan ke bukit.`); return; } got.push(r); ctx.sound.tap(); draw(); if (got.length < T.length) { say(msg, 'info', `${r}: berputar tanpa jalan ke bukit. Masih ada satu.`); return; }
-      say(msg, '', `${T.join(' dan ')} punya jalan keluar, tetapi tidak pernah sampai ke bukit. Perlu BFS, bukan hanya len(...) == 0.`); done(); }
+      say(msg, '', `${T.join(' dan ')} memiliki jalan keluar, tetapi tidak pernah sampai ke bukit. Perlu BFS, bukan hanya len(...) == 0.`); done(); }
     draw(); box.append(kanan); };
   fill(box, fillBoard(ctx, { oops, msg, view: codeFill(['def ruang_buntu(transisi, tujuan):', '  hasil = []', '  for r in transisi:', ['    if (', '_'], '        and r != tujuan):', '      hasil.append(r)', '  return hasil'], { labels: ['P1', 'P2', 'P3', 'P4', '', 'P5', 'P6'] }),
     chips: ['len(transisi[r]) == 0', 'len(transisi) == 0', 'r == tujuan'], want: ['len(transisi[r]) == 0'], hints: ['Ruang buntu: dictionary jalannya kosong.'],
@@ -242,10 +242,10 @@ function buntuRound(area, ctx, { oops, done }) {
 
 // Misi 5: the locked gate.
 function gerbangRound(area, ctx, { oops, done }) {
-  const msg = msg49('Versi 2 punya gerbang di bukit. Lengkapi baris 21.'); const box = el('div', { class: 'ek49-kolom' }); const out = layar(); const L = sesi(V2, SESI);
+  const msg = msg49('Versi 2 memiliki gerbang di bukit. Lengkapi baris 21.'); const box = el('div', { class: 'ek49-kolom' }); const out = layar(); const L = sesi(V2, SESI);
   const lines = []; L.forEach((e, k) => { if (k) lines.push(`> ${e.cmd}`); lines.push(...e.out); });
   fill(box, fillBoard(ctx, { oops, msg, view: codeFill(['  if perintah in transisi[ruang]:', '    tujuan = transisi[ruang][perintah]', '    if (tujuan in terkunci', ['        and ', '_', '):'], '      print("Gerbang terkunci.",', '            terkunci[tujuan])', '    else:', '      ruang = tujuan'], { labels: ['19', '20', '21', '', '22', '', '23', '24'] }),
-    chips: ['terkunci[tujuan] not in tas', 'terkunci[tujuan] in tas', 'tujuan not in tas'], want: ['terkunci[tujuan] not in tas'], hints: ['Gerbang menahan bila barang kuncinya belum ada di tas.'],
+    chips: ['terkunci[tujuan] not in tas', 'terkunci[tujuan] in tas', 'tujuan not in tas'], want: ['terkunci[tujuan] not in tas'], hints: ['Gerbang menahan jika barang kuncinya belum ada di tas.'],
     done: () => { say(msg, 'info', 'Rute lama dijalankan di versi 2…'); const kn = el('div', { class: 'ek49-kolom' }, out); fill(box, dua49(box.firstChild, kn)); play(out, lines.slice(-7), { gap: 350, end: () => {
       kn.append(fillBoard(ctx, { oops, msg, view: rowsView([['rute lama tertahan di ', '_'], ['kunci ada di ', '_']]), chips: ['sungai', 'bukit', 'air terjun', 'gua'], want: ['sungai', 'air terjun'], hints: ['Perintah 6 (utara dari sungai) ditolak gerbang.', 'Lihat baris 9 versi 2.'],
         done: () => { say(msg, '', 'Kunci harus diambil dulu di air terjun. Sekarang cari rute tercepat!'); done(); } })); } }); } }));
@@ -299,7 +299,7 @@ function bosRound(area, ctx, { oops, done }) {
     order: 'Periksa kemenangan dulu: pemain yang tiba di perintah ke-15 tetap menang.',
     onFull: () => { say(msg, 'info', `Rina salah ketik 8 kali (barat di pos), lalu rute ${terpendek(PETA.v2).length} perintah…`); const kn = el('div', { class: 'ek49-kolom' }, out); fill(box, dua49(box.firstChild, kn));
       play(out, [`> barat ×8 → Tidak bisa.`, `> ${terpendek(PETA.v2).join(', ')}`, ...A.out.slice(-2)], { gap: 600, end: () => {
-        kn.append(fillBoard(ctx, { oops, msg, view: rowsView([['bila pemeriksaan kalah ditaruh lebih dulu: ', '_']]), chips: [B.out.at(-1), A.out.at(-1)], want: [B.out.at(-1)], hints: ['Di perintah ke-15 langkah sudah 15 sebelum sempat diperiksa menang.'],
+        kn.append(fillBoard(ctx, { oops, msg, view: rowsView([['jika pemeriksaan kalah ditaruh lebih dulu: ', '_']]), chips: [B.out.at(-1), A.out.at(-1)], want: [B.out.at(-1)], hints: ['Di perintah ke-15 langkah sudah 15 sebelum sempat diperiksa menang.'],
           done: () => { say(msg, '', 'Urutan pemeriksaan menentukan pemenang di detik terakhir. Ekspedisi selesai!'); done(); } })); } }); } }));
   area.append(box, msg);
 }
@@ -358,7 +358,7 @@ function layarMain(m, cmds, { onCmd, onReset, lines = kodePeta(m) } = {}) {
   const input = el('input', { class: 'tx-input', type: 'text', maxlength: 20, placeholder: 'ketik perintah', 'aria-label': 'perintah', autocomplete: 'off', onkeydown: (e) => { if (e.key === 'Enter' && e.target.value) { onCmd(e.target.value); } } });
   const ruang = R?.vars?.ruang; const tas = R?.vars?.tas || [];
   return { R, menang, ruang, el: el('div', { class: 'tx-main' }, log, el('p', { class: 'tx-status' }, `ruang = ${pyRepr(ruang ?? m.awal, true)} · tas = ${pyRepr(tas)} · perintah = ${cmds.length}`),
-    menang ? el('p', { class: 'reveal good' }, `Menang dengan ${cmds.length} perintah.`) : R?.error ? el('p', { class: 'reveal bad' }, 'Program berhenti karena galat.') : el('div', { class: 'tx-tombol' }, [...ARAH, 'ambil'].map((a) => button(a, () => onCmd(a))), input, button('Kirim', () => { if (input.value) onCmd(input.value); }, 'primary')),
+    menang ? el('p', { class: 'reveal good' }, `Menang dengan ${cmds.length} perintah.`) : R?.error ? el('p', { class: 'reveal bad' }, 'Program berhenti karena error.') : el('div', { class: 'tx-tombol' }, [...ARAH, 'ambil'].map((a) => button(a, () => onCmd(a))), input, button('Kirim', () => { if (input.value) onCmd(input.value); }, 'primary')),
     onReset ? button('↺ Main lagi', onReset) : null) };
 }
 
@@ -435,16 +435,16 @@ function createTeams(root, ctx) {
       if (t >= turns) { finishBoard(wrap, ctx, { title: 'Main Peta Tim Lain selesai', pts, again: () => pickTeams(wrap, 'Main Peta Tim Lain', start) }); return; }
       const boss = t % nT; const m = salin(PETA.v2); m.kode = 'gen'; m.nama = `peta Tim ${boss + 1}`;
       const draw = () => { const P = periksaPeta(m);
-        wrap.replaceChildren(scoreBar(pts, boss), el('p', { class: 'prompt' }, `Tim ${boss + 1}: ubah peta (tim lain jangan melihat)`),
+        wrap.replaceChildren(scoreBar(pts, boss), el('p', { class: 'prompt' }, `Tim ${boss + 1}, ubah peta (tim lain jangan melihat)`),
           el('div', { class: 'tx-dua lebar' }, editor(m, () => draw()), el('div', null, diagram(m), laporan(P), button('Selesai ➜ tim lain bermain', () => main(boss, m, P), 'primary')))); };
       draw();
     }
     function main(boss, m, P) {
       const who = (boss + 1) % nT; if (P.ok) pts[boss] += 2; let cmds = [];
-      const msg = el('p', { class: `reveal ${P.ok ? 'good' : 'bad'}` }, P.ok ? `Peta Tim ${boss + 1} bisa dimenangkan dan tanpa jebakan: +2.` : `Peta Tim ${boss + 1} punya masalah, tidak mendapat poin perancang.`);
+      const msg = el('p', { class: `reveal ${P.ok ? 'good' : 'bad'}` }, P.ok ? `Peta Tim ${boss + 1} bisa dimenangkan dan tanpa jebakan: +2.` : `Peta Tim ${boss + 1} memiliki masalah, tidak mendapat poin perancang.`);
       const draw = () => { const L = layarMain(m, cmds, { onCmd: (c) => { cmds.push(c); ctx.sound.tap(); draw(); } });
         if (L.menang && !draw.done) { draw.done = true; pts[who] += 2; const hemat = P.best && cmds.length === P.best.length; if (hemat) pts[who] += 1; ctx.sound.win?.(); say(msg, 'good', `Menang dengan ${cmds.length} perintah${hemat ? ', paling sedikit: +3' : `; paling sedikit ${P.best?.length}: +2`}.`); }
-        wrap.replaceChildren(scoreBar(pts, who), el('p', { class: 'prompt' }, `Tim ${who + 1}: mainkan peta Tim ${boss + 1}`), el('div', { class: 'tx-dua lebar' }, L.el, el('div', null, el('p', { class: 'tx-ket' }, `Kamu di ${L.ruang ?? m.awal}. Peta tidak ditampilkan saat bermain.`), msg, button(L.menang ? 'Lanjut ➜' : 'Menyerah ➜', () => { t++; step(); }, L.menang ? 'primary' : '')))); };
+        wrap.replaceChildren(scoreBar(pts, who), el('p', { class: 'prompt' }, `Tim ${who + 1}, mainkan peta Tim ${boss + 1}`), el('div', { class: 'tx-dua lebar' }, L.el, el('div', null, el('p', { class: 'tx-ket' }, `Kamu di ${L.ruang ?? m.awal}. Peta tidak ditampilkan ketika bermain.`), msg, button(L.menang ? 'Lanjut ➜' : 'Menyerah ➜', () => { t++; step(); }, L.menang ? 'primary' : '')))); };
       draw();
     }
     step();

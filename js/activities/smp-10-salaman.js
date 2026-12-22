@@ -41,12 +41,12 @@ export default {
   source: null,
   rounds: 9,
   maxPlayers: 4,
-  goal: 'Murid menemukan rumus n(n − 1)/2, membandingkan pertumbuhannya dengan n, menjalankan dua algoritma pencari ulang tahun yang sama, dan menghitung banyak langkahnya.',
+  goal: 'Murid menemukan rumus n(n − 1)/2 dan membandingkan pertumbuhannya dengan n. Murid juga menjalankan dua algoritma pencari ulang tahun yang sama dan menghitung banyaknya langkah.',
   extraModes: [
-    { id: 'simulasi', icon: '🔵', label: 'Simulasi Salaman', desc: 'Pilih banyak orang n. Garis salaman digambar satu per satu dan grafiknya terbentuk.', create: createSim },
-    { id: 'penjejak', icon: '📜', label: 'Penjejak Pseudocode', desc: 'Jalankan Cara 1 dan Cara 2 berdampingan, langkah demi langkah, lalu bandingkan banyak langkahnya.', create: createTracer },
-    { id: 'kalender', icon: '📅', label: 'Papan Kalender', desc: 'Isi acak 36 murid berkali-kali. Berapa persen yang menemukan tanggal sama?', create: createCalendar },
-    { id: 'tim', icon: '🎯', label: 'Tebak Banyak Langkah', desc: 'Tim menebak banyak perbandingan Cara 1 untuk n tertentu. Tebakan terdekat menang.', create: createTeams },
+    { id: 'simulasi', icon: '🔵', label: 'Simulasi Salaman', desc: 'Pilih banyaknya orang (n). Garis salaman digambar satu per satu, dan grafiknya terbentuk.', create: createSim },
+    { id: 'penjejak', icon: '📜', label: 'Penjejak Pseudocode', desc: 'Jalankan Cara 1 dan Cara 2 berdampingan, langkah demi langkah, lalu bandingkan jumlah langkahnya.', create: createTracer },
+    { id: 'kalender', icon: '📅', label: 'Papan Kalender', desc: 'Isi acak 36 murid berkali-kali. Berapa persen percobaan yang menemukan tanggal yang sama?', create: createCalendar },
+    { id: 'tim', icon: '🎯', label: 'Tebak Banyak Langkah', desc: 'Tim menebak jumlah perbandingan Cara 1 untuk n tertentu. Tebakan terdekat menang.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act salaman' });
@@ -59,13 +59,13 @@ export default {
       const ask = (prompt, opts, columns = 1, subject = null) => choice(wrap, { prompt, subject, ctx, shuffle: true, onRight: next, columns, options: opts.map(([label, correct]) => ({ label: String(label), correct })) });
       if (r === 0) shakeRound(wrap, ctx, { n: ctx.rand.int(4, 6), done: next });
       else if (r === 1) fillNumbers(wrap, ctx, { prompt: 'Jika n orang saling bersalaman dan setiap pasangan cukup sekali, berapa salamannya? Ketuk kotak dan ketik jawabannya untuk setiap n, lalu tekan Periksa.', heads: [3, 4, 5, 6, 10, 36].map(String), want: [3, 4, 5, 6, 10, 36].map(pairs), label: 'Salaman', done: next });
-      else if (r === 2) ask('Setiap orang bersalaman dengan n − 1 orang, dan setiap salaman terhitung dua kali. Jadi banyak salaman = …', [['n(n − 1)/2', true], ['n(n − 1)'], ['2n − 1'], ['n²']], 2);
-      else if (r === 3) ask('Apa perbedaan bentuk kedua grafik?', [['"Hanya dengan kakak OSIS" garis lurus; "semua bersalaman" melengkung ke atas makin curam', true], ['Keduanya garis lurus'], ['"Semua bersalaman" garis lurus, yang lain melengkung'], ['Keduanya melengkung ke bawah']], 1, graph(10));
+      else if (r === 2) ask('Setiap orang bersalaman dengan n − 1 orang, dan setiap salaman terhitung dua kali. Jadi, banyaknya salaman adalah …', [['n(n − 1)/2', true], ['n(n − 1)'], ['2n − 1'], ['n²']], 2);
+      else if (r === 3) ask('Apa perbedaan bentuk kedua grafik?', [['"Hanya dengan kakak OSIS" berupa garis lurus, sedangkan "semua bersalaman" melengkung ke atas dan makin curam', true], ['Keduanya garis lurus'], ['"Semua bersalaman" berupa garis lurus, sedangkan yang lain melengkung'], ['Keduanya melengkung ke bawah']], 1, graph(10));
       else if (r === 4) pairRound(wrap, ctx, { data: DATA, done: next });
       else if (r === 5) calendarRound(wrap, ctx, { data: DATA, done: next });
-      else if (r === 6) fillNumbers(wrap, ctx, { prompt: 'Hitung banyak langkah Cara 1 dan Cara 2 jika tidak ada dua murid yang tanggal lahirnya sama. Isi tabelnya, lalu tekan Periksa.', heads: ['10', '36', '100', '1.000'], rows: [['Cara 1', [10, 36, 100, 1000].map(pairs)], ['Cara 2', [10, 36, 100, 1000]]], done: next });
-      else if (r === 7) ask('Satu langkah 1 detik. Untuk 1.000 murid, Cara 1 butuh sekitar … , Cara 2 sekitar …', [['139 jam; 17 menit', true], ['17 menit; 139 jam'], ['1.000 detik; 1.000 detik'], ['8 jam; 17 menit']], 2);
-      else ask('Cara 3: urutkan dulu menurut tanggal lahir, lalu bandingkan yang bersebelahan. Berapa perbandingan sesudah pengurutan?', [['n − 1', true], ['n(n − 1)/2'], ['366'], ['2n']], 2);
+      else if (r === 6) fillNumbers(wrap, ctx, { prompt: 'Hitung jumlah langkah Cara 1 dan Cara 2 jika tidak ada dua murid yang tanggal lahirnya sama. Isi tabelnya, lalu tekan Periksa.', heads: ['10', '36', '100', '1.000'], rows: [['Cara 1', [10, 36, 100, 1000].map(pairs)], ['Cara 2', [10, 36, 100, 1000]]], done: next });
+      else if (r === 7) ask('Satu langkah memerlukan 1 detik. Untuk 1.000 murid, Cara 1 membutuhkan waktu sekitar …, sedangkan Cara 2 sekitar …', [['139 jam; 17 menit', true], ['17 menit; 139 jam'], ['1.000 detik; 1.000 detik'], ['8 jam; 17 menit']], 2);
+      else ask('Pada Cara 3, nama diurutkan dulu menurut tanggal lahir, lalu nama yang bersebelahan dibandingkan. Berapa perbandingan yang diperlukan sesudah pengurutan?', [['n − 1', true], ['n(n − 1)/2'], ['366'], ['2n']], 2);
     }
     render();
   },
@@ -104,7 +104,7 @@ function shakeRound(wrap, ctx, { n, done }) {
   let picked = null;
   let finished = false;
   const stage = el('div', { class: 'salam-panggung' });
-  const msg = el('p', { class: 'reveal info' }, 'Ketuk dua orang untuk bersalaman. Setiap pasangan cukup sekali.');
+  const msg = el('p', { class: 'reveal info' }, 'Ketuk dua orang untuk bersalaman. Setiap pasangan cukup bersalaman sekali.');
   const has = (a, b) => lines.some(([p, q]) => (p === a && q === b) || (p === b && q === a));
   function draw() { stage.replaceChildren(circle(n, lines, { picked, onDot: dot }), el('p', { class: 'salam-hitung' }, `${lines.length} salaman`)); }
   function dot(i) {
@@ -121,7 +121,7 @@ function shakeRound(wrap, ctx, { n, done }) {
     if (lines.length === pairs(n)) {
       finished = true;
       msg.className = 'reveal';
-      msg.textContent = `Semua sudah bersalaman: ${n} orang, ${pairs(n)} salaman = ${n} × ${n - 1} : 2.`;
+      msg.textContent = `Semua sudah bersalaman. Dengan ${n} orang, ada ${n} × ${n - 1} : 2 = ${pairs(n)} salaman.`;
       done();
     }
   }
@@ -152,7 +152,7 @@ function fillNumbers(wrap, ctx, { prompt, heads, want, label, rows, done }) {
   wrap.append(el('p', { class: 'prompt' }, prompt), table, el('div', { class: 'kode-baris' }, pad, button('Periksa', () => {
     if (finished) return;
     const wrong = keys.filter((k) => vals[k] !== target[k]);
-    if (wrong.length) { draw(wrong); msg.className = 'reveal bad'; msg.textContent = `${wrong.length} kotak belum tepat. Rumusnya n × (n − 1) : 2.`; ctx.mistake(); return; }
+    if (wrong.length) { draw(wrong); msg.className = 'reveal bad'; msg.textContent = `Ada ${wrong.length} kotak yang belum tepat. Rumusnya adalah n × (n − 1) : 2.`; ctx.mistake(); return; }
     finished = true;
     msg.className = 'reveal';
     msg.textContent = 'Benar semua.';
@@ -187,7 +187,7 @@ function pairRound(wrap, ctx, { data, done }) {
       finished = true;
       draw();
       msg.className = 'reveal';
-      msg.textContent = `Perbandingan ke-${k} menemukan ${data[hit[0]][0]} dan ${data[hit[1]][0]} (${tgl(data[hit[0]])}). Tanpa berhenti ada ${pairs(n)} perbandingan.`;
+      msg.textContent = `Perbandingan ke-${k} menemukan ${data[hit[0]][0]} dan ${data[hit[1]][0]} (${tgl(data[hit[0]])}). Jika tidak berhenti, ada ${pairs(n)} perbandingan.`;
       done();
       return;
     }
@@ -217,20 +217,20 @@ function calendarRound(wrap, ctx, { data, done }) {
   const stage = el('div');
   const msg = el('p', { class: 'reveal info' });
   function draw(hi = []) {
-    if (!finished) msg.textContent = `Murid ke-${i + 1}: ${data[i][0]}, ${tgl(data[i])}. Ketuk kotaknya di papan.`;
+    if (!finished) msg.textContent = `Murid ke-${i + 1} adalah ${data[i][0]}, yang lahir pada ${tgl(data[i])}. Ketuk kotak tanggal itu di papan.`;
     stage.replaceChildren(dataTable(data, finished ? cara2(data).hit : [i]), calendarBoard(marks, { hi, onCell: cell }));
   }
   function cell(m, d) {
     if (finished) return;
     const [name, wm, wd] = data[i];
-    if (m !== wm || d !== wd) { msg.className = 'reveal bad'; msg.textContent = `Kotak ${data[i][0]} adalah ${tgl(data[i])}.`; ctx.mistake(); shake(stage); return; }
+    if (m !== wm || d !== wd) { msg.className = 'reveal bad'; msg.textContent = `Belum tepat. Kotak untuk ${data[i][0]} adalah ${tgl(data[i])}.`; ctx.mistake(); shake(stage); return; }
     const key = `${m}-${d}`;
     ctx.sound.tap();
     if (marks.has(key)) {
       finished = true;
       draw([key]);
       msg.className = 'reveal';
-      msg.textContent = `Murid ke-${i + 1}: kotak ${tgl(data[i])} sudah berisi ${marks.get(key)}. ${marks.get(key)} dan ${name} berulang tahun sama.`;
+      msg.textContent = `Pada murid ke-${i + 1}, kotak ${tgl(data[i])} sudah berisi ${marks.get(key)}. Jadi, ${marks.get(key)} dan ${name} berulang tahun pada tanggal yang sama.`;
       done();
       return;
     }
@@ -260,7 +260,7 @@ function createSim(root, ctx) {
       if (k++ < all.length) timer = setTimeout(step, Math.max(25, 900 / all.length * 3));
     };
     wrap.replaceChildren(el('div', { class: 'kode-baris' }, button('−', () => { n = Math.max(2, n - 1); run(); }, 'small'), el('b', { class: 'salam-n' }, `n = ${n}`), button('+', () => { n = Math.min(20, n + 1); run(); }, 'small'), button('Ulangi', run, 'small')), stage,
-      el('p', { class: 'reveal info' }, `${n} orang: ${n} × ${n - 1} : 2 = ${pairs(n)} salaman, sedangkan hanya dengan kakak OSIS cukup ${n}.`));
+      el('p', { class: 'reveal info' }, `Untuk ${n} orang, ada ${n} × ${n - 1} : 2 = ${pairs(n)} salaman. Jika hanya dengan kakak OSIS, cukup ${n} salaman.`));
     step();
   }
   run();
@@ -313,8 +313,8 @@ function createCalendar(root, ctx) {
     if (found) hits++;
   }
   function draw() {
-    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Papan kalender untuk 36 murid dengan tanggal lahir acak. Jalankan berkali-kali dan lihat seberapa sering ada dua murid yang tanggal lahirnya sama.'), calendarBoard(marks, { hi }),
-      el('p', { class: 'reveal info' }, trials ? `${hi.length ? `Ada tanggal yang sama (${hi.length} kotak menyala).` : 'Tidak ada tanggal yang sama.'} Percobaan: ${trials}, menemukan tanggal sama: ${hits} (${Math.round((100 * hits) / trials)}%).` : 'Tekan Isi acak.'),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Ini adalah papan kalender untuk 36 murid dengan tanggal lahir acak. Jalankan berkali-kali dan lihat seberapa sering ada dua murid yang tanggal lahirnya sama.'), calendarBoard(marks, { hi }),
+      el('p', { class: 'reveal info' }, trials ? `${hi.length ? `Ada tanggal yang sama (${hi.length} kotak menyala).` : 'Tidak ada tanggal yang sama.'} Dari ${trials} percobaan, tanggal yang sama ditemukan ${hits} kali (${Math.round((100 * hits) / trials)}%).` : 'Tekan Isi acak.'),
       el('div', { class: 'kode-baris' }, button('Isi acak 36 murid', () => { once(); ctx.sound.tap(); draw(); }, 'primary'), button('Ulangi 100 kali', () => { for (let k = 0; k < 100; k++) once(); draw(); }, 'small'), button('Reset', () => { trials = 0; hits = 0; marks = new Map(); hi = []; draw(); }, 'small')));
   }
   draw();
@@ -329,7 +329,7 @@ function createTeams(root, ctx) {
     const n = rand.pick([8, 12, 15, 20, 25, 30, 40, 50]);
     const guesses = ['', ''];
     let who = 0;
-    const draw = (result) => wrap.replaceChildren(el('p', { class: 'prompt' }, `n = ${n} murid. Berapa perbandingan Cara 1 bila semua pasangan dibandingkan?`),
+    const draw = (result) => wrap.replaceChildren(el('p', { class: 'prompt' }, `Ada n = ${n} murid. Berapa perbandingan yang diperlukan Cara 1 jika semua pasangan dibandingkan?`),
       el('div', { class: 'kop-jawab' }, ...[0, 1].map((t) => el('label', { class: 'kop-kotak' }, `Tim ${t + 1}`, onTap(el('button', { class: `ck-isi lebar ${who === t ? 'fokus' : ''}`, type: 'button' }, guesses[t] || '…'), () => { who = t; draw(); })))),
       el('div', { class: 'kode-baris' }, el('div', { class: 'keys keypad' }, [...'1234567890'].map((d) => onTap(el('button', { class: 'key', type: 'button' }, d), () => { if (!result) { guesses[who] = (guesses[who] + d).slice(0, 5); draw(); } })), onTap(el('button', { class: 'key wide', type: 'button' }, '⌫'), () => { guesses[who] = guesses[who].slice(0, -1); draw(); })),
         result ? button('Soal berikutnya ➜', round, 'primary') : button('Buka jawaban', () => {
@@ -337,7 +337,7 @@ function createTeams(root, ctx) {
           const d = guesses.map((g) => Math.abs(Number(g) - pairs(n)));
           if (d[0] !== d[1]) score[d[0] < d[1] ? 0 : 1]++;
           ctx.sound.win();
-          draw(`Jawaban: ${n} × ${n - 1} : 2 = ${pairs(n)}. Selisih Tim 1: ${d[0]}, Tim 2: ${d[1]}.`);
+          draw(`Jawabannya adalah ${n} × ${n - 1} : 2 = ${pairs(n)}. Selisih tebakan Tim 1: ${d[0]}, Tim 2: ${d[1]}.`);
         }, 'primary')),
       el('p', { class: 'reveal info' }, `${result || ''} Skor: Tim 1 ${score[0]} · Tim 2 ${score[1]}`));
     draw();

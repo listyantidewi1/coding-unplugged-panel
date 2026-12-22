@@ -57,12 +57,12 @@ const uniq = (xs) => [...new Set(xs)];
 const HEAD52 = {
   putar: ['Putar Roda Weton', 'Weton adalah pasangan hari (Senin sampai Minggu) dan pasaran Jawa (Legi, Pahing, Pon, Wage, Kliwon). 17 Agustus 1945 jatuh pada Jumat Legi. Tekan tombol +1 hari dan amati bagaimana kedua roda berputar bersama.', 'Roda pasaran? Biar kuacak!'],
   siklus: ['Siklus 35 Hari', 'Pasaran berulang setiap 5 hari dan hari berulang setiap 7 hari, jadi weton yang sama berulang setiap 35 hari. Temukan ketiga angka itu, lalu pakai sisa bagi untuk melompat 100 hari tanpa memutar satu per satu.', '100 hari terlalu jauh untuk diputar!'],
-  kartu: ['Kartu Pustaka yang Tepat', 'Pustaka adalah kumpulan fungsi siap pakai buatan orang lain, misalnya modul datetime di Python untuk urusan tanggal. Seret kartu fungsi yang tepat ke setiap kebutuhan program weton.', 'Kartu palsuku mirip sekali!'],
-  teliti: ['Baca Dokumentasi Teliti', 'Memakai pustaka berarti membaca dokumentasinya dengan teliti. isoweekday memberi angka 1 untuk Senin, bukan 0, dan randint(a, b) ikut memasukkan b. Uji isoweekday di kalender, lalu tentukan batas randint yang benar.', 'Senin jadi Selasa, hehe.'],
+  kartu: ['Kartu Library yang Tepat', 'Library adalah kumpulan fungsi siap pakai buatan orang lain, misalnya modul datetime di Python untuk urusan tanggal. Seret kartu fungsi yang tepat ke setiap kebutuhan program weton.', 'Kartu palsuku mirip sekali!'],
+  teliti: ['Baca Dokumentasi Teliti', 'Memakai library berarti membaca dokumentasinya dengan teliti. isoweekday memberi angka 1 untuk Senin, bukan 0, dan randint(a, b) ikut memasukkan b. Uji isoweekday di kalender, lalu tentukan batas randint yang benar.', 'Senin jadi Selasa, hehe.'],
   mesin: ['Mesin Weton', 'Program weton menghitung selisih hari dari tanggal patokan, lalu memakai sisa bagi 5 untuk pasaran dan sisa bagi 7 untuk hari. Ketuk sebuah tanggal, hitung sisa baginya, lalu baca wetonnya.', 'Tanggal sebelum patokan pasti rusak!'],
   buru: ['Buru Si Kabisat Palsu', 'Rudi menulis sendiri aturan tahun kabisat: setiap tahun yang habis dibagi 4. Padahal tahun abad seperti 1900 dan 2100 bukan kabisat. Ramalkan tanggal mana yang tetap dihitung benar oleh kode Rudi.', 'Aku 29 Februari 1900!'],
-  perbaiki: ['Usir Si Kabisat Palsu', 'Aturan kabisat lengkap: habis dibagi 4, kecuali tahun abad, tetapi tahun yang habis dibagi 400 tetap kabisat. Perbaiki fungsi kabisat Rudi. Inilah alasan kita sering lebih aman memakai pustaka yang sudah diuji banyak orang.', 'Tahun abad selalu kabisat, kan?'],
-  pustaka: ['Pustaka Mana yang Dipercaya?', 'Tidak semua pustaka layak dipakai. Pustaka yang tidak dirawat, tanpa dokumentasi, atau tanpa izin pakai bisa membawa masalah. Seret setiap kartu risiko ke baris Pustaka A yang menimbulkannya, atau ketuk kartu lalu ketuk barisnya.', 'Pustaka gratis, ambil saja!'],
+  perbaiki: ['Usir Si Kabisat Palsu', 'Aturan kabisat lengkap: habis dibagi 4, kecuali tahun abad, tetapi tahun yang habis dibagi 400 tetap kabisat. Perbaiki fungsi kabisat Rudi. Inilah alasan kita sering lebih aman memakai library yang sudah diuji banyak orang.', 'Tahun abad selalu kabisat, kan?'],
+  pustaka: ['Library Mana yang Dipercaya?', 'Tidak semua library layak dipakai. Library yang tidak dirawat, tanpa dokumentasi, atau tanpa izin pakai bisa membawa masalah. Seret setiap kartu risiko ke baris Library A yang menimbulkannya, atau ketuk kartu lalu ketuk barisnya.', 'Library gratis, ambil saja!'],
   adu: ['Adu Tebak Weton', 'Patokan baru: 1 Januari 2026 adalah Kamis Pon. Hitung banyak hari sampai tanggal yang muncul, lalu pakai sisa bagi 5 dan 7 untuk menebak wetonnya. Tebakan tercepat yang benar mendapat poin.', 'Tanggalnya kuambil acak!'],
   bos: ['Pasar Pon Berikutnya', 'Pasar hewan di desa hanya buka pada pasaran Pon. Susun fungsi pasar_berikutnya yang maju satu hari selama pasarannya belum Pon, lalu jalankan dengan roda untuk memeriksa hasilnya.', 'Pasar hewan tutup hari ini!'],
 };
@@ -131,7 +131,7 @@ function siklusRound(area, ctx, { oops, done }) {
   function tapH(h) { if (gotH) return; if (h !== hariDari(o)) { oops(); say(msg, 'bad', '100 % 7 = 2: roda hari maju dua takik dari Jumat.'); return; } gotH = true; ctx.sound.tap(); say(msg, 'info', `${h}. Sekarang pasarannya.`); cek(); }
   function tapP(p) { if (gotP) return; if (p !== pasaranDari(o)) { oops(); say(msg, 'bad', '100 % 5 = 0: roda pasaran kembali ke tempat semula.'); return; } gotP = true; ctx.sound.tap(); say(msg, 'info', `${p}.`); cek(); }
   fill(box, dua52(rodaWeton(PATOKAN), fillBoard(ctx, { oops, msg, view: rowsView([['pasaran sama setiap ', '_', ' hari'], ['hari sama setiap ', '_', ' hari'], ['weton sama setiap math.lcm(5, 7) = ', '_']]), chips: ['5', '7', pyEval(['print(math.lcm(5, 7))']), '12'], want: ['5', '7', pyEval(['print(math.lcm(5, 7))'])],
-    hints: ['Roda dalam punya 5 takik.', 'Roda luar punya 7 takik.', 'KPK 5 dan 7: kedua roda kembali bersamaan.'], done: () => { fill(box, dua52(rodaWeton(PATOKAN), button('⏩ +100 hari', lompat, 'rw52-maju'))); say(msg, 'info', 'Tekan +100 hari.'); } })));
+    hints: ['Roda dalam memiliki 5 takik.', 'Roda luar memiliki 7 takik.', 'KPK 5 dan 7: kedua roda kembali bersamaan.'], done: () => { fill(box, dua52(rodaWeton(PATOKAN), button('⏩ +100 hari', lompat, 'rw52-maju'))); say(msg, 'info', 'Tekan +100 hari.'); } })));
   area.append(box, msg);
 }
 
@@ -142,7 +142,7 @@ function kartuRound(area, ctx, { oops, done }) {
     chips: ['date(2026, 10, 21)', '(d2 - d1).days', 'd + timedelta(days=35)', 'date.today()', 'math.lcm(5, 7)', 'random.choice(PASARAN)', 'date(21, 10, 2026)', 'd + 35', 'math.gcd(5, 7)', 'random.randint(PASARAN)'],
     want: ['date(2026, 10, 21)', '(d2 - d1).days', 'd + timedelta(days=35)', 'date.today()', 'math.lcm(5, 7)', 'random.choice(PASARAN)'],
     hints: ['Urutannya tahun, bulan, hari.', 'd2 - d1 memberi timedelta; banyak harinya dibaca dengan .days.', 'Tanggal tidak bisa ditambah bilangan biasa: pakai timedelta.', 'Menurut jam komputer.', 'KPK, bukan FPB.', 'randint untuk bilangan; choice untuk anggota daftar.'],
-    done: () => { say(msg, '', 'Enam kebutuhan, enam kartu dari pustaka. Tidak perlu menulis kalender sendiri.'); done(); } }));
+    done: () => { say(msg, '', 'Enam kebutuhan, enam kartu dari library. Tidak perlu menulis kalender sendiri.'); done(); } }));
   area.append(box, msg);
 }
 
@@ -156,7 +156,7 @@ function telitiRound(area, ctx, { oops, done }) {
     if (h === 'Senin' || h === 'Minggu') got.add(h);
     if (got.size < 2) { say(msg, 'info', got.size ? `Tercatat ${[...got][0]}. Cari yang satu lagi.` : `${h} terbaca ${iso < 7 ? HARI[iso] : 'galat'}. Coba Senin dan Minggu.`); return; }
     say(msg, 'info', 'Senin terbaca Selasa, dan Minggu meledak. Pilih fungsi yang benar.');
-    kanan.append(fillBoard(ctx, { oops, msg, view: rowsView([['agar Senin → HARI[0]: ', '_'], ['tanggal acak 2026 = 1 Januari + randint(0, ', '_', ') hari']]), chips: ['d.weekday()', 'd.isoweekday()', '364', '365'], want: ['d.weekday()', '364'],
+    kanan.append(fillBoard(ctx, { oops, msg, view: rowsView([['supaya Senin → HARI[0]: ', '_'], ['tanggal acak 2026 = 1 Januari + randint(0, ', '_', ') hari']]), chips: ['d.weekday()', 'd.isoweekday()', '364', '365'], want: ['d.weekday()', '364'],
       hints: ['weekday(): Senin 0 … Minggu 6, cocok dengan urutan HARI.', `+365 hari sudah ${pyEval(['print(date(2026, 1, 1) + timedelta(days=365))'])}.`], done: () => { say(msg, '', 'Satu baris dokumentasi menentukan benar atau salahnya program.'); done(); } }));
   }
   fill(kanan, codeView(['def hari_iso(d):', '  return HARI[d.isoweekday()]']), out);
@@ -215,7 +215,7 @@ function perbaikiRound(area, ctx, { oops, done }) {
     play(out, [1900, 2000, 2024, 2100].map((t) => `kabisat(${t}) → ${K(t) ? 'True' : 'False'}`), { gap: 350, end: () => {
       say(msg, 'info', 'Si Kabisat Palsu pergi. Satu ujian lagi: tanggal yang tidak ada.');
       kn.append(fillBoard(ctx, { oops, msg, view: rowsView([['hari_ke(2026, 2, 30) == hari_ke(2026, 3, 2) → ', '_'], ['date(2026, 2, 30) → ', '_']]), chips: ['True', 'False', 'ValueError'], want: [sama, 'ValueError'],
-        hints: ['Rudi tidak memeriksa panjang bulan: 30 Februari dihitung sama dengan 2 Maret.', 'date menolak tanggal yang tidak ada.'], done: () => { say(msg, '', 'Kode Rudi diam-diam menerima 30 Februari; date langsung menolaknya. Pustaka yang teruji lebih aman.'); done(); } })); } });
+        hints: ['Rudi tidak memeriksa panjang bulan: 30 Februari dihitung sama dengan 2 Maret.', 'date menolak tanggal yang tidak ada.'], done: () => { say(msg, '', 'Kode Rudi diam-diam menerima 30 Februari; date langsung menolaknya. Library yang teruji lebih aman.'); done(); } })); } });
   }
   fill(box, pita());
   area.append(box, msg);
@@ -223,12 +223,12 @@ function perbaikiRound(area, ctx, { oops, done }) {
 
 // Misi 5: match risks to library A's rows, then choose.
 function pustakaRound(area, ctx, { oops, done }) {
-  const msg = msg52('Tempelkan setiap risiko pada baris Pustaka A yang menimbulkannya.'); const box = kol52();
+  const msg = msg52('Tempelkan setiap risiko pada baris Library A yang menimbulkannya.'); const box = kol52();
   fill(box, sortBoard52(ctx, { oops, msg, bins: [['update', 'diperbarui terakhir 2016'], ['dok', 'dokumentasi tidak ada'], ['lis', 'lisensi tidak disebutkan'], ['lapor', '25 laporan masalah tidak dijawab']],
-    cards: [['celah keamanan baru tidak ditambal', 'update', 'Siapa yang menambal celah bila pustakanya tidak pernah diperbarui?'], ['cara pakai harus ditebak', 'dok', 'Tanpa dokumentasi, fungsi dan argumennya harus ditebak.'], ['izin pakai dan jual tidak jelas', 'lis', 'Izin pakai diatur oleh lisensi.'], ['bug yang dilaporkan dibiarkan', 'lapor', 'Laporan yang tidak dijawab berarti bug tidak diperbaiki.'], ['terlalu banyak pengguna', null, 'Justru pengguna yang sedikit (40 proyek) menjadi tanda bahaya. Kartu ini bukan risiko.']],
-    done: () => { say(msg, 'info', 'Empat risiko ketemu. Sekarang bandingkan dengan Pustaka B.');
-      fill(box, dua52(tabelPustaka(), fillBoard(ctx, { oops, msg, view: rowsView([['antara A dan B: ', '_'], ['untuk kalender pasaran: ', '_']]), chips: ['Pustaka B', 'Pustaka A', 'datetime bawaan', 'tulis sendiri seperti Rudi'], want: ['Pustaka B', 'datetime bawaan'],
-        hints: ['Dirawat, terdokumentasi, berlisensi jelas.', 'Pustaka bawaan Python sudah cukup: pasaran hanya perlu sisa bagi.'], done: () => { say(msg, '', 'Pakai pustaka yang dirawat dan jelas lisensinya; bila bawaan sudah cukup, tidak perlu menambah pustaka.'); done(); } }))); } }));
+    cards: [['celah keamanan baru tidak ditambal', 'update', 'Siapa yang menambal celah jika pustakanya tidak pernah diperbarui?'], ['cara pakai harus ditebak', 'dok', 'Tanpa dokumentasi, fungsi dan argumennya harus ditebak.'], ['izin pakai dan jual tidak jelas', 'lis', 'Izin pakai diatur oleh lisensi.'], ['bug yang dilaporkan dibiarkan', 'lapor', 'Laporan yang tidak dijawab berarti bug tidak diperbaiki.'], ['terlalu banyak pengguna', null, 'Justru pengguna yang sedikit (40 proyek) menjadi tanda bahaya. Kartu ini bukan risiko.']],
+    done: () => { say(msg, 'info', 'Empat risiko ketemu. Sekarang bandingkan dengan Library B.');
+      fill(box, dua52(tabelPustaka(), fillBoard(ctx, { oops, msg, view: rowsView([['antara A dan B: ', '_'], ['untuk kalender pasaran: ', '_']]), chips: ['Library B', 'Library A', 'datetime bawaan', 'tulis sendiri seperti Rudi'], want: ['Library B', 'datetime bawaan'],
+        hints: ['Dirawat, terdokumentasi, berlisensi jelas.', 'Library bawaan Python sudah cukup: pasaran hanya perlu sisa bagi.'], done: () => { say(msg, '', 'Pakai library yang dirawat dan jelas lisensinya; jika bawaan sudah cukup, tidak perlu menambah library.'); done(); } }))); } }));
   area.append(box, msg);
 }
 
@@ -258,24 +258,24 @@ function bosRound(area, ctx, { oops, done }) {
     order: 'Ulangi dulu, majukan satu hari di dalamnya, lalu kembalikan hasilnya.',
     onFull: () => { say(msg, 'info', 'Jadilah Python: dari Rabu Legi 21 Oktober 2026, cari Pon.');
       setTimeout(() => cari('pasar_berikutnya(…, "Pon")', (o) => pasaranDari(o) === 'Pon', (o1, n1) => { say(msg, 'info', `${tglO(o1)}, ${n1} langkah. Bu kepala desa minta Jumat Kliwon berikutnya.`);
-        setTimeout(() => cari('weton(tanggal) != "Jumat Kliwon"', (o) => hariDari(o) === 'Jumat' && pasaranDari(o) === 'Kliwon', (o2, n2) => { say(msg, '', `Jumat Kliwon berikutnya ${tglO(o2)} (${n2} langkah). Pustaka mengurus tanggal, kodemu mengurus pasaran.`); done(); }), 900); }), 700); } }));
+        setTimeout(() => cari('weton(tanggal) != "Jumat Kliwon"', (o) => hariDari(o) === 'Jumat' && pasaranDari(o) === 'Kliwon', (o2, n2) => { say(msg, '', `Jumat Kliwon berikutnya ${tglO(o2)} (${n2} langkah). Library mengurus tanggal, kodemu mengurus pasaran.`); done(); }), 900); }), 700); } }));
   area.append(box, msg);
 }
 
 export default {
   id: 'sma-52-pakai-library',
   title: 'Memakai Library: Kalender Pasaran',
-  topic: 'Memakai pustaka Python dengan membaca dokumentasinya: datetime, math, dan random, siklus dengan sisa bagi, membandingkan pustaka dengan kode buatan sendiri, dan menilai pustaka pihak ketiga',
+  topic: 'Memakai library Python dengan membaca dokumentasinya: datetime, math, dan random, siklus dengan sisa bagi, membandingkan library dengan kode buatan sendiri, dan menilai library pihak ketiga',
   jenjang: 'sma',
   age: '16–18 th',
   icon: '📅',
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Hitung weton dengan siklus lima hari pasaran, baca dokumentasi datetime, telusuri programnya, temukan kesalahan kode buatan Rudi, lalu nilai kapan sebaiknya memakai pustaka.',
+  goal: 'Hitung weton dengan siklus lima hari pasaran, baca dokumentasi datetime, telusuri programnya, temukan kesalahan kode buatan Rudi, lalu nilai kapan sebaiknya memakai library.',
   extraModes: [
     { id: 'kalkulator', icon: '🧮', label: 'Kalkulator Pasaran', desc: 'Pilih tanggal dan lihat weton beserta langkah hitungnya, lengkap dengan kalender satu bulan.', create: createCalc },
-    { id: 'telusur', icon: '🔎', label: 'Pustaka atau Rudi', desc: 'Jalankan program datetime dan program Rudi berdampingan, lalu cari tanggal yang hasilnya berbeda.', create: createTrace },
+    { id: 'telusur', icon: '🔎', label: 'Library atau Rudi', desc: 'Jalankan program datetime dan program Rudi berdampingan, lalu cari tanggal yang hasilnya berbeda.', create: createTrace },
     { id: 'giliran', icon: '🎲', label: 'Adu Tebak Weton', desc: 'Layar memilih tanggal acak di 2026, tim bergantian menebak hari dan pasarannya dari Kamis Pon, 1 Januari 2026.', create: createTeams },
   ],
   create(root, ctx) {
@@ -306,7 +306,7 @@ const lab = (from, n) => Array.from({ length: n }, (_, i) => String(from + i));
 // ---- views ----
 function tabelPustaka() {
   const R = [['Terakhir diperbarui', '2016', 'bulan lalu'], ['Dokumentasi', 'tidak ada', 'lengkap, dengan contoh'], ['Lisensi', 'tidak disebutkan', 'terbuka, menyebut sumber'], ['Pengguna', 'sekitar 40 proyek', 'ribuan proyek'], ['Laporan masalah', '25 tidak dijawab', 'dijawab dan diperbaiki']];
-  return el('table', { class: 'ps-dok' }, el('tr', null, ['', 'Pustaka A', 'Pustaka B'].map((h) => el('th', null, h))), R.map((r) => el('tr', null, r.map((x) => el('td', null, x)))));
+  return el('table', { class: 'ps-dok' }, el('tr', null, ['', 'Library A', 'Library B'].map((h) => el('th', null, h))), R.map((r) => el('tr', null, r.map((x) => el('td', null, x)))));
 }
 function tabelBulan() {
   return el('div', { class: 'ps-bulan' }, BULAN.map((b, i) => el('span', null, el('small', null, b.slice(0, 3)), el('b', null, String(panjangBulan(2026, i + 1))))));
@@ -350,7 +350,7 @@ function createTrace(root, ctx) {
     a = pyTracer([...PROGRAM.slice(0, 9), `print(weton(date(${y}, ${m}, ${d})))`], { labels: lab(1, 10), cls: 'ps-kecil', hideVars: ['PASARAN', 'HARI', 'date', 'timedelta', 'pasaran', 'weton'], opts: { limit: 5000 } });
     b = pyTracer([PROGRAM[1], ...RUDI, `print(pasaran_rudi(${y}, ${m}, ${d}))`], { labels: ['2', ...RUDI_LABEL, 'R18'], cls: 'ps-kecil', hideVars: ['PASARAN', 'kabisat', 'hari_ke', 'pasaran_rudi', 'panjang'], opts: { limit: 200000 } });
     const pw = pyWeton(y, m, d); const pr = ok ? pyRudi(y, m, d) : '—'; const sama = ok && pw.split(' ')[1] === pr;
-    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Pustaka datetime atau kode Rudi?'),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Library datetime atau kode Rudi?'),
       el('div', { class: 'ps-kontrol' }, stepper(d, (v) => { d = v; draw(); }, { min: 1, max: 31, label: 'tanggal' }), stepper(m, (v) => { m = v; draw(); }, { min: 1, max: 12, label: 'bulan' }), stepper(y, (v) => { y = v; draw(); }, { min: 1600, max: 2400, label: 'tahun' }),
         ...[[1900, 2, 28], [1900, 3, 1], [2100, 2, 28], [2100, 3, 1], [2026, 10, 21]].map(([yy, mm, dd]) => button(`${dd}/${mm}/${yy}`, () => { y = yy; m = mm; d = dd; draw(); }))),
       el('p', { class: `ps-banding ${ok ? (sama ? 'sama' : 'beda') : 'beda'}` }, ok ? `datetime: ${pw} · Rudi: ${pr} → ${sama ? 'sama' : 'BERBEDA'}` : `datetime menolak: ${pw}; kode Rudi tetap menghitung hari_ke = ${fmtNum(hariKeRudi(y, m, d))}`),
@@ -370,9 +370,9 @@ function createTeams(root, ctx) {
     function step() {
       if (t >= turns) { finishBoard(wrap, ctx, { title: 'Adu Tebak Weton selesai', pts, again: () => pickTeams(wrap, 'Adu Tebak Weton', start) }); return; }
       const who = t % nT; const T = tanggal2026(ctx.rand); let h = null; let p = null; let fin = false;
-      const msg = el('p', { class: 'reveal info' }, 'Pilih hari dan pasaran, lalu Periksa.');
+      const msg = el('p', { class: 'reveal info' }, 'Pilih hari dan pasaran, lalu tekan Periksa.');
       const draw = () => {
-        wrap.replaceChildren(scoreBar(pts, who), el('p', { class: 'prompt' }, `Tim ${who + 1}: weton ${tgl(T.y, T.m, T.d)}?`), el('p', { class: 'ps-ket' }, 'Patokan: 1 Januari 2026 = Kamis Pon. Hitung hari sejak 1 Januari, lalu sisa bagi 7 dan 5.'), tabelBulan(),
+        wrap.replaceChildren(scoreBar(pts, who), el('p', { class: 'prompt' }, `Tim ${who + 1}, weton ${tgl(T.y, T.m, T.d)}?`), el('p', { class: 'ps-ket' }, 'Patokan: 1 Januari 2026 = Kamis Pon. Hitung hari sejak 1 Januari, lalu sisa bagi 7 dan 5.'), tabelBulan(),
           el('div', { class: 'seg ps-pilih' }, HARI.map((x) => onTap(el('button', { class: `seg-btn ${h === x ? 'on' : ''}`, type: 'button' }, x), () => { if (!fin) { h = x; draw(); } }))),
           el('div', { class: 'seg ps-pilih' }, PASARAN.map((x) => onTap(el('button', { class: `seg-btn ${p === x ? 'on' : ''}`, type: 'button' }, x), () => { if (!fin) { p = x; draw(); } }))),
           msg, fin ? button('Lanjut ➜', () => { t++; step(); }, 'primary') : button('Periksa', () => {

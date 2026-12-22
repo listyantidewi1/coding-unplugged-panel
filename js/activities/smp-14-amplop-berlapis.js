@@ -100,7 +100,7 @@ function routeRound(wrap, ctx, { from, to, prompt, tables = TABLES, done, turn }
   const trail = [];
   function draw(bad = -1) {
     const r = finished ? null : want[k][0];
-    if (!finished && bad < 0) { msg.className = 'reveal info'; msg.textContent = `Amplop di ${r}. Tujuan ${dest}. Ketuk baris tabel yang cocok (dibaca dari atas).`; }
+    if (!finished && bad < 0) { msg.className = 'reveal info'; msg.textContent = `Amplop berada di ${r}, dan tujuannya adalah ${dest}. Baca tabel dari atas, lalu ketuk baris pertama yang cocok.`; }
     stage.replaceChildren(netMap({ at: finished ? to : r, hi: [from, to] }), el('div', { class: 'ab-kanan' }, r ? tableView(tables, r, { onRow: row, bad }) : null,
       el('p', { class: 'ab-jejak' }, [DEVICES[from].name, ...trail, ...(finished ? [DEVICES[to].name] : [])].join(' → '))));
   }
@@ -110,7 +110,7 @@ function routeRound(wrap, ctx, { from, to, prompt, tables = TABLES, done, turn }
     if (i !== w) {
       const [p, t] = tables[r][i];
       msg.className = 'reveal bad';
-      msg.textContent = p !== 'lainnya' && !dest.startsWith(p) ? `${dest} tidak diawali ${p}. Amplop ditolak.` : `Ada baris di atasnya yang sudah cocok. Bila diteruskan ke ${t}, amplop tersesat.`;
+      msg.textContent = p !== 'lainnya' && !dest.startsWith(p) ? `${dest} tidak diawali ${p}, jadi amplopnya ditolak.` : `Ada baris di atasnya yang sudah cocok. Jika diteruskan ke ${t}, amplopnya akan tersesat.`;
       ctx.mistake();
       turn?.(false);
       shake(stage);
@@ -126,7 +126,7 @@ function routeRound(wrap, ctx, { from, to, prompt, tables = TABLES, done, turn }
       finished = true;
       draw();
       msg.className = 'reveal';
-      msg.textContent = `Sampai di ${DEVICES[to].name} lewat ${want.length} router.`;
+      msg.textContent = `Amplop sampai di ${DEVICES[to].name} setelah melewati ${want.length} router.`;
       done?.();
       return;
     }
@@ -146,7 +146,7 @@ function wrapRound(wrap, ctx, { msg: text, from, name, done }) {
   let dst = null;
   let finished = false;
   const stage = el('div');
-  const note = el('p', { class: 'reveal info' }, 'Ketuk potongan, lalu ketuk amplop bernomor yang tepat. Spasi ditulis ␣.');
+  const note = el('p', { class: 'reveal info' }, 'Ketuk satu potongan, lalu ketuk amplop dengan nomor yang tepat. Spasi ditulis ␣.');
   const ips = [...new Set(Object.values(DEVICES).map((d) => d.ip))];
   const ipSeg = (cur, set) => el('div', { class: 'seg' }, ips.map((ip) => onTap(el('button', { class: `seg-btn ${cur === ip ? 'on' : ''}`, type: 'button', 'data-ip': ip }, ip), () => { set(ip); draw(); })));
   function draw(bad = []) {
@@ -161,7 +161,7 @@ function wrapRound(wrap, ctx, { msg: text, from, name, done }) {
       el('div', { class: 'ab-alamat' }, el('span', null, 'Alamat asal'), ipSeg(src, (v) => { src = v; }), el('span', null, 'Alamat tujuan'), ipSeg(dst, (v) => { dst = v; })));
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, `${DEVICES[from].name} (${DEVICES[from].ip}) mengirim "${text}" ke ${name}. DNS: ${name} = ${DNS[name]}. Potong setiap 8 karakter.`), stage,
+  wrap.append(el('p', { class: 'prompt' }, `${DEVICES[from].name} (${DEVICES[from].ip}) mengirim "${text}" ke ${name}. Menurut DNS, alamat ${name} adalah ${DNS[name]}. Potong pesannya setiap 8 karakter.`), stage,
     el('div', { class: 'kode-baris' }, button('Periksa', () => {
       if (finished) return;
       const bad = slots.map((v, s) => (v !== s ? s : -1)).filter((s) => s >= 0);
@@ -172,7 +172,7 @@ function wrapRound(wrap, ctx, { msg: text, from, name, done }) {
       if (errs.length) { draw(bad); note.className = 'reveal bad'; note.textContent = `Periksa lagi: ${errs.join(', ')}.`; ctx.mistake(); return; }
       finished = true;
       note.className = 'reveal';
-      note.textContent = `Tiga amplop siap: ${want.map((e) => `"${vis(e.text)}"`).join(', ')}, semuanya dari ${src} ke ${dst}.`;
+      note.textContent = `Tiga amplop sudah siap, yaitu ${want.map((e) => `"${vis(e.text)}"`).join(', ')}, semuanya dari ${src} ke ${dst}.`;
       done();
     }, 'primary')), note);
 }
@@ -183,7 +183,7 @@ function reorderRound(wrap, ctx, { arrival, done }) {
   const got = [];
   let finished = false;
   const stage = el('div');
-  const msg = el('p', { class: 'reveal info' }, `Dibaca menurut urutan tiba: "${arrival.map((i) => want[i].text).join('')}". Ketuk amplop menurut nomor urut.`);
+  const msg = el('p', { class: 'reveal info' }, `Jika dibaca menurut urutan tiba, pesannya menjadi "${arrival.map((i) => want[i].text).join('')}". Ketuk amplop menurut nomor urut.`);
   function draw() {
     stage.replaceChildren(el('div', { class: 'ab-amplop-baris' }, arrival.map((i) => onTap(el('div', { class: `ab-tiba ${got.includes(i) ? 'sudah' : ''}`, 'data-i': i }, envelope(want[i])), () => {
       if (finished || got.includes(i)) return;
@@ -212,10 +212,10 @@ function layerRound(wrap, ctx, { done }) {
   wrap.append(el('p', { class: 'prompt' }, 'Pengiriman pesan di jaringan dikerjakan oleh empat lapisan: Aplikasi, Transport, Internet, dan Jaringan fisik. Lapisan mana yang mengerjakan setiap tugas? Ketuk lapisan untuk setiap tugas.'), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
     if (finished) return;
     const bad = JOBS.map(([, l], i) => (pick[i] !== l ? i : -1)).filter((i) => i >= 0);
-    if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `${bad.length} pekerjaan belum tepat.`; ctx.mistake(); return; }
+    if (bad.length) { draw(bad); msg.className = 'reveal bad'; msg.textContent = `Ada ${bad.length} pekerjaan yang belum tepat.`; ctx.mistake(); return; }
     finished = true;
     msg.className = 'reveal';
-    msg.textContent = 'Benar semua. Setiap lapisan mengurus tugasnya sendiri.';
+    msg.textContent = 'Semuanya benar. Setiap lapisan mengurus tugasnya sendiri.';
     done();
   }, 'primary')), msg);
 }
@@ -230,7 +230,7 @@ export default {
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid mengubah nama menjadi alamat IP, membungkus potongan pesan dengan nomor urut dan alamat, menelusuri jalan amplop dengan tabel penerusan, menyusun ulang potongan, dan menghubungkan pekerjaan dengan lapisannya.',
+  goal: 'Murid mengubah nama menjadi alamat IP, membungkus potongan pesan dengan nomor urut dan alamat, dan menelusuri jalan amplop dengan tabel penerusan. Murid juga menyusun ulang potongan pesan dan menghubungkan setiap pekerjaan dengan lapisannya.',
   extraModes: [
     { id: 'bungkus', icon: '📦', label: 'Pembungkus Amplop', desc: 'Ketik pesan dan pilih tujuannya, lalu lihat DNS mencari alamatnya dan pesan dibungkus amplop berlapis.', create: createWrapper },
     { id: 'jaringan', icon: '🛠️', label: 'Gangguan Jaringan', desc: 'Kirim pesan, lalu coba acak urutan tiba, hilangkan satu amplop, atau matikan router, dan lihat apa yang terjadi.', create: createNetwork },
@@ -254,10 +254,10 @@ export default {
       else if (r === 3) routeRound(wrap, ctx, { from: 'perpus', to: 'rani', prompt: 'Server membalas "BUKU SIAP DIAMBIL" ke Rani (10.1.0.12). Antar amplop balasannya dengan mengetuk perangkat satu per satu.', done: next });
       else if (r === 4) routeRound(wrap, ctx, { from: 'joko', to: 'printer', prompt: 'Joko mencetak tugas ke printer.lab (10.2.0.9). Antar amplopnya dengan mengetuk perangkat satu per satu.', done: next });
       else if (r === 5) reorderRound(wrap, ctx, { arrival: [2, 0, 1], done: next });
-      else if (r === 6) ask('Amplop 2 hilang. Server menerima "1 dari 3" dan "3 dari 3". Apa yang terjadi?', [['Dari nomor urut server tahu nomor 2 belum datang dan meminta kirim ulang; ini tugas lapisan Transport', true], ['Server menebak isinya; tugas lapisan Aplikasi'], ['Router mencari amplop yang hilang; tugas lapisan Internet'], ['Pesan dibaca tanpa potongan 2; tidak ada yang mengurus']], 1, el('div', { class: 'ab-amplop-baris' }, wrapAll(MESSAGE, DEVICES.rani.ip, 'perpus.sekolah').map((e, i) => envelope(e, { lost: i === 1 }))));
+      else if (r === 6) ask('Amplop 2 hilang. Server menerima "1 dari 3" dan "3 dari 3". Apa yang terjadi?', [['Dari nomor urut, server tahu bahwa nomor 2 belum datang, lalu meminta kiriman ulang. Ini adalah tugas lapisan Transport', true], ['Server menebak isinya; tugas lapisan Aplikasi'], ['Router mencari amplop yang hilang. Ini adalah tugas lapisan Internet'], ['Pesan dibaca tanpa potongan 2, karena tidak ada yang mengurusnya']], 1, el('div', { class: 'ab-amplop-baris' }, wrapAll(MESSAGE, DEVICES.rani.ip, 'perpus.sekolah').map((e, i) => envelope(e, { lost: i === 1 }))));
       else if (r === 7) layerRound(wrap, ctx, { done: next });
-      else if (r === 8) ask('Rani tetap di Kelas 8A, tetapi sekarang memakai kabel, bukan Wi-Fi. Apa yang berubah?', [['Hanya lapisan jaringan fisik; isi, amplop tengah, dan amplop luar tetap sama', true], ['Alamat IP Rani berubah menjadi 10.2.'], ['Semua lapisan harus diubah'], ['Pesannya dipotong setiap 4 karakter']]);
-      else ask('Di Wi-Fi, perangkat lain bisa menangkap amplop yang lewat. Mana yang tidak boleh dikirim tanpa dikunci (dienkripsi)?', [['Kata sandi dan data pribadi', true], ['Judul buku yang dipinjam saja'], ['Tidak ada; Wi-Fi sekolah selalu aman'], ['Alamat IP server DNS']]);
+      else if (r === 8) ask('Rani tetap di Kelas 8A, tetapi sekarang memakai kabel, bukan Wi-Fi. Apa yang berubah?', [['Hanya lapisan jaringan fisik, sedangkan isi, amplop tengah, dan amplop luar tetap sama', true], ['Alamat IP Rani berubah menjadi 10.2.'], ['Semua lapisan harus diubah'], ['Pesannya dipotong setiap 4 karakter']]);
+      else ask('Di Wi-Fi, perangkat lain bisa menangkap amplop yang lewat. Mana yang tidak boleh dikirim tanpa dikunci (dienkripsi)?', [['Kata sandi dan data pribadi', true], ['Judul buku yang dipinjam saja'], ['Tidak ada, karena Wi-Fi sekolah selalu aman'], ['Alamat IP server DNS']]);
     }
     render();
   },
@@ -304,7 +304,7 @@ function createNetwork(root, ctx) {
   function send() {
     const p = path(DEVICES[from].ip, DEVICES[to].ip, tables(), down);
     const via = p.hops.map(([r, i]) => `${r} (${tables()[r][i][0]} → ${tables()[r][i][1]})`).join(' → ');
-    if (!p.ok) { arrived = null; note = `Tidak sampai: ${p.stop || 'jalan'} mati. ${via ? `Sempat lewat ${via}.` : ''}`; ctx.sound.bad(); } else { arrived = [0, 1, 2]; lost = -1; note = `Sampai lewat ${via}.`; ctx.sound.good(); }
+    if (!p.ok) { arrived = null; note = `Amplop tidak sampai, karena ${p.stop || 'jalan'} mati. ${via ? `Amplop sempat lewat ${via}.` : ''}`; ctx.sound.bad(); } else { arrived = [0, 1, 2]; lost = -1; note = `Sampai lewat ${via}.`; ctx.sound.good(); }
     draw();
   }
   function draw() {
@@ -321,7 +321,7 @@ function createNetwork(root, ctx) {
       el('div', { class: 'kode-baris' }, button('Kirim ✉️', send, 'primary'),
         button('Acak urutan tiba', () => { if (arrived) { arrived = rand.shuffle(arrived); note = `Tiba: ${arrived.map((i) => i + 1).join(', ')}. Dibaca: "${arrived.filter((i) => i !== lost).map((i) => env[i].text).join('')}". Transport menyusun ulang menurut nomor urut.`; draw(); } }, 'small'),
         button('Hilangkan satu', () => { if (arrived) { lost = rand.int(0, 2); note = `Amplop ${lost + 1} hilang. Nomor urut memberi tahu penerima.`; draw(); } }, 'small'),
-        button('Minta kirim ulang', () => { if (arrived && lost >= 0) { note = `Amplop ${lost + 1} dikirim ulang dan tiba.`; lost = -1; ctx.sound.good(); draw(); } }, 'small')),
+        button('Minta kirim ulang', () => { if (arrived && lost >= 0) { note = `Amplop ${lost + 1} dikirim ulang dan sudah tiba.`; lost = -1; ctx.sound.good(); draw(); } }, 'small')),
       el('div', { class: 'kode-baris' }, ...['R1', 'R2', 'R3'].map((r) => button(down.has(r) ? `Nyalakan ${r}` : `Matikan ${r}`, () => { if (down.has(r)) down.delete(r); else down.add(r); arrived = null; draw(); }, 'small')),
         button(backup ? 'Lepas kabel R1–R3' : 'Tambah kabel R1–R3', () => { backup = !backup; arrived = null; note = backup ? 'Kabel cadangan R1–R3 terpasang. R1 mendapat baris "10.3. → R3", R3 mendapat "10.1. → R1".' : 'Kabel cadangan dilepas.'; draw(); }, 'small')));
   }
@@ -352,7 +352,7 @@ function createTeams(root, ctx) {
         const sv = el('div');
         wrap.append(sv);
         const room = Object.keys(DEVICES).filter((d) => routerOf(DEVICES[d].ip) === routerOf(DEVICES[to].ip));
-        choice(sv, { prompt: 'Tim Server: amplop sudah sampai di ruangan. Baca alamat IP tujuannya. Ke perangkat mana amplop ini diserahkan?', ctx, columns: room.length, onRight: () => { score[3]++; show(); ctx.sound.win(); sv.append(el('div', { class: 'kode-baris' }, button('Amplop berikutnya ➜', round, 'primary'))); },
+        choice(sv, { prompt: 'Tim Server, amplop sudah sampai di ruangan. Baca alamat IP tujuannya. Ke perangkat mana amplop ini diserahkan?', ctx, columns: room.length, onRight: () => { score[3]++; show(); ctx.sound.win(); sv.append(el('div', { class: 'kode-baris' }, button('Amplop berikutnya ➜', round, 'primary'))); },
           options: room.map((d) => ({ label: `${DEVICES[d].name} (${DEVICES[d].ip})`, correct: d === to })) });
       },
     });

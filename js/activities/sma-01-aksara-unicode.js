@@ -124,7 +124,7 @@ function packRound(wrap, ctx, cp, done) {
     if (n) return;
     if (k !== n0) {
       ctx.mistake();
-      say(msg, 'bad', k < n0 ? `${k} kotak hanya punya ${RANGES[k - 1][2]} slot x, padahal pita ${sig.length} bit.` : `${k} kotak memang muat, tetapi UTF-8 selalu memakai kotak sesedikit mungkin.`);
+      say(msg, 'bad', k < n0 ? `${k} kotak hanya memiliki ${RANGES[k - 1][2]} slot x, padahal pita ${sig.length} bit.` : `${k} kotak memang muat, tetapi UTF-8 selalu memakai kotak sesedikit mungkin.`);
       return;
     }
     n = k; ctx.sound.good();
@@ -137,7 +137,7 @@ function packRound(wrap, ctx, cp, done) {
     const sizes = slotSizes(n);
     if (p.length !== n) { ctx.mistake(); shake(board); say(msg, 'bad', `Pita harus jadi ${n} potongan, satu untuk tiap kotak. Sekarang ada ${p.length}.`); return; }
     const j = p.findIndex((x, i) => x.length !== sizes[i]);
-    if (j >= 0) { ctx.mistake(); shake(board); say(msg, 'bad', `Potongan ${j + 1} berisi ${p[j].length} bit, tetapi kotak ${j + 1} punya ${sizes[j]} slot kosong.`); return; }
+    if (j >= 0) { ctx.mistake(); shake(board); say(msg, 'bad', `Potongan ${j + 1} berisi ${p[j].length} bit, tetapi kotak ${j + 1} memiliki ${sizes[j]} slot kosong.`); return; }
     placed = true; ctx.sound.good();
     say(msg, 'info', 'Pas! Sekarang baca tiap kotak sebagai heksadesimal (4 bit = 1 angka) dan tempel labelnya.');
     draw();
@@ -404,7 +404,7 @@ function doublerRound(wrap, ctx, num, done) {
   const bits = [];
   const seen = [num];
   let over = false;
-  const msg = el('p', { class: 'reveal info' }, 'Tekan ×2. Bila hasilnya 1 atau lebih, bit 1 keluar; bila kurang dari 1, bit 0 keluar.');
+  const msg = el('p', { class: 'reveal info' }, 'Tekan ×2. Jika hasilnya 1 atau lebih, bit 1 keluar; jika kurang dari 1, bit 0 keluar.');
   const board = el('div', { class: 'kpb-meja' });
   const repeatAt = () => seen.indexOf(rest) < seen.length - 1;
   function times() {
@@ -419,7 +419,7 @@ function doublerRound(wrap, ctx, num, done) {
     if (b !== want) { ctx.mistake(); say(msg, 'bad', `${dec(product)} ${want ? 'sudah' : 'belum'} mencapai 1.`); return; }
     bits.push(b); rest = product % 1000; product = null; seen.push(rest); ctx.sound.good();
     if (rest === 0) { over = true; say(msg, '', `Sisa 0, mesin berhenti: ${dec(num)} = 0,${bits.join('')}₂ dalam ${bits.length} langkah.`); draw(); done(); return; }
-    say(msg, 'info', `Sisa ${dec(rest)}. Lanjutkan, atau tekan 🔁 bila sisa ini pernah muncul.`); draw();
+    say(msg, 'info', `Sisa ${dec(rest)}. Lanjutkan, atau tekan 🔁 jika sisa ini pernah muncul.`); draw();
   }
   function repeat() {
     if (over || product !== null) return;
@@ -446,14 +446,14 @@ function doublerRound(wrap, ctx, num, done) {
 }
 
 const ROUND_HEAD = {
-  pack: ['Kemas Paket', 'Kantor Pos Byte mengirim setiap karakter di dalam kotak byte menurut aturan UTF-8 (1 byte = 8 bit). Nomor karakter, yang disebut titik kode (misalnya U+A9B2), ditulis sebagai pita bit. Satu kotak punya 7 tempat bit, dua kotak 11, tiga kotak 16, dan empat kotak 21. Pilih banyak kotak paling sedikit yang muat, potong pita bit, masukkan ke kotak, lalu tempel label heksa (isi setiap kotak ditulis dengan dua angka 0–9 dan A–F).'],
+  pack: ['Kemas Paket', 'Kantor Pos Byte mengirim setiap karakter di dalam kotak byte menurut aturan UTF-8 (1 byte = 8 bit). Nomor karakter, yang disebut titik kode (misalnya U+A9B2), ditulis sebagai pita bit. Satu kotak memiliki 7 tempat bit, dua kotak 11, tiga kotak 16, dan empat kotak 21. Pilih banyak kotak paling sedikit yang muat, potong pita bit, masukkan ke kotak, lalu tempel label heksa (isi setiap kotak ditulis dengan dua angka 0–9 dan A–F).'],
   unpack: ['Buka Paket', 'Paket datang hanya berlabel heksa. Awalan bit kotak pertama memberi tahu ukuran paket: 0 berarti 1 kotak, 110 berarti 2 kotak, 1110 berarti 3 kotak, dan 11110 berarti 4 kotak. Kotak lanjutan selalu diawali 10. Buka kotak pertama, tentukan berapa kotak untuk satu karakter, lalu tebak karakternya.'],
-  lost: ['Paket Hilang', 'Satu kotak hilang di perjalanan sehingga ada karakter yang rusak. Ingat, kotak lanjutan selalu diawali 10. Buka paket satu per satu. Bila kotak yang seharusnya lanjutan tidak diawali 10, tandai karakter itu rusak dan lanjutkan ke karakter berikutnya. Berhasil bila semua karakter yang utuh terbaca.'],
+  lost: ['Paket Hilang', 'Satu kotak hilang di perjalanan sehingga ada karakter yang rusak. Ingat, kotak lanjutan selalu diawali 10. Buka paket satu per satu. Jika kotak yang seharusnya lanjutan tidak diawali 10, tandai karakter itu rusak dan lanjutkan ke karakter berikutnya. Berhasil jika semua karakter yang utuh terbaca.'],
   ship: ['Ongkos Kirim', 'Dimas mengirim status yang mencampur huruf Latin, aksara Jawa, dan emoji. Ongkos kirim dihitung per byte. Banyak kotak bergantung pada titik kodenya: sampai U+007F 1 kotak, sampai U+07FF 2 kotak, sampai U+FFFF 3 kotak, dan di atasnya 4 kotak. Taruh setiap kartu karakter di nampan yang sesuai, lalu tekan Timbang.'],
-  clock: ['Jam 8 Bit', 'Sensor ruang pembeku mengirim suhu dalam 8 bit, yang hanya punya 256 pola. Dengan aturan komplemen dua, pola 0 sampai 127 berarti bilangan positif dan pola 128 sampai 255 berarti −128 sampai −1, sehingga suhu di bawah nol bisa dikirim. Jam 256 posisi menunjukkan kedua arti itu. Putar token sampai pola bitnya sesuai suhu yang diminta, lalu tekan Kirim.'],
-  sum: ['Jam 8 Bit: Penjumlahan', 'Menjumlah di jam 8 bit berarti memutar token ke depan sebanyak angka yang ditambahkan. Karena hanya ada 256 posisi, token yang melewati puncak kembali ke awal, dan nilai bertandanya bisa melompat dari positif ke negatif. Putar token sesuai tugas, lalu amati apa yang terjadi saat token melewati puncak dan dasar jam.'],
-  frac: ['Mesin Pengganda', 'Sensor juga mengirim angka pecahan, misalnya 0,625, yang harus disimpan dalam biner. Caranya: kalikan pecahan dengan 2. Bila hasilnya 1 atau lebih, bit 1 keluar dan angka 1 dibuang. Bila kurang dari 1, bit 0 keluar. Ulangi dengan sisanya. Bit yang keluar berurutan adalah pecahan binernya.'],
-  boss: ['Emoji Keluarga', 'Emoji keluarga tampak satu gambar, tetapi tersusun dari 5 titik kode: tiga emoji orang yang direkatkan dua ZWJ (penyambung tak terlihat). Taruh setiap kartu di nampan sesuai banyak kotaknya, lalu tekan Timbang. Berhasil bila total byte paket emoji ini tepat.'],
+  clock: ['Jam 8 Bit', 'Sensor ruang pembeku mengirim suhu dalam 8 bit, yang hanya memiliki 256 pola. Dengan aturan komplemen dua, pola 0 sampai 127 berarti bilangan positif dan pola 128 sampai 255 berarti −128 sampai −1, sehingga suhu di bawah nol bisa dikirim. Jam 256 posisi menunjukkan kedua arti itu. Putar token sampai pola bitnya sesuai suhu yang diminta, lalu tekan Kirim.'],
+  sum: ['Jam 8 Bit: Penjumlahan', 'Menjumlah di jam 8 bit berarti memutar token ke depan sebanyak angka yang ditambahkan. Karena hanya ada 256 posisi, token yang melewati puncak kembali ke awal, dan nilai bertandanya bisa melompat dari positif ke negatif. Putar token sesuai tugas, lalu amati apa yang terjadi ketika token melewati puncak dan dasar jam.'],
+  frac: ['Mesin Pengganda', 'Sensor juga mengirim angka pecahan, misalnya 0,625, yang harus disimpan dalam biner. Caranya: kalikan pecahan dengan 2. Jika hasilnya 1 atau lebih, bit 1 keluar dan angka 1 dibuang. Jika kurang dari 1, bit 0 keluar. Ulangi dengan sisanya. Bit yang keluar berurutan adalah pecahan binernya.'],
+  boss: ['Emoji Keluarga', 'Emoji keluarga tampak satu gambar, tetapi tersusun dari 5 titik kode: tiga emoji orang yang direkatkan dua ZWJ (penyambung tidak terlihat). Taruh setiap kartu di nampan sesuai banyak kotaknya, lalu tekan Timbang. Berhasil jika total byte paket emoji ini tepat.'],
 };
 
 export default {

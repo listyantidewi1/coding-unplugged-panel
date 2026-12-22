@@ -188,7 +188,7 @@ function secretRound(wrap, ctx, { root, target, known = false, done }) {
     if (left.length) { ctx.mistake(); shake(count); say(msg, 'bad', `Belum pasti. Masih mungkin: ${left.join(', ')}.`); return; }
     over = true;
     ctx.sound.good();
-    say(msg, 'info', `Benar: setelah ${guessed.length} tebakan (${guessed.join(', ')}) tidak ada kata yang tersisa. Sekarang tanam ${target} di tempatnya: ketuk tanda + yang tepat.`);
+    say(msg, 'info', `Benar. setelah ${guessed.length} tebakan (${guessed.join(', ')}) tidak ada kata yang tersisa. Sekarang tanam ${target} di tempatnya: ketuk tanda + yang tepat.`);
     box.innerHTML = treeSvg(root, { slots: true, lit: guessed, mark });
     draw2();
   }
@@ -315,7 +315,7 @@ function bossRound(wrap, ctx, done) {
     const w = steps[s];
     const n = findNode(root, w);
     draw({ lit: [w], dim: [] });
-    say(msg, 'info', `Cabut ${w}: ia punya dua cabang (${n.l.w} dan ${n.r.w}). Ketuk kata yang naik menggantikannya, yaitu kata terkecil di cabang kanannya.`);
+    say(msg, 'info', `Cabut ${w}: ia memiliki dua cabang (${n.l.w} dan ${n.r.w}). Ketuk kata yang naik menggantikannya, yaitu kata terkecil di cabang kanannya.`);
   };
   delegate(box, '[data-w]', (g) => {
     if (s >= steps.length) return;
@@ -347,12 +347,12 @@ function bossRound(wrap, ctx, done) {
 
 const HEAD04 = {
   tanam: ['Tanam Daun', 'Kamus saku menyimpan kata di pohon pencarian supaya kata cepat ditemukan. Setiap kata yang sudah tertanam menjadi gerbang. Di setiap gerbang, kata yang lebih dulu menurut abjad belok kiri (◀ sebelum) dan kata yang sesudahnya belok kanan (▶ sesudah), sampai menemukan tempat kosong. Antar setiap kartu kata dari akar sampai mendarat.'],
-  rahasia: ['Kata Rahasia', 'Mesin menyembunyikan satu kata dari kamus. Setiap kali kamu mengetuk sebuah kata, mesin menjawab apakah kata rahasianya sebelum atau sesudah kata itu menurut abjad. Mulailah dari akar pohon dan turun mengikuti jawabannya. Berhasil bila kata ditemukan dalam batas hemat.'],
-  segara: ['Kata yang Hilang', 'Kata segara (laut) belum ada di kamus. Cari dulu di pohon seperti biasa dengan mengetuk kata untuk dibandingkan. Bila jalannya sampai di tempat kosong, berarti kata itu memang tidak ada. Tekan Tidak ada di kamus, lalu tanam segara di tempat kosong itu.'],
-  cetak: ['Mesin Cetak', 'Kamus harus dicetak urut abjad. Mesin cetak memakai aturan kiri, simpul, kanan: cetak seluruh cabang kiri lebih dulu, lalu kata di simpul itu, lalu seluruh cabang kanan. Ketuk kata sesuai aturan ini. Berhasil bila kertas berisi semua kata dengan urutan abjad.'],
+  rahasia: ['Kata Rahasia', 'Mesin menyembunyikan satu kata dari kamus. Setiap kali kamu mengetuk sebuah kata, mesin menjawab apakah kata rahasianya sebelum atau sesudah kata itu menurut abjad. Mulailah dari akar pohon dan turun mengikuti jawabannya. Berhasil jika kata ditemukan dalam batas hemat.'],
+  segara: ['Kata yang Hilang', 'Kata segara (laut) belum ada di kamus. Cari dulu di pohon seperti biasa dengan mengetuk kata untuk dibandingkan. Jika jalannya sampai di tempat kosong, berarti kata itu memang tidak ada. Tekan Tidak ada di kamus, lalu tanam segara di tempat kosong itu.'],
+  cetak: ['Mesin Cetak', 'Kamus harus dicetak urut abjad. Mesin cetak memakai aturan kiri, simpul, kanan: cetak seluruh cabang kiri lebih dulu, lalu kata di simpul itu, lalu seluruh cabang kanan. Ketuk kata sesuai aturan ini. Berhasil jika kertas berisi semua kata dengan urutan abjad.'],
   miring: ['Kiriman Urut Abjad', 'Hari ini kartu kata datang sudah urut abjad. Tanam setiap kartu dengan mengetuk ◀ sebelum atau sesudah ▶ seperti biasa, lalu perhatikan bentuk pohonnya. Bandingkan banyak tingkatnya dengan pohon di Misi 1.'],
   pendek: ['Pohon Terpendek', 'Bentuk pohon bergantung pada urutan kata ditanam: kata yang ditanam lebih dulu duduk lebih tinggi. Pohon yang rendah membuat pencarian cepat. Ketuk kata satu per satu untuk menentukan urutan tanamnya, dan buat pohon serendah mungkin.'],
-  boss: ['Cabut Kata Bercabang Dua', 'Dua kata harus dicabut dari kamus tanpa merusak urutan abjad. Kata yang punya dua cabang tidak bisa dicabut begitu saja, karena cabangnya akan terlepas. Gantikan dengan kata terkecil di cabang kanannya. Berhasil bila cetakan kamus tetap urut abjad.'],
+  boss: ['Cabut Kata Bercabang Dua', 'Dua kata harus dicabut dari kamus tanpa merusak urutan abjad. Kata yang memiliki dua cabang tidak bisa dicabut begitu saja, karena cabangnya akan terlepas. Gantikan dengan kata terkecil di cabang kanannya. Berhasil jika cetakan kamus tetap urut abjad.'],
 };
 
 export default {
@@ -365,7 +365,7 @@ export default {
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid menanam kata ke pohon pencarian biner melewati gerbang kiri–kanan, menemukan kata rahasia dengan tebakan sesedikit mungkin, mencetak kamus urut abjad dengan penelusuran kiri–simpul–kanan, membandingkan pohon miring dengan pohon terpendek, dan mencabut kata yang punya dua cabang.',
+  goal: 'Murid menanam kata ke pohon pencarian biner melewati gerbang kiri–kanan, menemukan kata rahasia dengan tebakan sesedikit mungkin, mencetak kamus urut abjad dengan penelusuran kiri–simpul–kanan, membandingkan pohon miring dengan pohon terpendek, dan mencabut kata yang memiliki dua cabang.',
   extraModes: [
     { id: 'kamus', icon: '📖', label: 'Kamus Sendiri', desc: 'Ketik kata-kata bahasa daerah setempat dan artinya. Pohon dibangun menurut urutan datang, lalu cari kata dan telusuri pohonnya.', create: createOwn },
     { id: 'giliran', icon: '🔁', label: 'Pendek lawan Tinggi', desc: 'Dua tim bergantian memilih kata berikutnya: satu tim berusaha membuat pohon terpendek, tim lain tertinggi, lalu peran ditukar.', create: createTeams },
@@ -390,7 +390,7 @@ export default {
       else if (r === 4) { head('segara', 2); secretRound(wrap, ctx, { root: full(), target: 'segara', known: true, done: () => next(4600) }); }
       else if (r === 5) { head('tanam', 1); plantRound(wrap, ctx, { words: mix, done: () => next(4600), end: (t) => `${mix.length} kata, ${height(t)} tingkat. Urutan datang yang berbeda menumbuhkan pohon yang berbeda.` }); }
       else if (r === 6) { head('rahasia', 2); secretRound(wrap, ctx, { root: full(), target: secret, done: () => next(4200) }); }
-      else if (r === 7) { head('miring', 4); plantRound(wrap, ctx, { words: [...URUTAN].sort().slice(0, 6), done: () => next(6000), end: (t) => `Pohon miring: 6 kata, ${height(t)} tingkat, seperti daftar biasa. Jika 15 kata datang urut abjad, pohonnya 15 tingkat dan mencari watu butuh 15 perbandingan.` }); }
+      else if (r === 7) { head('miring', 4); plantRound(wrap, ctx, { words: [...URUTAN].sort().slice(0, 6), done: () => next(6000), end: (t) => `Pohon miring: 6 kata, ${height(t)} tingkat, seperti daftar biasa. Jika 15 kata datang urut abjad, pohonnya 15 tingkat dan mencari watu membutuhkan 15 perbandingan.` }); }
       else if (r === 8) { head('pendek', 4); shortRound(wrap, ctx, race ? { words: ['alas', 'dalan', 'iwak', 'kali', 'lemah', 'omah', 'udan'], maxH: 3, done: () => next(4600) } : { words: URUTAN, maxH: 4, done: () => next(4600) }); }
       else { head('boss', 'Bos'); bossRound(wrap, ctx, () => next(4600)); }
     }
@@ -456,7 +456,7 @@ function createTeams(root, ctx) {
   const pts = [0, 0];
   let game = 0;
   function play() {
-    if (game >= 2) return finishBoard(wrap, ctx, { title: 'Dua babak selesai. Poin: tinggi pohon saat menjadi Tim Tinggi, ditambah 16 − tinggi saat menjadi Tim Pendek.', pts, again: () => { pts[0] = 0; pts[1] = 0; game = 0; play(); } });
+    if (game >= 2) return finishBoard(wrap, ctx, { title: 'Dua babak selesai. Poin: tinggi pohon ketika menjadi Tim Tinggi, ditambah 16 − tinggi ketika menjadi Tim Pendek.', pts, again: () => { pts[0] = 0; pts[1] = 0; game = 0; play(); } });
     const tall = game % 2;
     const words = [...URUTAN].sort();
     let tree = null;
@@ -475,7 +475,7 @@ function createTeams(root, ctx) {
         if (used.length === words.length) {
           const h = height(tree);
           pts[tall] += h; pts[1 - tall] += 16 - h;
-          say(msg, '', `Tinggi akhir ${h}. Tim ${tall + 1} +${h}, Tim ${2 - tall} +${16 - h}.`);
+          say(msg, '', `Tinggi akhir ${h}. Tim ${tall + 1} mendapat ${h} poin, Tim ${2 - tall} +${16 - h}.`);
           game++;
           setTimeout(play, 3200);
         }

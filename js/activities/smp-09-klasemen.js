@@ -53,19 +53,19 @@ export function randomTournament(rand) {
 export default {
   id: 'smp-09-klasemen',
   title: 'Klasemen Futsal Antarkelas',
-  topic: 'Pengurutan: aturan bertingkat, pengurutan gelembung, dan stabil',
+  topic: 'Pengurutan: aturan bertingkat, pengurutan gelembung, dan pengurutan stabil',
   jenjang: 'smp',
   age: '13–15 tahun',
   icon: '⚽',
   source: { name: 'CS Unplugged: Sorting Algorithms', url: 'https://www.csunplugged.org/en/topics/sorting-algorithms/' },
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid menyusun tabel klasemen, mengurutkan dengan aturan bertingkat, menjalankan pengurutan gelembung dan menghitung perbandingan, serta memakai pengurutan stabil berulang dengan urutan kolom yang benar.',
+  goal: 'Murid menyusun tabel klasemen, mengurutkannya dengan aturan bertingkat, serta menjalankan pengurutan gelembung sambil menghitung perbandingannya. Murid juga memakai pengurutan stabil berulang dengan urutan kolom yang benar.',
   extraModes: [
-    { id: 'penghitung', icon: '🧮', label: 'Penghitung Klasemen', desc: 'Isi baris tim dari hasil pertandingan. Tombol Turnamen baru membuat hasil acak.', create: createCounter },
+    { id: 'penghitung', icon: '🧮', label: 'Penghitung Klasemen', desc: 'Isi baris tim dari hasil pertandingan. Tombol "Turnamen baru" membuat hasil pertandingan yang acak.', create: createCounter },
     { id: 'gelembung', icon: '🫧', label: 'Kartu Gelembung', desc: 'Untuk setiap dua kartu yang menyala, putuskan apakah keduanya ditukar atau dibiarkan.', create: createBubble },
-    { id: 'kolom', icon: '↕️', label: 'Urutkan menurut Kolom', desc: 'Ketuk judul kolom untuk mengurutkan secara stabil. Coba GM → SG → Poin dan sebaliknya.', create: createColumns },
-    { id: 'tim', icon: '🤝', label: 'Gelembung Bergiliran', desc: 'Tim bergantian memutuskan satu perbandingan. Keputusan salah mengurangi skor.', create: createTeams },
+    { id: 'kolom', icon: '↕️', label: 'Urutkan menurut Kolom', desc: 'Ketuk judul kolom untuk mengurutkan secara stabil. Coba urutan GM, SG, lalu Poin, kemudian coba kebalikannya.', create: createColumns },
+    { id: 'tim', icon: '🤝', label: 'Gelembung Bergiliran', desc: 'Tim bergantian memutuskan satu perbandingan. Keputusan yang salah mengurangi skor.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act klasemen' });
@@ -81,12 +81,12 @@ export default {
       else if (r === 1) rowRound(wrap, ctx, { team: '8B', matches: MATCHES, done: next });
       else if (r === 2) rankRound(wrap, ctx, { table, done: next });
       else if (r === 3) bubbleRound(wrap, ctx, { table, start: TEAMS, done: next });
-      else if (r === 4) ask('Pengurutan gelembung tadi butuh berapa perbandingan dan pertukaran?', [['12 perbandingan, 5 pertukaran', true], ['15 perbandingan, 5 pertukaran'], ['12 perbandingan, 3 pertukaran'], ['5 perbandingan, 12 pertukaran']], 2);
+      else if (r === 4) ask('Berapa perbandingan dan pertukaran yang dibutuhkan oleh pengurutan gelembung tadi?', [['12 perbandingan, 5 pertukaran', true], ['15 perbandingan, 5 pertukaran'], ['12 perbandingan, 3 pertukaran'], ['5 perbandingan, 12 pertukaran']], 2);
       else if (r === 5) ask('Mengapa putaran ke-2 cukup 4 perbandingan saja?', [['Sesudah putaran 1, kartu terbawah (9B) pasti sudah di ujung kanan', true], ['Karena putaran 2 selalu lebih cepat'], ['Karena 7A sudah di tempatnya'], ['Karena ada dua tim dengan poin sama']]);
-      else if (r === 6) ask('Bila klasemen hanya memakai poin, tim mana yang tidak bisa dipisahkan?', [['7A, 8A, 9A (8 poin) serta 7B dan 8B (7 poin)', true], ['Hanya 7B dan 8B'], ['8A dan 9B'], ['Semua tim bisa dipisahkan']], 1, standingsView(table, TEAMS));
+      else if (r === 6) ask('Jika klasemen hanya memakai poin, tim mana yang tidak bisa dipisahkan?', [['7A, 8A, 9A (8 poin) serta 7B dan 8B (7 poin)', true], ['Hanya 7B dan 8B'], ['8A dan 9B'], ['Semua tim bisa dipisahkan']], 1, standingsView(table, TEAMS));
       else if (r === 7) columnRound(wrap, ctx, { table, done: next });
-      else if (r === 8) ask('Pada pengurutan gelembung, kartu ditukar hanya bila kiri benar-benar harus di bawah. Bisakah dua tim yang nilainya persis sama bertukar tempat?', [['Tidak bisa, jadi pengurutan ini stabil', true], ['Bisa, jadi pengurutan ini stabil'], ['Bisa, jadi pengurutan ini tidak stabil'], ['Tidak bisa, jadi pengurutan ini tidak stabil']]);
-      else ask('Liga 20 tim diurutkan dengan pengurutan gelembung. Paling banyak berapa perbandingan?', [[190, true], [400], [20], [380]], 4);
+      else if (r === 8) ask('Pada pengurutan gelembung, kartu ditukar hanya jika kartu kiri benar-benar harus di bawah. Bisakah dua tim yang nilainya persis sama bertukar tempat?', [['Tidak bisa, jadi pengurutan ini stabil', true], ['Bisa, jadi pengurutan ini stabil'], ['Bisa, jadi pengurutan ini tidak stabil'], ['Tidak bisa, jadi pengurutan ini tidak stabil']]);
+      else ask('Liga 20 tim diurutkan dengan pengurutan gelembung. Berapa perbandingan yang diperlukan paling banyak?', [[190, true], [400], [20], [380]], 4);
     }
     render();
   },
@@ -124,14 +124,14 @@ function rowRound(wrap, ctx, { team, matches, done }) {
   const pad = el('div', { class: 'keys keypad' }, [...'1234567890'].map((d) => onTap(el('button', { class: 'key', type: 'button' }, d), () => type(d))),
     onTap(el('button', { class: 'key', type: 'button', 'aria-label': 'minus' }, '±'), () => type('−')),
     onTap(el('button', { class: 'key wide', type: 'button', 'aria-label': 'hapus' }, '⌫'), () => { vals[focus] = undefined; draw(); }));
-  wrap.append(el('p', { class: 'prompt' }, `Ini hasil semua pertandingan futsal antarkelas. Menang 3 poin, seri 1 poin, kalah 0. Lengkapi baris ${team} di tabel klasemen: main, menang, seri, kalah, gol, dan poin. Lalu tekan Periksa.`), matchList(matches, team), row,
+  wrap.append(el('p', { class: 'prompt' }, `Ini adalah hasil semua pertandingan futsal antarkelas. Tim yang menang mendapat 3 poin, seri 1 poin, dan kalah 0 poin. Lengkapi baris ${team} di tabel klasemen, yaitu jumlah main, menang, seri, kalah, gol, dan poin. Lalu tekan Periksa.`), matchList(matches, team), row,
     el('div', { class: 'kode-baris' }, pad, button('Periksa', () => {
       if (finished) return;
       const wrong = COLS.map(([k]) => k).filter((k) => vals[k] !== want[k]);
-      if (wrong.length) { draw(wrong); msg.className = 'reveal bad'; msg.textContent = `${wrong.length} sel belum tepat.`; ctx.mistake(); return; }
+      if (wrong.length) { draw(wrong); msg.className = 'reveal bad'; msg.textContent = `Ada ${wrong.length} sel yang belum tepat.`; ctx.mistake(); return; }
       finished = true;
       msg.className = 'reveal';
-      msg.textContent = `Benar: ${team} main ${want.M}, menang ${want.Me}, seri ${want.S}, kalah ${want.K}, SG ${sg(want.SG)}, ${want.P} poin.`;
+      msg.textContent = `Benar. ${team} main ${want.M}, menang ${want.Me}, seri ${want.S}, kalah ${want.K}, memiliki SG ${sg(want.SG)}, dan mendapat ${want.P} poin.`;
       done();
     }, 'primary')), msg);
 }
@@ -142,7 +142,7 @@ function rankRound(wrap, ctx, { table, done }) {
   let picked = [];
   let finished = false;
   const stage = el('div');
-  const msg = el('p', { class: 'reveal info' }, 'Poin dulu; bila sama, selisih gol; bila masih sama, gol memasukkan.');
+  const msg = el('p', { class: 'reveal info' }, 'Lihat poinnya dulu. Jika sama, lihat selisih golnya. Jika masih sama, lihat gol memasukkannya.');
   function draw() {
     stage.replaceChildren(standingsView(table, TEAMS),
       el('div', { class: 'kls-peringkat' }, ...want.map((_, k) => el('span', { class: 'kls-slot' }, el('small', null, k + 1), picked[k] || ''))),
@@ -150,14 +150,14 @@ function rankRound(wrap, ctx, { table, done }) {
   }
   function check() {
     if (picked.length < 6) return;
-    if (picked.join() !== want.join()) { msg.className = 'reveal bad'; msg.textContent = `Belum tepat: ${picked.join(', ')}. Ketuk Ulang.`; ctx.mistake(); shake(stage); return; }
+    if (picked.join() !== want.join()) { msg.className = 'reveal bad'; msg.textContent = `Belum tepat. Urutanmu adalah ${picked.join(', ')}. Ketuk Ulang untuk mencoba lagi.`; ctx.mistake(); shake(stage); return; }
     finished = true;
     msg.className = 'reveal';
-    msg.textContent = `Benar: ${want.join(', ')}.`;
+    msg.textContent = `Benar, urutannya adalah ${want.join(', ')}.`;
     done();
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Susun klasemen. Urutkan menurut poin. Jika poinnya sama, lihat selisih gol (SG), lalu gol memasukkan (GM). Ketuk tim dari peringkat 1 sampai 6.'), stage, msg);
+  wrap.append(el('p', { class: 'prompt' }, 'Susun klasemen. Urutkan menurut poin. Jika poinnya sama, lihat selisih gol (SG). Jika masih sama, lihat gol memasukkan (GM). Ketuk tim dari peringkat 1 sampai 6.'), stage, msg);
 }
 
 const card = (table, x, cls = '') => el('div', { class: `kls-kartu t${TEAMS.indexOf(x)} ${cls}` }, el('b', null, x), el('small', null, `${table[x].P} poin`), el('small', null, `SG ${sg(table[x].SG)}`), el('small', null, `GM ${table[x].GM}`));
@@ -172,7 +172,7 @@ function bubbleRound(wrap, ctx, { table, start, done, decide }) {
   let finished = false;
   const stage = el('div', { class: 'kls-gelembung' });
   const info = el('p', { class: 'kls-hitung' });
-  const msg = el('p', { class: 'reveal info' }, 'Tukar bila kartu kiri seharusnya di bawah kartu kanan.');
+  const msg = el('p', { class: 'reveal info' }, 'Tukar jika kartu kiri seharusnya di bawah kartu kanan.');
   function draw() {
     const s = steps[k];
     stage.replaceChildren(el('div', { class: 'kls-baris' }, order.map((x, i) => card(table, x, s && (i === s.i || i === s.i + 1) ? 'nyala' : s && i >= order.length - s.pass ? 'tetap' : ''))),
@@ -183,7 +183,7 @@ function bubbleRound(wrap, ctx, { table, start, done, decide }) {
     if (finished) return;
     const s = steps[k];
     if (decide && !decide(swap === s.swap)) { draw(); return; }
-    if (swap !== s.swap) { msg.className = 'reveal bad'; msg.textContent = s.swap ? `${order[s.i]} seharusnya di bawah ${order[s.i + 1]}: tukar.` : `${order[s.i]} sudah benar di atas ${order[s.i + 1]}: biarkan.`; ctx.mistake(); shake(stage); if (!decide) return; }
+    if (swap !== s.swap) { msg.className = 'reveal bad'; msg.textContent = s.swap ? `${order[s.i]} seharusnya di bawah ${order[s.i + 1]}, jadi keduanya ditukar.` : `${order[s.i]} sudah benar di atas ${order[s.i + 1]}, jadi keduanya dibiarkan.`; ctx.mistake(); shake(stage); if (!decide) return; }
     if (s.swap) { [order[s.i], order[s.i + 1]] = [order[s.i + 1], order[s.i]]; swaps++; passSwaps[s.pass] = (passSwaps[s.pass] || 0) + 1; }
     k++;
     ctx.sound.tap();
@@ -199,7 +199,7 @@ function bubbleRound(wrap, ctx, { table, start, done, decide }) {
     draw();
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Pengurutan gelembung: kartu tim mula-mula urut abjad. Bandingkan dua kartu yang menyala. Tekan Tukar jika kartu kiri seharusnya di bawah kartu kanan, atau Biarkan jika tidak.'), info, stage, msg);
+  wrap.append(el('p', { class: 'prompt' }, 'Kita memakai pengurutan gelembung. Mula-mula kartu tim urut abjad. Bandingkan dua kartu yang menyala. Tekan Tukar jika kartu kiri seharusnya di bawah kartu kanan, atau Biarkan jika tidak.'), info, stage, msg);
 }
 
 // Sort by columns (stable) until the table matches the ranking.
@@ -209,7 +209,7 @@ function columnRound(wrap, ctx, { table, done, free }) {
   const hist = [];
   let finished = false;
   const stage = el('div');
-  const msg = el('p', { class: 'reveal info' }, 'Ketuk judul kolom untuk mengurutkan (besar ke kecil, stabil). Coba GM, lalu SG, lalu Poin.');
+  const msg = el('p', { class: 'reveal info' }, 'Ketuk judul kolom untuk mengurutkannya secara stabil dari besar ke kecil. Coba GM, lalu SG, lalu Poin.');
   function draw() {
     stage.replaceChildren(standingsView(table, order, { onHead: (c) => sortCol(c) }),
       el('div', { class: 'kode-baris' }, el('span', { class: 'small-note' }, hist.length ? `Langkah: ${hist.join(' → ')}` : 'Mulai dari urutan abjad.'), button('Mulai ulang', () => { order = [...TEAMS]; hist.length = 0; msg.className = 'reveal info'; msg.textContent = 'Kembali ke urutan abjad.'; draw(); }, 'small')));
@@ -222,12 +222,12 @@ function columnRound(wrap, ctx, { table, done, free }) {
     draw();
     const ok = order.join() === want.join();
     msg.className = ok ? 'reveal' : 'reveal info';
-    msg.textContent = `${order.join(', ')}${ok ? ' — sama dengan klasemen!' : ''}`;
+    msg.textContent = `${order.join(', ')}${ok ? '. Urutannya sama dengan klasemen!' : ''}`;
     if (ok && hist.length >= 3 && !free) {
       finished = true;
-      msg.textContent = `${order.join(', ')}: sama dengan klasemen. Aturan terpenting (Poin) diurutkan paling akhir.`;
+      msg.textContent = `${order.join(', ')}. Urutan ini sama dengan klasemen, karena aturan yang terpenting (Poin) diurutkan paling akhir.`;
       done();
-    } else if (!ok && hist.length >= 3 && !free) { msg.className = 'reveal bad'; msg.textContent = `${order.join(', ')}: belum sama dengan klasemen. Pengurutan terakhir paling menentukan. Mulai ulang.`; ctx.mistake(); }
+    } else if (!ok && hist.length >= 3 && !free) { msg.className = 'reveal bad'; msg.textContent = `${order.join(', ')}. Urutan ini belum sama dengan klasemen. Pengurutan yang terakhir paling menentukan. Mulailah lagi dari awal.`; ctx.mistake(); }
   }
   draw();
   wrap.append(el('p', { class: 'prompt' }, 'Urutkan tabel tiga kali dengan mengetuk judul kolom yang bertanda ↓, sampai urutannya sama dengan klasemen. Pikirkan kolom mana yang harus diurutkan lebih dulu.'), stage, msg);

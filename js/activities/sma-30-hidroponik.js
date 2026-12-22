@@ -75,7 +75,7 @@ export const msgText = (e) => `kebun/${e[2]} ${fmt(e[2], e[3])}`;
 export function testResult(x) { const { out } = controller('suhu', x, true); return !out.length ? 'tidak ada' : out[0][0] === 'peringatan' ? 'peringatan sensor rusak' : `kipas ${out[0][1]}`; }
 export const TEST_OPTS = ['tidak ada', 'kipas NYALA', 'kipas MATI', 'peringatan sensor rusak'];
 
-export const REQS = [['a', 'Kirim peringatan ke ponsel ketua RT bila tinggi air lebih dari 2 meter', 'f'], ['b', 'Bunyikan sirene di balai desa bila tinggi air lebih dari 3 meter', 'f'], ['c', 'Tetap bekerja saat listrik padam (baterai atau panel surya)', 'a'], ['d', 'Sirene tidak berbunyi hanya karena satu pembacaan yang salah', 'a'], ['e', 'Memberi tahu bila sensor tidak mengirim data', 'a'], ['f', 'Dasbor berwarna biru supaya menarik', 'x']];
+export const REQS = [['a', 'Kirim peringatan ke ponsel ketua RT jika tinggi air lebih dari 2 meter', 'f'], ['b', 'Bunyikan sirene di balai desa jika tinggi air lebih dari 3 meter', 'f'], ['c', 'Tetap bekerja ketika listrik padam (baterai atau panel surya)', 'a'], ['d', 'Sirene tidak berbunyi hanya karena satu pembacaan yang salah', 'a'], ['e', 'Memberi tahu jika sensor tidak mengirim data', 'a'], ['f', 'Dasbor berwarna biru supaya menarik', 'x']];
 const REQ_OPTS = [['f', 'Yang dilakukan'], ['a', 'Syarat keandalan'], ['x', 'Bukan kebutuhan']];
 const REQ_WHY = { f: 'Ini hal yang harus dilakukan sistem.', a: 'Ini syarat supaya sistem tetap bisa diandalkan.', x: 'Warna tidak disebut di kartu kebutuhan dan tidak membuat warga lebih aman.' };
 
@@ -195,21 +195,21 @@ export const PICKS = [['pompa', 'NYALA', '⛲ pompa NYALA'], ['pompa', 'MATI', '
 const pickKey = ([d, v]) => (d === 'peringatan' ? 'peringatan' : `${d} ${v}`);
 export const HARM = { K7: 'Kipas mati padahal larutan makin panas: satu daun layu!', K10: 'Tandon sudah penuh, tetapi pompa tetap mati: satu daun layu!' };
 export const NUMS = [-127, 0, 20, 28, 30, 50, 100];
-export const SAFETY = [['pelampung', '🎚️ Saklar pelampung di tandon', true, 'Saklar pelampung memutus listrik pompa langsung, tanpa jaringan.'], ['dasbor3', '🖥 Dasbor ketiga', false, 'Dasbor juga butuh jaringan dan hanya menampilkan.'], ['ponsel2', '📱 Ponsel tambahan', false, 'Ponsel juga butuh jaringan; perintah yang hilang tetap hilang.']];
+export const SAFETY = [['pelampung', '🎚️ Saklar pelampung di tandon', true, 'Saklar pelampung memutus listrik pompa langsung, tanpa jaringan.'], ['dasbor3', '🖥 Dasbor ketiga', false, 'Dasbor juga membutuhkan jaringan dan hanya menampilkan.'], ['ponsel2', '📱 Ponsel tambahan', false, 'Ponsel juga membutuhkan jaringan; perintah yang hilang tetap hilang.']];
 export const SLOTS7 = [['sensor', 'Sensor'], ['awas', 'Ambang peringatan'], ['sirene', 'Ambang sirene'], ['tahan', 'Anti salah baca'], ['valid', 'Batas validasi'], ['pengawas', 'Pengawas'], ['daya', 'Daya cadangan']];
-export const CARDS7 = [['c1', 'sensor', '📏 Sensor tinggi air sungai', true], ['c2', 'sensor', '🌡 Sensor suhu air', false, 'Yang perlu diukur tinggi air, bukan suhu.'], ['c3', 'awas', '> 2 m: peringatan ke ponsel ketua RT', true], ['c4', 'awas', '> 1 m: peringatan ke semua warga', false, 'Kebutuhannya 2 m; 1 m membuat peringatan terlalu sering sehingga diabaikan.'], ['c5', 'sirene', '> 3 m: sirene di balai desa', true], ['c6', 'tahan', 'Sirene bila dua pembacaan berturut-turut > 3 m', true], ['c7', 'tahan', 'Sirene langsung pada satu pembacaan > 3 m', false, 'Satu pembacaan salah bisa membunyikan sirene dan membuat warga panik.'], ['c8', 'valid', '< 0 m atau > 8 m: peringatan "sensor rusak?"', true], ['c9', 'pengawas', 'Tanpa pesan lebih dari 30 menit: peringatan', true], ['c10', 'daya', '🔋 Baterai cadangan dan panel surya', true], ['c11', 'daya', '🎨 Dasbor berwarna biru', false, 'Warna tidak membuat sistem tetap hidup saat listrik padam.']];
+export const CARDS7 = [['c1', 'sensor', '📏 Sensor tinggi air sungai', true], ['c2', 'sensor', '🌡 Sensor suhu air', false, 'Yang perlu diukur tinggi air, bukan suhu.'], ['c3', 'awas', '> 2 m: peringatan ke ponsel ketua RT', true], ['c4', 'awas', '> 1 m: peringatan ke semua warga', false, 'Kebutuhannya 2 m; 1 m membuat peringatan terlalu sering sehingga diabaikan.'], ['c5', 'sirene', '> 3 m: sirene di balai desa', true], ['c6', 'tahan', 'Sirene jika dua pembacaan berturut-turut > 3 m', true], ['c7', 'tahan', 'Sirene langsung pada satu pembacaan > 3 m', false, 'Satu pembacaan salah bisa membunyikan sirene dan membuat warga panik.'], ['c8', 'valid', '< 0 m atau > 8 m: peringatan "sensor rusak?"', true], ['c9', 'pengawas', 'Tanpa pesan lebih dari 30 menit: peringatan', true], ['c10', 'daya', '🔋 Baterai cadangan dan panel surya', true], ['c11', 'daya', '🎨 Dasbor berwarna biru', false, 'Warna tidak membuat sistem tetap hidup ketika listrik padam.']];
 export const STORMS = [['b1', 'Tinggi air 1,5 m', 'tidak', 'Di bawah 2 m: tidak ada tindakan.'], ['b2', 'Tinggi air 2,4 m', 'awas', 'Lebih dari 2 m: peringatan ke ponsel ketua RT.'], ['b3', '3,2 m, lalu 3,4 m', 'sirene', 'Dua pembacaan berturut-turut lebih dari 3 m: sirene menyala pada pembacaan kedua.'], ['b4', 'Satu pembacaan 9,9 m', 'rusak', 'Di luar 0–8 m: peringatan sensor rusak, sirene tidak menyala.'], ['b5', 'Listrik padam, sensor diam 30 menit', 'diam', 'Pengawas memberi peringatan karena tidak ada pesan.']];
 export const OUTCOMES = [['tidak', '😴 Tidak ada'], ['awas', '⚠️ Peringatan'], ['sirene', '🚨 Sirene'], ['rusak', '🔧 Sensor rusak?'], ['diam', '⏱️ Pengawas']];
 export const QUOTA = [[3, 'sensor'], [6, 'pesan per jam'], [24, 'jam'], [50, 'byte per pesan'], [30, 'hari']];
 export const QUOTA_CHIPS = [3, 6, 24, 50, 30, 10, 60, 12];
-export const SAVERS = [['ubah', 'Kirim hanya bila nilai berubah cukup banyak, ditambah pesan rutin setiap 30 menit', true, 'Pesan jauh berkurang, dan pengawas tetap tahu sensor masih hidup.'], ['pengawas', 'Matikan pengawas supaya pesan rutin tidak perlu', false, 'Tanpa pengawas, sensor yang mati tidak ketahuan.'], ['jarang', 'Kirim setiap 6 jam saja', false, 'Air bisa habis dalam 6 jam tanpa ada yang tahu.']];
+export const SAVERS = [['ubah', 'Kirim hanya jika nilai berubah cukup banyak, ditambah pesan rutin setiap 30 menit', true, 'Pesan jauh berkurang, dan pengawas tetap tahu sensor masih hidup.'], ['pengawas', 'Matikan pengawas supaya pesan rutin tidak perlu', false, 'Tanpa pengawas, sensor yang mati tidak ketahuan.'], ['jarang', 'Kirim setiap 6 jam saja', false, 'Air bisa habis dalam 6 jam tanpa ada yang tahu.']];
 const HEAD30 = {
   perangkat: ['Kenali Perangkat', 'Kebun hidroponik dijaga perangkat IoT: sensor membaca keadaan, pengendali menjalankan aturan, aktuator seperti pompa dan kipas bergerak, perantara pesan meneruskan data, dan dasbor menampilkannya. Seret setiap perangkat ke jenisnya, lalu langgankan dasbor kedua ke perantara pesan.'],
   hari1: ['Hari Pertama: Pagi', 'Hari pertama kebun dimulai. Setiap kejadian (K1, K2, dan seterusnya) adalah pesan dari sensor. Pengendali membaca pesan, mencocokkannya dengan aturan, lalu mengirim perintah ke pompa atau kipas. Isi kotak keluar pengendali sesuai aturan untuk K1–K3, lalu jalankan.'],
   hari2: ['Hari Pertama: Siang', 'Siang hari, suhu dan air berubah. Isi kotak keluar pengendali sesuai aturan untuk kejadian K4–K6, lalu jalankan dan perhatikan daun kebun.'],
   hari3: ['Hari Pertama: Sore', 'Sore hari ada daun yang layu, padahal pengendali selalu mengikuti aturan. Jalankan kejadian K7–K10, lalu tunjuk kejadian yang membuat daun layu.'],
   bug: ['Buru Bug Sensor', 'Sensor suhu yang kabelnya lepas mengirim nilai −127, dan aturan lama mematikan kipas karena mengira udaranya dingin. Validasi berarti menolak nilai yang tidak masuk akal. Pasang batas validasi supaya nilai −127 dianggap sensor rusak, bukan suhu sungguhan.'],
-  hilang: ['Pesan yang Hilang', 'Bila jaringan putus, pesan sensor tidak sampai dan pengendali tidak tahu ada masalah. Pesan rutin dan pengawas membuat diamnya sensor ketahuan. Nyalakan pesan rutin dan pengawas, lalu pasang pengaman yang tetap bekerja tanpa jaringan.'],
+  hilang: ['Pesan yang Hilang', 'Jika jaringan putus, pesan sensor tidak sampai dan pengendali tidak tahu ada masalah. Pesan rutin dan pengawas membuat diamnya sensor ketahuan. Nyalakan pesan rutin dan pengawas, lalu pasang pengaman yang tetap bekerja tanpa jaringan.'],
   batas: ['Uji Nilai Batas', 'Nilai batas adalah nilai tepat di tepi aturan, misalnya 30 atau 28, tempat bug paling sering bersembunyi. Seret tujuh nilai uji ke hasil yang akan diberikan aturan suhu versi 2.'],
   sungai: ['Rancang Pemantau Sungai', 'Sekarang rancang perangkat IoT sendiri: pemantau banjir sungai Desa Sukamakmur. Rakit dari kartu blok, mulai dari sensor, ambang peringatan, ambang sirene, sampai pengaman yang sudah kamu pelajari.'],
   badai: ['Uji Badai', 'Uji rancangan pemantau sungai dengan keadaan buruk, seperti listrik padam atau sensor salah baca. Seret setiap kartu badai ke hasil yang akan terjadi pada rakitanmu.'],
@@ -329,8 +329,8 @@ function lostRound(area, ctx, { oops, done }) {
   let routine = false; let wd = null; let stage = 1;
   const panel = el('div', { class: 'hk30-panel' });
   const drawPanel = () => fill(panel, onTap(el('button', { class: `hk30-sakelar ${routine ? 'on' : ''}`, type: 'button', 'data-k': 'rutin' }, `📨 Pesan rutin sensor setiap 10 menit: ${routine ? 'NYALA' : 'mati'}`), () => { if (routine) return; routine = true; ctx.sound.tap(); drawPanel(); say(msg, '', 'Sensor kini mengirim nilai setiap 10 menit, berubah atau tidak.'); }),
-    el('div', { class: 'hk30-pengawas' }, el('b', null, '⏱️ Pengawas: peringatan bila pesan air diam lebih dari'), el('div', { class: 'hk30-yt' }, [[5, 'Lebih cepat dari pesan rutin, jadi peringatan muncul terus-menerus.'], [30, ''], [1440, 'Sehari penuh terlalu lambat; tanaman sudah layu.']].map(([m, why]) => onTap(el('button', { class: `hk30-tindak ${wd === m ? 'on' : ''}`, type: 'button', 'data-m': m }, `${m === 1440 ? '24 jam' : `${m} menit`}`), (e) => {
-      if (wd) return; if (!routine) { say(msg, 'info', 'Nyalakan dulu pesan rutin: pengawas butuh pesan yang datang teratur.'); return; }
+    el('div', { class: 'hk30-pengawas' }, el('b', null, '⏱️ Pengawas: peringatan jika pesan air diam lebih dari'), el('div', { class: 'hk30-yt' }, [[5, 'Lebih cepat dari pesan rutin, jadi peringatan muncul terus-menerus.'], [30, ''], [1440, 'Sehari penuh terlalu lambat; tanaman sudah layu.']].map(([m, why]) => onTap(el('button', { class: `hk30-tindak ${wd === m ? 'on' : ''}`, type: 'button', 'data-m': m }, `${m === 1440 ? '24 jam' : `${m} menit`}`), (e) => {
+      if (wd) return; if (!routine) { say(msg, 'info', 'Nyalakan dulu pesan rutin: pengawas membutuhkan pesan yang datang teratur.'); return; }
       if (why) { oops(); shake(e.currentTarget); say(msg, 'bad', why); return; }
       wd = m; ctx.sound.tap(); drawPanel(); stage = 2; timeline();
     })))));
@@ -344,7 +344,7 @@ function lostRound(area, ctx, { oops, done }) {
     })));
   }
   function safety() {
-    say(msg, 'info', 'Bagaimana bila yang hilang perintah "pompa MATI" pada K9? Seret pengaman yang tidak bergantung pada jaringan ke tandon.');
+    say(msg, 'info', 'Bagaimana jika yang hilang perintah "pompa MATI" pada K9? Seret pengaman yang tidak bergantung pada jaringan ke tandon.');
     const tank = el('div', { class: 'hk30-tandon', 'data-drop': 'tandon' }, el('b', null, '🛢️ Tandon dan pompa'), el('div', { class: 'hk30-kotak-isi' }));
     const tray = el('div', { class: 'hk30-baki' }, SAFETY.map(([k, l]) => el('div', { class: 'hk30-kartu', 'data-drag': k }, l)));
     const board = el('div', { class: 'hk30-dua' }, tank, tray);
@@ -372,7 +372,7 @@ function boundaryRound(area, ctx, { oops, done }) {
 
 // Misi 5: build the river monitor from block cards.
 function riverRound(area, ctx, { oops, done }) {
-  const msg = msg30('Ketua RT: peringatan bila air > 2 m, sirene bila > 3 m, tidak boleh berbunyi karena satu salah baca, dan tetap hidup saat listrik padam.');
+  const msg = msg30('Ketua RT: peringatan jika air > 2 m, sirene jika > 3 m, tidak boleh berbunyi karena satu salah baca, dan tetap hidup ketika listrik padam.');
   const slots = SLOTS7.map(([k, l]) => el('div', { class: 'hk30-slot', 'data-drop': k }, el('small', null, l)));
   const tray = el('div', { class: 'hk30-baki' }, ctx.rand.shuffle(CARDS7.map((c) => c[0])).map((k) => el('div', { class: 'hk30-kartu', 'data-drag': k }, CARDS7.find((c) => c[0] === k)[2])));
   let left = SLOTS7.length;
@@ -394,7 +394,7 @@ function stormRound(area, ctx, { oops, done }) {
   const msg = msg30('Dalang Badai mengirim lima kartu. Seret setiap kartu ke hasil yang akan terjadi pada rakitanmu.');
   sortGame(area, ctx, { oops, msg, items: STORMS.map(([k, t, a, why]) => [k, t, a, why]), bins: dropBins(OUTCOMES), cols: 5,
     check: (it, k) => (k !== it[2] ? 'Belum tepat. Periksa ambang 2 m dan 3 m, dua pembacaan berturut-turut, batas 0–8 m, dan pengawas 30 menit.' : ''), chip: (it) => el('span', { class: 'hk30-chip' }, it[1]),
-    after: (it) => say(msg, '', it[3]), done: () => { say(msg, '', 'Rakitan lolos uji badai: sirene hanya berbunyi bila memang perlu, dan kerusakan tetap ketahuan.'); done(); } });
+    after: (it) => say(msg, '', it[3]), done: () => { say(msg, '', 'Rakitan lolos uji badai: sirene hanya berbunyi jika memang perlu, dan kerusakan tetap ketahuan.'); done(); } });
 }
 
 // Misi Bos: quota arithmetic and a safe way to save.
@@ -509,7 +509,7 @@ function createTeams(root, ctx) {
     function turn() {
       if (k >= rows.length) { finishBoard(wrap, ctx, { title: 'Kejadian antartim selesai', pts, again: () => pickTeams(wrap, 'Kejadian Antartim', start) }); return; }
       const t = k % nT; const row = rows[k]; let answered = false;
-      const msg = el('p', { class: 'reveal info' }, `Tim ${t + 1}: baca aturannya, isi kotak keluar pengendali, lalu jalankan.`);
+      const msg = el('p', { class: 'reveal info' }, `Tim ${t + 1}, baca aturannya, isi kotak keluar pengendali, lalu jalankan.`);
       const cv = makeCode(false); cv.mark([`${row.e[2][0]}0`]);
       const sel = new Set(); const box = el('div', { class: 'hk30-keluar' });
       const drawBox = () => fill(box, el('b', null, `📤 Kotak keluar pengendali · Tim ${t + 1}`), el('div', { class: 'hk30-pilih' }, PICKS.map(([d, v, l]) => onTap(el('button', { class: `hk30-tindak ${sel.has(pickKey([d, v])) ? 'on' : ''}`, type: 'button' }, l), () => {

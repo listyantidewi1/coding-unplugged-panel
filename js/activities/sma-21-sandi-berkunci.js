@@ -282,7 +282,7 @@ function padRound(host, ctx, { done }) {
     const tried = new Map();
     const words = ctx.rand.shuffle(['BARAT', 'TIMUR', 'PULAU', 'SELAT', 'KABUR']);
     const table = el('div', { class: 'jm21-coba' });
-    const msg = el('p', { class: 'reveal info' }, 'Tim Rudi hanya punya sandi KQJDF. Ketuk kata tebakan: layar menunjukkan kunci yang membuat KQJDF terbaca kata itu. Coba BARAT dan TIMUR.');
+    const msg = el('p', { class: 'reveal info' }, 'Tim Rudi hanya memiliki sandi KQJDF. Ketuk kata tebakan: layar menunjukkan kunci yang membuat KQJDF terbaca kata itu. Coba BARAT dan TIMUR.');
     const verdict = el('div', { class: 'jm21-putus' });
     const draw = () => table.replaceChildren(el('div', { class: 'jm21-coba-baris kepala' }, el('b', null, 'Tebakan'), el('b', null, 'Kunci yang cocok')),
       el('div', { class: 'jm21-coba-baris asli' }, el('code', null, 'UTARA'), el('code', null, 'QXJMF')),
@@ -299,7 +299,7 @@ function padRound(host, ctx, { done }) {
         if (!ok) { ctx.mistake(); shake(verdict); say(msg, 'bad', 'Kunci dibuat dengan dadu: QXJMF, JQSDM, dan RIXJO sama mungkinnya.'); return; }
         verdict.replaceChildren(button('🔥 Bakar lembar kunci', () => {
           host.querySelector('.jm21-lembar')?.classList.add('bakar'); verdict.replaceChildren();
-          say(msg, '', 'Kunci sekali pakai tidak bisa dipecahkan bila kuncinya benar-benar acak, sepanjang pesan, dan tidak pernah dipakai lagi. Setelah dipakai, lembarnya dibakar.');
+          say(msg, '', 'Kunci sekali pakai tidak bisa dipecahkan jika kuncinya benar-benar acak, sepanjang pesan, dan tidak pernah dipakai lagi. Setelah dipakai, lembarnya dibakar.');
           done();
         }, 'primary'));
         ctx.sound.good(); say(msg, 'info', 'Benar. Sekarang musnahkan lembar kuncinya supaya tidak dipakai lagi.');
@@ -374,7 +374,7 @@ function gearRound(host, ctx, { done }) {
     say(msg, 'info', `Keduanya mulai lagi di huruf ke-${L + 1}: kunci gabungannya ${L} huruf (KPK 4 dan 6), yaitu ${comb}.`);
     setTimeout(() => stage('REGU', 'TUNAS', (L2) => {
       say(msg, 'info', `REGU dan TUNAS: kunci gabungan ${L2} huruf (KPK 4 dan 5). Jadi, apakah sandi dua lapis ini aman?`);
-      verdict.replaceChildren(...ctx.rand.shuffle([['Tetap bisa dipecahkan: kuncinya masih berulang, hanya butuh pesan lebih panjang', true], ['Tidak bisa dipecahkan lagi karena dua kunci', false]]).map(([l, ok]) => button(l, () => {
+      verdict.replaceChildren(...ctx.rand.shuffle([['Tetap bisa dipecahkan: kuncinya masih berulang, hanya membutuhkan pesan lebih panjang', true], ['Tidak bisa dipecahkan lagi karena dua kunci', false]]).map(([l, ok]) => button(l, () => {
         if (!ok) { ctx.mistake(); shake(verdict); say(msg, 'bad', `Lihat baris Gabungan: setelah ${L2} huruf kuncinya berulang lagi. Penghitung kolom tetap bisa dipakai.`); return; }
         verdict.replaceChildren(); ctx.sound.good();
         say(msg, '', `Dua kunci berulang tetap menjadi satu kunci berulang sepanjang KPK-nya (12 dan 20). Pencari jejak dan penghitung kolom tetap bisa memecahkannya, asal pesannya cukup panjang. Yang benar-benar aman hanya kunci acak yang tidak berulang.`);
@@ -404,7 +404,7 @@ const uniqTop = (c) => c.filter((v) => v === Math.max(...c)).length === 1;
 const HEAD21 = {
   tabel: ['Tabel dan Pita Geser', 'Petunjuk jelajah malam tahun lalu mudah dipecahkan karena semua huruf digeser sama jauh. Sandi berkunci memakai kata kunci, misalnya TUNAS, yang ditulis berulang di bawah pesan. Setiap huruf pesan digeser sejauh huruf kunci di bawahnya. Geser pita ke huruf kunci, lalu sandikan pesan untuk Pos 1.'],
   baca: ['Petunjuk Kak Laras', 'Kak Laras, penjaga pos, mengirim petunjuk bersandi dengan kunci TUNAS. Untuk membaca sandi, lakukan kebalikannya: geser pita ke huruf kunci, cari huruf sandi di pita, lalu baca huruf aslinya di atasnya.'],
-  jejak: ['Pencari Jejak', 'Tim Rudi menyadap sandi tanpa tahu kuncinya. Bila deret huruf yang sama muncul dua kali di sandi, jaraknya biasanya kelipatan panjang kunci. Temukan deret yang berulang, catat jaraknya, lalu tebak panjang kuncinya.'],
+  jejak: ['Pencari Jejak', 'Tim Rudi menyadap sandi tanpa tahu kuncinya. Jika deret huruf yang sama muncul dua kali di sandi, jaraknya biasanya kelipatan panjang kunci. Temukan deret yang berulang, catat jaraknya, lalu tebak panjang kuncinya.'],
   kolom: ['Penghitung Kolom', 'Setelah panjang kunci diketahui, setiap kolom sandi digeser dengan satu huruf kunci yang sama, seperti sandi geser biasa. Huruf yang paling sering muncul di bahasa Indonesia adalah A. Geser diagram setiap kolom sampai batang tertingginya jatuh di A dan pesannya terbaca.'],
   peta: ['Ikuti Petunjuk Pos Lima', 'Sandi Pos Lima sudah terbuka. Sekarang jalankan isi pesannya di peta perkemahan: ikuti arah dan tempat yang disebut di pesan sampai menemukan barang yang dicari.'],
   sekali: ['Kunci Sekali Pakai', 'Kunci sekali pakai sama panjang dengan pesannya, dibuat acak dengan dadu, dan hanya dipakai satu kali. Sandi seperti ini tidak bisa dipecahkan, karena setiap pesan sepanjang itu sama mungkinnya. Baca sandi KQJDF dengan kuncinya, lalu lihat penyadap mencoba memecahkannya.'],
@@ -478,9 +478,9 @@ export default {
         const g = crackGame(area, ctx, { text: duel.text, plain: duel.plain, lens: [2, 3, 4, 5], hint, done: (k) => { say(g.msg, '', `Kunci ${k}: ${duel.orig.split('. ')[0]}.`); next(6000); } });
       } else if (r === 8) {
         go('jebakan', 6);
-        const g = crackGame(area, ctx, { text: trap.text, plain: trap.plain, len: 3, hint: `Pesan pendek ${trap.plain.length} huruf, kunci 3 huruf. Ketuk batang tertinggi, lalu baca hasilnya: bila setiap huruf ketiga masih kacau, kolom itu salah. Geser dengan ◀ ▶.`, done: () => {
+        const g = crackGame(area, ctx, { text: trap.text, plain: trap.plain, len: 3, hint: `Pesan pendek ${trap.plain.length} huruf, kunci 3 huruf. Ketuk batang tertinggi, lalu baca hasilnya: jika setiap huruf ketiga masih kacau, kolom itu salah. Geser dengan ◀ ▶.`, done: () => {
           const a = [...trap.plain].filter((c) => c === 'A').length;
-          say(g.msg, '', `Terbaca: ${trap.plain}. Hanya ${a} huruf A dari ${trap.plain.length}, jadi di kolom pendek huruf tersering belum tentu A. Penghitung kolom butuh pesan yang panjang.`); next(7000);
+          say(g.msg, '', `Terbaca: ${trap.plain}. Hanya ${a} huruf A dari ${trap.plain.length}, jadi di kolom pendek huruf tersering belum tentu A. Penghitung kolom membutuhkan pesan yang panjang.`); next(7000);
         } });
       } else { go('boss', 'Bos'); gearRound(area, ctx, { done: () => next(7500) }); }
     }
@@ -552,7 +552,7 @@ function createPad(root, ctx) {
   const calc = () => {
     const w = only(word.value).slice(0, 5);
     out.replaceChildren(...(w.length === 5 ? [el('div', { class: 'sv-pad-baris' }, el('b', null, 'Sandi'), ...[...'KQJDF'].map((c) => el('span', null, c))), el('div', { class: 'sv-pad-baris' }, el('b', null, 'Kunci'), ...[...vig('KQJDF', w, -1)].map((c) => el('span', { class: 'kunci' }, c))), el('div', { class: 'sv-pad-baris' }, el('b', null, 'Pesan'), ...[...w].map((c) => el('span', null, c))),
-      el('p', { class: 'sv-catat' }, `Kunci ${vig('KQJDF', w, -1)} membuat KQJDF terbaca ${w}. Setiap kata lima huruf punya kuncinya sendiri, jadi penyadap tidak bisa tahu pesan yang benar.`)] : [el('p', { class: 'sv-catat' }, 'Ketik kata lima huruf.')]));
+      el('p', { class: 'sv-catat' }, `Kunci ${vig('KQJDF', w, -1)} membuat KQJDF terbaca ${w}. Setiap kata lima huruf memiliki kuncinya sendiri, jadi penyadap tidak bisa tahu pesan yang benar.`)] : [el('p', { class: 'sv-catat' }, 'Ketik kata lima huruf.')]));
   };
   word.addEventListener('input', calc);
   wrap.append(el('p', { class: 'prompt' }, 'Kunci sekali pakai: sandi KQJDF'), el('label', { class: 'sv-label' }, 'Kata lima huruf', word),
@@ -579,7 +579,7 @@ function createTeams(root, ctx) {
       const t0 = performance.now(); let wrong = 0;
       const host = el('div', { class: 'sv-pecah' });
       const msg = el('p', { class: 'reveal hint' }, `Panjang kuncinya ${key.length} huruf. Cari kuncinya secepat mungkin.`);
-      wrap.replaceChildren(scoreBar(pts, b), el('p', { class: 'prompt' }, `Tim ${b + 1}: pecahkan pesan ini`), el('code', { class: 'sv-kode kecil' }, group(text)), host, msg);
+      wrap.replaceChildren(scoreBar(pts, b), el('p', { class: 'prompt' }, `Tim ${b + 1}, pecahkan pesan ini`), el('code', { class: 'sv-kode kecil' }, group(text)), host, msg);
       cracker(host, ctx, { text, len: key.length, maxLen: 3, onKey: (g) => {
         if (g !== key) { wrong++; ctx.mistake(); say(msg, 'bad', `Kunci ${g} belum tepat. Periksa lagi kolom yang huruf A-nya belum tertinggi.`); return; }
         const sec = Math.round((performance.now() - t0) / 1000); const p = Math.max(1, 5 - Math.floor(sec / 45) - wrong);

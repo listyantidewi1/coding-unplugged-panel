@@ -85,13 +85,13 @@ const HEAD50 = {
   bongkar: ['Bongkar Baris CSV', 'Kelompok tani menyimpan laporan panen sebagai berkas CSV: setiap baris berisi nama, luas sawah dalam hektare, dan hasil gabah dalam kilogram, dipisahkan koma. Ada baris yang rusak. Seret setiap baris ke kotak data atau rusak, lalu uji tiga ekspresi Python untuk memecah baris.', 'Baris rusakku menyamar!'],
   tumbang: ['Program yang Tumbang', 'Program Rudi menjumlahkan kolom hasil panen, tetapi berhenti di tengah jalan karena ada baris yang rusak. Jadilah program Rudi: ketuk kolom[2] di setiap baris sampai program tumbang.', 'Pak Joko lewat diam-diam, hehe.'],
   gerbang: ['Rakit Gerbang Validasi', 'Supaya program tidak tumbang, setiap baris diperiksa dulu oleh fungsi validasi: jumlah kolom harus 3, luas dan hasil harus angka positif. Baris rusak dicatat alasannya, tidak dihitung. Lengkapi fungsi periksa dan perulangannya.', 'Gerbangmu bolong!'],
-  jaga: ['Jaga Gerbang', 'Setiap baris tiba di gerbang validasi. Ketuk lampu hijau bila baris boleh masuk data, atau lampu merah beserta alasannya.', 'Aku datang bersepuluh!'],
+  jaga: ['Jaga Gerbang', 'Setiap baris tiba di gerbang validasi. Ketuk lampu hijau jika baris boleh masuk data, atau lampu merah beserta alasannya.', 'Aku datang bersepuluh!'],
   hitung: ['Hitung Produktivitas', 'Produktivitas adalah hasil panen dibagi luas sawah, dalam kg per hektare. Produktivitas kelompok dihitung dari total hasil dibagi total luas, bukan rata-rata produktivitas setiap petani. Masukkan kartu yang lolos ke kalkulator, lalu baca keluarannya.', 'Rata-rata saja, gampang!'],
   json: ['Kemas ke JSON', 'Penyuluh meminta laporan dalam format JSON. Berbeda dengan CSV, JSON menyimpan nama kolom di setiap data dan membedakan angka dari teks. Isi kartu JSON Bu Wati, lalu bandingkan ukuran berkasnya dengan CSV.', 'Angka jadi teks, teks jadi angka!'],
   jelajah: ['Jelajah JSON', 'JSON bisa berlapis: dictionary berisi list, dan list berisi dictionary. Untuk mengambil sebuah nilai, ikuti jalannya lapis demi lapis. Ketuk jalan menuju nilai yang diminta.', 'Datamu kusembunyikan berlapis-lapis.'],
   selundup: ['Penyelundup lawan Penjaga', 'Si Penyelundup Data menyamarkan baris rusak dengan lebih licik, misalnya titik ribuan atau spasi di sekitar koma. Ramalkan hasil fungsi periksa untuk lima baris selundupan.', 'Kali ini barisku lebih licik!'],
   subur: ['Berkas Tani Subur', 'Kelompok Tani Subur mengirim berkas baru dengan cara penulisan yang berbeda. Jaga gerbangnya: putuskan setiap baris masuk atau ditolak, beserta alasannya.', 'Berkas baru, penyamaran baru!'],
-  bos: ['Gerbang Super', 'Gerbang belum menangkap angka yang tidak masuk akal, seperti 29 ton dari setengah hektare, atau nama yang muncul dua kali. Tambahkan aturan kewajaran dan nama ganda, lalu kenali csv.reader dari pustaka Python.', 'Panen 29 ton dari setengah hektare!'],
+  bos: ['Gerbang Super', 'Gerbang belum menangkap angka yang tidak masuk akal, seperti 29 ton dari setengah hektare, atau nama yang muncul dua kali. Tambahkan aturan kewajaran dan nama ganda, lalu kenali csv.reader dari library Python.', 'Panen 29 ton dari setengah hektare!'],
 };
 const msg50 = (t) => el('p', { class: 'reveal info' }, t);
 const pyq = (s) => pyRepr(s);
@@ -116,7 +116,7 @@ const potong = (b) => el('span', { class: 'pd50-potong' }, b.split(',').map((k, 
 
 // Misi 1: split rows, sort them, and test three expressions.
 function bongkarRound(area, ctx, { oops, done }) {
-  const msg = msg50('Seret setiap baris ke kotak. Saat jatuh, baris dipecah menjadi kolom.'); const box = el('div', { class: 'pd50-kolom' });
+  const msg = msg50('Seret setiap baris ke kotak. Ketika jatuh, baris dipecah menjadi kolom.'); const box = el('div', { class: 'pd50-kolom' });
   const A = analisa(); const ALASAN = { 4: 'Koma desimal memecah 0,75 menjadi dua kolom: 4 kolom.', 6: 'Kolom hasil_kg kosong.', 8: 'Luas ditulis dengan huruf.', 10: 'Hasil panen negatif.' };
   const cards = BARIS50.slice(1, 10).map((b, i) => { const n = i + 2; const r = A.rusak.has(n); return [`${n} · ${b}`, r ? 'rusak' : 'data', r ? `${ALASAN[n]} Baris ini rusak.` : 'Tiga kolom, angka, dan positif: baris ini sah.', r ? `Baris ${n}: ${A.rusak.get(n)}.` : 'Tepat.']; });
   fill(box, el('div', { class: 'pd50-judul' }, el('code', null, `1 · ${BARIS50[0]}`), potong(BARIS50[0])), sortBoard50(ctx, { oops, msg, bins: [['data', '✅ data'], ['rusak', '🚫 rusak']], cards,
@@ -140,9 +140,9 @@ function tumbangRound(area, ctx, { oops, done }) {
     if (i !== 2) { oops(); say(msg, 'bad', 'Indeks dimulai dari 0: kolom[2] adalah potongan ketiga.'); return; }
     ctx.sound.tap();
     if (s.galat) { k = J.length; draw(); const out = layar(); kanan.append(out); play(out, [], { err: `${R.error.type}: ${R.error.message}` }); say(msg, 'info', `int('') gagal: program tumbang di baris kode 6. Satu pertanyaan lagi.`);
-      kanan.append(fillBoard(ctx, { oops, msg, view: rowsView([['len(semua) - 1 → ', '_'], ['baris Pak Joko menyumbang ', '_']]), chips: ['10', '9', '11', '75', '4100'], want: ['10', '75'], hints: ['split("\\n") juga memberi baris kosong di akhir berkas.', 'Baris Pak Joko punya 4 kolom, dan kolom[2] berisi 75.'],
+      kanan.append(fillBoard(ctx, { oops, msg, view: rowsView([['len(semua) - 1 → ', '_'], ['baris Pak Joko menyumbang ', '_']]), chips: ['10', '9', '11', '75', '4100'], want: ['10', '75'], hints: ['split("\\n") juga memberi baris kosong di akhir berkas.', 'Baris Pak Joko memiliki 4 kolom, dan kolom[2] berisi 75.'],
         done: () => { say(msg, '', 'Si Penyelundup menang dua kali: 75 masuk diam-diam, lalu program tumbang. Perlu gerbang!'); done(); } })); return; }
-    total = s.total; k++; draw(); say(msg, 'info', s.k2 === '75' ? 'Hanya 75? Pak Joko lolos tanpa pesan galat!' : `total = ${total}.`);
+    total = s.total; k++; draw(); say(msg, 'info', s.k2 === '75' ? 'Hanya 75? Pak Joko lolos tanpa pesan error!' : `total = ${total}.`);
   }
   draw(); fill(box, el('div', { class: 'pd50-dua' }, kiri, kanan));
   area.append(box, msg);
@@ -156,7 +156,7 @@ function gerbangRound(area, ctx, { oops, done }) {
       chips: ['semua[i].strip() == ""', 'semua[i] is None', '(i + 1, pesan)', '(i, pesan)'], want: ['semua[i].strip() == ""', '(i + 1, pesan)'], hints: ['Lewati baris kosong di akhir berkas.', 'i dimulai dari 0 untuk baris pertama berkas: nomor barisnya i + 1.'],
       done: () => { const A = analisa(); say(msg, 'info', 'Gerbang dijalankan untuk seluruh berkas…'); box.append(out); play(out, [`rusak = ${pyRepr(A.R.vars.rusak)}`, `len(data) = ${A.data.length}`], { gap: 600, end: () => { say(msg, '', 'Empat penyelundup tertangkap dengan nomor baris dan alasannya. Lima catatan masuk.'); done(); } }); } })); };
   fill(box, fillBoard(ctx, { oops, msg, view: codeFill(['def periksa(baris):', '  kolom = baris.split(",")', ['  if ', '_', ':'], '    return None, ("jumlah kolom "', '      + str(len(kolom)))', '  # 5–10: float, int, except ValueError', ['  if ', '_', ':'], '    return None, "angka harus positif"'], { labels: ['1', '2', '3', '4', '', '5', '11', '12'] }),
-    chips: ['len(kolom) != 3', 'len(kolom) == 3', 'luas <= 0 or hasil <= 0', 'luas < 0 and hasil < 0'], want: ['len(kolom) != 3', 'luas <= 0 or hasil <= 0'], hints: ['Tolak bila jumlah kolomnya bukan 3.', 'Satu saja yang nol atau negatif sudah salah.'], done: () => setTimeout(tahapB, 800) }));
+    chips: ['len(kolom) != 3', 'len(kolom) == 3', 'luas <= 0 or hasil <= 0', 'luas < 0 and hasil < 0'], want: ['len(kolom) != 3', 'luas <= 0 or hasil <= 0'], hints: ['Tolak jika jumlah kolomnya bukan 3.', 'Satu saja yang nol atau negatif sudah salah.'], done: () => setTimeout(tahapB, 800) }));
   area.append(box, msg);
 }
 
@@ -176,7 +176,7 @@ function jagaRound(area, ctx, { oops, done }, csv = null) {
     if (n <= BARIS.length) { say(msg, 'info', 'Tepat.'); return; }
     if (csv) { const J = rudiJejak(csv); const g = J.find((x) => x.galat); const nomor = BARIS.slice(1, -1).map((_, i) => String(i + 2)); gate.dataset.tumbang = g ? String(g.baris) : 'tidak tumbang';
       say(msg, 'info', 'Berkas habis. Bagaimana kalau berkas ini diberikan ke program Rudi?');
-      fill(gate, fillBoard(ctx, { oops, msg, view: rowsView([['program Rudi tumbang di baris berkas ', '_']]), chips: [...nomor, 'tidak tumbang'], want: [g ? String(g.baris) : 'tidak tumbang'], hints: ['Program Rudi hanya membaca kolom[2]: tumbang bila kolom itu tidak ada atau bukan bilangan bulat.'],
+      fill(gate, fillBoard(ctx, { oops, msg, view: rowsView([['program Rudi tumbang di baris berkas ', '_']]), chips: [...nomor, 'tidak tumbang'], want: [g ? String(g.baris) : 'tidak tumbang'], hints: ['Program Rudi hanya membaca kolom[2]: tumbang jika kolom itu tidak ada atau bukan bilangan bulat.'],
         done: () => { say(msg, '', g ? `Di baris ${g.baris} ${g.galat}. Gerbang periksa tetap jalan sampai baris terakhir.` : 'Program Rudi tidak tumbang, tetapi menjumlah baris rusak diam-diam. Itu lebih berbahaya!'); done(); } })); return; }
     say(msg, 'info', 'Berkas habis.'); box.append(fillBoard(ctx, { oops, msg, view: rowsView([['catatan di data: ', '_', ', di rusak: ', '_']]), chips: [String(A.data.length), String(A.rusak.size), '9', '10'], want: [String(A.data.length), String(A.rusak.size)], hints: ['Hitung kartu hijau.', 'Hitung kartu merah.'],
       done: () => { say(msg, '', 'Tidak ada yang tumbang: setiap baris rusak dicatat dengan nomor dan alasannya.'); done(); } }));
@@ -245,7 +245,7 @@ function selundupRound(area, ctx, { oops, done }) {
   const msg = msg50('Ramalkan: apakah periksa menerima atau menolak setiap baris?'); const box = el('div', { class: 'pd50-kolom' });
   const hasil = BANK50.map((b) => runPy([...VALID.slice(0, 13), `isi, pesan = periksa(${JSON.stringify(b)})`, 'print(pesan)']).out[0]);
   fill(box, sortBoard50(ctx, { oops, msg, bins: [['terima', '🟢 diterima'], ['tolak', '🔴 ditolak']], cards: BANK50.map((b, i) => [b, hasil[i] === 'ok' ? 'terima' : 'tolak', hasil[i] === 'ok' ? 'Jalankan periksa langkah demi langkah: semua pemeriksaannya lolos.' : `periksa menolaknya: ${hasil[i]}.`, `→ ${hasil[i]}`]),
-    done: () => { say(msg, 'info', 'Tetapi apakah periksa selalu benar?');
+    done: () => { say(msg, 'info', 'Namun, apakah periksa selalu benar?');
       box.append(fillBoard(ctx, { oops, msg, view: rowsView([['lolos padahal salah: Pak Eko (29 ton) dan ', '_'], ['ditolak padahal sah: ', '_']]), chips: ['Pak Darto kedua', '"Darto, S.P."', 'Bu Siti', 'Pak Edi'], want: ['Pak Darto kedua', '"Darto, S.P."'],
         hints: ['Nama yang sudah ada di berkas.', 'Koma di dalam tanda kutip ikut dipecah split.'], done: () => { say(msg, '', 'Penyelundup licik lolos dari aturan yang ada. Misi Bos akan menambah aturannya.'); done(); } })); } }));
   area.append(box, msg);
@@ -257,7 +257,7 @@ function bosRound(area, ctx, { oops, done }) {
   const tahapC = () => { say(msg, 'info', 'Terakhir: modul csv paham tanda kutip.');
     fill(box, codeView(['import csv', 'for kolom in csv.reader(f):', '  ...']), fillBoard(ctx, { oops, msg, view: rowsView([['"Darto, S.P.",0.5,2900 → ', '_', ' kolom'], ['nama: ', '_']]), chips: ['3', '4', 'Darto, S.P.', '"Darto'], want: ['3', 'Darto, S.P.'], hints: ['Koma di dalam tanda kutip bukan pemisah.', 'Tanda kutipnya dibuang.'],
       done: () => { say(msg, '', 'Gerbang Super: kewajaran di periksa, nama ganda di perulangan, dan csv.reader untuk nama berkoma.'); done(); } })); };
-  const tahapB = () => { say(msg, 'info', 'Nama ganda butuh ingatan tentang baris sebelumnya: periksa di perulangan dengan set.');
+  const tahapB = () => { say(msg, 'info', 'Nama ganda membutuhkan ingatan tentang baris sebelumnya: periksa di perulangan dengan set.');
     fill(box, fillBoard(ctx, { oops, msg, view: codeFill(['terlihat = set()', 'for i in range(1, len(semua)):', '  ...', '  if isi is None:', '    rusak.append((i + 1, pesan))', ['  elif ', '_', ':'], '    rusak.append((i + 1, "nama ganda"))', ['  else: data.append(isi); ', '_']]),
       chips: ['isi["nama"] in terlihat', 'terlihat.add(isi["nama"])', 'isi in data', 'terlihat.append(isi["nama"])'], want: ['isi["nama"] in terlihat', 'terlihat.add(isi["nama"])'], hints: ['Periksa apakah namanya sudah pernah terlihat.', 'set memakai add, bukan append.'], done: () => setTimeout(tahapC, 800) })); };
   fill(box, fillBoard(ctx, { oops, msg, view: codeFill(['  if luas <= 0 or hasil <= 0:', '    return None, "angka harus positif"', ['  if ', '_', ':'], '    return None, "tidak masuk akal"']), chips: ['hasil / luas > 10000', 'hasil > 10000', 'luas / hasil > 10000'], want: ['hasil / luas > 10000'], hints: ['Produktivitas = hasil ÷ luas.'],
@@ -268,7 +268,7 @@ function bosRound(area, ctx, { oops, done }) {
 export default {
   id: 'sma-50-csv-json',
   title: 'Data Panen dalam CSV dan JSON',
-  topic: 'Membaca berkas CSV dengan Python, galat yang menghentikan program dan galat diam-diam, validasi baris data, rata-rata dan produktivitas, serta menyimpan data sebagai JSON',
+  topic: 'Membaca berkas CSV dengan Python, error yang menghentikan program dan error diam-diam, validasi baris data, rata-rata dan produktivitas, serta menyimpan data sebagai JSON',
   jenjang: 'sma',
   age: '16–18 th',
   icon: '🌾',
@@ -373,7 +373,7 @@ function createTeams(root, ctx) {
       const maker = t % nT; const rows = [0, 1, 2].map((i) => ({ nama: POTONG.nama[i], luas: '0.5', hasil: '2900' })); let k = 0;
       const draw = () => {
         const seg = (key) => el('div', { class: 'seg cj-seg' }, POTONG[key].map((v) => onTap(el('button', { class: `seg-btn ${rows[k][key] === v ? 'on' : ''}`, type: 'button' }, v === '' ? '(kosong)' : v.replace(/^ +| +$/g, (m) => '␣'.repeat(m.length))), () => { rows[k][key] = v; draw(); })));
-        wrap.replaceChildren(scoreBar(pts, maker), el('p', { class: 'prompt' }, `Tim ${maker + 1}: susun 3 baris jebakan (tim lain jangan melihat)`),
+        wrap.replaceChildren(scoreBar(pts, maker), el('p', { class: 'prompt' }, `Tim ${maker + 1}, susun 3 baris jebakan (tim lain jangan melihat)`),
           el('div', { class: 'seg' }, rows.map((_, i) => onTap(el('button', { class: `seg-btn ${k === i ? 'on' : ''}`, type: 'button' }, `baris ${i + 1}`), () => { k = i; draw(); }))),
           el('div', { class: 'cj-susun' }, ...['nama', 'luas', 'hasil'].map((key) => el('div', { class: 'cj-baris-atur' }, el('small', null, key), seg(key)))),
           el('pre', { class: 'cj-layar' }, rows.map((x) => `${x.nama},${x.luas},${x.hasil}`).join('\n')),
@@ -386,13 +386,13 @@ function createTeams(root, ctx) {
       const who = (maker + 1) % nT; const kunci = baris.map((b) => periksaLengkap(b, terlihat)); const pilih = {};
       const draw = () => {
         const selesai = Object.keys(pilih).length === baris.length;
-        wrap.replaceChildren(scoreBar(pts, who), el('p', { class: 'prompt' }, `Tim ${who + 1}: aturan mana yang menangkap setiap baris?`),
+        wrap.replaceChildren(scoreBar(pts, who), el('p', { class: 'prompt' }, `Tim ${who + 1}, aturan mana yang menangkap setiap baris?`),
           el('p', { class: 'cj-ket' }, 'Urutan aturan: jumlah kolom, angka, positif, kewajaran (lebih dari 10.000 kg per hektare), lalu nama ganda. Satu ketukan per baris.'),
           el('div', { class: 'sk-baris-baris cj-isi' }, baris.map((b, i) => el('div', { class: `sk-baris ${i in pilih ? 'beres' : ''}` }, el('span', { class: 'cj-mono' }, b.replace(/^ +| +$/g, (m) => '␣'.repeat(m.length))),
             i in pilih ? el('b', { class: pilih[i] === kunci[i].aturan ? 'cj-benar' : 'cj-salah' }, `${pilih[i] === kunci[i].aturan ? '✓' : `✗ ${pilih[i]} →`} ${kunci[i].aturan} · periksa: ${kunci[i].pesan}`)
               : el('div', { class: 'seg' }, ATURAN_LABEL.map((v) => onTap(el('button', { class: 'seg-btn', type: 'button' }, v), () => {
                 pilih[i] = v; if (v === kunci[i].aturan) { pts[who] += 1; ctx.sound.tap(); } else { pts[maker] += 1; } draw(); })))))),
-          ...(selesai ? [el('p', { class: 'reveal info' }, `Tim ${who + 1} +1 untuk setiap aturan yang tepat, Tim ${maker + 1} +1 untuk setiap baris yang menjebak.`), button('Lanjut ➜', () => { t++; step(); }, 'primary')] : []));
+          ...(selesai ? [el('p', { class: 'reveal info' }, `Tim ${who + 1} mendapat 1 poin untuk setiap aturan yang tepat, Tim ${maker + 1} mendapat 1 poin untuk setiap baris yang menjebak.`), button('Lanjut ➜', () => { t++; step(); }, 'primary')] : []));
       };
       draw();
     }

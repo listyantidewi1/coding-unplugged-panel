@@ -91,16 +91,16 @@ const aliasTracer = (lines, labels, o = {}) => pyTracer(lines, { cls: 'dg-jejak'
 // ---------- Permainan: Sekretariat Lomba ----------
 // The players run the contest office; the Panitia Ceroboh calls missing keys and makes aliases.
 const HEAD37 = {
-  amplop: ['Buka Amplop', 'Panitia lomba Pramuka menyimpan nilai empat regu di Python. List adalah deret kotak bernomor mulai dari 0. Dictionary seperti kumpulan amplop: setiap amplop punya kunci, misalnya nama regu, dan berisi nilainya. nilai["Melati"][2] berarti buka amplop Melati, lalu ambil kotak nomor 2. Buka amplop kunci yang tepat, lalu ketuk kotak nilainya.', 'Ada yang memanggil amplop "Garuda"!'],
+  amplop: ['Buka Amplop', 'Panitia lomba Pramuka menyimpan nilai empat regu di Python. List adalah deret kotak bernomor mulai dari 0. Dictionary seperti kumpulan amplop: setiap amplop memiliki kunci, misalnya nama regu, dan berisi nilainya. nilai["Melati"][2] berarti buka amplop Melati, lalu ambil kotak nomor 2. Buka amplop kunci yang tepat, lalu ketuk kotak nilainya.', 'Ada yang memanggil amplop "Garuda"!'],
   isi: ['Kunci dan Isi', 'Ekspresi Python mengambil data dari list dan dictionary nilai lomba. Ingat, kunci dictionary ditulis dalam tanda petik dan nomor kotak list dimulai dari 0. Lengkapi hasil setiap ekspresi dengan kartu nilai yang tepat.', 'Kunci dan isi dicampur aduk!'],
   peringkat: ['Papan Peringkat', 'Panitia harus mengumumkan peringkat menurut total nilai keempat mata lomba. Hitung total setiap regu dengan sum, lalu urutkan kartu tuple (nama, total) dari total terbesar.', 'Papan peringkat masih kosong!'],
-  seri: ['Nilai Seri', 'Saat tuple diurutkan, Python membandingkan isi pertamanya dulu. Bila tuple ditulis (total, nama), urutan menurut total. Urutkan tuple yang ditulis terbalik, lalu perbaiki nilai P3K Melati yang salah catat.', 'Tuple ditulis terbalik!'],
-  juara: ['Juara Setiap Pos', 'Program mencari juara setiap mata lomba dengan menyimpan regu terbaik sementara, lalu menggantinya bila menemukan nilai yang lebih tinggi. Ketuk regu yang menjadi terbaik setelah setiap pemeriksaan.', 'Kartu terbaik tertukar!'],
-  frek: ['Hitung Juara Umum', 'Juara umum adalah regu yang paling sering menjadi juara pos. Program menghitungnya dengan dictionary frekuensi: setiap nama punya amplop berisi hitungan. Untuk setiap nama, tambah isi amplopnya, atau buat amplop baru bila belum ada.', 'Sepuluh nama datang sekaligus!'],
-  rudi: ['Bug Rudi', 'Rudi menghapus pemeriksaan apakah amplop sudah ada, sehingga program berhenti dengan KeyError saat bertemu nama baru. Temukan galatnya, lalu ganti baris Rudi dengan get, yang memberi nilai awal 0 bila kuncinya belum ada.', 'Rudi menghapus pemeriksaan in!'],
+  seri: ['Nilai Seri', 'Ketika tuple diurutkan, Python membandingkan isi pertamanya dulu. Jika tuple ditulis (total, nama), urutan menurut total. Urutkan tuple yang ditulis terbalik, lalu perbaiki nilai P3K Melati yang salah catat.', 'Tuple ditulis terbalik!'],
+  juara: ['Juara Setiap Pos', 'Program mencari juara setiap mata lomba dengan menyimpan regu terbaik sementara, lalu menggantinya jika menemukan nilai yang lebih tinggi. Ketuk regu yang menjadi terbaik setelah setiap pemeriksaan.', 'Kartu terbaik tertukar!'],
+  frek: ['Hitung Juara Umum', 'Juara umum adalah regu yang paling sering menjadi juara pos. Program menghitungnya dengan dictionary frekuensi: setiap nama memiliki amplop berisi hitungan. Untuk setiap nama, tambah isi amplopnya, atau buat amplop baru jika belum ada.', 'Sepuluh nama datang sekaligus!'],
+  rudi: ['Bug Rudi', 'Rudi menghapus pemeriksaan apakah amplop sudah ada, sehingga program berhenti dengan KeyError ketika bertemu nama baru. Temukan galatnya, lalu ganti baris Rudi dengan get, yang memberi nilai awal 0 jika kuncinya belum ada.', 'Rudi menghapus pemeriksaan in!'],
   alias: ['Jebakan Alias', 'Di Python, menulis semua_regu = regu_putra tidak membuat salinan. Kedua nama menjadi label untuk list yang sama, sehingga mengubah satu ikut mengubah yang lain. Ini disebut alias. Tempelkan label pada list yang tepat, lalu tambahkan regu putri dan lihat akibatnya.', 'Satu list diberi dua label!'],
   salin: ['Pakai .copy()', 'Supaya list benar-benar terpisah, buat salinannya dengan .copy(). Pisahkan list regu putra dan putri dengan .copy(), lalu bandingkan dengan bilangan, yang tidak mengalami masalah alias.', 'Lapangan putra kemasukan regu putri!'],
-  bos: ['Lomba Kemah dan Penentu Seri', 'Lomba kemah memakai data bersarang: dictionary yang berisi list dan dictionary lain. Ambil nilai dari struktur bersarang ini, lalu jadikan nilai P3K penentu bila total dua regu seri.', 'Nilai seri lagi di upacara penutupan!'],
+  bos: ['Lomba Kemah dan Penentu Seri', 'Lomba kemah memakai data bersarang: dictionary yang berisi list dan dictionary lain. Ambil nilai dari struktur bersarang ini, lalu jadikan nilai P3K penentu jika total dua regu seri.', 'Nilai seri lagi di upacara penutupan!'],
 };
 const msg37 = (t) => el('p', { class: 'reveal info' }, t);
 export const AMPLOP_Q = [['nilai["Melati"][2]', 'Melati-2'], ['mata_lomba[2]', 'ml-2'], ['nilai["Rajawali"][-1]', 'Rajawali-3'], ['mata_lomba.index("P3K")', 'ml-3'], ['max(nilai["Anggrek"])', 'Anggrek-3'], ['nilai["Garuda"]', 'KeyError']];
@@ -115,7 +115,7 @@ export const RANK_BALIK = ['Rajawali', 'Melati', 'Elang', 'Anggrek'];
 export const RANK_83 = ['Rajawali', 'Melati', 'Anggrek', 'Elang'];
 export const JUARA_LAIN = [[1, 'Rajawali'], [2, 'Elang'], [3, 'Rajawali']];
 export const JU = ['Anggrek', 'Elang', 'Anggrek', 'Rajawali', 'Anggrek', 'Melati', 'Elang', 'Anggrek', 'Rajawali', 'Elang'];
-export const GET_TILES = [['get', 'frekuensi[regu] = frekuensi.get(regu, 0) + 1'], ['x1', 'frekuensi[regu] = frekuensi.get(regu) + 1', 'Tanpa nilai bawaan, get memberi None, dan None + 1 galat.'], ['x2', 'frekuensi[regu] = frekuensi[regu] + 1', 'Itu baris Rudi: KeyError lagi.'], ['x3', 'frekuensi.get(regu, 0) + 1', 'Hasilnya tidak disimpan ke dictionary.']];
+export const GET_TILES = [['get', 'frekuensi[regu] = frekuensi.get(regu, 0) + 1'], ['x1', 'frekuensi[regu] = frekuensi.get(regu) + 1', 'Tanpa nilai bawaan, get memberi None, dan None + 1 error.'], ['x2', 'frekuensi[regu] = frekuensi[regu] + 1', 'Itu baris Rudi: KeyError lagi.'], ['x3', 'frekuensi.get(regu, 0) + 1', 'Hasilnya tidak disimpan ke dictionary.']];
 export const COPY_TILES = [['copy', 'semua_regu = regu_putra.copy()'], ['x1', 'semua_regu = regu_putra', 'Itu alias lagi: label kedua pada list yang sama.'], ['x2', 'semua_regu == regu_putra', '== membandingkan, tidak membuat variabel.'], ['x3', 'semua_regu = regu_putra.append()', 'append menambah anggota dan memberi None, bukan list baru.']];
 export const KEMAH_TILES = [['e', '["Elang"]'], ['n', '["nilai"]'], ['h', '[1]'], ['p', '["pionering"]'], ['x1', '[2]', 'Hari kedua berindeks 1, karena indeks list mulai dari 0.'], ['x2', '["anggota"]', 'Nilai lomba disimpan di kunci "nilai".'], ['x3', '["Melati"]', 'Yang ditanya regu Elang.']];
 export const SERI_TILES = [['app', 'pasangan.append((total[regu],\n    nilai[regu][3], regu))'], ['prt', 'print(posisi + 1, pasangan[posisi][2],\n      pasangan[posisi][0])'], ['x1', 'pasangan.append((total[regu],\n    nilai[regu][0], regu))', 'Indeks 0 adalah semafor. Penentu seri lomba ini P3K, indeks 3.'], ['x2', 'print(posisi + 1, pasangan[posisi][1],\n      pasangan[posisi][0])', 'Tuple kini berisi tiga anggota: nama regu ada di indeks 2.']];
@@ -147,7 +147,7 @@ function amplopRound(area, ctx, { oops, done }) {
     if (v !== want) {
       oops();
       const [wk] = want.split('-'); const [vk] = v.split('-');
-      say(msg, 'bad', want === 'KeyError' ? 'Tidak ada amplop "Garuda". Panggil penjaga: KeyError.' : v === 'KeyError' ? 'Kunci itu ada, jadi tidak galat.' : wk !== vk ? (wk === 'ml' ? 'Ekspresi ini membaca list mata_lomba.' : `Buka amplop berkunci "${wk}".`) : src.includes('-1') ? 'Indeks −1 adalah kotak terakhir.' : src.includes('index') ? 'index mencari kotak berisi "P3K"; hasilnya nomor kotak itu.' : src.includes('max') ? 'max mengambil kotak dengan nilai terbesar.' : 'Indeks mulai dari 0: kotak ke-2 adalah kotak ketiga.');
+      say(msg, 'bad', want === 'KeyError' ? 'Tidak ada amplop "Garuda". Panggil penjaga: KeyError.' : v === 'KeyError' ? 'Kunci itu ada, jadi tidak error.' : wk !== vk ? (wk === 'ml' ? 'Ekspresi ini membaca list mata_lomba.' : `Buka amplop berkunci "${wk}".`) : src.includes('-1') ? 'Indeks −1 adalah kotak terakhir.' : src.includes('index') ? 'index mencari kotak berisi "P3K"; hasilnya nomor kotak itu.' : src.includes('max') ? 'max mengambil kotak dengan nilai terbesar.' : 'Indeks mulai dari 0: kotak ke-2 adalah kotak ketiga.');
       return;
     }
     ctx.sound.good(); const val = evalExpr(src); log.push(`${src} → ${val}`); qi++; open = null; draw();
@@ -234,7 +234,7 @@ function juaraRound(area, ctx, { oops, done }) {
 
 // Misi 4a: ten names into envelopes.
 function frekRound(area, ctx, { oops, done }) {
-  const msg = msg37('frekuensi = {}. Seret setiap nama ke amplopnya, atau ke amplop baru bila belum ada.');
+  const msg = msg37('frekuensi = {}. Seret setiap nama ke amplopnya, atau ke amplop baru jika belum ada.');
   const freq = new Map(); let k = 0;
   const board = el('div'); const out = layar();
   const draw = () => fill(board,
@@ -270,7 +270,7 @@ function rudiRound(area, ctx, { oops, done }) {
   function fix() {
     const out = layar();
     fill(area, el('div', { class: 'pr37-dua' }, tileSlots(ctx, { oops, msg, build: ['frekuensi = {}', 'for regu in juara_umum:', ['get', 1], 'print(frekuensi)'], tiles: GET_TILES,
-      onFull: () => play(out, run(FREK('get')).out, { end: () => { say(msg, '', 'get(regu, 0) memberi 0 bila kunci belum ada. Satu baris menggantikan if–else.'); done(); } }) }), out), msg);
+      onFull: () => play(out, run(FREK('get')).out, { end: () => { say(msg, '', 'get(regu, 0) memberi 0 jika kunci belum ada. Satu baris menggantikan if–else.'); done(); } }) }), out), msg);
   }
 }
 
@@ -433,7 +433,7 @@ function createPeringkat(root, ctx) {
       pyCode(lines.slice(10), { cls: 'dg-kecil', hl: rule ? [2, 5] : [] }),
       el('div', { class: 'dg-dua' }, col('pasangan sebelum sort', B, false), col('sesudah sort(reverse=True)', R.vars.pasangan, true)),
       el('pre', { class: 'dg-keluaran' }, R.out.join('\n')),
-      el('p', { class: 'reveal info' }, ties.size ? (rule ? 'Total sama: nilai P3K menentukan, baru nama bila P3K juga sama.' : 'Total sama: nama regu yang menentukan (abjad terbalik). Adilkah?') : 'Tidak ada total yang sama.'));
+      el('p', { class: 'reveal info' }, ties.size ? (rule ? 'Total sama: nilai P3K menentukan, baru nama jika P3K juga sama.' : 'Total sama: nama regu yang menentukan (abjad terbalik). Adilkah?') : 'Tidak ada total yang sama.'));
   };
   draw();
 }
@@ -462,11 +462,11 @@ function createTeams(root, ctx) {
         let opts = [...new Set([right, before, ...others])];
         if (opts.length < 3) opts = [...new Set([...opts, ...(/^\d+$/.test(right) ? [String(Number(right) + 1), String(Number(right) - 1)] : [guess([], cmd, expr), pyRepr(run(BASE).vars[expr] ?? null)])])];
         opts = opts.slice(0, 4).sort();
-        const msg = el('p', { class: 'reveal info' }, `Tim ${guesser + 1}: berapa isi ${expr} sesudahnya?`);
+        const msg = el('p', { class: 'reveal info' }, `Tim ${guesser + 1}, berapa isi ${expr} sesudahnya?`);
         wrap.replaceChildren(scoreBar(pts, guesser), el('p', { class: 'prompt' }, `Perintah Tim ${boss + 1}`), pyCode([...done.flat().slice(-4), ...cmd], { hl: cmd.map((_, k) => Math.min(4, done.flat().length) + k), cls: 'dg-kecil' }), el('p', { class: 'dg-ket' }, `Tebak: ${expr}`),
           el('div', { class: 'seg dg-tebak' }, opts.map((o) => onTap(el('button', { class: 'seg-btn', type: 'button' }, o), () => {
             const ok = o === right; if (ok) { pts[guesser]++; ctx.sound.good(); } else ctx.sound.bad();
-            say(msg, ok ? '' : 'bad', ok ? `Tepat, Tim ${guesser + 1} +1.` : `Belum tepat: ${expr} = ${right}`); wrap.querySelector('.pb-skor')?.replaceWith(scoreBar(pts, -1)); wrap.querySelector('.dg-tebak')?.remove();
+            say(msg, ok ? '' : 'bad', ok ? `Tepat, Tim ${guesser + 1} mendapat 1 poin.` : `Belum tepat. ${expr} = ${right}`); wrap.querySelector('.pb-skor')?.replaceWith(scoreBar(pts, -1)); wrap.querySelector('.dg-tebak')?.remove();
             done.push(cmd); t++; setTimeout(step, 2600);
           }))), msg);
       }

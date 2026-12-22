@@ -79,8 +79,8 @@ const HEAD34 = {
   k12: ['Kueri Kartu K1 dan K2', 'Kueri adalah pertanyaan untuk basis data, dijalankan langkah demi langkah: ambil tabel, saring baris, lalu pilih kolom. Susun kartu kueri dan buang kartu jebakan. Tabel antara muncul setelah setiap kartu sehingga kamu bisa memeriksanya.', 'Kartu kueri diacak dengan kartu jebakan.'],
   k34: ['Kueri Kartu K3 dan K4', 'Kadang kolom yang dicari tersebar di dua tabel, misalnya nama produk di tabel produk dan jumlahnya di tabel pesanan. Gabungkan kedua tabel lewat kuncinya, lalu lanjutkan kuerinya.', 'Kolom yang dicari tersebar di dua tabel.'],
   k5: ['Kueri Kartu K5', 'Pertanyaan terakhir: siapa pelanggan dengan belanja terbesar? Kamu perlu menggabungkan tabel, mengelompokkan pesanan per pelanggan, menjumlahkan, lalu mengurutkan.', 'Pertanyaannya diganti di tengah jalan!'],
-  sql: ['Terjemahkan ke SQL', 'Basis data sungguhan memakai bahasa SQL. Setiap kartu kueri punya padanan klausa SQL, misalnya SARING menjadi WHERE dan PILIH menjadi SELECT. Rakit SQL dari ubin, satu klausa per baris, dan hindari ubin palsu.', 'Ubin SQL palsu diselipkan.'],
-  sabot: ['Kueri Disabotase', 'Pengacau Data menghapus satu baris kueri, sehingga muncul galat. Temukan bagian yang salah, lalu perbaiki dengan ubin yang tepat.', 'Satu baris kueri dihapus diam-diam!'],
+  sql: ['Terjemahkan ke SQL', 'Basis data sungguhan memakai bahasa SQL. Setiap kartu kueri memiliki padanan klausa SQL, misalnya SARING menjadi WHERE dan PILIH menjadi SELECT. Rakit SQL dari ubin, satu klausa per baris, dan hindari ubin palsu.', 'Ubin SQL palsu diselipkan.'],
+  sabot: ['Kueri Disabotase', 'Pengacau Data menghapus satu baris kueri, sehingga muncul error. Temukan bagian yang salah, lalu perbaiki dengan ubin yang tepat.', 'Satu baris kueri dihapus diam-diam!'],
   bos: ['Pelanggan Setia', 'Harga lilin naik. Dengan tabel terpisah, cukup ubah satu baris di tabel produk. Atasi kenaikan harganya, lalu cari pelanggan yang belanja di atas Rp100.000.', 'Harga lilin naik menjadi Rp18.000!'],
 };
 const msg34 = (t) => el('p', { class: 'reveal info' }, t);
@@ -89,8 +89,8 @@ export const MONEY_CHIPS = ['45.000', '50.000', '90.000', '100.000', '565.000', 
 export const MONEY_WANT = ['50.000', '100.000', '575.000'];
 export const ANOM_CARDS = [['ubah', 'pembaruan'], ['ubah', 'pembaruan'], ['sisip', 'penyisipan'], ['hapus', 'penghapusan']];
 // [key, card, target table, column name there]
-export const SPLIT34 = [['tanggal', 'Tanggal', 'pesanan', 'tanggal'], ['nama', 'Nama pelanggan', 'pelanggan', 'nama'], ['kontak', 'Kontak', 'pelanggan', 'kontak'], ['produk', 'Nama produk', 'produk', 'nama_produk'], ['harga', 'Harga sekarang', 'produk', 'harga'], ['hsat', 'Harga saat dipesan', 'pesanan', 'harga_satuan'], ['jumlah', 'Jumlah', 'pesanan', 'jumlah'], ['total', 'Total', 'buang', '']];
-const SPLIT_HINT = { pelanggan: 'Kolom ini menerangkan orangnya, jadi cukup ditulis sekali untuk setiap pelanggan.', produk: 'Kolom ini menerangkan barangnya, jadi cukup ditulis sekali untuk setiap produk.', pesanan: 'Kolom ini bisa berbeda di setiap pesanan.', buang: 'Total bisa dihitung dari jumlah × harga saat dipesan. Bila disimpan juga, keduanya bisa tidak cocok lagi.' };
+export const SPLIT34 = [['tanggal', 'Tanggal', 'pesanan', 'tanggal'], ['nama', 'Nama pelanggan', 'pelanggan', 'nama'], ['kontak', 'Kontak', 'pelanggan', 'kontak'], ['produk', 'Nama produk', 'produk', 'nama_produk'], ['harga', 'Harga sekarang', 'produk', 'harga'], ['hsat', 'Harga ketika dipesan', 'pesanan', 'harga_satuan'], ['jumlah', 'Jumlah', 'pesanan', 'jumlah'], ['total', 'Total', 'buang', '']];
+const SPLIT_HINT = { pelanggan: 'Kolom ini menerangkan orangnya, jadi cukup ditulis sekali untuk setiap pelanggan.', produk: 'Kolom ini menerangkan barangnya, jadi cukup ditulis sekali untuk setiap produk.', pesanan: 'Kolom ini bisa berbeda di setiap pesanan.', buang: 'Total bisa dihitung dari jumlah × harga ketika dipesan. Jika disimpan juga, keduanya bisa tidak cocok lagi.' };
 export const KEY_CHIPS = ['id_pelanggan', 'id_pelanggan', 'id_produk', 'id_produk', 'id_pesanan', 'nama', 'tanggal'];
 const KEY_TABLES = [['pelanggan', ['pk', 'nama', 'kontak']], ['produk', ['pk', 'nama_produk', 'harga']], ['pesanan', ['pk', 'tanggal', 'fk1', 'fk2', 'jumlah', 'harga_satuan']]];
 export const PRICE_CHIPS = ['45000', '50000', '90000', '100000'];
@@ -120,7 +120,7 @@ export const CQ = {
     s: { k: 'SARING', col: 'id_pelanggan', op: '=', val: 'C04' },
     p: { k: 'PILIH', cols: ['id_pesanan', 'tanggal', 'jumlah'] },
     x1: { k: 'SARING', col: 'id_pelanggan', op: '=', val: 'C01', hint: 'C01 adalah Bu Rina. Bu Sari C04.' },
-    x2: { k: 'GABUNG', table: 'produk', hint: 'Pertanyaan ini tidak butuh nama produk; cukup tabel pesanan.' } } },
+    x2: { k: 'GABUNG', table: 'produk', hint: 'Pertanyaan ini tidak membutuhkan nama produk; cukup tabel pesanan.' } } },
   K3: { from: 'pesanan', title: 'K3 · Pesanan tas anyaman pandan', need: ['g', 's', 'p'], view: ['id_pesanan', 'pesanan.id_produk', 'nama_produk', 'jumlah', 'harga_satuan'], win: 'K3: pesanan 4, 6, 9, dan 11.', cards: {
     g: { k: 'GABUNG', table: 'produk' },
     s: { k: 'SARING', col: 'nama_produk', op: '=', val: 'Tas anyaman pandan' },
@@ -148,10 +148,10 @@ export const COUNT_CHIPS = ['1', '2', '3', '3', '3', '4'];
 export const SQLT = {
   K2: { slots: ['sel', 'from', 'where'], tiles: [['sel', 'SELECT id_pesanan, tanggal, jumlah'], ['from', 'FROM pesanan'], ['where', "WHERE id_pelanggan = 'C04';"], ['x1', 'FROM pelanggan', 'Kolom id_pesanan, tanggal, dan jumlah ada di tabel pesanan.'], ['x2', 'WHERE id_pelanggan = C04;', "Teks di SQL diapit petik tunggal: 'C04'. Tanpa petik, C04 dibaca sebagai nama kolom."], ['x3', 'ORDER BY id_pelanggan;', 'ORDER BY hanya mengurutkan; pesanan pelanggan lain tetap ada.']] },
   K4: { slots: ['sel', 'from', 'grp'], tiles: [['sel', 'SELECT id_produk, SUM(jumlah)'], ['from', 'FROM pesanan'], ['grp', 'GROUP BY id_produk;'], ['x1', 'SELECT id_produk, jumlah', 'Tanpa SUM, jumlah di setiap kelompok tidak dijumlahkan.'], ['x2', 'WHERE SUM(jumlah) > 0', 'SUM tidak bisa dipakai di WHERE; WHERE menyaring baris satu per satu.'], ['x3', 'GROUP BY jumlah;', 'Kelompokkan per produk, bukan per jumlah.']] },
-  fix: { slots: ['SELECT nama_produk, SUM(jumlah)', 'FROM pesanan', 'join', 'GROUP BY nama_produk;'], tiles: [['join', 'JOIN produk ON pesanan.id_produk\n  = produk.id_produk'], ['x1', 'JOIN pelanggan ON pesanan.id_pelanggan\n  = pelanggan.id_pelanggan', 'nama_produk ada di tabel produk, bukan di tabel pelanggan.'], ['x2', 'FROM produk', 'Satu kueri hanya punya satu FROM; tabel kedua masuk lewat JOIN … ON.']] },
+  fix: { slots: ['SELECT nama_produk, SUM(jumlah)', 'FROM pesanan', 'join', 'GROUP BY nama_produk;'], tiles: [['join', 'JOIN produk ON pesanan.id_produk\n  = produk.id_produk'], ['x1', 'JOIN pelanggan ON pesanan.id_pelanggan\n  = pelanggan.id_pelanggan', 'nama_produk ada di tabel produk, bukan di tabel pelanggan.'], ['x2', 'FROM produk', 'Satu kueri hanya memiliki satu FROM; tabel kedua masuk lewat JOIN … ON.']] },
   ubah: { free: true, slots: [{ label: '🆕 Produk baru: pembatas buku Rp5.000, belum ada yang memesan' }, 'ins', 'val', { label: '❌ Pesanan 3 (Pak Joko, lilin) dibatalkan' }, 'del', 'whr'], tiles: [['ins', 'INSERT INTO produk'], ['val', "VALUES ('P05', 'Pembatas buku', 5000);"], ['del', 'DELETE FROM pesanan'], ['whr', 'WHERE id_pesanan = 3;'], ['x1', 'DELETE FROM pelanggan', 'Yang batal pesanannya, bukan pelanggannya. Pak Joko tetap pelanggan toko.'], ['x2', 'INSERT INTO pesanan', 'Belum ada yang memesan pembatas buku; yang baru adalah produknya.'], ['x3', "WHERE id_pelanggan = 'C02';", 'Hapus pesanan nomor 3 saja, bukan semua milik C02.']] },
   harga: { slots: ['upd', 'set', 'whr'], tiles: [['upd', 'UPDATE produk'], ['set', 'SET harga = 18000'], ['whr', "WHERE id_produk = 'P04';"], ['x1', 'UPDATE pesanan', 'Harga sekarang disimpan di tabel produk. Pesanan lama tetap memakai harga pada harinya.'], ['x2', 'SET harga_satuan = 18000', 'harga_satuan ada di tabel pesanan: harga pada hari pesanan.'], ['x3', "WHERE id_produk = 'P01';", 'P01 adalah gantungan kunci batik; lilin aromaterapi P04.']] },
-  setia: { slots: ['sel', 'from', 'join', 'grp', 'hav', 'ord'], tiles: [['sel', 'SELECT nama,\n  SUM(jumlah * harga_satuan) AS total'], ['from', 'FROM pesanan'], ['join', 'JOIN pelanggan ON pesanan.id_pelanggan\n  = pelanggan.id_pelanggan'], ['grp', 'GROUP BY nama'], ['hav', 'HAVING total > 100000'], ['ord', 'ORDER BY total DESC;'], ['x1', 'WHERE total > 100000', 'WHERE menyaring baris sebelum dikelompokkan, saat total belum ada. Saring kelompok dengan HAVING.'], ['x2', 'ORDER BY total ASC;', 'ASC dari yang terkecil. Dari yang terbesar: DESC.'], ['x3', 'GROUP BY id_pesanan', 'Kelompokkan per pelanggan, bukan per pesanan.']] },
+  setia: { slots: ['sel', 'from', 'join', 'grp', 'hav', 'ord'], tiles: [['sel', 'SELECT nama,\n  SUM(jumlah * harga_satuan) AS total'], ['from', 'FROM pesanan'], ['join', 'JOIN pelanggan ON pesanan.id_pelanggan\n  = pelanggan.id_pelanggan'], ['grp', 'GROUP BY nama'], ['hav', 'HAVING total > 100000'], ['ord', 'ORDER BY total DESC;'], ['x1', 'WHERE total > 100000', 'WHERE menyaring baris sebelum dikelompokkan, ketika total belum ada. Saring kelompok dengan HAVING.'], ['x2', 'ORDER BY total ASC;', 'ASC dari yang terkecil. Dari yang terbesar: DESC.'], ['x3', 'GROUP BY id_pesanan', 'Kelompokkan per pelanggan, bukan per pesanan.']] },
 };
 // Sabotaged query: tokens, the wrong ones marked.
 const SABOT = [[['SELECT', 'kw'], ['nama_produk', 'salah'], [','], ['SUM(jumlah)', 'ok']], [['FROM', 'kw'], ['pesanan', 'tabel']], [['GROUP BY', 'kw'], ['nama_produk', 'salah'], [';']]];
@@ -255,7 +255,7 @@ function rinaRound(area, ctx, { oops, done }) {
 
 // Misi 1b: the missing money, then name each anomaly.
 function uangRound(area, ctx, { oops, done }) {
-  const msg = msg34('Kolom Total dijumlahkan: Rp565.000. Tapi baris 11 dipesan 16/10, setelah harga tas naik.');
+  const msg = msg34('Kolom Total dijumlahkan: Rp565.000. Namun, baris 11 dipesan 16/10, setelah harga tas naik.');
   const board = formula34(ctx, { oops, msg, chips: MONEY_CHIPS, want: MONEY_WANT,
     lines: [['Baris 11: 2 × ', '_', ' = ', '_'], ['Seharusnya: 565.000 − 90.000 + 100.000 = ', '_']],
     hints: ['Berapa harga tas mulai 15/10?', '2 × 50.000.', '565.000 − 90.000 + 100.000.'],
@@ -264,7 +264,7 @@ function uangRound(area, ctx, { oops, done }) {
   function names() {
     say(msg, 'info', 'Pembaruan: data yang sama harus diubah di banyak baris. Penyisipan: data baru tidak bisa dicatat. Penghapusan: menghapus satu hal ikut menghapus hal lain.');
     fill(area, rowBoard34(ctx, { oops, msg, items: ANOM_CARDS, rows: ANOMALY.map(([k, t]) => [k, t.slice(3)]),
-      check: (card, row) => (ANOMALY.find((a) => a[0] === row)[2] === card ? '' : 'Masalahnya muncul saat data diubah, ditambah, atau dihapus?'),
+      check: (card, row) => (ANOMALY.find((a) => a[0] === row)[2] === card ? '' : 'Masalahnya muncul ketika data diubah, ditambah, atau dihapus?'),
       done: () => { say(msg, '', 'Dua anomali pembaruan, satu penyisipan, satu penghapusan. Obatnya: pecah tabel besar.'); done(); } }), msg);
   }
 }
@@ -283,7 +283,7 @@ function pecahRound(area, ctx, { oops, done }) {
     if (box.dataset.drop !== want) { oops(); shake(card); say(msg, 'bad', `${t}: ${SPLIT_HINT[want]}`); return; }
     card.remove(); box.querySelector('.sq34-kolom-kolom').append(el('span', { class: 'sq34-kolom' }, col || t)); ctx.sound.tap();
     if (--left) { say(msg, 'info', want === 'buang' ? SPLIT_HINT.buang : `${t} → ${want}.${col}`); return; }
-    say(msg, '', 'Setiap tabel kini menyimpan satu jenis hal. Tapi bagaimana pesanan tahu siapa pemesannya? Itu tugas kunci.'); done();
+    say(msg, '', 'Setiap tabel kini menyimpan satu jenis hal. Namun, bagaimana pesanan tahu siapa pemesannya? Itu tugas kunci.'); done();
   });
   area.append(host, msg);
 }
@@ -301,9 +301,9 @@ function kunciRound(area, ctx, { oops, done }) {
     const c = chip.dataset.drag; const d = s.dataset.drop; let why = '';
     if (c === 'nama') why = 'Dua pelanggan bisa bernama sama, dan nama bisa berubah. Kunci harus unik dan tetap.';
     else if (c === 'tanggal') why = 'Banyak pesanan terjadi pada tanggal yang sama; tanggal tidak unik.';
-    else if (d.startsWith('pk-')) { const t = d.slice(3); if (c !== `id_${t}`) why = t === 'pesanan' ? 'Satu pelanggan bisa punya banyak pesanan, jadi kolom itu tidak unik di tabel pesanan. Setiap pesanan butuh nomornya sendiri.' : `Kunci primer tabel ${t} adalah nomor ${t} itu sendiri.`; }
+    else if (d.startsWith('pk-')) { const t = d.slice(3); if (c !== `id_${t}`) why = t === 'pesanan' ? 'Satu pelanggan bisa memiliki banyak pesanan, jadi kolom itu tidak unik di tabel pesanan. Setiap pesanan membutuhkan nomornya sendiri.' : `Kunci primer tabel ${t} adalah nomor ${t} itu sendiri.`; }
     else if (c === 'id_pesanan') why = 'Kunci asing menunjuk ke tabel lain. id_pesanan adalah kunci primer pesanan sendiri.';
-    else if (fk.includes(c)) why = 'Pesanan butuh dua penunjuk: satu ke pelanggan, satu ke produk.';
+    else if (fk.includes(c)) why = 'Pesanan membutuhkan dua penunjuk: satu ke pelanggan, satu ke produk.';
     if (why) { oops(); shake(chip); say(msg, 'bad', why); return; }
     if (!d.startsWith('pk-')) fk.push(c);
     chip.remove(); s.textContent = `${d.startsWith('pk-') ? '🔑' : '🔗'} ${c}`; s.classList.add('isi'); ctx.sound.tap();
@@ -377,7 +377,7 @@ function k5Round(area, ctx, { oops, done }) {
     const names = runRows(db, COUNT_SQL).rows.map((r) => r[0]);
     const board = formula34(ctx, { oops, msg, chips: COUNT_CHIPS, want: COUNT_WANT, lines: names.map((n) => [`${n}: `, '_']), cls: 'jajar',
       hints: ['Hitung baris Bu Rina di tabel kiri.', 'Hitung baris Bu Sari.', 'Hitung baris Dimas.', 'Hitung baris Pak Darto.', 'Hitung baris Pak Joko.'],
-      done: () => { say(msg, '', 'COUNT(*) menghitung baris di setiap kelompok. Bu Sari paling besar belanjanya, tapi Bu Rina dan Dimas sama seringnya memesan.'); done(); } });
+      done: () => { say(msg, '', 'COUNT(*) menghitung baris di setiap kelompok. Bu Sari paling besar belanjanya, tetapi Bu Rina dan Dimas sama seringnya memesan.'); done(); } });
     fill(area, el('div', { class: 'sq34-dua' }, tableView(t.cols, t.rows, { cap: 'pesanan + pelanggan', cls: 'sq34-antara' }), el('div', { class: 'sq34-tumpuk' }, codeBox(COUNT_SQL), board)), msg);
   }
 }
@@ -396,9 +396,9 @@ function sqlRound(area, ctx, { oops, done }) {
 
 // Misi 5: tap the sabotaged part, add the missing JOIN, then INSERT and DELETE.
 function sabotRound(area, ctx, { oops, done }) {
-  const msg = msg34('Kueri ini galat. Ketuk bagian yang salah.');
+  const msg = msg34('Kueri ini error. Ketuk bagian yang salah.');
   let found = false;
-  const err = el('p', { class: 'sq34-galat' }, '⚠ Galat! Kueri tidak bisa dijalankan.');
+  const err = el('p', { class: 'sq34-galat' }, '⚠ Error! Kueri tidak bisa dijalankan.');
   const code = el('div', { class: 'sq34-kode token' }, SABOT.map((line) => el('div', null, line.map(([t, kind]) => (kind ? onTap(el('button', { class: 'sq34-token', type: 'button', 'data-kind': kind }, t), (e) => {
     if (found) return;
     if (kind !== 'salah') { oops(); shake(e.currentTarget); say(msg, 'bad', SABOT_HINT[kind]); return; }
@@ -458,7 +458,7 @@ const struk34 = () => el('div', { class: 'sq34-struk-struk' }, BIG.map(([no, tgl
   el('small', null, `#${no} · ${tgl}`), el('span', { class: 'sq34-struk-wajah' }, WAJAH34[nama]), el('b', null, nama), el('span', null, `${BARANG34[produk]} × ${jml}`))));
 const adegan34 = {
   struk: () => ({ judul: 'Dua minggu pesanan di Toko Kerajinan Kelas', isi: struk34(), ket: 'Setiap kertas pesanan ditulis tangan oleh Nadia: siapa, kapan, barang apa, berapa banyak. Semuanya disalin ke satu tabel besar.' }),
-  produk: () => ({ judul: 'Rak barang toko', ket: 'Tinggi batang = harga satu barang. Setiap barang punya kode sendiri, P01 sampai P04.',
+  produk: () => ({ judul: 'Rak barang toko', ket: 'Tinggi batang = harga satu barang. Setiap barang memiliki kode sendiri, P01 sampai P04.',
     isi: grafikBatang(SCHEMA.produk.rows.map(([id, nama, harga], i) => ({ label: `${id} ${nama}`, ikon: BARANG34[nama], nilai: harga, teks: `Rp${fmtNum(harga)}`, warna: ['#2563eb', '#d97706', '#059669', '#db2777'][i] })), { tinggi: 7 }) }),
 };
 
@@ -585,7 +585,7 @@ function createEditor(root, ctx) {
   const drawTables = (hl = null) => tabs.replaceChildren(...Object.entries(db.tables()).map(([n, t]) => tableView(t.cols, t.rows.map((r) => t.cols.map((c) => r[c])), { cap: `${n} (${t.rows.length} baris)`, cls: `kecil ${n === hl ? 'berubah' : ''}` })));
   const runIt = () => {
     try { const res = db.run(area.value); out.replaceChildren(...res.map((r) => resultView(r))); ctx.sound.good(); drawTables(res.filter((r) => r.kind === 'info').pop()?.table); }
-    catch (e) { if (!(e instanceof SqlError)) throw e; out.replaceChildren(el('p', { class: 'sq-galat' }, `⚠ Galat: ${e.message}`)); ctx.sound.bad(); }
+    catch (e) { if (!(e instanceof SqlError)) throw e; out.replaceChildren(el('p', { class: 'sq-galat' }, `⚠ Error: ${e.message}`)); ctx.sound.bad(); }
   };
   const insert = (t) => { const s = area.selectionStart ?? area.value.length; const e = area.selectionEnd ?? s; const pre = area.value.slice(0, s); const add = (pre && !/\s$/.test(pre) ? ' ' : '') + t + ' '; area.value = pre + add + area.value.slice(e); area.focus(); area.selectionStart = area.selectionEnd = s + add.length; };
   const words = ['SELECT', 'FROM', 'WHERE', 'JOIN', 'ON', 'GROUP BY', 'ORDER BY', 'DESC', 'HAVING', 'SUM(', 'COUNT(*)', 'AS', 'AND', '=', '<', '>', ',', '(', ')', '*', ';', "'"];
@@ -619,17 +619,17 @@ function createTeams(root, ctx) {
     function turn() {
       if (k >= total) { finishBoard(wrap, ctx, { title: 'Tebak hasil kueri selesai', pts, again: () => pickTeams(wrap, 'Tebak Hasil Kueri', start) }); return; }
       const maker = k % nT; const guesser = (k + 1) % nT;
-      const msg = el('p', { class: 'reveal info' }, `Tim ${maker + 1}: pilih satu kueri kartu untuk ditebak Tim ${guesser + 1}.`);
+      const msg = el('p', { class: 'reveal info' }, `Tim ${maker + 1}, pilih satu kueri kartu untuk ditebak Tim ${guesser + 1}.`);
       const area = el('div', { class: 'sq-pilih-kueri' }, deckAll.map((q) => onTap(el('button', { class: 'sq-kueri-btn', type: 'button' }, el('b', null, q[0]), el('span', null, q[1]), el('small', null, cardText(q))), () => guess(q))));
       wrap.replaceChildren(scoreBar(pts, maker), el('p', { class: 'prompt' }, `Ronde ${k + 1}: Tim ${maker + 1} menyusun, Tim ${guesser + 1} menebak`), area, msg);
       function guess(q) {
         const right = resText(q); const others = ctx.rand.shuffle(deckAll.filter((x) => x !== q).map(resText).filter((t) => t !== right)).slice(0, 2);
         const opts = ctx.rand.shuffle([right, ...others]); let done = false;
-        say(msg, '', `Tim ${guesser + 1}: tebak tabel hasilnya sebelum kueri dijalankan.`);
+        say(msg, '', `Tim ${guesser + 1}, tebak tabel hasilnya sebelum kueri dijalankan.`);
         area.className = 'sq-tebak';
         area.replaceChildren(el('div', { class: 'sq-resep' }, q[2].map(([c, t]) => el('span', { class: `sq-kartu k-${c || 'TABEL'}` }, c ? `${c} ${t}` : t))), el('div', { class: 'opts', style: { '--cols': 1 } }, opts.map((o) => onTap(el('button', { class: 'opt', type: 'button' }, el('span', { class: 'opt-label' }, o)), (e) => {
           if (done) return; done = true; const ok = o === right; if (ok) pts[guesser] += 2; e.currentTarget.classList.add(ok ? 'right' : 'wrong'); ctx.sound[ok ? 'good' : 'bad']();
-          say(msg, ok ? '' : 'bad', ok ? `Tepat! Tim ${guesser + 1} +2.` : `Belum tepat. Hasilnya: ${right}.`);
+          say(msg, ok ? '' : 'bad', ok ? `Tepat! Tim ${guesser + 1} mendapat 2 poin.` : `Belum tepat. Hasilnya: ${right}.`);
           wrap.querySelector('.pb-skor')?.replaceWith(scoreBar(pts, maker));
           const fin = db.run(q[2][q[2].length - 1][2])[0]; area.append(tableView(fin.cols, fin.rows, { cap: 'Hasil kueri', cls: 'akhir' })); k++; setTimeout(turn, 5200);
         }))));

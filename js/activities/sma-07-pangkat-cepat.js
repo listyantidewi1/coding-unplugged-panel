@@ -203,7 +203,7 @@ function mesin(host, ctx, { base, target, limit = null, mod = null, dial = false
   const reset = () => { have = [{ e: 1, r: mod ? base % mod : null }]; slots = []; muls = 0; pending = null; done = false; fill(side); draw(); say(info, 'info', 'Mulai lagi dari satu kartu.'); };
   host.append(machine, cards, side, el('div', { class: 'kode-baris' }, button('Ulang', reset)), info);
   draw();
-  say(info, 'info', `Ketuk dua kartu (atau satu kartu dua kali) untuk memasukkannya ke mesin. Cara biasa butuh ${target - 1} perkalian.`);
+  say(info, 'info', `Ketuk dua kartu (atau satu kartu dua kali) untuk memasukkannya ke mesin. Cara biasa membutuhkan ${target - 1} perkalian.`);
   return { info };
 }
 
@@ -250,9 +250,9 @@ function rootRound(wrap, ctx, { N, done }) {
 
 const HEAD07 = {
   kartu: ['Kartu Pangkat', 'Ponsel menghitung pangkat bilangan raksasa untuk mengamankan koneksi, jadi perkaliannya harus sesedikit mungkin. Mesin mulai dengan kartu 3¹. Setiap kali dua kartu dikalikan, pangkatnya dijumlahkan dan lahir kartu baru, misalnya 3¹ × 3¹ = 3². Capai pangkat sasaran dengan perkalian sesedikit mungkin.'],
-  jam: ['Jam Sisa', 'Pada perhitungan sungguhan, hasil pangkat terlalu besar untuk disimpan, jadi yang disimpan hanya sisa baginya. Setiap kali lahir kartu baru, putar jarum jam sisa ke sisa bagi hasil perkaliannya. Berhasil bila pangkat sasaran tercapai dengan sisa yang benar.'],
+  jam: ['Jam Sisa', 'Pada perhitungan sungguhan, hasil pangkat terlalu besar untuk disimpan, jadi yang disimpan hanya sisa baginya. Setiap kali lahir kartu baru, putar jarum jam sisa ke sisa bagi hasil perkaliannya. Berhasil jika pangkat sasaran tercapai dengan sisa yang benar.'],
   buka: ['Gembok Angka', 'Sebuah rahasia dikunci dengan memangkatkannya dengan 27, lalu mengambil sisa bagi 55. Untuk membukanya, pangkatkan pesan terkunci dengan 3 dan ambil sisa bagi 55 lagi. Beginilah cara kerja sandi RSA mini. Pakai kartu pangkat dan jam sisa untuk membuka gemboknya.'],
-  akar: ['Pemburu Akar', 'Kalkulator ini tidak punya tombol √, tetapi akar tetap bisa dicari. Akar ada di antara dua penjepit. Ambil t di tengah keduanya. Bila t² lebih dari sasaran, pindahkan penjepit atas ke t. Bila kurang, pindahkan penjepit bawah ke t. Ulangi sampai kedua penjepit sama sampai tiga angka desimal.'],
+  akar: ['Pemburu Akar', 'Kalkulator ini tidak memiliki tombol √, tetapi akar tetap bisa dicari. Akar ada di antara dua penjepit. Ambil t di tengah keduanya. Jika t² lebih dari sasaran, pindahkan penjepit atas ke t. Jika kurang, pindahkan penjepit bawah ke t. Ulangi sampai kedua penjepit sama sampai tiga angka desimal.'],
   boss: ['Lebih Hemat dari Biner', 'Kuadrat berulang membutuhkan 6 perkalian untuk mencapai 3¹⁵. Ternyata ada cara yang lebih hemat. Gabungkan kartu dengan cerdik untuk mencapai 3¹⁵ hanya dengan 5 perkalian.'],
 };
 
@@ -289,7 +289,7 @@ export default {
       else if (r === 2) { head('jam', 2); clockRound(wrap, ctx, { base: 5, target: 13, mod: 23, done: () => next(5200), end: (rem, m) => `5¹³ = 1.220.703.125, sisa bagi 23 = ${rem}. ${m} perkalian, dan angka yang dikalikan tidak pernah lebih dari 22.` }); }
       else if (r === 3) { head('akar', 3); rootRound(wrap, ctx, { N: 2, done: () => next(5200) }); }
       else if (r === 4) { head('kartu', 1); forgeRound(wrap, ctx, { target: 27, limit: 6, done: () => next() }); }
-      else if (r === 5) { head('jam', 2); clockRound(wrap, ctx, { base: 7, target: 27, mod: 55, done: () => next(5200), end: (rem, m) => `7²⁷ bersisa ${rem} bila dibagi 55, dengan ${m} perkalian. Angka 28 ini adalah gembok untuk rahasia 7.` }); }
+      else if (r === 5) { head('jam', 2); clockRound(wrap, ctx, { base: 7, target: 27, mod: 55, done: () => next(5200), end: (rem, m) => `7²⁷ bersisa ${rem} jika dibagi 55, dengan ${m} perkalian. Angka 28 ini adalah gembok untuk rahasia 7.` }); }
       else if (r === 6) { head('buka', 2); clockRound(wrap, ctx, { base: lock, target: 3, mod: 55, label: String(lock), done: () => next(5600), end: (rem) => `Gembok ${lock} terbuka: ${lock}³ bersisa ${rem}, rahasianya ${secret}! Pangkat 27 mengunci, pangkat 3 membuka: dasar sandi kunci publik (RSA).` }); }
       else if (r === 7) { head('akar', 3); rootRound(wrap, ctx, { N: N2, done: () => next(5200) }); }
       else if (r === 8) { head('kartu', 1); forgeRound(wrap, ctx, { target: 100, limit: 8, done: () => next() }); }

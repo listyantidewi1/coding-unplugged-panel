@@ -35,19 +35,19 @@ export function formula(f, op) {
 export default {
   id: 'smp-07-koperasi',
   title: 'Data Koperasi Sekolah',
-  topic: 'Data terstruktur: tabel, kunci, saringan, dan rumus',
+  topic: 'Data terstruktur: tabel, kunci, penyaringan, dan rumus',
   jenjang: 'smp',
   age: '13–15 tahun',
   icon: '🧾',
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid menemukan masalah catatan yang tidak rapi, menyaring dan menjumlah data dengan syarat, menghubungkan dua tabel lewat kode unik, dan membaca rumus SUMIF dan COUNTIF.',
+  goal: 'Murid menemukan masalah catatan yang tidak rapi, lalu menyaring dan menjumlahkan data dengan syarat. Murid juga menghubungkan dua tabel melalui kode unik dan membaca rumus SUMIF dan COUNTIF.',
   extraModes: [
-    { id: 'saringan', icon: '🔎', label: 'Saringan dan Penjumlah', desc: 'Pilih syarat, hitung baris atau jumlahkan kolom. Rumus lembar kerjanya ikut tampil.', create: createFilter },
-    { id: 'harga', icon: '🏷️', label: 'Uji Perubahan Harga', desc: 'Ubah satu harga di tabel Barang dan lihat semua pendapatan ikut berubah.', create: createPrices },
+    { id: 'saringan', icon: '🔎', label: 'Saringan dan Penjumlah', desc: 'Pilih syaratnya, lalu hitung barisnya atau jumlahkan kolomnya. Rumus lembar kerjanya ikut ditampilkan.', create: createFilter },
+    { id: 'harga', icon: '🏷️', label: 'Uji Perubahan Harga', desc: 'Ubah satu harga di Tabel Barang, lalu lihat semua pendapatan yang ikut berubah.', create: createPrices },
     { id: 'masalah', icon: '🕵️', label: 'Pemburu Masalah', desc: 'Ketuk baris catatan lama yang bermasalah dan lihat jenis masalahnya.', create: createHunt },
-    { id: 'tim', icon: '🤝', label: 'Tim Bertanya, Tim Menjawab', desc: 'Tim A menyusun pertanyaan dari templat, tim B menjawab dengan saringan.', create: createTeams },
+    { id: 'tim', icon: '🤝', label: 'Tim Bertanya, Tim Menjawab', desc: 'Tim A menyusun pertanyaan dari templat, lalu Tim B menjawabnya dengan menyaring tabel.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act koperasi' });
@@ -62,14 +62,14 @@ export default {
       else if (r === 1) selectRound(wrap, ctx, { prompt: 'Koperasi sekarang mencatat dengan dua tabel: Tabel Barang dan Tabel Penjualan. Saring Tabel Penjualan: ketuk semua baris penjualan hari Rabu, lalu tekan Periksa.', want: JUAL.filter(match({ col: 'hari', v: 'Rabu' })).map((x) => x.no), done: next });
       else if (r === 2) selectRound(wrap, ctx, { prompt: 'Saring lagi: ketuk semua baris penjualan yang jumlahnya 5 atau lebih, lalu tekan Periksa.', want: JUAL.filter(match({ col: 'min', v: 5 })).map((x) => x.no), done: next });
       else if (r === 3) numberRound(wrap, ctx, { prompt: 'Berapa buku tulis (B01) yang terjual minggu ini?', boxes: [['Buku tulis', sold('B01')]], done: next });
-      else if (r === 4) numberRound(wrap, ctx, { prompt: 'Air mineral (B06): berapa kali tercatat, dan berapa botol semuanya?', boxes: [['Kali tercatat', JUAL.filter((x) => x.kode === 'B06').length], ['Botol', sold('B06')]], done: next });
+      else if (r === 4) numberRound(wrap, ctx, { prompt: 'Berapa kali air mineral (B06) tercatat, dan berapa botol jumlah semuanya?', boxes: [['Kali tercatat', JUAL.filter((x) => x.kode === 'B06').length], ['Botol', sold('B06')]], done: next });
       else if (r === 5) incomeRound(wrap, ctx, { done: next });
       else if (r === 6) ask('Urutkan barang dari pendapatan terbesar ke terkecil.', [['Air mineral, buku tulis, pensil, pulpen, penghapus, penggaris', true], ['Buku tulis, air mineral, pensil, pulpen, penggaris, penghapus'], ['Air mineral, pensil, buku tulis, pulpen, penghapus, penggaris'], ['Pensil, buku tulis, air mineral, penggaris, pulpen, penghapus']]);
       else if (r === 7) ask('Hari apa pendapatannya terbesar?', [['Jumat, Rp42.000', true], ['Senin, Rp36.500'], ['Selasa, Rp32.000'], ['Jumat, Rp36.500']], 2, tables({ compact: true }));
       else if (r === 8) {
-        const [f, op, right, wrong] = ctx.rand.pick([[{ col: 'kode', v: 'B01' }, 'sum', '10: jumlah buku tulis yang terjual', ['3: jumlah baris buku tulis', '4: jumlah buku tulis hari Jumat', '40.000: pendapatan buku tulis']], [{ col: 'kode', v: 'B06' }, 'count', '4: berapa kali air mineral tercatat', ['22: banyak botol air mineral', '6: kode barang terakhir', '7: jumlah terbesar']]]);
+        const [f, op, right, wrong] = ctx.rand.pick([[{ col: 'kode', v: 'B01' }, 'sum', '10, yaitu jumlah buku tulis yang terjual', ['3: jumlah baris buku tulis', '4: jumlah buku tulis hari Jumat', '40.000: pendapatan buku tulis']], [{ col: 'kode', v: 'B06' }, 'count', '4: berapa kali air mineral tercatat', ['22: banyak botol air mineral', '6: kode barang terakhir', '7: jumlah terbesar']]]);
         ask(`Rumus ${formula(f, op)} menghasilkan …`, [[right, true], ...wrong.map((w) => [w])], 1, tables({ compact: true, sheet: true }));
-      } else ask('Harga pulpen naik menjadi Rp3.500. Di mana harga diubah, dan masalah apa yang hilang dengan dua tabel dan kode?', [['Tabel Barang, cukup 1 sel; nama ganda dan harga berbeda tidak terjadi lagi', true], ['Tabel Penjualan, semua baris pulpen'], ['Tabel Barang, 1 sel; catatan ganda tidak mungkin lagi'], ['Kedua tabel, 6 sel']]);
+      } else ask('Harga pulpen naik menjadi Rp3.500. Di mana harga itu diubah? Masalah apa yang hilang karena koperasi memakai dua tabel dan kode?', [['Di Tabel Barang, cukup 1 sel. Nama ganda dan harga yang berbeda tidak terjadi lagi', true], ['Di Tabel Penjualan, pada semua baris pulpen'], ['Di Tabel Barang, cukup 1 sel. Catatan ganda tidak mungkin terjadi lagi'], ['Kedua tabel, 6 sel']]);
     }
     render();
   },
@@ -101,21 +101,21 @@ function huntRound(wrap, ctx, { done, free }) {
   const q = el('p', { class: 'reveal info' });
   const msg = el('p', { class: 'reveal info' });
   function draw() {
-    q.textContent = step < PROBLEMS.length ? `${'abcd'[step]}. ${PROBLEMS[step][0]}: ketuk barisnya.` : 'Semua masalah ditemukan.';
+    q.textContent = step < PROBLEMS.length ? `${'abcd'[step]}. ${PROBLEMS[step][0]}. Ketuk barisnya.` : 'Semua masalah ditemukan.';
     notes.replaceChildren(...NOTES.map((t, i) => onTap(el('button', { class: `catatan-baris ${pick.has(i + 1) ? 'on' : ''}`, type: 'button', 'data-line': i + 1 }, el('b', null, `${i + 1}.`), t), () => { if (finished) return; pick.has(i + 1) ? pick.delete(i + 1) : pick.add(i + 1); ctx.sound.tap(); draw(); })));
   }
   draw();
   wrap.append(el('p', { class: 'prompt' }, 'Ini buku catatan penjualan lama koperasi sekolah. Pencatatannya tidak rapi. Ketuk baris-baris yang bermasalah sampai kamu menemukan empat masalah.'), notes, q, button('Periksa', () => {
     if (finished) return;
     const want = PROBLEMS[step][1];
-    if (pick.size !== want.length || want.some((x) => !pick.has(x))) { msg.className = 'reveal bad'; msg.textContent = 'Belum tepat. Baca lagi baris-barisnya.'; shake(notes); if (!free) ctx.mistake(); return; }
+    if (pick.size !== want.length || want.some((x) => !pick.has(x))) { msg.className = 'reveal bad'; msg.textContent = 'Belum tepat. Baca lagi setiap barisnya.'; shake(notes); if (!free) ctx.mistake(); return; }
     msg.className = 'reveal';
-    msg.textContent = `Tepat: baris ${want.join(' dan ')}.`;
+    msg.textContent = `Tepat, masalahnya ada di baris ${want.join(' dan ')}.`;
     ctx.sound.good();
     pick.clear();
     step++;
     draw();
-    if (step === PROBLEMS.length) { finished = true; msg.textContent = 'Dua tabel dengan kode membuat nama dan harga cukup ditulis sekali.'; done(); }
+    if (step === PROBLEMS.length) { finished = true; msg.textContent = 'Dengan dua tabel dan kode, nama dan harga cukup ditulis satu kali.'; done(); }
   }, 'primary'), msg);
 }
 
@@ -123,17 +123,17 @@ function selectRound(wrap, ctx, { prompt, want, done }) {
   const sel = new Set();
   let finished = false;
   const stage = el('div');
-  const msg = el('p', { class: 'reveal info' }, 'Ketuk baris di tabel Penjualan, lalu Periksa.');
+  const msg = el('p', { class: 'reveal info' }, 'Ketuk baris di Tabel Penjualan, lalu tekan Periksa.');
   const draw = () => stage.replaceChildren(tables({ selected: sel, onRow: (no) => { if (finished) return; sel.has(no) ? sel.delete(no) : sel.add(no); ctx.sound.tap(); draw(); } }));
   draw();
   wrap.append(el('p', { class: 'prompt' }, prompt), stage, el('div', { class: 'kode-baris' }, button('Periksa', () => {
     if (finished) return;
     const extra = [...sel].filter((x) => !want.includes(x));
     const missing = want.filter((x) => !sel.has(x));
-    if (extra.length || missing.length) { msg.className = 'reveal bad'; msg.textContent = `${extra.length} baris tidak memenuhi syarat, ${missing.length} baris terlewat.`; ctx.mistake(); return; }
+    if (extra.length || missing.length) { msg.className = 'reveal bad'; msg.textContent = `Ada ${extra.length} baris yang tidak memenuhi syarat dan ${missing.length} baris yang terlewat.`; ctx.mistake(); return; }
     finished = true;
     msg.className = 'reveal';
-    msg.textContent = `Benar: baris ${want.join(', ')}.`;
+    msg.textContent = `Benar, barisnya adalah ${want.join(', ')}.`;
     done();
   }, 'primary'), msg));
 }
@@ -165,7 +165,7 @@ function numberRound(wrap, ctx, { prompt, boxes, done, extra }) {
       if (wrong.length) { draw(wrong); msg.className = 'reveal bad'; msg.textContent = 'Belum tepat. Saring barisnya dengan mengetuk kode.'; ctx.mistake(); return; }
       finished = true;
       msg.className = 'reveal';
-      msg.textContent = `Benar: ${boxes.map(([l, v]) => `${l} ${v.toLocaleString('id-ID')}`).join(', ')}.`;
+      msg.textContent = `Benar. ${boxes.map(([l, v]) => `${l} ${v.toLocaleString('id-ID')}`).join(', ')}.`;
       done();
     }, 'primary')), msg);
 }
@@ -177,7 +177,7 @@ function incomeRound(wrap, ctx, { done }) {
   let focus = 'B01';
   let finished = false;
   const table = el('div');
-  const msg = el('p', { class: 'reveal info' }, 'Ketuk kode untuk mengambil harganya dari tabel Barang, lalu ketik pendapatannya.');
+  const msg = el('p', { class: 'reveal info' }, 'Ketuk kode untuk mengambil harganya dari Tabel Barang, lalu ketik pendapatannya.');
   const keys = [...BARANG.map((b) => b[0]), 'total'];
   const want = Object.fromEntries(BARANG.map(([k]) => [k, income(k)]));
   want.total = BARANG.reduce((s, [k]) => s + income(k), 0);
@@ -194,10 +194,10 @@ function incomeRound(wrap, ctx, { done }) {
     el('div', { class: 'kode-baris' }, keypad((d) => { if (finished) return; vals[focus] = ((vals[focus] || '') + d).slice(0, 7).replace(/^0+(?=\d)/, ''); ctx.sound.tap(); draw(); }, () => { vals[focus] = (vals[focus] || '').slice(0, -1); draw(); }), button('Periksa', () => {
       if (finished) return;
       const wrong = keys.filter((k) => Number(vals[k]) !== want[k]);
-      if (wrong.length) { draw(wrong); msg.className = 'reveal bad'; msg.textContent = `${wrong.length} kotak belum tepat.`; ctx.mistake(); return; }
+      if (wrong.length) { draw(wrong); msg.className = 'reveal bad'; msg.textContent = `Ada ${wrong.length} kotak yang belum tepat.`; ctx.mistake(); return; }
       finished = true;
       msg.className = 'reveal';
-      msg.textContent = `Benar. Total pendapatan ${rp(want.total)}.`;
+      msg.textContent = `Benar. Total pendapatannya adalah ${rp(want.total)}.`;
       done();
     }, 'primary')), msg);
 }
@@ -234,7 +234,7 @@ function createPrices(root, ctx) {
           el('td', null, el('span', { class: 'harga-ubah' }, onTap(el('button', { class: 'geser-tombol', type: 'button' }, '−'), () => { p[2] = Math.max(500, p[2] - 500); ctx.sound.tap(); draw(); }), rp(p[2]), onTap(el('button', { class: 'geser-tombol', type: 'button' }, '+'), () => { p[2] += 500; ctx.sound.tap(); draw(); }))),
           el('td', null, sold(p[0])), el('td', null, rp(income(p[0], prices))))),
         el('tr', { class: 'total' }, el('td', { colspan: 4 }, 'Total'), el('td', null, rp(total))))),
-      el('p', { class: 'reveal info' }, 'Satu sel harga diubah, tabel Penjualan tidak perlu disentuh sama sekali.'),
+      el('p', { class: 'reveal info' }, 'Satu sel harga diubah, dan Tabel Penjualan tidak perlu diubah sama sekali.'),
       button('Kembalikan harga', () => { prices.forEach((p, i) => { p[2] = BARANG[i][2]; }); draw(); }, 'small'));
   }
   draw();
@@ -254,7 +254,7 @@ function createTeams(root, ctx) {
   function compose() {
     let kode = 'B01';
     let hari = 'Semua hari';
-    const draw = () => wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${asker + 1}: susun satu pertanyaan tentang data penjualan untuk Tim ${2 - asker}, lalu tekan Ajukan.`),
+    const draw = () => wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${asker + 1}, susun satu pertanyaan tentang data penjualan untuk Tim ${2 - asker}, lalu tekan Ajukan.`),
       el('p', { class: 'reveal info' }, `"Berapa ${nameOf(kode).toLowerCase()} terjual ${hari === 'Semua hari' ? 'minggu ini' : `pada hari ${hari}`}?"`),
       el('div', { class: 'kode-baris' }, ...BARANG.map(([k, n]) => button(n, () => { kode = k; draw(); }, kode === k ? 'primary small' : 'small'))),
       el('div', { class: 'kode-baris' }, ...['Semua hari', ...HARI].map((h) => button(h, () => { hari = h; draw(); }, hari === h ? 'primary small' : 'small'))),
@@ -270,12 +270,12 @@ function createTeams(root, ctx) {
     let tries = 0;
     const real = ctx.mistake;
     numberRound(wrap, { ...ctx, mistake() { tries++; real(); } }, {
-      prompt: `Tim ${reader + 1}: berapa ${nameOf(kode).toLowerCase()} terjual ${hari === 'Semua hari' ? 'minggu ini' : `pada hari ${hari}`}?`, boxes: [['Jawaban', v]],
+      prompt: `Tim ${reader + 1}, berapa ${nameOf(kode).toLowerCase()} terjual ${hari === 'Semua hari' ? 'minggu ini' : `pada hari ${hari}`}?`, boxes: [['Jawaban', v]],
       done() {
         const pts = tries ? 1 : 2;
         score[reader] += pts;
         ctx.sound.win();
-        wrap.append(el('p', { class: 'reveal' }, `Tim ${reader + 1} mendapat ${pts} poin. Rumusnya: =SUMIFS(D2:D16;C2:C16;"${kode}"${hari === 'Semua hari' ? '' : `;B2:B16;"${hari}"`})`), button('Tukar peran ➜', () => { asker = reader; compose(); }, 'primary'));
+        wrap.append(el('p', { class: 'reveal' }, `Tim ${reader + 1} mendapat ${pts} poin. Rumusnya adalah =SUMIFS(D2:D16;C2:C16;"${kode}"${hari === 'Semua hari' ? '' : `;B2:B16;"${hari}"`})`), button('Tukar peran ➜', () => { asker = reader; compose(); }, 'primary'));
       },
     });
   }

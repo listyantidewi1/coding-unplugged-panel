@@ -56,13 +56,13 @@ export const POSISI = ['def posisi_sisip(a, x):', '    kiri = 0', '    kanan = l
 const HEAD44 = {
   sisip: ['Sisipkan Kartu Antrean', 'Nomor antrean puskesmas tiba di server tidak berurutan karena sinyal naik turun. Pengurutan sisip mengambil satu kartu kunci, lalu menggeser kartu yang lebih besar ke kanan sampai ada celah yang tepat untuk kunci itu. Seret kartu kunci ke celah yang tepat. Setiap geseran dihitung satu token.', 'Nomor antrean datang acak!'],
   pita: ['Pita Bagian Urut', 'Invarian adalah hal yang selalu benar di setiap putaran. Pada pengurutan sisip, sebelum putaran ke-i, kartu nomor 0 sampai i − 1 sudah pasti urut. Ketuk kartu terakhir yang sudah pasti urut.', 'Bagian mana yang sudah aman?'],
-  balap: ['Balap Data Hampir Urut', 'Banyak geseran pengurutan sisip bergantung pada keadaan data. Data yang hampir urut butuh sedikit geseran, sedangkan data terbalik butuh sangat banyak. Ramalkan token untuk kedua deret, lalu lihat balapannya.', 'Data terbalik datang!'],
+  balap: ['Balap Data Hampir Urut', 'Banyak geseran pengurutan sisip bergantung pada keadaan data. Data yang hampir urut membutuhkan sedikit geseran, sedangkan data terbalik membutuhkan sangat banyak. Ramalkan token untuk kedua deret, lalu lihat balapannya.', 'Data terbalik datang!'],
   j114: ['Jepit Kiri dan Kanan', 'Setelah urut, petugas bisa mencari nomor dengan pencarian biner. Jepit kiri dan kanan menandai bagian yang masih mungkin berisi nomor itu. Buka kartu di tengah, lalu geser salah satu jepit sehingga separuh kartu dibuang. Cari nomor 114.', 'Lima belas kartu tertutup!'],
   j103: ['Nomor yang Tidak Ada', 'Bagaimana pencarian biner tahu sebuah nomor tidak ada? Program berhenti ketika jepit kiri melewati jepit kanan. Cari nomor 103 dengan jepit kiri dan kanan sampai yakin nomor itu belum datang.', 'Nomor 103 belum datang…'],
   ab: ['Bongkar Bug A dan B', 'Si Selisih Satu mengubah satu angka di dua versi pengurutan, misalnya batas range yang kurang satu. Kesalahan selisih satu sering hanya ketahuan dengan data tertentu. Pilih kartu uji yang membongkar bug, lalu ketuk baris yang diubah.', 'Dua baris pengurutan kuubah sedikit!'],
   c: ['Bongkar Bug C', 'Versi C pencarian biner kadang melewatkan satu kartu. Pilih nomor uji yang membongkar bugnya, lalu perbaiki baris yang salah.', 'Pencarianku kadang melewatkan satu kartu!'],
-  sort: ['Kotak Peralatan Pustaka', 'Python sudah menyediakan pengurutan. sorted(a) membuat list baru yang urut, sedangkan a.sort() mengurutkan list itu sendiri dan mengembalikan None. Ramalkan hasil keduanya, lalu bongkar jebakan None.', 'masuk = masuk.sort() kelihatan benar…'],
-  bisect: ['Pakai bisect', 'Pustaka bisect menjalankan pencarian biner untuk kita. bisect_left memberi posisi tempat sebuah nomor seharusnya disisipkan, bukan −1 bila tidak ada. Hitung bisect_left, lalu rakit fungsi ada() yang memakai hasilnya dengan benar.', 'bisect_left tidak pernah memberi -1!'],
+  sort: ['Kotak Peralatan Library', 'Python sudah menyediakan pengurutan. sorted(a) membuat list baru yang urut, sedangkan a.sort() mengurutkan list itu sendiri dan mengembalikan None. Ramalkan hasil keduanya, lalu bongkar jebakan None.', 'masuk = masuk.sort() kelihatan benar…'],
+  bisect: ['Pakai bisect', 'Library bisect menjalankan pencarian biner untuk kita. bisect_left memberi posisi tempat sebuah nomor seharusnya disisipkan, bukan −1 jika tidak ada. Hitung bisect_left, lalu rakit fungsi ada() yang memakai hasilnya dengan benar.', 'bisect_left tidak pernah memberi -1!'],
   bos: ['Penyisip Setengah Terbuka', 'Rentang setengah terbuka berarti jepit kiri ikut dihitung, tetapi jepit kanan tidak. Cara ini mengurangi kesalahan selisih satu. Lengkapi fungsi posisi_sisip dengan rentang setengah terbuka.', 'kanan = len(a)? Berani?'],
 };
 const msg44 = (t) => el('p', { class: 'reveal info' }, t);
@@ -106,9 +106,9 @@ function pitaRound(area, ctx, { oops, done }) {
     if (q >= PITA44.length) return; const i = PITA44[q];
     if (k !== i - 1) { oops(); say(msg, 'bad', k < i - 1 ? 'Masih ada kartu sesudahnya yang sudah pasti urut.' : `a[${k}] belum diproses: putaran i = ${i} baru akan dimulai.`); return; }
     ctx.sound.tap(); q++;
-    if (q < PITA44.length) { draw(); say(msg, 'info', `Tepat: a[0] sampai a[${i - 1}]. Sekarang i = 5.`); return; }
+    if (q < PITA44.length) { draw(); say(msg, 'info', `Tepat. a[0] sampai a[${i - 1}]. Sekarang i = 5.`); return; }
     draw(k); say(msg, 'info', 'Pita selalu menutup a[0] sampai a[i − 1]. Lengkapi invariannya.');
-    area.insertBefore(fillBoard(ctx, { oops, msg, view: rowsView([['sebelum baris 3, sudah urut: a[0] sampai a[', '_', ']'], ['saat i = 3, bagian kanan [102, 106, 103] ', '_'], ['di akhir, i = len(a), jadi pita menutup ', '_']]), chips: ['i - 1', 'tidak urut', 'seluruh list', 'i', 'urut', 'a[0] saja'], want: ['i - 1', 'tidak urut', 'seluruh list'],
+    area.insertBefore(fillBoard(ctx, { oops, msg, view: rowsView([['sebelum baris 3, sudah urut: a[0] sampai a[', '_', ']'], ['ketika i = 3, bagian kanan [102, 106, 103] ', '_'], ['di akhir, i = len(a), jadi pita menutup ', '_']]), chips: ['i - 1', 'tidak urut', 'seluruh list', 'i', 'urut', 'a[0] saja'], want: ['i - 1', 'tidak urut', 'seluruh list'],
       hints: ['Kartu a[i] belum disisipkan.', '106 lalu 103: belum urut.', 'Invarian benar di awal, tetap benar setiap putaran, dan di akhir mencakup semuanya.'], done: () => { say(msg, '', 'Invarian: benar di awal (a[0] sendirian), tetap benar setiap putaran, jadi di akhir seluruh list urut.'); done(); } }), msg);
   }
   draw();
@@ -130,7 +130,7 @@ function balapRound(area, ctx, { oops, done }) {
     tick();
   }
   function finish() {
-    say(msg, 'info', 'Tabel waktu hasil percobaan (ms). Bila n digandakan, waktunya kira-kira dikali berapa?');
+    say(msg, 'info', 'Tabel waktu hasil percobaan (ms). Jika n digandakan, waktunya kira-kira dikali berapa?');
     area.insertBefore(fillBoard(ctx, { oops, msg, view: rowsView([['data acak 26 → 81 → 415: kira-kira × ', '_'], ['hampir urut 0,12 → 0,25 → 0,56: kira-kira × ', '_']]), chips: ['4', '2', '1', '8'], want: ['4', '2'],
       hints: ['Seperti versi bersarang: kuadrat.', 'Hampir tidak ada geseran: linear.'], done: () => { say(msg, '', 'Sisip cocok untuk nomor yang tiba hampir urut: hampir tidak ada yang digeser, dan nomor baru bisa disisipkan satu per satu.'); done(); } }), msg);
   }
@@ -267,7 +267,7 @@ function bosRound(area, ctx, { oops, done }) {
   const P = [114, 103, 125, 101].map((x) => String(runPy([...POSISI, `x = posisi_sisip(${pyRepr(ANTREAN)}, ${x})`], { limit: 2000 }).vars.x));
   fill(box, el('small', null, 'def posisi_sisip(a, x):'), fillBoard(ctx, { oops, msg, view: codeFill(['    kiri = 0', ['    kanan = ', '_'], ['    while kiri ', '_', ' kanan:'], '        tengah = (kiri + kanan) // 2'], { labels: ['2', '3', '4', '5'] }), chips: ['len(a)', 'len(a) - 1', '<', '<='], want: BOS44.atas,
     hints: ['Kanan menunjuk satu lewat ujung: x bisa disisipkan di akhir.', 'Rentang [kiri, kanan) kosong ketika kiri = kanan.'],
-    done: () => { say(msg, 'info', 'Bagian bawah: bila a[tengah] >= x, tengah masih mungkin jawabannya.');
+    done: () => { say(msg, 'info', 'Bagian bawah: jika a[tengah] >= x, tengah masih mungkin jawabannya.');
       fill(box, el('small', null, 'def posisi_sisip(a, x): … (baris 6–10)'), fillBoard(ctx, { oops, msg, view: codeFill(['        if a[tengah] < x:', '            kiri = tengah + 1', '        else:', ['            kanan = ', '_'], '    return kiri'], { labels: ['6', '7', '8', '9', '10'] }), chips: ['tengah', 'tengah - 1', 'tengah + 1'], want: BOS44.bawah,
         hints: ['a[tengah] bisa jadi posisi sisipnya, jadi jangan dibuang.'], done: () => { say(msg, 'info', 'Jalankan posisi_sisip pada antrean.');
           fill(box, deret(ANTREAN), fillBoard(ctx, { oops, msg, view: rowsView([['114 → ', '_', ' · 103 → ', '_'], ['125 → ', '_', ' · 101 → ', '_']]), chips: [...P, '-1', '14', '1'], want: P, hints: ['Indeks 114.', 'Sebelum 104.', 'Setelah semuanya: len(antrean).', 'Indeks pertama.'],
@@ -387,7 +387,7 @@ function createTeams(root, ctx) {
     function step() {
       if (t >= turns) { finishBoard(wrap, ctx, { title: 'Bongkar Selisih Satu selesai', pts, again: () => pickTeams(wrap, 'Bongkar Selisih Satu', start) }); return; }
       const boss = t % nT;
-      wrap.replaceChildren(scoreBar(pts, boss), el('p', { class: 'prompt' }, `Tim ${boss + 1}: pilih perubahan diam-diam (tim lain jangan melihat)`), el('div', { class: 'uc-bank' }, BUGS.map(([id, label]) => onTap(el('button', { class: 'uc-kartu', type: 'button' }, el('b', null, label.split(':')[0]), el('small', null, label.split(': ')[1] || label)), () => { ctx.sound.tap(); hunt(boss, id); }))));
+      wrap.replaceChildren(scoreBar(pts, boss), el('p', { class: 'prompt' }, `Tim ${boss + 1}, pilih perubahan diam-diam (tim lain jangan melihat)`), el('div', { class: 'uc-bank' }, BUGS.map(([id, label]) => onTap(el('button', { class: 'uc-kartu', type: 'button' }, el('b', null, label.split(':')[0]), el('small', null, label.split(': ')[1] || label)), () => { ctx.sound.tap(); hunt(boss, id); }))));
     }
     function hunt(boss, id) {
       const hunters = Array.from({ length: nT }, (_, i) => i).filter((i) => i !== boss); let turn = 0; let used = 0; const log = []; let x = 114; let teks = '104, 101, 105';
@@ -398,13 +398,13 @@ function createTeams(root, ctx) {
         else { call = `cari_biner(antrean, ${x})`; a = jalanCari(x, 'benar').keluaran; b = jalanCari(x, id).keluaran; }
         used++; const beda = a !== b; log.push({ who, call, a, b, beda });
         if (beda) { const p = Math.max(1, 6 - used); pts[who] += p; ctx.sound.good(); return finish(`Bug terbongkar oleh Tim ${who + 1} setelah ${used} uji: +${p}.`); }
-        if (used >= MAX) { pts[boss] += 3; return finish(`Bug lolos dari ${MAX} uji: Tim ${boss + 1} +3.`); }
+        if (used >= MAX) { pts[boss] += 3; return finish(`Bug lolos dari ${MAX} uji: Tim ${boss + 1} mendapat 3 poin.`); }
         turn++; ctx.sound.tap(); draw('Keluarannya sama. Bug belum terbongkar.');
       };
       const draw = (msg = '', cls = 'info') => {
         const who = hunters[turn % hunters.length];
         const input = el('input', { class: 'uc-input', type: 'text', inputmode: 'numeric', value: teks, 'aria-label': 'masukan urut_sisip', autocomplete: 'off', oninput: (e) => { teks = e.target.value; } });
-        wrap.replaceChildren(scoreBar(pts, who), el('p', { class: 'prompt' }, `Tim ${who + 1}: uji ke-${used + 1} dari ${MAX}`),
+        wrap.replaceChildren(scoreBar(pts, who), el('p', { class: 'prompt' }, `Tim ${who + 1}, uji ke-${used + 1} dari ${MAX}`),
           el('div', { class: 'uc-dua' }, el('div', { class: 'uc-uji' }, el('small', null, 'urut_sisip( [ … ] )'), input, button('▶ Uji urut_sisip', () => test('sisip'), 'primary'), el('small', null, 'cari_biner(antrean, x)'), el('div', { class: 'uc-baris' }, stepper(x, (v) => { x = v; }, { min: 90, max: 130, label: 'x' }), button('▶ Uji cari_biner', () => test('cari'), 'primary'))),
             el('table', { class: 'uc-tabel' }, el('tr', null, ['tim', 'panggilan', 'versi benar', 'versi rahasia'].map((h) => el('th', null, h))), log.map((g) => el('tr', { class: g.beda ? 'beda' : '' }, el('td', null, `Tim ${g.who + 1}`), el('td', null, el('code', null, g.call)), el('td', null, g.a), el('td', null, g.b))))),
           listView(ANTREAN, { idx: true }), el('p', { class: `reveal ${cls}` }, msg || 'Masukan hanya tampil di layar dan tidak disimpan.'));

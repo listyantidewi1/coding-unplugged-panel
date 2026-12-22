@@ -44,11 +44,11 @@ export default {
   source: { name: 'CS Unplugged: Binary Numbers', url: 'https://www.csunplugged.org/en/topics/binary-numbers/' },
   rounds: 12,
   maxPlayers: 4,
-  goal: 'Murid mengubah huruf menjadi kode angka, 8 bit, dan heksadesimal, menjumlahkan bilangan biner dengan simpanan, menjelaskan luapan pada papan skor 8 bit, dan menemukan bit pembeda huruf besar dan kecil.',
+  goal: 'Murid mengubah huruf menjadi kode angka, 8 bit, dan heksadesimal, serta menjumlahkan bilangan biner dengan simpanan. Murid juga menjelaskan luapan pada papan skor 8 bit dan menemukan bit yang membedakan huruf besar dari huruf kecil.',
   extraModes: [
     { id: 'pengubah', icon: '🔀', label: 'Pengubah Kode', desc: 'Nyalakan 8 sakelar bit dan lihat bilangan, heksadesimal, dan hurufnya. Kamu juga bisa mengetik huruf untuk melihat bitnya.', create: createConverter },
     { id: 'kuis', icon: '💬', label: 'Kuis Pesan', desc: 'Pesan acak muncul dalam kode angka, biner, atau heksadesimal. Ketik terjemahannya.', create: createQuiz },
-    { id: 'penjumlah', icon: '➕', label: 'Penjumlah Biner', desc: 'Jumlahkan dua bilangan 8 bit mulai dari kolom kanan, dan lihat papan skor meluap setelah 255.', create: createAdderFree },
+    { id: 'penjumlah', icon: '➕', label: 'Penjumlah Biner', desc: 'Jumlahkan dua bilangan 8 bit mulai dari kolom kanan, lalu lihat papan skor yang meluap setelah 255.', create: createAdderFree },
     { id: 'besar-kecil', icon: '🔠', label: 'Huruf Besar–Kecil', desc: 'Ketuk satu bit pada setiap huruf kecil supaya berubah menjadi huruf besar.', create: createCase },
     { id: 'tim', icon: '🤝', label: 'Tim Menyandi, Tim Menerjemah', desc: 'Satu tim menyandikan kata rahasia menjadi bit. Tim lain menerjemahkannya kembali.', create: createTeams },
   ],
@@ -68,10 +68,10 @@ export default {
       else if (r === 4) encodeRound(wrap, ctx, { letter: ctx.rand.pick(LETTERS), done: next });
       else if (r === 5) adderRound(wrap, ctx, { a: 90, b: 55, done: next });
       else if (r === 6) adderRound(wrap, ctx, { a: 100, b: 27, done: next });
-      else if (r === 7) adderRound(wrap, ctx, { a: 200, b: 100, prompt: 'Tim Merah punya 200 poin, lalu mendapat 100 poin. Jumlahkan pada papan skor 8 lampu.', done: next });
+      else if (r === 7) adderRound(wrap, ctx, { a: 200, b: 100, prompt: 'Tim Merah memiliki 200 poin, lalu mendapat 100 poin. Jumlahkan pada papan skor 8 lampu.', done: next });
       else if (r === 8) ask('Papan skor 8 bit menampilkan 255 (11111111). Tim mendapat 1 poin lagi. Papan sekarang menampilkan …', [['00000000 = 0', true], ['100000000 = 256'], ['11111111 = 255'], ['00000001 = 1']], 2);
       else if (r === 9) caseRound(wrap, ctx, { word: 'budi', done: next });
-      else if (r === 10) ask('8 bit bisa menyimpan berapa kode berbeda? Apakah cukup untuk aksara Jawa, huruf Arab, huruf Tionghoa, dan emoji?', [['256, tidak cukup', true], ['255, cukup'], ['8, tidak cukup'], ['256, cukup']], 2);
+      else if (r === 10) ask('Berapa banyak kode berbeda yang bisa disimpan dengan 8 bit? Apakah jumlah itu cukup untuk aksara Jawa, huruf Arab, huruf Tionghoa, dan emoji?', [['256, tidak cukup', true], ['255, cukup'], ['8, tidak cukup'], ['256, cukup']], 2);
       else {
         const format = ctx.rand.pick(['angka', 'biner', 'heksa']);
         messageRound(wrap, ctx, { word: pickWord(ctx.rand, format), format, done: next });
@@ -99,7 +99,7 @@ function codeChips(word, format) {
 function messageRound(wrap, ctx, { word, format, done, prompt }) {
   let typed = '';
   const shown = el('div', { class: 'ketikan' });
-  const msg = el('p', { class: 'reveal info' }, 'Ketik terjemahannya, lalu Periksa.');
+  const msg = el('p', { class: 'reveal info' }, 'Ketik terjemahan pesannya, lalu tekan Periksa.');
   const draw = () => shown.replaceChildren(...(typed ? [...typed].map((c) => el('span', { class: 'slot-letter' }, c === ' ' ? '␣' : c)) : [el('span', { class: 'small-note' }, 'ketik di sini')]));
   draw();
   let finished = false;
@@ -107,10 +107,10 @@ function messageRound(wrap, ctx, { word, format, done, prompt }) {
   wrap.append(el('p', { class: 'prompt' }, prompt || `Terjemahkan pesan dalam ${FORMATS[format].label} ini.`), codeChips(word, format), shown, msg,
     el('div', { class: 'kode-baris' }, kb, button('Periksa', () => {
       if (finished) return;
-      if (typed.trim() !== word) { msg.className = 'reveal bad'; msg.textContent = typed.length === word.length ? 'Ada huruf yang belum tepat. Cocokkan lagi dengan tabel.' : `Pesan ini punya ${word.length} kode, jadi ${word.length} huruf atau spasi.`; shake(shown); ctx.mistake(); return; }
+      if (typed.trim() !== word) { msg.className = 'reveal bad'; msg.textContent = typed.length === word.length ? 'Ada huruf yang belum tepat. Cocokkan lagi dengan tabel.' : `Pesan ini memiliki ${word.length} kode, jadi isinya adalah ${word.length} huruf atau spasi.`; shake(shown); ctx.mistake(); return; }
       finished = true;
       msg.className = 'reveal';
-      msg.textContent = `Benar: ${word}. ${FORMATS.angka.write(word).join(' ')} · ${word.length} byte.`;
+      msg.textContent = `Benar. ${word}. ${FORMATS.angka.write(word).join(' ')} · ${word.length} byte.`;
       done();
     }, 'primary')),
     el('p', { class: 'small-note tabel-kode' }, 'A = 65, B = 66, … Z = 90, spasi = 32 · nilai tempat 128 64 32 16 8 4 2 1'));
@@ -137,11 +137,11 @@ function encodeRound(wrap, ctx, { letter, done }) {
   draw();
   wrap.append(el('p', { class: 'prompt' }, `Tulis huruf ${letter} sebagai 8 bit. Nyalakan sakelar yang nilainya berjumlah kode huruf itu, lalu tekan Periksa.`), stage, msg, button('Periksa', () => {
     if (finished) return;
-    if (bits.join('') !== bin8(code(letter))) { msg.className = 'reveal bad'; msg.textContent = `Sakelar ini bernilai ${parseInt(bits.join(''), 2)}, bukan ${code(letter)}.`; shake(stage); ctx.mistake(); return; }
+    if (bits.join('') !== bin8(code(letter))) { msg.className = 'reveal bad'; msg.textContent = `Belum tepat. Sakelar yang menyala bernilai ${parseInt(bits.join(''), 2)}, bukan ${code(letter)}.`; shake(stage); ctx.mistake(); return; }
     finished = true;
     draw();
     msg.className = 'reveal';
-    msg.textContent = `Benar: ${letter} = ${code(letter)} = ${bin8(code(letter))} = ${hex2(code(letter))} heksa.`;
+    msg.textContent = `Benar. ${letter} = ${code(letter)} = ${bin8(code(letter))} = ${hex2(code(letter))} heksa.`;
     done();
   }, 'primary'));
 }
@@ -152,7 +152,7 @@ function adderRound(wrap, ctx, { a, b, prompt, done }) {
   const written = [];
   const carries = [];
   const board = el('div', { class: 'jumlah' });
-  const msg = el('p', { class: 'reveal info' }, 'Mulai dari kolom paling kanan. Pilih yang ditulis dan apakah ada simpanan.');
+  const msg = el('p', { class: 'reveal info' }, 'Mulailah dari kolom paling kanan. Pilih angka yang ditulis, lalu pilih apakah ada simpanan.');
   const options = el('div', { class: 'jumlah-pilih' });
   const lamps = el('div', { class: 'papan-skor' });
   const col = () => written.length;
@@ -182,7 +182,7 @@ function adderRound(wrap, ctx, { a, b, prompt, done }) {
           carries.push(carry);
           ctx.sound.tap();
           msg.className = 'reveal info';
-          msg.textContent = carry ? 'Simpan 1 ke kolom berikutnya.' : 'Lanjut ke kolom berikutnya.';
+          msg.textContent = carry ? 'Ada simpanan 1 untuk kolom berikutnya.' : 'Lanjut ke kolom berikutnya.';
           draw();
           if (written.length === 8) finish();
         }, 'small')));
@@ -195,8 +195,8 @@ function adderRound(wrap, ctx, { a, b, prompt, done }) {
     const over = total > 255;
     msg.className = over ? 'reveal bad' : 'reveal';
     msg.textContent = over
-      ? `Luapan! ${a} + ${b} = ${total} butuh 9 bit (${total.toString(2)}). Lampu ke-9 tidak ada, jadi papan menampilkan ${total & 255}.`
-      : `Benar: ${bin8(total)} = ${total}. Periksa: ${a} + ${b} = ${total}.`;
+      ? `Terjadi luapan! ${a} + ${b} = ${total}, dan ${total} membutuhkan 9 bit (${total.toString(2)}). Lampu ke-9 tidak ada, jadi papan hanya menampilkan ${total & 255}.`
+      : `Benar. ${bin8(total)} = ${total}. Periksa: ${a} + ${b} = ${total}.`;
     done();
   }
   draw();
@@ -232,7 +232,7 @@ function caseRound(wrap, ctx, { word, done }) {
       msg.className = 'reveal';
       msg.textContent = `${word.toUpperCase()}! Huruf besar dan kecil hanya berbeda pada bit bernilai 32 (a = 97, A = 65).`;
       done();
-    } else { msg.className = 'reveal info'; msg.textContent = 'Tepat. Lanjutkan huruf berikutnya.'; }
+    } else { msg.className = 'reveal info'; msg.textContent = 'Tepat. Lanjutkan ke huruf berikutnya.'; }
   }
   draw();
   wrap.append(el('p', { class: 'prompt' }, `Ubah "${word}" menjadi huruf besar dengan mengganti satu bit per huruf.`), stage, msg);
@@ -300,7 +300,7 @@ function createTeams(root, ctx) {
     const msg = el('p', { class: 'reveal info' }, `Skor: Tim 1 ${score[0]} · Tim 2 ${score[1]}`);
     const draw = () => shown.replaceChildren(...(typed ? [...typed].map(() => el('span', { class: 'slot-letter' }, '•')) : [el('span', { class: 'small-note' }, 'kata rahasia (2–5 huruf)')]));
     draw();
-    wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${writer + 1}: ketik kata rahasia. Tim ${2 - writer} jangan melihat!`), shown,
+    wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${writer + 1}, ketik kata rahasia. Tim ${2 - writer} jangan melihat!`), shown,
       keyboard((ch) => { if (ch === ' ' || typed.length >= 5) return; typed += ch; ctx.sound.tap(); draw(); }, () => { typed = typed.slice(0, -1); draw(); }),
       msg, button('Sandikan jadi bit ➜', () => {
         if (typed.length < 2) { msg.className = 'reveal bad'; msg.textContent = 'Kata rahasia paling sedikit 2 huruf.'; shake(shown); return; }
@@ -311,7 +311,7 @@ function createTeams(root, ctx) {
     const reader = 1 - writer;
     wrap.replaceChildren();
     messageRound(wrap, ctx, {
-      word: secret, format: 'biner', prompt: `Tim ${reader + 1}: terjemahkan bit ini menjadi kata rahasia, lalu tekan Periksa.`,
+      word: secret, format: 'biner', prompt: `Tim ${reader + 1}, terjemahkan bit ini menjadi kata rahasia, lalu tekan Periksa.`,
       done() {
         score[reader]++;
         ctx.sound.win();

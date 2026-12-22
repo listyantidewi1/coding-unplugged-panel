@@ -23,7 +23,7 @@ export const ANGGOTA = [['sari', 'Sari'], ['dodi', 'Dodi'], ['ratna', 'Bu Ratna'
 
 // New rules of soal 6 as patches to the worksheet classes.
 export const ATURAN = [
-  { id: 'panjang', label: 'Perpanjang sekali, 7 hari', desc: 'peminjaman boleh diperpanjang satu kali selama 7 hari bila belum terlambat.' },
+  { id: 'panjang', label: 'Perpanjang sekali, 7 hari', desc: 'peminjaman boleh diperpanjang satu kali selama 7 hari jika belum terlambat.' },
   { id: 'baru', label: 'Buku baru 3 hari', desc: 'buku baru (B02 Dasar Hidroponik) hanya boleh dipinjam 3 hari.' },
   { id: 'maks', label: 'Denda maks Rp10.000', desc: 'denda paling banyak Rp10.000 per buku.' },
 ];
@@ -73,15 +73,15 @@ export function kartu(S, { sorot = null, judul = true } = {}) {
 // guarded from Hantu Stok Minus, and a busy day runs at the circulation desk.
 const HEAD47 = {
   bedah: ['Bedah Aturan', 'Perpustakaan sekolah ingin program peminjaman supaya stok tidak minus dan denda dihitung seragam. Pada pemrograman berorientasi objek, kata benda dalam aturan menjadi calon kelas dan kata kerja menjadi calon metode. Ketuk calon kelas dan calon metode, lalu seret atribut dan metode ke kartu kelasnya.', 'Aturannya panjang, pasti ada yang terlewat!'],
-  buku: ['Cetak Biru: Buku dan Guru', 'Kelas adalah cetak biru. Metode keluar() di kelas Buku harus menolak peminjaman bila stok tersedia sudah habis. Guru adalah jenis Anggota dengan aturan sendiri. Isi bagian kosong pada keluar() dan kelas Guru.', 'Aku suka stok yang bisa minus…'],
-  pinjam: ['Cetak Biru: Peminjaman', 'Murid dan guru punya aturan berbeda untuk lama pinjam dan denda. Program yang baik menanyakan aturan itu kepada objek anggotanya, bukan menulis angka 7 dan 3 langsung di kode. Isi bagian kosong supaya setiap anggota memakai aturannya sendiri.', 'Tulis saja angka 7 dan 3, beres!'],
+  buku: ['Cetak Biru: Buku dan Guru', 'Kelas adalah cetak biru. Metode keluar() di kelas Buku harus menolak peminjaman jika stok tersedia sudah habis. Guru adalah jenis Anggota dengan aturan sendiri. Isi bagian kosong pada keluar() dan kelas Guru.', 'Aku suka stok yang bisa minus…'],
+  pinjam: ['Cetak Biru: Peminjaman', 'Murid dan guru memiliki aturan berbeda untuk lama pinjam dan denda. Program yang baik menanyakan aturan itu kepada objek anggotanya, bukan menulis angka 7 dan 3 langsung di kode. Isi bagian kosong supaya setiap anggota memakai aturannya sendiri.', 'Tulis saja angka 7 dan 3, beres!'],
   hantu: ['Usir Hantu Stok Minus', 'Atribut yang diawali garis bawah, seperti _tersedia, seharusnya hanya diubah lewat metode kelas itu. Kode Rudi mengubahnya langsung sehingga stok bisa minus. Jalankan kode Rudi baris demi baris, lalu pakai metode keluar() dan masuk() sebagai pintunya.', 'Ubah langsung saja _tersedia-nya!'],
-  panah: ['Adalah atau Punya?', 'Hubungan antarkelas ada dua jenis. Pewarisan berarti adalah, misalnya Guru adalah Anggota. Komposisi berarti punya, misalnya Peminjaman punya Buku. Seret panah yang tepat ke setiap pasangan kelas.', 'Peminjaman adalah Buku, kan?'],
+  panah: ['Adalah atau Memiliki?', 'Hubungan antarkelas ada dua jenis. Pewarisan berarti adalah, misalnya Guru adalah Anggota. Komposisi berarti memiliki, misalnya Peminjaman memiliki Buku. Seret panah yang tepat ke setiap pasangan kelas.', 'Peminjaman adalah Buku, kan?'],
   staf: ['Kelas Baru: Staf TU', 'Staf TU juga boleh meminjam buku dengan aturannya sendiri. Telusuri kelas mana yang menjawab setiap pertanyaan aturan, lalu susun kelas Staf yang mewarisi Anggota tanpa merusak kelas lain.', 'Kelas baru pasti merusak semuanya!'],
   sibuk1: ['Hari Sibuk: Perintah 1–6', 'Hari sibuk di meja sirkulasi. Setiap perintah pinjam atau kembalikan mengubah stok buku dan catatan peminjaman. Layani perintah 1 sampai 6 seperti program dan perhatikan perintah yang harus ditolak.', 'Antreannya panjang hari ini!'],
   sibuk2: ['Hari Sibuk: Perintah 7–12', 'Lanjutkan sampai perintah 12. Ada yang mengembalikan buku dua kali, dan ada yang terlambat. Layani setiap perintah, lalu hitung dendanya.', 'Ada yang mengembalikan buku dua kali!'],
   serang: ['Rancang dan Serang', 'Kartu uji terbaik ada di sekitar batas, misalnya tepat di hari denda mencapai batas tertinggi. Pilih tiga kartu uji di sekitar batas denda, lalu serang kode tim lain.', 'Kodeku sudah benar, coba saja!'],
-  bos: ['Daftar Tunggu', 'Bila stok habis, peminjam kini masuk daftar tunggu, sehingga setiap Buku punya Antrean. Susun perubahan kelasnya, lalu telusuri perintah 3 dan 9.', 'Stok habis? Pulang saja!'],
+  bos: ['Daftar Tunggu', 'Jika stok habis, peminjam kini masuk daftar tunggu, sehingga setiap Buku memiliki Antrean. Susun perubahan kelasnya, lalu telusuri perintah 3 dan 9.', 'Stok habis? Pulang saja!'],
 };
 const msg47 = (t) => el('p', { class: 'reveal info' }, t);
 
@@ -107,7 +107,7 @@ const ATURAN47 = [
   ['Setiap judul ', ['buku', 'k', 'Buku'], ' punya ', ['kode', 'x', 'kode adalah data milik buku: atribut, bukan kelas.'], ' dan satu atau beberapa ', ['eksemplar', 'x', 'Banyak eksemplar cukup disimpan sebagai angka di Buku: atribut.'], '. ', ['Buku referensi', 'k', 'BukuReferensi'], ', seperti ', ['kamus', 'x', 'Kamus adalah contoh buku referensi, bukan kelas baru.'], ', hanya boleh ', ['dibaca di tempat', 'm', 'boleh_dipinjam()'], '.'],
   [['Murid', 'k', 'Murid'], ' boleh ', ['meminjam', 'm', 'pinjam()'], ' paling banyak 3 buku selama 7 ', ['hari', 'x', 'Hari hanya angka: parameter, bukan kelas.'], '. Keterlambatan ', ['didenda', 'm', 'denda()'], ' Rp500 per buku per hari.'],
   [['Guru', 'k', 'Guru'], ' boleh meminjam paling banyak 5 buku selama 14 hari dan tidak didenda.'],
-  ['Buku tidak bisa dipinjam bila semua eksemplarnya sedang dipinjam. Tanggal ', ['ditulis', 'x', 'ditulis hanya cara mencatat tanggal, bukan pekerjaan program.'], ' sebagai nomor hari.'],
+  ['Buku tidak bisa dipinjam jika semua eksemplarnya sedang dipinjam. Tanggal ', ['ditulis', 'x', 'ditulis hanya cara mencatat tanggal, bukan pekerjaan program.'], ' sebagai nomor hari.'],
 ];
 function bedahRound(area, ctx, { oops, done }) {
   const msg = msg47('Ketuk empat kata benda yang menjadi calon kelas.'); const box = el('div', { class: 'ap47-kolom' });
@@ -138,7 +138,7 @@ function bedahRound(area, ctx, { oops, done }) {
 
 // Misi 2a: keluar() and the Guru class.
 function bukuRound(area, ctx, { oops, done }) {
-  const msg = msg47('keluar() harus menolak bila tidak ada eksemplar tersisa.'); const box = el('div', { class: 'ap47-kolom' });
+  const msg = msg47('keluar() harus menolak jika tidak ada eksemplar tersisa.'); const box = el('div', { class: 'ap47-kolom' });
   const guru = () => {
     say(msg, 'info', 'Murid hanya berisi pass: aturannya diwarisi dari Anggota. Guru menimpa tiga metode.');
     const T = runPy([...KELAS, 'g = Guru("Bu Ratna")', 'a = g.batas_buku()', 'b = g.lama_pinjam()', 'c = g.denda_per_hari()']).vars;
@@ -147,7 +147,7 @@ function bukuRound(area, ctx, { oops, done }) {
       done: () => { say(msg, '', `Bu Ratna: ${T.a} buku, ${T.b} hari, Rp${T.c}. Sari (Murid) tetap 3 buku, 7 hari, Rp500.`); done(); } }));
   };
   fill(box, el('small', null, 'class Buku'), fillBoard(ctx, { oops, msg, view: codeFill(['def keluar(self):', ['  if ', '_', ':'], '    return False', '  self._tersedia = self._tersedia - 1', '  return True'], { labels: ['11', '12', '13', '14', '15'] }),
-    chips: ['self._tersedia == 0', 'self._tersedia < 0', 'self._jumlah == 0'], want: ['self._tersedia == 0'], hints: ['Tolak sebelum stok menjadi minus: saat tersisa 0, jangan dikurangi lagi.'],
+    chips: ['self._tersedia == 0', 'self._tersedia < 0', 'self._jumlah == 0'], want: ['self._tersedia == 0'], hints: ['Tolak sebelum stok menjadi minus: ketika tersisa 0, jangan dikurangi lagi.'],
     done: () => setTimeout(guru, 900) }));
   area.append(box, msg);
 }
@@ -199,7 +199,7 @@ function hantuRound(area, ctx, { oops, done }) {
     };
     function jawab(v) {
       if (k >= CMD.length) return; const [m, want] = CMD[k];
-      if (v !== want) { oops(); say(msg, 'bad', m === 'keluar' ? (stok === 0 ? 'Tersisa 0: baris 12 menolak dan mengembalikan False.' : 'Masih ada eksemplar, jadi keluar() berhasil.') : (stok === 2 ? 'masuk() hanya menambah bila _tersedia < _jumlah.' : 'Satu eksemplar kembali ke rak.')); return; }
+      if (v !== want) { oops(); say(msg, 'bad', m === 'keluar' ? (stok === 0 ? 'Tersisa 0: baris 12 menolak dan mengembalikan False.' : 'Masih ada eksemplar, jadi keluar() berhasil.') : (stok === 2 ? 'masuk() hanya menambah jika _tersedia < _jumlah.' : 'Satu eksemplar kembali ke rak.')); return; }
       if (m === 'keluar' && v === 'True') stok--; if (m === 'masuk') stok = +v; ctx.sound.tap(); k++; draw();
       if (k < CMD.length) { say(msg, 'info', k === 3 ? 'Stok 0 dan tidak pernah minus. Sekarang tiga kali masuk().' : 'Tepat.'); return; }
       say(msg, 'info', 'Stok selalu di antara 0 dan 2. Satu pertanyaan lagi.');
@@ -216,19 +216,19 @@ function hantuRound(area, ctx, { oops, done }) {
 
 // Misi 4: "adalah" or "punya" arrows between class pairs.
 export const PASANGAN47 = [['Guru', 'Anggota', 'adalah'], ['Peminjaman', 'Buku', 'punya'], ['BukuReferensi', 'Buku', 'adalah'], ['Perpustakaan', 'Buku', 'punya'], ['Anggota', 'Peminjaman', 'punya']];
-const JANGGAL = { adalah: (a, b) => `"${a} adalah ${b}" janggal. Coba "${a} punya ${b}".`, punya: (a, b) => `"${a} punya ${b}"? Bukan: ${a} memang sejenis ${b}, jadi pewarisan.` };
+const JANGGAL = { adalah: (a, b) => `"${a} adalah ${b}" janggal. Coba "${a} memiliki ${b}".`, punya: (a, b) => `"${a} memiliki ${b}"? Bukan: ${a} memang sejenis ${b}, jadi pewarisan.` };
 function panahRound(area, ctx, { oops, done }) {
-  const msg = msg47('Seret ▷ adalah atau ◆ punya ke celah di antara dua kelas. Bacakan kalimatnya!'); const box = el('div', { class: 'ap47-kolom' }); let got = 0;
+  const msg = msg47('Seret ▷ adalah atau ◆ memiliki ke celah di antara dua kelas. Bacakan kalimatnya!'); const box = el('div', { class: 'ap47-kolom' }); let got = 0;
   const rows = PASANGAN47.map(([a, b], i) => el('div', { class: 'ap47-pasang' }, el('span', { class: 'ap47-k' }, a), el('span', { class: 'ap47-celah', 'data-drop': String(i) }, '?'), el('span', { class: 'ap47-k' }, b)));
-  const host = el('div', { class: 'ap47-kolom' }, el('div', { class: 'ap47-pasang-pasang' }, rows), el('div', { class: 'ap47-baki' }, el('div', { class: 'ap47-panah adalah', 'data-drag': 'adalah' }, '▷ adalah'), el('div', { class: 'ap47-panah punya', 'data-drag': 'punya' }, '◆ punya')));
+  const host = el('div', { class: 'ap47-kolom' }, el('div', { class: 'ap47-pasang-pasang' }, rows), el('div', { class: 'ap47-baki' }, el('div', { class: 'ap47-panah adalah', 'data-drag': 'adalah' }, '▷ adalah'), el('div', { class: 'ap47-panah memiliki', 'data-drag': 'punya' }, '◆ memiliki')));
   dnd(host, (card, s) => {
     if (!s.classList.contains('ap47-celah') || s.classList.contains('isi')) return; const [a, b, j] = PASANGAN47[+s.dataset.drop]; const pick = card.dataset.drag;
     if (pick !== j) { oops(); s.classList.add('salah'); setTimeout(() => s.classList.remove('salah'), 900); say(msg, 'bad', JANGGAL[pick](a, b)); return; }
-    s.textContent = j === 'adalah' ? '▷ adalah' : '◆ punya'; s.classList.add('isi', j); ctx.sound.tap(); got++;
+    s.textContent = j === 'adalah' ? '▷ adalah' : '◆ memiliki'; s.classList.add('isi', j); ctx.sound.tap(); got++;
     if (got < PASANGAN47.length) { say(msg, 'info', `${a} ${j} ${b}: ${j === 'adalah' ? 'pewarisan' : 'komposisi'}.`); return; }
     host.querySelector('.ap47-baki').remove(); say(msg, 'info', 'Semua panah tepat. Dodi mengusulkan sesuatu…');
     box.append(codeView(['class Peminjaman(Buku, Anggota):'], { warn: [0], labels: ['D'] }), fillBoard(ctx, { oops, msg, view: rowsView([['usul Dodi berbunyi "peminjaman ', '_', ' buku"'], ['jadi usul itu ', '_']]), chips: ['adalah', 'punya', 'buruk', 'bagus'], want: ['adalah', 'buruk'],
-      hints: ['Kelas di dalam kurung adalah induknya: pewarisan.', 'Peminjaman bukan sejenis buku; data buku akan tersalin dan stok bisa tidak cocok.'], done: () => { say(msg, '', 'Uji dengan kalimat: "adalah" untuk pewarisan, "punya" untuk komposisi. Bila ragu, pilih punya.'); done(); } }));
+      hints: ['Kelas di dalam kurung adalah induknya: pewarisan.', 'Peminjaman bukan sejenis buku; data buku akan tersalin dan stok bisa tidak cocok.'], done: () => { say(msg, '', 'Uji dengan kalimat: "adalah" untuk pewarisan, "memiliki" untuk komposisi. Jika ragu, pilih memiliki.'); done(); } }));
   });
   fill(box, host);
   area.append(box, msg);
@@ -250,9 +250,9 @@ function stafRound(area, ctx, { oops, done }) {
   function cari(k) {
     if (qi >= tanya.length) return; const [o, kls, m] = tanya[qi];
     const path = owner(kls, m) === kls ? [kls] : [kls, 'Anggota']; const want = path[jalur.length];
-    if (k !== want) { oops(); say(msg, 'bad', jalur.length ? `${kls} tidak punya ${m}(): naik ke kelas induknya.` : `Python mulai mencari di kelas objeknya sendiri: ${kls}.`); return; }
+    if (k !== want) { oops(); say(msg, 'bad', jalur.length ? `${kls} tidak memiliki ${m}(): naik ke kelas induknya.` : `Python mulai mencari di kelas objeknya sendiri: ${kls}.`); return; }
     jalur.push(k); ctx.sound.tap();
-    if (jalur.length < path.length) { draw(); say(msg, 'info', `${k} tidak punya ${m}(). Naik ke induknya.`); return; }
+    if (jalur.length < path.length) { draw(); say(msg, 'info', `${k} tidak memiliki ${m}(). Naik ke induknya.`); return; }
     const v = METODE47[k].find((x) => x.startsWith(`${m}(`)).split('→ ')[1]; say(msg, 'info', `${o}.${m}() dijawab ${k}: ${v}.`); jalur = []; qi++; draw();
     if (qi < tanya.length) return;
     if (!staf) setTimeout(susun, 1000); else akhir();
@@ -303,7 +303,7 @@ function mejaRound(area, ctx, { oops, done }, from) {
   function maju() { i++; fase = 'aksi'; S = jalankan(SKENARIO.slice(0, i)); ctx.sound.tap(); draw();
     if (i < from + 6) { say(msg, 'info', `Hasil: ${H[i - 1]}. Perintah ${i + 1}.`); return; }
     say(msg, 'info', `Hasil: ${H[i - 1]}. Satu pertanyaan penguji.`);
-    const T = from === 0 ? { v: rowsView([['perintah 3 menguji ', '_']]), c: ['stok yang tepat habis', 'batas banyak buku', 'buku referensi'], w: ['stok yang tepat habis'], h: ['B01 punya 2 eksemplar, keduanya baru saja dipinjam.'] }
+    const T = from === 0 ? { v: rowsView([['perintah 3 menguji ', '_']]), c: ['stok yang tepat habis', 'batas banyak buku', 'buku referensi'], w: ['stok yang tepat habis'], h: ['B01 memiliki 2 eksemplar, keduanya baru saja dipinjam.'] }
       : { v: rowsView([['perintah 8 menguji ', '_'], ['total denda hari ini: Rp', '_']]), c: ['batas banyak buku', 'stok yang tepat habis', fmtNum(1000), fmtNum(1500), fmtNum(500)], w: ['batas banyak buku', fmtNum(H.slice(8).filter((x) => /^\d+$/.test(x)).reduce((s, x) => s + +x, 0))], h: ['Sari mencoba buku keempat.', '0 + 1.000 + 0: Bu Ratna terlambat, tetapi guru tidak didenda.'] };
     box.append(fillBoard(ctx, { oops, msg, view: T.v, chips: T.c, want: T.w, hints: T.h, done: () => { say(msg, '', from === 0 ? 'Perintah 1–6 beres. Kartu objek berubah hanya lewat metode.' : 'Stok akhir B01 2, B02 1, B03 2, B04 0, R01 1. Sari masih meminjam B03 dan B04.'); done(); } }));
   }
@@ -369,7 +369,7 @@ export function programTunggu() {
   return out;
 }
 function bosRound(area, ctx, { oops, done }) {
-  const msg = msg47('Bila stok habis, anggota masuk daftar tunggu. Susun bagian pertama.'); const box = el('div', { class: 'ap47-kolom' }); const out = layar();
+  const msg = msg47('Jika stok habis, anggota masuk daftar tunggu. Susun bagian pertama.'); const box = el('div', { class: 'ap47-kolom' }); const out = layar();
   const R = runPy([...programTunggu(), ...SETUP, ...SKENARIO.slice(0, 9).map((c, k) => `h${k} = ${c}`)], { limit: 200000 });
   const h3 = pyRepr(R.vars.h2); const kata = R.out[0] || '';
   const lajur = (isi, cls = '') => el('div', { class: `ap47-lajur ${cls}`, 'data-drop': 'tunggu' }, el('small', null, 'B01.tunggu'), isi.length ? isi.map((n, k) => el('span', { class: `ap47-token ${k === 0 ? 'depan' : ''}`, 'data-depan': k === 0 ? '1' : null }, n)) : el('i', null, '[]'));
@@ -387,7 +387,7 @@ function bosRound(area, ctx, { oops, done }) {
     fill(box, ts);
   };
   const ts1 = tileSlots(ctx, { oops, msg, build: ['class Buku:  # di __init__', ['t1', 1], '# pinjam: if not b.keluar():', ['t2', 1], ['t3', 1]],
-    tiles: [['t1', 'self.tunggu = Antrean()'], ['t2', 'b.tunggu.datang(anggota)'], ['t3', 'return "Masuk daftar tunggu"'], ['x', 'class Buku(Antrean):', 'Buku bukan sejenis antrean. Buku punya antrean: buat atributnya.'], ['y', 'return "Stok habis"', 'Catat anggotanya dulu di daftar tunggu.']],
+    tiles: [['t1', 'self.tunggu = Antrean()'], ['t2', 'b.tunggu.datang(anggota)'], ['t3', 'return "Masuk daftar tunggu"'], ['x', 'class Buku(Antrean):', 'Buku bukan sejenis antrean. Buku memiliki antrean: buat atributnya.'], ['y', 'return "Stok habis"', 'Catat anggotanya dulu di daftar tunggu.']],
     onFull: () => { say(msg, 'info', 'Perintah 3: Bu Ratna meminjam B01 yang stoknya 0. Seret Bu Ratna ke daftar tunggu B01.');
       const scene = el('div', { class: 'ap47-dua' }, bukuKartu('B01', 0, 2), lajur([]), el('div', { class: 'ap47-baki' }, Object.entries(NAMA47).map(([k, n]) => el('span', { class: 'ap47-token', 'data-drag': k }, n))));
       const kanan1 = el('div', { class: 'ap47-kolom' }, scene); fill(box, el('div', { class: 'ap47-dua' }, ts1, kanan1));
@@ -408,9 +408,9 @@ export default {
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Rancang kelas perpustakaan sekolah dari aturannya, lengkapi kerangka kelas Python, lindungi stok buku, bedakan "adalah" dan "punya", lalu uji rancangan dengan skenario peminjaman dan denda.',
+  goal: 'Rancang kelas perpustakaan sekolah dari aturannya, lengkapi kerangka kelas Python, lindungi stok buku, bedakan "adalah" dan "memiliki", lalu uji rancangan dengan skenario peminjaman dan denda.',
   extraModes: [
-    { id: 'diagram', icon: '🧩', label: 'Penyusun Diagram Kelas', desc: 'Isi atribut dan metode setiap kelas, lalu hubungkan kelas dengan panah "adalah" atau "punya".', create: createDiagram },
+    { id: 'diagram', icon: '🧩', label: 'Penyusun Diagram Kelas', desc: 'Isi atribut dan metode setiap kelas, lalu hubungkan kelas dengan panah "adalah" atau "memiliki".', create: createDiagram },
     { id: 'simulasi', icon: '🗂️', label: 'Simulasi Objek', desc: 'Jalankan pinjam dan kembalikan, lihat kartu objek berubah, dan lihat kelas mana yang menjawab batas_buku()', create: createSim },
     { id: 'giliran', icon: '🎯', label: 'Tim Merancang, Tim Menguji', desc: 'Satu tim menyalakan aturan baru, tim lain menyusun tiga perintah dan meramal hasilnya.', create: createTeams },
   ],
@@ -450,7 +450,7 @@ export const KOTAK = ['Buku', 'BukuReferensi', 'Anggota', 'Murid', 'Guru', 'Pemi
 const KPOS = { Buku: [16, 22], BukuReferensi: [16, 72], Perpustakaan: [50, 22], Peminjaman: [50, 72], Anggota: [84, 22], Murid: [70, 78], Guru: [89, 78] };
 export const ANGGOTA_KELAS = { Buku: ['kode', 'judul', '_jumlah', '_tersedia', 'tersedia()', 'boleh_dipinjam()', 'keluar()', 'masuk()'], BukuReferensi: ['boleh_dipinjam()'], Anggota: ['nama', 'pinjaman', 'batas_buku()', 'lama_pinjam()', 'denda_per_hari()'], Murid: [], Guru: ['batas_buku()', 'lama_pinjam()', 'denda_per_hari()'], Peminjaman: ['buku', 'anggota', 'batas_kembali', 'denda()'], Perpustakaan: ['koleksi', 'tambah()', 'pinjam()', 'kembalikan()'] };
 export const HUBUNGAN = [['BukuReferensi', 'Buku', 'adalah'], ['Murid', 'Anggota', 'adalah'], ['Guru', 'Anggota', 'adalah'], ['Peminjaman', 'Buku', 'punya'], ['Peminjaman', 'Anggota', 'punya'], ['Anggota', 'Peminjaman', 'punya'], ['Perpustakaan', 'Buku', 'punya']];
-export const cekPanah = (a, b, jenis) => { const k = HUBUNGAN.find(([x, y]) => x === a && y === b); if (k && k[2] === jenis) return { ok: true }; if (jenis === 'adalah') return { ok: false, msg: `Kalimat "${a} adalah ${b}" janggal.${k ? ` Yang tepat: ${a} punya ${b}.` : ''}` }; return { ok: false, msg: k ? `${a} adalah ${b}: pakai pewarisan, bukan komposisi.` : `${a} tidak menyimpan objek ${b} sebagai atribut.` }; };
+export const cekPanah = (a, b, jenis) => { const k = HUBUNGAN.find(([x, y]) => x === a && y === b); if (k && k[2] === jenis) return { ok: true }; if (jenis === 'adalah') return { ok: false, msg: `Kalimat "${a} adalah ${b}" janggal.${k ? ` Yang tepat: ${a} memiliki ${b}.` : ''}` }; return { ok: false, msg: k ? `${a} adalah ${b}: pakai pewarisan, bukan komposisi.` : `${a} tidak menyimpan objek ${b} sebagai atribut.` }; };
 function createDiagram(root, ctx) {
   const wrap = el('div', { class: 'act oop-perpus' });
   root.append(wrap);
@@ -470,7 +470,7 @@ function createDiagram(root, ctx) {
     const cocok = KOTAK.filter((k) => ANGGOTA_KELAS[k].length === isi[k].length && ANGGOTA_KELAS[k].every((x) => isi[k].includes(x))).length;
     wrap.replaceChildren(el('p', { class: 'prompt' }, 'Penyusun diagram kelas'),
       el('div', { class: 'op-atur' }, el('div', { class: 'seg' }, [['isi', 'Isi kelas'], ['panah', 'Tarik panah']].map(([m, t]) => onTap(el('button', { class: `seg-btn ${mode === m ? 'on' : ''}`, type: 'button' }, t), () => { mode = m; dari = null; msg = m === 'isi' ? 'Ketuk kelas, lalu ketuk atribut atau metodenya.' : 'Pilih jenis panah, ketuk kelas asal, lalu kelas tujuan.'; bad = false; draw(); }))),
-        ...(mode === 'panah' ? [el('div', { class: 'seg' }, [['adalah', '▷ adalah (pewarisan)'], ['punya', '◆ punya (komposisi)']].map(([j, t]) => onTap(el('button', { class: `seg-btn ${jenis === j ? 'on' : ''}`, type: 'button' }, t), () => { jenis = j; draw(); }))), button('⌫ Hapus panah terakhir', () => { panah.pop(); draw(); })] : [])),
+        ...(mode === 'panah' ? [el('div', { class: 'seg' }, [['adalah', '▷ adalah (pewarisan)'], ['punya', '◆ memiliki (komposisi)']].map(([j, t]) => onTap(el('button', { class: `seg-btn ${jenis === j ? 'on' : ''}`, type: 'button' }, t), () => { jenis = j; draw(); }))), button('⌫ Hapus panah terakhir', () => { panah.pop(); draw(); })] : [])),
       el('div', { class: 'op-diagram' }, svg, ...labels, ...boxes),
       ...(mode === 'isi' ? [el('div', { class: 'seg op-bank' }, BANK.map((x) => onTap(el('button', { class: `seg-btn ${isi[pilih].includes(x) ? 'on' : ''}`, type: 'button' }, x), () => { isi[pilih] = isi[pilih].includes(x) ? isi[pilih].filter((y) => y !== x) : [...isi[pilih], x]; ctx.sound.tap(); draw(); })))] : []),
       el('p', { class: `reveal ${bad ? 'bad' : 'info'}` }, msg),
@@ -514,7 +514,7 @@ function createTeams(root, ctx) {
     function step() {
       if (t >= turns) { finishBoard(wrap, ctx, { title: 'Tim Merancang, Tim Menguji selesai', pts, again: () => pickTeams(wrap, 'Tim Merancang, Tim Menguji', start) }); return; }
       const boss = t % nT;
-      wrap.replaceChildren(scoreBar(pts, boss), el('p', { class: 'prompt' }, `Tim ${boss + 1}: pilih aturan baru untuk dinyalakan`),
+      wrap.replaceChildren(scoreBar(pts, boss), el('p', { class: 'prompt' }, `Tim ${boss + 1}, pilih aturan baru untuk dinyalakan`),
         el('div', { class: 'op-pilihan' }, ATURAN.map((a) => onTap(el('button', { class: 'op-kartu-btn', type: 'button' }, el('b', null, a.label), el('small', null, a.desc)), () => uji(boss, a)))));
     }
     function uji(boss, a) {
@@ -528,7 +528,7 @@ function createTeams(root, ctx) {
             return [el('pre', { class: 'op-log' }, cmd), el('div', { class: 'seg op-bank' }, opts.map((o) => onTap(el('button', { class: 'seg-btn', type: 'button' }, o), () => { const ok = o === right; if (ok) { pts[who] += 1; ctx.sound.good(); } else ctx.sound.bad(); cmds.push({ cmd, ok, pick: o, right }); tebak = null; draw(); })))]; })()
             : [el('div', { class: 'op-atur' }, el('div', { class: 'seg' }, AKSI.map((x) => onTap(el('button', { class: `seg-btn ${aksi === x ? 'on' : ''}`, type: 'button' }, x), () => { aksi = x; draw(); }))), el('div', { class: 'seg' }, KODE_BUKU.map((k) => onTap(el('button', { class: `seg-btn ${kode === k ? 'on' : ''}`, type: 'button' }, k), () => { kode = k; draw(); }))), el('div', { class: 'seg' }, ANGGOTA.map(([k]) => onTap(el('button', { class: `seg-btn ${siapa === k ? 'on' : ''}`, type: 'button' }, k), () => { siapa = k; draw(); }))), stepper(hari, (v) => { hari = v; }, { min: 1, max: 60, label: 'hari' })),
               button(`Perintah ${n + 1}: ramal hasilnya ➜`, () => { tebak = true; draw(); }, 'primary')];
-        wrap.replaceChildren(scoreBar(pts, who), el('p', { class: 'prompt' }, `Tim ${who + 1}: uji aturan "${a.label}" dengan 3 perintah (sertakan satu nilai batas)`),
+        wrap.replaceChildren(scoreBar(pts, who), el('p', { class: 'prompt' }, `Tim ${who + 1}, uji aturan "${a.label}" dengan 3 perintah (sertakan satu nilai batas)`),
           el('div', { class: 'op-dua lebar' }, kartu(S), el('div', { class: 'op-samping' }, el('pre', { class: 'op-log' }, cmds.length ? cmds.map((c) => `${c.cmd}\n   → ${c.right} ${c.ok ? '✓' : `✗ (ramalan ${c.pick})`}`).join('\n') : 'Belum ada perintah.'), ...body)));
       };
       draw();

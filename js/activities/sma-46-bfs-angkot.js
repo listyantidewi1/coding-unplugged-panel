@@ -371,14 +371,14 @@ function createTeams(root, ctx) {
     function step() {
       if (t >= turns) { finishBoard(wrap, ctx, { title: 'Permainan Tim Memilih Tujuan sudah selesai', pts, again: () => pickTeams(wrap, 'Tim Memilih Tujuan', start) }); return; }
       const boss = t % nT; let awal = null; let tujuan = null;
-      const draw = () => wrap.replaceChildren(scoreBar(pts, boss), el('p', { class: 'prompt' }, !awal ? `Tim ${boss + 1}: ketuk halte awal.` : `Tim ${boss + 1}: ketuk halte tujuan.`),
+      const draw = () => wrap.replaceChildren(scoreBar(pts, boss), el('p', { class: 'prompt' }, !awal ? `Tim ${boss + 1}, ketuk halte awal.` : `Tim ${boss + 1}, ketuk halte tujuan.`),
         peta({ kelas: (h) => (h === awal ? 'awal' : ''), onPick: (h) => { if (!awal) { awal = h; draw(); } else if (h !== awal) { tujuan = h; guess(boss, awal, tujuan); } } }));
       draw();
     }
     function guess(boss, awal, tujuan) {
       const who = (boss + 1) % nT; const best = cariRute(graf, awal, tujuan); const min = best.jalur.length - 1; let rute = [awal]; let fin = false;
       const msg = el('p', { class: 'reveal info' }, 'Ketuk halte satu per satu sesuai rute. Setiap halte harus bisa dicapai dengan sekali naik dari halte sebelumnya.');
-      const draw = () => wrap.replaceChildren(scoreBar(pts, who), el('p', { class: 'prompt' }, `Tim ${who + 1}: ketuk rute dari ${awal} ke ${tujuan} dengan pindah angkot paling sedikit.`),
+      const draw = () => wrap.replaceChildren(scoreBar(pts, who), el('p', { class: 'prompt' }, `Tim ${who + 1}, ketuk rute dari ${awal} ke ${tujuan} dengan pindah angkot paling sedikit.`),
         el('div', { class: 'ba-dua lebar' }, peta({ jalur: rute, kelas: (h) => [h === awal ? 'awal' : '', h === tujuan ? 'tujuan' : '', rute.includes(h) ? 'jalur' : ''].join(' '), onPick: fin ? null : (h) => { const last = rute[rute.length - 1]; if (h === last) return; if (!graf[last].includes(h)) { ctx.sound.bad(); say(msg, 'bad', `${h} tidak bisa dicapai dari ${last} dengan sekali naik.`); return; } rute.push(h); ctx.sound.tap(); draw(); } }),
           el('div', { class: 'ba-samping' }, el('p', { class: 'ba-hasil' }, rute.join(' – ')), el('p', { class: 'ba-ket' }, rute.length > 1 ? petunjuk(rute) : ' '),
             el('div', { class: 'kode-baris' }, button('⌫', () => { if (!fin && rute.length > 1) { rute.pop(); draw(); } }), button('Periksa', () => {

@@ -47,7 +47,7 @@ function boxRound(host, ctx, { done }) {
   let k = 0;
   const track = el('div', { class: 'gp23-lebar' });
   const box = el('div', { class: 'kp-kartu-kartu gp23-kartu-kartu' });
-  const msg = el('p', { class: 'reveal info' }, 'Nadia ingin mengirim surat rahasia lewat kurir yang suka mengintip. Mereka tidak punya anak kunci yang sama. Ketuk langkahnya sesuai urutan.');
+  const msg = el('p', { class: 'reveal info' }, 'Nadia ingin mengirim surat rahasia lewat kurir yang suka mengintip. Mereka tidak memiliki anak kunci yang sama. Ketuk langkahnya sesuai urutan.');
   const draw = () => {
     track.replaceChildren(boxTrack(k ? [BOX[k - 1][1], BOX[k - 1][2]] : null));
     box.replaceChildren(...cards.map(([i, t]) => onTap(el('button', { class: `kp-kartu ${i < k ? 'pakai' : ''}`, type: 'button', 'data-i': i }, i < k ? `${i + 1}. ${t}` : t), () => {
@@ -77,7 +77,7 @@ function tableRound(host, ctx, { from = 5, to = 11, done }) {
   const msg = el('p', { class: 'reveal info' }, 'Setiap kotak = kotak sebelumnya × 5, lalu ambil sisa bagi 23. Isi dengan papan angka.');
   const pad = numPad((x) => {
     const want = POWERS[k - 1];
-    if (x !== want) { ctx.mistake(); shake(box); say(msg, 'bad', `${POWERS[k - 2]} × 5 = ${POWERS[k - 2] * 5}; berapa sisanya bila dibagi 23?`); return; }
+    if (x !== want) { ctx.mistake(); shake(box); say(msg, 'bad', `${POWERS[k - 2]} × 5 = ${POWERS[k - 2] * 5}; berapa sisanya jika dibagi 23?`); return; }
     ctx.sound.tap(); k++;
     if (k > to) { pad.remove(); post(); return; }
     say(msg, 'info', `5${sup(k - 1)} → ${want}`); draw();
@@ -189,7 +189,7 @@ function breakRound(host, ctx, { done }) {
   const step = el('div', { class: 'gp23-langkah2' });
   host.append(step);
   const msg = factorRound(step, ctx, { n: 55, intro: 'Rudi tahu kunci publik n = 55, e = 3. Langkah 1: faktorkan 55. Coba bagi dengan bilangan prima berurutan.', done: (p) => {
-    say(msg, 'info', `55 = ${p} × ${55 / p}. Langkah 2: (${p} − 1) × (${55 / p} − 1) = 40. Langkah 3: cari d sehingga 3 × d bersisa 1 bila dibagi 40. Ketuk calon d.`);
+    say(msg, 'info', `55 = ${p} × ${55 / p}. Langkah 2: (${p} − 1) × (${55 / p} − 1) = 40. Langkah 3: cari d sehingga 3 × d bersisa 1 jika dibagi 40. Ketuk calon d.`);
     const grid = el('div', { class: 'gp23-d' });
     const tried = new Set(); let fin = false;
     const drawD = () => grid.replaceChildren(...Array.from({ length: 39 }, (_, i) => i + 1).map((d) => onTap(el('button', { class: `gp23-dbtn ${tried.has(d) ? ((3 * d) % 40 === 1 ? 'kena' : 'on') : ''}`, type: 'button', 'data-d': d }, tried.has(d) ? `${d}: ${(3 * d) % 40}` : d), () => {
@@ -289,7 +289,7 @@ function mitmRound(host, ctx, { done }) {
       if (stage !== 2) return;
       if (!ok) { ctx.mistake(); shake(bar); say(msg, 'bad', 'Rudi tidak perlu menebak rahasia apa pun; ia cukup menukar tempelan. Yang perlu dicegah adalah tempelan palsu.'); return; }
       stage = 3; bar.replaceChildren(); drawB(); ctx.sound.good();
-      say(msg, '', 'Dengan tanda tangan, tempelan 10 milik Rudi tidak punya tanda tangan sah Nadia atau Fajar, jadi langsung ditolak. Inilah tugas sertifikat pada HTTPS.'); done();
+      say(msg, '', 'Dengan tanda tangan, tempelan 10 milik Rudi tidak memiliki tanda tangan sah Nadia atau Fajar, jadi langsung ditolak. Inilah tugas sertifikat pada HTTPS.'); done();
     }, 'gp23-pilihan')));
   }
   host.append(el('div', { class: 'gp23-dua' }, board, keys), bar, msg);
@@ -299,12 +299,12 @@ function mitmRound(host, ctx, { done }) {
 const HEAD23 = {
   kotak: ['Kotak Dua Gembok', 'Nadia dan Fajar ingin bertukar surat rahasia lewat kurir yang bisa mengintip, padahal mereka belum pernah bertukar anak kunci. Caranya memakai dua gembok: setiap orang hanya membuka gemboknya sendiri. Jalankan langkah-langkahnya dan pastikan kotak tidak pernah terbuka di tangan kurir.'],
   tabel: ['Kunci di Papan Umum', 'Nadia dan Fajar ingin menyepakati kunci rahasia di papan pengumuman yang dibaca semua orang. Mereka memakai jam 23 angka: setiap lompatan, kalikan dengan 5 lalu ambil sisa bagi 23. Lengkapi tabel 5ᵏ mod 23, lalu tempel angka masing-masing di papan.'],
-  bersama: ['Kunci Bersama', 'Nadia dan Fajar masing-masing punya angka rahasia yang tidak pernah ditempel. Setiap orang memangkatkan tempelan temannya dengan rahasianya sendiri, lalu mengambil sisa bagi 23. Hasil keduanya ternyata sama, dan itulah kunci bersama mereka. Ketuk angka hasil setiap langkah, lalu tekan OK.'],
+  bersama: ['Kunci Bersama', 'Nadia dan Fajar masing-masing memiliki angka rahasia yang tidak pernah ditempel. Setiap orang memangkatkan tempelan temannya dengan rahasianya sendiri, lalu mengambil sisa bagi 23. Hasil keduanya ternyata sama, dan itulah kunci bersama mereka. Ketuk angka hasil setiap langkah, lalu tekan OK.'],
   rudi: ['Tim Rudi Mengintip', 'Tim Rudi hanya bisa melihat papan umum. Untuk menemukan kunci, Rudi harus menebak rahasia Nadia atau Fajar dari tempelannya. Dengan tabel kecil ini masih mungkin, tetapi dengan bilangan ratusan digit hampir mustahil. Cari rahasia mereka dari tabel.'],
   rsa: ['RSA Mini: Kirim', 'RSA memakai dua kunci: kunci publik untuk menyandikan dan kunci privat untuk membuka. Kunci publik Nadia (n = 55, e = 3) boleh diketahui siapa saja. Sandikan angka dengan mengalikan 14 sebanyak 3 kali. Setiap kali hasilnya 55 atau lebih, ambil sisa baginya.'],
-  buka: ['RSA Mini: Buka', 'Hanya Nadia yang punya kunci privat d = 27. Untuk membuka sandi 17, pangkatkan dengan 27 dan ambil sisa bagi 55. Karena 27 = 16 + 8 + 2 + 1, kuadratkan berulang lalu kalikan. Ketuk angka hasil setiap langkah, lalu tekan OK.'],
-  bongkar: ['Rudi Membongkar 55', 'Keamanan RSA bergantung pada sulitnya memfaktorkan n. Rudi tahu kunci publik n = 55. Bila Rudi bisa menemukan dua bilangan prima yang hasil kalinya 55, ia bisa menghitung kunci privat. Ketuk bilangan prima pembaginya, lalu cari kunci privat d.'],
-  ttd: ['Asli atau Palsu?', 'Tanda tangan digital kebalikan dari menyandikan: Nadia menandatangani dengan kunci privat, dan siapa saja memeriksa dengan kunci publiknya. Bila tanda tangan³ mod 55 sama dengan isi pengumuman, tanda tangannya sah. Periksa kedua pengumuman, lalu pilah tugas kunci publik dan privat.'],
+  buka: ['RSA Mini: Buka', 'Hanya Nadia yang memiliki kunci privat d = 27. Untuk membuka sandi 17, pangkatkan dengan 27 dan ambil sisa bagi 55. Karena 27 = 16 + 8 + 2 + 1, kuadratkan berulang lalu kalikan. Ketuk angka hasil setiap langkah, lalu tekan OK.'],
+  bongkar: ['Rudi Membongkar 55', 'Keamanan RSA bergantung pada sulitnya memfaktorkan n. Rudi tahu kunci publik n = 55. Jika Rudi bisa menemukan dua bilangan prima yang hasil kalinya 55, ia bisa menghitung kunci privat. Ketuk bilangan prima pembaginya, lalu cari kunci privat d.'],
+  ttd: ['Asli atau Palsu?', 'Tanda tangan digital kebalikan dari menyandikan: Nadia menandatangani dengan kunci privat, dan siapa saja memeriksa dengan kunci publiknya. Jika tanda tangan³ mod 55 sama dengan isi pengumuman, tanda tangannya sah. Periksa kedua pengumuman, lalu pilah tugas kunci publik dan privat.'],
   faktor: ['Lomba Faktor', 'Memfaktorkan bilangan kecil masih mudah, tetapi makin lama ketika bilangannya makin panjang. Ketuk bilangan prima berurutan untuk membagi 2.491 sampai ketemu faktornya, lalu bayangkan n sepanjang 617 digit yang dipakai bank.'],
   boss: ['Rudi di Tengah', 'Rudi menukar tempelan Nadia dan Fajar di papan dengan angkanya sendiri. Kini Nadia dan Fajar tanpa sadar menyepakati kunci dengan Rudi, bukan satu sama lain. Ketuk tempelan untuk menukarnya, lihat akibatnya, lalu pilih penangkalnya.'],
 };
@@ -436,13 +436,13 @@ function createTeams(root, ctx) {
       if (k >= turns) { finishBoard(wrap, ctx, { title: 'Rudi Menebak selesai', pts, again: () => pickTeams(wrap, 'Rudi Menebak', start) }); return; }
       const a = k % n; const b = (k + 1) % n; const big = k >= n;
       if (big) { guess(BigInt(ctx.rand.int(100000, 999999)) * 1000003n + BigInt(ctx.rand.int(0, 999)), b, true); return; }
-      wrap.replaceChildren(scoreBar(pts, a), el('p', { class: 'prompt' }, `Tim ${a + 1}: pilih angka rahasia 2–21. Tim ${b + 1} berpaling!`), el('div', { class: 'kp-angka' }, Array.from({ length: 20 }, (_, j) => j + 2).map((x) => onTap(el('button', { class: 'seg-btn', type: 'button' }, x), () => { ctx.sound.tap(); guess(BigInt(x), b, false); }))));
+      wrap.replaceChildren(scoreBar(pts, a), el('p', { class: 'prompt' }, `Tim ${a + 1}, pilih angka rahasia 2–21. Tim ${b + 1} berpaling!`), el('div', { class: 'kp-angka' }, Array.from({ length: 20 }, (_, j) => j + 2).map((x) => onTap(el('button', { class: 'seg-btn', type: 'button' }, x), () => { ctx.sound.tap(); guess(BigInt(x), b, false); }))));
     }
     function guess(secret, b, big) {
       const p = big ? BIG_P : BigInt(P);
       const pub = modpowBig(5n, secret, p);
       let tries = 0; const max = big ? 5 : 3;
-      const msg = el('p', { class: 'reveal hint' }, big ? `p sekarang ${num(Number(BIG_P))}. Tabelnya punya hampir satu triliun kotak. Coba tebak angka rahasia (${max} kesempatan).` : `Tim ${b + 1} menjadi Rudi: cari ${pub} di tabel (${max} kesempatan).`);
+      const msg = el('p', { class: 'reveal hint' }, big ? `p sekarang ${num(Number(BIG_P))}. Tabelnya memiliki hampir satu triliun kotak. Coba tebak angka rahasia (${max} kesempatan).` : `Tim ${b + 1} menjadi Rudi: cari ${pub} di tabel (${max} kesempatan).`);
       const log = el('div', { class: 'kp-coba' });
       const finish = (ok) => { const g = ok ? (big ? 5 : 2) : 0; pts[b] += g; say(msg, ok ? '' : 'bad', ok ? `Ketemu! +${g}.` : `Gagal. Angka rahasianya ${secret.toLocaleString('id-ID')}.${big ? ' Tanpa tabel, menebak hampir pasti gagal: inilah yang melindungi kunci.' : ''}`); k++; setTimeout(pick, 3200); };
       const pad = numPad((x) => {

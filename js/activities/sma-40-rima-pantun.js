@@ -64,7 +64,7 @@ const pantunView = (key, ver = null) => el('div', { class: 'ri-pantun' }, el('sm
 // punctuation, capitals and invisible spaces.
 const HEAD40 = {
   gunting: ['Gunting Kartu Huruf', 'Panitia lomba pantun ingin program yang memeriksa rima. Program mengambil potongan teks dengan indeks: s[-1] adalah huruf terakhir dan s[-2:] dua huruf terakhir. Geser jendela potongan dengan mengetuk kartu awal dan kartu akhir.', 'Menyembunyikan koma di ujung kata!'],
-  method: ['Mesin Pengubah Teks', 'Python punya method untuk mengubah teks, misalnya upper() menjadi huruf kapital, strip() membuang spasi di tepi, dan split() memecah kalimat menjadi kata. Seret hasil setiap method ke tempatnya.', 'Menukar hasil mesin!'],
+  method: ['Mesin Pengubah Teks', 'Python memiliki method untuk mengubah teks, misalnya upper() menjadi huruf kapital, strip() membuang spasi di tepi, dan split() memecah kalimat menjadi kata. Seret hasil setiap method ke tempatnya.', 'Menukar hasil mesin!'],
   v1: ['Mesin Versi Pertama', 'Pantun yang baik berima a-b-a-b: bunyi akhir baris 1 sama dengan baris 3, dan baris 2 sama dengan baris 4. Mesin versi pertama hanya mengambil dua huruf terakhir setiap baris. Ambil dua kartu terakhir setiap baris, lalu jatuhkan putusan.', 'Tanda baca diselipkan di ujung baris!'],
   untung: ['Lulus karena Untung?', 'Sebuah pantun lulus pemeriksaan, tetapi belum tentu karena mesinnya benar. Jalankan mesin pada pantun 3, lalu periksa apakah pantun itu lulus karena alasan yang tepat.', '"Mesinnya pasti sudah benar!"'],
   kapital: ['Serangan Huruf Kapital', 'Si Pengecoh mengubah baris ketiga menjadi huruf kapital. Bagi Python, "AH" dan "ah" berbeda, jadi mesin menolak pantun yang sebenarnya benar. Ramalkan bunyi baris kapital, lalu pasang perbaikannya dengan lower().', 'Baris ketiga diubah jadi KAPITAL!'],
@@ -107,7 +107,7 @@ function guntingRound(area, ctx, { oops, done }) {
   function tap(i, b) { if (k >= GUNTING.length) return; const before = k; const lit = pick(i, b); if (lit && k === before) { ctx.sound.tap(); draw(lit); } }
   function ok(want) {
     const e = GUNTING[k]; log.append(el('span', null, `${e} → ${evalS(S40, e)}`)); ctx.sound.good(); k++;
-    if (k < GUNTING.length) { say(msg, 'info', `Tepat: ${evalS(S40, e)}. Sekarang ${GUNTING[k]}.`); arm(); draw(); return; }
+    if (k < GUNTING.length) { say(msg, 'info', `Tepat. ${evalS(S40, e)}. Sekarang ${GUNTING[k]}.`); arm(); draw(); return; }
     draw(want); say(msg, '', 'Indeks negatif dihitung dari belakang; potongan berhenti tepat sebelum indeks akhirnya.'); done();
   }
   arm(); draw();
@@ -224,7 +224,7 @@ function kataRound(area, ctx, { oops, done }) {
   function p3() {
     fill(box, el('small', null, 'Pantun 3'), PANTUN.p3.map((b, i) => el('div', { class: 'rp40-baris' }, el('small', null, String(i + 1)), el('span', null, b))),
       fillBoard(ctx, { oops, msg, view: rowsView([['banyak kata: ', '_', ', ', '_', ', ', '_', ', ', '_'], ['cek_kata: ', '_']]), chips: ['5', '4', '4', '4', '3', '6', 'True', 'False'], want: ['5', '4', '4', '4', 'True'],
-        hints: ['Kalau ada sumur di ladang.', 'Boleh kita menumpang mandi.', 'Kalau ada umur panjang.', 'Boleh kita berjumpa lagi.', 'Semua baris punya 4 sampai 6 kata.'], done: () => { say(msg, '', 'split() memecah di spasi, jadi len(b.split()) adalah banyak kata. Kedua pantun lulus cek_kata.'); done(); } }));
+        hints: ['Kalau ada sumur di ladang.', 'Boleh kita menumpang mandi.', 'Kalau ada umur panjang.', 'Boleh kita berjumpa lagi.', 'Semua baris memiliki 4 sampai 6 kata.'], done: () => { say(msg, '', 'split() memecah di spasi, jadi len(b.split()) adalah banyak kata. Kedua pantun lulus cek_kata.'); done(); } }));
   }
 }
 const lab40 = (a, n) => Array.from({ length: n }, (_, i) => String(a + i));
@@ -263,7 +263,7 @@ function bosRound(area, ctx, { oops, done }) {
     ctx.sound.tap();
     if (a === 'mundur') { i--; draw(); return; }
     const got = kt.slice(i); log.append(el('span', null, `bunyi_vokal("${kt}") → "${got}"`)); w++;
-    if (w < BOS_KATA.length) { i = BOS_KATA[w].length - 1; say(msg, 'info', `Tepat: "${got}". Sekarang "${BOS_KATA[w]}".`); draw(); return; }
+    if (w < BOS_KATA.length) { i = BOS_KATA[w].length - 1; say(msg, 'info', `Tepat. "${got}". Sekarang "${BOS_KATA[w]}".`); draw(); return; }
     const P = periksa('vokal', PANTUN.p3.join('\n'));
     fill(box, el('code', { class: 'rp40-bunyi' }, `pantun 3 → pola ${P.pola} · ${pyRepr(P.benar)}`));
     say(msg, '', 'Bunyi dihitung dari vokal terakhir: ang-i-ang-i. Pantun 1, 2, dan 3 kini lulus semua.'); done();
@@ -392,7 +392,7 @@ function createTeams(root, ctx) {
     function step() {
       if (t >= turns) { finishBoard(wrap, ctx, { title: 'Pantun Pengecoh selesai', pts, again: () => pickTeams(wrap, 'Pantun Pengecoh', start) }); return; }
       const author = t % nT; const lines = [...TEMPLATE[t % TEMPLATE.length]]; let klaim = null;
-      const draw = () => wrap.replaceChildren(scoreBar(pts, author), el('p', { class: 'prompt' }, `Tim ${author + 1}: buat pantun pengecoh`), editor(lines, () => {}),
+      const draw = () => wrap.replaceChildren(scoreBar(pts, author), el('p', { class: 'prompt' }, `Tim ${author + 1}, buat pantun pengecoh`), editor(lines, () => {}),
         el('p', { class: 'ri-ket' }, 'Menurut tim kalian, pantun ini…'), el('div', { class: 'seg' }, [[true, 'pantun yang baik'], [false, 'pantun yang buruk']].map(([v, l]) => onTap(el('button', { class: `seg-btn ${klaim === v ? 'on' : ''}`, type: 'button' }, l), () => { klaim = v; draw(); }))),
         button('Serahkan ke tim lain ➜', () => { if (klaim === null) { say(wrap.querySelector('.reveal'), 'bad', 'Pilih dulu: baik atau buruk.'); return; } guess(author, lines, klaim); }, 'primary'), el('p', { class: 'reveal info' }, 'Pantun hanya tampil di layar dan tidak disimpan.'));
       draw();
@@ -407,7 +407,7 @@ function createTeams(root, ctx) {
         const right = others.filter((k) => g[k] === lulus); right.forEach((k) => { pts[k]++; }); const tipu = lulus !== klaim; if (tipu) pts[author]++;
         ctx.sound.good();
         wrap.replaceChildren(scoreBar(pts, -1), el('p', { class: 'prompt' }, lulus ? 'Pemeriksa: lulus' : 'Pemeriksa: gagal'), report(lines, 'akhir'),
-          el('p', { class: 'reveal' }, `${tipu ? `Pengecoh berhasil: pemeriksa berkata ${lulus ? 'lulus' : 'gagal'}, padahal Tim ${author + 1} menilainya ${klaim ? 'baik' : 'buruk'}. Tim ${author + 1} +1. ` : 'Pemeriksa sependapat dengan penilaian tim pembuat. '}${right.length ? `Tebakan tepat: ${right.map((k) => `Tim ${k + 1}`).join(', ')} +1.` : 'Tidak ada tebakan yang tepat.'}`),
+          el('p', { class: 'reveal' }, `${tipu ? `Pengecoh berhasil: pemeriksa berkata ${lulus ? 'lulus' : 'gagal'}, padahal Tim ${author + 1} menilainya ${klaim ? 'baik' : 'buruk'}. Tim ${author + 1} mendapat 1 poin. ` : 'Pemeriksa sependapat dengan penilaian tim pembuat. '}${right.length ? `Tebakan tepat: ${right.map((k) => `Tim ${k + 1}`).join(', ')} +1.` : 'Tidak ada tebakan yang tepat.'}`),
           button('Lanjut ➜', () => { t++; step(); }, 'primary'));
       }
       draw();

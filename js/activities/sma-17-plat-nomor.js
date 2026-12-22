@@ -45,7 +45,7 @@ export function run(d, text) {
   for (let i = 0; i < text.length; i++) { const n = step(d, s, text[i]); if (!n) return { path, dead: { state: s, char: text[i], i }, ok: false }; s = n; path.push(s); }
   return { path, dead: null, ok: d.accept.includes(s) };
 }
-export const verdict = (d, text) => { const r = run(d, text); return r.ok ? `diterima (berakhir di ${r.path[r.path.length - 1]})` : r.dead ? `ditolak: mati di ${r.dead.state} saat membaca "${show(r.dead.char)}"` : `ditolak: berhenti di ${r.path[r.path.length - 1]}, bukan keadaan terima`; };
+export const verdict = (d, text) => { const r = run(d, text); return r.ok ? `diterima (berakhir di ${r.path[r.path.length - 1]})` : r.dead ? `ditolak: mati di ${r.dead.state} ketika membaca "${show(r.dead.char)}"` : `ditolak: berhenti di ${r.path[r.path.length - 1]}, bukan keadaan terima`; };
 // Shortest text on which two plate automata disagree (BFS over state pairs).
 export function distinguish(d1, d2, alphabet = ['A', '1', '0', ' ', 'a']) {
   const seen = new Set(); const q = [[d1.start, d2.start, '']];
@@ -232,7 +232,7 @@ function pionRound(wrap, ctx, { d, texts, draw: paint, auto = () => false, win =
   }
   function toGate() {
     phase = 'palang'; draw();
-    say(msg, 'info', dead ? `Pion jatuh ke MATI di ${s} saat membaca ${show(text()[k])}. Penjaga palang: buka atau tutup?` : `Pita habis, pion berhenti di ${s}. Penjaga palang: buka atau tutup?`);
+    say(msg, 'info', dead ? `Pion jatuh ke MATI di ${s} ketika membaca ${show(text()[k])}. Penjaga palang: buka atau tutup?` : `Pita habis, pion berhenti di ${s}. Penjaga palang: buka atau tutup?`);
     fill(tools, gateButtons(pickGate));
   }
   function pickGate(open, node) {
@@ -321,7 +321,7 @@ function queueRound(wrap, ctx, { plates, done }) {
     marks[i] = open === ok;
     g.set(open ? 'buka' : 'tolak');
     animate(box, P, t, () => {
-      say(msg, open === ok ? '' : 'bad', `${show(t)}: ${ok ? 'sah' : 'tidak sah'}, ${verdict(P, t)}.${open === ok ? '' : open ? ' 🚨 Mobil tak sah lolos!' : ' 😠 Mobil sah tertahan!'}`);
+      say(msg, open === ok ? '' : 'bad', `${show(t)}: ${ok ? 'sah' : 'tidak sah'}, ${verdict(P, t)}.${open === ok ? '' : open ? ' 🚨 Mobil tidak sah lolos!' : ' 😠 Mobil sah tertahan!'}`);
       setTimeout(() => {
         if (!box.isConnected) return;
         i++; busy = false;
@@ -460,11 +460,11 @@ function randomPlates(rand, n = 8) {
 }
 
 const HEAD17 = {
-  pion: ['Pion Keadaan', 'Kamera parkir kadang salah membaca plat nomor, jadi program harus memeriksa apakah tulisan yang terbaca berbentuk plat yang sah. Automata membaca pita karakter satu per satu dan memindahkan pion dari keadaan ke keadaan mengikuti panah. Bila tidak ada panah yang cocok, pion masuk MATI. Geser pion mengikuti pita, lalu putuskan apakah palang dibuka.'],
-  rakit: ['Rakit Mesin', 'Sekarang rakit sendiri automata pemeriksa plat. Setiap panah diberi label jenis karakter, misalnya huruf, spasi, atau angka 1–9. Keadaan terima adalah keadaan tempat pion boleh berhenti bila platnya sah. Pasang panah dan keadaan terima sampai mesin lulus uji 12 plat.'],
+  pion: ['Pion Keadaan', 'Kamera parkir kadang salah membaca plat nomor, jadi program harus memeriksa apakah tulisan yang terbaca berbentuk plat yang sah. Automata membaca pita karakter satu per satu dan memindahkan pion dari keadaan ke keadaan mengikuti panah. Jika tidak ada panah yang cocok, pion masuk MATI. Geser pion mengikuti pita, lalu putuskan apakah palang dibuka.'],
+  rakit: ['Rakit Mesin', 'Sekarang rakit sendiri automata pemeriksa plat. Setiap panah diberi label jenis karakter, misalnya huruf, spasi, atau angka 1–9. Keadaan terima adalah keadaan tempat pion boleh berhenti jika platnya sah. Pasang panah dan keadaan terima sampai mesin lulus uji 12 plat.'],
   antre: ['Antrean Mobil', 'Mobil antre di gerbang parkir. Untuk setiap plat, putuskan apakah palang dibuka (plat sah) atau ditutup. Pion acuan menjalankan automata untuk membuktikan apakah keputusanmu benar.'],
   pola: ['Rumus Pola', 'Programmer biasanya menulis aturan plat sebagai ekspresi reguler, yaitu rumus pola teks. [A-Z] berarti satu huruf kapital, [0-9] satu angka, dan {1,2} berarti muncul 1 sampai 2 kali. Isi lubang rumus dengan ubin yang tepat supaya polanya sama dengan aturan plat.'],
-  surel: ['Gerbang Surel', 'Gerbang yang sama dipakai untuk memeriksa alamat surel sekolah. Nama sebelum @ boleh sepanjang apa pun, jadi automata ini punya panah yang berputar kembali ke keadaan yang sama. Geser pion mengikuti pita dan putuskan apakah alamatnya sah.'],
+  surel: ['Gerbang Surel', 'Gerbang yang sama dipakai untuk memeriksa alamat surel sekolah. Nama sebelum @ boleh sepanjang apa pun, jadi automata ini memiliki panah yang berputar kembali ke keadaan yang sama. Geser pion mengikuti pita dan putuskan apakah alamatnya sah.'],
   boss: ['Mesin Jadi Program', 'Automata bisa ditulis sebagai program: tabel TRANSISI menyimpan semua panah, dan program memindahkan keadaan untuk setiap karakter. Lengkapi bagian program yang kosong, lalu cari celah, yaitu tulisan yang lolos padahal seharusnya ditolak.'],
 };
 
@@ -481,7 +481,7 @@ export default {
   goal: 'Murid menelusuri teks pada automata, melengkapi tabel transisi dan keadaan terima automata plat nomor, menguji plat, membaca dan menulis ekspresi reguler sederhana, merancang automata dengan putaran, dan menjelaskan mengapa pemeriksaan automata cepat.',
   extraModes: [
     { id: 'lab', icon: '🧪', label: 'Lab Automata', desc: 'Pilih kode rombel, plat nomor, atau alamat surel. Ketik teks dan jalankan langkah demi langkah. Tampilkan ekspresi reguler. Buat tabel plat sendiri dan bandingkan dengan acuan.', create: createLab },
-    { id: 'giliran', icon: '🔁', label: 'Teks Pengecoh', desc: 'Setiap giliran mendapat automata plat yang punya satu bug tersembunyi. Tim menulis teks pengecoh dan mendapat poin bila automata itu menjawab salah.', create: createTeams },
+    { id: 'giliran', icon: '🔁', label: 'Teks Pengecoh', desc: 'Setiap giliran mendapat automata plat yang memiliki satu bug tersembunyi. Tim menulis teks pengecoh dan mendapat poin jika automata itu menjawab salah.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act plat-nomor pl17-main' });
@@ -552,7 +552,7 @@ function createTeams(root, ctx) {
       const team = turn % n; const bug = order[turn]; const d = buggy(bug);
       let text = ''; let tries = 0; let fin = false;
       const chips = el('div');
-      const msg = el('p', { class: 'reveal hint' }, `Automata ini punya satu bug. Tulis teks yang dijawab salah olehnya. Tiga percobaan.`);
+      const msg = el('p', { class: 'reveal hint' }, `Automata ini memiliki satu bug. Tulis teks yang dijawab salah olehnya. Tiga percobaan.`);
       const box = el('div', { class: 'pn-diagram kecil' });
       box.innerHTML = diagram(d);
       const draw = () => chips.replaceChildren(textChips(text));
@@ -560,12 +560,12 @@ function createTeams(root, ctx) {
         if (fin) return;
         tries++;
         const want = DFA.plat.re.test(text); const got = run(d, text).ok;
-        if (want !== got) { fin = true; pts[team]++; ctx.sound.good(); say(msg, '', `Terkecoh! "${show(text)}" seharusnya ${want ? 'sah' : 'tidak sah'}, tetapi automata menjawab ${got ? 'sah' : 'tidak sah'}. Bugnya: ${bug.name}. Tim ${team + 1} +1.`); turn++; setTimeout(play, 3600); return; }
+        if (want !== got) { fin = true; pts[team]++; ctx.sound.good(); say(msg, '', `Terkecoh! "${show(text)}" seharusnya ${want ? 'sah' : 'tidak sah'}, tetapi automata menjawab ${got ? 'sah' : 'tidak sah'}. Bugnya: ${bug.name}. Tim ${team + 1} mendapat 1 poin.`); turn++; setTimeout(play, 3600); return; }
         ctx.sound.bad();
         if (tries >= 3) { fin = true; say(msg, 'bad', `Tidak terkecoh. Bugnya: ${bug.name}; contoh pengecoh terpendek "${show(distinguish(d, DFA.plat))}".`); turn++; setTimeout(play, 4200); return; }
         say(msg, 'bad', `Automata menjawab benar (${got ? 'sah' : 'tidak sah'}). Sisa ${3 - tries} percobaan.`);
       };
-      wrap.replaceChildren(scoreBar(pts, team), el('p', { class: 'prompt' }, `Tim ${team + 1}: kecoh automata plat ini`), box, chips,
+      wrap.replaceChildren(scoreBar(pts, team), el('p', { class: 'prompt' }, `Tim ${team + 1}, kecoh automata plat ini`), box, chips,
         keyboard((c) => { if (c === '⌫') text = text.slice(0, -1); else if (c === 'clear') text = ''; else if (text.length < 16) text += c; draw(); }),
         el('div', { class: 'kode-baris' }, button('Uji teks', go, 'primary')), msg);
       draw();

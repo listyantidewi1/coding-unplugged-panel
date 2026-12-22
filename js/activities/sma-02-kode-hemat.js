@@ -337,18 +337,18 @@ function fixRound(wrap, ctx, done) {
         ctx.mistake(); say(msg, 'bad', `Masih ganda: kode ${a} (${codes[a]}) adalah awal kode ${b} (${codes[b]}).`); return;
       }
       ctx.sound.good(); wrap.replaceChildren(misiHead('Bos', 'Kode Raka Diperbaiki', 'A = 00, N = 1, L = 01. Coba lagi semua cara membaca 0101.', '📟'));
-      readingsRound(wrap, ctx, { bits: '0101', codes, done, end: 'Sekarang 0101 hanya bisa dibaca LL. Kode prefiks tidak butuh jeda.' });
+      readingsRound(wrap, ctx, { bits: '0101', codes, done, end: 'Sekarang 0101 hanya bisa dibaca LL. Kode prefiks tidak membutuhkan jeda.' });
     }))));
   wrap.append(stage, msg);
 }
 
 const HEAD02 = {
-  chip: ['Gabung Kartu', 'Chip papan berjalan hanya muat 300 bit (satu bit = satu angka 0 atau 1). Setiap kartu adalah satu huruf pantun, dan angkanya adalah berapa kali huruf itu muncul. Kalau semua huruf diberi kode sama panjang, pantun butuh 336 atau 420 bit dan tidak muat. Gabungkan kartu untuk membangun pohon Huffman, yang memberi kode pendek kepada huruf yang sering muncul. Berhasil bila meteran chip berhenti sebelum garis merah 300.'],
+  chip: ['Gabung Kartu', 'Chip papan berjalan hanya muat 300 bit (satu bit = satu angka 0 atau 1). Setiap kartu adalah satu huruf pantun, dan angkanya adalah berapa kali huruf itu muncul. Kalau semua huruf diberi kode sama panjang, pantun membutuhkan 336 atau 420 bit dan tidak muat. Gabungkan kartu untuk membangun pohon Huffman, yang memberi kode pendek kepada huruf yang sering muncul. Berhasil jika meteran chip berhenti sebelum garis merah 300.'],
   chipShort: ['Gabung Kartu', 'Latihan dengan tulisan pendek. Setiap kartu adalah satu huruf, dan angkanya adalah berapa kali huruf itu muncul. Gabungkan kartu sampai tinggal satu untuk membangun pohon Huffman. Meteran chip menunjukkan total bit tulisan ini, dan targetnya lebih hemat daripada kode yang sama panjang.'],
-  down: ['Turuni Pohon', 'Bu Guru mengirim pesan sebagai deretan bit tanpa jeda, bersama pohon kodenya. Setiap huruf ada di ujung cabang pohon, jadi bit bisa dibaca tanpa jeda. Baca pita bit dari kiri: untuk setiap bit, ketuk ⬋ 0 kiri atau kanan 1 ⬊. Saat token sampai di sebuah huruf, catat hurufnya dan token kembali ke puncak. Berhasil bila seluruh pesan terbaca.'],
-  compose: ['Susun Surat', 'Sekarang giliranmu membalas Bu Guru. Tabel di bawah adalah kode Huffman dari pohon yang sama: huruf yang sering muncul, seperti A, punya kode pendek. Tulis kata yang diminta dengan menyambung kode setiap hurufnya. Berhasil bila semua huruf tersusun tanpa salah.'],
+  down: ['Turuni Pohon', 'Bu Guru mengirim pesan sebagai deretan bit tanpa jeda, bersama pohon kodenya. Setiap huruf ada di ujung cabang pohon, jadi bit bisa dibaca tanpa jeda. Baca pita bit dari kiri: untuk setiap bit, ketuk ⬋ 0 kiri atau kanan 1 ⬊. Ketika token sampai di sebuah huruf, catat hurufnya dan token kembali ke puncak. Berhasil jika seluruh pesan terbaca.'],
+  compose: ['Susun Surat', 'Sekarang giliranmu membalas Bu Guru. Tabel di bawah adalah kode Huffman dari pohon yang sama: huruf yang sering muncul, seperti A, memiliki kode pendek. Tulis kata yang diminta dengan menyambung kode setiap hurufnya. Berhasil jika semua huruf tersusun tanpa salah.'],
   raka: ['Banyak Cara Baca', 'Raka membuat kode sendiri yang lebih pendek: A = 0, N = 1, L = 01. Pesannya 0101 dikirim tanpa jeda. Kode yang baik hanya bisa dibaca dengan satu cara. Potong pesan ini dengan berbagai cara untuk menguji apakah kode Raka bisa dipakai.'],
-  morse: ['Banyak Cara Baca: Morse', 'Sandi Morse juga memberi kode pendek untuk huruf yang sering muncul. Pesan • • • — dikirim tanpa jeda. Potong dengan berbagai cara untuk melihat berapa banyak arti yang mungkin bila Morse dikirim tanpa jeda.'],
+  morse: ['Banyak Cara Baca: Morse', 'Sandi Morse juga memberi kode pendek untuk huruf yang sering muncul. Pesan • • • — dikirim tanpa jeda. Potong dengan berbagai cara untuk melihat berapa banyak arti yang mungkin jika Morse dikirim tanpa jeda.'],
   boss: ['Perbaiki Kode Raka', 'Kode Raka bisa dibaca dengan banyak cara karena kode A (0) adalah awal kode L (01). Ubah kode A saja supaya tidak ada kode yang menjadi awal kode lain. Kode seperti itu disebut kode prefiks, dan pesannya hanya bisa dibaca dengan satu cara.'],
 };
 
@@ -387,7 +387,7 @@ export default {
       } else if (r === 1 || r === 4 || r === 8) { head('down', 2); descendRound(wrap, ctx, r === 1 ? 'MANIS' : r === 4 ? 'ILMU' : secret, () => next()); }
       else if (r === 2 || r === 6) { head('compose', 3); composeRound(wrap, ctx, r === 2 ? 'KANCIL' : word, () => next()); }
       else if (r === 3) { head('raka', 4); readingsRound(wrap, ctx, { bits: '0101', codes: RAKA, done: () => next(4200), end: '0101 bisa dibaca ANAN, ANL, LAN, atau LL. Kode A = 0 adalah awal kode L = 01, jadi maknanya ganda.' }); }
-      else if (r === 7) { head('morse', 4); readingsRound(wrap, ctx, { bits: '•••—', codes: MORSE, done: () => next(4200), end: '8 cara baca! Banyak kode Morse menjadi awal kode lain, jadi Morse butuh jeda sebagai simbol ketiga.' }); }
+      else if (r === 7) { head('morse', 4); readingsRound(wrap, ctx, { bits: '•••—', codes: MORSE, done: () => next(4200), end: '8 cara baca! Banyak kode Morse menjadi awal kode lain, jadi Morse membutuhkan jeda sebagai simbol ketiga.' }); }
       else { head('boss', 'Bos'); fixRound(wrap, ctx, () => next(4200)); }
     }
     render();

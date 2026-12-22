@@ -10,7 +10,7 @@ import { runAll, fmt, PseudoError } from './pseudo.js';
 
 export const DERET = [3, 5, 6, 6, 1, 2, 4, 3, 6, 1, 2, 5, 3, 3, 5, 4, 6, 4, 1, 1];
 export const WAYS = [1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1]; // sums 2..12
-export const sim = ({ n = 36, kotak = 12, andi = false, rudi = false } = {}) => [`pencacah ← larik ${kotak} kotak, semua berisi 0`, `UNTUK lempar DARI 1 SAMPAI ${n}`,
+export const sim = ({ n = 36, kotak = 12, andi = false, rudi = false } = {}) => [`pencacah ← array ${kotak} kotak, semua berisi 0`, `UNTUK lempar DARI 1 SAMPAI ${n}`,
   ...(rudi ? ['    jumlah ← ACAK(2, 12)'] : ['    d1 ← ACAK(1, 6)', '    d2 ← ACAK(1, 6)', '    jumlah ← d1 + d2']),
   andi ? '    pencacah[jumlah − 1] ← pencacah[jumlah − 1] + 1' : '    pencacah[jumlah] ← pencacah[jumlah] + 1', 'UNTUK s DARI 2 SAMPAI 12', `    TAMPILKAN s, pencacah[${andi ? 's − 1' : 's'}]`];
 // ACAK that takes the next number of a fixed sequence.
@@ -29,16 +29,16 @@ function counters(c, { hl = null } = {}) { return el('div', { class: 'sd-kotak-b
 function bars(c, { rudi = false } = {}) {
   const total = c.reduce((a, b) => a + b, 0); const exp = (s) => (rudi ? total / 11 : (total * WAYS[s - 2]) / 36);
   const max = Math.max(1, ...c, ...Array.from({ length: 11 }, (_, k) => exp(k + 2)));
-  return el('div', { class: 'sd-grafik', role: 'img', 'aria-label': 'Diagram batang banyak kemunculan setiap jumlah' }, Array.from({ length: 11 }, (_, k) => k + 2).map((s) => el('div', { class: 'sd-kolom' },
+  return el('div', { class: 'sd-grafik', role: 'img', 'aria-label': 'Diagram batang banyaknya kemunculan setiap jumlah' }, Array.from({ length: 11 }, (_, k) => k + 2).map((s) => el('div', { class: 'sd-kolom' },
     el('div', { class: 'sd-wadah' }, el('i', { class: 'sd-batang', style: { height: `${((c[s] || 0) / max) * 100}%` } }), total ? el('span', { class: 'sd-harap', style: { bottom: `${(exp(s) / max) * 100}%` }, title: `harapan ${fmt(exp(s))}` }) : null),
-    el('small', null, String(s)))), el('p', { class: 'sd-ket' }, total ? `${total} lemparan · garis jingga: banyak yang diharapkan menurut peluang ${rudi ? '(1/11 untuk setiap jumlah)' : '(1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1 dari 36)'}` : 'Belum ada lemparan.'));
+    el('small', null, String(s)))), el('p', { class: 'sd-ket' }, total ? `${total} lemparan · garis jingga menunjukkan banyaknya yang diharapkan menurut peluang ${rudi ? '(1/11 untuk setiap jumlah)' : '(1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1 dari 36)'}` : 'Belum ada lemparan.'));
 }
 function grid() {
   return el('table', { class: 'sd-tabel' }, el('tr', null, el('th', null, '+'), [1, 2, 3, 4, 5, 6].map((b) => el('th', { class: 'biru' }, String(b)))), [1, 2, 3, 4, 5, 6].map((a) => el('tr', null, el('th', { class: 'merah' }, String(a)), [1, 2, 3, 4, 5, 6].map((b) => el('td', { class: a + b === 7 ? 'tujuh' : '' }, String(a + b))))));
 }
 function seqTracer(lines, seq, o = {}) {
   let used = 0; let lastSum = null;
-  return tracer(lines, { opts: { builtins: { ACAK: (a, b) => { if (used >= seq.length) throw new PseudoError('Deret acak sudah habis: tambah angka atau kurangi lemparan.'); return seq[used++]; } }, limit: 3000 }, speed: 300, hideVars: ['pencacah'], ...o,
+  return tracer(lines, { opts: { builtins: { ACAK: (a, b) => { if (used >= seq.length) throw new PseudoError('Deret acaknya sudah habis. Tambahkan angka atau kurangi lemparannya.'); return seq[used++]; } }, limit: 3000 }, speed: 300, hideVars: ['pencacah'], ...o,
     onStep: (y, st) => { if (!y) { used = 0; lastSum = null; return; } if (/^jumlah ←/.test(y.note)) lastSum = st.vars.jumlah; },
     extra: (st) => el('div', { class: 'sd-ekstra' }, el('div', { class: 'sd-deret' }, el('small', null, 'Deret ACAK:'), seq.map((v, k) => el('span', { class: k < used ? 'pakai' : k === used ? 'berikut' : '' }, String(v)))),
       st.vars.pencacah ? el('div', { class: 'sd-kotak-baris' }, st.vars.pencacah.map((v, k) => el('div', { class: `sd-kotak ${k + 1 === lastSum || (lines.some((l) => l.includes('jumlah − 1')) && k + 2 === lastSum) ? 'baru' : ''}` }, el('small', null, `[${k + 1}]`), el('b', null, String(v))))) : null) });
@@ -47,17 +47,17 @@ function seqTracer(lines, seq, o = {}) {
 export default {
   id: 'smp-37-simulasi-dadu',
   title: 'Simulasi Dadu',
-  topic: 'Simulasi dengan bilangan acak: dua dadu, larik pencacah, peluang, deret acak tetap untuk menguji, ukuran larik, dan benih',
+  topic: 'Simulasi dengan bilangan acak: dua dadu, array pencacah, peluang, deret acak tetap untuk menguji, ukuran array, dan benih',
   jenjang: 'smp',
   age: '13–15 th',
   icon: '🎲',
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Hitung peluang jumlah dua dadu, telusuri program simulasi dengan deret acak tetap, temukan bug ukuran larik, dan bandingkan simulasi yang mirip dadu dengan yang tidak.',
+  goal: 'Murid menghitung peluang jumlah dua dadu dan menelusuri program simulasi dengan deret acak tetap. Murid juga menemukan bug ukuran array dan membandingkan simulasi yang mirip dadu dengan yang tidak.',
   extraModes: [
-    { id: 'simulasi', icon: '🎲', label: 'Simulator Dadu', desc: 'Lempar dua dadu 1, 36, 360, atau 3.600 kali. Diagram batang tumbuh dengan garis peluang sebagai pembanding. Coba benih, deret sendiri, dan program Rudi.', create: createSim },
-    { id: 'jejak', icon: '🔢', label: 'Deret Tetap', desc: 'Program berjalan langkah demi langkah dengan deret acak tetap yang bisa diketik sendiri. Coba juga larik 11 kotak milik Andi.', create: createTrace },
+    { id: 'simulasi', icon: '🎲', label: 'Simulator Dadu', desc: 'Lempar dua dadu 1, 36, 360, atau 3.600 kali. Diagram batangnya tumbuh, dan garis peluang menjadi pembandingnya. Coba juga benih, deret sendiri, dan program Rudi.', create: createSim },
+    { id: 'jejak', icon: '🔢', label: 'Deret Tetap', desc: 'Program berjalan langkah demi langkah dengan deret acak tetap yang bisa diketik sendiri. Coba juga array 11 kotak milik Andi.', create: createTrace },
     { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak Terbanyak', desc: 'Sebelum 36 lemparan, setiap tim menebak jumlah yang paling sering muncul dan banyaknya.', create: createTeams },
   ],
   create(root, ctx) {
@@ -74,19 +74,19 @@ export default {
       const way = (s) => String(WAYS[s - 2]);
       const throws = []; for (let i = 0; i < 10; i++) throws.push([DERET[2 * i], DERET[2 * i + 1], DERET[2 * i] + DERET[2 * i + 1]]);
       const tri = (t) => `${t[0]} · ${t[1]} · ${t[2]}`;
-      if (r === 0) { wrap.append(grid()); rowsChoose(wrap, ctx, { prompt: 'Tabel berisi jumlah mata dadu merah (baris) dan dadu biru (kolom).', rows: [['p', 'Banyak pasangan yang mungkin', ['12', '36', '11', '21'], '36'], ['c', 'Banyak cara jumlah 7', ['6', '1', '7', '5'], way(7), '1+6, 2+5, 3+4, 4+3, 5+2, 6+1.'], ['l', 'Peluang jumlah 7', ['6/36', '1/11', '7/36', '1/36'], '6/36', '6/36 = 1/6.']], done: next }); }
-      else if (r === 1) { wrap.append(grid()); rowsChoose(wrap, ctx, { prompt: 'Ada berapa cara mendapat setiap jumlah? (bagian 1)', rows: [2, 3, 4, 5, 6].map((s) => [`s${s}`, `Jumlah ${s}`, ['1', '2', '3', '4', '5', '6'], way(s)]), done: next }); }
-      else if (r === 2) { wrap.append(grid()); rowsChoose(wrap, ctx, { prompt: 'Ada berapa cara mendapat setiap jumlah? (bagian 2)', rows: [...[8, 9, 10, 11, 12].map((s) => [`s${s}`, `Jumlah ${s}`, ['1', '2', '3', '4', '5', '6'], way(s)]), ['360', 'Dilempar 360 kali, jumlah 7 kira-kira muncul', ['60 kali', '36 kali', '7 kali', '33 kali'], `${(360 * 6) / 36} kali`, '360 × 6/36 = 60.']], done: next }); }
-      else if (r === 3) { const tr = seqTracer(sim({ n: 10 }), DERET, { onEnd: () => setTimeout(then(() => rowsChoose(wrap, ctx, { prompt: 'Isi tabel lemparan: mata dadu pertama (d1), mata dadu kedua (d2), dan jumlahnya.', rows: [1, 4, 5, 8].map((i) => [`l${i}`, `Lemparan ${i + 1}`, [...new Set([tri(throws[i]), tri([throws[i][1], throws[i][0], throws[i][2]]), tri(throws[(i + 1) % 10]), tri(throws[(i + 9) % 10])])].sort(), tri(throws[i])]), done: next })), 1600) });
+      if (r === 0) { wrap.append(grid()); rowsChoose(wrap, ctx, { prompt: 'Tabel berisi jumlah mata dadu merah (baris) dan dadu biru (kolom).', rows: [['p', 'Jumlah pasangan yang mungkin', ['12', '36', '11', '21'], '36'], ['c', 'Banyak cara jumlah 7', ['6', '1', '7', '5'], way(7), '1+6, 2+5, 3+4, 4+3, 5+2, 6+1.'], ['l', 'Peluang jumlah 7', ['6/36', '1/11', '7/36', '1/36'], '6/36', '6/36 = 1/6.']], done: next }); }
+      else if (r === 1) { wrap.append(grid()); rowsChoose(wrap, ctx, { prompt: 'Berapa banyak cara untuk mendapat setiap jumlah? Ini adalah bagian pertama.', rows: [2, 3, 4, 5, 6].map((s) => [`s${s}`, `Jumlah ${s}`, ['1', '2', '3', '4', '5', '6'], way(s)]), done: next }); }
+      else if (r === 2) { wrap.append(grid()); rowsChoose(wrap, ctx, { prompt: 'Berapa banyak cara untuk mendapat setiap jumlah? Ini adalah bagian kedua.', rows: [...[8, 9, 10, 11, 12].map((s) => [`s${s}`, `Jumlah ${s}`, ['1', '2', '3', '4', '5', '6'], way(s)]), ['360', 'Dilempar 360 kali, jumlah 7 kira-kira muncul', ['60 kali', '36 kali', '7 kali', '33 kali'], `${(360 * 6) / 36} kali`, '360 × 6/36 = 60.']], done: next }); }
+      else if (r === 3) { const tr = seqTracer(sim({ n: 10 }), DERET, { onEnd: () => setTimeout(then(() => rowsChoose(wrap, ctx, { prompt: 'Isi tabel lemparan dengan mata dadu pertama (d1), mata dadu kedua (d2), dan jumlahnya.', rows: [1, 4, 5, 8].map((i) => [`l${i}`, `Lemparan ${i + 1}`, [...new Set([tri(throws[i]), tri([throws[i][1], throws[i][0], throws[i][2]]), tri(throws[(i + 1) % 10]), tri(throws[(i + 9) % 10])])].sort(), tri(throws[i])]), done: next })), 1600) });
         wrap.append(el('p', { class: 'prompt' }, 'Jalankan program untuk 10 lemparan dengan deret acak tetap'), tr); }
-      else if (r === 4) { wrap.append(codeView(sim({ n: 10 }))); rowsChoose(wrap, ctx, { prompt: 'Bagaimana isi larik pencacah setelah 10 lemparan?', rows: [['7', 'pencacah[7]', ['3', '2', '1', '0'], String(cnt[6])], ['4', 'pencacah[4]', ['0', '1', '3'], String(cnt[3])], ['12', 'pencacah[12]', ['0', '1', '2'], String(cnt[11])], ['t', 'Jumlah semua isi pencacah', ['10', '20', '11', '36'], String(cnt.reduce((a, b) => a + b, 0)), 'Sama dengan banyak lemparan.']], done: next }); }
-      else if (r === 5) { const tr = seqTracer(sim({ n: 10, kotak: 11 }), DERET, { onEnd: () => setTimeout(then(() => ask('Andi membuat larik 11 kotak. Apa yang terjadi pada lemparan ke-2?', [['Jumlahnya 12, sehingga program mencoba menambah pencacah[12] padahal kotaknya hanya sampai 11: galat indeks di luar batas larik', true], ['Jumlah 12 dicatat di kotak 11'], ['Lemparan ke-2 dilewati'], ['Program berjalan biasa karena 12 adalah jumlah terbesar']], 1, null,
-        then(() => ask('Bagaimana memperbaiki baris 6 tanpa menambah ukuran larik?', [['pencacah[jumlah − 1] ← pencacah[jumlah − 1] + 1, dan baris 8 menjadi TAMPILKAN s, pencacah[s − 1]', true], ['pencacah[jumlah + 1] ← pencacah[jumlah + 1] + 1'], ['UNTUK lempar DARI 1 SAMPAI 11'], ['jumlah ← d1 + d2 − 2 tanpa mengubah baris lain']], 1, codeView(sim({ n: 10, kotak: 11, andi: true }), { hl: [5, 7] }))))), 1600) });
-        wrap.append(el('p', { class: 'prompt' }, 'Program Andi: pencacah ← larik 11 kotak'), tr); }
-      else if (r === 6) { const c = throwMany(360, seeded(37), true); wrap.append(bars(c, { rudi: true })); rowsChoose(wrap, ctx, { prompt: 'Rudi menyingkat program dengan menulis jumlah ← ACAK(2, 12).', rows: [['7', 'Peluang jumlah 7', ['1/11', '6/36', '1/6', '7/11'], '1/11'], ['2', 'Peluang jumlah 2', ['1/11', '1/36', '2/36', '0'], '1/11'], ['36', 'Dalam 36 lemparan, setiap jumlah kira-kira', ['3 kali', '6 kali', '1 kali', '11 kali'], '3 kali', '36 / 11 ≈ 3,3. Diagramnya rata, bukan bukit dengan puncak di 7.']], done: next }); }
-      else if (r === 7) ask('Mengapa program Rudi tidak bisa dipakai panitia?', [['Jumlah 2 dan 12 menjadi terlalu sering dan 7 terlalu jarang; dua dadu menghasilkan 36 pasangan yang sama mungkin, tetapi jumlah-jumlahnya tidak sama mungkin', true], ['Karena ACAK(2, 12) bisa menghasilkan 13'], ['Karena programnya terlalu pendek'], ['Karena hasilnya selalu sama']], 1, el('div', { class: 'sd-dua' }, bars(throwMany(3600, seeded(7))), bars(throwMany(3600, seeded(7), true), { rudi: true })));
-      else if (r === 8) { const a = throwMany(36, seeded(11)); const b = throwMany(3600, seeded(11)); ask('Hasil 36 lemparan berbeda-beda, tetapi 3.600 lemparan makin mirip pola 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1. Lalu, mengapa benih yang sama berguna bagi pemrogram yang mencari bug?', [['Benih yang sama selalu menghasilkan deret yang sama, sehingga bug yang muncul pada deret tertentu bisa diulang persis, diselidiki, dan dipastikan sudah diperbaiki', true], ['Supaya hasil simulasi selalu adil'], ['Supaya komputer tidak perlu membuat bilangan acak'], ['Supaya setiap kelompok mendapat hasil yang berbeda']], 1, el('div', { class: 'sd-dua' }, bars(a), bars(b))); }
-      else { const x = lcg16(); rowsChoose(wrap, ctx, { prompt: 'Tantangan: x ← (5 × x + 3) MOD 16, benih x = 7', cls: 'sd-lcg', rows: [['d', '16 bilangan pertama', [x.join(', '), lcg16(7, 17).slice(1).join(', '), [...x].sort((p, q) => p - q).join(', '), lcg16(3).join(', ')], x.join(', ')], ['u', 'Setelah bilangan ke-16', ['deretnya berulang: bilangan ke-16 adalah 7, sama dengan benih', 'deretnya berhenti', 'muncul bilangan 16', 'deretnya makin besar'], 'deretnya berulang: bilangan ke-16 adalah 7, sama dengan benih'], ['m', 'Mata dadu x MOD 6 + 1 untuk 8 bilangan pertama', [x.slice(0, 8).map(die).join(', '), x.slice(0, 8).map((v) => v % 6).join(', '), x.slice(1, 9).map(die).join(', ')], x.slice(0, 8).map(die).join(', ')], ['a', 'Apakah dadu buatan ini adil?', ['tidak: mata 1–4 muncul 3 kali, mata 5 dan 6 hanya 2 kali dari 16', 'ya: setiap mata muncul sama sering', 'tidak: mata 6 tidak pernah muncul'], 'tidak: mata 1–4 muncul 3 kali, mata 5 dan 6 hanya 2 kali dari 16']], done: next }); }
+      else if (r === 4) { wrap.append(codeView(sim({ n: 10 }))); rowsChoose(wrap, ctx, { prompt: 'Bagaimana isi array pencacah setelah 10 lemparan?', rows: [['7', 'pencacah[7]', ['3', '2', '1', '0'], String(cnt[6])], ['4', 'pencacah[4]', ['0', '1', '3'], String(cnt[3])], ['12', 'pencacah[12]', ['0', '1', '2'], String(cnt[11])], ['t', 'Jumlah semua isi pencacah', ['10', '20', '11', '36'], String(cnt.reduce((a, b) => a + b, 0)), 'Hasilnya sama dengan banyaknya lemparan.']], done: next }); }
+      else if (r === 5) { const tr = seqTracer(sim({ n: 10, kotak: 11 }), DERET, { onEnd: () => setTimeout(then(() => ask('Andi membuat array 11 kotak. Apa yang terjadi pada lemparan ke-2?', [['Jumlahnya 12, sehingga program mencoba menambah pencacah[12] padahal kotaknya hanya sampai 11. Program berhenti dengan error indeks di luar batas array', true], ['Jumlah 12 dicatat di kotak 11'], ['Lemparan ke-2 dilewati'], ['Program berjalan biasa karena 12 adalah jumlah terbesar']], 1, null,
+        then(() => ask('Bagaimana memperbaiki baris 6 tanpa menambah ukuran array?', [['pencacah[jumlah − 1] ← pencacah[jumlah − 1] + 1, dan baris 8 menjadi TAMPILKAN s, pencacah[s − 1]', true], ['pencacah[jumlah + 1] ← pencacah[jumlah + 1] + 1'], ['UNTUK lempar DARI 1 SAMPAI 11'], ['jumlah ← d1 + d2 − 2 tanpa mengubah baris lain']], 1, codeView(sim({ n: 10, kotak: 11, andi: true }), { hl: [5, 7] }))))), 1600) });
+        wrap.append(el('p', { class: 'prompt' }, 'Program Andi: pencacah ← array 11 kotak'), tr); }
+      else if (r === 6) { const c = throwMany(360, seeded(37), true); wrap.append(bars(c, { rudi: true })); rowsChoose(wrap, ctx, { prompt: 'Rudi menyingkat program dengan menulis jumlah ← ACAK(2, 12).', rows: [['7', 'Peluang jumlah 7', ['1/11', '6/36', '1/6', '7/11'], '1/11'], ['2', 'Peluang jumlah 2', ['1/11', '1/36', '2/36', '0'], '1/11'], ['36', 'Dalam 36 lemparan, setiap jumlah kira-kira', ['3 kali', '6 kali', '1 kali', '11 kali'], '3 kali', 'Hasilnya 36 / 11 ≈ 3,3. Diagramnya rata, bukan berbentuk bukit dengan puncak di 7.']], done: next }); }
+      else if (r === 7) ask('Mengapa program Rudi tidak bisa dipakai panitia?', [['Karena jumlah 2 dan 12 menjadi terlalu sering, sedangkan 7 terlalu jarang. Dua dadu menghasilkan 36 pasangan yang peluangnya sama, tetapi peluang setiap jumlahnya berbeda', true], ['Karena ACAK(2, 12) bisa menghasilkan 13'], ['Karena programnya terlalu pendek'], ['Karena hasilnya selalu sama']], 1, el('div', { class: 'sd-dua' }, bars(throwMany(3600, seeded(7))), bars(throwMany(3600, seeded(7), true), { rudi: true })));
+      else if (r === 8) { const a = throwMany(36, seeded(11)); const b = throwMany(3600, seeded(11)); ask('Hasil 36 lemparan berbeda-beda, tetapi 3.600 lemparan makin mirip pola 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1. Lalu, mengapa benih yang sama berguna bagi pemrogram yang mencari bug?', [['Karena benih yang sama selalu menghasilkan deret yang sama, sehingga bug yang muncul pada deret tertentu bisa diulang persis, diselidiki, dan dipastikan sudah diperbaiki', true], ['Supaya hasil simulasi selalu adil'], ['Supaya komputer tidak perlu membuat bilangan acak'], ['Supaya setiap kelompok mendapat hasil yang berbeda']], 1, el('div', { class: 'sd-dua' }, bars(a), bars(b))); }
+      else { const x = lcg16(); rowsChoose(wrap, ctx, { prompt: 'Tantangan: x ← (5 × x + 3) MOD 16, benih x = 7', cls: 'sd-lcg', rows: [['d', '16 bilangan pertama', [x.join(', '), lcg16(7, 17).slice(1).join(', '), [...x].sort((p, q) => p - q).join(', '), lcg16(3).join(', ')], x.join(', ')], ['u', 'Setelah bilangan ke-16', ['deretnya berulang, karena bilangan ke-16 adalah 7, sama dengan benihnya', 'deretnya berhenti', 'muncul bilangan 16', 'deretnya makin besar'], 'deretnya berulang, karena bilangan ke-16 adalah 7, sama dengan benihnya'], ['m', 'Mata dadu x MOD 6 + 1 untuk 8 bilangan pertama', [x.slice(0, 8).map(die).join(', '), x.slice(0, 8).map((v) => v % 6).join(', '), x.slice(1, 9).map(die).join(', ')], x.slice(0, 8).map(die).join(', ')], ['a', 'Apakah dadu buatan ini adil?', ['tidak, karena mata 1–4 muncul 3 kali, sedangkan mata 5 dan 6 hanya 2 kali dari 16', 'ya, karena setiap mata muncul sama sering', 'tidak, karena mata 6 tidak pernah muncul'], 'tidak, karena mata 1–4 muncul 3 kali, sedangkan mata 5 dan 6 hanya 2 kali dari 16']], done: next }); }
     }
     render();
   },
@@ -105,13 +105,13 @@ function createSim(root, ctx) {
   const seedInput = () => { const i = el('input', { type: 'number', min: '1', max: '99999', value: String(seed), 'aria-label': 'benih' }); i.addEventListener('change', () => { seed = Math.max(1, Math.round(Number(i.value)) || 1); reset(); }); return el('label', { class: 'sd-input' }, el('small', null, 'benih'), i); };
   const seqInput = () => { const i = el('input', { type: 'text', value: seqText, 'aria-label': 'deret angka 1 sampai 6', maxlength: '200' }); i.addEventListener('change', () => { seqText = i.value; reset(); }); return el('label', { class: 'sd-input lebar' }, el('small', null, 'deret angka 1–6'), i); };
   function draw() {
-    wrap.replaceChildren(...[el('p', { class: 'prompt' }, 'Simulator dadu: pilih cara mengacak, lalu lempar dadu berkali-kali dan lihat grafik hasilnya.'),
+    wrap.replaceChildren(...[el('p', { class: 'prompt' }, 'Ini adalah simulator dadu. Pilih cara mengacaknya, lalu lempar dadu berkali-kali dan lihat grafik hasilnya.'),
       el('div', { class: 'sd-atur' }, el('div', { class: 'seg' }, [['acak', 'acak'], ['benih', 'dengan benih'], ['deret', 'deret sendiri']].map(([k, t]) => onTap(el('button', { class: `seg-btn ${src === k ? 'on' : ''}`, type: 'button' }, t), () => { src = k; reset(); }))),
         src === 'benih' ? seedInput() : null, src === 'deret' ? seqInput() : null,
         onTap(el('button', { class: `seg-btn ${rudi ? 'on' : ''}`, type: 'button' }, `${rudi ? '☑' : '☐'} program Rudi: ACAK(2, 12)`), () => { rudi = !rudi; reset(); })),
       el('div', { class: 'sd-atur' }, [1, 36, 360, 3600].map((n) => button(`Lempar ${n === 3600 ? '3.600' : n}×`, () => many(n), n === 36 ? 'primary' : '')), button('↺ Ulang', reset)),
       el('div', { class: 'sd-dadu' }, last && last[0] ? [el('span', { class: 'merah' }, FACE[last[0]]), el('span', { class: 'biru' }, FACE[last[1]])] : null, last ? el('b', null, `jumlah ${last[2]}`) : el('small', null, 'Tekan Lempar.')),
-      msg ? el('p', { class: 'sk-galat batas' }, msg) : null, counters(c, { hl: last?.[2] }), bars(c, { rudi })].filter(Boolean));
+      msg ? el('p', { class: 'sk-error batas' }, msg) : null, counters(c, { hl: last?.[2] }), bars(c, { rudi })].filter(Boolean));
   }
   draw();
 }
@@ -125,9 +125,9 @@ function createTrace(root, ctx) {
     const lines = andi === 'benar' ? sim({ n }) : andi === 'andi' ? sim({ n, kotak: 11 }) : sim({ n, kotak: 11, andi: true });
     tr = seqTracer(lines, seq);
     const inp = el('input', { type: 'text', value: seqText, 'aria-label': 'deret angka 1 sampai 6', maxlength: '200' }); inp.addEventListener('change', () => { seqText = inp.value; draw(); });
-    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Deret acak tetap: ketik deret angka 1 sampai 6, pilih banyak lemparan dan versi program, lalu jalankan.'),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Di sini kita memakai deret acak tetap. Ketik deret angka 1 sampai 6, pilih banyaknya lemparan dan versi program, lalu jalankan.'),
       el('div', { class: 'sd-atur' }, el('label', { class: 'sd-input lebar' }, el('small', null, 'deret ACAK (angka 1–6)'), inp), stepper(n, (v) => { n = v; draw(); }, { min: 1, max: 20, label: 'lemparan' }),
-        el('div', { class: 'seg' }, [['benar', 'larik 12 kotak'], ['andi', 'Andi: larik 11 kotak'], ['geser', '11 kotak, indeks digeser']].map(([k, t]) => onTap(el('button', { class: `seg-btn ${andi === k ? 'on' : ''}`, type: 'button' }, t), () => { andi = k; draw(); })))), tr);
+        el('div', { class: 'seg' }, [['benar', 'array 12 kotak'], ['andi', 'Andi: array 11 kotak'], ['geser', '11 kotak, indeks digeser']].map(([k, t]) => onTap(el('button', { class: `seg-btn ${andi === k ? 'on' : ''}`, type: 'button' }, t), () => { andi = k; draw(); })))), tr);
   };
   draw();
 }
@@ -153,8 +153,8 @@ function createTeams(root, ctx) {
           if (k >= 36) {
             clearInterval(timer); const top = Math.max(...c); const best = c.map((v, s2) => (v === top && s2 >= 2 ? s2 : null)).filter((x) => x != null);
             const dist = guesses.map((g) => Math.abs(g[1] - top)); const minD = Math.min(...dist); const res = [];
-            guesses.forEach((g, t) => { let p = 0; if (best.includes(g[0])) p += 2; if (dist[t] === minD) p += 1; pts[t] += p; res.push(`Tim ${t + 1} +${p}`); });
-            ctx.sound.good(); say(msg, '', `Terbanyak: jumlah ${best.join(' dan ')} (${top} kali). ${res.join(', ')}.`);
+            guesses.forEach((g, t) => { let p = 0; if (best.includes(g[0])) p += 2; if (dist[t] === minD) p += 1; pts[t] += p; res.push(`Tim ${t + 1} mendapat ${p} poin`); });
+            ctx.sound.good(); say(msg, '', `Jumlah yang paling sering muncul adalah ${best.join(' dan ')}, yaitu ${top} kali. ${res.join(', ')}.`);
             wrap.querySelector('.pb-skor')?.replaceWith(scoreBar(pts, -1)); round++; setTimeout(turn, 5600);
           }
         }, 80);

@@ -19,7 +19,7 @@ export function rowsChoose(wrap, ctx, { prompt, rows, done, info = '', cls = '' 
   const msg = el('p', { class: 'reveal info' }, info);
   const box = el('div', { class: `sk-baris-baris ${cls}` });
   const draw = () => box.replaceChildren(...rows.map(([k, t, opts, a, w]) => el('div', { class: `sk-baris ${k in res ? 'beres' : ''}` }, el('span', null, t), k in res ? el('b', null, a) : el('div', { class: 'seg' }, opts.map((v) => onTap(el('button', { class: 'seg-btn', type: 'button' }, v), () => {
-    if (v !== a) { ctx.mistake(); say(msg, 'bad', `${t}: belum tepat.`); return; }
+    if (v !== a) { ctx.mistake(); say(msg, 'bad', `${t} belum tepat.`); return; }
     res[k] = v; ctx.sound.tap(); say(msg, '', w || 'Tepat.'); draw();
     if (Object.keys(res).length === rows.length) setTimeout(done, 1600);
   }))))));
@@ -28,7 +28,7 @@ export function rowsChoose(wrap, ctx, { prompt, rows, done, info = '', cls = '' 
 }
 
 // left: [key, text, rightKey]; texts: {rightKey: text}. Tap left, then right.
-export function pairRound(wrap, ctx, { prompt, left, texts, done, finalMsg = 'Semua pasangan tepat.', hint = 'Belum tepat, coba pasangan lain.' }) {
+export function pairRound(wrap, ctx, { prompt, left, texts, done, finalMsg = 'Semua pasangan sudah tepat.', hint = 'Belum tepat, coba pasangan lain.' }) {
   const got = {}; let sel = null;
   const msg = el('p', { class: 'reveal info' }, 'Ketuk kartu kiri, lalu pasangannya di kanan.');
   const host = el('div', { class: 'sk-pasang' });
@@ -54,7 +54,7 @@ export function pickSet(wrap, ctx, { prompt, items, right, done, info = 'Ketuk s
   const check = button('Periksa', () => {
     if (fin) return;
     const ok = right.length === on.size && right.every((k) => on.has(k));
-    if (!ok) { ctx.mistake(); shake(box); say(msg, 'bad', `Belum tepat: ada ${right.length} jawaban yang benar.`); return; }
+    if (!ok) { ctx.mistake(); shake(box); say(msg, 'bad', `Belum tepat. Ada ${right.length} jawaban yang benar.`); return; }
     fin = true; ctx.sound.good(); say(msg, '', why || 'Tepat.'); setTimeout(done, 1800);
   }, 'primary');
   wrap.append(...[el('p', { class: 'prompt' }, prompt), subject ? el('div', { class: 'subject' }, subject) : null, box, check, msg].filter(Boolean));
@@ -83,7 +83,7 @@ export function tracer(lines, { opts = {}, title = '', onEnd = null, onStep = nu
     const st = r.state; const vars = flat(st);
     const names = Object.keys(vars).filter((n) => !hideVars.includes(n));
     const changed = names.filter((n) => JSON.stringify(vars[n]) !== JSON.stringify(prev[n]));
-    const msg = st.error ? el('p', { class: `sk-galat ${st.error.kind}` }, `${st.error.kind === 'batas' ? '⏱' : '⚠'} ${st.error.message}`)
+    const msg = st.error ? el('p', { class: `sk-error ${st.error.kind}` }, `${st.error.kind === 'batas' ? '⏱' : '⚠'} ${st.error.message}`)
       : st.done ? el('p', { class: 'sk-beres' }, `✓ Program selesai (${st.steps} langkah).`) : null;
     host.replaceChildren(
       el('div', { class: 'sk-jejak-kode' }, title ? el('b', null, title) : null, codeView(lines, { hl: last && !st.done ? [last.line] : [], warn: st.error ? [st.error.line] : [], counts: showCounts ? counts : null })),
@@ -141,7 +141,7 @@ export function pyTracer(lines, { opts = {}, onEnd = null, onStep = null, speed 
     const names = Object.keys(vars).filter((n) => !hideVars.includes(n) && !(vars[n] && ['fn', 'class', 'mod', 'superfn'].includes(vars[n].py)));
     const changed = names.filter((n) => JSON.stringify(vars[n]) !== JSON.stringify(prev[n]));
     const e = st.error;
-    const msg = e ? el('div', { class: `sk-galat ${e.type === 'Batas' ? 'batas' : ''}` }, e.type === 'Batas' ? `⏱ ${e.message}` : `⚠ Baris ${labels?.[e.line] ?? e.line + 1} · ${e.type}: ${e.message}`, e.type !== 'Batas' && e.penjelasan ? el('small', { class: 'sk-penjelasan' }, e.penjelasan) : null)
+    const msg = e ? el('div', { class: `sk-error ${e.type === 'Batas' ? 'batas' : ''}` }, e.type === 'Batas' ? `⏱ ${e.message}` : `⚠ Baris ${labels?.[e.line] ?? e.line + 1} · ${e.type}: ${e.message}`, e.type !== 'Batas' && e.penjelasan ? el('small', { class: 'sk-penjelasan' }, e.penjelasan) : null)
       : st.done ? el('p', { class: 'sk-beres' }, `✓ Program selesai (${st.steps} langkah).`) : null;
     host.replaceChildren(
       el('div', { class: 'sk-jejak-kode' }, pyCode(lines, { labels, hl: last && !st.done && !e ? [last.line] : [], warn: e && e.line != null ? [e.line] : [], counts: showCounts ? counts : null })),

@@ -406,9 +406,9 @@ function boruvkaRound(wrap, ctx, { done }) {
 }
 
 const HEAD09 = {
-  kruskal: ['Kruskal Berwarna', 'Desa ingin menyambungkan tujuh dusun ke internet dengan biaya kabel termurah. Setiap dusun cukup tersambung lewat satu jalur, jadi kabel yang menutup putaran hanya membuang uang. Algoritma Kruskal: periksa kabel dari yang termurah, ambil bila menyambungkan dusun yang belum tersambung, dan tolak bila menutup putaran.'],
+  kruskal: ['Kruskal Berwarna', 'Desa ingin menyambungkan tujuh dusun ke internet dengan biaya kabel termurah. Setiap dusun cukup tersambung lewat satu jalur, jadi kabel yang menutup putaran hanya membuang uang. Algoritma Kruskal: periksa kabel dari yang termurah, ambil jika menyambungkan dusun yang belum tersambung, dan tolak jika menutup putaran.'],
   prim: ['Zona Sinyal', 'Algoritma Prim menumbuhkan zona sinyal dari balai desa di Krajan. Setiap kali, pilih kabel termurah yang menghubungkan dusun di dalam zona dengan dusun di luar zona. Ulangi sampai semua dusun masuk zona, lalu bandingkan biayanya dengan Kruskal.'],
-  tawaran: ['Periksa Tawaran', 'Kontraktor lain mengajukan tawaran jaringan kabel. Jaringan termurah tidak punya putaran dan memakai kabel sesedikit mungkin, yaitu satu kurang dari banyak dusun. Periksa tawarannya dan tunjukkan kelemahannya.'],
+  tawaran: ['Periksa Tawaran', 'Kontraktor lain mengajukan tawaran jaringan kabel. Jaringan termurah tidak memiliki putaran dan memakai kabel sesedikit mungkin, yaitu satu kurang dari banyak dusun. Periksa tawarannya dan tunjukkan kelemahannya.'],
   kejadian: ['Kartu Kejadian', 'Harga satu kabel berubah. Kadang jaringan termurah tetap, kadang satu kabel harus ditukar. Baca kartu kejadian, lalu putuskan apakah jaringan tetap atau harus menukar kabel.'],
   badai: ['Tim Badai', 'Badai memutus satu kabel, sehingga sebagian dusun terputus dari internet. Pasang kabel cadangan termurah yang menyambungkan kembali kedua bagian, lalu uji jaringan sebagai Tim Badai.'],
   boss: ['Rapat Serentak', 'Cara ketiga untuk membangun jaringan termurah: semua dusun memilih bersamaan. Setiap dusun atau kelompok menunjuk kabel termurah yang keluar darinya, lalu kelompok yang tersambung disatukan. Ulangi sampai semua dusun menjadi satu kelompok. Ketuk angka biaya pada kabel yang dipilih.'],
@@ -424,7 +424,7 @@ export default {
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid menjadi tim teknis tender kabel desa: memasang kabel termurah dengan kartu warna kelompok (Kruskal) dan zona sinyal (Prim), membongkar tawaran kontraktor lain, menghadapi kartu kejadian yang mengubah biaya, memasang cadangan saat badai, dan menjalankan rapat serentak (Borůvka).',
+  goal: 'Murid menjadi tim teknis tender kabel desa: memasang kabel termurah dengan kartu warna kelompok (Kruskal) dan zona sinyal (Prim), membongkar tawaran kontraktor lain, menghadapi kartu kejadian yang mengubah biaya, memasang cadangan ketika badai, dan menjalankan rapat serentak (Borůvka).',
   extraModes: [
     { id: 'peta', icon: '🗺️', label: 'Peta Kabel', desc: 'Pasang kabel bebas atau dengan aturan Kruskal atau Prim. Ubah biaya sebuah kabel dan putuskan kabel untuk melihat dusun yang terputus.', create: createMap },
     { id: 'giliran', icon: '🔁', label: 'Kabel Bergiliran', desc: 'Tim bergantian memilih satu kabel. Kabel yang membuat putaran atau lebih mahal dari pilihan terbaik menambah biaya tim itu.', create: createTeams },

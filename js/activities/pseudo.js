@@ -30,7 +30,7 @@ export function fmt(v, { quote = false } = {}) {
   }
   return String(v);
 }
-export const typeOf = (v) => (typeof v === 'boolean' ? 'benar/salah' : typeof v === 'string' ? 'teks' : Array.isArray(v) ? 'larik' : Number.isInteger(v) ? 'bulat' : 'desimal');
+export const typeOf = (v) => (typeof v === 'boolean' ? 'benar/salah' : typeof v === 'string' ? 'teks' : Array.isArray(v) ? 'array' : Number.isInteger(v) ? 'bulat' : 'desimal');
 
 // ---------- tokenizer ----------
 const OPS = ['←', '<-', '≠', '≤', '≥', '<=', '>=', '<>', '×', '*', '/', '+', '−', '-', '=', '<', '>', '(', ')', '[', ']', ','];
@@ -103,14 +103,14 @@ export function evalPure(node, vars = {}) {
     case 'par': return evalPure(node.e, vars);
     case 'neg': return -evalPure(node.e, vars);
     case 'not': return !evalPure(node.e, vars);
-    case 'var': if (!(node.name in vars)) throw new PseudoError(`Variabel ${node.name} belum punya nilai.`); return vars[node.name];
+    case 'var': if (!(node.name in vars)) throw new PseudoError(`Variabel ${node.name} belum memiliki nilai.`); return vars[node.name];
     case 'bin': return binop(node.op, evalPure(node.l, vars), evalPure(node.r, vars));
     case 'call': return BUILTINS[node.name.toUpperCase()]?.(...node.args.map((a) => evalPure(a, vars)));
     default: throw new PseudoError('Ekspresi tidak bisa dihitung.');
   }
 }
 function binop(op, a, b, line = null) {
-  const num = (x) => { if (x === undefined) throw new PseudoError(`Operasi ${op} tidak bisa dihitung: ada fungsi yang tidak mengembalikan nilai (tidak ada KEMBALIKAN).`, line); if (typeof x !== 'number') throw new PseudoError(`Operasi ${op} butuh bilangan, tetapi mendapat ${typeOf(x)} ${fmt(x, { quote: true })}.`, line); return x; };
+  const num = (x) => { if (x === undefined) throw new PseudoError(`Operasi ${op} tidak bisa dihitung: ada fungsi yang tidak mengembalikan nilai (tidak ada KEMBALIKAN).`, line); if (typeof x !== 'number') throw new PseudoError(`Operasi ${op} membutuhkan bilangan, tetapi mendapat ${typeOf(x)} ${fmt(x, { quote: true })}.`, line); return x; };
   switch (op) {
     case '+': if ((typeof a === 'string' || typeof b === 'string') && a !== undefined && b !== undefined) return fmt(a) + fmt(b); return num(a) + num(b);
     case '−': return num(a) - num(b);
@@ -279,7 +279,7 @@ export function makeRunner(lines, { vars = {}, input = {}, builtins = {}, limit 
     const sc = scope();
     if (name in sc) return sc[name];
     if (st.frames.length && name in st.vars) return st.vars[name];
-    throw new PseudoError(`Variabel ${name} belum punya nilai.`, line);
+    throw new PseudoError(`Variabel ${name} belum memiliki nilai.`, line);
   };
   function tick(line) { st.steps++; if (st.steps > limit) throw new PseudoError(`Program sudah menjalankan ${limit} langkah dan belum selesai. Mungkin ada perulangan yang tidak pernah berhenti.`, line, 'batas'); }
   function* ev(n, line) {
@@ -293,8 +293,8 @@ export function makeRunner(lines, { vars = {}, input = {}, builtins = {}, limit 
       case 'fill': { const v = yield* ev(n.v, line); return Array.from({ length: n.n }, () => v); }
       case 'idx': {
         const a = yield* ev(n.a, line); const i = yield* ev(n.i, line);
-        if (typeof a !== 'string' && !Array.isArray(a)) throw new PseudoError(`${exprText(n.a)} bukan larik atau teks.`, line);
-        if (!Number.isInteger(i) || i < 1 || i > a.length) throw new PseudoError(`Indeks ${fmt(i)} di luar batas larik ${exprText(n.a)} (1 sampai ${a.length}).`, line);
+        if (typeof a !== 'string' && !Array.isArray(a)) throw new PseudoError(`${exprText(n.a)} bukan array atau teks.`, line);
+        if (!Number.isInteger(i) || i < 1 || i > a.length) throw new PseudoError(`Indeks ${fmt(i)} di luar batas array ${exprText(n.a)} (1 sampai ${a.length}).`, line);
         return a[i - 1];
       }
       case 'bin': {
@@ -314,7 +314,7 @@ export function makeRunner(lines, { vars = {}, input = {}, builtins = {}, limit 
     }
   }
   function* call(fn, args, line) {
-    if (args.length !== fn.params.length) throw new PseudoError(`${fn.name} butuh ${fn.params.length} masukan, tetapi diberi ${args.length}.`, line);
+    if (args.length !== fn.params.length) throw new PseudoError(`${fn.name} membutuhkan ${fn.params.length} masukan, tetapi diberi ${args.length}.`, line);
     if (st.frames.length > 60) throw new PseudoError('Pemanggilan fungsi terlalu dalam. Mungkin tidak ada kasus dasar yang menghentikannya.', line, 'batas');
     const frame = { name: fn.name, args, vars: Object.fromEntries(fn.params.map((p, i) => [p, clone(args[i])])), line };
     st.frames.push(frame); st.calls.push({ name: fn.name, args, depth: st.frames.length, ret: undefined });
@@ -329,8 +329,8 @@ export function makeRunner(lines, { vars = {}, input = {}, builtins = {}, limit 
     if (target.t === 'var') { scope()[target.name] = v; return; }
     if (target.t === 'idx') {
       const arr = yield* ev(target.a, line); const i = yield* ev(target.i, line);
-      if (!Array.isArray(arr)) throw new PseudoError(`${exprText(target.a)} bukan larik.`, line);
-      if (!Number.isInteger(i) || i < 1 || i > arr.length) throw new PseudoError(`Indeks ${fmt(i)} di luar batas larik ${exprText(target.a)} (1 sampai ${arr.length}).`, line);
+      if (!Array.isArray(arr)) throw new PseudoError(`${exprText(target.a)} bukan array.`, line);
+      if (!Number.isInteger(i) || i < 1 || i > arr.length) throw new PseudoError(`Indeks ${fmt(i)} di luar batas array ${exprText(target.a)} (1 sampai ${arr.length}).`, line);
       arr[i - 1] = v; return;
     }
     throw new PseudoError('Sisi kiri ← harus nama variabel.', line);

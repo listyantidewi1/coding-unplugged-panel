@@ -243,7 +243,7 @@ function robotRound13(wrap, ctx, { order, robot, rule, done }) {
     if (!cur) return;
     if (s !== cur.s) { ctx.mistake(); shake(box); say(msg, 'bad', cur.used.includes(s) ? `Sesi ${s} sudah dipakai tetangga ${cur.m}.` : 'Robot memilih nomor sesi terkecil yang masih bebas.'); return; }
     col[cur.m] = s; k++; ctx.sound.tap(); draw();
-    if (k === g.steps.length) { say(msg, '', `${robot}: ${g.n} sesi. Derajat terbesar 5, jadi robot rakus tidak pernah butuh lebih dari 6.`); done(g); }
+    if (k === g.steps.length) { say(msg, '', `${robot}: ${g.n} sesi. Derajat terbesar 5, jadi robot rakus tidak pernah membutuhkan lebih dari 6.`); done(g); }
   };
   wrap.append(row, box, el('div', { class: 'seg ju-sesi' }, SESI.map((c, i) => onTap(el('button', { class: 'seg-btn ju-warna', type: 'button', style: { '--w': c } }, `Sesi ${i + 1}`), () => pick(i + 1)))), msg);
   draw();
@@ -340,7 +340,7 @@ const HEAD13 = {
   benang: ['Benang Bentrok', 'Sembilan murid harus ikut ujian susulan delapan mata pelajaran. Dua ujian yang diikuti murid yang sama bentrok, jadi tidak boleh di sesi yang sama. Hubungkan setiap pasangan ujian yang bentrok dengan benang. Gambar ini disebut graf bentrok.'],
   robot: ['Robot Penjadwal', 'Robot penjadwal memakai cara rakus: untuk setiap ujian, pilih sesi bernomor terkecil yang belum dipakai ujian tetangganya di graf bentrok. Ketuk sesi yang akan dipilih robot untuk setiap ujian.'],
   warnai: ['Warnai Jadwal', 'Setiap sesi ujian seperti satu warna, dan ujian yang terhubung benang tidak boleh berwarna sama. Tempel kartu mata pelajaran di papan sesi. Jadwal harus lolos uji protes, yaitu tidak ada murid yang ujiannya bentrok, dengan sesi sesedikit mungkin.'],
-  bukti: ['Bukti Hemat', 'Bagaimana kita tahu jadwal tidak bisa lebih hemat? Bila ada beberapa ujian yang semuanya saling bentrok, setiap ujian itu butuh sesi sendiri. Temukan bukti bahwa jadwal tidak bisa kurang dari 4 sesi.'],
+  bukti: ['Bukti Hemat', 'Bagaimana kita tahu jadwal tidak bisa lebih hemat? Jika ada beberapa ujian yang semuanya saling bentrok, setiap ujian itu membutuhkan sesi sendiri. Temukan bukti bahwa jadwal tidak bisa kurang dari 4 sesi.'],
   kejadian: ['Kartu Kejadian', 'Data murid berubah, sehingga benang bentrok bertambah atau berkurang. Tebak apakah banyak sesi naik, turun, atau tetap, lalu perbaiki jadwalnya.'],
   boss: ['Dua Ruang', 'Hanya ada dua ruang ujian, jadi setiap sesi paling banyak berisi 2 ujian. Ujian yang bentrok tetap tidak boleh satu sesi. Ketuk kartu ujian, lalu ketuk sesinya. Susun jadwal dengan sesi sesedikit mungkin.'],
 };
@@ -436,7 +436,7 @@ function createTeams(root, ctx) {
       strict: true,
       sessions: 6,
       locked: () => fin,
-      onBad() { pts[team]--; say(msg, 'bad', `Bentrok! Tim ${team + 1} −1.`); team = (team + 1) % n; drawHead(); },
+      onBad() { pts[team]--; say(msg, 'bad', `Bentrok! Tim ${team + 1} kehilangan 1 poin.`); team = (team + 1) % n; drawHead(); },
       onChange(col, ok, m) {
         if (!m) return;
         pts[team]++; ctx.sound.good(); team = (team + 1) % n; drawHead();

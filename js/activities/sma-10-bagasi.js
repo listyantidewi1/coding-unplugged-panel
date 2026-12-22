@@ -275,7 +275,7 @@ function machineRound(wrap, ctx, { done }) {
   wrap.append(view, el('div', { class: 'kode-baris' }, button('−5', () => step(-5)), button('−1', () => step(-1)), button('+1', () => step(1)), button('+5', () => step(5)),
     button('🔒 Kunci', () => {
       if (finished) return;
-      if (n === goal) { finished = true; ctx.sound.good(); say(msg, '', `${goal} oleh-oleh: ${lama(2 ** goal / RATE)}. Tambah satu oleh-oleh, waktunya berlipat dua: 30 butuh 11 detik, 60 butuh 365 tahun.`); done(); return; }
+      if (n === goal) { finished = true; ctx.sound.good(); say(msg, '', `${goal} oleh-oleh: ${lama(2 ** goal / RATE)}. Tambah satu oleh-oleh, waktunya berlipat dua: 30 membutuhkan 11 detik, 60 membutuhkan 365 tahun.`); done(); return; }
       ctx.mistake(); shake(view);
       say(msg, 'bad', 2 ** n / RATE <= YEAR ? 'Belum setahun.' : `Sudah lebih dari setahun, tetapi ${n - 1} oleh-oleh juga.`);
     }, 'primary')), msg);
@@ -485,13 +485,13 @@ function randomShop(rand) {
 }
 
 const HEAD10 = {
-  robot: ['Robot Rakus', 'Rani hanya punya sisa bagasi 10 kg, dan setiap oleh-oleh punya berat serta nilai kegembiraan bagi keluarga. Tujuannya nilai total terbesar tanpa melebihi 10 kg. Robot rakus selalu mengambil oleh-oleh menurut satu aturan sederhana. Tebak oleh-oleh yang diambil robot berikutnya sebelum robot bergerak.'],
+  robot: ['Robot Rakus', 'Rani hanya memiliki sisa bagasi 10 kg, dan setiap oleh-oleh memiliki berat serta nilai kegembiraan bagi keluarga. Tujuannya nilai total terbesar tanpa melebihi 10 kg. Robot rakus selalu mengambil oleh-oleh menurut satu aturan sederhana. Tebak oleh-oleh yang diambil robot berikutnya sebelum robot bergerak.'],
   lawan: ['Kalahkan Robot', 'Robot rakus tidak selalu menemukan isi koper terbaik. Isi koper tanpa melewati batas berat dengan nilai lebih tinggi daripada kedua robot. Cari isi koper dengan nilai terbaik.'],
   semua: ['Periksa Semua', 'Cara yang pasti benar adalah mencoba semua kemungkinan isi koper. Setiap kemungkinan ditulis sebagai kode: angka 1 berarti oleh-oleh dibawa dan 0 berarti tidak. Timmu memeriksa 16 kode. Coret kode yang terlalu berat, lalu ketuk kode dengan nilai terbaik.'],
-  mesin: ['Mesin Pemeriksa', 'Mencoba semua kemungkinan menjadi sangat lama bila oleh-olehnya banyak, karena setiap oleh-oleh baru menggandakan banyak kode. Hitung berapa oleh-oleh sampai mesin pemeriksa bekerja lebih dari setahun.'],
+  mesin: ['Mesin Pemeriksa', 'Mencoba semua kemungkinan menjadi sangat lama jika oleh-olehnya banyak, karena setiap oleh-oleh baru menggandakan banyak kode. Hitung berapa oleh-oleh sampai mesin pemeriksa bekerja lebih dari setahun.'],
   papan: ['Papan Ingatan', 'Pemrograman dinamis mengisi papan ingatan supaya tidak perlu mencoba semua kode. Setiap sel menyimpan nilai terbaik untuk batas berat di kolomnya dengan oleh-oleh sampai barisnya. Untuk sel kuning, pilih yang lebih besar: ketuk sel biru (oleh-oleh ini tidak dibawa) atau sel hijau (dibawa, ditambah nilainya).'],
-  jejak: ['Papan Ingatan', 'Sel kanan bawah papan ingatan berisi nilai terbaik, tetapi kita juga perlu tahu isi kopernya. Isi baris terakhir dengan mengetuk sel biru atau hijau, lalu telusuri mundur dari sel kanan bawah: bila nilai berubah dari baris di atasnya, oleh-oleh itu dibawa.'],
-  kejadian: ['Kartu Kejadian', 'Papan ingatan yang sudah terisi bisa menjawab banyak pertanyaan baru tanpa menghitung ulang. Jawab setiap kartu kejadian dengan mengetuk satu sel papan, atau nyatakan tidak bisa dibaca bila papan tidak menyimpan jawabannya.'],
+  jejak: ['Papan Ingatan', 'Sel kanan bawah papan ingatan berisi nilai terbaik, tetapi kita juga perlu tahu isi kopernya. Isi baris terakhir dengan mengetuk sel biru atau hijau, lalu telusuri mundur dari sel kanan bawah: jika nilai berubah dari baris di atasnya, oleh-oleh itu dibawa.'],
+  kejadian: ['Kartu Kejadian', 'Papan ingatan yang sudah terisi bisa menjawab banyak pertanyaan baru tanpa menghitung ulang. Jawab setiap kartu kejadian dengan mengetuk satu sel papan, atau nyatakan tidak bisa dibaca jika papan tidak menyimpan jawabannya.'],
   boss: ['Boleh Dipotong', 'Bayangkan oleh-oleh boleh dipotong, misalnya separuh kue. Ambil dulu yang nilai per kg-nya terbesar. Berapa nilai tertinggi yang bisa dicapai? Nilai itu adalah batas atas: koper berisi oleh-oleh utuh tidak mungkin melebihinya.'],
 };
 
@@ -505,11 +505,11 @@ export default {
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid mencoba dua cara rakus untuk mengisi bagasi 10 kg dan menemukan di mana keduanya gagal, menghitung banyak kemungkinan bila mencoba semua, mengisi tabel pemrograman dinamis dan menelusuri isinya, serta membandingkan ketiga cara.',
+  goal: 'Murid mencoba dua cara rakus untuk mengisi bagasi 10 kg dan menemukan di mana keduanya gagal, menghitung banyak kemungkinan jika mencoba semua, mengisi tabel pemrograman dinamis dan menelusuri isinya, serta membandingkan ketiga cara.',
   extraModes: [
     { id: 'koper', icon: '🧳', label: 'Koper Virtual', desc: 'Masukkan atau keluarkan oleh-oleh, jalankan cara rakus langkah demi langkah, dan bandingkan dengan nilai terbaik. Pakai daftar contoh atau daftar acak.', create: createSuitcase },
     { id: 'dp', icon: '📋', label: 'Tabel Pemrograman Dinamis', desc: 'Isi tabel baris demi baris. Layar menyorot dua sel yang dibandingkan dan memeriksa jawabannya.', create: createTable },
-    { id: 'giliran', icon: '🔁', label: 'Koper Bergiliran', desc: 'Setiap tim punya koper sendiri dan bergantian memasukkan atau mengeluarkan satu oleh-oleh. Setelah enam putaran nilai koper dibandingkan.', create: createTeams },
+    { id: 'giliran', icon: '🔁', label: 'Koper Bergiliran', desc: 'Setiap tim memiliki koper sendiri dan bergantian memasukkan atau mengeluarkan satu oleh-oleh. Setelah enam putaran nilai koper dibandingkan.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act bagasi kb10-main' });

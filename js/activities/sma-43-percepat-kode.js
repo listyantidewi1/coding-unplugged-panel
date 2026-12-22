@@ -126,7 +126,7 @@ function jalanRound(area, ctx, { oops, done }) {
     if (!manual) return; const [i, j] = PAIRS[k]; const want = KODE[i] === KODE[j] ? 'sama' : 'beda';
     if (v !== want) { oops(); say(msg, 'bad', want === 'sama' ? 'Lihat lagi: kedua kartu sama!' : 'Kedua kode berbeda.'); return; }
     ctx.sound.tap(); step();
-    if (want === 'sama') say(msg, 'info', `Baris 9 berjalan saat i = ${i} dan j = ${j}: perbandingan ke-${tok}!`);
+    if (want === 'sama') say(msg, 'info', `Baris 9 berjalan ketika i = ${i} dan j = ${j}: perbandingan ke-${tok}!`);
     if (k < M1) { draw(); if (want !== 'sama') say(msg, 'info', 'Tepat. Pasangan berikutnya.'); return; }
     manual = false; draw(); say(msg, 'info', 'i = 3 selesai. Mesin menuntaskan sisanya…');
     auto(PAIRS.length, () => { draw(); say(msg, 'info', 'Selesai! Isi papan hasil balapan.');
@@ -136,7 +136,7 @@ function jalanRound(area, ctx, { oops, done }) {
   }
   draw();
   area.append(top, el('div', { class: 'bk43-dua' }, left, right), msg);
-  auto(M0, () => { manual = true; draw(); say(msg, 'info', 'Giliranmu menjadi mesin untuk i = 3: ketuk "lanjut" bila kodenya beda, "ganda.append" bila sama.'); });
+  auto(M0, () => { manual = true; draw(); say(msg, 'info', 'Giliranmu menjadi mesin untuk i = 3: ketuk "lanjut" jika kodenya beda, "ganda.append" jika sama.'); });
 }
 
 // Misi 1b: token towers for larger data.
@@ -189,8 +189,8 @@ function laciRound(area, ctx, { oops, done }) {
     fill(info, `🪙 ${tok}`);
     if (n < KODE.length) return;
     cards.remove(); say(msg, 'info', 'Semua kode diperiksa. Isi papan hasil.');
-    fill(box, el('div', { class: 'bk43-dua' }, bodyView('set', { hl: [3] }), fillBoard(ctx, { oops, msg, view: rowsView([['isi sudah saat 2917 kedua: ', '_', ' kode'], ['baris 6 berjalan: ', '_', ' kali'], ['yang dikorbankan: ', '_']]), chips: [String(atSecond), '11', String(tok), '66', 'memori', 'ketepatan'], want: [String(atSecond), String(tok), 'memori'],
-      hints: ['Hitung kartu di laci sebelum 2917 kedua datang.', 'Satu kali untuk setiap kode: n kali.', 'Laci-laci set butuh tempat penyimpanan tambahan.'],
+    fill(box, el('div', { class: 'bk43-dua' }, bodyView('set', { hl: [3] }), fillBoard(ctx, { oops, msg, view: rowsView([['isi sudah ketika 2917 kedua: ', '_', ' kode'], ['baris 6 berjalan: ', '_', ' kali'], ['yang dikorbankan: ', '_']]), chips: [String(atSecond), '11', String(tok), '66', 'memori', 'ketepatan'], want: [String(atSecond), String(tok), 'memori'],
+      hints: ['Hitung kartu di laci sebelum 2917 kedua datang.', 'Satu kali untuk setiap kode: n kali.', 'Laci-laci set membutuhkan tempat penyimpanan tambahan.'],
       done: () => { say(msg, '', `${tok} token, bukan 66: set langsung membuka satu laci (hash). Harganya memori tambahan.`); done(); } })));
   });
   fill(box, host);
@@ -268,7 +268,7 @@ function aduRound(area, ctx, { oops, done }) {
 
 // Misi Bos: be the counting dictionary.
 function bosRound(area, ctx, { oops, done }) {
-  const msg = msg43('Kartu yang menyala sedang dibaca. Ketuk barisnya di hitung, atau "+ kunci baru" bila belum ada.'); const hit = new Map(); let n = 0; let tok = 0; let fase = 1; const printed = []; const out = layar();
+  const msg = msg43('Kartu yang menyala sedang dibaca. Ketuk barisnya di hitung, atau "+ kunci baru" jika belum ada.'); const hit = new Map(); let n = 0; let tok = 0; let fase = 1; const printed = []; const out = layar();
   const left = el('div', { class: 'bk43-kolom' }); const right = el('div', { class: 'bk43-kolom' }); const top = el('div', { class: 'bk43-kolom' });
   const draw = () => {
     fill(top, kartu43({ hl: fase === 1 && n < KODE.length ? [n] : [], redup: Array.from({ length: n }, (_, i) => i) }));
@@ -413,14 +413,14 @@ function createTeams(root, ctx) {
     function step() {
       if (t >= turns) { finishBoard(wrap, ctx, { title: 'Tebak Versi selesai', pts, again: () => pickTeams(wrap, 'Tebak Versi', start) }); return; }
       const boss = t % nT;
-      wrap.replaceChildren(scoreBar(pts, boss), el('p', { class: 'prompt' }, `Tim ${boss + 1}: pilih versi diam-diam (tim lain jangan melihat)`), el('div', { class: 'pk-bank' }, TEBAK.map((id) => onTap(el('button', { class: 'pk-kartu', type: 'button' }, el('b', null, verOf(id)[1])), () => { ctx.sound.tap(); guess(boss, id); }))));
+      wrap.replaceChildren(scoreBar(pts, boss), el('p', { class: 'prompt' }, `Tim ${boss + 1}, pilih versi diam-diam (tim lain jangan melihat)`), el('div', { class: 'pk-bank' }, TEBAK.map((id) => onTap(el('button', { class: 'pk-kartu', type: 'button' }, el('b', null, verOf(id)[1])), () => { ctx.sound.tap(); guess(boss, id); }))));
     }
     function guess(boss, id) {
       const who = (boss + 1) % nT; const s1 = langkah(id, acak(1000)); const s2 = langkah(id, acak(2000)); const ans = {};
       const draw = () => {
         const all = 'p' in ans && 'v' in ans;
         const row = (k, label, opts, right, pt) => el('div', { class: `sk-baris ${k in ans ? `beres ${ans[k] === right ? '' : 'pk-baris-salah'}` : ''}` }, el('span', null, label), k in ans ? el('b', { class: ans[k] === right ? 'pk-benar' : 'pk-salah' }, ans[k] === right ? `${right} ✓ +${pt}` : `${ans[k]} ✗ (${right})`) : el('div', { class: 'seg' }, opts.map((o) => onTap(el('button', { class: 'seg-btn', type: 'button' }, o), () => { ans[k] = o; if (o === right) { pts[who] += pt; ctx.sound.good(); } else ctx.sound.bad(); draw(); }))));
-        wrap.replaceChildren(scoreBar(pts, who), el('p', { class: 'prompt' }, `Tim ${who + 1}: tebak versi Tim ${boss + 1}`),
+        wrap.replaceChildren(scoreBar(pts, who), el('p', { class: 'prompt' }, `Tim ${who + 1}, tebak versi Tim ${boss + 1}`),
           el('table', { class: 'pk-tabel pk-besar-tabel' }, el('tr', null, el('th', null, 'banyak kode'), el('th', null, 'banyak langkah')), el('tr', null, el('td', null, '1.000'), el('td', null, fmtNum(s1))), el('tr', null, el('td', null, '2.000'), el('td', null, fmtNum(s2))), el('tr', null, el('td', null, 'perbandingan'), el('td', null, `${fmtNum(s2 / s1, 2)} kali lipat`))),
           el('div', { class: 'sk-baris-baris pk-isi' }, row('p', 'Pola pertumbuhan (+1)', ['kuadrat', 'n log n', 'linear'], verOf(id)[3], 1), row('v', 'Versinya (+2)', TEBAK.map((x) => verOf(x)[1]), verOf(id)[1], 2)),
           ...(all ? [pyCode(BODY[id], { cls: 'pk-kecil' }), el('div', { class: 'kode-baris' }, button('Lanjut ➜', () => { t++; step(); }, 'primary'))] : []));
@@ -451,7 +451,7 @@ function createBuild(root, ctx) {
   function start(nT) {
     const res = Array(nT).fill(null); let who = 0; let body = [];
     const draw = (info = '') => {
-      wrap.replaceChildren(scoreBar(res.map((x) => (x ? (x.ok ? fmtNum(x.steps) : 'salah') : '-')), who), el('p', { class: 'prompt' }, `Tim ${who + 1}: susun fungsi dua sekolah`),
+      wrap.replaceChildren(scoreBar(res.map((x) => (x ? (x.ok ? fmtNum(x.steps) : 'salah') : '-')), who), el('p', { class: 'prompt' }, `Tim ${who + 1}, susun fungsi dua sekolah`),
         el('div', { class: 'pk-dua' }, pyCode(['def di_dua_sekolah(a, b):', ...body], { cls: 'pk-kecil' }),
           el('div', { class: 'pk-samping' }, el('small', { class: 'pk-ket' }, 'Ketuk potongan untuk menambah baris'), el('div', { class: 'pk-potongan' }, POTONGAN.map((p) => onTap(el('button', { class: 'pk-pot', type: 'button' }, el('code', null, p.replace(/^ +/, (m) => '·'.repeat(m.length)))), () => { if (body.length < 8) { body.push(p); ctx.sound.tap(); draw(); } }))),
             el('div', { class: 'kode-baris' }, button('⌫ Hapus baris terakhir', () => { body.pop(); draw(); }), button('▶ Jalankan', () => {

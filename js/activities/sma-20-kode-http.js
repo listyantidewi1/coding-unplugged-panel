@@ -17,7 +17,7 @@ const HOPS = [['hp', 'dns', 'B · tanya DNS'], ['dns', 'hp', 'C · 198.51.100.20
 export const CODES = { 200: 'OK (berhasil)', 301: 'Pindah permanen', 403: 'Dilarang', 404: 'Tidak ditemukan', 500: 'Kesalahan server' };
 export const EVENTS = [['Dina membuka /jadwal, dan halamannya ada.', 200], ['Dina membuka /pengumuman-lama, padahal halaman itu sudah dipindah ke /pengumuman.', 301], ['Dina salah ketik menjadi /jadwl.', 404], ['Program di server rusak setelah diperbarui, sehingga semua halaman gagal dibuat.', 500], ['Murid yang bukan pengurus mencoba membuka /pengurus.', 403], ['Dina membuka /galeri/pentas.jpg, dan fotonya ada.', 200]];
 // More events for the quick-fire mode.
-export const MORE_EVENTS = [['Situs perpustakaan pindah ke alamat baru untuk selamanya; alamat lama mengarahkan ke sana.', 301], ['Tautan di grup kelas menunjuk ke /pengumuman-2019 yang sudah dihapus.', 404], ['Server basis data OSIS mati, sehingga halaman jadwal gagal dibuat.', 500], ['Murid membuka /pengurus dengan cookie sesi yang sudah kedaluwarsa.', 403], ['Peramban meminta /gaya.css, dan berkasnya ada.', 200], ['Dina berhasil mengirim formulir masuk dengan kata sandi yang benar.', 200], ['Pengunjung membuka /admin yang hanya boleh dibuka pengelola, tanpa masuk.', 403], ['Pembuat situs salah menulis program setelah menambah fitur, semua halaman galat.', 500]];
+export const MORE_EVENTS = [['Situs perpustakaan pindah ke alamat baru untuk selamanya; alamat lama mengarahkan ke sana.', 301], ['Tautan di grup kelas menunjuk ke /pengumuman-2019 yang sudah dihapus.', 404], ['Server basis data OSIS mati, sehingga halaman jadwal gagal dibuat.', 500], ['Murid membuka /pengurus dengan cookie sesi yang sudah kedaluwarsa.', 403], ['Peramban meminta /gaya.css, dan berkasnya ada.', 200], ['Dina berhasil mengirim formulir masuk dengan kata sandi yang benar.', 200], ['Pengunjung membuka /admin yang hanya boleh dibuka pengelola, tanpa masuk.', 403], ['Pembuat situs salah menulis program setelah menambah fitur, semua halaman error.', 500]];
 
 const PAGES = ['/jadwal', '/pengumuman', '/galeri', '/masuk'];
 // The server's rule book. sessions: Set of valid session codes.
@@ -183,7 +183,7 @@ function relayRound(wrap, ctx, { goals, sessions, wallet, summary = '', paths = 
     let busy = false;
     fill(tools, PREDICT.map(([l, ok]) => onTap(el('button', { type: 'button', class: `wb20-cap k${l[0]}` }, el('b', null, l)), (e) => {
       if (busy) return;
-      if (!ok(res)) { ctx.mistake(); shake(e.currentTarget); say(msg, 'bad', q.cookie === 'sesi=AAAA11' ? 'Server tidak pernah membuat kode AAAA11.' : goals[n].logout ? 'Saat Dina keluar, server membatalkan kode itu.' : q.path === '/pengurus' && !q.cookie ? 'Tanpa cookie, server tidak tahu peminta adalah pengurus.' : 'Baca buku aturan server.'); return; }
+      if (!ok(res)) { ctx.mistake(); shake(e.currentTarget); say(msg, 'bad', q.cookie === 'sesi=AAAA11' ? 'Server tidak pernah membuat kode AAAA11.' : goals[n].logout ? 'Ketika Dina keluar, server membatalkan kode itu.' : q.path === '/pengurus' && !q.cookie ? 'Tanpa cookie, server tidak tahu peminta adalah pengurus.' : 'Baca buku aturan server.'); return; }
       busy = true; ctx.sound.tap(); fill(tools);
       if (res.set && !wallet.includes(res.set)) wallet.push(res.set);
       const back = () => {
@@ -388,12 +388,12 @@ function bossUrl(wrap, ctx, { done }) {
 const HEAD20 = {
   urut: ['Perjalanan Halaman', 'Dina membuka halaman jadwal di situs OSIS. Dalam sedetik, peramban menanyakan alamat server ke DNS, mengirim permintaan, menerima HTML, lalu meminta gambar dan gaya halaman. Urutkan kartu perjalanan halaman dari Dina menekan Enter sampai halaman tampil.'],
   kode: ['Tebak Kode Balasan', 'Server menjawab setiap permintaan dengan kode tiga angka. 2xx berarti berhasil, 3xx halaman pindah, 4xx permintaannya bermasalah, dan 5xx servernya bermasalah. Baca setiap kejadian, lalu pilih cap kode yang akan dikirim server.'],
-  estafet: ['Estafet Peramban dan Server', 'Peramban meminta halaman dengan kartu permintaan: metode (GET untuk membaca, POST untuk mengirim data), jalur halaman, dan cookie bila ada. Susun kartu permintaan sesuai tugas, kirim lewat kurir, lalu tebak cap balasan dari buku aturan server.'],
-  sesi: ['Cap Tangan Digital', 'Setelah Dina masuk, server memberinya cookie berisi kode sesi, seperti cap tangan di acara konser. Siapa pun yang tahu kode itu bisa berpura-pura menjadi Dina. Tim Rudi mencoba menebak kode sesi. Lihat seberapa sulit tebakannya bila kodenya pendek atau panjang.'],
+  estafet: ['Estafet Peramban dan Server', 'Peramban meminta halaman dengan kartu permintaan: metode (GET untuk membaca, POST untuk mengirim data), jalur halaman, dan cookie jika ada. Susun kartu permintaan sesuai tugas, kirim lewat kurir, lalu tebak cap balasan dari buku aturan server.'],
+  sesi: ['Cap Tangan Digital', 'Setelah Dina masuk, server memberinya cookie berisi kode sesi, seperti cap tangan di acara konser. Siapa pun yang tahu kode itu bisa berpura-pura menjadi Dina. Tim Rudi mencoba menebak kode sesi. Lihat seberapa sulit tebakannya jika kodenya pendek atau panjang.'],
   sadap: ['Penyadap di Taman', 'Wi-Fi di taman bisa disadap. Dengan HTTP, permintaan seperti kartu pos: siapa pun di jalan bisa membacanya. Dengan HTTPS, isinya masuk amplop bersandi. Tentukan bagian mana yang tetap terbaca oleh penyadap untuk HTTP dan untuk HTTPS.'],
-  galeri: ['Balapan Galeri', 'Halaman galeri terdiri atas beberapa berkas: HTML, gaya, dan foto. Setiap tanya-jawab dengan server butuh waktu, dan sebuah berkas baru bisa diminta setelah peramban tahu bahwa berkas itu dibutuhkan. Atur kurir untuk membawa semua berkas galeri secepat mungkin.'],
-  alamat: ['Bedah Alamat', 'Alamat web terdiri atas beberapa bagian: protokol, nama situs, jalur halaman, kueri, dan fragmen. Setiap bagian punya tugasnya sendiri. Ketuk label di bawah, lalu ketuk bagian alamat web yang cocok.'],
-  boss: ['Alamat Aktivitas Ini', 'Sekarang bedah alamat halaman yang sedang kamu buka ini. Ingat, fragmen (bagian setelah #) tidak dikirim ke server. Ketuk label, lalu ketuk bagian alamatnya, dan tentukan apa yang diterima server saat halaman ini dibuka.'],
+  galeri: ['Balapan Galeri', 'Halaman galeri terdiri atas beberapa berkas: HTML, gaya, dan foto. Setiap tanya-jawab dengan server membutuhkan waktu, dan sebuah berkas baru bisa diminta setelah peramban tahu bahwa berkas itu dibutuhkan. Atur kurir untuk membawa semua berkas galeri secepat mungkin.'],
+  alamat: ['Bedah Alamat', 'Alamat web terdiri atas beberapa bagian: protokol, nama situs, jalur halaman, kueri, dan fragmen. Setiap bagian memiliki tugasnya sendiri. Ketuk label di bawah, lalu ketuk bagian alamat web yang cocok.'],
+  boss: ['Alamat Aktivitas Ini', 'Sekarang bedah alamat halaman yang sedang kamu buka ini. Ingat, fragmen (bagian setelah #) tidak dikirim ke server. Ketuk label, lalu ketuk bagian alamatnya, dan tentukan apa yang diterima server ketika halaman ini dibuka.'],
 };
 
 export default {
@@ -425,7 +425,7 @@ export default {
       if (r === 0) { head('urut', 1); orderRound(wrap, ctx, { done: () => next(3000) }); }
       else if (r === 1) { head('kode', 2); stampRound(wrap, ctx, { events: EVENTS, done: () => next(3000) }); }
       else if (r === 2) { head('estafet', 3); relayRound(wrap, ctx, { goals: GOALS.slice(0, 4), sessions: new Set(), wallet: [], summary: 'Empat kartu: 200, 301 lalu 200, 404, 403.', done: () => next(4000) }); }
-      else if (r === 3) { head('estafet', 3); relayRound(wrap, ctx, { goals: GOALS.slice(4), sessions: new Set(), wallet: [], summary: 'Sesi yang dibatalkan saat keluar tidak berlaku lagi, walau kodenya disalin.', done: () => next(5000) }); }
+      else if (r === 3) { head('estafet', 3); relayRound(wrap, ctx, { goals: GOALS.slice(4), sessions: new Set(), wallet: [], summary: 'Sesi yang dibatalkan ketika keluar tidak berlaku lagi, walau kodenya disalin.', done: () => next(5000) }); }
       else if (r === 4) { head('sesi', 4); sessionGuess(wrap, ctx, { done: () => next(6000) }); }
       else if (r === 5) { head('sadap', 5); sniffGame(wrap, ctx, { done: () => next(6400) }); }
       else if (r === 6) { head('galeri', 6); galleryRace(wrap, ctx, { done: () => next(6000) }); }

@@ -22,7 +22,7 @@ export const PROG = [
     code: ['piket = ["Ayu", "Bima", "Citra", "Dodi", "Eka"]', 'hari = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"]', 'for i in range(1, 6):', '    print(hari[i], piket[i])'],
     layar: ['Selasa Bima', 'Rabu Citra', 'Kamis Dodi', 'Jumat Eka', 'Traceback (most recent call last):', '  File "program1.py", line 4, in <module>', '    print(hari[i], piket[i])', '          ~~~~^^^', 'IndexError: list index out of range'],
     tunjuk: [3], sebab: [2], fixLine: 2, fix: ['piket = ["Ayu", "Bima", "Citra", "Dodi", "Eka"]', 'hari = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"]', 'for i in range(5):', '    print(hari[i], piket[i])'],
-    rows: [['p', 'Penjelasan', ['range(1, 6) menghasilkan 1 sampai 5, padahal list 5 anggota hanya punya indeks 0 sampai 4', 'list hari lebih pendek daripada list piket', 'print tidak bisa mencetak dua list sekaligus', 'nama "Eka" tidak ada di list hari']],
+    rows: [['p', 'Penjelasan', ['range(1, 6) menghasilkan 1 sampai 5, padahal list 5 anggota hanya memiliki indeks 0 sampai 4', 'list hari lebih pendek daripada list piket', 'print tidak bisa mencetak dua list sekaligus', 'nama "Eka" tidak ada di list hari']],
       ['f', 'Perbaikan baris 3', ['for i in range(5):', 'for i in range(1, 5):', 'for i in range(0, 6):', 'for i in range(1, 7):']],
       ['k', 'Selain galatnya, apa lagi yang salah?', ['Senin dan Ayu terlewat, karena perulangan mulai dari indeks 1', 'Jumat dicetak dua kali', 'urutan hari terbalik', 'tidak ada yang salah']]] },
   { id: 'p2', name: 'program2.py', judul: 'Program 2: kasir kantin', jenis: 'KeyError',
@@ -41,16 +41,16 @@ export const PROG = [
     code: ['def rata_rata(daftar):', '    return sum(daftar) / len(daftar)', '', 'nilai = {"X-1": [80, 75, 90], "X-2": []}', 'for kelas in nilai:', '    print(kelas, rata_rata(nilai[kelas]))'],
     layar: ['X-1 81.66666666666667', 'Traceback (most recent call last):', '  File "program4.py", line 6, in <module>', '    print(kelas, rata_rata(nilai[kelas]))', '                 ~~~~~~~~~^^^^^^^^^^^^^^', '  File "program4.py", line 2, in rata_rata', '    return sum(daftar) / len(daftar)', '           ~~~~~~~~~~~~^~~~~~~~~~~~~', 'ZeroDivisionError: division by zero'],
     tunjuk: [5, 1], sebab: [3], fixLine: 1, fix: ['def rata_rata(daftar):', '    if len(daftar) == 0:', '        return None', '    return sum(daftar) / len(daftar)', '', 'nilai = {"X-1": [80, 75, 90], "X-2": []}', 'for kelas in nilai:', '    print(kelas, rata_rata(nilai[kelas]))'],
-    rows: [['p', 'Penjelasan', ['kelas X-2 belum punya nilai, jadi len(daftar) bernilai 0 dan terjadi pembagian dengan nol', 'sum tidak bisa menjumlahkan bilangan', 'rata-rata X-1 bukan bilangan bulat', 'kelas X-1 punya terlalu banyak nilai']],
+    rows: [['p', 'Penjelasan', ['kelas X-2 belum memiliki nilai, jadi len(daftar) bernilai 0 dan terjadi pembagian dengan nol', 'sum tidak bisa menjumlahkan bilangan', 'rata-rata X-1 bukan bilangan bulat', 'kelas X-1 memiliki terlalu banyak nilai']],
       ['f', 'Perbaikan', ['di dalam fungsi, if len(daftar) == 0: return None sebelum pembagian', 'ganti / menjadi //', 'hapus baris 6', 'ganti len(daftar) menjadi len(nilai)']]] },
   { id: 'p5', name: 'program5.py', judul: 'Program 5: keterangan tuntas', ket: 'guru mengetik 60', jenis: 'NameError', input: ['60'],
     code: ['nilai = int(input("Nilai: "))', 'if nilai >= 75:', '    ket = "Tuntas"', 'print(nilai, ket)'],
     layar: ['Nilai: 60', 'Traceback (most recent call last):', '  File "program5.py", line 4, in <module>', '    print(nilai, ket)', '                 ^^^', "NameError: name 'ket' is not defined. Did you mean: 'set'?"],
     tunjuk: [3], sebab: [1, 2], fixLine: 2, fix: ['nilai = int(input("Nilai: "))', 'if nilai >= 75:', '    ket = "Tuntas"', 'else:', '    ket = "Belum tuntas"', 'print(nilai, ket)'],
-    rows: [['p', 'Penjelasan', ['ket hanya diberi nilai bila nilai ≥ 75; dengan 60, baris 3 dilewati sehingga ket tidak pernah dibuat', 'ket salah ketik, seharusnya set', 'print tidak bisa mencetak teks', 'nilai 60 terlalu kecil untuk int']],
+    rows: [['p', 'Penjelasan', ['ket hanya diberi nilai jika nilai ≥ 75; dengan 60, baris 3 dilewati sehingga ket tidak pernah dibuat', 'ket salah ketik, seharusnya set', 'print tidak bisa mencetak teks', 'nilai 60 terlalu kecil untuk int']],
       ['f', 'Perbaikan', ['tambahkan else: ket = "Belum tuntas"', 'ganti ket menjadi set', 'ganti >= menjadi >', 'hapus baris 1']],
       ['d', 'Apakah tebakan Did you mean: \'set\'? membantu?', ['tidak: Python hanya mencari nama yang ejaannya mirip; masalahnya jalur program', 'ya: ket memang salah ketik dari set', 'ya: set adalah nama variabel yang benar', 'tidak: set bukan nama di Python']],
-      ['e', 'Mengapa lancar bila guru mengetik 80?', ['baris 3 dijalankan, jadi ket sudah punya nilai', '80 adalah bilangan genap', 'Python melewati baris 4', 'int hanya menerima angka di atas 75']]] },
+      ['e', 'Mengapa lancar jika guru mengetik 80?', ['baris 3 dijalankan, jadi ket sudah memiliki nilai', '80 adalah bilangan genap', 'Python melewati baris 4', 'int hanya menerima angka di atas 75']]] },
   { id: 'p6', name: 'program6.py', judul: 'Program 6: barang yang habis', jenis: 'IndentationError',
     code: ['stok = {"pensil": 3, "buku": 0, "penghapus": 5}', 'print("Barang yang habis:")', 'for barang in stok:', '    if stok[barang] == 0:', '    print(barang)'],
     layar: ['  File "program6.py", line 5', '    print(barang)', '    ^^^^^', "IndentationError: expected an indented block after 'if' statement on line 4"],
@@ -104,15 +104,15 @@ const outView = (R, p) => el('pre', { class: 'pg-layar ok' }, [...(p.input ? [`$
 // cause upwards, and write the prescription. One patient shows no symptoms.
 const T42 = 'Seret kartu gejala, ketuk baris yang ditunjuk dan baris penyebab, lalu beri resep.';
 const HEAD42 = {
-  rapor: ['Baca Rekam Medis', 'Enam program sekolah berhenti dengan pesan galat berbahasa Inggris. Pesan itu disebut traceback, dan dibaca dari bawah: baris terakhir adalah gejala (jenis galat), di atasnya baris tempat program berhenti, lalu baris pemanggilnya. Baca traceback rapor.py, lalu beri resep perbaikannya.', 'Pasien pertama: rapor.py!'],
+  rapor: ['Baca Rekam Medis', 'Enam program sekolah berhenti dengan pesan error berbahasa Inggris. Pesan itu disebut traceback, dan dibaca dari bawah: baris terakhir adalah gejala (jenis error), di atasnya baris tempat program berhenti, lalu baris pemanggilnya. Baca traceback rapor.py, lalu beri resep perbaikannya.', 'Pasien pertama: rapor.py!'],
   p1: ['Pasien 1: Jadwal Piket', T42, 'Hari Jumat membuat program pingsan!'],
   p2: ['Pasien 2: Kasir Kantin', T42, '"Nasi goreng" tidak dikenali!'],
   p3: ['Pasien 3: Stok Koperasi', T42, 'Petugas mengetik 12…'],
-  p4: ['Pasien 4: Rata-rata Kelas', T42, 'Kelas X-2 belum punya nilai!'],
+  p4: ['Pasien 4: Rata-rata Kelas', T42, 'Kelas X-2 belum memiliki nilai!'],
   p5: ['Pasien 5: Keterangan Tuntas', T42, 'Guru mengetik 60…'],
   p6: ['Pasien 6: Barang Habis', T42, 'Tidak ada keluaran sama sekali!'],
-  rapat: ['Rapat Dokter', 'Setelah memeriksa keenam pasien, para dokter mencari pola: ada galat yang ketahuan sebelum program berjalan, ada yang muncul saat berjalan, dan ada yang tidak menimbulkan pesan sama sekali. Kelompokkan keenam pasien menurut pola penyakitnya.', 'Pola apa yang sama?'],
-  sunyi: ['Pasien Tanpa Gejala', 'Program iuran tidak menampilkan pesan galat, tetapi hasilnya salah. Bug tanpa gejala dicari dengan titik periksa, yaitu print yang menampilkan isi variabel di tengah program. Pasang paling banyak tiga titik periksa untuk mengepung bug.', 'Iuran 143000, bendahara 71000. Tanpa pesan galat!'],
+  rapat: ['Rapat Dokter', 'Setelah memeriksa keenam pasien, para dokter mencari pola: ada error yang ketahuan sebelum program berjalan, ada yang muncul ketika berjalan, dan ada yang tidak menimbulkan pesan sama sekali. Kelompokkan keenam pasien menurut pola penyakitnya.', 'Pola apa yang sama?'],
+  sunyi: ['Pasien Tanpa Gejala', 'Program iuran tidak menampilkan pesan error, tetapi hasilnya salah. Bug tanpa gejala dicari dengan titik periksa, yaitu print yang menampilkan isi variabel di tengah program. Pasang paling banyak tiga titik periksa untuk mengepung bug.', 'Iuran 143000, bendahara 71000. Tanpa pesan error!'],
   bos: ['Pasien yang Bandel', 'Petugas mengetik "dua belas" alih-alih angka, sehingga int() gagal. Program yang tangguh tidak berhenti, tetapi meminta ulang sampai masukannya benar. Rakit program yang meminta ulang sampai petugas mengetik angka.', 'Petugas mengetik "dua belas"!'],
 };
 const msg42 = (t) => el('p', { class: 'reveal info' }, t);
@@ -127,7 +127,7 @@ const slot42 = (k) => el('span', { class: 'ug42-slot', 'data-drop': k }, '?');
 
 // One patient: symptom card, pointed lines, cause line, prescription card.
 function patientRound(area, ctx, { oops, done }, p, { rapor = false } = {}) {
-  const msg = msg42('Baca dari bawah: seret kartu gejala (jenis galat) ke papan pasien.');
+  const msg = msg42('Baca dari bawah: seret kartu gejala (jenis error) ke papan pasien.');
   let step = 'jenis'; const got = []; const cause = [];
   const bed = el('div', { class: 'ug42-ranjang', 'data-id': p.id, 'data-langkah': step }); const scr = el('div', { class: 'ug42-kolom' });
   const jSlot = slot42('jenis'); const rSlot = slot42('resep');
@@ -171,9 +171,9 @@ function patientRound(area, ctx, { oops, done }, p, { rapor = false } = {}) {
       got.push(i); ctx.sound.tap();
       if (got.length < p.tunjuk.length) { draw(); say(msg, 'info', 'Tepat. Sekarang baris File berikutnya.'); return; }
       if (rapor) {
-        step = 'nilai'; draw(); say(msg, 'info', 'Python berhenti di baris 4, di dalam cetak, yang dipanggil baris 7. Isi nilai variabel saat galat terjadi.');
+        step = 'nilai'; draw(); say(msg, 'info', 'Python berhenti di baris 4, di dalam cetak, yang dipanggil baris 7. Isi nilai variabel ketika error terjadi.');
         fill(extra, fillBoard(ctx, { oops, msg, view: rowsView([['nama = ', '_'], ['nilai = ', '_']]), chips: ['"Ayu"', '85', '"85"', '"Bima"', '78'], want: ['"Ayu"', '85'],
-          hints: ['Galat terjadi pada putaran pertama for: kunci pertama dictionary.', 'Nilai Ayu adalah bilangan bulat, tanpa tanda petik.'],
+          hints: ['Error terjadi pada putaran pertama for: kunci pertama dictionary.', 'Nilai Ayu adalah bilangan bulat, tanpa tanda petik.'],
           done: () => { fill(extra); step = 'resep'; draw(); say(msg, 'info', 'nilai adalah int, sedangkan nama + ": " adalah teks. Seret resep untuk baris 4.'); chips(ctx.rand.shuffle(resepOf(p).map((t, j) => [`r${j}`, t]))); } }));
         return;
       }
@@ -192,7 +192,7 @@ function patientRound(area, ctx, { oops, done }, p, { rapor = false } = {}) {
 
 // Misi 4: three questions, tap every patient that fits.
 export const RAPAT = [['Ketahuan sebelum satu baris pun berjalan', ['p6'], 'Program 6 tidak mencetak apa pun, bahkan baris 2: Python memeriksa tata tulis seluruh berkas dulu.'],
-  ['Hanya sakit untuk data tertentu', ['p2', 'p4', 'p5'], 'Program 2, 4, 5 sehat untuk data lain: "nasi goreng", kelas yang punya nilai, nilai 80.'],
+  ['Hanya sakit untuk data tertentu', ['p2', 'p4', 'p5'], 'Program 2, 4, 5 sehat untuk data lain: "nasi goreng", kelas yang memiliki nilai, nilai 80.'],
   ['Baris yang ditunjuk berbeda dengan baris yang diobati', ['p1', 'p2', 'p3', 'p4', 'p5'], 'Lima dari enam! Baris yang ditunjuk adalah tempat Python berhenti; penyebabnya sering di atasnya.']];
 function rapatRound(area, ctx, { oops, done }) {
   const msg = msg42('Ketuk setiap pasien yang cocok dengan pertanyaan rapat.'); let q = 0; const on = new Set(); const box = el('div', { class: 'ug42-kolom' });
@@ -266,28 +266,28 @@ function bosRound(area, ctx, { oops, done }) {
     scr.append(el('b', { class: 'mk-galat' }, "\nValueError: invalid literal for int() with base 10: 'dua belas'"));
     say(msg, 'info', 'Rakit program yang meminta ulang: while True, try, break, dan except ValueError.');
     fill(left, tileSlots(ctx, { oops, msg, build: BANDEL, tiles: [['try', 'try:'], ['masuk', 'masuk = int(input("Barang masuk: "))'], ['break', 'break'], ['exc', 'except ValueError:'], ['cetak', 'print("Ketik angka bulat!")'],
-      ['semua', 'except:', 'except tanpa nama galat menangkap semua galat, termasuk salah ketik, sehingga bug lain tersembunyi.'], ['lanjut', 'continue', 'continue mengulang dari atas; di sini kita perlu keluar dari perulangan.']],
+      ['semua', 'except:', 'except tanpa nama error menangkap semua error, termasuk salah ketik, sehingga bug lain tersembunyi.'], ['lanjut', 'continue', 'continue mengulang dari atas; di sini kita perlu keluar dari perulangan.']],
       onFull: () => { say(msg, 'info', 'Petugas mengetik "dua belas", "12,5", lalu "12"…');
         const R = runPy(BANDEL_KODE, { limit: 5000, input: ['dua belas', '12,5', '12'] });
-        play(scr, ['dua belas', '12,5', '12'].flatMap((x, i) => [`Barang masuk: ${x}`, R.out[i]]), { gap: 420, end: () => { say(msg, '', 'Pasien bandel sembuh: dua kali diminta ulang, lalu Stok sekarang: 52. Tangkap hanya galat yang kamu duga (ValueError).'); done(); } }); } }));
+        play(scr, ['dua belas', '12,5', '12'].flatMap((x, i) => [`Barang masuk: ${x}`, R.out[i]]), { gap: 420, end: () => { say(msg, '', 'Pasien bandel sembuh: dua kali diminta ulang, lalu Stok sekarang: 52. Tangkap hanya error yang kamu duga (ValueError).'); done(); } }); } }));
   });
   area.append(el('div', { class: 'ug42-dua' }, left, el('div', { class: 'ug42-kolom' }, scr, host)), msg);
 }
 
 export default {
   id: 'sma-42-pesan-galat',
-  title: 'Membaca Pesan Galat',
-  topic: 'Membaca traceback Python dari bawah (jenis galat, nomor baris, urutan pemanggilan), membedakan baris tempat Python berhenti dengan baris penyebab, galat sintaks dan galat saat berjalan, serta mencari bug tanpa pesan galat dengan titik periksa dan membagi dua',
+  title: 'Membaca Pesan Error',
+  topic: 'Membaca traceback Python dari bawah (jenis error, nomor baris, urutan pemanggilan), membedakan baris tempat Python berhenti dengan baris penyebab, error sintaks dan error ketika berjalan, serta mencari bug tanpa pesan error dengan titik periksa dan membagi dua',
   jenjang: 'sma',
   age: '16–18 th',
   icon: '🩺',
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Baca traceback dari bawah, ketuk baris yang ditunjuk dan baris penyebabnya untuk enam program yang gagal, lalu temukan bug program iuran yang tidak memunculkan pesan galat dengan titik periksa.',
+  goal: 'Baca traceback dari bawah, ketuk baris yang ditunjuk dan baris penyebabnya untuk enam program yang gagal, lalu temukan bug program iuran yang tidak memunculkan pesan error dengan titik periksa.',
   extraModes: [
     { id: 'periksa', icon: '📍', label: 'Titik Periksa', desc: 'Ketuk baris program iuran untuk memasang titik periksa, bandingkan nilainya dengan catatan bendahara, dan persempit bagian yang dicurigai.', create: createCheck },
-    { id: 'giliran', icon: '🧯', label: 'Bank Program Bergalat', desc: 'Satu tim memilih program, tim lain menebak jenis galat, baris yang ditunjuk, dan baris penyebabnya sebelum traceback dibuka.', create: createTeams },
+    { id: 'giliran', icon: '🧯', label: 'Bank Program Bergalat', desc: 'Satu tim memilih program, tim lain menebak jenis error, baris yang ditunjuk, dan baris penyebabnya sebelum traceback dibuka.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act ug42-main' });
@@ -317,7 +317,7 @@ export default {
 
 // Checkpoints on the bus-fee program: tap a line, pick a variable, compare with the treasurer.
 function createCheck(root, ctx) {
-  const wrap = el('div', { class: 'act pesan-galat' });
+  const wrap = el('div', { class: 'act pesan-error' });
   root.append(wrap);
   let cps = []; let at = null; let fixed = false; let murid = 37;
   const draw = () => {
@@ -343,7 +343,7 @@ function createCheck(root, ctx) {
 
 // Team mode: one team picks a failing program, the next team diagnoses it before the traceback is shown.
 function createTeams(root, ctx) {
-  const wrap = el('div', { class: 'act pesan-galat' });
+  const wrap = el('div', { class: 'act pesan-error' });
   root.append(wrap);
   const JENIS = [...new Set(PROG.map((p) => p.jenis)), 'SyntaxError', 'ValueError'];
   function start(nT) {
@@ -351,18 +351,18 @@ function createTeams(root, ctx) {
     function step() {
       if (t >= turns) { finishBoard(wrap, ctx, { title: 'Bank Program Bergalat selesai', pts, again: () => pickTeams(wrap, 'Bank Program Bergalat', start) }); return; }
       const boss = t % nT;
-      wrap.replaceChildren(scoreBar(pts, boss), el('p', { class: 'prompt' }, `Tim ${boss + 1}: pilih program untuk Tim ${(boss + 1) % nT + 1}`), el('div', { class: 'pg-bank' }, PROG.map((p, k) => onTap(el('button', { class: `pg-kartu ${used.has(k) ? 'dipakai' : ''}`, type: 'button', disabled: used.has(k) }, el('b', null, p.name), el('small', null, p.judul)), () => { if (used.has(k)) return; used.add(k); ctx.sound.tap(); diagnose((boss + 1) % nT, p); }))));
+      wrap.replaceChildren(scoreBar(pts, boss), el('p', { class: 'prompt' }, `Tim ${boss + 1}, pilih program untuk Tim ${(boss + 1) % nT + 1}`), el('div', { class: 'pg-bank' }, PROG.map((p, k) => onTap(el('button', { class: `pg-kartu ${used.has(k) ? 'dipakai' : ''}`, type: 'button', disabled: used.has(k) }, el('b', null, p.name), el('small', null, p.judul)), () => { if (used.has(k)) return; used.add(k); ctx.sound.tap(); diagnose((boss + 1) % nT, p); }))));
     }
     function diagnose(who, p) {
       const n = p.code.length; const nums = Array.from({ length: n }, (_, i) => String(i + 1)).filter((x) => p.code[+x - 1].trim());
       const opt = (right, pool) => { const r = ctx.rand?.shuffle ? ctx.rand.shuffle([...pool.filter((x) => x !== right)]) : pool.filter((x) => x !== right); return [right, ...r.slice(0, 3)].sort((a, b) => (/^\d+$/.test(a) && /^\d+$/.test(b) ? a - b : 0)); };
       const tunjuk = String(p.tunjuk[p.tunjuk.length - 1] + 1); const sebab = String(p.sebab[0] + 1);
-      const Q = [['j', 'Jenis galat', ctx.rand?.shuffle ? ctx.rand.shuffle(opt(p.jenis, JENIS)) : opt(p.jenis, JENIS), p.jenis], ['t', p.tunjuk.length > 1 ? 'Baris terakhir yang ditunjuk' : 'Baris yang ditunjuk', opt(tunjuk, nums), tunjuk], ['s', 'Baris penyebab', opt(sebab, nums), sebab]];
+      const Q = [['j', 'Jenis error', ctx.rand?.shuffle ? ctx.rand.shuffle(opt(p.jenis, JENIS)) : opt(p.jenis, JENIS), p.jenis], ['t', p.tunjuk.length > 1 ? 'Baris terakhir yang ditunjuk' : 'Baris yang ditunjuk', opt(tunjuk, nums), tunjuk], ['s', 'Baris penyebab', opt(sebab, nums), sebab]];
       const ans = {};
       const okA = (k, v, right) => (k === 's' ? p.sebab.map((x) => String(x + 1)).includes(v) : v === right);
       const draw = () => {
         const all = Q.every(([k]) => k in ans);
-        wrap.replaceChildren(scoreBar(pts, who), el('p', { class: 'prompt' }, `Tim ${who + 1}: diagnosis ${p.name}${p.ket ? ` (${p.ket})` : ''}`),
+        wrap.replaceChildren(scoreBar(pts, who), el('p', { class: 'prompt' }, `Tim ${who + 1}, diagnosis ${p.name}${p.ket ? ` (${p.ket})` : ''}`),
           el('div', { class: 'pg-dua' }, pyCode(p.code, { cls: 'pg-kecil', warn: all ? p.sebab : [] }), all ? layarView(p.layar, ['jenis', 'lokasi']) : el('p', { class: 'pg-tutup' }, 'Traceback masih ditutup')),
           el('div', { class: 'sk-baris-baris pg-isi' }, Q.map(([k, label, o, right]) => el('div', { class: `sk-baris ${k in ans ? `beres ${okA(k, ans[k], right) ? '' : 'pg-baris-salah'}` : ''}` }, el('span', null, label), k in ans ? el('b', { class: okA(k, ans[k], right) ? 'pg-benar' : 'pg-salah' }, okA(k, ans[k], right) ? `${ans[k]} ✓` : `${ans[k]} ✗ (${right}${k === 's' && p.sebab.length > 1 ? `–${p.sebab[1] + 1}` : ''})`) : el('div', { class: 'seg' }, o.map((v) => onTap(el('button', { class: 'seg-btn', type: 'button' }, v), () => { ans[k] = v; if (okA(k, v, right)) { pts[who]++; ctx.sound.good(); } else ctx.sound.bad(); draw(); })))))),
           ...(all ? [el('div', { class: 'kode-baris' }, button('Lanjut ➜', () => { t++; step(); }, 'primary'))] : []));

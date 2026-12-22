@@ -41,7 +41,7 @@ const rp = (n) => `Rp${fmtNum(Number(n))}`;
 // Feedback cards after release 1.0.0: M1–M4 from the worksheet, plus a pool for the race round.
 const JENIS = ['bug', 'perubahan data', 'keputusan pemilik', 'fitur baru'];
 const MASUKAN = [
-  { id: 'M1', dari: 'Rahmat', t: 'Saya menandai pesanan nomor 3 sudah dikirim, tetapi yang berubah malah pesanan nomor 4. Waktu saya menandai nomor 4, aplikasinya berhenti dengan pesan galat.', jenis: 'bug', versi: '1.0.1' },
+  { id: 'M1', dari: 'Rahmat', t: 'Saya menandai pesanan nomor 3 sudah dikirim, tetapi yang berubah malah pesanan nomor 4. Waktu saya menandai nomor 4, aplikasinya berhenti dengan pesan error.', jenis: 'bug', versi: '1.0.1' },
   { id: 'M2', dari: 'Bu Wartini', t: 'Harga keripik tempe naik menjadi Rp13.000 mulai besok.', jenis: 'perubahan data', versi: '1.0.1, setelah cara menyimpan harga diperbaiki' },
   { id: 'M3', dari: 'Bu Lina', t: 'Pesanan saya 9 bungkus tidak dapat harga grosir, padahal saya langganan.', jenis: 'keputusan pemilik', versi: 'belum ada perubahan kode sebelum Bu Wartini memutuskan' },
   { id: 'M4', dari: 'Bu Wartini', t: 'Saya ingin tahu berapa bungkus tiap rasa yang harus digoreng untuk pesanan yang belum dikirim.', jenis: 'fitur baru', versi: '1.1.0' },
@@ -51,7 +51,7 @@ const MASUKAN_LAIN = [
   { dari: 'Bu Wartini', t: 'Mulai bulan depan potongan grosir menjadi Rp2.500 per bungkus.', jenis: 'perubahan data' },
   { dari: 'Pak Tono', t: 'Saya tetangga, boleh dapat harga grosir untuk 8 bungkus?', jenis: 'keputusan pemilik' },
   { dari: 'Bu Wartini', t: 'Setiap Sabtu saya ingin tahu berapa uang yang masuk minggu itu.', jenis: 'fitur baru' },
-  { dari: 'Rahmat', t: 'Kalau saya menandai nomor 9 yang tidak ada, aplikasinya berhenti dengan pesan galat.', jenis: 'bug' },
+  { dari: 'Rahmat', t: 'Kalau saya menandai nomor 9 yang tidak ada, aplikasinya berhenti dengan pesan error.', jenis: 'bug' },
   { dari: 'Bu Wartini', t: 'Keripik gurih sekarang Rp14.500 sebungkus.', jenis: 'perubahan data' },
   { dari: 'Bu Lina', t: 'Saya ingin bisa memesan sendiri lewat aplikasi.', jenis: 'fitur baru' },
 ];
@@ -108,11 +108,11 @@ function pilah57(ctx, { oops, msg, kolom, kartu, onDone }) {
 // Misi 1: interview. Open questions reveal answer cards; closed ones get only "Ya." or "Tidak.".
 const TANYA57 = {
   wartini: [
-    { q: 'Apa yang paling sering salah saat mencatat pesanan?', a: ['w1', 'w2'] }, { q: 'Apa yang ingin Ibu ketahui setiap Sabtu?', a: ['w3'] }, { q: 'Ibu biasa memakai alat apa untuk mencatat?', a: ['w4'] },
+    { q: 'Apa yang paling sering salah ketika mencatat pesanan?', a: ['w1', 'w2'] }, { q: 'Apa yang ingin Ibu ketahui setiap Sabtu?', a: ['w3'] }, { q: 'Ibu biasa memakai alat apa untuk mencatat?', a: ['w4'] },
     { q: 'Ibu mau aplikasi?', tutup: 'Ya.' }, { q: 'Ibu bisa memakai komputer?', tutup: 'Tidak.' }],
   dua: [
     { q: 'Rahmat: apa yang pernah membuatmu salah kemas?', a: ['r1'] }, { q: 'Rahmat: apa yang kamu butuhkan sebelum mengantar?', a: ['r2', 'r3'] },
-    { q: 'Bu Lina: bagaimana pengalaman Ibu saat ditagih?', a: ['l1', 'l2'] }, { q: 'Bu Lina: kapan Ibu biasa membayar?', a: ['l3'] }, { q: 'Bu Lina: Ibu suka keripik balado?', tutup: 'Ya.' }],
+    { q: 'Bu Lina: bagaimana pengalaman Ibu ketika ditagih?', a: ['l1', 'l2'] }, { q: 'Bu Lina: kapan Ibu biasa membayar?', a: ['l3'] }, { q: 'Bu Lina: Ibu suka keripik balado?', tutup: 'Ya.' }],
 };
 const JAWAB57 = {
   w1: ['😟 Saya sering lupa siapa yang belum bayar.', 'masalah'], w2: ['😟 Harga grosir sering salah hitung.', 'masalah'], w3: ['📅 Uang yang masuk minggu ini.', 'butuh'], w4: ['📱 Hanya ponsel, tulisannya harus besar.', 'batas'],
@@ -182,9 +182,9 @@ function cetakRound(area, ctx, { oops, done }) {
       say(msg, 'info', 'Setiap pesanan diberi no. Mengapa nama pelanggan tidak cukup? Ketuk dua pesanan yang tidak bisa dibedakan dengan nama.'); const pilih = new Set();
       const kartu = el('div', { class: 'dr57-pesanan-pesanan' }, PESANAN57.map((p, i) => onTap(kartuPesanan(p, i), (e) => {
         if (pilih.has(p.no)) return;
-        if (p.nama !== 'Bu Lina') { oops(); say(msg, 'bad', `${p.nama} hanya punya satu pesanan.`); return; }
+        if (p.nama !== 'Bu Lina') { oops(); say(msg, 'bad', `${p.nama} hanya memiliki satu pesanan.`); return; }
         pilih.add(p.no); ctx.sound.tap(); kartu.querySelector(`[data-no="${p.no}"]`).classList.add('on');
-        if (pilih.size === 2) { say(msg, '', 'Bu Lina punya pesanan nomor 1 dan 3. Nama tidak unik, jadi setiap pesanan butuh nomor sendiri.'); done(); }
+        if (pilih.size === 2) { say(msg, '', 'Bu Lina memiliki pesanan nomor 1 dan 3. Nama tidak unik, jadi setiap pesanan membutuhkan nomor sendiri.'); done(); }
       })));
       fill(kanan, kartu);
     } }));
@@ -252,7 +252,7 @@ function buruRound57(area, ctx, { oops, done }) {
   area.append(dua57(kiri, kanan), msg);
 }
 
-const PENDEK57 = { M1: 'tandai nomor 3, yang berubah nomor 4; tandai nomor 4, aplikasinya galat.', M2: 'harga tempe naik jadi Rp13.000 mulai besok.', M3: '9 bungkus saya tidak dapat harga grosir, padahal saya langganan.', M4: 'ingin tahu berapa bungkus tiap rasa yang harus digoreng.' };
+const PENDEK57 = { M1: 'tandai nomor 3, yang berubah nomor 4; tandai nomor 4, aplikasinya error.', M2: 'harga tempe naik jadi Rp13.000 mulai besok.', M3: '9 bungkus saya tidak dapat harga grosir, padahal saya langganan.', M4: 'ingin tahu berapa bungkus tiap rasa yang harus digoreng.' };
 // Misi 6: triage feedback after release 1.0.0, then choose the next versions.
 function rilisRound(area, ctx, { oops, done }) {
   const msg = msg57('Rilis 1.0.0 sudah dipakai seminggu. Pilah setiap masukan ke tumpukannya.'); const kanan = kol57();
@@ -274,14 +274,14 @@ function bosRound57(area, ctx, { oops, done }) {
   const kiri = kol57(); const kanan = kol57();
   const drawKode = (v) => fill(kiri, codeView((v === '100' ? TANDAI_100 : TANDAI_101).map(ind2), { hl: v === '100' ? [1] : [] }));
   const kartu = el('div', { class: 'dr57-pesanan-pesanan' });
-  const drawKartu = () => fill(kartu, PESANAN57.map((p, i) => onTap(kartuPesanan({ ...p, dikirim: dikirim[i] }, i, { pos: true, cls: dikirim[i] && !p.dikirim ? 'on' : '' }), () => tebak(i))), tahap === 1 ? onTap(el('button', { class: 'dr57-galat', type: 'button' }, '💥 galat'), () => tebak('galat')) : null);
+  const drawKartu = () => fill(kartu, PESANAN57.map((p, i) => onTap(kartuPesanan({ ...p, dikirim: dikirim[i] }, i, { pos: true, cls: dikirim[i] && !p.dikirim ? 'on' : '' }), () => tebak(i))), tahap === 1 ? onTap(el('button', { class: 'dr57-galat', type: 'button' }, '💥 error'), () => tebak('galat')) : null);
   function tebak(x) {
     if (tahap === 0) {
       if (x !== 3) { oops(); say(msg, 'bad', 'daftar[no] memakai posisi (mulai 0), bukan nomor pesanan. Posisi 3 itu kartu yang mana?'); return; }
       dikirim[3] = true; tahap = 1; ctx.sound.tap(); drawKartu(); say(msg, 'info', 'Pesanan nomor 4 yang berubah! Sekarang tandai_dikirim(pesanan, 4). Apa yang terjadi?'); return;
     }
     if (tahap === 1) {
-      if (x !== 'galat') { oops(); say(msg, 'bad', 'Posisi 4 tidak ada: daftar hanya punya posisi 0–3.'); return; }
+      if (x !== 'galat') { oops(); say(msg, 'bad', 'Posisi 4 tidak ada: daftar hanya memiliki posisi 0–3.'); return; }
       tahap = 2; ctx.sound.tap(); drawKartu(); say(msg, 'info', 'IndexError: list index out of range. Pasang perbaikan: cari pesanan dengan nomor yang sama.');
       fill(kanan, tileSlots(ctx, { oops, msg, build: ['def tandai_dikirim(daftar, no):', ['a', 1], ['b', 2], ['c', 3], '      return True', '  return False'],
         tiles: [['a', 'for p in daftar:'], ['b', 'if p["no"] == no:'], ['c', 'p["dikirim"] = True'], ['x', 'daftar[no]["dikirim"] = True', 'Itu kode lama: posisi, bukan nomor.']],
@@ -341,13 +341,13 @@ export default {
 const KOLOM = ['Perlu dikerjakan', 'Sedang dikerjakan', 'Diuji', 'Selesai'];
 const PRIORITAS = ['Harus', 'Sebaiknya', 'Bisa', 'Tidak sekarang'];
 const CONTOH = [
-  ['Sebagai Bu Wartini, saya ingin mencatat pesanan baru supaya tidak ada pesanan yang terlupa.', 'Bila pesanan dicatat, pesanan mendapat nomor urut dan muncul di daftar pesanan.', 'Harus'],
-  ['Sebagai Bu Wartini, saya ingin total harga dihitung otomatis supaya harga grosir tidak salah.', 'Bila pesanan berisi paling sedikit 10 bungkus, setiap bungkus dipotong Rp2.000.', 'Harus'],
+  ['Sebagai Bu Wartini, saya ingin mencatat pesanan baru supaya tidak ada pesanan yang terlupa.', 'Jika pesanan dicatat, pesanan mendapat nomor urut dan muncul di daftar pesanan.', 'Harus'],
+  ['Sebagai Bu Wartini, saya ingin total harga dihitung otomatis supaya harga grosir tidak salah.', 'Jika pesanan berisi paling sedikit 10 bungkus, setiap bungkus dipotong Rp2.000.', 'Harus'],
   ['Sebagai Bu Wartini, saya ingin melihat pesanan yang belum lunas beserta totalnya supaya tidak ada tagihan yang terlupa.', 'Daftar hanya berisi pesanan yang belum lunas, lengkap dengan nomor, nama, dan total.', 'Harus'],
   ['Sebagai Rahmat, saya ingin melihat pesanan yang belum dikirim dan menandainya setelah diantar supaya tidak salah kemas.', 'Pesanan yang ditandai hilang dari daftar belum dikirim, dan pesanan lain tidak berubah.', 'Harus'],
   ['Sebagai Rahmat, saya ingin rekap bungkus per rasa supaya tahu berapa yang harus digoreng.', 'Rekap menjumlahkan bungkus setiap rasa dari semua pesanan yang belum dikirim.', 'Sebaiknya'],
   ['Sebagai Bu Wartini, saya ingin laporan uang masuk setiap Sabtu supaya tahu hasil usaha seminggu.', 'Laporan menjumlahkan pesanan yang dibayar dari Senin sampai Sabtu.', 'Sebaiknya'],
-  ['Sebagai Bu Lina, saya ingin tahu total yang belum saya bayar supaya bisa melunasinya di akhir bulan.', 'Bila Bu Lina punya dua pesanan yang belum lunas, totalnya dijumlahkan.', 'Bisa'],
+  ['Sebagai Bu Lina, saya ingin tahu total yang belum saya bayar supaya bisa melunasinya di akhir bulan.', 'Jika Bu Lina memiliki dua pesanan yang belum lunas, totalnya dijumlahkan.', 'Bisa'],
 ];
 const NONFUNGSIONAL = ['tulisan besar', 'sedikit tombol', 'bisa dipakai di ponsel', 'data tidak boleh hilang'];
 function createKanban(root, ctx) {
@@ -404,7 +404,7 @@ function createPenguji(root, ctx) {
       el('div', { class: 'ua-tabel-wadah' }, el('table', { class: 'ua-tabel' },
         el('thead', null, el('tr', null, el('th', null, 'Uji'), el('th', null, 'Isi'), el('th', null, 'Harapan'), ...VERSI_TOTAL.map(([n]) => el('th', null, n)))),
         el('tbody', null, ...uji.map((u) => el('tr', null, el('td', null, u.nama), el('td', null, isiPy(u.isi)), el('td', null, String(u.harapan)), ...u.hasil.map((h) => el('td', { class: String(h) === String(u.harapan) ? 'lulus' : 'gagal' }, `${h} ${String(h) === String(u.harapan) ? '✓' : '✗'}`))))))),
-      el('p', { class: 'ua-ket' }, uji.length ? `Gagal: ${VERSI_TOTAL.map(([n], i) => `${n} ${uji.filter((u) => String(u.hasil[i]) !== String(u.harapan)).length}`).join(' · ')}. Bila total yang benar ikut gagal, periksa lagi harapanmu.` : 'Belum ada uji.'),
+      el('p', { class: 'ua-ket' }, uji.length ? `Gagal: ${VERSI_TOTAL.map(([n], i) => `${n} ${uji.filter((u) => String(u.hasil[i]) !== String(u.harapan)).length}`).join(' · ')}. Jika total yang benar ikut gagal, periksa lagi harapanmu.` : 'Belum ada uji.'),
       msg);
   };
   draw();
@@ -438,7 +438,7 @@ function createTeams(root, ctx) {
       const who = t % nT; const P = urut[t % urut.length]; let baris = null; let fin = false;
       const msg = el('p', { class: 'reveal info' }, 'Ketuk baris yang salah.');
       const ujiOpsi = P.jenis === 'total' ? UJI.map((u) => [u.id, `${u.id} ${isiPy(u.isi)}`]) : UJI_TANDAI.map((u) => [u.id, u.t]);
-      const draw = () => wrap.replaceChildren(scoreBar(pts, who), el('p', { class: 'prompt' }, `Tim ${who + 1}: tinjau ${P.judul}`),
+      const draw = () => wrap.replaceChildren(scoreBar(pts, who), el('p', { class: 'prompt' }, `Tim ${who + 1}, tinjau ${P.judul}`),
         el('p', { class: 'ua-ket' }, P.jenis === 'total' ? 'Aturan: 10 bungkus atau lebih (semua rasa digabung) dipotong POTONGAN per bungkus.' : 'tandai_dikirim harus menandai pesanan bernomor no.'),
         pyCode(P.kode, { labels: lab(P.kode.length), cls: 'ua-kode', hl: baris === null ? [] : [baris], warn: fin ? [P.baris] : [], onLine: fin ? null : (i) => { baris = i; draw(); } }),
         ...(baris === null || fin ? [] : [el('p', { class: 'ua-ket' }, `Baris ${baris + 1} dipilih. Pilih uji yang membuktikannya:`), el('div', { class: 'ua-uji' }, ...ujiOpsi.map(([id, t2]) => button(t2, () => periksa(id))), button('Tidak ada uji yang gagal (temuan gaya)', () => periksa(null)))]),
@@ -448,7 +448,7 @@ function createTeams(root, ctx) {
         const B = ujiId ? buktikan(P, ujiId) : null; let p = 0; let teks;
         if (!benarBaris) teks = `Baris yang salah adalah baris ${P.baris + 1}.`;
         else if (B && B.gagal) { p = 2; teks = `Terbukti dengan uji yang gagal: ${B.teks}.`; }
-        else if (!B && P.id === 'b8') { p = 1; teks = 'Benar: angka 2000 seharusnya POTONGAN. Tidak ada uji yang gagal, jadi temuan ini bernilai 1 poin bila disetujui kedua tim.'; }
+        else if (!B && P.id === 'b8') { p = 1; teks = 'Benar. angka 2000 seharusnya POTONGAN. Tidak ada uji yang gagal, jadi temuan ini bernilai 1 poin jika disetujui kedua tim.'; }
         else if (P.id === 'b8') teks = `Baris benar, tetapi uji ini lulus: ${B.teks}. Angka 2000 tidak membuat uji gagal; ini temuan gaya.`;
         else teks = B ? `Baris benar, tetapi uji ini lulus: ${B.teks}. Pilih uji di nilai batas.` : 'Baris benar, tetapi ada uji yang bisa membuktikannya.';
         pts[who] += p; p ? ctx.sound.good() : ctx.mistake(); say(msg, p ? 'good' : 'bad', `${teks} +${p} poin.`); draw();

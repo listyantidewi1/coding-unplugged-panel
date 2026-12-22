@@ -109,7 +109,7 @@ function diceTable() {
 // Build a sentence with the die; the player picks the next word each time.
 function diceRound(wrap, ctx, { starts, done }) {
   const m = ngram(PANTUN, 1); let si = 0; let sent = [starts[0]]; let die = null; const made = [];
-  const msg = el('p', { class: 'reveal info' }, 'Bila kata punya beberapa kata berikutnya, lempar dadu lalu pilih kata menurut tabel.');
+  const msg = el('p', { class: 'reveal info' }, 'Jika kata memiliki beberapa kata berikutnya, lempar dadu lalu pilih kata menurut tabel.');
   const host = el('div', { class: 'tu-dua' });
   const draw = () => {
     const w = sent[sent.length - 1]; const nx = [...(m.get(w) || new Map()).keys()];
@@ -161,7 +161,7 @@ const REVEALS = { 2: 'Sekar tidak mengerti kata "tidak" dan malah membalas "aku 
 
 export const PATCHES = [
   { keys: ['tidak suka'], reply: 'Oh, kamu tidak suka {sesudah}? Kenapa?', test: 'Aku tidak suka hujan.', why: 'Aturan "tidak suka" harus di atas aturan "suka"; kalau di bawahnya, aturan "suka" selalu cocok lebih dulu.' },
-  { keys: ['gurumu'], reply: 'Aku tidak punya guru; aku program buatan OSIS.', test: 'Siapa nama gurumu?', why: 'Aturan "gurumu" harus di atas aturan "nama"; kalau di bawahnya, Sekar tetap menjawab namanya sendiri.' },
+  { keys: ['gurumu'], reply: 'Aku tidak memiliki guru; aku program buatan OSIS.', test: 'Siapa nama gurumu?', why: 'Aturan "gurumu" harus di atas aturan "nama"; kalau di bawahnya, Sekar tetap menjawab namanya sendiri.' },
 ];
 export const TARGETS = ['pergi ke desa', 'pergi ke sawah menanam padi ditanam di tepi kali', 'pergi ke pasar membeli kain dibawa pulang ke desa'];
 export const CASES = [
@@ -183,13 +183,13 @@ const HEAD25 = {
   jalan: ['Jalankan Sekar', 'Di stan "Manusia atau Mesin?", kamu memerankan Sekar, mesin yang hanya menjawab dari buku aturan. Untuk setiap pesan, cari aturan pertama dari atas yang kata kuncinya ada di pesan, lalu pakai jawabannya. Mesin tidak benar-benar mengerti isi pesan.'],
   bongkar: ['Rekaman Stan', 'Pengunjung yang cerdik bisa membongkar mesin dengan pesan yang tidak terduga. Jalankan pesan e sampai g dengan buku aturan, lalu tempel cap 🤖 pada balasan yang membuat Sekar ketahuan sebagai mesin.'],
   turing: ['Stan Uji Turing', 'Uji Turing: penanya bercakap dengan dua lawan bicara tanpa melihat mereka, lalu menebak mana yang mesin. Kirim tiga pertanyaan ke jendela A dan B, lalu tebak mana mesinnya.'],
-  tambal: ['Tambal Buku Aturan', 'Buku aturan Sekar punya celah, sehingga ada pesan yang dijawab aneh. Aturan dibaca dari atas, jadi letak aturan baru menentukan hasilnya. Seret kartu aturan baru ke celah yang membuat Sekar menjawab benar.'],
+  tambal: ['Tambal Buku Aturan', 'Buku aturan Sekar memiliki celah, sehingga ada pesan yang dijawab aneh. Aturan dibaca dari atas, jadi letak aturan baru menentukan hasilnya. Seret kartu aturan baru ke celah yang membuat Sekar menjawab benar.'],
   hitung: ['Tabel Kata Berikutnya', 'Model bahasa sederhana menebak kata berikutnya dari kata sebelumnya. Bahannya adalah korpus, yaitu kumpulan teks, di sini pantun. Ketuk setiap kemunculan kata di pantun, dan tabel kata berikutnya terisi sendiri.'],
   dadu: ['Mesin Pantun Berdadu', 'Dengan tabel kata berikutnya, mesin bisa membuat pantun baru. Dadu menentukan kata berikutnya: kata yang lebih sering muncul di korpus mendapat lebih banyak mata dadu. Lempar dadu dan sambung kata menurut tabel sampai kalimat selesai.'],
   pohon: ['Pohon Peluang', 'Peluang sebuah kalimat dibuat mesin adalah hasil kali peluang setiap pilihan katanya. Telusuri jalur setiap kalimat di pohon peluang, dan kalikan peluangnya di setiap cabang.'],
   lancar: ['Lancar tetapi Salah', 'Kalimat buatan model bisa terdengar lancar karena setiap pasangan katanya pernah muncul, padahal isinya salah. Cap setiap kalimat buatan model: benar atau salah menurut korpus.'],
-  sidang: ['Sidang Tanggung Jawab', 'Bila jawaban KA salah dan merugikan, siapa yang bertanggung jawab? Baca setiap kasus, lalu seret kartu putusan ke kasus yang tepat.'],
-  bos: ['Labirin Kata', 'Model pantun bisa membuat kalimat tanpa akhir bila jalannya berputar kembali ke kata yang sama. Mulai dari kata "ke", pilih kata berikutnya sampai kamu kembali ke "ke". Jalan buntu (SELESAI) mengulang dari awal.'],
+  sidang: ['Sidang Tanggung Jawab', 'Jika jawaban KA salah dan merugikan, siapa yang bertanggung jawab? Baca setiap kasus, lalu seret kartu putusan ke kasus yang tepat.'],
+  bos: ['Labirin Kata', 'Model pantun bisa membuat kalimat tanpa akhir jika jalannya berputar kembali ke kata yang sama. Mulai dari kata "ke", pilih kata berikutnya sampai kamu kembali ke "ke". Jalan buntu (SELESAI) mengulang dari awal.'],
 };
 
 // --- game pieces ---
@@ -232,7 +232,7 @@ function stampRound(area, ctx, { done }) {
       if (!need.includes(id)) { ctx.mistake(); shake(b); say(msg, 'bad', 'Balasan ini masih masuk akal untuk manusia. Cari balasan yang salah paham atau tidak nyambung.'); return; }
       b.classList.add('dicap'); ctx.sound.tap(); hit++;
       if (hit < need.length) { say(msg, '', `Cap ${hit} dari 3.`); return; }
-      say(msg, '', 'Tiga balasan membongkar Sekar: salah paham kata "tidak", menjawab namanya sendiri saat ditanya nama guru, dan tidak bisa bercerita.'); done();
+      say(msg, '', 'Tiga balasan membongkar Sekar: salah paham kata "tidak", menjawab namanya sendiri ketika ditanya nama guru, dan tidak bisa bercerita.'); done();
     })));
   fill(area, el('div', { class: 'tu25-rekaman' }, pairs), msg);
 }
@@ -285,8 +285,8 @@ function patchRound(area, ctx, { done }) {
     const s = sekar(P.test, trial);
     if (s.rule !== at) { ctx.mistake(); shake(card); say(msg, 'bad', `Di celah ini Sekar memakai aturan ${s.rule + 1}: "${s.reply}". ${P.why}`); return; }
     rules = trial; pi++; ctx.sound.good(); draw(at);
-    if (pi < PATCHES.length) { say(msg, '', `Tepat: aturan baru menjadi nomor ${at + 1}. Satu kartu lagi.`); return; }
-    say(msg, '', 'Kedua tambalan bekerja, tetapi setiap pesan baru butuh aturan baru. Karena itu chatbot modern belajar dari data, bukan dari aturan tulisan tangan.'); done();
+    if (pi < PATCHES.length) { say(msg, '', `Tepat. aturan baru menjadi nomor ${at + 1}. Satu kartu lagi.`); return; }
+    say(msg, '', 'Kedua tambalan bekerja, tetapi setiap pesan baru membutuhkan aturan baru. Karena itu chatbot modern belajar dari data, bukan dari aturan tulisan tangan.'); done();
   });
   draw();
   area.append(board, msg);
@@ -393,7 +393,7 @@ function loopRound(area, ctx, { done }) {
 
 // The dice table as dice: each face coloured by the word it picks.
 const WARNA25 = ['#2563eb', '#d97706', '#059669', '#db2777'];
-const adegan25 = () => ({ judul: 'Dadu penentu kata berikutnya', ket: 'Warna mata dadu = kata yang dipilih. Kata "ke" punya tiga kata berikutnya, jadi dadunya dibagi tiga warna.',
+const adegan25 = () => ({ judul: 'Dadu penentu kata berikutnya', ket: 'Warna mata dadu = kata yang dipilih. Kata "ke" memiliki tiga kata berikutnya, jadi dadunya dibagi tiga warna.',
   isi: el('div', { class: 'tu25-dadu-dadu' }, Object.entries(DICE).map(([w, r], i) => el('div', { class: 'tu25-dadu-baris', style: { animationDelay: `${i * 0.2}s` } }, el('b', null, w), el('span', null, '→'),
     r.map(([a, b, x], j) => el('span', { class: 'tu25-dadu-kelompok', style: { '--w': x === null ? '#9ca3af' : WARNA25[j] } }, Array.from({ length: b - a + 1 }, (_, d) => el('i', null, '⚀⚁⚂⚃⚄⚅'[a - 1 + d])), el('small', null, x === null ? 'lempar ulang' : x === END ? 'SELESAI' : x)))))) });
 
@@ -442,7 +442,7 @@ export default {
 
 // --- extra modes ---
 const CHAT_BANK = ['Hai, apa kabar?', 'Aku suka main bola.', 'Aku tidak suka hujan.', 'Siapa nama kamu?', 'Siapa nama gurumu?', 'Kenapa langit biru?', 'Berapa 17 ditambah 25?', 'Aku capek sekali.', 'Ceritakan liburanmu.', 'Kamu suka makan apa?', 'Halo Sekar, kamu robot?', 'Aku sedih nilaiku turun.'];
-const RULE_BANK = [...PATCHES, { keys: ['robot', 'mesin'], reply: 'Iya, aku chatbot aturan buatan OSIS.' }, { keys: ['makan'], reply: 'Aku tidak makan, tapi katanya nasi goreng enak.' }];
+const RULE_BANK = [...PATCHES, { keys: ['robot', 'mesin'], reply: 'Iya, aku chatbot aturan buatan OSIS.' }, { keys: ['makan'], reply: 'Aku tidak makan, tetapi katanya nasi goreng enak.' }];
 function createChatbot(root, ctx) {
   const wrap = el('div', { class: 'act uji-turing tu25-extra' });
   root.append(wrap);
@@ -533,11 +533,11 @@ function createTeams(root, ctx) {
       };
       const guess = () => {
         let over = false;
-        wrap.replaceChildren(scoreBar(pts, a), el('p', { class: 'prompt' }, `Tim ${a + 1}: mana mesinnya?`), board(), el('div', { class: 'tu25-bank' }, ['A', 'B'].map((s, i) => onTap(el('button', { class: 'btn primary', type: 'button' }, `🤖 Jendela ${s} mesin`), () => {
+        wrap.replaceChildren(scoreBar(pts, a), el('p', { class: 'prompt' }, `Tim ${a + 1}, mana mesinnya?`), board(), el('div', { class: 'tu25-bank' }, ['A', 'B'].map((s, i) => onTap(el('button', { class: 'btn primary', type: 'button' }, `🤖 Jendela ${s} mesin`), () => {
           if (over) return; over = true;
           const ok = i === botSide; ctx.sound[ok ? 'good' : 'bad']();
           if (ok) pts[a] += 2; else pts[b] += 2;
-          wrap.append(el('p', { class: `reveal ${ok ? '' : 'bad'}` }, ok ? `Tepat! Tim ${a + 1} +2.` : `Mesinnya jendela ${botSide ? 'B' : 'A'}. Tim ${b + 1} +2 karena penanya tertipu.`));
+          wrap.append(el('p', { class: `reveal ${ok ? '' : 'bad'}` }, ok ? `Tepat! Tim ${a + 1} mendapat 2 poin.` : `Mesinnya jendela ${botSide ? 'B' : 'A'}. Tim ${b + 1} mendapat 2 poin karena penanya tertipu.`));
           k++; setTimeout(turn, 3200);
         }))));
       };

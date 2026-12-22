@@ -315,7 +315,7 @@ function fewestRound(wrap, ctx, { n, done }) {
     ctx.sound.good();
     draw();
     const k = facts.length;
-    say(msg, '', `Benar: ${order.map((s) => `${names[s]} ${kg[open[0][s]]} kg`).join(' < ')}. ${k} timbangan; batas bawah ⌈log₂ ${n}!⌉ = ${lb}${k <= lb ? ', tidak bisa lebih hemat!' : '. Bisakah lebih hemat?'}`);
+    say(msg, '', `Benar. ${order.map((s) => `${names[s]} ${kg[open[0][s]]} kg`).join(' < ')}. ${k} timbangan; batas bawah ⌈log₂ ${n}!⌉ = ${lb}${k <= lb ? ', tidak bisa lebih hemat!' : '. Bisakah lebih hemat?'}`);
     done(k);
   }
   draw();
@@ -366,7 +366,7 @@ const HEAD05 = {
   urut: ['Hari Sial: Kiriman Sudah Urut', 'Hari sial: karung datang sudah urut dari yang paling ringan. Regu tetap memakai karung pertama sebagai pivot (karung pembanding). Jalankan seperti Misi 1, lalu lihat apakah 30 kupon tenaga cukup dan mengapa.'],
   tengah: ['Nilai Tengah dari Tiga', 'Siasat baru untuk memilih pivot (karung pembanding): lihat karung pertama, tengah, dan terakhir, lalu pilih yang beratnya di tengah. Pivot seperti ini membagi karung menjadi dua lajur yang lebih seimbang, sehingga kupon tenaga lebih hemat. Memilih pivot tidak memakai kupon.'],
   bebas: ['Pilih Pivot Sendiri', 'Kamu bebas memilih pivot (karung pembanding) di setiap kelompok. Pivot terbaik membagi kelompok menjadi dua lajur yang hampir sama besar, karena itulah yang paling hemat kupon. Usahakan memakai kupon sesedikit mungkin.'],
-  sedikit: ['Timbang Paling Sedikit', 'Kali ini berat karung tersembunyi. Timbangan hanya menunjukkan karung mana yang lebih berat, dan setiap timbangan memakai satu kupon. Timbang pasangan karung sampai hanya tersisa satu susunan yang mungkin, lalu jajarkan karung dari yang paling ringan. Berhasil bila jajarannya benar dengan timbangan sesedikit mungkin.'],
+  sedikit: ['Timbang Paling Sedikit', 'Kali ini berat karung tersembunyi. Timbangan hanya menunjukkan karung mana yang lebih berat, dan setiap timbangan memakai satu kupon. Timbang pasangan karung sampai hanya tersisa satu susunan yang mungkin, lalu jajarkan karung dari yang paling ringan. Berhasil jika jajarannya benar dengan timbangan sesedikit mungkin.'],
   boss: ['Penyabot', 'Sekarang kamu regu lawan yang ingin membuat regu gudang boros tenaga. Mereka selalu memilih pivot dengan siasat nilai tengah dari tiga. Susun 10 karung sedemikian rupa sehingga siasat itu memakai kupon sebanyak mungkin.'],
 };
 
@@ -404,7 +404,7 @@ export default {
         const go = () => { h.replaceChildren(); regu(h, ctx, { arr, pick: rule, onDone(t) { if (t > goal) { ctx.mistake(); say(h.querySelector('.reveal'), 'bad', `${t} kupon, lebih dari ${goal}. Ulangi: pilih pivot yang membagi kelompok hampir sama besar.`); setTimeout(go, 2600); return; } say(h.querySelector('.reveal'), '', `${t} kupon: kasus terbaik untuk ${arr.length} karung adalah T(${arr.length}) = ${best(arr.length)}.`); next(4600); } }); };
         go();
       };
-      if (r === 0) { head('pilah', 1); regu(floor(), ctx, { arr: race ? KARUNG.slice(0, 7) : KARUNG, pick: 'pertama', manual: true, onDone: (t) => { if (!race) say(wrap.querySelector('.gb-papan .reveal'), '', `Semua berjajar dengan ${t} kupon (9 + 1 + 6 + 5 + 1 + 2 + 1). Kelompok k karung selalu butuh k − 1 timbangan.`); next(5000); } }); }
+      if (r === 0) { head('pilah', 1); regu(floor(), ctx, { arr: race ? KARUNG.slice(0, 7) : KARUNG, pick: 'pertama', manual: true, onDone: (t) => { if (!race) say(wrap.querySelector('.gb-papan .reveal'), '', `Semua berjajar dengan ${t} kupon (9 + 1 + 6 + 5 + 1 + 2 + 1). Kelompok k karung selalu membutuhkan k − 1 timbangan.`); next(5000); } }); }
       else if (r === 1) { head('urut', 1); regu(floor(), ctx, { arr: URUT, pick: 'pertama', speed: 110, onEmpty: ({ fixed }) => { say(wrap.querySelector('.gb-papan .reveal'), '', `Kupon habis setelah 30 timbangan, baru ${fixed.join(', ')} di tempatnya. Lajur ringan selalu kosong: 9 + 8 + … + 1 = 45 kupon untuk selesai.`); next(6500); } }); }
       else if (r === 2) { head('tengah', 2); regu(floor(), ctx, { arr: URUT, pick: 'tengah3', speed: 130, onDone: (t) => { say(wrap.querySelector('.gb-papan .reveal'), '', `Kiriman urut kini hanya ${t} kupon, bukan 45. Pivotnya 42, 26, 33, 56, 47, 63.`); next(5000); } }); }
       else if (r === 3) { head('tengah', 2); regu(floor(), ctx, { arr: KARUNG, pick: 'tengah3', speed: 130, onDone: (t) => { say(wrap.querySelector('.gb-papan .reveal'), '', `${t} kupon, lebih hemat dari 25 dengan pivot pertama.`); next(5000); } }); }
@@ -460,7 +460,7 @@ function createTeams(root, ctx) {
   function turn(t) {
     if (t >= pts.length) return finishBoard(wrap, ctx, { title: `Semua tim selesai. Kasus terbaik untuk 10 karung: ${best(10)} perbandingan.`, pts, unit: 'perbandingan', low: true, again: () => pickTeams(wrap, 'Pivot Bergiliran', start) });
     const host = el('div', { class: 'gb-papan' });
-    wrap.replaceChildren(scoreBar(pts.map((p) => (p == null ? '–' : p)), t), el('p', { class: 'prompt' }, `Giliran Tim ${t + 1}: urutkan dengan perbandingan sesedikit mungkin.`), host);
+    wrap.replaceChildren(scoreBar(pts.map((p) => (p == null ? '–' : p)), t), el('p', { class: 'prompt' }, `Giliran Tim ${t + 1}, urutkan dengan perbandingan sesedikit mungkin.`), host);
     board(host, ctx, { arr, onDone: (total) => { pts[t] = total; ctx.sound.good(); setTimeout(() => turn(t + 1), 2000); } });
   }
   pickTeams(wrap, 'Pivot Bergiliran', start);

@@ -56,7 +56,7 @@ const label = (k) => NODES[k][3];
 export function ping(net, d, target) {
   const c = net.cfg[d];
   if (!c.link) return { ok: false, path: [d], text: d === 'laptop' ? 'Wi-Fi tidak tersambung.' : 'Kabel jaringan tidak tersambung.' };
-  if (!c.ip) return { ok: false, path: [d], text: 'Perangkat belum punya alamat IP.' };
+  if (!c.ip) return { ok: false, path: [d], text: 'Perangkat belum memiliki alamat IP.' };
   if (!inNet(c.ip, c.mask)) return { ok: false, path: [d, hub(d)], text: `Tidak ada balasan: ${c.ip} tidak berada di jaringan 192.168.10.x, jadi tidak ada perangkat yang bisa menjawabnya.` };
   const other = clashWith(net, d);
   if (other && net.tick++ % 2 === 0) return { ok: false, path: [d, hub(d)], text: `Tidak ada balasan: alamat ${c.ip} bentrok dengan ${label(other)}, balasannya nyasar.` };
@@ -185,7 +185,7 @@ export const WIFI = [
   ['Akun pengelola', 'admin / admin', [['Kata sandi kuat yang hanya diketahui pengelola', true, 'admin/admin diketahui umum.'], ['admin / admin123', false]]],
   ['Jaringan ponsel murid dan tamu', 'sama dengan lab dan server ujian', [['Jaringan tamu yang terpisah', true, 'Ponsel berprogram jahat tidak lagi menjangkau server ujian.'], ['Tetap sama, tetapi kata sandinya diganti', false]]],
   ['WPS (tombol atau PIN 8 angka)', 'aktif', [['Matikan WPS', true, 'PIN diperiksa dua bagian dan angka terakhirnya angka cek: cukup 10.000 + 1.000 = 11.000 percobaan, bukan 100 juta.'], ['Ganti PIN dengan 8 angka lain', false]]],
-  ['Perangkat lunak (firmware)', 'terakhir diperbarui 4 tahun lalu', [['Perbarui dan periksa pembaruan berkala', true, 'Firmware lama punya celah yang sudah diketahui umum.'], ['Biarkan, selama masih menyala', false]]],
+  ['Perangkat lunak (firmware)', 'terakhir diperbarui 4 tahun lalu', [['Perbarui dan periksa pembaruan berkala', true, 'Firmware lama memiliki celah yang sudah diketahui umum.'], ['Biarkan, selama masih menyala', false]]],
   ['Halaman pengaturan', 'hanya dari ruang server lewat kabel', [['Buka juga dari Wi-Fi supaya praktis', false]]],
 ];
 // ---------- Permainan: Teknisi Siaga ----------
@@ -288,7 +288,7 @@ function modelRound(wrap, ctx, { done }) {
     done: () => setTimeout(() => { if (area.isConnected) outage(); }, 2600),
   });
   const EV = [
-    { text: '✂️ Kabel PC3 putus.', opts: [['Hanya PC3 terputus', true], ['Semua PC terputus'], ['Semua perangkat terputus']], cut: [['sw', 'PC3']], dark: ['PC3'], why: 'Topologi bintang: setiap perangkat punya kabel sendiri ke switch.' },
+    { text: '✂️ Kabel PC3 putus.', opts: [['Hanya PC3 terputus', true], ['Semua PC terputus'], ['Semua perangkat terputus']], cut: [['sw', 'PC3']], dark: ['PC3'], why: 'Topologi bintang: setiap perangkat memiliki kabel sendiri ke switch.' },
     { text: '⚡ Switch mati.', opts: [['Semua perangkat berkabel terputus; laptop Wi-Fi masih ke internet', true], ['Hanya switch yang mati'], ['Semua perangkat terputus, termasuk Wi-Fi']], dark: ['sw', 'server', 'printer', 'PC1', 'PC2', 'PC3', 'PC4', 'PC5', 'PC6', 'perpus', 'tu', 'kepsek'], why: 'Switch adalah pusat bintang. Titik akses tersambung ke router, bukan ke switch.' },
   ];
   function outage(n = 0) {
@@ -387,13 +387,13 @@ function raidRound(wrap, ctx, { done }) {
   const cards = CARDS.map((c) => ({ id: c[0], v: { ip: c[1], mask: c[2], gw: c[3], dns: c[4] }, bad: c[5], note: c[6] }));
   const green = new Set(); let fixing = null;
   const box = el('div', { class: 'lj19-razia' });
-  const msg = el('p', { class: 'reveal info' }, 'Ketuk isian yang salah pada kartu bertanda merah, atau ✓ Benar bila tidak ada masalah.');
+  const msg = el('p', { class: 'reveal info' }, 'Ketuk isian yang salah pada kartu bertanda merah, atau ✓ Benar jika tidak ada masalah.');
   const badOf = (c) => (c.id === 'PC5' ? (green.has('PC2') ? null : 'ip') : c.bad);
   function hit(c, f, node) {
     if (green.has(c.id) || fixing) return;
     const want = badOf(c);
     if (c.id === 'PC5' && f === 'ip' && want) { say(msg, 'info', 'PC5 bentrok dengan PC2. Cukup ganti salah satu: kita ganti PC2.'); return; }
-    if (f !== want) { ctx.mistake(); shake(node); say(msg, 'bad', f ? `${c.id}: ${FIELDS.find((x) => x[0] === f)[1].toLowerCase()} itu benar.` : `${c.id} masih punya masalah.`); return; }
+    if (f !== want) { ctx.mistake(); shake(node); say(msg, 'bad', f ? `${c.id}: ${FIELDS.find((x) => x[0] === f)[1].toLowerCase()} itu benar.` : `${c.id} masih memiliki masalah.`); return; }
     ctx.sound.tap();
     if (!f) { win(c); return; }
     fixing = { c, f }; say(msg, 'info', `${c.note.split(';')[0]}. Pilih perbaikannya.`); draw();
@@ -533,7 +533,7 @@ function wifiFort(wrap, ctx, { done }) {
     fill(box, WIFI.map(([name, cur, opts], i) => el('div', { class: `lj19-atur ${fixed[i] ? 'aman' : ''}` }, el('b', null, `${fixed[i] ? '🛡️' : '⚠️'} ${name}`), el('span', null, fixed[i] && i !== 6 ? opts.find((o) => o[1])[0] : cur),
       fixed[i] ? null : el('div', { class: 'lj19-tombol kiri' }, ctx.rand.shuffle([['Biarkan', i === 6], ...opts.map(([l, ok]) => [l, ok])]).map(([l, ok]) => onTap(el('button', { class: 'lj19-opsi', type: 'button' }, l), (e) => {
         if (!ok) { ctx.mistake(); shake(e.currentTarget); say(msg, 'bad', i === 6 ? 'Jangan: siapa pun yang tersambung ke Wi-Fi bisa mencoba mengubah pengaturan.' : l === 'Biarkan' ? `"${cur}" masih celah.` : 'Perbaikan itu belum cukup aman.'); return; }
-        fixed[i] = true; ctx.sound.tap(); say(msg, 'info', i === 6 ? 'Benar: halaman pengaturan hanya bisa dibuka lewat kabel dari ruang server.' : opts.find((o) => o[1])[2]); draw();
+        fixed[i] = true; ctx.sound.tap(); say(msg, 'info', i === 6 ? 'Benar. halaman pengaturan hanya bisa dibuka lewat kabel dari ruang server.' : opts.find((o) => o[1])[2]); draw();
         if (fixed.every(Boolean)) { ctx.sound.good(); say(msg, '', 'Benteng Wi-Fi utuh: WPA2/WPA3, sandi panjang, akun pengelola kuat, jaringan tamu terpisah, WPS mati, firmware baru.'); done(); }
       }))))));
   };
@@ -560,7 +560,7 @@ function subnetBoss(wrap, ctx, { done }) {
     cutAt = 128; ctx.sound.good(); drawBar();
     say(msg, 'info', 'Dua bagian, masing-masing 128 alamat. Berapa yang bisa dipakai perangkat di setiap bagian?');
     fill(area, stepper(128, { lo: 0, hi: 200, onOk: (v, n) => {
-      if (v !== 126) { ctx.mistake(); shake(n); say(msg, 'bad', 'Setiap bagian punya alamat jaringan dan alamat siarannya sendiri.'); return; }
+      if (v !== 126) { ctx.mistake(); shake(n); say(msg, 'bad', 'Setiap bagian memiliki alamat jaringan dan alamat siarannya sendiri.'); return; }
       ctx.sound.good(); say(msg, 'info', '126 per bagian: lab .1–.126, kantor .129–.254. Ketuk perangkat, lalu bagiannya menurut alamat.'); place();
     } }));
   }
@@ -615,10 +615,10 @@ function subnetBoss(wrap, ctx, { done }) {
 
 const HEAD19 = {
   medan: ['Kenali Medan', 'Besok pagi ada ujian berbasis komputer, padahal jaringan lab bermasalah. Sebelum memperbaiki, kenali dulu perangkatnya: modem, router, switch, titik akses, kabel, dan server ujian. Tempelkan setiap kartu tugas ke perangkat yang tepat di denah.'],
-  model: ['Kenali Medan', 'Jaringan dibedakan menurut luasnya: PAN untuk perangkat satu orang, LAN untuk satu gedung, MAN untuk satu kota, dan WAN untuk antarwilayah. Sortir setiap contoh jaringan menurut luasnya, lalu tebak akibat bila terjadi gangguan.'],
-  alamat: ['Jatah Alamat', 'Setiap komputer di jaringan butuh alamat IP yang unik. Pada jaringan 192.168.10.0 dengan subnet mask 255.255.255.0, alamat yang boleh dipakai adalah .1 sampai .254. Alamat .0 adalah alamat jaringan, .255 alamat siaran, dan .1 sudah dipakai router. Pilih alamat yang boleh dipakai komputer baru di lab.'],
-  dhcp: ['Jatah Alamat', 'Mengisi alamat IP satu per satu merepotkan, jadi router punya mesin DHCP yang membagikan alamat secara otomatis dari sebuah rentang. Bila alamatnya habis, perangkat baru tidak bisa tersambung. Tebak berapa perangkat yang bisa mendapat alamat otomatis, lalu tekan Pasang.'],
-  razia: ['Razia Kartu', 'Setiap komputer punya kartu konfigurasi: alamat IP, subnet mask, gateway, dan DNS. Satu isian yang salah saja membuat komputer tidak bisa terhubung. Periksa setiap kartu, temukan isian yang salah, lalu pasang perbaikannya.'],
+  model: ['Kenali Medan', 'Jaringan dibedakan menurut luasnya: PAN untuk perangkat satu orang, LAN untuk satu gedung, MAN untuk satu kota, dan WAN untuk antarwilayah. Sortir setiap contoh jaringan menurut luasnya, lalu tebak akibat jika terjadi gangguan.'],
+  alamat: ['Jatah Alamat', 'Setiap komputer di jaringan membutuhkan alamat IP yang unik. Pada jaringan 192.168.10.0 dengan subnet mask 255.255.255.0, alamat yang boleh dipakai adalah .1 sampai .254. Alamat .0 adalah alamat jaringan, .255 alamat siaran, dan .1 sudah dipakai router. Pilih alamat yang boleh dipakai komputer baru di lab.'],
+  dhcp: ['Jatah Alamat', 'Mengisi alamat IP satu per satu merepotkan, jadi router memiliki mesin DHCP yang membagikan alamat secara otomatis dari sebuah rentang. Jika alamatnya habis, perangkat baru tidak bisa tersambung. Tebak berapa perangkat yang bisa mendapat alamat otomatis, lalu tekan Pasang.'],
+  razia: ['Razia Kartu', 'Setiap komputer memiliki kartu konfigurasi: alamat IP, subnet mask, gateway, dan DNS. Satu isian yang salah saja membuat komputer tidak bisa terhubung. Periksa setiap kartu, temukan isian yang salah, lalu pasang perbaikannya.'],
   pohon: ['Pohon Diagnosis', 'Laporan gangguan masuk. Pohon diagnosis memeriksa jaringan langkah demi langkah dari perangkat terdekat sampai internet. Buka kartu uji seperlunya dan berhentilah di langkah pertama yang gagal, karena di situlah masalahnya.'],
   acak: ['Pohon Diagnosis', 'Laporan gangguan datang acak. Pakai pohon diagnosis yang sama: periksa langkah demi langkah dan berhenti di langkah pertama yang gagal. Temukan penyebabnya dengan membuka kartu sesedikit mungkin.'],
   wifi: ['Benteng Wi-Fi', 'Wi-Fi sekolah dipakai banyak murid, jadi harus aman dari penyusup. Setiap pengaturan titik akses bisa menjadi celah, misalnya pengamanan lama atau kata sandi yang mudah ditebak. Pilih pengaturan yang aman untuk setiap baris sampai nilai keamanan penuh.'],
@@ -697,7 +697,7 @@ function createLab(root, ctx) {
       onTap(el('button', { class: 'seg-btn', type: 'button' }, '🎲 Masalah acak'), () => { const f = randomFault(ctx.rand); net = f.net; hidden = f; sel = f.dev; tests = 0; draw(); say(msg, 'info', `${label(f.dev)} melapor: "Internetnya tidak bisa!" Temukan masalahnya dengan uji sesedikit mungkin.`); }),
       hidden ? el('span', { class: 'lj-tebak' }, el('b', null, 'Tebak:'), ...Object.entries(FAULTS).map(([k, f]) => onTap(el('button', { class: 'seg-btn', type: 'button' }, f.label), () => {
         if (k !== hidden.fault) { ctx.mistake(); say(msg, 'bad', `Bukan ${f.label.toLowerCase()}. Jalankan uji lain.`); return; }
-        ctx.sound.good(); say(msg, '', `Benar: ${f.label.toLowerCase()} di ${label(hidden.dev)} setelah ${tests} uji. ${f.fix}.`); hidden = null; draw();
+        ctx.sound.good(); say(msg, '', `Benar. ${f.label.toLowerCase()} di ${label(hidden.dev)} setelah ${tests} uji. ${f.fix}.`); hidden = null; draw();
       }))) : null,
       onTap(el('button', { class: 'seg-btn', type: 'button' }, '↩️ Pulihkan semua'), () => { net = makeNet(); hidden = null; tests = 0; draw(); say(msg, 'info', 'Semua pengaturan kembali benar.'); })].filter(Boolean));
   }
@@ -722,8 +722,8 @@ function createTeams(root, ctx) {
     function guess({ net, dev, fault }) {
       wrap.replaceChildren(scoreBar(pts, guesser()));
       let used = 0;
-      const info = el('p', { class: 'reveal hint' }, 'Setiap uji mengurangi poin: 5 uji atau lebih tetap mendapat 1 poin bila tebakan benar.');
-      diagGuess(wrap, ctx, { net, dev, fault, onTest: (t) => { used = t; info.textContent = `${t} uji · poin bila benar: ${Math.max(1, 6 - t)}`; }, done: (right) => {
+      const info = el('p', { class: 'reveal hint' }, 'Setiap uji mengurangi poin: 5 uji atau lebih tetap mendapat 1 poin jika tebakan benar.');
+      diagGuess(wrap, ctx, { net, dev, fault, onTest: (t) => { used = t; info.textContent = `${t} uji · poin jika benar: ${Math.max(1, 6 - t)}`; }, done: (right) => {
         const p = right ? Math.max(1, 6 - used) : 0; pts[guesser()] += p;
         info.textContent = right ? `Tim ${guesser() + 1} benar dengan ${used} uji: +${p}.` : `Tim ${guesser() + 1} belum tepat: masalahnya ${FAULTS[fault].label.toLowerCase()}.`;
         k++; setTimeout(pick, 2800);
