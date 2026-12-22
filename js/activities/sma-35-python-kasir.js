@@ -1,4 +1,4 @@
-// Python di Atas Kertas: Kasir Koperasi — SMA/SMK (16–18 tahun), coding.
+// Python di Atas Kertas, Kasir Koperasi — SMA/SMK (16–18 tahun), coding.
 // Python 3 data types: int, float, str, bool; / always gives a float, // and
 // %, round() rounding half to even, input() giving text, Rudi's "2" + "3"
 // bug and the TypeError, change in notes and coins, and tax in whole rupiah.
@@ -34,7 +34,7 @@ function vtOpts(v) {
 
 export default {
   id: 'sma-35-python-kasir',
-  title: 'Python di Atas Kertas: Kasir Koperasi',
+  title: 'Python di Atas Kertas, Kasir Koperasi',
   topic: 'Tipe data Python (int, float, str, bool), operator /, //, %, round, input() yang menghasilkan teks, konversi tipe, dan keluaran berformat rupiah',
   jenjang: 'sma',
   age: '16–18 th',
@@ -42,11 +42,11 @@ export default {
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Tebak hasil dan tipe ekspresi Python, telusuri program kasir koperasi, hitung pecahan kembalian dengan // dan %, temukan bug "2" + "3", lalu hitung pajak dalam rupiah bulat.',
+  goal: 'Murid menebak hasil dan tipe ekspresi Python, lalu menelusuri program kasir koperasi. Murid juga menghitung pecahan kembalian dengan // dan %, menemukan bug "2" + "3", lalu menghitung pajak dalam rupiah bulat.',
   extraModes: [
-    { id: 'jejak', icon: '🔍', label: 'Penelusur Variabel', desc: 'Ketik masukan pembeli lalu jalankan program kasir baris demi baris. Panel variabel menampilkan nilai dan tipe. Coba juga program Rudi tanpa int()', create: createTrace },
-    { id: 'pajak', icon: '🧮', label: 'Pajak dan Pembulatan', desc: 'Geser nilai bayar: round() dan rumus bilangan bulat berdampingan, nilai yang berbeda disorot.', create: createTax },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak Keluaran', desc: 'Satu tim memilih masukan pembeli, tim lain menebak nilai dan tipe keluaran print.', create: createTeams },
+    { id: 'jejak', icon: '🔍', label: 'Penelusur Variabel', desc: 'Ketik masukan pembeli, lalu jalankan program kasir baris demi baris. Panel variabel menampilkan nilai dan tipe. Coba juga program Rudi tanpa int()', create: createTrace },
+    { id: 'pajak', icon: '🧮', label: 'Pajak dan Pembulatan', desc: 'Geser nilai bayar. Hasil round() dan rumus bilangan bulat tampil berdampingan, dan nilai yang berbeda disorot.', create: createTax },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak Keluaran', desc: 'Satu tim memilih masukan pembeli, dan tim lain menebak nilai dan tipe keluaran print.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act python-kasir jp-main' });
@@ -63,21 +63,21 @@ export default {
       const next = (wait = 3000) => { if (!solved) { solved = true; if (ctx.solved()) setTimeout(render, wait); } };
       const head = (no, judul, tujuan) => wrap.append(misiHead(no, judul, tujuan, '🧾'));
       if (r === 0 || r === 1) {
-        head(1, 'Mesin Tipe', 'Ekspresi masuk ke mesin Python. Ketuk kartu hasil yang tepat: nilainya dan warna tipenya (biru int, hijau float, kuning str, merah bool).');
+        head(1, 'Mesin Tipe', 'Ekspresi masuk ke mesin Python. Ketuk kartu hasil yang tepat, baik nilainya maupun warna tipenya (biru int, hijau float, kuning str, merah bool).');
         typeMachine(wrap, ctx, r === 0 ? EXPR.slice(0, 6) : EXPR.slice(6), () => next());
       } else if (r === 2 || r === 3 || r === 7 || r === 9) {
         const [b, p, u] = r === 2 ? [3, 2, 20000] : r === 3 ? [5, 3, 50000] : r === 7 ? [...V1, uangFor(V1)] : [...V2, uangFor(V2)];
-        head(2, 'Layani Pembeli', `Kalian adalah komputer kasir. Pembeli membeli ${b} buku dan ${p} pulpen, membayar dengan ${rupiah(u)}. Jalankan program baris demi baris: taruh kartu nilai di kotak variabel.`);
+        head(2, 'Layani Pembeli', `Kalian adalah komputer kasir. Pembeli membeli ${b} buku dan ${p} pulpen, membayar dengan ${rupiah(u)}. Jalankan program baris demi baris dengan menaruh kartu nilai di kotak variabel.`);
         serveCustomer(wrap, ctx, b, p, u, () => next(3600));
       } else if (r === 4 || r === 8) {
         const K = r === 4 ? 21650 : laciK;
-        head(3, 'Laci Kembalian', `Kembalian ${rupiah(K)}. Ambil uang dari laci dengan // dan %: lembar terbesar dulu, sebanyak mungkin, lalu hitung sisanya.`);
+        head(3, 'Laci Kembalian', `Kembaliannya ${rupiah(K)}. Ambil uang dari laci dengan // dan %. Ambil lembar terbesar dulu sebanyak mungkin, lalu hitung sisanya.`);
         changeDrawer(wrap, ctx, K, () => next(3600));
       } else if (r === 5) {
         head(4, 'Sabotase Rudi', 'Rudi menghapus int() dari baris masukan. Pembeli mengetik 2 dan 3. Jadilah komputernya dan ramalkan apa yang terjadi.');
         playMachine(wrap, ctx, rudiSteps(), () => next(4200));
       } else {
-        head(5, 'Pajak dan Struk', 'Koperasi menambah pajak 11% (angka contoh) pada bayar = 28350. Jalankan programnya: hati-hati dengan round() dan pembulatan ke genap.');
+        head(5, 'Pajak dan Struk', 'Koperasi menambah pajak 11% (angka contoh) pada bayar = 28350. Jalankan programnya, dan hati-hati dengan round() dan pembulatan ke genap.');
         playMachine(wrap, ctx, taxSteps(), () => next(4200));
       }
     }
@@ -106,7 +106,7 @@ const KIND = { int: 'int', float: 'float', str: 'str', bool: 'bool', err: 'galat
 // Expressions roll in one by one; tap the result card.
 function typeMachine(host, ctx, exprs, done) {
   let k = 0; const made = [];
-  const msg = el('p', { class: 'reveal hint' }, 'Kartu yang sama nilainya tetapi beda warna adalah tipe yang berbeda.');
+  const msg = el('p', { class: 'reveal hint' }, 'Kartu yang nilainya sama tetapi warnanya berbeda memiliki tipe yang berbeda.');
   const machine = el('div', { class: 'jp-mesin' }); const belt = el('div', { class: 'jp-sabuk' }); const tray = el('div', { class: 'jp-baki' });
   function draw() {
     const src = exprs[k]; const v = evalExpr(src); const right = cardOf(v);
@@ -140,7 +140,7 @@ function hintFor(src) {
 function playMachine(host, ctx, { lines, given, boxes, steps }, done) {
   const mem = Object.fromEntries(boxes.map((b) => [b, null])); for (const [n, c] of given) mem[n] = c;
   let k = 0; let cond = null; const screen = [];
-  const msg = el('p', { class: 'reveal hint' }, 'Penunjuk baris ada di baris kuning. Ketuk kartu nilai untuk baris itu.');
+  const msg = el('p', { class: 'reveal hint' }, 'Penunjuk baris ada di baris yang kuning. Ketuk kartu nilai untuk baris itu.');
   const left = el('div', { class: 'jp-kode' }); const right = el('div', { class: 'jp-memori' }); const tray = el('div', { class: 'jp-baki' });
   function draw() {
     const st = steps[k];
@@ -171,11 +171,11 @@ function serveCustomer(host, ctx, b, p, u, done) {
   const alt = rupiahPy(V.kembali).endsWith('.0') ? rupiahPy(V.kembali).slice(0, -2) : `${rupiahPy(V.kembali)}.0`;
   const steps = [
     { line: 0, box: 'total', value: cardOf(V.total), opts: wrongCards(V.total) },
-    { line: 1, box: '?', value: cardOf(c), opts: wrongCards(c), why: c ? 'True: penunjuk melompat ke baris 3.' : 'False: penunjuk melompat ke baris 5 (else).' },
-    { line: c ? 2 : 4, box: 'diskon', value: cardOf(V.diskon), opts: wrongCards(V.diskon), why: c ? 'int dikali float menghasilkan float: kartu hijau muncul.' : '' },
+    { line: 1, box: '?', value: cardOf(c), opts: wrongCards(c), why: c ? 'Hasilnya True, jadi penunjuk melompat ke baris 3.' : 'Hasilnya False, jadi penunjuk melompat ke baris 5 (else).' },
+    { line: c ? 2 : 4, box: 'diskon', value: cardOf(V.diskon), opts: wrongCards(V.diskon), why: c ? 'int dikali float menghasilkan float, jadi kartu hijau muncul.' : '' },
     { line: 5, box: 'bayar', value: cardOf(V.bayar), opts: wrongCards(V.bayar), why: c ? 'Warna hijau menular: int dikurangi float menjadi float.' : '' },
     { line: 6, box: 'kembali', value: cardOf(V.kembali), opts: wrongCards(V.kembali) },
-    { line: 7, box: 'layar', value: { text: outText, kind: 'out' }, opts: [{ text: `Kembalian: ${alt}`, kind: 'out' }, { text: `Kembalian:${rupiahPy(V.kembali)}`, kind: 'out' }, { text: `("Kembalian:", ${rupiahPy(V.kembali)})`, kind: 'out' }], why: `Layar: ${outText}. print memberi satu spasi di antara nilai.` },
+    { line: 7, box: 'layar', value: { text: outText, kind: 'out' }, opts: [{ text: `Kembalian: ${alt}`, kind: 'out' }, { text: `Kembalian:${rupiahPy(V.kembali)}`, kind: 'out' }, { text: `("Kembalian:", ${rupiahPy(V.kembali)})`, kind: 'out' }], why: `Layar menampilkan ${outText}. print memberi satu spasi di antara nilai.` },
   ];
   playMachine(host, ctx, { lines: LAYANI, given: [['buku', cardOf(b)], ['pulpen', cardOf(p)], ['uang', cardOf(u)]], boxes: ['buku', 'pulpen', 'uang', 'total', 'diskon', 'bayar', 'kembali'], steps }, done);
 }
@@ -183,20 +183,20 @@ function rudiSteps() {
   const lines = ['harga_buku = 4500', 'harga_pulpen = 3000', 'jumlah_buku = input("Jumlah buku: ")', 'jumlah_pulpen = input("Jumlah pulpen: ")', 'banyak = jumlah_buku + jumlah_pulpen', 'print("Banyak barang:", banyak)', 'total = harga_buku * jumlah_buku + ...', 'dapat_diskon = total >= 25000'];
   const s = (t) => ({ text: t, kind: 'str' });
   return { lines, given: [['harga_buku', cardOf(4500)], ['harga_pulpen', cardOf(3000)]], boxes: ['harga_buku', 'harga_pulpen', 'jumlah_buku', 'jumlah_pulpen', 'banyak', 'total'], steps: [
-    { line: 2, box: 'jumlah_buku', value: s('"2"'), opts: [{ text: '2', kind: 'int' }, { text: '2.0', kind: 'float' }, s('"jumlah_buku"')], why: 'input() selalu memberi teks: kartu kuning "2".' },
+    { line: 2, box: 'jumlah_buku', value: s('"2"'), opts: [{ text: '2', kind: 'int' }, { text: '2.0', kind: 'float' }, s('"jumlah_buku"')], why: 'input() selalu memberi teks, jadi yang muncul kartu kuning "2".' },
     { line: 3, box: 'jumlah_pulpen', value: s('"3"'), opts: [{ text: '3', kind: 'int' }, { text: '3.0', kind: 'float' }, s('"Jumlah pulpen: "')] },
     { line: 4, box: 'banyak', value: s('"23"'), opts: [{ text: '5', kind: 'int' }, s('"5"'), { text: '23', kind: 'int' }], why: '+ pada dua teks menyambung: "2" + "3" = "23".' },
     { line: 5, box: 'layar', value: { text: 'Banyak barang: 23', kind: 'out' }, opts: [{ text: 'Banyak barang: 5', kind: 'out' }, { text: 'Banyak barang: "23"', kind: 'out' }, { text: 'Banyak barang: 2 3', kind: 'out' }], why: 'Pembeli bingung: dua barang ditulis 23!' },
     { line: 6, box: 'total', value: s('teks 7.500 karakter'), opts: [{ text: '18000', kind: 'int' }, { text: '💥 TypeError', kind: 'err' }, s('"45003000"')], why: '4500 * "2" mengulang teks "2" sebanyak 4500 kali. total menjadi teks sepanjang 7.500 karakter.' },
-    { line: 7, box: '?', warn: true, value: { text: '💥 TypeError', kind: 'err' }, opts: [{ text: 'True', kind: 'bool' }, { text: 'False', kind: 'bool' }, s('"True"')], why: 'Komputer macet: teks tidak bisa dibandingkan dengan bilangan (TypeError). Perbaikannya: int(input(...)).' },
+    { line: 7, box: '?', warn: true, value: { text: '💥 TypeError', kind: 'err' }, opts: [{ text: 'True', kind: 'bool' }, { text: 'False', kind: 'bool' }, s('"True"')], why: 'Komputer macet, karena teks tidak bisa dibandingkan dengan bilangan (TypeError). Perbaikannya adalah int(input(...)).' },
   ] };
 }
 function taxSteps() {
   const lines = ['bayar = 28350', 'pajak = round(bayar * 0.11)', 'bulat = (bayar * 11 + 50) // 100', 'total_akhir = bayar + pajak', 'print("Total akhir:", total_akhir)'];
   const i = (n) => ({ text: String(n), kind: 'int' });
   return { lines, given: [['bayar', i(28350)]], boxes: ['bayar', 'pajak', 'bulat', 'total_akhir'], steps: [
-    { line: 1, box: 'pajak', value: i(3118), opts: [i(3119), { text: '3118.5', kind: 'float' }, { text: '"3118"', kind: 'str' }], bad: (c) => (c.text === '3119' ? 'bayar * 0.11 = 3118.5, dan round() membulatkan .5 ke genap: 3118.' : 'round() memberi int.'), why: 'bayar * 0.11 = 3118.5, dan round() membulatkan .5 ke bilangan genap: 3118.' },
-    { line: 2, box: 'bulat', value: i(3119), opts: [i(3118), { text: '3119.0', kind: 'float' }, { text: '3118.5', kind: 'float' }], why: 'Rumus bilangan bulat selalu membulatkan .5 ke atas: 3119. Tanpa float, tanpa kejutan.' },
+    { line: 1, box: 'pajak', value: i(3118), opts: [i(3119), { text: '3118.5', kind: 'float' }, { text: '"3118"', kind: 'str' }], bad: (c) => (c.text === '3119' ? 'bayar * 0.11 = 3118.5, dan round() membulatkan .5 ke genap menjadi 3118.' : 'round() memberi int.'), why: 'bayar * 0.11 = 3118.5, dan round() membulatkan .5 ke bilangan genap menjadi 3118.' },
+    { line: 2, box: 'bulat', value: i(3119), opts: [i(3118), { text: '3119.0', kind: 'float' }, { text: '3118.5', kind: 'float' }], why: 'Rumus bilangan bulat selalu membulatkan .5 ke atas menjadi 3119. Tanpa float, tidak ada kejutan.' },
     { line: 3, box: 'total_akhir', value: i(31468), opts: [i(31469), { text: '31468.0', kind: 'float' }, { text: '"283503118"', kind: 'str' }] },
     { line: 4, box: 'layar', value: { text: 'Total akhir: 31468', kind: 'out' }, opts: [{ text: 'Total akhir: 31469', kind: 'out' }, { text: 'Total akhir:31468', kind: 'out' }, { text: 'Total akhir: Rp31.468', kind: 'out' }], why: 'Di struk ditulis Rp31.468. Untuk uang, rumus bilangan bulat lebih aman daripada round() pada float.' },
   ] };
@@ -207,7 +207,7 @@ function changeDrawer(host, ctx, K, done) {
   const lines = ['lembar_10000 = kembali // 10000', 'sisa = kembali % 10000', 'lembar_1000 = sisa // 1000', 'sisa = sisa % 1000', 'koin_500 = sisa // 500', 'sisa = sisa % 500', 'koin_100 = sisa // 100', 'sisa = sisa % 100'];
   const P = [10000, 1000, 500, 100]; const NAMA = ['lembar_10000', 'lembar_1000', 'koin_500', 'koin_100'];
   let d = 0; let sisa = K; let n = 0; const got = []; let fin = false;
-  const msg = el('p', { class: 'reveal hint' }, `Baris 1: ambil lembar 10.000 sebanyak mungkin (${K} // 10000), lalu ketuk Hitung sisa.`);
+  const msg = el('p', { class: 'reveal hint' }, `Di baris 1, ambil lembar 10.000 sebanyak mungkin (${K} // 10000), lalu ketuk Hitung sisa.`);
   const left = el('div', { class: 'jp-kode' }); const right = el('div', { class: 'jp-memori' });
   const note = (p, extra = {}) => el('button', { type: 'button', class: `jp-uang u${p}`, ...extra }, p >= 1000 ? `${p / 1000}.000` : String(p));
   function draw() {
@@ -221,15 +221,15 @@ function changeDrawer(host, ctx, K, done) {
   }
   function take(i) {
     if (fin) return;
-    if (i !== d) { ctx.mistake(); shake(right); say(msg, 'bad', `Penunjuk ada di baris ${d * 2 + 1}: ${NAMA[d]}. ${i < d ? 'Pecahan itu sudah selesai.' : 'Ambil pecahan yang lebih besar dulu.'}`); return; }
+    if (i !== d) { ctx.mistake(); shake(right); say(msg, 'bad', `Penunjuk ada di baris ${d * 2 + 1}, yaitu ${NAMA[d]}. ${i < d ? 'Pecahan itu sudah selesai.' : 'Ambil pecahan yang lebih besar dulu.'}`); return; }
     if ((n + 1) * P[d] > sisa) { ctx.mistake(); shake(right); say(msg, 'bad', `Sisa ${sisa} tidak cukup untuk satu ${P[d]} lagi. ${sisa} // ${P[d]} = ${n}.`); return; }
     n++; ctx.sound.tap(); draw();
   }
   function settle() {
     const want = Math.floor(sisa / P[d]);
-    if (n < want) { ctx.mistake(); shake(right); say(msg, 'bad', `Masih cukup untuk ${P[d]} lagi: // mengambil sebanyak mungkin.`); return; }
+    if (n < want) { ctx.mistake(); shake(right); say(msg, 'bad', `Sisanya masih cukup untuk ${P[d]} lagi, dan // mengambil sebanyak mungkin.`); return; }
     got.push(n); sisa %= P[d]; n = 0; d++; ctx.sound.good();
-    if (d === P.length) { fin = true; draw(); say(msg, sisa ? 'hint' : '', `Kembalian ${K}: ${got.map((c, i) => `${c} × ${P[i]}`).join(', ')}${sisa ? `, sisa ${sisa}: koperasi tidak memiliki koin ${sisa}, jadi pembeli perlu diberi tahu` : ''}.`); done(); return; }
+    if (d === P.length) { fin = true; draw(); say(msg, sisa ? 'hint' : '', `Kembalian ${K} terdiri atas ${got.map((c, i) => `${c} × ${P[i]}`).join(', ')}${sisa ? `, dan sisa ${sisa}. Koperasi tidak memiliki koin ${sisa}, jadi pembeli perlu diberi tahu` : ''}.`); done(); return; }
     say(msg, 'hint', `sisa = ${sisa}. Baris ${d * 2 + 1}: ambil ${P[d] >= 1000 ? 'lembar' : 'koin'} ${P[d]} sebanyak mungkin.`); draw();
   }
   draw();
@@ -247,7 +247,7 @@ function createTrace(root, ctx) {
     const field = (i, label) => { const e = el('input', { type: 'text', value: inp[i], maxlength: '8', inputmode: 'decimal', 'aria-label': label }); e.addEventListener('change', () => { inp[i] = e.value.trim().slice(0, 8); draw(); }); return el('label', { class: 'pk-input' }, el('small', null, label), e); };
     wrap.replaceChildren(el('p', { class: 'prompt' }, 'Penelusur variabel'),
       el('div', { class: 'pk-atur' }, field(0, 'Jumlah buku'), field(1, 'Jumlah pulpen'), ver === 'rudi' ? null : field(2, 'Uang pembeli'),
-        el('div', { class: 'seg' }, [['asli', 'program kasir'], ['fix', 'baris 8: total // 10, dengan pecahan uang'], ['rudi', 'Rudi: tanpa int()']].map(([k, t]) => onTap(el('button', { class: `seg-btn ${ver === k ? 'on' : ''}`, type: 'button' }, t), () => { ver = k; draw(); })))), tr);
+        el('div', { class: 'seg' }, [['asli', 'program kasir'], ['fix', 'baris 8 dengan total // 10 dan pecahan uang'], ['rudi', 'Rudi: tanpa int()']].map(([k, t]) => onTap(el('button', { class: `seg-btn ${ver === k ? 'on' : ''}`, type: 'button' }, t), () => { ver = k; draw(); })))), tr);
   };
   draw();
 }
@@ -267,7 +267,7 @@ function createTax(root, ctx) {
         el('div', { class: a !== b ? 'beda' : '' }, el('small', null, '(bayar * 11 + 50) // 100'), el('b', null, String(b))),
         el('div', { class: ra !== rb ? 'beda' : '' }, el('small', null, 'round(bayar, -2)'), el('b', null, String(ra))),
         el('div', { class: ra !== rb ? 'beda' : '' }, el('small', null, '(bayar + 50) // 100 * 100'), el('b', null, String(rb)))),
-      el('p', { class: 'pk-ket' }, `Total akhir dengan round: ${rupiah(bayar + a)} · dengan bilangan bulat: ${rupiah(bayar + b)}. Coba 28350, 21650, 28250, dan 19650.`),
+      el('p', { class: 'pk-ket' }, `Total akhirnya ${rupiah(bayar + a)} dengan round dan ${rupiah(bayar + b)} dengan bilangan bulat. Coba 28350, 21650, 28250, dan 19650.`),
       el('div', { class: 'pk-atur' }, [28350, 21650, 28250, 19650].map((v) => button(String(v), () => { bayar = v; draw(); }))));
   };
   draw();
@@ -281,7 +281,7 @@ function createTeams(root, ctx) {
     function step() {
       if (turn >= total) { finishBoard(wrap, ctx, { title: 'Tebak keluaran selesai', pts, again: () => pickTeams(wrap, 'Tebak Keluaran', start) }); return; }
       const maker = turn % nT; const guesser = (turn + 1) % nT; const inp = [3, 2, 50000];
-      const msg = el('p', { class: 'reveal info' }, `Tim ${maker + 1} memilih masukan pembeli.`); const body = el('div');
+      const msg = el('p', { class: 'reveal info' }, `Tim ${maker + 1}, pilih masukan pembeli.`); const body = el('div');
       const make = () => body.replaceChildren(el('div', { class: 'pk-atur' }, stepper(inp[0], (v) => { inp[0] = v; }, { min: 0, max: 9, label: 'buku' }), stepper(inp[1], (v) => { inp[1] = v; }, { min: 0, max: 9, label: 'pulpen' }),
         el('div', { class: 'seg' }, [20000, 50000, 100000].map((u) => onTap(el('button', { class: `seg-btn ${inp[2] === u ? 'on' : ''}`, type: 'button' }, String(u)), () => { inp[2] = u; make(); })))), button('Masukan siap', guess, 'primary'));
       function guess() {
@@ -289,7 +289,7 @@ function createTeams(root, ctx) {
         say(msg, '', `Tim ${guesser + 1}, tebak nilai dan tipe ${keys.join(' dan ')} untuk ${inp[0]} buku, ${inp[1]} pulpen, uang ${inp[2]}.`);
         const ask1 = () => { if (k >= keys.length) return reveal(); const n = keys[k]; const right = `${show(V[n])} · ${pyType(V[n])}`;
           body.replaceChildren(pyCode(KASIR(), { cls: 'pk-kecil' }), el('p', { class: 'prompt' }, n), el('div', { class: 'seg pk-tebak' }, vtOpts(V[n]).sort().map((o) => onTap(el('button', { class: 'seg-btn', type: 'button' }, o), () => { if (o === right) { got++; ctx.sound.good(); } else ctx.sound.bad(); k++; ask1(); })))); };
-        const reveal = () => { pts[guesser] += got; const out = run(KASIR(), inp.map(String)).out; body.replaceChildren(el('pre', { class: 'pk-keluaran' }, out.join('\n'))); say(msg, got === 2 ? '' : 'bad', `Tim ${guesser + 1} benar ${got} dari 2 (+${got}).`); wrap.querySelector('.pb-skor')?.replaceWith(scoreBar(pts, -1)); turn++; setTimeout(step, 5200); };
+        const reveal = () => { pts[guesser] += got; const out = run(KASIR(), inp.map(String)).out; body.replaceChildren(el('pre', { class: 'pk-keluaran' }, out.join('\n'))); say(msg, got === 2 ? '' : 'bad', `Tim ${guesser + 1} benar ${got} dari 2, jadi mendapat ${got} poin.`); wrap.querySelector('.pb-skor')?.replaceWith(scoreBar(pts, -1)); turn++; setTimeout(step, 5200); };
         ask1();
       }
       wrap.replaceChildren(scoreBar(pts, maker), el('p', { class: 'prompt' }, `Putaran ${turn + 1}`), body, msg);

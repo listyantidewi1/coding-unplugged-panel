@@ -24,12 +24,12 @@ export const PROG = [
     tunjuk: [3], sebab: [2], fixLine: 2, fix: ['piket = ["Ayu", "Bima", "Citra", "Dodi", "Eka"]', 'hari = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"]', 'for i in range(5):', '    print(hari[i], piket[i])'],
     rows: [['p', 'Penjelasan', ['range(1, 6) menghasilkan 1 sampai 5, padahal list 5 anggota hanya memiliki indeks 0 sampai 4', 'list hari lebih pendek daripada list piket', 'print tidak bisa mencetak dua list sekaligus', 'nama "Eka" tidak ada di list hari']],
       ['f', 'Perbaikan baris 3', ['for i in range(5):', 'for i in range(1, 5):', 'for i in range(0, 6):', 'for i in range(1, 7):']],
-      ['k', 'Selain galatnya, apa lagi yang salah?', ['Senin dan Ayu terlewat, karena perulangan mulai dari indeks 1', 'Jumat dicetak dua kali', 'urutan hari terbalik', 'tidak ada yang salah']]] },
+      ['k', 'Selain error-nya, apa lagi yang salah?', ['Senin dan Ayu terlewat, karena perulangan mulai dari indeks 1', 'Jumat dicetak dua kali', 'urutan hari terbalik', 'tidak ada yang salah']]] },
   { id: 'p2', name: 'program2.py', judul: 'Program 2: kasir kantin', jenis: 'KeyError',
     code: ['harga = {"nasi goreng": 12000, "soto": 10000, "es teh": 3000}', 'pesanan = ["soto", "es teh", "Nasi goreng"]', 'total = 0', 'for menu in pesanan:', '    total = total + harga[menu]', 'print("Total:", total)'],
     layar: ['Traceback (most recent call last):', '  File "program2.py", line 5, in <module>', '    total = total + harga[menu]', '                    ~~~~~^^^^^^', "KeyError: 'Nasi goreng'"],
     tunjuk: [4], sebab: [1], fixLine: 1, fix: ['harga = {"nasi goreng": 12000, "soto": 10000, "es teh": 3000}', 'pesanan = ["soto", "es teh", "nasi goreng"]', 'total = 0', 'for menu in pesanan:', '    total = total + harga[menu]', 'print("Total:", total)'],
-    rows: [['p', 'Penjelasan', ['"Nasi goreng" ditulis dengan N kapital, sedangkan kuncinya "nasi goreng"; kunci dictionary harus sama persis', 'harga nasi goreng belum diisi', 'total belum diberi nilai awal', 'dictionary hanya boleh berisi dua menu']],
+    rows: [['p', 'Penjelasan', ['"Nasi goreng" ditulis dengan N kapital, sedangkan kuncinya "nasi goreng", padahal kunci dictionary harus sama persis', 'harga nasi goreng belum diisi', 'total belum diberi nilai awal', 'dictionary hanya boleh berisi dua menu']],
       ['f', 'Perbaikan', ['tulis "nasi goreng" di baris 2, atau pakai harga[menu.lower()]', 'ganti baris 3 menjadi total = 12000', 'hapus "Nasi goreng" dari pesanan tanpa memberi tahu kasir', 'ganti harga[menu] menjadi harga[0]']]] },
   { id: 'p3', name: 'program3.py', judul: 'Program 3: stok koperasi', ket: 'petugas mengetik 12', jenis: 'TypeError', input: ['12'],
     code: ['stok = 40', 'masuk = input("Barang masuk: ")', 'stok = stok + masuk', 'print("Stok sekarang:", stok)'],
@@ -47,15 +47,15 @@ export const PROG = [
     code: ['nilai = int(input("Nilai: "))', 'if nilai >= 75:', '    ket = "Tuntas"', 'print(nilai, ket)'],
     layar: ['Nilai: 60', 'Traceback (most recent call last):', '  File "program5.py", line 4, in <module>', '    print(nilai, ket)', '                 ^^^', "NameError: name 'ket' is not defined. Did you mean: 'set'?"],
     tunjuk: [3], sebab: [1, 2], fixLine: 2, fix: ['nilai = int(input("Nilai: "))', 'if nilai >= 75:', '    ket = "Tuntas"', 'else:', '    ket = "Belum tuntas"', 'print(nilai, ket)'],
-    rows: [['p', 'Penjelasan', ['ket hanya diberi nilai jika nilai ≥ 75; dengan 60, baris 3 dilewati sehingga ket tidak pernah dibuat', 'ket salah ketik, seharusnya set', 'print tidak bisa mencetak teks', 'nilai 60 terlalu kecil untuk int']],
+    rows: [['p', 'Penjelasan', ['ket hanya diberi nilai jika nilai ≥ 75, jadi dengan nilai 60 baris 3 dilewati sehingga ket tidak pernah dibuat', 'ket salah ketik, seharusnya set', 'print tidak bisa mencetak teks', 'nilai 60 terlalu kecil untuk int']],
       ['f', 'Perbaikan', ['tambahkan else: ket = "Belum tuntas"', 'ganti ket menjadi set', 'ganti >= menjadi >', 'hapus baris 1']],
-      ['d', 'Apakah tebakan Did you mean: \'set\'? membantu?', ['tidak: Python hanya mencari nama yang ejaannya mirip; masalahnya jalur program', 'ya: ket memang salah ketik dari set', 'ya: set adalah nama variabel yang benar', 'tidak: set bukan nama di Python']],
+      ['d', 'Apakah tebakan Did you mean: \'set\'? membantu?', ['tidak, Python hanya mencari nama yang ejaannya mirip, sedangkan masalahnya ada di jalur program', 'ya, ket memang salah ketik dari set', 'ya, set adalah nama variabel yang benar', 'tidak, set bukan nama di Python']],
       ['e', 'Mengapa lancar jika guru mengetik 80?', ['baris 3 dijalankan, jadi ket sudah memiliki nilai', '80 adalah bilangan genap', 'Python melewati baris 4', 'int hanya menerima angka di atas 75']]] },
-  { id: 'p6', name: 'program6.py', judul: 'Program 6: barang yang habis', jenis: 'IndentationError',
+  { id: 'p6', name: 'program6.py', judul: 'Program 6, barang yang habis', jenis: 'IndentationError',
     code: ['stok = {"pensil": 3, "buku": 0, "penghapus": 5}', 'print("Barang yang habis:")', 'for barang in stok:', '    if stok[barang] == 0:', '    print(barang)'],
     layar: ['  File "program6.py", line 5', '    print(barang)', '    ^^^^^', "IndentationError: expected an indented block after 'if' statement on line 4"],
     tunjuk: [4], sebab: [4], fixLine: 4, fix: ['stok = {"pensil": 3, "buku": 0, "penghapus": 5}', 'print("Barang yang habis:")', 'for barang in stok:', '    if stok[barang] == 0:', '        print(barang)'],
-    rows: [['p', 'Penjelasan', ['badan if harus menjorok ke dalam; keterangannya menyebut baris 4 karena if di sana menunggu badan', 'dictionary stok tidak boleh berisi 0', 'print tidak boleh dipakai di dalam for', 'baris 4 harus diakhiri titik koma']],
+    rows: [['p', 'Penjelasan', ['badan if harus menjorok ke dalam, dan keterangannya menyebut baris 4 karena if di sana menunggu badan', 'dictionary stok tidak boleh berisi 0', 'print tidak boleh dipakai di dalam for', 'baris 4 harus diakhiri titik koma']],
       ['f', 'Perbaikan', ['tambahkan empat spasi di awal baris 5', 'hapus titik dua di baris 4', 'pindahkan baris 5 ke atas baris 3', 'ganti == menjadi =']],
       ['b', 'Mengapa "Barang yang habis:" pun tidak tampil?', ['Python memeriksa tata tulis seluruh berkas sebelum menjalankan baris pertama', 'baris 2 juga salah indentasi', 'print hanya bekerja di dalam for', 'stok habis sebelum baris 2']]] },
 ];
@@ -104,14 +104,14 @@ const outView = (R, p) => el('pre', { class: 'pg-layar ok' }, [...(p.input ? [`$
 // cause upwards, and write the prescription. One patient shows no symptoms.
 const T42 = 'Seret kartu gejala, ketuk baris yang ditunjuk dan baris penyebab, lalu beri resep.';
 const HEAD42 = {
-  rapor: ['Baca Rekam Medis', 'Enam program sekolah berhenti dengan pesan error berbahasa Inggris. Pesan itu disebut traceback, dan dibaca dari bawah: baris terakhir adalah gejala (jenis error), di atasnya baris tempat program berhenti, lalu baris pemanggilnya. Baca traceback rapor.py, lalu beri resep perbaikannya.', 'Pasien pertama: rapor.py!'],
+  rapor: ['Baca Rekam Medis', 'Enam program sekolah berhenti dengan pesan error berbahasa Inggris. Pesan itu disebut traceback, dan dibaca dari bawah. Baris terakhir adalah gejala (jenis error). Di atasnya ada baris tempat program berhenti, lalu baris pemanggilnya. Baca traceback rapor.py, lalu beri resep perbaikannya.', 'Pasien pertama: rapor.py!'],
   p1: ['Pasien 1: Jadwal Piket', T42, 'Hari Jumat membuat program pingsan!'],
   p2: ['Pasien 2: Kasir Kantin', T42, '"Nasi goreng" tidak dikenali!'],
   p3: ['Pasien 3: Stok Koperasi', T42, 'Petugas mengetik 12…'],
   p4: ['Pasien 4: Rata-rata Kelas', T42, 'Kelas X-2 belum memiliki nilai!'],
   p5: ['Pasien 5: Keterangan Tuntas', T42, 'Guru mengetik 60…'],
   p6: ['Pasien 6: Barang Habis', T42, 'Tidak ada keluaran sama sekali!'],
-  rapat: ['Rapat Dokter', 'Setelah memeriksa keenam pasien, para dokter mencari pola: ada error yang ketahuan sebelum program berjalan, ada yang muncul ketika berjalan, dan ada yang tidak menimbulkan pesan sama sekali. Kelompokkan keenam pasien menurut pola penyakitnya.', 'Pola apa yang sama?'],
+  rapat: ['Rapat Dokter', 'Setelah memeriksa keenam pasien, para dokter mencari pola. Ada error yang ketahuan sebelum program berjalan, ada yang muncul ketika berjalan, dan ada yang tidak menimbulkan pesan sama sekali. Kelompokkan keenam pasien menurut pola penyakitnya.', 'Pola apa yang sama?'],
   sunyi: ['Pasien Tanpa Gejala', 'Program iuran tidak menampilkan pesan error, tetapi hasilnya salah. Bug tanpa gejala dicari dengan titik periksa, yaitu print yang menampilkan isi variabel di tengah program. Pasang paling banyak tiga titik periksa untuk mengepung bug.', 'Iuran 143000, bendahara 71000. Tanpa pesan error!'],
   bos: ['Pasien yang Bandel', 'Petugas mengetik "dua belas" alih-alih angka, sehingga int() gagal. Program yang tangguh tidak berhenti, tetapi meminta ulang sampai masukannya benar. Rakit program yang meminta ulang sampai petugas mengetik angka.', 'Petugas mengetik "dua belas"!'],
 };
@@ -127,7 +127,7 @@ const slot42 = (k) => el('span', { class: 'ug42-slot', 'data-drop': k }, '?');
 
 // One patient: symptom card, pointed lines, cause line, prescription card.
 function patientRound(area, ctx, { oops, done }, p, { rapor = false } = {}) {
-  const msg = msg42('Baca dari bawah: seret kartu gejala (jenis error) ke papan pasien.');
+  const msg = msg42('Baca dari bawah. Seret kartu gejala (jenis error) ke papan pasien.');
   let step = 'jenis'; const got = []; const cause = [];
   const bed = el('div', { class: 'ug42-ranjang', 'data-id': p.id, 'data-langkah': step }); const scr = el('div', { class: 'ug42-kolom' });
   const jSlot = slot42('jenis'); const rSlot = slot42('resep');
@@ -146,13 +146,13 @@ function patientRound(area, ctx, { oops, done }, p, { rapor = false } = {}) {
     if (!s.classList.contains('ug42-slot') || s.classList.contains('isi')) return;
     if (s.dataset.drop !== step) { say(msg, 'info', step === 'jenis' ? 'Kartu ini untuk papan Gejala.' : 'Kartu ini untuk papan Resep.'); return; }
     if (step === 'jenis') {
-      if (card.dataset.drag !== p.jenis) { oops(); shake(card); say(msg, 'bad', 'Baca baris paling bawah traceback: di sana tertulis jenis galatnya.'); return; }
+      if (card.dataset.drag !== p.jenis) { oops(); shake(card); say(msg, 'bad', 'Baca baris paling bawah traceback. Di sana tertulis jenis error-nya.'); return; }
       fill(jSlot, p.jenis); jSlot.classList.add('isi'); fill(tray); ctx.sound.tap(); step = 'lokasi'; draw();
-      say(msg, 'info', rapor ? 'Ketuk baris yang ditunjuk traceback, mulai dari baris File paling atas: pemanggil dulu, lalu tempat Python berhenti.' : p.tunjuk.length > 1 ? 'Ketuk baris yang ditunjuk traceback, mulai dari baris File paling atas.' : 'Ketuk baris yang ditunjuk traceback (lihat "line …").');
+      say(msg, 'info', rapor ? 'Ketuk baris yang ditunjuk traceback, mulai dari baris File paling atas. Ketuk pemanggilnya dulu, lalu tempat Python berhenti.' : p.tunjuk.length > 1 ? 'Ketuk baris yang ditunjuk traceback, mulai dari baris File paling atas.' : 'Ketuk baris yang ditunjuk traceback (lihat "line …").');
       return;
     }
     const k = card.dataset.drag;
-    if (k !== 'r0') { oops(); shake(card); say(msg, 'bad', `Resep ini tidak menyembuhkan. Ingat penyebabnya: ${sebabOf(p)}.`); return; }
+    if (k !== 'r0') { oops(); shake(card); say(msg, 'bad', `Resep ini tidak menyembuhkan. Ingat, penyebabnya adalah ${sebabOf(p)}.`); return; }
     fill(rSlot, resepOf(p)[0]); rSlot.classList.add('isi'); tray.remove(); ctx.sound.good(); step = 'sembuh'; draw();
     fill(scr, el('small', null, 'Setelah diobati:'), outView(runFix(p), p));
     const ks = konsulOf(p);
@@ -167,9 +167,9 @@ function patientRound(area, ctx, { oops, done }, p, { rapor = false } = {}) {
   function tap(i) {
     if (step === 'lokasi') {
       const want = p.tunjuk[got.length];
-      if (i !== want) { oops(); say(msg, 'bad', got.length === 0 && p.tunjuk.length > 1 ? `Baris ${i + 1} bukan. Baca baris "File …, line …" yang paling atas.` : `Baris ${i + 1} bukan. Cari "line …" pada baris File berikutnya.`); return; }
+      if (i !== want) { oops(); say(msg, 'bad', got.length === 0 && p.tunjuk.length > 1 ? `Belum tepat, bukan baris ${i + 1}. Baca baris "File …, line …" yang paling atas.` : `Belum tepat, bukan baris ${i + 1}. Cari "line …" pada baris File berikutnya.`); return; }
       got.push(i); ctx.sound.tap();
-      if (got.length < p.tunjuk.length) { draw(); say(msg, 'info', 'Tepat. Sekarang baris File berikutnya.'); return; }
+      if (got.length < p.tunjuk.length) { draw(); say(msg, 'info', 'Tepat. Sekarang ketuk baris File berikutnya.'); return; }
       if (rapor) {
         step = 'nilai'; draw(); say(msg, 'info', 'Python berhenti di baris 4, di dalam cetak, yang dipanggil baris 7. Isi nilai variabel ketika error terjadi.');
         fill(extra, fillBoard(ctx, { oops, msg, view: rowsView([['nama = ', '_'], ['nilai = ', '_']]), chips: ['"Ayu"', '85', '"85"', '"Bima"', '78'], want: ['"Ayu"', '85'],
@@ -177,12 +177,12 @@ function patientRound(area, ctx, { oops, done }, p, { rapor = false } = {}) {
           done: () => { fill(extra); step = 'resep'; draw(); say(msg, 'info', 'nilai adalah int, sedangkan nama + ": " adalah teks. Seret resep untuk baris 4.'); chips(ctx.rand.shuffle(resepOf(p).map((t, j) => [`r${j}`, t]))); } }));
         return;
       }
-      step = 'sebab'; draw(); say(msg, 'info', `Python berhenti di baris ${p.tunjuk.map((x) => x + 1).join(' lalu ')}. Sekarang telusuri ke atas: ketuk baris penyebab, yaitu baris yang harus diobati.`);
+      step = 'sebab'; draw(); say(msg, 'info', `Python berhenti di baris ${p.tunjuk.map((x) => x + 1).join(' lalu ')}. Sekarang telusuri ke atas. Ketuk baris penyebab, yaitu baris yang harus diobati.`);
       return;
     }
     if (!p.sebab.includes(i)) { oops(); say(msg, 'bad', p.tunjuk.includes(i) ? `Baris ${i + 1} adalah tempat Python berhenti. Dari mana nilai yang salah berasal?` : `Baris ${i + 1} bukan penyebabnya. Telusuri nilai yang dipakai di baris yang ditunjuk.`); return; }
     cause.push(...p.sebab); ctx.sound.good(); step = 'resep'; draw();
-    say(msg, 'info', `Penyebabnya baris ${p.sebab.map((x) => x + 1).join('–')}. Seret kartu resep yang menyembuhkan.`);
+    say(msg, 'info', `Penyebabnya adalah baris ${p.sebab.map((x) => x + 1).join('–')}. Seret kartu resep yang menyembuhkan.`);
     chips(ctx.rand.shuffle(resepOf(p).map((t, j) => [`r${j}`, t])));
   }
   chips(jenisChips(ctx, p.jenis).map((j) => [j, j]));
@@ -191,21 +191,21 @@ function patientRound(area, ctx, { oops, done }, p, { rapor = false } = {}) {
 }
 
 // Misi 4: three questions, tap every patient that fits.
-export const RAPAT = [['Ketahuan sebelum satu baris pun berjalan', ['p6'], 'Program 6 tidak mencetak apa pun, bahkan baris 2: Python memeriksa tata tulis seluruh berkas dulu.'],
-  ['Hanya sakit untuk data tertentu', ['p2', 'p4', 'p5'], 'Program 2, 4, 5 sehat untuk data lain: "nasi goreng", kelas yang memiliki nilai, nilai 80.'],
-  ['Baris yang ditunjuk berbeda dengan baris yang diobati', ['p1', 'p2', 'p3', 'p4', 'p5'], 'Lima dari enam! Baris yang ditunjuk adalah tempat Python berhenti; penyebabnya sering di atasnya.']];
+export const RAPAT = [['Ketahuan sebelum satu baris pun berjalan', ['p6'], 'Program 6 tidak mencetak apa pun, bahkan baris 2, karena Python memeriksa tata tulis seluruh berkas dulu.'],
+  ['Hanya sakit untuk data tertentu', ['p2', 'p4', 'p5'], 'Program 2, 4, dan 5 sehat untuk data lain, misalnya "nasi goreng", kelas yang memiliki nilai, dan nilai 80.'],
+  ['Baris yang ditunjuk berbeda dengan baris yang diobati', ['p1', 'p2', 'p3', 'p4', 'p5'], 'Lima dari enam! Baris yang ditunjuk adalah tempat Python berhenti, sedangkan penyebabnya sering ada di atasnya.']];
 function rapatRound(area, ctx, { oops, done }) {
   const msg = msg42('Ketuk setiap pasien yang cocok dengan pertanyaan rapat.'); let q = 0; const on = new Set(); const box = el('div', { class: 'ug42-kolom' });
-  const draw = () => fill(box, el('div', { class: 'ug42-soal' }, `Rapat ${q + 1} dari 3: ${RAPAT[q][0]}`), el('div', { class: 'ug42-pasien-pasien', 'data-papan': String(q) }, PROG.slice(1).map((p, n) => onTap(el('button', { type: 'button', class: `ug42-pk ${on.has(p.id) ? 'on' : ''}`, 'data-k': p.id },
+  const draw = () => fill(box, el('div', { class: 'ug42-soal' }, `Rapat ${q + 1} dari 3 · ${RAPAT[q][0]}`), el('div', { class: 'ug42-pasien-pasien', 'data-papan': String(q) }, PROG.slice(1).map((p, n) => onTap(el('button', { type: 'button', class: `ug42-pk ${on.has(p.id) ? 'on' : ''}`, 'data-k': p.id },
     el('b', null, `🛏️ Pasien ${n + 1}`), el('span', null, p.judul.replace(/^Program \d: /, '')), el('code', null, p.jenis), el('small', null, `ditunjuk ${p.tunjuk.map((x) => x + 1).join(', ')} · penyebab ${p.sebab.map((x) => x + 1).join('–')}`)), () => tap(p.id)))));
   function tap(id) {
     if (q >= RAPAT.length || on.has(id)) return; const want = RAPAT[q][1];
     if (!want.includes(id)) { oops(); say(msg, 'bad', 'Pasien ini tidak cocok. Ingat lagi gejala dan penyebabnya.'); return; }
     on.add(id); ctx.sound.tap();
-    if (on.size < want.length) { draw(); say(msg, 'info', 'Tepat. Masih ada?'); return; }
+    if (on.size < want.length) { draw(); say(msg, 'info', 'Tepat. Apakah masih ada lagi?'); return; }
     const fact = RAPAT[q][2];
     if (q + 1 < RAPAT.length) { q++; on.clear(); draw(); say(msg, 'info', fact); return; }
-    draw(); q++; say(msg, '', `${fact} Pelajarannya: telusuri ke atas mencari asal nilai yang salah.`); done();
+    draw(); q++; say(msg, '', `${fact} Pelajarannya, telusuri ke atas mencari asal nilai yang salah.`); done();
   }
   draw();
   area.append(box, msg);
@@ -236,15 +236,15 @@ function sunyiRound(area, ctx, { oops, done }) {
     cps.push({ L: i, v, ok }); sel = null; fill(pick); sus = curiga(cps);
     log.append(el('span', { class: `ug42-cp ${ok ? 'cocok' : 'beda'}` }, `setelah ${i + 1}: ${v} = ${fmtNum(a)} | ${fmtNum(b)} ${ok ? '✓' : '✗'}`)); ctx.sound.tap();
     if (sus.length === 1) { draw(); found(); return; }
-    if (cps.length >= 3) { oops(); cps = []; sus = Array.from({ length: 16 }, (_, k) => k); fill(log); draw(); say(msg, 'bad', 'Tiga titik periksa habis, bug belum terkepung. Mulai lagi: periksa variabel yang bergantung pada bagian yang dicurigai.'); return; }
-    draw(); say(msg, 'info', ok ? `Cocok: baris yang menentukan ${v} sehat. Tersangka tinggal ${sus.length} baris.` : `Beda! Bug ada di baris yang menentukan ${v}. Tersangka tinggal ${sus.length} baris.`);
+    if (cps.length >= 3) { oops(); cps = []; sus = Array.from({ length: 16 }, (_, k) => k); fill(log); draw(); say(msg, 'bad', 'Tiga titik periksa sudah habis, tetapi bug belum terkepung. Mulai lagi dengan memeriksa variabel yang bergantung pada bagian yang dicurigai.'); return; }
+    draw(); say(msg, 'info', ok ? `Nilainya cocok, jadi baris yang menentukan ${v} sehat. Tersangka tinggal ${sus.length} baris.` : `Nilainya berbeda! Bug ada di baris yang menentukan ${v}. Tersangka tinggal ${sus.length} baris.`);
   }
   function found() {
-    say(msg, 'info', `Bug terkepung dengan ${cps.length} titik periksa: baris 5. orang // 40 + 1 selalu menambah satu bus. Tulis resepnya.`);
-    fill(pick, fillBoard(ctx, { oops, msg, view: codeFill([['bus = (orang + ', '_', ') // 40']], { labels: ['5'] }), chips: ['39', '40', '1', '0'], want: ['39'], hints: ['Pembulatan ke atas: tambahkan 39 sebelum dibagi 40, jadi 40 orang tetap 1 bus dan 41 orang menjadi 2.'],
-      done: () => { const R = runPy(IURAN(37, true), { limit: 2000 }); say(msg, 'info', `${R.out[0]}. Sama dengan bendahara! Mengapa tahun lalu tidak ketahuan?`);
-        fill(pick, el('pre', { class: 'mk-layar' }, R.out[0]), fillBoard(ctx, { oops, msg, view: rowsView([['40 orang: 40 // 40 + 1 = ', '_', ' bus'], ['35 orang: 35 // 40 + 1 = ', '_', ' bus']]), chips: ['2', '1', '0'], want: ['2', '1'], hints: ['40 // 40 = 1, ditambah 1.', '35 // 40 = 0, ditambah 1: kebetulan benar.'],
-          done: () => { say(msg, '', 'Bug hanya muncul untuk 40, 80, 120 orang. Membagi dua: 4 titik periksa cukup untuk 16 baris, sekitar 10 untuk 1.000 baris.'); done(); } })); } }));
+    say(msg, 'info', `Bug terkepung dengan ${cps.length} titik periksa, yaitu di baris 5. Rumus orang // 40 + 1 selalu menambah satu bus. Tulis resepnya.`);
+    fill(pick, fillBoard(ctx, { oops, msg, view: codeFill([['bus = (orang + ', '_', ') // 40']], { labels: ['5'] }), chips: ['39', '40', '1', '0'], want: ['39'], hints: ['Untuk membulatkan ke atas, tambahkan 39 sebelum dibagi 40, jadi 40 orang tetap 1 bus dan 41 orang menjadi 2.'],
+      done: () => { const R = runPy(IURAN(37, true), { limit: 2000 }); say(msg, 'info', `Hasilnya ${R.out[0]}, sama dengan catatan bendahara! Mengapa tahun lalu tidak ketahuan?`);
+        fill(pick, el('pre', { class: 'mk-layar' }, R.out[0]), fillBoard(ctx, { oops, msg, view: rowsView([['40 orang: 40 // 40 + 1 = ', '_', ' bus'], ['35 orang: 35 // 40 + 1 = ', '_', ' bus']]), chips: ['2', '1', '0'], want: ['2', '1'], hints: ['40 // 40 = 1, ditambah 1.', '35 // 40 = 0, ditambah 1, jadi kebetulan benar.'],
+          done: () => { say(msg, '', 'Bug hanya muncul untuk 40, 80, dan 120 orang. Dengan membagi dua, 4 titik periksa cukup untuk 16 baris, dan sekitar 10 untuk 1.000 baris.'); done(); } })); } }));
   }
   draw();
   area.append(el('div', { class: 'ug42-dua' }, left, right), msg);
@@ -264,12 +264,12 @@ function bosRound(area, ctx, { oops, done }) {
     if (card.dataset.drag !== 'ValueError') { oops(); shake(card); say(msg, 'bad', 'Jenis datanya sudah benar (teks ke int), tetapi isi teksnya bukan angka.'); return; }
     fill(jSlot, 'ValueError'); jSlot.classList.add('isi'); tray.remove(); ctx.sound.good();
     scr.append(el('b', { class: 'mk-galat' }, "\nValueError: invalid literal for int() with base 10: 'dua belas'"));
-    say(msg, 'info', 'Rakit program yang meminta ulang: while True, try, break, dan except ValueError.');
+    say(msg, 'info', 'Rakit program yang meminta ulang dengan while True, try, break, dan except ValueError.');
     fill(left, tileSlots(ctx, { oops, msg, build: BANDEL, tiles: [['try', 'try:'], ['masuk', 'masuk = int(input("Barang masuk: "))'], ['break', 'break'], ['exc', 'except ValueError:'], ['cetak', 'print("Ketik angka bulat!")'],
-      ['semua', 'except:', 'except tanpa nama error menangkap semua error, termasuk salah ketik, sehingga bug lain tersembunyi.'], ['lanjut', 'continue', 'continue mengulang dari atas; di sini kita perlu keluar dari perulangan.']],
+      ['semua', 'except:', 'except tanpa nama error menangkap semua error, termasuk salah ketik, sehingga bug lain tersembunyi.'], ['lanjut', 'continue', 'continue mengulang dari atas, padahal di sini kita perlu keluar dari perulangan.']],
       onFull: () => { say(msg, 'info', 'Petugas mengetik "dua belas", "12,5", lalu "12"…');
         const R = runPy(BANDEL_KODE, { limit: 5000, input: ['dua belas', '12,5', '12'] });
-        play(scr, ['dua belas', '12,5', '12'].flatMap((x, i) => [`Barang masuk: ${x}`, R.out[i]]), { gap: 420, end: () => { say(msg, '', 'Pasien bandel sembuh: dua kali diminta ulang, lalu Stok sekarang: 52. Tangkap hanya error yang kamu duga (ValueError).'); done(); } }); } }));
+        play(scr, ['dua belas', '12,5', '12'].flatMap((x, i) => [`Barang masuk: ${x}`, R.out[i]]), { gap: 420, end: () => { say(msg, '', 'Pasien bandel sembuh. Petugas dua kali diminta mengetik ulang, lalu layar menampilkan Stok sekarang: 52. Tangkap hanya error yang kamu duga (ValueError).'); done(); } }); } }));
   });
   area.append(el('div', { class: 'ug42-dua' }, left, el('div', { class: 'ug42-kolom' }, scr, host)), msg);
 }
@@ -284,10 +284,10 @@ export default {
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Baca traceback dari bawah, ketuk baris yang ditunjuk dan baris penyebabnya untuk enam program yang gagal, lalu temukan bug program iuran yang tidak memunculkan pesan error dengan titik periksa.',
+  goal: 'Murid membaca traceback dari bawah, lalu mengetuk baris yang ditunjuk dan baris penyebabnya untuk enam program yang gagal. Murid juga menemukan bug program iuran yang tidak memunculkan pesan error dengan titik periksa.',
   extraModes: [
     { id: 'periksa', icon: '📍', label: 'Titik Periksa', desc: 'Ketuk baris program iuran untuk memasang titik periksa, bandingkan nilainya dengan catatan bendahara, dan persempit bagian yang dicurigai.', create: createCheck },
-    { id: 'giliran', icon: '🧯', label: 'Bank Program Bergalat', desc: 'Satu tim memilih program, tim lain menebak jenis error, baris yang ditunjuk, dan baris penyebabnya sebelum traceback dibuka.', create: createTeams },
+    { id: 'giliran', icon: '🧯', label: 'Bank Program Bergalat', desc: 'Satu tim memilih program, dan tim lain menebak jenis error, baris yang ditunjuk, dan baris penyebabnya sebelum traceback dibuka.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act ug42-main' });
@@ -333,7 +333,7 @@ function createCheck(root, ctx) {
             cps.push({ L: at, v, got, want, ok: got === want }); at = null; ctx.sound.tap(); draw();
           })))),
           el('table', { class: 'pg-tabel' }, el('tr', null, ['#', 'setelah baris', 'variabel', 'di program', 'catatan', ''].map((h) => el('th', null, h))), cps.map((c, i) => el('tr', { class: c.ok ? 'lulus' : 'gagal' }, el('td', null, String(i + 1)), el('td', null, String(c.L + 1)), el('td', null, el('code', null, c.v)), el('td', null, pyRepr(c.got)), el('td', null, fmtNum(c.want)), el('td', null, c.ok ? '✓ sesuai' : '✗ tidak sesuai')))),
-          el('p', { class: 'pg-ringkas' }, cps.length ? `Titik periksa: ${cps.length} · masih dicurigai: ${sus.length === 16 ? 'semua baris' : sus.length ? `baris ${sus.map((i) => i + 1).join(', ')}` : 'tidak ada'}` : 'Belum ada titik periksa. Semua baris 1–16 dicurigai.'),
+          el('p', { class: 'pg-ringkas' }, cps.length ? `Ada ${cps.length} titik periksa · yang masih dicurigai ${sus.length === 16 ? 'semua baris' : sus.length ? `baris ${sus.map((i) => i + 1).join(', ')}` : 'tidak ada'}` : 'Belum ada titik periksa. Semua baris 1–16 dicurigai.'),
           sus.length === 1 && !fixed ? el('p', { class: 'reveal good' }, `Tinggal baris ${sus[0] + 1} yang dicurigai.`) : null,
           el('div', { class: 'pg-atur' }, stepper(murid, (v) => { murid = v; cps = []; at = null; draw(); }, { min: 1, max: 160, label: 'murid' }), el('span', { class: 'pg-ket' }, `orang = ${murid + 3} · bus di program ${R.vars.bus} · seharusnya ${B.vars.bus}`)),
           el('div', { class: 'kode-baris' }, button(fixed ? '↩ Kembalikan baris 5 lama' : '🔧 Perbaiki baris 5', () => { fixed = !fixed; cps = []; at = null; draw(); }), button('↺ Ulang', () => { cps = []; at = null; draw(); })))));
@@ -362,7 +362,7 @@ function createTeams(root, ctx) {
       const okA = (k, v, right) => (k === 's' ? p.sebab.map((x) => String(x + 1)).includes(v) : v === right);
       const draw = () => {
         const all = Q.every(([k]) => k in ans);
-        wrap.replaceChildren(scoreBar(pts, who), el('p', { class: 'prompt' }, `Tim ${who + 1}, diagnosis ${p.name}${p.ket ? ` (${p.ket})` : ''}`),
+        wrap.replaceChildren(scoreBar(pts, who), el('p', { class: 'prompt' }, `Tim ${who + 1}, buat diagnosis ${p.name}${p.ket ? ` (${p.ket})` : ''}`),
           el('div', { class: 'pg-dua' }, pyCode(p.code, { cls: 'pg-kecil', warn: all ? p.sebab : [] }), all ? layarView(p.layar, ['jenis', 'lokasi']) : el('p', { class: 'pg-tutup' }, 'Traceback masih ditutup')),
           el('div', { class: 'sk-baris-baris pg-isi' }, Q.map(([k, label, o, right]) => el('div', { class: `sk-baris ${k in ans ? `beres ${okA(k, ans[k], right) ? '' : 'pg-baris-salah'}` : ''}` }, el('span', null, label), k in ans ? el('b', { class: okA(k, ans[k], right) ? 'pg-benar' : 'pg-salah' }, okA(k, ans[k], right) ? `${ans[k]} ✓` : `${ans[k]} ✗ (${right}${k === 's' && p.sebab.length > 1 ? `–${p.sebab[1] + 1}` : ''})`) : el('div', { class: 'seg' }, o.map((v) => onTap(el('button', { class: 'seg-btn', type: 'button' }, v), () => { ans[k] = v; if (okA(k, v, right)) { pts[who]++; ctx.sound.good(); } else ctx.sound.bad(); draw(); })))))),
           ...(all ? [el('div', { class: 'kode-baris' }, button('Lanjut ➜', () => { t++; step(); }, 'primary'))] : []));

@@ -26,7 +26,7 @@ const BODY = {
 BODY.rudi = BODY.bersarang.map((x, i) => (i === 3 ? '    for j in range(len(kode)):' : x));
 BODY.rudi2 = BODY.rudi.map((x, i) => (i === 5 ? '        if i != j and kode[i] == kode[j]:' : x));
 // [id, label, labels for the code lines, growth]
-export const VERSI = [['bersarang', 'versi bersarang (soal 1)', lab('', 8), 'kuadrat'], ['rudi', 'bug Rudi (soal 2a)', lab('', 8), 'kuadrat'], ['rudi2', 'bug Rudi diubah (soal 2b)', lab('', 8), 'kuadrat'], ['set', 'versi set (soal 3)', lab('', 8), 'linear'],
+export const VERSI = [['bersarang', 'versi bersarang (soal 1)', lab('', 8), 'kuadrat'], ['rudi', 'bug Rudi (soal 2a)', lab('', 8), 'kuadrat'], ['rudi2', 'bug Rudi diubah', lab('', 8), 'kuadrat'], ['set', 'versi set (soal 3)', lab('', 8), 'linear'],
   ['A', 'potongan A', ['kode', ...BODY.A.map((_, i) => `A${i + 1}`)], 'kuadrat'], ['B', 'potongan B', ['kode', ...BODY.B.map((_, i) => `B${i + 1}`)], 'kuadrat'], ['C', 'potongan C', ['kode', ...BODY.C.map((_, i) => `C${i + 1}`)], 'n log n'], ['D', 'potongan D', ['kode', 'D1'], 'linear']];
 export const linesOf = (id, data = KODE) => [KL(data), ...BODY[id]];
 const verOf = (id) => VERSI.find((v) => v[0] === id);
@@ -92,15 +92,15 @@ export function duaSekolah() {
 // opponent is the announcement clock: 512.000 codes in one minute.
 const HEAD43 = {
   jalan: ['Jalankan Si Bersarang', 'Server pendaftaran harus menemukan kode kembar di antara 512.000 kode dalam 1 menit. Program pertama memakai perulangan bersarang: setiap kode dibandingkan dengan semua kode sesudahnya. Satu token berarti satu perbandingan. Jadilah mesinnya dan bayar satu token untuk setiap perbandingan.', '512.000 kode harus beres dalam 1 menit!'],
-  menara: ['Menara Token', 'Pada perulangan bersarang, banyak token naik hampir empat kali lipat setiap kali datanya dua kali lebih banyak. Hitung token untuk data yang makin besar.', 'Datanya akan jauh lebih besar…'],
+  menara: ['Menara Token', 'Pada perulangan bersarang, jumlah token naik hampir empat kali lipat setiap kali datanya dua kali lebih banyak. Hitung token untuk data yang makin besar.', 'Datanya akan jauh lebih besar…'],
   rudi: ['Bug Rudi', 'Rudi mengetik ulang programnya dengan terburu-buru dan mengubah satu baris, sehingga setiap kode juga dibandingkan dengan dirinya sendiri. Temukan baris yang salah, ramalkan hasilnya, lalu jalankan versi Rudi.', 'Rudi mengetik ulang terburu-buru!'],
-  laci: ['Laci Ajaib set', 'set di Python bekerja seperti laci ajaib: kode langsung disimpan di lacinya, dan memeriksa apakah kode sudah ada cukup membuka satu laci. Masukkan setiap kode ke laci angka terakhirnya. Satu laci berarti satu token.', 'Masih membuka semua kartu?'],
+  laci: ['Laci Ajaib set', 'set di Python bekerja seperti laci ajaib. Kode langsung disimpan di lacinya, dan memeriksa apakah kode sudah ada cukup membuka satu laci. Masukkan setiap kode ke laci angka terakhirnya. Satu laci berarti satu token.', 'Masih membuka semua kartu?'],
   jam: ['Lawan Jam Pengumuman', 'Waktu pengumuman hanya 1 menit. Perkirakan waktu kedua program untuk 1.000 sampai 8.000 kode, lalu adu dengan Jam Pengumuman.', 'Waktu hanya 1 menit (60.000 ms)!'],
   cepat: ['Komputer 10 Kali Lebih Cepat', 'Ada yang mengusulkan membeli komputer 10 kali lebih cepat. Bandingkan hasilnya dengan mengganti algoritma bersarang menjadi set.', '"Beli komputer baru saja!"'],
   buru: ['Buru Perulangan Tersembunyi', 'Perulangan bisa bersembunyi di satu kata. Misalnya, k in sudah pada list diam-diam memeriksa seluruh list satu per satu. Ketuk bagian kode yang diam-diam memeriksa seluruh list.', 'Perulangan bisa bersembunyi di satu kata!'],
   urut: ['Urutan Balapan', 'Ada beberapa cara lain untuk mencari kode kembar, misalnya mengurutkan dulu lalu membandingkan tetangga. Hitung langkah potongan C dan D, lalu urutkan semua potongan dari yang tercepat.', 'Siapa juara untuk 512.000 kode?'],
-  adu: ['Adu Versi Tercepat', 'Dua sekolah ingin tahu pendaftar yang mendaftar di keduanya. Susun fungsi di_dua_sekolah yang paling sedikit langkahnya dengan memakai set.', 'SMA A 3.000 dan SMA B 4.000 pendaftar!'],
-  bos: ['Penghitung Kemunculan', 'Dictionary bisa menghitung berapa kali setiap kode muncul dalam sekali jalan. Jadilah dictionary hitung: catat setiap kode yang datang.', 'Berapa kali setiap kode muncul?'],
+  adu: ['Adu Versi Tercepat', 'Dua sekolah ingin tahu pendaftar yang mendaftar di keduanya. Susun fungsi di_dua_sekolah yang paling sedikit langkahnya dengan memakai set.', 'Ada 3.000 pendaftar di SMA A dan 4.000 di SMA B!'],
+  bos: ['Penghitung Kemunculan', 'Dictionary bisa menghitung berapa kali setiap kode muncul dalam sekali jalan. Jadilah dictionary hitung, yaitu catat setiap kode yang datang.', 'Berapa kali setiap kode muncul?'],
 };
 const msg43 = (t) => el('p', { class: 'reveal info' }, t);
 const bodyView = (id, o = {}) => codeView(BODY[id], { labels: verOf(id)[2].slice(1), ...o });
@@ -124,28 +124,28 @@ function jalanRound(area, ctx, { oops, done }) {
   const auto = (until, then) => { const tick = () => { if (!area.isConnected) return; if (k >= until) { then(); return; } step(); draw(); setTimeout(tick, 60); }; tick(); };
   function tap(v) {
     if (!manual) return; const [i, j] = PAIRS[k]; const want = KODE[i] === KODE[j] ? 'sama' : 'beda';
-    if (v !== want) { oops(); say(msg, 'bad', want === 'sama' ? 'Lihat lagi: kedua kartu sama!' : 'Kedua kode berbeda.'); return; }
+    if (v !== want) { oops(); say(msg, 'bad', want === 'sama' ? 'Lihat lagi. Kedua kartu ini sama!' : 'Kedua kode berbeda.'); return; }
     ctx.sound.tap(); step();
-    if (want === 'sama') say(msg, 'info', `Baris 9 berjalan ketika i = ${i} dan j = ${j}: perbandingan ke-${tok}!`);
+    if (want === 'sama') say(msg, 'info', `Baris 9 berjalan ketika i = ${i} dan j = ${j}. Ini perbandingan ke-${tok}!`);
     if (k < M1) { draw(); if (want !== 'sama') say(msg, 'info', 'Tepat. Pasangan berikutnya.'); return; }
     manual = false; draw(); say(msg, 'info', 'i = 3 selesai. Mesin menuntaskan sisanya…');
     auto(PAIRS.length, () => { draw(); say(msg, 'info', 'Selesai! Isi papan hasil balapan.');
       right.append(fillBoard(ctx, { oops, msg, view: rowsView([['print: [2917] ', '_'], ['2917 ketahuan di perbandingan ke-', '_'], ['token untuk n kode: ', '_']]), chips: ['66', '37', 'n(n − 1)/2', '144', '36', 'n²'], want: ['66', '37', 'n(n − 1)/2'],
-        hints: ['Hitung token di akhir.', '11 + 10 + 9 untuk i = 0, 1, 2, lalu 7 lagi.', 'Kode pertama dibandingkan n − 1 kali, kedua n − 2 kali, dan seterusnya: setengah dari n(n − 1).'],
-        done: () => { say(msg, '', '66 token untuk 12 kode. Setiap pasangan dibandingkan tepat sekali: n(n − 1)/2.'); done(); } })); });
+        hints: ['Hitung token di akhir.', 'Ada 11 + 10 + 9 untuk i = 0, 1, 2, lalu 7 lagi.', 'Kode pertama dibandingkan n − 1 kali, kedua n − 2 kali, dan seterusnya. Jumlahnya setengah dari n(n − 1).'],
+        done: () => { say(msg, '', 'Dibutuhkan 66 token untuk 12 kode. Setiap pasangan dibandingkan tepat sekali, yaitu n(n − 1)/2.'); done(); } })); });
   }
   draw();
   area.append(top, el('div', { class: 'bk43-dua' }, left, right), msg);
-  auto(M0, () => { manual = true; draw(); say(msg, 'info', 'Giliranmu menjadi mesin untuk i = 3: ketuk "lanjut" jika kodenya beda, "ganda.append" jika sama.'); });
+  auto(M0, () => { manual = true; draw(); say(msg, 'info', 'Giliranmu menjadi mesin untuk i = 3. Ketuk "lanjut" jika kodenya berbeda, atau "ganda.append" jika sama.'); });
 }
 
 // Misi 1b: token towers for larger data.
 export const MENARA = ['4.950', '499.500', '4.999.950.000', '124.999.750.000'];
 function menaraRound(area, ctx, { oops, done }) {
-  const msg = msg43('Seret banyak token n(n − 1)/2 ke setiap menara, dari atas.');
+  const msg = msg43('Seret jumlah token n(n − 1)/2 ke setiap menara, dari atas.');
   area.append(el('div', { class: 'bk43-dua' }, bodyView('bersarang'), fillBoard(ctx, { oops, msg, view: rowsView([['n = 12 → ', '66', ' token'], ['n = 100 → ', '_'], ['n = 1.000 → ', '_'], ['n = 100.000 → ', '_'], ['n = 500.000 → ', '_']]),
     chips: [...MENARA, '10.000', '1.000.000', '250.000.000.000', '5.050'], want: MENARA, hints: ['100 × 99 / 2.', '1.000 × 999 / 2.', '100.000 × 99.999 / 2.', '500.000 × 499.999 / 2.'],
-    done: () => { say(msg, '', 'Data 5.000 kali lebih banyak (100 → 500.000), token 25 juta kali lebih banyak. Itulah pertumbuhan kuadrat.'); done(); } })), msg);
+    done: () => { say(msg, '', 'Datanya 5.000 kali lebih banyak (100 → 500.000), tetapi tokennya 25 juta kali lebih banyak. Itulah pertumbuhan kuadrat.'); done(); } })), msg);
 }
 
 // Misi 2: Rudi's range bug.
@@ -156,14 +156,14 @@ function rudiRound(area, ctx, { oops, done }) {
     if (left.dataset.ok) return;
     if (i !== 3) { oops(); say(msg, 'bad', 'Baris ini sama dengan versi bersarang. Lihat dari mana j mulai.'); return; }
     left.dataset.ok = '1'; ctx.sound.good(); fill(left, el('small', null, 'Kode Rudi'), bodyView('rudi', { warn: [3] }));
-    say(msg, 'info', 'Baris 6: j mulai dari 0, jadi setiap kode dibandingkan dengan semua, termasuk dirinya sendiri. Ramalkan hasilnya.');
+    say(msg, 'info', 'Di baris 6, j mulai dari 0, jadi setiap kode dibandingkan dengan semua, termasuk dirinya sendiri. Ramalkan hasilnya.');
     fill(right, fillBoard(ctx, { oops, msg, view: rowsView([['bandingkan = ', '_'], ['isi ganda: ', '_', ' kode'], ['2917 muncul ', '_', ' kali']]), chips: ['144', '66', '14', '12', '4', '2'], want: ['144', '14', '4'],
-      hints: ['12 × 12 pasangan.', 'Setiap kode sama dengan dirinya sendiri (12), ditambah 2917 dengan pasangannya dua kali.', '2917 di [3] dan [10]: (3,3), (3,10), (10,3), (10,10).'],
+      hints: ['12 × 12 pasangan.', 'Setiap kode sama dengan dirinya sendiri (12), ditambah 2917 dengan pasangannya dua kali.', '2917 ada di [3] dan [10], jadi tercatat (3,3), (3,10), (10,3), (10,10).'],
       done: () => { say(msg, 'info', 'Mesin menjalankan versi Rudi…'); fill(right, out); play(out, A.out, { end: () => {
         say(msg, 'info', 'Rudi menambah if i != j and … di baris 8. Ramalkan lagi.');
         right.append(fillBoard(ctx, { oops, msg, view: rowsView([['ganda = ', '_'], ['bandingkan = ', '_']]), chips: [pyRepr(B.vars.ganda), '[2917]', String(B.vars.bandingkan), '66'], want: [pyRepr(B.vars.ganda), String(B.vars.bandingkan)],
-          hints: ['Pasangan (3, 10) dan (10, 3) sama-sama tercatat.', 'Perulangannya tidak berubah: tetap 12 × 12.'],
-          done: () => { say(msg, '', 'range(i + 1, len(kode)) memeriksa setiap pasangan tepat sekali dan tidak membandingkan kode dengan dirinya: 66 token, bukan 144.'); done(); } }));
+          hints: ['Pasangan (3, 10) dan (10, 3) sama-sama tercatat.', 'Perulangannya tidak berubah, jadi tetap 12 × 12.'],
+          done: () => { say(msg, '', 'range(i + 1, len(kode)) memeriksa setiap pasangan tepat sekali dan tidak membandingkan kode dengan dirinya. Tokennya 66, bukan 144.'); done(); } }));
       } }); } }));
   } }));
   area.append(el('div', { class: 'bk43-dua' }, left, right), msg);
@@ -179,19 +179,19 @@ function laciRound(area, ctx, { oops, done }) {
   const host = el('div', { class: 'bk43-kolom' }, cards, el('div', { class: 'bk43-laci-laci' }, laci), el('div', { class: 'bk43-tombol' }, info, gBox));
   dnd(host, (card, d) => {
     if (!d.classList.contains('bk43-laci')) return; const i = +card.dataset.drag;
-    if (i !== n) { say(msg, 'info', `Periksa sesuai urutan list: kartu [${n}] dulu.`); return; }
+    if (i !== n) { say(msg, 'info', `Periksa sesuai urutan list, jadi kartu [${n}] dulu.`); return; }
     const want = KODE[i] % 10;
     if (+d.dataset.drop !== want) { oops(); shake(card); say(msg, 'bad', `Lihat angka terakhir ${KODE[i]}: laci ${want}.`); return; }
     tok++; n++; ctx.sound.tap(); const isi = d.querySelector('.bk43-isi'); const sudah = laci.reduce((s, l) => s + l.querySelectorAll('.bk43-kk').length, 0);
     card.classList.add('locked');
     if ([...isi.children].some((c) => c.dataset.k === String(KODE[i]))) { atSecond = sudah; ganda.push(KODE[i]); card.remove(); gBox.append(el('b', null, String(KODE[i]))); say(msg, 'info', `${KODE[i]} sudah ada di laci ${want}! Cukup buka satu laci, tanpa membandingkan semua kartu.`); }
-    else { card.dataset.k = String(KODE[i]); isi.append(card); if (n < KODE.length) say(msg, 'info', 'Tepat. Satu laci, satu token.'); }
+    else { card.dataset.k = String(KODE[i]); isi.append(card); if (n < KODE.length) say(msg, 'info', 'Tepat. Satu laci berarti satu token.'); }
     fill(info, `🪙 ${tok}`);
     if (n < KODE.length) return;
     cards.remove(); say(msg, 'info', 'Semua kode diperiksa. Isi papan hasil.');
     fill(box, el('div', { class: 'bk43-dua' }, bodyView('set', { hl: [3] }), fillBoard(ctx, { oops, msg, view: rowsView([['isi sudah ketika 2917 kedua: ', '_', ' kode'], ['baris 6 berjalan: ', '_', ' kali'], ['yang dikorbankan: ', '_']]), chips: [String(atSecond), '11', String(tok), '66', 'memori', 'ketepatan'], want: [String(atSecond), String(tok), 'memori'],
-      hints: ['Hitung kartu di laci sebelum 2917 kedua datang.', 'Satu kali untuk setiap kode: n kali.', 'Laci-laci set membutuhkan tempat penyimpanan tambahan.'],
-      done: () => { say(msg, '', `${tok} token, bukan 66: set langsung membuka satu laci (hash). Harganya memori tambahan.`); done(); } })));
+      hints: ['Hitung kartu di laci sebelum 2917 kedua datang.', 'Satu kali untuk setiap kode, jadi n kali.', 'Laci-laci set membutuhkan tempat penyimpanan tambahan.'],
+      done: () => { say(msg, '', `Hanya ${tok} token, bukan 66, karena set langsung membuka satu laci (hash). Sebagai gantinya, set membutuhkan memori tambahan.`); done(); } })));
   });
   fill(box, host);
   area.append(box, msg);
@@ -200,7 +200,7 @@ function laciRound(area, ctx, { oops, done }) {
 // Misi 4: race the announcement clock with the timing table.
 export const JAM = ['4.116', '0,98', '4.214.784', '31'];
 function jamRound(area, ctx, { oops, done }) {
-  const msg = msg43('Setiap n digandakan: bersarang kira-kira 4 kali, set 2 kali. Seret perkiraannya ke tabel.'); const box = el('div', { class: 'bk43-kolom' });
+  const msg = msg43('Setiap kali n digandakan, waktu bersarang menjadi kira-kira 4 kali dan waktu set 2 kali. Seret perkiraannya ke tabel.'); const box = el('div', { class: 'bk43-kolom' });
   const view = (mk) => el('table', { class: 'bk43-tabel' }, el('tr', null, ['n kode', 'bersarang (ms)', 'set (ms)'].map((h) => el('th', null, h))), WAKTU.map(([n, a, b]) => el('tr', null, el('td', null, fmtNum(n)), el('td', null, fmtNum(a, 3)), el('td', null, fmtNum(b, 3)))),
     [16000, 512000].map((n) => el('tr', { class: 'isi' }, el('td', null, fmtNum(n)), el('td', null, mk()), el('td', null, mk()))));
   fill(box, fillBoard(ctx, { oops, msg, view, chips: [...JAM, '2.058', '1,96', '65.856', '3,9'], want: JAM, hints: ['1.029 × 4.', '0,49 × 2.', '8.000 × 2⁶ = 512.000: 1.029 × 4⁶ = 1.029 × 4.096.', '0,49 × 2⁶ = 0,49 × 64.'],
@@ -210,7 +210,7 @@ function jamRound(area, ctx, { oops, done }) {
     const bar = (nm, ms, cls) => el('div', { class: 'bk43-lintasan' }, el('span', null, nm), el('div', { class: 'bk43-jalur' }, el('div', { class: `bk43-isian ${cls}`, style: { width: '0%' } }), el('div', { class: 'bk43-garis-jam' })), el('b', null, ''));
     const L = [bar('bersarang', 4214784, 'lambat'), bar('set', 31, 'cepat')]; box.append(el('div', { class: 'bk43-balap' }, L));
     setTimeout(() => { if (!box.isConnected) return; L[1].querySelector('.bk43-isian').style.width = '1%'; L[1].lastChild.textContent = '31 ms ✓'; L[0].querySelector('.bk43-isian').style.width = '100%'; L[0].lastChild.textContent = '≈ 70 menit ✗';
-      setTimeout(() => { if (!box.isConnected) return; say(msg, '', 'Hanya versi set yang mengalahkan Jam Pengumuman: 31 ms, sedangkan bersarang sekitar 70 menit.'); done(); }, 1200); }, 300);
+      setTimeout(() => { if (!box.isConnected) return; say(msg, '', 'Hanya versi set yang mengalahkan Jam Pengumuman. Waktunya 31 ms, sedangkan bersarang sekitar 70 menit.'); done(); }, 1200); }, 300);
   }
 }
 
@@ -219,7 +219,7 @@ function cepatRound(area, ctx, { oops, done }) {
   const msg = msg43('Dodi ingin membeli komputer 10 kali lebih cepat. Seret hasilnya.');
   area.append(fillBoard(ctx, { oops, msg, view: rowsView([['bersarang, 512.000 kode, komputer lama ≈ ', '70 menit'], ['bersarang, 512.000 kode, komputer baru ≈ ', '_'], ['set, 512.000 kode, komputer lama ≈ ', '_'], ['n digandakan: waktu bersarang × ', '_', ', waktu set × ', '_']]),
     chips: ['7 menit', '0,03 detik', '4', '2', '70 menit', '7 detik', '8'], want: ['7 menit', '0,03 detik', '4', '2'], hints: ['70 menit dibagi 10.', '31 ms adalah 0,031 detik.', 'Pertumbuhan kuadrat.', 'Pertumbuhan linear.'],
-    done: () => { say(msg, '', 'Komputer baru: 7 menit, masih kalah oleh Jam. Algoritma set di komputer lama: 0,03 detik. Mengganti algoritma jauh lebih ampuh.'); done(); } }), msg);
+    done: () => { say(msg, '', 'Komputer baru membutuhkan 7 menit, jadi masih kalah oleh Jam. Algoritma set di komputer lama hanya membutuhkan 0,03 detik. Mengganti algoritma jauh lebih ampuh.'); done(); } }), msg);
 }
 
 // Misi 5: hidden loops in A and B.
@@ -234,8 +234,8 @@ function buruRound(area, ctx, { oops, done }) {
     say(msg, 'info', id === 'A' ? 'k in sudah pada list memeriksa isi sudah satu per satu!' : 'kode.count(k) memeriksa seluruh list setiap kali!');
     if (got.size < 2) return;
     area.append(fillBoard(ctx, { oops, msg, view: rowsView([['langkah A (12 kode): ', '_'], ['langkah B (12 kode): ', '_']]), chips: ['59', '144', '12', '66'], want: ['59', '144'],
-      hints: ['Setiap k in sudah memeriksa sampai ketemu atau sampai habis: 0 + 1 + … + 10 + 4.', 'count memeriksa 12 kode, untuk 12 kode: 12 × 12.'],
-      done: () => { say(msg, '', 'B tampak satu perulangan, padahal count menyembunyikan perulangan kedua: kuadrat. A juga kuadrat.'); done(); } }));
+      hints: ['Setiap k in sudah memeriksa sampai ditemukan atau sampai habis, jadi 0 + 1 + … + 10 + 4.', 'count memeriksa 12 kode, untuk 12 kode, jadi 12 × 12.'],
+      done: () => { say(msg, '', 'B tampak seperti satu perulangan, padahal count menyembunyikan perulangan kedua, jadi pertumbuhannya kuadrat. A juga kuadrat.'); done(); } }));
     area.append(msg);
   }
   boxes.A = el('div', { class: 'bk43-kolom' }); boxes.B = el('div', { class: 'bk43-kolom' }); draw('A'); draw('B');
@@ -247,20 +247,20 @@ export const URUT = ['54', '12', 'D', 'C', 'A', 'B'];
 function urutRound(area, ctx, { oops, done }) {
   const msg = msg43('Sorted kira-kira n × log₂ n langkah (43 untuk 12 kode). Seret langkahnya, lalu urutan juara.');
   area.append(el('div', { class: 'bk43-dua' }, el('div', { class: 'bk43-kolom' }, el('b', null, 'Potongan C'), bodyView('C', { warn: [0] })), el('div', { class: 'bk43-kolom' }, el('b', null, 'Potongan D'), bodyView('D', { warn: [0] }))),
-    fillBoard(ctx, { oops, msg, view: rowsView([['C: 43 + 11 = ', '_', ' langkah · D: ', '_', ' langkah'], ['512.000 kode, tercepat dulu: ', '_', ', ', '_', ', ', '_', ', ', '_']]), chips: [...URUT, '43', '66'], want: URUT,
-      hints: ['Pengurutan 43, ditambah 11 perbandingan tetangga.', 'set(kode) memasukkan 12 kode: 12 langkah.', 'Linear paling cepat.', 'n log n sedikit di atas linear.', 'A dan B sama-sama kuadrat, tetapi in pada list berhenti begitu ketemu.', 'count selalu memeriksa seluruh list.'],
-      done: () => { say(msg, '', `Potongan A: ${WAKTU_A.map((x) => fmtNum(x, 3)).join('; ')} ms, juga sekitar 4 kali lipat: ±10 menit untuk 512.000 kode. Ia lebih cepat daripada bersarang hanya karena in dikerjakan bagian Python yang ditulis dalam bahasa C.`); done(); } }), msg);
+    fillBoard(ctx, { oops, msg, view: rowsView([['C: 43 + 11 = ', '_', ' langkah · D: ', '_', ' langkah'], ['512.000 kode, dari yang tercepat: ', '_', ', ', '_', ', ', '_', ', ', '_']]), chips: [...URUT, '43', '66'], want: URUT,
+      hints: ['Pengurutan 43, ditambah 11 perbandingan tetangga.', 'set(kode) memasukkan 12 kode: 12 langkah.', 'Linear paling cepat.', 'n log n sedikit di atas linear.', 'A dan B sama-sama kuadrat, tetapi in pada list berhenti begitu kodenya ditemukan.', 'count selalu memeriksa seluruh list.'],
+      done: () => { say(msg, '', `Waktu potongan A adalah ${WAKTU_A.map((x) => fmtNum(x, 3)).join('; ')} ms. Kenaikannya juga sekitar 4 kali lipat, jadi ±10 menit untuk 512.000 kode. Potongan A lebih cepat daripada bersarang hanya karena in dikerjakan bagian Python yang ditulis dalam bahasa C.`); done(); } }), msg);
 }
 
 // Misi 6: build the two-schools function, then count its steps.
 function aduRound(area, ctx, { oops, done }) {
   const msg = msg43('Susun fungsi yang mencari pendaftar di dua sekolah dengan langkah paling sedikit.'); const box = el('div', { class: 'bk43-kolom' }); const out = layar();
   fill(box, tileSlots(ctx, { oops, msg, build: ['def di_dua_sekolah(a, b):', ['sb', 1], ['h', 1], ['for', 1], ['if', 2], ['app', 3], ['ret', 1]],
-    tiles: [['sb', 'b = set(b)'], ['h', 'hasil = []'], ['for', 'for x in a:'], ['if', 'if x in b:'], ['app', 'hasil.append(x)'], ['ret', 'return hasil'], ['sa', 'a = set(a)', 'Mengubah a menjadi set tidak mempercepat x in b, malah mengacak urutan hasil.'], ['forb', 'for x in b:', 'Telusuri a, lalu periksa ke dalam b.']],
-    order: 'Ubah b menjadi set dulu, baru siapkan hasil dan telusuri a.',
+    tiles: [['sb', 'b = set(b)'], ['h', 'hasil = []'], ['for', 'for x in a:'], ['if', 'if x in b:'], ['app', 'hasil.append(x)'], ['ret', 'return hasil'], ['sa', 'a = set(a)', 'Mengubah a menjadi set tidak mempercepat x in b, tetapi malah mengacak urutan hasil.'], ['forb', 'for x in b:', 'Telusuri a, lalu periksa ke dalam b.']],
+    order: 'Ubah b menjadi set dulu, lalu siapkan hasil dan telusuri a.',
     onFull: () => { const D = duaSekolah(); const L = cekSusun(S_CODE.slice(1), D); const S = cekSusun(['    b = set(b)', ...S_CODE.slice(1)], D);
       fill(box, out, fillBoard(ctx, { oops, msg, view: rowsView([['versi list paling banyak 3.000 × 4.000 = ', '_'], ['versi set: 4.000 + 3.000 = ', '_']]), chips: ['12.000.000', '7.000', '12.000', '7.000.000'], want: ['12.000.000', '7.000'],
-        hints: ['Setiap x di a memeriksa seluruh b.', 'Membuat set 4.000 langkah, lalu 3.000 pemeriksaan satu langkah.'],
+        hints: ['Setiap x di a memeriksa seluruh b.', 'Membuat set membutuhkan 4.000 langkah, lalu 3.000 pemeriksaan satu langkah.'],
         done: () => { play(out, [`versi list: ${L.msg} · ${fmtNum(L.steps)} langkah`, `versi set : ${S.msg} · ${fmtNum(S.steps)} langkah`], { end: () => { say(msg, '', `Satu baris b = set(b) memangkas ${fmtNum(L.steps)} langkah menjadi ${fmtNum(S.steps)}.`); done(); } }); } }));
       say(msg, 'info', 'Fungsi tersusun. Berapa langkahnya?'); } }));
   area.append(box, msg);
@@ -279,10 +279,10 @@ function bosRound(area, ctx, { oops, done }) {
   function tapKey(key) {
     if (fase === 1) {
       const k = KODE[n]; const has = hit.has(k);
-      if (key === null ? has : key !== k) { oops(); say(msg, 'bad', has ? `${k} sudah ada di hitung: tambah nilainya.` : key === null ? 'Kunci ini belum ada.' : `${k} belum ada di hitung: buat kunci baru.`); return; }
+      if (key === null ? has : key !== k) { oops(); say(msg, 'bad', has ? `${k} sudah ada di hitung, jadi tambah nilainya.` : key === null ? 'Kunci ini belum ada.' : `${k} belum ada di hitung, jadi buat kunci baru.`); return; }
       hit.set(k, (hit.get(k) || 0) + 1); tok++; n++; ctx.sound.tap();
       if (n < KODE.length) { draw(); say(msg, 'info', has ? `hitung[${k}] menjadi ${hit.get(k)}.` : 'Tepat.'); return; }
-      fase = 2; draw(); say(msg, 'info', 'Perulangan kedua: periksa setiap kunci. Ketuk kunci yang dicetak (hitung[k] >= 2).'); return;
+      fase = 2; draw(); say(msg, 'info', 'Sekarang perulangan kedua memeriksa setiap kunci. Ketuk kunci yang dicetak (hitung[k] >= 2).'); return;
     }
     if (fase !== 2 || printed.includes(key)) return;
     if (hit.get(key) < 2) { oops(); say(msg, 'bad', `${key} hanya muncul sekali.`); return; }
@@ -296,25 +296,25 @@ function bosRound(area, ctx, { oops, done }) {
 }
 
 // The stopwatch results as a race, before the timing table.
-const adegan43 = () => ({ judul: 'Lomba lari dua program', ket: 'Setiap kali banyak kode digandakan, seberapa jauh batang 🐢 bersarang melonjak? Bandingkan dengan 🐇 set.',
+const adegan43 = () => ({ judul: 'Lomba lari dua program', ket: 'Setiap kali jumlah kode digandakan, seberapa jauh batang 🐢 bersarang melonjak? Bandingkan dengan 🐇 set.',
   isi: grafikKelompok(WAKTU.map(([n, a, b]) => ({ label: `${fmtNum(n)} kode`, ikon: '⏱️', nilai: [a, b] })), [{ label: '🐢 bersarang', warna: '#b45309' }, { label: '🐇 set', warna: '#2563eb' }], { tinggi: 8 }) });
 
 export default {
   id: 'sma-43-percepat-kode',
   title: 'Mempercepat Kode',
-  topic: 'Efisiensi kode Python: variabel penghitung, perulangan bersarang dan pertumbuhan kuadrat, set untuk pemeriksaan cepat, membaca tabel waktu terhadap ukuran data, perulangan tersembunyi (in pada list, count, sorted), serta menukar memori dengan waktu',
+  topic: 'Efisiensi kode Python, variabel penghitung, perulangan bersarang dan pertumbuhan kuadrat, set untuk pemeriksaan cepat, membaca tabel waktu terhadap ukuran data, perulangan tersembunyi (in pada list, count, sorted), serta menukar memori dengan waktu',
   jenjang: 'sma',
   age: '16–18 th',
   icon: '⚡',
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Hitung perbandingan pada pemeriksa NIK ganda yang bersarang, perbaiki bug Rudi, tulis ulang dengan set, baca tabel waktu, buru perulangan tersembunyi, lalu percepat fungsi dua sekolah.',
+  goal: 'Murid menghitung perbandingan pada pemeriksa NIK ganda yang bersarang, memperbaiki bug Rudi, lalu menulis ulang dengan set. Murid juga membaca tabel waktu, mencari perulangan tersembunyi, lalu mempercepat fungsi dua sekolah.',
   extraModes: [
     { id: 'penghitung', icon: '🔢', label: 'Penghitung Operasi', desc: 'Pilih versi kode dan ukuran data. Untuk 12 kode, jalankan langkah demi langkah dan lihat penghitungnya.', create: createCounter },
-    { id: 'grafik', icon: '📈', label: 'Grafik Pertumbuhan', desc: 'Banyak langkah setiap versi untuk 1.000 sampai 8.000 kode: garis kuadrat dan garis lurus.', create: createChart },
-    { id: 'giliran', icon: '🕵️', label: 'Tebak Versi', desc: 'Satu tim diam-diam memilih versi kode, tim lain menebak pola dan versinya dari banyak langkah untuk 1.000 dan 2.000 kode.', create: createTeams },
-    { id: 'susun', icon: '🧩', label: 'Susun Fungsi Dua Sekolah', desc: 'Susun fungsi dari potongan kode, lalu layar memeriksa hasilnya dan menghitung langkahnya. Hasil benar dengan langkah paling sedikit menang.', create: createBuild },
+    { id: 'grafik', icon: '📈', label: 'Grafik Pertumbuhan', desc: 'Lihat jumlah langkah setiap versi untuk 1.000 sampai 8.000 kode sebagai garis kuadrat dan garis lurus.', create: createChart },
+    { id: 'giliran', icon: '🕵️', label: 'Tebak Versi', desc: 'Satu tim diam-diam memilih versi kode, dan tim lain menebak pola dan versinya dari jumlah langkah untuk 1.000 dan 2.000 kode.', create: createTeams },
+    { id: 'susun', icon: '🧩', label: 'Susun Fungsi Dua Sekolah', desc: 'Susun fungsi dari potongan kode, lalu layar memeriksa hasilnya dan menghitung langkahnya. Tim dengan hasil yang benar dan langkah paling sedikit menang.', create: createBuild },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act bk43-main' });
@@ -367,7 +367,7 @@ function createCounter(root, ctx) {
     } else {
       const data = acak(n); const s = langkah(ver, data);
       body = el('div', { class: 'pk-besar' }, pyCode([`kode = [ … ${fmtNum(n)} kode acak rekaan … ]`, ...BODY[ver]], { labels: verOf(ver)[2], cls: 'pk-kecil' }),
-        el('div', { class: 'pk-hitung' }, el('small', null, `banyak langkah untuk ${fmtNum(n)} kode`), el('b', null, fmtNum(s)), el('small', null, `pola: ${verOf(ver)[3]}`)));
+        el('div', { class: 'pk-hitung' }, el('small', null, `jumlah langkah untuk ${fmtNum(n)} kode`), el('b', null, fmtNum(s)), el('small', null, `pola: ${verOf(ver)[3]}`)));
     }
     wrap.replaceChildren(el('p', { class: 'prompt' }, 'Penghitung operasi'), pickV, pickN, body);
   };

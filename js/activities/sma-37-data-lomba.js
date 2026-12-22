@@ -91,13 +91,13 @@ const aliasTracer = (lines, labels, o = {}) => pyTracer(lines, { cls: 'dg-jejak'
 // ---------- Permainan: Sekretariat Lomba ----------
 // The players run the contest office; the Panitia Ceroboh calls missing keys and makes aliases.
 const HEAD37 = {
-  amplop: ['Buka Amplop', 'Panitia lomba Pramuka menyimpan nilai empat regu di Python. List adalah deret kotak bernomor mulai dari 0. Dictionary seperti kumpulan amplop: setiap amplop memiliki kunci, misalnya nama regu, dan berisi nilainya. nilai["Melati"][2] berarti buka amplop Melati, lalu ambil kotak nomor 2. Buka amplop kunci yang tepat, lalu ketuk kotak nilainya.', 'Ada yang memanggil amplop "Garuda"!'],
+  amplop: ['Buka Amplop', 'Panitia lomba Pramuka menyimpan nilai empat regu di Python. List adalah deret kotak bernomor mulai dari 0. Dictionary seperti kumpulan amplop. Setiap amplop memiliki kunci, misalnya nama regu, dan berisi nilainya. nilai["Melati"][2] berarti buka amplop Melati, lalu ambil kotak nomor 2. Buka amplop kunci yang tepat, lalu ketuk kotak nilainya.', 'Ada yang memanggil amplop "Garuda"!'],
   isi: ['Kunci dan Isi', 'Ekspresi Python mengambil data dari list dan dictionary nilai lomba. Ingat, kunci dictionary ditulis dalam tanda petik dan nomor kotak list dimulai dari 0. Lengkapi hasil setiap ekspresi dengan kartu nilai yang tepat.', 'Kunci dan isi dicampur aduk!'],
   peringkat: ['Papan Peringkat', 'Panitia harus mengumumkan peringkat menurut total nilai keempat mata lomba. Hitung total setiap regu dengan sum, lalu urutkan kartu tuple (nama, total) dari total terbesar.', 'Papan peringkat masih kosong!'],
   seri: ['Nilai Seri', 'Ketika tuple diurutkan, Python membandingkan isi pertamanya dulu. Jika tuple ditulis (total, nama), urutan menurut total. Urutkan tuple yang ditulis terbalik, lalu perbaiki nilai P3K Melati yang salah catat.', 'Tuple ditulis terbalik!'],
   juara: ['Juara Setiap Pos', 'Program mencari juara setiap mata lomba dengan menyimpan regu terbaik sementara, lalu menggantinya jika menemukan nilai yang lebih tinggi. Ketuk regu yang menjadi terbaik setelah setiap pemeriksaan.', 'Kartu terbaik tertukar!'],
-  frek: ['Hitung Juara Umum', 'Juara umum adalah regu yang paling sering menjadi juara pos. Program menghitungnya dengan dictionary frekuensi: setiap nama memiliki amplop berisi hitungan. Untuk setiap nama, tambah isi amplopnya, atau buat amplop baru jika belum ada.', 'Sepuluh nama datang sekaligus!'],
-  rudi: ['Bug Rudi', 'Rudi menghapus pemeriksaan apakah amplop sudah ada, sehingga program berhenti dengan KeyError ketika bertemu nama baru. Temukan galatnya, lalu ganti baris Rudi dengan get, yang memberi nilai awal 0 jika kuncinya belum ada.', 'Rudi menghapus pemeriksaan in!'],
+  frek: ['Hitung Juara Umum', 'Juara umum adalah regu yang paling sering menjadi juara pos. Program menghitungnya dengan dictionary frekuensi. Setiap nama memiliki amplop berisi hitungan. Untuk setiap nama, tambah isi amplopnya, atau buat amplop baru jika belum ada.', 'Sepuluh nama datang sekaligus!'],
+  rudi: ['Bug Rudi', 'Rudi menghapus pemeriksaan apakah amplop sudah ada, sehingga program berhenti dengan KeyError ketika bertemu nama baru. Temukan error-nya, lalu ganti baris Rudi dengan get, yang memberi nilai awal 0 jika kuncinya belum ada.', 'Rudi menghapus pemeriksaan in!'],
   alias: ['Jebakan Alias', 'Di Python, menulis semua_regu = regu_putra tidak membuat salinan. Kedua nama menjadi label untuk list yang sama, sehingga mengubah satu ikut mengubah yang lain. Ini disebut alias. Tempelkan label pada list yang tepat, lalu tambahkan regu putri dan lihat akibatnya.', 'Satu list diberi dua label!'],
   salin: ['Pakai .copy()', 'Supaya list benar-benar terpisah, buat salinannya dengan .copy(). Pisahkan list regu putra dan putri dengan .copy(), lalu bandingkan dengan bilangan, yang tidak mengalami masalah alias.', 'Lapangan putra kemasukan regu putri!'],
   bos: ['Lomba Kemah dan Penentu Seri', 'Lomba kemah memakai data bersarang: dictionary yang berisi list dan dictionary lain. Ambil nilai dari struktur bersarang ini, lalu jadikan nilai P3K penentu jika total dua regu seri.', 'Nilai seri lagi di upacara penutupan!'],
@@ -115,10 +115,10 @@ export const RANK_BALIK = ['Rajawali', 'Melati', 'Elang', 'Anggrek'];
 export const RANK_83 = ['Rajawali', 'Melati', 'Anggrek', 'Elang'];
 export const JUARA_LAIN = [[1, 'Rajawali'], [2, 'Elang'], [3, 'Rajawali']];
 export const JU = ['Anggrek', 'Elang', 'Anggrek', 'Rajawali', 'Anggrek', 'Melati', 'Elang', 'Anggrek', 'Rajawali', 'Elang'];
-export const GET_TILES = [['get', 'frekuensi[regu] = frekuensi.get(regu, 0) + 1'], ['x1', 'frekuensi[regu] = frekuensi.get(regu) + 1', 'Tanpa nilai bawaan, get memberi None, dan None + 1 error.'], ['x2', 'frekuensi[regu] = frekuensi[regu] + 1', 'Itu baris Rudi: KeyError lagi.'], ['x3', 'frekuensi.get(regu, 0) + 1', 'Hasilnya tidak disimpan ke dictionary.']];
-export const COPY_TILES = [['copy', 'semua_regu = regu_putra.copy()'], ['x1', 'semua_regu = regu_putra', 'Itu alias lagi: label kedua pada list yang sama.'], ['x2', 'semua_regu == regu_putra', '== membandingkan, tidak membuat variabel.'], ['x3', 'semua_regu = regu_putra.append()', 'append menambah anggota dan memberi None, bukan list baru.']];
-export const KEMAH_TILES = [['e', '["Elang"]'], ['n', '["nilai"]'], ['h', '[1]'], ['p', '["pionering"]'], ['x1', '[2]', 'Hari kedua berindeks 1, karena indeks list mulai dari 0.'], ['x2', '["anggota"]', 'Nilai lomba disimpan di kunci "nilai".'], ['x3', '["Melati"]', 'Yang ditanya regu Elang.']];
-export const SERI_TILES = [['app', 'pasangan.append((total[regu],\n    nilai[regu][3], regu))'], ['prt', 'print(posisi + 1, pasangan[posisi][2],\n      pasangan[posisi][0])'], ['x1', 'pasangan.append((total[regu],\n    nilai[regu][0], regu))', 'Indeks 0 adalah semafor. Penentu seri lomba ini P3K, indeks 3.'], ['x2', 'print(posisi + 1, pasangan[posisi][1],\n      pasangan[posisi][0])', 'Tuple kini berisi tiga anggota: nama regu ada di indeks 2.']];
+export const GET_TILES = [['get', 'frekuensi[regu] = frekuensi.get(regu, 0) + 1'], ['x1', 'frekuensi[regu] = frekuensi.get(regu) + 1', 'Tanpa nilai default, get memberi None, dan None + 1 menimbulkan error.'], ['x2', 'frekuensi[regu] = frekuensi[regu] + 1', 'Itu baris Rudi, jadi KeyError muncul lagi.'], ['x3', 'frekuensi.get(regu, 0) + 1', 'Hasilnya tidak disimpan ke dictionary.']];
+export const COPY_TILES = [['copy', 'semua_regu = regu_putra.copy()'], ['x1', 'semua_regu = regu_putra', 'Itu alias lagi, karena hanya menjadi label kedua pada list yang sama.'], ['x2', 'semua_regu == regu_putra', '== membandingkan, tidak membuat variabel.'], ['x3', 'semua_regu = regu_putra.append()', 'append menambah anggota dan memberi None, bukan list baru.']];
+export const KEMAH_TILES = [['e', '["Elang"]'], ['n', '["nilai"]'], ['h', '[1]'], ['p', '["pionering"]'], ['x1', '[2]', 'Hari kedua berindeks 1, karena indeks list mulai dari 0.'], ['x2', '["anggota"]', 'Nilai lomba disimpan di kunci "nilai".'], ['x3', '["Melati"]', 'Yang ditanyakan adalah regu Elang.']];
+export const SERI_TILES = [['app', 'pasangan.append((total[regu],\n    nilai[regu][3], regu))'], ['prt', 'print(posisi + 1, pasangan[posisi][2],\n      pasangan[posisi][0])'], ['x1', 'pasangan.append((total[regu],\n    nilai[regu][0], regu))', 'Indeks 0 adalah semafor. Penentu seri lomba ini adalah P3K, yaitu indeks 3.'], ['x2', 'print(posisi + 1, pasangan[posisi][1],\n      pasangan[posisi][0])', 'Tuple sekarang berisi tiga anggota, dan nama regu ada di indeks 2.']];
 const tup = (a, b) => `(${typeof a === 'number' ? a : `'${a}'`}, ${typeof b === 'number' ? b : `'${b}'`})`;
 
 // Envelopes (dict keys) holding indexed boxes, plus the mata_lomba list.
@@ -147,12 +147,12 @@ function amplopRound(area, ctx, { oops, done }) {
     if (v !== want) {
       oops();
       const [wk] = want.split('-'); const [vk] = v.split('-');
-      say(msg, 'bad', want === 'KeyError' ? 'Tidak ada amplop "Garuda". Panggil penjaga: KeyError.' : v === 'KeyError' ? 'Kunci itu ada, jadi tidak error.' : wk !== vk ? (wk === 'ml' ? 'Ekspresi ini membaca list mata_lomba.' : `Buka amplop berkunci "${wk}".`) : src.includes('-1') ? 'Indeks −1 adalah kotak terakhir.' : src.includes('index') ? 'index mencari kotak berisi "P3K"; hasilnya nomor kotak itu.' : src.includes('max') ? 'max mengambil kotak dengan nilai terbesar.' : 'Indeks mulai dari 0: kotak ke-2 adalah kotak ketiga.');
+      say(msg, 'bad', want === 'KeyError' ? 'Tidak ada amplop "Garuda". Panggil penjaga KeyError.' : v === 'KeyError' ? 'Kunci itu ada, jadi tidak error.' : wk !== vk ? (wk === 'ml' ? 'Ekspresi ini membaca list mata_lomba.' : `Buka amplop berkunci "${wk}".`) : src.includes('-1') ? 'Indeks −1 adalah kotak terakhir.' : src.includes('index') ? 'index mencari kotak berisi "P3K", dan hasilnya adalah nomor kotak itu.' : src.includes('max') ? 'max mengambil kotak dengan nilai terbesar.' : 'Indeks mulai dari 0, jadi kotak nomor 2 adalah kotak ketiga.');
       return;
     }
     ctx.sound.good(); const val = evalExpr(src); log.push(`${src} → ${val}`); qi++; open = null; draw();
     if (qi < AMPLOP_Q.length) { say(msg, 'info', `${val}. Ekspresi berikutnya.`); return; }
-    say(msg, '', 'List dibaca dengan indeks (0, 1, 2, … atau −1 dari belakang); dictionary dibaca dengan kunci. Kunci yang tidak ada: KeyError.'); done();
+    say(msg, '', 'List dibaca dengan indeks (0, 1, 2, … atau −1 dari belakang), sedangkan dictionary dibaca dengan kunci. Kunci yang tidak ada menimbulkan KeyError.'); done();
   }
   draw();
   area.append(el('div', { class: 'pr37-soal' }, expr, ke), view, logBox, msg);
@@ -164,7 +164,7 @@ function isiRound(area, ctx, { oops, done }) {
   area.append(envelopes({ all: true }), fillBoard(ctx, { oops, msg, chips: ISI_CHIPS, want: ISI_WANT,
     view: rowsView([['len(nilai) → ', '_'], ['list(nilai) → ', '_'], ['"Elang" in nilai → ', '_'], ['85 in nilai → ', '_']]),
     hints: ['len dictionary menghitung banyak kuncinya.', 'list(dict) berisi kunci-kuncinya, sesuai urutan penulisan.', '"Elang" adalah salah satu kunci.', 'in pada dictionary hanya memeriksa kunci, dan 85 bukan kunci.'],
-    done: () => { say(msg, '', 'Dictionary dilihat lewat kuncinya: len, list, dan in semuanya bekerja pada kunci.'); done(); } }), msg);
+    done: () => { say(msg, '', 'Dictionary dilihat lewat kuncinya. Karena itu, len, list, dan in semuanya bekerja pada kunci.'); done(); } }), msg);
 }
 
 const rankBuild = (head, ids) => [head, ...ids.map((id) => [id, 0])];
@@ -179,33 +179,33 @@ function peringkatRound(area, ctx, { oops, done }) {
     done: () => { say(msg, 'info', 'Setiap regu menjadi tuple (total, regu). Urutkan seperti pasangan.sort(reverse=True).'); setTimeout(rank, 2200); } }), msg);
   function rank() {
     const out = layar();
-    fill(area, el('div', { class: 'pr37-dua' }, tileSlots(ctx, { oops, msg, build: rankBuild('pasangan.sort(reverse=True)', RANK), tiles: tupTiles((r) => tup(TOT[r], r)), order: 'reverse=True: tuple dengan total terbesar di depan.',
+    fill(area, el('div', { class: 'pr37-dua' }, tileSlots(ctx, { oops, msg, build: rankBuild('pasangan.sort(reverse=True)', RANK), tiles: tupTiles((r) => tup(TOT[r], r)), order: 'Dengan reverse=True, tuple yang totalnya terbesar ada di depan.',
       onFull: () => play(out, run(PROG()).out, { end: () => { say(msg, '', 'Tuple diurutkan menurut anggota pertama, yaitu total. Rajawali juara.'); done(); } }) }), out), msg);
   }
 }
 
 // Misi 2b: reversed tuples, then fix Melati's P3K and rank the tie.
 function seriRound(area, ctx, { oops, done }) {
-  const msg = msg37('Panitia menulis tuple terbalik: (regu, total). Urutkan dengan sort(reverse=True).');
-  area.append(tileSlots(ctx, { oops, msg, build: rankBuild('pasangan.sort(reverse=True)', RANK_BALIK), tiles: tupTiles((r) => tup(r, TOT[r])), order: 'Anggota pertama sekarang nama, jadi tuple diurutkan menurut abjad, dari belakang.',
+  const msg = msg37('Panitia menulis tuple terbalik menjadi (regu, total). Urutkan dengan sort(reverse=True).');
+  area.append(tileSlots(ctx, { oops, msg, build: rankBuild('pasangan.sort(reverse=True)', RANK_BALIK), tiles: tupTiles((r) => tup(r, TOT[r])), order: 'Anggota pertama sekarang adalah nama, jadi tuple diurutkan menurut abjad, dari belakang.',
     onFull: () => { say(msg, 'info', 'Urut abjad terbalik, bukan peringkat! Sekarang perbaiki nilai P3K Melati: seharusnya 83.'); setTimeout(fix, 2600); } }), msg);
   function fix() {
     let v = 80; let over = false;
     const num = el('b', { class: 'pr37-angka' }, String(v));
-    const set = (d) => { if (over) return; v = Math.max(70, Math.min(90, v + d)); num.textContent = String(v); ctx.sound.tap(); fill(env, envelopes({ open: 'Melati', p3k: v })); if (v === 83) { over = true; say(msg, 'info', 'Total Melati 328, sama dengan Anggrek. Urutkan lagi.'); setTimeout(rank2, 1600); } };
+    const set = (d) => { if (over) return; v = Math.max(70, Math.min(90, v + d)); num.textContent = String(v); ctx.sound.tap(); fill(env, envelopes({ open: 'Melati', p3k: v })); if (v === 83) { over = true; say(msg, 'info', 'Total Melati sekarang 328, sama dengan Anggrek. Urutkan lagi.'); setTimeout(rank2, 1600); } };
     const env = el('div'); fill(env, envelopes({ open: 'Melati', p3k: v }));
     fill(area, env, el('div', { class: 'pr37-setel' }, el('code', null, 'nilai["Melati"][3] ='), onTap(el('button', { class: 'pr37-pm', type: 'button', 'data-d': '-1' }, '−'), () => set(-1)), num, onTap(el('button', { class: 'pr37-pm', type: 'button', 'data-d': '1' }, '+'), () => set(1))), msg);
   }
   function rank2() {
     const out = layar(); const T = { ...TOT, Melati: 328 };
-    fill(area, el('div', { class: 'pr37-dua' }, tileSlots(ctx, { oops, msg, build: rankBuild('pasangan.sort(reverse=True)', RANK_83), tiles: tupTiles((r) => tup(T[r], r)), order: 'Total sama 328: Python membandingkan anggota kedua, yaitu nama. "Melati" > "Anggrek", jadi dengan reverse=True Melati di depan.',
+    fill(area, el('div', { class: 'pr37-dua' }, tileSlots(ctx, { oops, msg, build: rankBuild('pasangan.sort(reverse=True)', RANK_83), tiles: tupTiles((r) => tup(T[r], r)), order: 'Totalnya sama-sama 328, jadi Python membandingkan anggota kedua, yaitu nama. "Melati" > "Anggrek", jadi dengan reverse=True Melati di depan.',
       onFull: () => play(out, run(PROG({ p3k: 83 })).out, { end: () => { say(msg, '', 'Melati peringkat 2 hanya karena namanya. Tidak adil! Penentu seri yang sungguhan menunggu di Misi Bos.'); done(); } }) }), out), msg);
   }
 }
 
 // Misi 3: the terbaik card, step by step for semafor, then the other events.
 function juaraRound(area, ctx, { oops, done }) {
-  const msg = msg37('Semafor (i = 0): terbaik mulai "Elang". Setelah memeriksa setiap regu, ketuk regu yang menjadi terbaik.');
+  const msg = msg37('Untuk semafor (i = 0), terbaik dimulai dari "Elang". Setelah memeriksa setiap regu, ketuk regu yang menjadi terbaik.');
   const steps = jejakTerbaik(0); let j = 0; let phase = 0; const champ = {};
   const board = el('div'); const dict = el('div', { class: 'pr37-dict' });
   const draw = () => {
@@ -216,17 +216,17 @@ function juaraRound(area, ctx, { oops, done }) {
   };
   function tap(r) {
     if (phase === 0) {
-      if (r !== steps[j]) { oops(); say(msg, 'bad', steps[j] === (j ? steps[j - 1] : 'Elang') ? `${NILAI[REGU[j]][0]} tidak lebih besar, jadi terbaik tetap ${steps[j]}.` : `${NILAI[REGU[j]][0]} lebih besar: terbaik = ${REGU[j]}.`); return; }
+      if (r !== steps[j]) { oops(); say(msg, 'bad', steps[j] === (j ? steps[j - 1] : 'Elang') ? `${NILAI[REGU[j]][0]} tidak lebih besar, jadi terbaik tetap ${steps[j]}.` : `${NILAI[REGU[j]][0]} lebih besar, jadi terbaik = ${REGU[j]}.`); return; }
       ctx.sound.tap(); j++;
       if (j < 4) { say(msg, 'info', `terbaik = ${r}.`); draw(); return; }
-      champ.semafor = r; phase = 1; say(msg, 'info', 'Juara semafor: Melati. Sekarang mata lomba lain: ketuk juaranya.'); draw(); return;
+      champ.semafor = r; phase = 1; say(msg, 'info', 'Juara semafor adalah Melati. Sekarang ketuk juara mata lomba lain.'); draw(); return;
     }
     if (phase > JUARA_LAIN.length) return;
     const [i, w] = JUARA_LAIN[phase - 1];
     if (r !== w) { oops(); say(msg, 'bad', `Cari nilai ${LOMBA[i]} terbesar.`); return; }
     ctx.sound.tap(); champ[LOMBA[i]] = r; phase++; draw();
     if (phase <= JUARA_LAIN.length) { say(msg, 'info', `Juara ${LOMBA[i]}: ${r}.`); return; }
-    say(msg, '', 'Rajawali juara dua mata lomba. Anggrek tidak juara satu pun, tetapi nilainya merata sehingga peringkat 2.'); done();
+    say(msg, '', 'Rajawali menjadi juara di dua mata lomba. Anggrek tidak menjadi juara di satu pun mata lomba, tetapi nilainya merata sehingga menempati peringkat 2.'); done();
   }
   draw();
   area.append(el('div', { class: 'pr37-dua' }, board, dict), msg);
@@ -244,12 +244,12 @@ function frekRound(area, ctx, { oops, done }) {
   const host = el('div', { class: 'pr37-tumpuk' }, board, out);
   dnd(host, (card, t) => {
     if (k >= 10) return; const name = card.dataset.drag; const d = t.closest('[data-drop]')?.dataset.drop;
-    if (d === 'baru') { if (freq.has(name)) { oops(); shake(card); say(msg, 'bad', `Amplop "${name}" sudah ada; satu kunci hanya sekali.`); return; } freq.set(name, 1); }
-    else if (d !== name) { oops(); shake(card); say(msg, 'bad', freq.has(name) ? `Itu amplop "${d}". Cari amplop "${name}".` : `Belum ada amplop "${name}": buat amplop baru.`); return; }
+    if (d === 'baru') { if (freq.has(name)) { oops(); shake(card); say(msg, 'bad', `Amplop "${name}" sudah ada, dan satu kunci hanya boleh muncul sekali.`); return; } freq.set(name, 1); }
+    else if (d !== name) { oops(); shake(card); say(msg, 'bad', freq.has(name) ? `Itu amplop "${d}". Cari amplop "${name}".` : `Belum ada amplop "${name}", jadi buat amplop baru.`); return; }
     else freq.set(name, freq.get(name) + 1);
     ctx.sound.tap(); k++; draw();
     if (k < 10) { say(msg, 'info', `${name}: ${freq.get(name)}.`); return; }
-    play(out, run(FREK()).out, { end: () => { say(msg, '', 'Anggrek juara umum 4 kali. Kunci baru dibuat dengan nilai 1, kunci lama ditambah 1.'); done(); } });
+    play(out, run(FREK()).out, { end: () => { say(msg, '', 'Anggrek menjadi juara umum karena muncul 4 kali. Kunci baru dibuat dengan nilai 1, kunci lama ditambah 1.'); done(); } });
   });
   draw();
   area.append(host, msg);
@@ -257,13 +257,13 @@ function frekRound(area, ctx, { oops, done }) {
 
 // Misi 4b: Rudi's KeyError, then the get line.
 function rudiRound(area, ctx, { oops, done }) {
-  const msg = msg37('Rudi menulis satu baris saja. Nama pertama "Anggrek" datang, frekuensi masih kosong. Apa yang terjadi?');
+  const msg = msg37('Rudi menulis satu baris saja. Nama pertama "Anggrek" datang, dan frekuensi masih kosong. Apa yang terjadi?');
   const lines = ['frekuensi = {}', 'for regu in juara_umum:', '    frekuensi[regu] = frekuensi[regu] + 1', 'print(frekuensi)'];
   let over = false;
   const opts = [['baru', '➕ Amplop baru berisi 1'], ['tambah', '+1 di amplop "Anggrek"'], ['err', "💥 KeyError: 'Anggrek'"]];
   const pick = (k) => {
     if (over) return;
-    if (k !== 'err') { oops(); say(msg, 'bad', k === 'baru' ? 'Baris Rudi tidak membuat kunci baru: ia membaca frekuensi["Anggrek"] dulu.' : 'Belum ada amplop "Anggrek" untuk ditambah.'); return; }
+    if (k !== 'err') { oops(); say(msg, 'bad', k === 'baru' ? 'Baris Rudi tidak membuat kunci baru, tetapi membaca frekuensi["Anggrek"] dulu.' : 'Belum ada amplop "Anggrek" untuk ditambah.'); return; }
     over = true; ctx.sound.good(); say(msg, 'info', 'frekuensi["Anggrek"] dibaca sebelum kuncinya ada. Ganti baris Rudi dengan get.'); setTimeout(fix, 2200);
   };
   area.append(el('div', { class: 'pr37-dua' }, codeView(lines, { warn: [2] }), el('div', { class: 'pr37-tumpuk' }, el('div', { class: 'pr37-tag diam' }, 'Anggrek'), el('div', { class: 'pr37-pilih' }, opts.map(([k, t]) => onTap(el('button', { class: 'pr37-opsi', type: 'button', 'data-k': k }, t), () => pick(k)))))), msg);
@@ -292,9 +292,9 @@ function aliasBoard(ctx, { oops, msg, copy, done }) {
     const d = t.closest('[data-drop]')?.dataset.drop;
     if (phase === 'label') {
       const want = copy ? 'baru' : 'L1';
-      if (d !== want) { oops(); shake(card); say(msg, 'bad', copy ? '.copy() membuat list baru berisi anggota yang sama.' : d === 'baru' ? '= tidak menyalin list; ia menempelkan label kedua pada list yang sama.' : 'semua_regu = regu_putra: label ditempel pada list milik regu_putra.'); return; }
+      if (d !== want) { oops(); shake(card); say(msg, 'bad', copy ? '.copy() membuat list baru berisi anggota yang sama.' : d === 'baru' ? 'Tanda = tidak menyalin list, tetapi menempelkan label kedua pada list yang sama.' : 'semua_regu = regu_putra: label ditempel pada list milik regu_putra.'); return; }
       if (copy) objs.push({ id: 'L3', items: [...objs[0].items], labels: ['semua_regu'] }); else objs[0].labels.push('semua_regu');
-      phase = 'append'; ctx.sound.tap(); say(msg, 'info', 'A4–A5: semua_regu.append(regu). Seret setiap regu putri ke list yang ditunjuk semua_regu.'); draw(); return;
+      phase = 'append'; ctx.sound.tap(); say(msg, 'info', 'Baris A4–A5 menjalankan semua_regu.append(regu). Seret setiap regu putri ke list yang ditunjuk semua_regu.'); draw(); return;
     }
     if (phase !== 'append') return;
     const o = objs.find((x) => x.id === d);
@@ -309,12 +309,12 @@ function aliasBoard(ctx, { oops, msg, copy, done }) {
 
 // Misi 5a: the alias trap and its surprising print.
 function aliasRound(area, ctx, { oops, done }) {
-  const msg = msg37('A3: semua_regu = regu_putra. Seret label semua_regu ke tempat panahnya menunjuk.');
+  const msg = msg37('Baris A3 berisi semua_regu = regu_putra. Seret label semua_regu ke tempat panahnya menunjuk.');
   area.append(aliasBoard(ctx, { oops, msg, copy: false, done: () => {
     say(msg, 'info', 'Tebak keluaran print("Lapangan A (putra):", regu_putra).');
     area.append(fillBoard(ctx, { oops, msg, chips: ["['Elang', 'Rajawali']", "['Elang', 'Rajawali', 'Melati', 'Anggrek']", "['Melati', 'Anggrek']"], want: ["['Elang', 'Rajawali', 'Melati', 'Anggrek']"],
       view: rowsView([['Lapangan A (putra): ', '_']]), hints: ['regu_putra menunjuk list yang sama dengan semua_regu, dan list itu sudah ditambah.'],
-      done: () => { say(msg, '', 'Regu putri ikut masuk lapangan putra! Dua label, satu list: mengubah lewat satu label terlihat dari label lain.'); done(); } }));
+      done: () => { say(msg, '', 'Regu putri ikut masuk lapangan putra! Ada dua label untuk satu list, jadi perubahan lewat satu label terlihat juga dari label lain.'); done(); } }));
     msg.remove(); area.append(msg);
   } }), msg);
 }
@@ -329,7 +329,7 @@ function salinRound(area, ctx, { oops, done }) {
   }
   function angka() {
     fill(area, el('div', { class: 'pr37-dua' }, codeView(ANGKA), fillBoard(ctx, { oops, msg, chips: ['5', '6', '0', '1'], want: ['5', '6'], view: rowsView([['print(a, b) → ', '_', ' ', '_']]),
-      hints: ['b = b + 1 membuat bilangan baru untuk b; a tetap 5.', 'b = 5 + 1.'],
+      hints: ['b = b + 1 membuat bilangan baru untuk b, sedangkan a tetap 5.', 'b = 5 + 1.'],
       done: () => { say(msg, '', 'Bilangan tidak bisa diubah isinya, jadi b = b + 1 membuat bilangan baru. Alias hanya terasa pada data yang bisa diubah, seperti list.'); done(); } })), msg);
   }
 }
@@ -345,29 +345,29 @@ function bosRound(area, ctx, { oops, done }) {
   area.append(el('div', { class: 'pr37-dua' }, tree, tileSlots(ctx, { oops, msg, build: ['kemah', ['e', 1], ['n', 1], ['h', 1], ['p', 1]], tiles: KEMAH_TILES,
     onFull: () => { say(msg, 'info', 'kemah["Elang"]["nilai"][1]["pionering"] → 79. Misi Bos: penentu seri!'); setTimeout(seri, 2600); } })), msg);
   function seri() {
-    say(msg, 'info', 'P3K Melati 83: Melati dan Anggrek sama 328. Jadikan nilai P3K anggota kedua tuple.');
+    say(msg, 'info', 'Dengan nilai P3K Melati 83, total Melati dan Anggrek sama-sama 328. Jadikan nilai P3K anggota kedua tuple.');
     const out = layar();
     fill(area, el('div', { class: 'pr37-dua' }, tileSlots(ctx, { oops, msg, build: ['pasangan = []', 'for regu in total:', ['app', 1], 'pasangan.sort(reverse=True)', 'for posisi in range(len(pasangan)):', ['prt', 1]], tiles: SERI_TILES,
-      onFull: () => play(out, run(PROG({ p3k: 83, rule: true })).out, { end: () => { say(msg, '', 'Total sama, lalu P3K dibandingkan: Anggrek 88 > Melati 83. Anggrek peringkat 2 karena nilainya, bukan namanya.'); done(); } }) }), out), msg);
+      onFull: () => play(out, run(PROG({ p3k: 83, rule: true })).out, { end: () => { say(msg, '', 'Totalnya sama, lalu P3K dibandingkan, yaitu Anggrek 88 > Melati 83. Anggrek menempati peringkat 2 karena nilainya, bukan karena namanya.'); done(); } }) }), out), msg);
   }
 }
 
 export default {
   id: 'sma-37-data-lomba',
   title: 'Data Lomba Pramuka',
-  topic: 'List dan dictionary di Python: indeks, kunci, in, get, KeyError, tuple untuk mengurutkan, menghitung frekuensi, alias dan menyalin list, serta struktur data bersarang',
+  topic: 'List dan dictionary di Python, indeks, kunci, in, get, KeyError, tuple untuk mengurutkan, menghitung frekuensi, alias dan menyalin list, serta struktur data bersarang',
   jenjang: 'sma',
   age: '16–18 th',
   icon: '⚜️',
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Ambil data nilai lomba dari list dan dictionary, susun peringkat dengan tuple, cari juara setiap mata lomba, hitung frekuensi juara umum, lalu temukan dan perbaiki bug alias.',
+  goal: 'Murid mengambil data nilai lomba dari list dan dictionary, menyusun peringkat dengan tuple, dan mencari juara setiap mata lomba. Murid juga menghitung frekuensi juara umum, lalu menemukan dan memperbaiki bug alias.',
   extraModes: [
     { id: 'struktur', icon: '🗃️', label: 'Kotak Struktur Data', desc: 'List tampil sebagai kotak bernomor indeks dan dictionary sebagai kartu kunci–nilai. Kotak yang dibaca atau diubah menyala.', create: createStruktur },
     { id: 'alias', icon: '🏷️', label: 'Panah Alias', desc: 'Setiap variabel adalah label dengan panah ke objeknya. Bandingkan b = a dengan .copy()', create: createAlias },
     { id: 'peringkat', icon: '🏆', label: 'Pengurut Peringkat', desc: 'Tuple setiap regu sebelum dan sesudah diurutkan. Ubah nilai P3K Melati dan nyalakan P3K sebagai penentu.', create: createPeringkat },
-    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Perintah dan Tebakan', desc: 'Satu tim memilih perintah, tim berikutnya menebak isi struktur data sesudahnya.', create: createTeams },
+    { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Perintah dan Tebakan', desc: 'Satu tim memilih perintah, dan tim berikutnya menebak isi struktur data sesudahnya.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act pr37-main' });
@@ -415,7 +415,7 @@ function createAlias(root, ctx) {
   root.append(wrap);
   const VERS = [['', 'semua_regu = regu_putra', () => ALIAS(''), AL('')], ['copy', 'pakai .copy()', () => ALIAS('copy'), AL('copy')], ['list', 'pakai list()', () => ALIAS('list'), AL('list')], ['plus', 'pakai +', () => ALIAS('plus'), AL('plus')], ['angka', 'bilangan: a = 5, b = a', () => ANGKA, null], ['dict', 'dictionary: cadangan = total', () => SALIN(), null], ['dictc', 'dictionary dengan .copy()', () => SALIN(true), null]];
   let ver = ''; let tr = null;
-  const draw = () => { tr?.stop(); const v = VERS.find((x) => x[0] === ver); tr = aliasTracer(v[2](), v[3], { onEnd: () => { const R = run(v[2]()); const same = aliasGroups(R.vars, ['regu']).some(([ns]) => ns.length > 1 && ver !== 'angka'); say(wrap.querySelector('.reveal'), same ? 'bad' : '', same ? 'Dua label menunjuk satu objek: mengubah lewat satu nama ikut mengubah yang lain.' : 'Setiap label menunjuk objeknya sendiri.'); } });
+  const draw = () => { tr?.stop(); const v = VERS.find((x) => x[0] === ver); tr = aliasTracer(v[2](), v[3], { onEnd: () => { const R = run(v[2]()); const same = aliasGroups(R.vars, ['regu']).some(([ns]) => ns.length > 1 && ver !== 'angka'); say(wrap.querySelector('.reveal'), same ? 'bad' : '', same ? 'Dua label menunjuk satu objek, jadi mengubah lewat satu nama ikut mengubah yang lain.' : 'Setiap label menunjuk objeknya sendiri.'); } });
     wrap.replaceChildren(el('p', { class: 'prompt' }, 'Panah alias'), el('div', { class: 'seg dg-versi' }, VERS.map(([k, t]) => onTap(el('button', { class: `seg-btn ${ver === k ? 'on' : ''}`, type: 'button' }, t), () => { ver = k; draw(); }))), tr, el('p', { class: 'reveal info' }, 'Jalankan langkah demi langkah dan perhatikan panahnya.')); };
   draw();
 }
@@ -433,7 +433,7 @@ function createPeringkat(root, ctx) {
       pyCode(lines.slice(10), { cls: 'dg-kecil', hl: rule ? [2, 5] : [] }),
       el('div', { class: 'dg-dua' }, col('pasangan sebelum sort', B, false), col('sesudah sort(reverse=True)', R.vars.pasangan, true)),
       el('pre', { class: 'dg-keluaran' }, R.out.join('\n')),
-      el('p', { class: 'reveal info' }, ties.size ? (rule ? 'Total sama: nilai P3K menentukan, baru nama jika P3K juga sama.' : 'Total sama: nama regu yang menentukan (abjad terbalik). Adilkah?') : 'Tidak ada total yang sama.'));
+      el('p', { class: 'reveal info' }, ties.size ? (rule ? 'Total sama: nilai P3K menentukan, baru nama jika P3K juga sama.' : 'Totalnya sama, jadi nama regu yang menentukan (abjad terbalik). Apakah itu adil?') : 'Tidak ada total yang sama.'));
   };
   draw();
 }
@@ -454,7 +454,7 @@ function createTeams(root, ctx) {
       const boss = t % nT; const guesser = (t + 1) % nT;
       const offer = ctx.rand.shuffle(PERINTAH.map((_, i) => i).filter((i) => !used.has(i))).slice(0, 3);
       const state = run([...BASE, ...done.flat()]).vars;
-      wrap.replaceChildren(scoreBar(pts, boss), el('p', { class: 'prompt' }, `Tim ${boss + 1} memberi perintah`), el('div', { class: 'dg-struktur' }, ['nilai', 'regu_putra', 'semua', 'skor'].map((n) => el('div', { class: 'dg-var' }, el('span', { class: 'dg-nama' }, n), box(state[n], n, () => '')))),
+      wrap.replaceChildren(scoreBar(pts, boss), el('p', { class: 'prompt' }, `Tim ${boss + 1}, beri perintah`), el('div', { class: 'dg-struktur' }, ['nilai', 'regu_putra', 'semua', 'skor'].map((n) => el('div', { class: 'dg-var' }, el('span', { class: 'dg-nama' }, n), box(state[n], n, () => '')))),
         el('div', { class: 'seg dg-perintah' }, offer.map((i) => onTap(el('button', { class: 'seg-btn', type: 'button' }, PERINTAH[i][0].join('\n')), () => { used.add(i); ctx.sound.tap(); ask(i); }))));
       function ask(i) {
         const [cmd, expr] = PERINTAH[i]; const right = guess(done, cmd, expr);
