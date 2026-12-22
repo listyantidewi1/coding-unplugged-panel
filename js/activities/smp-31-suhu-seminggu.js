@@ -48,7 +48,7 @@ function arrTracer(lines, arr, data, o = {}) {
   const watch = lines[0].startsWith('terendah') ? 'terendah' : lines[0].startsWith('panas') ? 'panas' : 'maks';
   return tracer(lines, { opts: { vars: { [arr]: data }, limit: 400 }, speed: 420, hideVars: [arr], ...o,
     extra: (st) => {
-      const i = st.vars.i; const err = st.error && /batas larik/.test(st.error.message);
+      const i = st.vars.i; const err = st.error && /batas array/.test(st.error.message);
       return el('div', { class: 'sus-ekstra' }, boxes(data, { cur: !st.done && !st.error && Number.isInteger(i) ? i : null, over: err ? i : null, name: arr }), watch === 'panas' ? null : thermo(st.vars[watch], watch));
     } });
 }

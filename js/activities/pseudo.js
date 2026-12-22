@@ -243,7 +243,7 @@ export function parseProgram(lines, { custom = [] } = {}) {
     if (s === 'PINDAH BARIS') return { t: 'nl', line };
     if ((m = s.match(/^BACA (.+)$/))) return { t: 'read', line, names: m[1].split(',').map((x) => x.trim()) };
     if ((m = s.match(/^TUNGGU(.*)$/))) return { t: 'wait', line, what: m[1].trim() };
-    if ((m = s.match(/^(.+?)\s*(←|<-)\s*larik (\d+) kotak, semua berisi (.+)$/))) return { t: 'set', line, target: E(m[1], line), e: { t: 'fill', n: Number(m[3]), v: E(m[4], line) } };
+    if ((m = s.match(/^(.+?)\s*(←|<-)\s*array (\d+) kotak, semua berisi (.+)$/))) return { t: 'set', line, target: E(m[1], line), e: { t: 'fill', n: Number(m[3]), v: E(m[4], line) } };
     if ((m = s.match(/^(.+?)\s*(?:←|<-)\s*(.+)$/))) return { t: 'set', line, target: E(m[1], line), e: E(m[2], line) };
     const e = E(s, line);
     if (e.t === 'call') return { t: 'exprstmt', line, e };

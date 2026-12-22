@@ -52,7 +52,7 @@ const view = (L, o = {}) => codeView(txt(L), { labels: lab(L), ...o });
 // A step: ['PESAN', n, j] | ['BATAL', n] | ['TOTAL'] | ['STOK', n] | ['UBAH', n, j].
 const callOf = (s) => (s[0] === 'TOTAL' ? 'TAMPILKAN HITUNG_TOTAL()' : s[0] === 'STOK' ? `TAMPILKAN stok[${s[1]}]` : `TAMPILKAN ${s[0]}(${s.slice(1).join(', ')})`);
 const fmtRes = (s, v) => (s[0] === 'TOTAL' ? `total ${v}` : s[0] === 'STOK' ? `stok[${s[1]}] = ${v}` : `"${v}"`);
-const errText = (e) => { const m = /Indeks (\S+) di luar batas larik/.exec(e.message); return m ? `error: indeks ${m[1]} di luar array` : `error: ${e.message}`; };
+const errText = (e) => { const m = /Indeks (\S+) di luar batas array/.exec(e.message); return m ? `error: indeks ${m[1]} di luar array` : `error: ${e.message}`; };
 // Run steps on a program from a freshly opened app (or from state).
 export function exec(L, steps, state = fresh()) {
   const r = runAll([...txt(L), ...UBAH, ...steps.map(callOf)], { vars: state, limit: 5000 });
