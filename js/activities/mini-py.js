@@ -158,7 +158,7 @@ export function parsePy(lines) {
     while (k < rows.length) {
       const r = rows[k];
       if (r.ind < my) { if (header && r.ind > header.ind) throw new PyError('IndentationError', 'unindent does not match any outer indentation level', r.i, 'Jorok baris ini tidak sama dengan baris-baris di atasnya.'); break; }
-      if (r.ind > my) throw new PyError('IndentationError', 'unexpected indent', r.i, 'Baris ini menjorok padahal tidak berada di dalam for, while, if, atau def.');
+      if (r.ind > my) throw new PyError('IndentationError', 'unexpected indent', r.i, 'Baris ini menjorok, padahal tidak berada di dalam for, while, if, atau def.');
       k++; body.push(stmt(r));
     }
     return body;
@@ -442,7 +442,7 @@ export function makePyRunner(lines, { builtins = {}, vars = {}, limit = 3000, in
       case 'from': { const mod = MODS[s.mod]; if (!mod) throw new PyError('ModuleNotFoundError', `No module named '${s.mod}'`, L, 'Modul itu tidak tersedia di layar ini.'); for (const nmx of s.names) { if (!mod[nmx]) throw new PyError('ImportError', `cannot import name '${nmx}' from '${s.mod}'`, L); scope()[nmx] = { py: 'fn', name: nmx, f: mod[nmx] }; } tick(L); yield { line: L, note: `${s.names.join(', ')} dari ${s.mod} siap dipakai` }; return null; }
       case 'def': st.vars[s.name] = { py: 'fn', name: s.name, def: s }; tick(L); yield { line: L, note: `fungsi ${s.name} dibuat` }; return null;
       case 'if': { const c = truthy(yield* ev(s.c, L)); tick(L); yield { line: L, note: `syarat → ${c ? 'True' : 'False'}`, cond: c }; if (c) return yield* block(s.body); if (s.else) return yield* block(s.else); return null; }
-      case 'while': { for (let rounds = 0; ; rounds++) { const c = truthy(yield* ev(s.c, L)); tick(L); if (c && loopLimit && rounds >= loopLimit) throw new PyError('Batas', `Perulangan tidak berhenti: sudah ${loopLimit} putaran dan syaratnya masih True.`, L, 'batas'); yield { line: L, note: `syarat → ${c ? 'True' : 'False'}`, cond: c }; if (!c) return null; const sig = yield* block(s.body); if (sig?.brk) return null; if (sig && !sig.cont) return sig; } }
+      case 'while': { for (let rounds = 0; ; rounds++) { const c = truthy(yield* ev(s.c, L)); tick(L); if (c && loopLimit && rounds >= loopLimit) throw new PyError('Batas', `Perulangan tidak berhenti. Sudah ${loopLimit} putaran dan syaratnya masih True.`, L, 'batas'); yield { line: L, note: `syarat → ${c ? 'True' : 'False'}`, cond: c }; if (!c) return null; const sig = yield* block(s.body); if (sig?.brk) return null; if (sig && !sig.cont) return sig; } }
       case 'for': { const it = yield* ev(s.it, L); const list = typeof it === 'string' ? [...it] : it && it.py === 'file' ? methods(it, 'readlines', L)() : it instanceof PyDict ? [...it.keys()] : it instanceof PySet ? it.items() : it; if (!Array.isArray(list)) throw new PyError('TypeError', `'${pyType(it)}' object is not iterable`, L); for (const x of list) { if (s.v.includes(',')) yield* assign({ t: 'unpack', names: s.v.split(',').map((q) => q.trim()) }, x, L); else scope()[s.v] = x; tick(L); yield { line: L, note: `${s.v} = ${pyRepr(x, true)}` }; const sig = yield* block(s.body); if (sig?.brk) return null; if (sig && !sig.cont) return sig; } return null; }
       default: return null;
     }

@@ -122,7 +122,7 @@ export default {
           : r === 3 ? `Lanjutkan mesin BFS dari ${awal} ke ${tujuan}, mulai dari putaran 6 sampai ${tujuan} diambil dari antrean.` : `Ada penumpang baru yang ingin pergi dari ${awal} ke ${tujuan}. Jalankan mesin BFS sampai ${tujuan} diambil dari antrean.`);
         bfsMachine(wrap, ctx, { graf, awal, tujuan, from: r === 3 ? 5 : 0, until: r === 2 ? 5 : Infinity, onEnd(e) {
           if (e.done) say(e.msg, '', `${tujuan} diambil pada pengambilan ke-${e.pops}, sehingga mesin berhenti di baris 4. Sekarang panah asal menunjukkan jalan pulang ke ${awal}.`);
-          else say(e.msg, '', `5 putaran sudah selesai. Isi antrean sekarang: ${e.q.join(', ')}. Halte yang masuk lebih dulu juga diambil lebih dulu.`);
+          else say(e.msg, '', `5 putaran sudah selesai. Isi antrean sekarang adalah ${e.q.join(', ')}. Halte yang masuk lebih dulu juga diambil lebih dulu.`);
           next(3600);
         } });
       } else if (r === 4) {

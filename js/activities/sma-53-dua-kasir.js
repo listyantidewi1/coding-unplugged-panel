@@ -17,7 +17,7 @@ import { misiHead, fill, codeView, codeFill, rowsView, fillBoard, tileSlots, lay
 export const KODE = {
   v1: ['if stok >= 1:        # periksa stok', '    s = stok         # baca stok untuk dikurangi', '    stok = s - 1     # tulis stok baru', '    kirim(pembeli)   # catat pengiriman'],
   v2: ['ambil(kunci)         # tunggu bila kunci sedang dipegang kasir lain', 'if stok >= 1:', '    s = stok', '    stok = s - 1', '    kirim(pembeli)', 'lepas(kunci)         # dijalankan juga bila pesanan ditolak'],
-  dodi: ['ambil(kunci)', 'if stok >= 1:', '    s = stok', '    stok = s - 1', '    kirim(pembeli)', '    lepas(kunci)     # Dodi: tidak dijalankan bila ditolak'],
+  dodi: ['ambil(kunci)', 'if stok >= 1:', '    s = stok', '    stok = s - 1', '    kirim(pembeli)', '    lepas(kunci)     # Dodi: tidak dijalankan jika ditolak'],
   paketA: ['ambil(kunci_kain)', 'ambil(kunci_tas)', 'jika kain dan tas masih ada: kurangi keduanya, kirim paket', 'lepas(kunci_tas)', 'lepas(kunci_kain)'],
   paketB: ['ambil(kunci_tas)', 'ambil(kunci_kain)', 'jika kain dan tas masih ada: kurangi keduanya, kirim paket', 'lepas(kunci_kain)', 'lepas(kunci_tas)'],
 };
@@ -135,15 +135,15 @@ const kunciTeks = (S) => kunciOf(S.v).map((L) => `${NAMA_KUNCI[L]}: ${S.pegang[L
 // worst order. Every state comes from langkah(), the same machine as the
 // extra modes.
 const HEAD53 = {
-  pertama: ['Pesanan Pertama', 'Toko tenun memiliki stok 1 kain dan dua kasir daring yang menjual bersamaan. Setiap kasir menjalankan 4 baris: cek stok, salin stok ke s, kurangi, kirim. Jalankan Kasir A sampai selesai, lalu Kasir B. Hasilnya benar karena tidak ada yang menyela.', 'Satu pesanan? Membosankan.'],
+  pertama: ['Pesanan Pertama', 'Toko tenun memiliki stok 1 kain dan dua kasir daring yang menjual bersamaan. Setiap kasir menjalankan 4 baris, yaitu cek stok, salin stok ke s, kurangi, dan kirim. Jalankan Kasir A sampai selesai, lalu Kasir B. Hasilnya benar karena tidak ada yang menyela.', 'Satu pesanan? Membosankan.'],
   x: ['Urutan X', 'Penjadwal komputer boleh menyela kasir di tengah langkah. Tekan A dan B persis sesuai urutan penjadwal, lalu lihat stok dan jumlah kain yang dikirim. Bisakah satu kain terjual dua kali?', 'Sela di tengah, hehe!'],
-  y: ['Urutan Y', 'Urutan lain bisa memberi kesalahan yang tidak terlihat: kedua kasir membaca stok yang sama, lalu satu pengurangan hilang. Ini disebut pembaruan hilang. Tekan A dan B sesuai urutan penjadwal.', 'Kali ini kesalahanku tidak terlihat.'],
-  buru: ['Berburu Urutan Celaka', 'Kondisi balapan adalah bug yang muncul hanya pada urutan sela tertentu, sehingga sulit ditemukan dengan sekali uji. Jadilah penjadwal: temukan urutan yang benar, urutan yang membuat stok −1, dan urutan pembaruan hilang.', 'Ada 64 urutan, pilih yang terburuk!'],
+  y: ['Urutan Y', 'Urutan lain bisa memberi kesalahan yang tidak terlihat. Kedua kasir membaca stok yang sama, lalu satu pengurangan hilang. Ini disebut pembaruan hilang. Tekan A dan B sesuai urutan penjadwal.', 'Kali ini kesalahanku tidak terlihat.'],
+  buru: ['Berburu Urutan Celaka', 'Kondisi balapan adalah bug yang muncul hanya pada urutan sela tertentu, sehingga sulit ditemukan dengan sekali uji. Jadilah penjadwal. Temukan urutan yang benar, urutan yang membuat stok −1, dan urutan pembaruan hilang.', 'Ada 64 urutan, pilih yang terburuk!'],
   kunci: ['Kartu KUNCI STOK', 'Kunci membuat hanya satu kasir yang boleh menjalankan bagian penting (cek dan kurangi stok) pada satu waktu. Kasir lain menunggu sampai kunci dilepas. Seret kartu kunci ke kasir yang menjalankan ambil(kunci).', 'Kunci? Aku tetap menunjuk B!'],
   dodi: ['Dodi Lupa Melepas', 'Dodi memasang kunci, tetapi lupa melepasnya ketika pesanan ditolak karena stok habis. Jalankan A, lalu B, lalu C pada versi Dodi, dan lihat apa yang terjadi pada kasir yang menunggu kunci.', 'Kuncinya hilang di saku B!'],
-  buntu: ['Paket dan Si Buntu', 'Paket kain dan tas membutuhkan dua kunci. Kalau Kasir A memegang kunci kain sambil menunggu kunci tas, dan Kasir B sebaliknya, keduanya menunggu selamanya. Ini disebut buntu (deadlock). Jadilah penjadwal jahil dan buat buntu.', 'Kain dan tas, saling kunci!'],
-  sama: ['Urutan Kunci yang Sama', 'Cara mencegah buntu: semua kasir mengambil kunci dalam urutan yang sama. Samakan urutan kunci kedua kasir, lalu coba lagi membuat buntu. Kalau tidak bisa, perbaikanmu berhasil.', 'Pasti masih bisa buntu…'],
-  adu: ['Kasir lawan Penjadwal Jahil', 'Penjadwal jahil memilih urutan rahasia. Sebelum urutannya dijalankan, ramalkan hasilnya: berapa stok akhir dan berapa kain yang terkirim. Ramalan yang benar mendapat poin.', 'Urutan rahasiaku!'],
+  buntu: ['Paket dan Si Buntu', 'Paket kain dan tas membutuhkan dua kunci. Jika Kasir A memegang kunci kain sambil menunggu kunci tas, dan Kasir B sebaliknya, keduanya menunggu selamanya. Ini disebut buntu (deadlock). Jadilah penjadwal jahil dan buat buntu.', 'Kain dan tas, saling kunci!'],
+  sama: ['Urutan Kunci yang Sama', 'Buntu bisa dicegah jika semua kasir mengambil kunci dalam urutan yang sama. Samakan urutan kunci kedua kasir, lalu coba lagi membuat buntu. Jika tidak bisa, perbaikanmu berhasil.', 'Pasti masih bisa buntu…'],
+  adu: ['Kasir lawan Penjadwal Jahil', 'Penjadwal jahil memilih urutan rahasia. Sebelum urutannya dijalankan, ramalkan hasilnya, yaitu berapa stok akhir dan berapa kain yang terkirim. Ramalan yang benar mendapat poin.', 'Urutan rahasiaku!'],
   bos: ['Balapan di Komputer Sungguhan', 'Di komputer sungguhan, Python memakai modul threading untuk menjalankan kasir bersamaan dan threading.Lock() sebagai kunci. Susun program pesan yang mengambil kunci sebelum memeriksa stok dan melepasnya setelah selesai.', 'Di komputer, aku secepat kilat!'],
 };
 const msg53 = (t) => el('p', { class: 'reveal info' }, t);
@@ -187,7 +187,7 @@ function jadwal53(ctx, { oops, msg, v, strip = null, seret = false, onStep = nul
       if (tunggu(t)) { k++; ctx.sound.tap(); draw(); say(msg, 'info', `${c} membeku: ${KUNCI53[butuh(S, c)]} dipegang ${S.pegang[butuh(S, c)]}. Langkah menunggu tidak dihitung.`); return; }
     } else if (menunggu(S, c)) { say(msg, 'info', `${c} membeku: ${KUNCI53[butuh(S, c)]} dipegang ${S.pegang[butuh(S, c)]}.`); return; }
     const L = butuh(S, c);
-    if (seret && L && !S.pegang[L] && !dariSeret) { say(msg, 'info', `Baris ini ambil(kunci): seret kartu ${KUNCI53[L]} ke Kasir ${c}.`); return; }
+    if (seret && L && !S.pegang[L] && !dariSeret) { say(msg, 'info', `Baris ini menjalankan ambil(kunci), jadi seret kartu ${KUNCI53[L]} ke Kasir ${c}.`); return; }
     S = langkah(S, c); k++; ctx.sound.tap(); draw(); onStep?.(S);
     if (hasil(S)) onEnd(S);
   }
@@ -218,9 +218,9 @@ function urutRound(area, ctx, { oops, done }, U, nama) {
   const J = jadwal53(ctx, { oops, msg, v: 'v1', strip: U, onEnd: (S) => {
     say(msg, 'info', 'Urutan selesai. Isi catatan akhirnya.');
     const board = nama === 'X' ? fillBoard(ctx, { oops, msg, view: rowsView([['stok = ', '_'], ['s milik A = ', '_'], ['s milik B = ', '_']]), chips: ['-1', '0', '1', '-'], want: [String(S.stok), nilai(S.s.A), nilai(S.s.B)],
-      hints: ['B menulis paling akhir: s milik B dikurangi 1.', 'A membaca stok sebelum siapa pun menulis.', 'B membaca stok setelah A menulis.'], done: () => { say(msg, '', 'Stok −1: barang terjual dua kali, dan kesalahannya terlihat.'); done(); } })
+      hints: ['B menulis paling akhir: s milik B dikurangi 1.', 'A membaca stok sebelum siapa pun menulis.', 'B membaca stok setelah A menulis.'], done: () => { say(msg, '', 'Stoknya −1. Barang terjual dua kali, dan kesalahannya terlihat.'); done(); } })
       : fillBoard(ctx, { oops, msg, view: rowsView([['stok = ', '_'], ['barang terkirim = ', '_'], ['lebih sulit ketahuan: urutan ', '_']]), chips: ['0', '-1', '2', '1', 'X', 'Y'], want: [String(S.stok), String(S.dikirim.length), 'Y'],
-        hints: ['Kedua kasir membaca stok 1, lalu sama-sama menulis 0.', 'Hitung kardus di papan.', 'Stok 0 tampak wajar, padahal dua terjual.'], done: () => { say(msg, '', 'Pembaruan yang hilang: tulisan A ditimpa B yang memakai salinan lamanya.'); done(); } });
+        hints: ['Kedua kasir membaca stok 1, lalu sama-sama menulis 0.', 'Hitung kardus di papan.', 'Stok 0 tampak wajar, padahal dua terjual.'], done: () => { say(msg, '', 'Inilah pembaruan yang hilang. Tulisan A ditimpa B yang memakai salinan lamanya.'); done(); } });
     fill(kanan, board); } });
   area.append(dua53(J.node, kanan), msg);
 }
@@ -233,48 +233,48 @@ function buruRound(area, ctx, { oops, done }) {
   const daftar = () => el('div', { class: 'pm53-cari', 'data-cari': Object.keys(CARI53).filter((x) => !got.has(x)).join(',') }, Object.entries(CARI53).map(([x, t]) => el('span', { class: got.has(x) ? 'dapat' : '' }, t)));
   const J = jadwal53(ctx, { oops, msg, v: 'v1', onEnd: (S) => {
     const h = hasil(S); const serial = S.jejak.join(',') === 'A1,A2,A3,A4,B1' || S.jejak.join(',') === 'B1,B2,B3,B4,A1';
-    if (h === 'benar' && serial) say(msg, 'info', 'Itu tanpa sela, seperti Misi 1. Cari urutan benar yang menyela.');
-    else if (got.has(h)) say(msg, 'info', `${HASIL[h].t} sudah ketemu. Cari yang lain.`);
-    else { got.add(h); ctx.sound.good?.(); say(msg, 'info', `Ketemu: ${HASIL[h].t} (${S.jejak.join(', ')}).`); }
+    if (h === 'benar' && serial) say(msg, 'info', 'Urutan itu tanpa sela, seperti Misi 1. Cari urutan benar yang menyela.');
+    else if (got.has(h)) say(msg, 'info', `${HASIL[h].t} sudah ditemukan. Cari yang lain.`);
+    else { got.add(h); ctx.sound.good?.(); say(msg, 'info', `Kamu menemukan ${HASIL[h].t} (${S.jejak.join(', ')}).`); }
     fill(kanan, daftar());
     if (got.size < 3) { setTimeout(() => J.reset(), 1400); return; }
     kanan.append(fillBoard(ctx, { oops, msg, view: rowsView([['urutan benar: ', '_', ` dari ${n}`], ['stok −1: ', '_', ', pembaruan hilang: ', '_']]), chips: uniq([String(H.benar), String(H.minus), String(H.hilang), '8', '30']), want: [String(H.benar), String(H.minus), String(H.hilang)],
-      hints: ['Benar hanya jika satu kasir sudah menulis (baris 3) sebelum yang lain memeriksa (baris 1).', 'Stok −1 terjadi jika kasir kedua membaca stok setelah kasir pertama menulis.', 'Sisanya: keduanya membaca stok 1 sebelum ada yang menulis.'], done: () => { say(msg, '', `Hanya ${H.benar} dari ${n} urutan yang benar. Uji Rudi lolos karena ia memesan satu per satu.`); done(); } })); } });
+      hints: ['Benar hanya jika satu kasir sudah menulis (baris 3) sebelum yang lain memeriksa (baris 1).', 'Stok −1 terjadi jika kasir kedua membaca stok setelah kasir pertama menulis.', 'Pada sisanya, keduanya membaca stok 1 sebelum ada yang menulis.'], done: () => { say(msg, '', `Hanya ${H.benar} dari ${n} urutan yang benar. Uji Rudi lolos karena Rudi memesan satu per satu.`); done(); } })); } });
   fill(kanan, daftar());
   area.append(dua53(J.node, kanan), msg);
 }
 
 // Misi 4: the lock card, scheduler alternating.
 function kunciRound(area, ctx, { oops, done }) {
-  const msg = msg53('Penjadwal menunjuk bergantian. Baris ambil(kunci): seret kartu kunci ke kasir.'); const kanan = kol53(); const G = bergantian('v2');
+  const msg = msg53('Penjadwal menunjuk bergantian. Di baris ambil(kunci), seret kartu kunci ke kasir.'); const kanan = kol53(); const G = bergantian('v2');
   const J = jadwal53(ctx, { oops, msg, v: 'v2', strip: G.log, seret: true, onEnd: (S) => {
     say(msg, 'info', 'Selesai. Isi catatannya.');
-    fill(kanan, fillBoard(ctx, { oops, msg, view: rowsView([['stok akhir = ', '_'], ['dikirim ke ', '_'], ['banyak urutan dengan kunci: ', '_']]), chips: ['0', '-1', 'A saja', 'A dan B', String(semua('v2').length), '64'], want: [String(S.stok), 'A saja', String(semua('v2').length)],
-      hints: ['B baru memeriksa stok setelah A selesai.', 'B ditolak di baris 1.', 'Siapa pun yang lebih dulu memegang kunci menjalankan baris 1–4 tanpa disela.'], done: () => { say(msg, '', 'Baris 1–4 menjadi bagian kritis: hanya pemegang kunci yang boleh menjalankannya.'); done(); } })); } });
+    fill(kanan, fillBoard(ctx, { oops, msg, view: rowsView([['stok akhir = ', '_'], ['dikirim ke ', '_'], ['jumlah urutan dengan kunci: ', '_']]), chips: ['0', '-1', 'A saja', 'A dan B', String(semua('v2').length), '64'], want: [String(S.stok), 'A saja', String(semua('v2').length)],
+      hints: ['B baru memeriksa stok setelah A selesai.', 'B ditolak di baris 1.', 'Siapa pun yang lebih dulu memegang kunci menjalankan baris 1–4 tanpa disela.'], done: () => { say(msg, '', 'Baris 1–4 menjadi bagian kritis, jadi hanya pemegang kunci yang boleh menjalankannya.'); done(); } })); } });
   area.append(dua53(J.node, kanan), msg);
 }
 
 // Misi 4b: Dodi forgets to release when the order is rejected.
 function dodiRound(area, ctx, { oops, done }) {
-  const msg = msg53('Versi Dodi, tiga kasir, stok 1. Jalankan A sampai selesai, lalu B.'); const kanan = kol53();
+  const msg = msg53('Ini versi Dodi dengan tiga kasir dan stok 1. Jalankan A sampai selesai, lalu B.'); const kanan = kol53();
   let S = awal('dodi'); const strip = []; for (const c of ['A', 'B']) while (!S.selesai[c]) { strip.push(`${c}${S.pc[c]}`); S = langkah(S, c); }
   const J = jadwal53(ctx, { oops, msg, v: 'dodi', strip, seret: true, onEnd: () => {
     say(msg, 'info', 'B ditolak dan pergi sambil membawa kunci. C membeku di baris 0.');
     J.node.classList.add('pm53-ringkas');
     fill(kanan, fillBoard(ctx, { oops, msg, view: rowsView([['C menunggu kunci ', '_'], ['di Python, kunci selalu dilepas dengan ', '_'], ['kemas barang (lama) diletakkan ', '_']]), chips: ['selamanya', 'sampai B selesai', 'with kunci:', 'if kunci:', 'sesudah lepas(kunci)', 'sebelum lepas(kunci)'], want: ['selamanya', 'with kunci:', 'sesudah lepas(kunci)'],
-      hints: ['B sudah selesai, tetapi tidak pernah menjalankan lepas.', 'Blok with melepas kunci ketika blok selesai, bagaimanapun caranya.', 'Pengemasan tidak mengubah stok: bagian kritis sependek mungkin.'], done: () => { say(msg, '', 'Kunci harus dilepas di setiap jalan keluar, termasuk ketika pesanan ditolak.'); done(); } })); } });
+      hints: ['B sudah selesai, tetapi tidak pernah menjalankan lepas.', 'Blok with melepas kunci ketika blok selesai, bagaimanapun caranya.', 'Pengemasan tidak mengubah stok, jadi buat bagian kritis sependek mungkin.'], done: () => { say(msg, '', 'Kunci harus dilepas di setiap jalan keluar, termasuk ketika pesanan ditolak.'); done(); } })); } });
   area.append(dua53(J.node, kanan), msg);
 }
 
 // Misi 5: create the deadlock with two locks taken in different orders.
 function buntuRound(area, ctx, { oops, done }) {
-  const msg = msg53('A mengambil kunci_kain dulu, B mengambil kunci_tas dulu. Buat keduanya saling menunggu!'); const kanan = kol53(); const H = hitung('beda');
+  const msg = msg53('A mengambil kunci_kain dulu, dan B mengambil kunci_tas dulu. Buat keduanya saling menunggu!'); const kanan = kol53(); const H = hitung('beda');
   const awalBuntu = semua('beda').filter((x) => x.hasil === 'buntu').map((x) => x.urutan.join(', ')).join(' atau ');
   const J = jadwal53(ctx, { oops, msg, v: 'beda', onEnd: (S) => {
-    if (hasil(S) !== 'buntu') { say(msg, 'info', 'Paket terkirim dengan benar. Coba lagi: biarkan setiap kasir memegang satu kunci.'); setTimeout(() => J.reset(), 1500); return; }
+    if (hasil(S) !== 'buntu') { say(msg, 'info', 'Paket terkirim dengan benar. Coba lagi, dan biarkan setiap kasir memegang satu kunci.'); setTimeout(() => J.reset(), 1500); return; }
     say(msg, 'info', '🥶🥶 Si Buntu muncul! Tidak ada yang bisa bergerak.');
     fill(kanan, fillBoard(ctx, { oops, msg, view: rowsView([[`dari ${semua('beda').length} urutan, buntu: `, '_'], ['urutan buntu dimulai ', '_']]), chips: uniq([String(H.buntu), '0', '1', '4', awalBuntu, 'A1, A2', 'B1, B2']), want: [String(H.buntu), awalBuntu],
-      hints: ['Buntu jika masing-masing sempat memegang satu kunci.', 'Kedua kasir mengambil kunci pertamanya sebelum yang lain mengambil kunci kedua.'], done: () => { say(msg, '', 'Kebuntuan: dua kasir saling menunggu kunci yang dipegang lawannya.'); done(); } })); } });
+      hints: ['Buntu jika masing-masing sempat memegang satu kunci.', 'Kedua kasir mengambil kunci pertamanya sebelum yang lain mengambil kunci kedua.'], done: () => { say(msg, '', 'Inilah kebuntuan, yaitu dua kasir saling menunggu kunci yang dipegang lawannya.'); done(); } })); } });
   area.append(dua53(J.node, kanan), msg);
 }
 
@@ -282,10 +282,10 @@ function buntuRound(area, ctx, { oops, done }) {
 function samaRound(area, ctx, { oops, done }) {
   const msg = msg53('Ubah urutan ambil Kasir B supaya sama dengan A.'); const box = kol53(); const n = semua('sama').length; const H = hitung('sama');
   fill(box, fillBoard(ctx, { oops, msg, view: codeFill([['ambil(', '_', ')'], ['ambil(', '_', ')'], 'jika ada: kurangi, kirim paket', '…']), chips: ['kunci_kain', 'kunci_tas'], want: ['kunci_kain', 'kunci_tas'], hints: ['A mengambil kunci_kain dulu.', 'Lalu kunci_tas.'],
-    done: () => { say(msg, 'info', 'Sekarang coba buat buntu: tekan A1, lalu B1.'); const kanan = kol53();
-      const J = jadwal53(ctx, { oops, msg, v: 'sama', onEnd: () => { say(msg, 'info', 'Tidak bisa buntu! Siapa yang lebih dulu memegang kunci_kain menyelesaikan paketnya.');
+    done: () => { say(msg, 'info', 'Sekarang coba buat buntu. Tekan A1, lalu B1.'); const kanan = kol53();
+      const J = jadwal53(ctx, { oops, msg, v: 'sama', onEnd: () => { say(msg, 'info', 'Sekarang tidak bisa buntu! Siapa yang lebih dulu memegang kunci_kain menyelesaikan paketnya.');
         fill(kanan, fillBoard(ctx, { oops, msg, view: rowsView([['banyak urutan sekarang: ', '_'], ['yang buntu: ', '_']]), chips: uniq([String(n), String(H.buntu || 0), '6', '2', '4']), want: [String(n), String(H.buntu || 0)],
-          hints: ['Kasir kedua membeku di baris 1 sampai kasir pertama selesai.', 'Tidak ada yang bisa memegang kunci_tas tanpa kunci_kain.'], done: () => { say(msg, '', 'Semua kasir mengambil kunci dengan urutan yang sama: kebuntuan mustahil.'); done(); } })); } });
+          hints: ['Kasir kedua membeku di baris 1 sampai kasir pertama selesai.', 'Tidak ada yang bisa memegang kunci_tas tanpa kunci_kain.'], done: () => { say(msg, '', 'Semua kasir mengambil kunci dengan urutan yang sama, jadi kebuntuan mustahil terjadi.'); done(); } })); } });
       fill(box, dua53(J.node, kanan)); } }));
   area.append(box, msg);
 }
@@ -293,11 +293,11 @@ function samaRound(area, ctx, { oops, done }) {
 // Misi 6: predict the scheduler's secret order, then run it.
 function aduRound(area, ctx, { oops, done }) {
   const S0 = acak('v1', ctx.rand); const h = hasil(S0); const msg = msg53('Penjadwal Jahil memilih urutan ini. Ramalkan hasilnya sebelum menjalankan.'); const kanan = kol53();
-  const J = jadwal53(ctx, { oops, msg, v: 'v1', strip: S0.jejak, onEnd: (S) => { say(msg, '', `${HASIL[hasil(S)].t}: ${akhirTeks(S)}. Ramalanmu tepat!`); done(); } });
+  const J = jadwal53(ctx, { oops, msg, v: 'v1', strip: S0.jejak, onEnd: (S) => { say(msg, '', `Ramalanmu tepat! Hasilnya ${HASIL[hasil(S)].t}. ${akhirTeks(S)}.`); done(); } });
   J.jeda = true;
   const PIL = [['benar', '✅ benar'], ['minus', '❌ stok −1'], ['hilang', '👻 pembaruan hilang']];
   fill(kanan, el('div', { class: 'pm53-ramal', 'data-want': h }, el('b', null, 'Hasilnya?'), el('div', { class: 'pm53-tombol' }, PIL.map(([x, t]) => onTap(el('button', { type: 'button', class: 'pm53-pilih', 'data-v': x }, t), () => {
-    if (!J.jeda) return; if (x !== h) { oops(); say(msg, 'bad', 'Telusuri: apakah kasir kedua memeriksa stok sebelum kasir pertama menulis? Dan siapa yang membaca stok setelah ditulis?'); return; }
+    if (!J.jeda) return; if (x !== h) { oops(); say(msg, 'bad', 'Telusuri lagi. Apakah kasir kedua memeriksa stok sebelum kasir pertama menulis? Dan siapa yang membaca stok setelah ditulis?'); return; }
     J.jeda = false; ctx.sound.tap(); fill(kanan, el('p', { class: 'pm53-catat' }, `Ramalan: ${t}`)); say(msg, 'info', 'Ramalan dicatat. Jalankan urutannya.'); })))));
   area.append(dua53(J.node, kanan), msg);
 }
@@ -307,7 +307,7 @@ function bosRound(area, ctx, { oops, done }) {
   const msg = msg53('Susun fungsi pesan yang memakai kunci.'); const box = kol53(); const out = layar();
   fill(box, tileSlots(ctx, { oops, msg, build: ['kunci = threading.Lock()', 'def pesan(nama):', '  global stok', ['w', 1], ['i', 2], ['s', 3], '      time.sleep(0.01)', ['t', 3]],
     tiles: [['w', 'with kunci:'], ['i', 'if stok >= 1:'], ['s', 's = stok'], ['t', 'stok = s - 1; terjual.append(nama)'], ['x', 'kunci.lock()', 'Di Python, Lock dipakai dengan with kunci: supaya pasti dilepas.']],
-    order: 'Kunci dulu, periksa, baca, tunggu, lalu tulis.',
+    order: 'Ambil kunci dulu, periksa, baca, tunggu, lalu tulis.',
     onFull: () => { say(msg, 'info', 'Dua thread, A dan B, dijalankan 8 kali…'); const kn = kol53(out); fill(box, dua53(box.firstChild, kn));
       play(out, ['tanpa kunci:', ...Array.from({ length: 3 }, () => `  ${TANTANGAN.tanpa}`), '  … (8 dari 8 percobaan)', 'dengan kunci:', `  ${TANTANGAN.dengan}`], { gap: 380, end: () => {
         kn.append(fillBoard(ctx, { oops, msg, view: rowsView([['tanpa kunci, keluarannya seperti urutan ', '_'], ['dengan with kunci: ', '_']]), chips: ['Y', 'X', TANTANGAN.dengan, "-1 ['A', 'B']"], want: ['Y', TANTANGAN.dengan],
@@ -318,18 +318,18 @@ function bosRound(area, ctx, { oops, done }) {
 export default {
   id: 'sma-53-dua-kasir',
   title: 'Dua Kasir, Satu Stok',
-  topic: 'Konkurensi: dua program yang berjalan bergantian, data bersama dan data milik sendiri, kondisi balapan, pembaruan yang hilang, bagian kritis dengan kunci, operasi atomik, serta kebuntuan karena urutan kunci yang berbeda',
+  topic: 'Konkurensi, dua program yang berjalan bergantian, data bersama dan data milik sendiri, kondisi balapan, pembaruan yang hilang, bagian kritis dengan kunci, operasi atomik, serta kebuntuan karena urutan kunci yang berbeda',
   jenjang: 'sma',
   age: '16–18 th',
   icon: '🧵',
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Jalankan dua program kasir bergantian baris demi baris, temukan urutan yang menjual satu kain kepada dua pembeli, perbaiki dengan kunci, lalu temukan dan cegah kebuntuan.',
+  goal: 'Murid menjalankan dua program kasir bergantian baris demi baris, lalu menemukan urutan yang menjual satu kain kepada dua pembeli. Murid juga memperbaikinya dengan kunci, lalu menemukan dan mencegah kebuntuan.',
   extraModes: [
-    { id: 'penjadwal', icon: '🎛️', label: 'Penjadwal Langkah', desc: 'Dua program kasir berdampingan: tekan A atau B untuk menjalankan satu baris dan lihat stok, s, kunci, dan pengiriman berubah.', create: createJadwal },
+    { id: 'penjadwal', icon: '🎛️', label: 'Penjadwal Langkah', desc: 'Dua program kasir tampil berdampingan. Tekan A atau B untuk menjalankan satu baris dan lihat stok, s, kunci, dan pengiriman berubah.', create: createJadwal },
     { id: 'jelajah', icon: '🌳', label: 'Penjelajah Urutan', desc: 'Telusuri pohon semua urutan yang mungkin, dengan warna untuk hasil benar, stok -1, pembaruan hilang, dan kebuntuan.', create: createJelajah },
-    { id: 'giliran', icon: '😈', label: 'Penjadwal Jahat', desc: 'Satu tim memilih versi program dan urutan kunci, tim berikutnya menjadi penjadwal yang berusaha mengacaukannya.', create: createTeams },
+    { id: 'giliran', icon: '😈', label: 'Penjadwal Jahat', desc: 'Satu tim memilih versi program dan urutan kunci, dan tim berikutnya menjadi penjadwal yang berusaha mengacaukannya.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act dua-kasir pm53-main' }); root.append(wrap);
@@ -460,20 +460,20 @@ function createTeams(root, ctx) {
       if (t >= turns) { finishBoard(wrap, ctx, { title: 'Penjadwal Jahat selesai', pts, again: () => pickTeams(wrap, 'Penjadwal Jahat', start) }); return; }
       const kasir = t % nT; const jadwal = (t + 1) % nT; let v = null; let S = null; let log = [];
       const msg = el('p', { class: 'reveal info' }, '');
-      const pilihVersi = () => wrap.replaceChildren(scoreBar(pts, kasir), el('p', { class: 'prompt' }, `Tim ${kasir + 1} (kasir): pilih versi program dan urutan kunci`),
-        el('p', { class: 'dk-ket' }, `Tim ${jadwal + 1} lalu menjadi penjadwal yang berusaha menjual barang dua kali atau membuat kebuntuan. Penjadwal +1 jika berhasil mengacaukan; kasir +1 jika hasilnya benar, ditambah +1 untuk pengiriman yang sah.`),
+      const pilihVersi = () => wrap.replaceChildren(scoreBar(pts, kasir), el('p', { class: 'prompt' }, `Tim ${kasir + 1} (kasir), pilih versi program dan urutan kunci`),
+        el('p', { class: 'dk-ket' }, `Tim ${jadwal + 1} lalu menjadi penjadwal yang berusaha menjual barang dua kali atau membuat kebuntuan. Penjadwal mendapat 1 poin jika berhasil mengacaukan. Kasir mendapat 1 poin jika hasilnya benar, ditambah 1 poin untuk pengiriman yang sah.`),
         el('div', { class: 'dk-pilih' }, ...PILIHAN.map(([x, t2]) => onTap(el('button', { class: 'dk-anak', type: 'button' }, el('b', null, t2), x === 'v1' ? kodeKecil('v1') : x === 'v2' ? kodeKecil('v2') : paketView(x)), () => { v = x; S = awal(v); ctx.sound.tap(); main(); }))));
       const main = () => {
         const h = hasil(S);
-        wrap.replaceChildren(scoreBar(pts, jadwal), el('p', { class: 'prompt' }, h ? 'Babak selesai' : `Tim ${jadwal + 1} (penjadwal): pilih kasir yang melangkah`),
+        wrap.replaceChildren(scoreBar(pts, jadwal), el('p', { class: 'prompt' }, h ? 'Babak selesai' : `Tim ${jadwal + 1} (penjadwal), pilih kasir yang melangkah`),
           panggung(S, { log, onPilih: h ? null : (k) => {
             if (menunggu(S, k)) { log = [...log, `${k}${S.pc[k]} (menunggu)`]; ctx.mistake(); main(); return; }
             if (S.selesai[k]) return;
             log = [...log, `${k}${S.pc[k]}`]; S = langkah(S, k); ctx.sound.tap();
             const h2 = hasil(S);
             if (h2) {
-              if (h2 === 'benar') { pts[kasir] += 2; ctx.sound.good(); say(msg, 'good', `Program Tim ${kasir + 1} bertahan: +1 karena benar, +1 untuk pengiriman yang sah.`); }
-              else { pts[jadwal] += 1; ctx.mistake(); say(msg, 'bad', `Tim ${jadwal + 1} berhasil mengacaukan: ${HASIL[h2].t}. +1 untuk penjadwal.`); }
+              if (h2 === 'benar') { pts[kasir] += 2; ctx.sound.good(); say(msg, 'good', `Program Tim ${kasir + 1} bertahan. Tim ${kasir + 1} mendapat 1 poin karena benar dan 1 poin untuk pengiriman yang sah.`); }
+              else { pts[jadwal] += 1; ctx.mistake(); say(msg, 'bad', `Tim ${jadwal + 1} berhasil mengacaukan dengan hasil ${HASIL[h2].t}, jadi penjadwal mendapat 1 poin.`); }
             }
             main();
           } }),
