@@ -100,7 +100,7 @@ const HEAD37 = {
   rudi: ['Bug Rudi', 'Rudi menghapus pemeriksaan apakah amplop sudah ada, sehingga program berhenti dengan KeyError ketika bertemu nama baru. Temukan error-nya, lalu ganti baris Rudi dengan get, yang memberi nilai awal 0 jika kuncinya belum ada.', 'Rudi menghapus pemeriksaan in!'],
   alias: ['Jebakan Alias', 'Di Python, menulis semua_regu = regu_putra tidak membuat salinan. Kedua nama menjadi label untuk list yang sama, sehingga mengubah satu ikut mengubah yang lain. Ini disebut alias. Tempelkan label pada list yang tepat, lalu tambahkan regu putri dan lihat akibatnya.', 'Satu list diberi dua label!'],
   salin: ['Pakai .copy()', 'Supaya list benar-benar terpisah, buat salinannya dengan .copy(). Pisahkan list regu putra dan putri dengan .copy(), lalu bandingkan dengan bilangan, yang tidak mengalami masalah alias.', 'Lapangan putra kemasukan regu putri!'],
-  bos: ['Lomba Kemah dan Penentu Seri', 'Lomba kemah memakai data bersarang: dictionary yang berisi list dan dictionary lain. Ambil nilai dari struktur bersarang ini, lalu jadikan nilai P3K penentu jika total dua regu seri.', 'Nilai seri lagi di upacara penutupan!'],
+  bos: ['Lomba Kemah dan Penentu Seri', 'Lomba kemah memakai data bersarang, yaitu dictionary yang berisi list dan dictionary lain. Ambil nilai dari struktur bersarang ini, lalu jadikan nilai P3K penentu jika total dua regu seri.', 'Nilai seri lagi di upacara penutupan!'],
 };
 const msg37 = (t) => el('p', { class: 'reveal info' }, t);
 export const AMPLOP_Q = [['nilai["Melati"][2]', 'Melati-2'], ['mata_lomba[2]', 'ml-2'], ['nilai["Rajawali"][-1]', 'Rajawali-3'], ['mata_lomba.index("P3K")', 'ml-3'], ['max(nilai["Anggrek"])', 'Anggrek-3'], ['nilai["Garuda"]', 'KeyError']];

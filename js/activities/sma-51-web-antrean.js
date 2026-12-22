@@ -604,7 +604,7 @@ function createTeams(root, ctx) {
           hasil.length < 3 ? el('div', { class: 'wa-atur' }, ...['Ambil', 'Panggil', 'Baru'].map((b) => button(`+ ${b === 'Baru' ? T.nama : b}`, () => { if (seq.length < 8) { seq.push(b); draw(); } })), button('⌫', () => { seq.pop(); draw(); })) : null,
           hasil.length < 3 ? el('p', { class: 'wa-status' }, `Urutan: ${seq.map((b) => (b === 'Baru' ? T.nama : b)).join(' → ') || '(belum ada)'}`) : null,
           hasil.length < 3 ? button('▶ Jalankan uji', () => { if (!seq.length) return; const U = ujiTugas(key, pilih, seq); hasil.push({ seq: [...seq], ...U }); if (U.lolos) pts[penulis] += 1; else pts[penguji] += 1; ctx.sound.tap(); seq = []; draw(); }, 'primary') : null,
-          el('div', { class: 'wa-riwayat' }, hasil.map((h) => el('p', { class: h.lolos ? '' : 'galat' }, `${h.seq.map((b) => (b === 'Baru' ? T.nama : b)).join(' → ')}: ${h.lolos ? `lolos (+1 Tim ${penulis + 1})` : `bug ditemukan (+1 Tim ${penguji + 1})`} · harapan ${tampil(h.harap)} · hasil ${tampil(h.hasil)}`))),
+          el('div', { class: 'wa-riwayat' }, hasil.map((h) => el('p', { class: h.lolos ? '' : 'galat' }, `${h.seq.map((b) => (b === 'Baru' ? T.nama : b)).join(' → ')}: ${h.lolos ? `lolos, Tim ${penulis + 1} mendapat 1 poin` : `bug ditemukan, Tim ${penguji + 1} mendapat 1 poin`} · harapan ${tampil(h.harap)} · hasil ${tampil(h.hasil)}`))),
           hasil.length >= 3 ? el('div', null, el('p', { class: 'wa-ket' }, 'Kode tim penulis:'), kode(pasangTugas(key, pilih).js.slice(JS3.length), { cls: 'kecil', dari: JS3.length + 1 }), button('Lanjut ➜', () => { t++; step(); }, 'primary')) : null].filter(Boolean));
       };
       draw();

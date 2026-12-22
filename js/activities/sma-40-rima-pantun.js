@@ -189,7 +189,7 @@ function spasiRound(area, ctx, { oops, done }) {
 
 // Misi 4: build lines 12 and 18, then test three pantun.
 const RAKIT_TILES = [['b12', 'b = b.strip().rstrip(".,!?;:").lower()'], ['b18', 'bunyi.append(bunyi_akhir(b))'],
-  ['x1', 'b = b.lower()', 'Tanda baca dan spasi masih tertinggal.'], ['x2', 'print(bunyi_akhir(b))', 'Hasilnya harus masuk list bunyi, bukan dicetak.'], ['x3', 'bunyi.append(bunyi_akhir)', 'Fungsinya harus dipanggil dengan b: bunyi_akhir(b).'], ['x4', 'b = b.rstrip(".,!?;:").strip()', 'Huruf kapital belum diubah.']];
+  ['x1', 'b = b.lower()', 'Tanda baca dan spasi masih tertinggal.'], ['x2', 'print(bunyi_akhir(b))', 'Hasilnya harus masuk list bunyi, bukan dicetak.'], ['x3', 'bunyi.append(bunyi_akhir)', 'Fungsinya harus dipanggil dengan b, yaitu bunyi_akhir(b).'], ['x4', 'b = b.rstrip(".,!?;:").strip()', 'Huruf kapital belum diubah.']];
 function rakitRound(area, ctx, { oops, done }) {
   const msg = msg40('Rakit baris 12 dan 18 dari kartu.'); const box = el('div', { class: 'rp40-kolom' });
   fill(box, tileSlots(ctx, { oops, msg, build: ['def bunyi_akhir(b):', ['b12', 1], '    return b[-2:]', 'def cek_abab(teks):', '    baris = teks.split("\\n")', '    bunyi = []', '    for b in baris:', ['b18', 2]], tiles: RAKIT_TILES, onFull: test }));

@@ -141,7 +141,7 @@ export default {
   source: null,
   rounds: 8,
   maxPlayers: 4,
-  goal: 'Anak menjalankan aturan "kalau terdengar bunyi ini, maka bergerak begitu". Anak memahami bahwa robot diam bila tidak ada aturan untuk suatu bunyi, lalu membuat aturannya sendiri.',
+  goal: 'Anak menjalankan aturan "kalau terdengar bunyi ini, maka bergerak begitu". Anak memahami bahwa robot diam jika tidak ada aturan untuk suatu bunyi, lalu membuat aturannya sendiri.',
   extraModes: [
     { id: 'aturan', icon: '🤖', label: 'Aturan Robi', desc: 'Susun aturan bunyi dan gerak, lalu ketuk bunyinya. Seluruh kelas bergerak bersama Robi.', create: createRules },
     { id: 'tebak', icon: '🙈', label: 'Tebak Aturan', desc: 'Satu anak menyusun aturan rahasia, lalu teman menebak aturannya dari gerakan Robi.', create: createGuess },

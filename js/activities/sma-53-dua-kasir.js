@@ -184,8 +184,8 @@ function jadwal53(ctx, { oops, msg, v, strip = null, seret = false, onStep = nul
     if (strip) {
       const t = strip[k]; if (!t) return;
       if (tokenKasir(t) !== c) { say(msg, 'info', `Penjadwal menunjuk ${t.replace(' (menunggu)', '')}.`); return; }
-      if (tunggu(t)) { k++; ctx.sound.tap(); draw(); say(msg, 'info', `${c} membeku: ${KUNCI53[butuh(S, c)]} dipegang ${S.pegang[butuh(S, c)]}. Langkah menunggu tidak dihitung.`); return; }
-    } else if (menunggu(S, c)) { say(msg, 'info', `${c} membeku: ${KUNCI53[butuh(S, c)]} dipegang ${S.pegang[butuh(S, c)]}.`); return; }
+      if (tunggu(t)) { k++; ctx.sound.tap(); draw(); say(msg, 'info', `${c} membeku, karena ${KUNCI53[butuh(S, c)]} dipegang ${S.pegang[butuh(S, c)]}. Langkah menunggu tidak dihitung.`); return; }
+    } else if (menunggu(S, c)) { say(msg, 'info', `${c} membeku, karena ${KUNCI53[butuh(S, c)]} dipegang ${S.pegang[butuh(S, c)]}.`); return; }
     const L = butuh(S, c);
     if (seret && L && !S.pegang[L] && !dariSeret) { say(msg, 'info', `Baris ini menjalankan ambil(kunci), jadi seret kartu ${KUNCI53[L]} ke Kasir ${c}.`); return; }
     S = langkah(S, c); k++; ctx.sound.tap(); draw(); onStep?.(S);
@@ -208,7 +208,7 @@ function pertamaRound(area, ctx, { oops, done }) {
     onStep: (S) => { if (S.jejak.length !== 4) return; J.jeda = true; say(msg, 'info', 'A selesai. Sebelum B jalan, ramalkan.');
       fill(kanan, fillBoard(ctx, { oops, msg, view: rowsView([['stok = ', '_'], ['jika B jalan: ', '_']]), chips: ['0', '1', '-1', 'ditolak di baris 1', 'dikirimi barang'], want: [String(S.stok), 'ditolak di baris 1'],
         hints: ['A sudah mengurangi stok dari 1.', 'stok >= 1 bernilai False.'], done: () => { J.jeda = false; fill(kanan); say(msg, 'info', 'Tekan B.'); } })); },
-    onEnd: (S) => { say(msg, '', `${akhirTeks(S)}. Tanpa sela, program ini benar.`); done(); } });
+    onEnd: (S) => { say(msg, '', `Akhirnya, ${akhirTeks(S)}. Tanpa sela, program ini benar.`); done(); } });
   area.append(dua53(J.node, kanan), msg);
 }
 
@@ -293,7 +293,7 @@ function samaRound(area, ctx, { oops, done }) {
 // Misi 6: predict the scheduler's secret order, then run it.
 function aduRound(area, ctx, { oops, done }) {
   const S0 = acak('v1', ctx.rand); const h = hasil(S0); const msg = msg53('Penjadwal Jahil memilih urutan ini. Ramalkan hasilnya sebelum menjalankan.'); const kanan = kol53();
-  const J = jadwal53(ctx, { oops, msg, v: 'v1', strip: S0.jejak, onEnd: (S) => { say(msg, '', `Ramalanmu tepat! Hasilnya ${HASIL[hasil(S)].t}. ${akhirTeks(S)}.`); done(); } });
+  const J = jadwal53(ctx, { oops, msg, v: 'v1', strip: S0.jejak, onEnd: (S) => { say(msg, '', `Ramalanmu tepat! Hasilnya ${HASIL[hasil(S)].t}, yaitu ${akhirTeks(S)}.`); done(); } });
   J.jeda = true;
   const PIL = [['benar', '✅ benar'], ['minus', '❌ stok −1'], ['hilang', '👻 pembaruan hilang']];
   fill(kanan, el('div', { class: 'pm53-ramal', 'data-want': h }, el('b', null, 'Hasilnya?'), el('div', { class: 'pm53-tombol' }, PIL.map(([x, t]) => onTap(el('button', { type: 'button', class: 'pm53-pilih', 'data-v': x }, t), () => {
@@ -377,9 +377,9 @@ function banner(S) {
   const h = hasil(S);
   if (!h) return el('p', { class: 'dk-hasil' }, `${kunciOf(S.v).length ? `${kunciTeks(S)} · ` : ''}pilih kasir yang menjalankan satu baris berikutnya`);
   let w = HASIL[h].w;
-  if (h === 'buntu') w = kasirOf(S).filter((k) => menunggu(S, k)).map((k) => `${k} memegang ${Object.keys(S.pegang).filter((L) => S.pegang[L] === k).map((L) => NAMA_KUNCI[L]).join(', ')} dan menunggu ${NAMA_KUNCI[butuh(S, k)]}`).join('; ');
+  if (h === 'buntu') w = kasirOf(S).filter((k) => menunggu(S, k)).map((k) => `${k} memegang ${Object.keys(S.pegang).filter((L) => S.pegang[L] === k).map((L) => NAMA_KUNCI[L]).join(', ')} dan menunggu ${NAMA_KUNCI[butuh(S, k)]}`).join(', dan ');
   if (h === 'tertahan') w = kasirOf(S).filter((k) => menunggu(S, k)).map((k) => `${k} menunggu ${NAMA_KUNCI[butuh(S, k)]} selamanya, padahal ${S.pegang[butuh(S, k)]} sudah selesai`).join('; ');
-  return el('p', { class: `dk-hasil ${h}` }, `${['buntu', 'tertahan'].includes(h) ? '⚠️ ' : h === 'benar' ? '✅ ' : '❌ '}${HASIL[h].t}: ${w}. Akhir: ${akhirTeks(S)}.`);
+  return el('p', { class: `dk-hasil ${h}` }, `${['buntu', 'tertahan'].includes(h) ? '⚠️ ' : h === 'benar' ? '✅ ' : '❌ '}${HASIL[h].t}, karena ${w}. Akhirnya, ${akhirTeks(S)}.`);
 }
 // Scheduler stage: one column per cashier with its program and its own s.
 function panggung(S, { onPilih, log }) {

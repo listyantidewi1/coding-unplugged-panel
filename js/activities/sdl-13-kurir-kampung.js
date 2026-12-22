@@ -483,7 +483,7 @@ function createRoundabout(root, ctx) {
   const opt = (label, on, fn) => button(label, () => { fn(); go(); }, on ? 'small on' : 'small');
   function go() {
     live?.destroy();
-    const rule = pick === 'mine' ? { ...mine, label: `Aturanku: mobil boleh masuk bila ${mine.need === 2 ? 'bagian depan dan sesudahnya kosong' : 'bagian depan kosong'}, paling banyak ${mine.limit} mobil, ${mine.turn === 'lampu' ? 'lampu bergantian' : mine.turn === 'bendera' ? 'bendera giliran' : 'tanpa giliran'}, periksa ${mine.check}.` } : RULES[pick];
+    const rule = pick === 'mine' ? { ...mine, label: `Aturanku: mobil boleh masuk jika ${mine.need === 2 ? 'bagian depan dan sesudahnya kosong' : 'bagian depan kosong'}, paling banyak ${mine.limit} mobil, ${mine.turn === 'lampu' ? 'lampu bergantian' : mine.turn === 'bendera' ? 'bendera giliran' : 'tanpa giliran'}, periksa ${mine.check}.` } : RULES[pick];
     live = roundaboutView(ctx, { rule, cars: many ? [3, 3, 3, 3] : [1, 1, 1, 1] });
     const rows = [el('div', { class: 'row wrap' },
       ['A', 'B', 'C'].map((k) => opt(`Aturan ${k}`, pick === k, () => { pick = k; })), opt('Aturanku', pick === 'mine', () => { pick = 'mine'; }),

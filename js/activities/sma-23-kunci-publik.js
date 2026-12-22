@@ -444,7 +444,7 @@ function createTeams(root, ctx) {
       let tries = 0; const max = big ? 5 : 3;
       const msg = el('p', { class: 'reveal hint' }, big ? `p sekarang ${num(Number(BIG_P))}. Tabelnya memiliki hampir satu triliun kotak. Coba tebak angka rahasia (${max} kesempatan).` : `Tim ${b + 1} menjadi Rudi. Cari ${pub} di tabel (${max} kesempatan).`);
       const log = el('div', { class: 'kp-coba' });
-      const finish = (ok) => { const g = ok ? (big ? 5 : 2) : 0; pts[b] += g; say(msg, ok ? '' : 'bad', ok ? `Ketemu! +${g}.` : `Tebakannya gagal. Angka rahasianya ${secret.toLocaleString('id-ID')}.${big ? ' Tanpa tabel, tebakan hampir pasti gagal, dan inilah yang melindungi kunci.' : ''}`); k++; setTimeout(pick, 3200); };
+      const finish = (ok) => { const g = ok ? (big ? 5 : 2) : 0; pts[b] += g; say(msg, ok ? '' : 'bad', ok ? `Angkanya ditemukan! Timmu mendapat ${g} poin.` : `Tebakannya gagal. Angka rahasianya ${secret.toLocaleString('id-ID')}.${big ? ' Tanpa tabel, tebakan hampir pasti gagal, dan inilah yang melindungi kunci.' : ''}`); k++; setTimeout(pick, 3200); };
       const pad = numPad((x) => {
         tries++; const v = modpowBig(5n, BigInt(x), p);
         log.append(el('code', { class: v === pub ? 'cocok' : '' }, `5^${x} mod p = ${v.toLocaleString('id-ID')}`));

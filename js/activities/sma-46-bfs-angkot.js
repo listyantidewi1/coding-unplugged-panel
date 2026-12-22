@@ -114,7 +114,7 @@ export default {
       const head = (no, judul, tujuan) => wrap.append(misiHead(no, judul, tujuan, '🚐'));
       if (r === 0 || r === 1) {
         const h = r === 0 ? 'Terminal' : 'Pasar';
-        head(1, 'Kartu Tetangga', `Susun kartu tetangga untuk ${h}, yaitu daftar halte yang bisa dicapai dari ${h} dengan sekali naik angkot. Ketuk halte di peta sesuai urutan program membangun daftar itu: trayek dibaca dari A sampai F, dan halte dibaca sesuai urutannya di setiap trayek.`);
+        head(1, 'Kartu Tetangga', `Susun kartu tetangga untuk ${h}, yaitu daftar halte yang bisa dicapai dari ${h} dengan sekali naik angkot. Ketuk halte di peta sesuai urutan program membangun daftar itu. Trayek dibaca dari A sampai F, dan halte dibaca sesuai urutannya di setiap trayek.`);
         neighbourCard(wrap, ctx, graf, h, () => next());
       } else if (r === 2 || r === 3 || r === 5) {
         const [awal, tujuan] = r === 5 ? ['SMA', 'Kampus'] : ['Terminal', 'Desa'];

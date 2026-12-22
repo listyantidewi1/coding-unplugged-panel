@@ -614,7 +614,7 @@ function subnetBoss(wrap, ctx, { done }) {
 }
 
 const HEAD19 = {
-  medan: ['Kenali Medan', 'Besok pagi ada ujian berbasis komputer, padahal jaringan lab bermasalah. Sebelum memperbaiki, kenali dulu perangkatnya: modem, router, switch, titik akses, kabel, dan server ujian. Tempelkan setiap kartu tugas ke perangkat yang tepat di denah.'],
+  medan: ['Kenali Medan', 'Besok pagi ada ujian berbasis komputer, padahal jaringan lab bermasalah. Sebelum memperbaiki, kenali dulu perangkatnya, yaitu modem, router, switch, titik akses, kabel, dan server ujian. Tempelkan setiap kartu tugas ke perangkat yang tepat di denah.'],
   model: ['Kenali Medan', 'Jaringan dibedakan menurut luasnya, yaitu PAN untuk perangkat satu orang, LAN untuk satu gedung, MAN untuk satu kota, dan WAN untuk antarwilayah. Sortir setiap contoh jaringan menurut luasnya, lalu tebak akibat jika terjadi gangguan.'],
   alamat: ['Jatah Alamat', 'Setiap komputer di jaringan membutuhkan alamat IP yang unik. Pada jaringan 192.168.10.0 dengan subnet mask 255.255.255.0, alamat yang boleh dipakai adalah .1 sampai .254. Alamat .0 adalah alamat jaringan, .255 alamat siaran, dan .1 sudah dipakai router. Pilih alamat yang boleh dipakai komputer baru di lab.'],
   dhcp: ['Jatah Alamat', 'Mengisi alamat IP satu per satu merepotkan, jadi router memiliki mesin DHCP yang membagikan alamat secara otomatis dari sebuah rentang. Jika alamatnya habis, perangkat baru tidak bisa tersambung. Tebak berapa perangkat yang bisa mendapat alamat otomatis, lalu tekan Pasang.'],

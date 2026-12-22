@@ -292,7 +292,7 @@ function fewestRound(wrap, ctx, { n, done }) {
       const known = facts.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
       facts.push(lighterA ? [a, b] : [b, a]);
       ctx.sound.tap();
-      say(msg, known ? 'bad' : 'info', `${names[lighterA ? b : a]} lebih berat daripada ${names[lighterA ? a : b]}.${known ? ' Hasil timbangan ini sudah kamu ketahui, jadi kuponnya terbuang.' : ''} ${open.length === 1 ? 'Kini hanya satu susunan yang mungkin. Jajarkan!' : `Masih ada ${open.length} susunan yang mungkin.`}`);
+      say(msg, known ? 'bad' : 'info', `${names[lighterA ? b : a]} lebih berat daripada ${names[lighterA ? a : b]}.${known ? ' Hasil timbangan ini sudah kamu ketahui, jadi kuponnya terbuang.' : ''} ${open.length === 1 ? 'Sekarang hanya satu susunan yang mungkin. Jajarkan!' : `Masih ada ${open.length} susunan yang mungkin.`}`);
       draw();
       return;
     }

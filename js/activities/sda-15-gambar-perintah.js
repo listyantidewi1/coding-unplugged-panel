@@ -320,7 +320,7 @@ function createDictate(root, ctx) {
         el('div', { class: 'gp-tata' },
           el('div', { class: 'gp-target' }, el('div', { class: 'label' }, `Tim ${a}`), ga.node, el('div', { class: 'gp-prog-teks' }, progText(progA))),
           el('div', { class: 'gp-target' }, el('div', { class: 'label' }, `Tim ${b}`), gb.node, el('div', { class: 'gp-prog-teks' }, progText(ed.prog)))),
-        el('p', { class: 'gp-info' }, same && !sameProg ? 'Gambarnya sama walaupun programnya berbeda.' : same ? 'Programnya juga sama persis.' : ''),
+        el('p', { class: 'gp-info' }, same && !sameProg ? 'Gambarnya sama meskipun programnya berbeda.' : same ? 'Programnya juga sama persis.' : ''),
         button('🔁 Tukar peran', () => { turn++; phaseA(); }, 'primary'));
       if (same) ctx.sound.win(); else ctx.sound.bad();
     }, 'primary');

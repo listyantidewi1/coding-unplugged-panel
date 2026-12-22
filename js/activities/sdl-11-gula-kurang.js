@@ -217,7 +217,7 @@ function createPlan(root, ctx) {
     wrap.replaceChildren(
       el('p', { class: 'prompt' }, 'Layar menjalankan rencana tim perencana sebagai berikut.'),
       el('ol', { class: 'why-list' }, steps.map((s) => el('li', null, s.replace(/^\d\. /, '')))),
-      el('p', { class: ok ? 'reveal' : 'reveal bad' }, ok ? `Rencana berhasil: kantong ${NAMES[light]} ketemu dalam 2 kali menimbang!` : `Rencananya gagal. Kantong yang kurang adalah ${NAMES[light]}, tetapi rencana itu ${answer == null ? 'tidak menunjuk kantong apa pun' : `menunjuk ${NAMES[answer]}`}.`),
+      el('p', { class: ok ? 'reveal' : 'reveal bad' }, ok ? `Rencana berhasil: kantong ${NAMES[light]} ditemukan dalam 2 kali menimbang!` : `Rencananya gagal. Kantong yang kurang adalah ${NAMES[light]}, tetapi rencana itu ${answer == null ? 'tidak menunjuk kantong apa pun' : `menunjuk ${NAMES[answer]}`}.`),
       el('div', { class: 'row' }, button('Coba kantong lain', pick, 'primary'), button('Ubah rencana', edit)));
   }
   edit();

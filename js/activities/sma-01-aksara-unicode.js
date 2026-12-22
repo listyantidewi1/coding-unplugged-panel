@@ -517,7 +517,7 @@ export default {
           groups: [['👨'], ['‍', 'ZWJ'], ['👩'], ['‍', 'ZWJ'], ['👧']],
           after: [
             { q: 'Berapa byte UTF-8 emoji keluarga ini?', opts: [['18 byte', true], ['4 byte'], ['20 byte'], ['12 byte']], hint: 'Tiga emoji × 4 kotak + dua ZWJ × 3 kotak.', end: 'Satu gambar ini memerlukan 3 × 4 + 2 × 3 = 18 byte.' },
-            { q: 'Nama grup dibatasi 10 titik kode. Berapa emoji keluarga yang muat?', opts: [['2', true], ['10'], ['1'], ['3']], hint: 'Satu emoji keluarga terdiri dari 5 titik kode.', end: '10 ÷ 5 = 2. Batas 10 titik kode hanya memuat 2 emoji keluarga, walaupun tampak seperti 2 gambar saja.' },
+            { q: 'Nama grup dibatasi 10 titik kode. Berapa emoji keluarga yang muat?', opts: [['2', true], ['10'], ['1'], ['3']], hint: 'Satu emoji keluarga terdiri dari 5 titik kode.', end: '10 ÷ 5 = 2. Batas 10 titik kode hanya memuat 2 emoji keluarga, meskipun tampak seperti 2 gambar saja.' },
           ],
           done: () => next(4600),
         });

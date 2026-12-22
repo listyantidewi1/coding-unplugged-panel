@@ -551,7 +551,7 @@ function createHash(root, ctx) {
     const x = ctx.rand.int(0, 5); const s = salt ? `${x}-${ctx.rand.pick(words)}-${ctx.rand.pick(words)}-${ctx.rand.int(10, 99)}` : String(x); const h = sidik(s); const tried = [];
     const drawG = () => game.replaceChildren(el('p', { class: 'aw-catat' }, `Sidik rahasianya ${h} ${salt ? '(dengan garam)' : '(tanpa garam)'}`), el('div', { class: 'seg' }, [0, 1, 2, 3, 4, 5].map((g) => onTap(el('button', { class: `seg-btn ${tried.includes(g) ? 'on' : ''}`, type: 'button' }, `coba ${g}`), () => { if (!tried.includes(g)) tried.push(g); drawG(); }))),
       el('div', { class: 'aw-sidik' }, tried.map((g) => el('code', { class: sidik(String(g)) === h ? 'cocok' : '' }, `${g} → ${sidik(String(g))}`))),
-      el('p', { class: 'aw-catat' }, tried.some((g) => sidik(String(g)) === h) ? `Ketemu: angkanya ${tried.find((g) => sidik(String(g)) === h)}.` : salt && tried.length === 6 ? `Tidak ada yang cocok. Tanpa tahu garamnya, keenam angka tidak membantu. Teks aslinya adalah ${s}.` : ''));
+      el('p', { class: 'aw-catat' }, tried.some((g) => sidik(String(g)) === h) ? `Angkanya ditemukan, yaitu ${tried.find((g) => sidik(String(g)) === h)}.` : salt && tried.length === 6 ? `Tidak ada yang cocok. Tanpa tahu garamnya, keenam angka tidak membantu. Teks aslinya adalah ${s}.` : ''));
     drawG();
   };
   wrap.append(el('p', { class: 'prompt' }, 'Mesin sidik rekaan'), el('label', { class: 'aw-label' }, 'Teks', input), out,

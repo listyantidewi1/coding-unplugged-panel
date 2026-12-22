@@ -40,7 +40,7 @@ const loopTracer = (lines, o = {}) => pyTracer(lines, { counts: true, cls: 'rb-j
 const HEAD36 = {
   ramal: ['Ramal range', 'Bendahara OSIS merekap penjualan bazar dengan program Python, dan program itu memakai range untuk menghitung urutan. range(a, b) menghasilkan bilangan dari a sampai sebelum b. Ketuk bilangan yang dihasilkan range satu per satu, lalu tutup list-nya.', 'range-nya disamarkan!'],
   setel: ['Setel Mesin range', 'range(a, b, langkah) menghasilkan bilangan dari a, naik sebesar langkah, sampai sebelum b. Atur a, b, dan langkah sampai hasilnya sama dengan target, lalu jalankan.', 'Targetnya diacak!'],
-  jalan: ['Jalankan Perulangan Bersarang', 'Program rekap memakai perulangan bersarang: perulangan luar menelusuri hari, dan perulangan dalam menelusuri stan. Tunjuk sel tabel penjualan yang dibaca di setiap langkah, lalu hitung jumlah berikutnya.', 'Penunjuk h dan s hilang!'],
+  jalan: ['Jalankan Perulangan Bersarang', 'Program rekap memakai perulangan bersarang. Perulangan luar menelusuri hari, dan perulangan dalam menelusuri stan. Tunjuk sel tabel penjualan yang dibaca di setiap langkah, lalu hitung jumlah berikutnya.', 'Penunjuk h dan s hilang!'],
   hitung: ['Hitung Eksekusi', 'Pada perulangan bersarang, baris di dalam perulangan dalam dijalankan jauh lebih sering daripada baris di luar. Hitung berapa kali setiap baris program dijalankan.', 'Penghitung baris rusak!'],
   dodi: ['Bug Dodi', 'Program Dodi memberi total yang salah karena satu baris diletakkan di tempat yang keliru. Ramalkan keluaran program Dodi, lalu pindahkan baris yang salah tempat.', 'jumlah = 0 dipindah diam-diam!'],
   terlaris: ['Cari Hari Terlaris', 'Untuk mencari hari terlaris, program menyimpan calon terlaris dan menggantinya jika menemukan total yang lebih besar. Pindahkan mahkota ke calon terlaris di setiap putaran.', 'Mahkotanya tertukar!'],
@@ -126,7 +126,7 @@ function setelRound(area, ctx, { oops, done }) {
     if (busy) return; out = pyList(`list(range(${a}, ${b}, ${s}))`); const ok = JSON.stringify(out) === JSON.stringify(SETEL[t][0]);
     if (!ok) { oops(); draw(); say(msg, 'bad', `Hasilnya [${out.join(', ')}], belum sama dengan target.`); return; }
     ctx.sound.good(); busy = true; draw(); t++;
-    if (t < SETEL.length) { say(msg, 'info', `Tepat. range(${a}, ${b}, ${s}). Target berikutnya!`); setTimeout(() => { busy = false; out = null; draw(); }, 1800); return; }
+    if (t < SETEL.length) { say(msg, 'info', `Tepat, range(${a}, ${b}, ${s}). Lanjutkan ke target berikutnya!`); setTimeout(() => { busy = false; out = null; draw(); }, 1800); return; }
     say(msg, '', 'Satu list bisa dibuat dengan beberapa range. range(a, a) selalu kosong, dan langkah negatif membutuhkan a > b.'); done();
   }
   draw();

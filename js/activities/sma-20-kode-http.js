@@ -315,7 +315,7 @@ function galleryRace(wrap, ctx, { done }) {
       ctx.sound.good(); say(msg, '', `Dengan empat kurir, waktunya DNS 0,2 + HTML 0,2 + empat berkas bersamaan 0,2 = ${t} detik. Itu separuh waktu satu kurir.`); done();
     }
     fill(area, el('div', { class: 'pp8-kejadian' }, el('small', null, `🏁 Balapan galeri · ${lanes === 1 ? 'satu kurir' : 'empat kurir'}`), el('b', null, 'Galeri terdiri dari 1 HTML, 1 gaya.css, dan 3 foto. Setiap tanya-jawab membutuhkan 0,2 detik.')), tray, board, tools);
-    say(msg, 'info', lanes === 1 ? 'Ketuk berkas, lalu ketuk petak waktunya. Satu kurir hanya membawa satu pesan setiap 0,2 detik.' : 'Kini ada empat kurir setelah HTML tiba. Buat galeri tampil secepat mungkin.');
+    say(msg, 'info', lanes === 1 ? 'Ketuk berkas, lalu ketuk petak waktunya. Satu kurir hanya membawa satu pesan setiap 0,2 detik.' : 'Sekarang ada empat kurir setelah HTML tiba. Buat galeri tampil secepat mungkin.');
     draw();
   }
   stage(1);

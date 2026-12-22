@@ -173,7 +173,7 @@ export const SLIDES = [
   ['prototipe', '📱', 'Prototipe: layar saldo bersuara, layar catat setoran, layar rekap pengepul'],
   ['uji', '🧪', 'Hasil uji menunjukkan saldo dari 2 ketukan menjadi 1, dan tombol "Ubah setoran" ditambah'],
   ['ka', '📷', 'Kamera KA hanya mengusulkan, dan di bawah 75% pengelola yang memutuskan'],
-  [null, '✨', 'Daftar 20 fitur canggih yang mungkin dibuat', 'Juri menilai masalah dan hasil uji, bukan banyaknya fitur.'],
+  [null, '✨', 'Daftar 20 fitur canggih yang mungkin dibuat', 'Juri menilai masalah dan hasil uji, bukan jumlah fitur.'],
   [null, '📲', 'Harga ponsel terbaru', 'Kartu ini tidak menjawab satu pun kriteria juri.'],
   [null, '💻', 'Kode program aplikasinya', 'Karang Taruna perlu tahu manfaat dan hasil uji, bukan kodenya.'],
 ];

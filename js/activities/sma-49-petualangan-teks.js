@@ -100,7 +100,7 @@ const HEAD49 = {
   buntu: ['Buru Ruang Buntu', 'Fungsi ruang_buntu mencari ruang yang tidak memiliki jalan keluar, kecuali ruang tujuan akhir. Lengkapi fungsi itu, lalu periksa peta Riska.', 'Rawa dan semakku lolos pemeriksaan!'],
   gerbang: ['Gerbang Berkunci', 'Versi 2 menambahkan gerbang berkunci, yaitu ruang bukit hanya bisa dimasuki jika pemain membawa kunci. Lengkapi pemeriksaan gerbang, lalu jalankan rute lama dan lihat apa yang berubah.', 'Gerbang bukit kukunci!'],
   cepat: ['Rute Tercepat', 'Di versi 2, kuncinya ada di air terjun. Menangkan permainan versi 2 dengan perintah sesedikit mungkin.', 'Kuncinya jauh di air terjun!'],
-  rudi: ['Taklukkan Peta Rudi', 'Rudi menaruh kunci di bukit, padahal bukit hanya bisa dimasuki dengan kunci. Temukan masalah peta Rudi, lalu pindahkan kuncinya ke ruang yang tepat.', 'Rudi: kunci di bukit, aman!'],
+  rudi: ['Taklukkan Peta Rudi', 'Rudi menaruh kunci di bukit, padahal bukit hanya bisa dimasuki dengan kunci. Temukan masalah peta Rudi, lalu pindahkan kuncinya ke ruang yang tepat.', 'Kunci di bukit? Aman!'],
   bos: ['Berlomba dengan Matahari', 'Versi akhir memiliki batas waktu, yaitu matahari terbenam setelah 15 perintah. Susun pemeriksaan menang dan kalah di dalam perulangan permainan, lalu jalankan 15 perintah.', 'Matahari terbenam setelah 15 perintah!'],
 };
 const msg49 = (t) => el('p', { class: 'reveal info' }, t);

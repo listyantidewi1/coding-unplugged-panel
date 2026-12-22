@@ -97,7 +97,7 @@ export default {
   source: { name: 'CS Unplugged: Searching Algorithms', url: 'https://www.csunplugged.org/en/topics/searching-algorithms/' },
   rounds: 7,
   maxPlayers: 4,
-  goal: 'Murid mencari rumah satu per satu di jalan yang nomornya acak, lalu mencari dari tengah di jalan yang nomornya urut. Setelah itu, murid menemukan pola banyaknya ketukan.',
+  goal: 'Murid mencari rumah satu per satu di jalan yang nomornya acak, lalu mencari dari tengah di jalan yang nomornya urut. Setelah itu, murid menemukan pola jumlah ketukan.',
   extraModes: [{ id: 'jalan', icon: '🛣️', label: 'Pilih Jalan', desc: 'Pilih jalan dengan 7, 15, 31, atau 63 rumah, bernomor acak atau urut, lalu cari nomor rumah yang ditentukan layar.', create: createStreet }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act rumah' });

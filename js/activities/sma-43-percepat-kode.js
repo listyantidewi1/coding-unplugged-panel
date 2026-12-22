@@ -91,7 +91,7 @@ export function duaSekolah() {
 // The team is the code-racing machine and pays one token per step; the
 // opponent is the announcement clock: 512.000 codes in one minute.
 const HEAD43 = {
-  jalan: ['Jalankan Si Bersarang', 'Server pendaftaran harus menemukan kode kembar di antara 512.000 kode dalam 1 menit. Program pertama memakai perulangan bersarang: setiap kode dibandingkan dengan semua kode sesudahnya. Satu token berarti satu perbandingan. Jadilah mesinnya dan bayar satu token untuk setiap perbandingan.', '512.000 kode harus beres dalam 1 menit!'],
+  jalan: ['Jalankan Si Bersarang', 'Server pendaftaran harus menemukan kode kembar di antara 512.000 kode dalam 1 menit. Program pertama memakai perulangan bersarang, jadi setiap kode dibandingkan dengan semua kode sesudahnya. Satu token berarti satu perbandingan. Jadilah mesinnya dan bayar satu token untuk setiap perbandingan.', '512.000 kode harus beres dalam 1 menit!'],
   menara: ['Menara Token', 'Pada perulangan bersarang, jumlah token naik hampir empat kali lipat setiap kali datanya dua kali lebih banyak. Hitung token untuk data yang makin besar.', 'Datanya akan jauh lebih besar…'],
   rudi: ['Bug Rudi', 'Rudi mengetik ulang programnya dengan terburu-buru dan mengubah satu baris, sehingga setiap kode juga dibandingkan dengan dirinya sendiri. Temukan baris yang salah, ramalkan hasilnya, lalu jalankan versi Rudi.', 'Rudi mengetik ulang terburu-buru!'],
   laci: ['Laci Ajaib set', 'set di Python bekerja seperti laci ajaib. Kode langsung disimpan di lacinya, dan memeriksa apakah kode sudah ada cukup membuka satu laci. Masukkan setiap kode ke laci angka terakhirnya. Satu laci berarti satu token.', 'Masih membuka semua kartu?'],

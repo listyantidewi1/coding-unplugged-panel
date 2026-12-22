@@ -114,7 +114,7 @@ function resolutionView({ onSize } = {}) {
 
 const QUESTIONS = [
   { q: 'Gambar gunungan sudah jadi. Hitung piksel yang berwarna kuning. Ada berapa piksel kuning? Ketuk jawabanmu.', a: 8, opts: [6, 8, 10, 12] },
-  { q: 'Geser penggeser resolusi dan amati gambarnya. Makin banyak pikselnya, makin jelas gambarnya. Namun, apa yang terjadi pada banyaknya angka yang harus disimpan? Ketuk jawabanmu.', a: 'banyak', opts: ['banyak', 'sedikit', 'sama saja'], view: true },
+  { q: 'Geser penggeser resolusi dan amati gambarnya. Makin banyak pikselnya, makin jelas gambarnya. Namun, apa yang terjadi pada jumlah angka yang harus disimpan? Ketuk jawabanmu.', a: 'banyak', opts: ['banyak', 'sedikit', 'sama saja'], view: true },
   { q: 'Lihat tabelnya. Setiap warna ditulis dengan 2 bit, jadi setiap piksel membutuhkan 2 bit. Gambar 6 × 6 memiliki 36 piksel. Berapa bit yang dibutuhkan untuk seluruh gambar? Ketuk jawabanmu.', a: 72, opts: [12, 36, 72, 144], legend: true },
   { q: 'Dengan 2 bit, kita bisa membuat 4 kode warna. Kalau kita ingin memakai 8 warna, berapa bit yang dibutuhkan setiap piksel? Ketuk jawabanmu.', a: 3, opts: [2, 3, 4, 8], legend: true },
 ];

@@ -17,7 +17,7 @@ export const KONTEKS = {
     'Pasangkan setiap keadaan dengan tindakan yang tepat.'],
   'paud-08-ayam-tersesat': ['Teman kita menyusun kartu panah untuk mengantar anak ayam pulang ke kandang. Namun, ada satu panah yang salah. Akibatnya, anak ayam bisa tercebur ke kolam atau bertemu kucing.',
     'Ikuti panahnya satu per satu, temukan panah yang salah, lalu perbaiki panah itu.'],
-  'paud-09-ya-tidak': ['Dalam permainan tebak benda, jawabannya hanya ya atau tidak. Matahari berarti ya, dan bulan berarti tidak. Jadi, setiap benda punya kode dari matahari dan bulan.',
+  'paud-09-ya-tidak': ['Dalam permainan tebak benda, jawabannya hanya ya atau tidak. Matahari berarti ya, dan bulan berarti tidak. Jadi, setiap benda memiliki kode dari matahari dan bulan.',
     'Isi kode setiap benda dan tebak benda dari kodenya.'],
   'paud-10-tombol': ['Banyak tombol di remote dan tablet tidak memiliki tulisan, tetapi memiliki gambar. Gambar tombol yang baik membuat siapa saja mudah memakainya.',
     'Tebak arti setiap gambar tombol dan pilih tombol yang paling mudah dimengerti.'],
@@ -210,7 +210,7 @@ export const KONTEKS = {
     'Hubungkan kebutuhan dengan bagian program dan uji apakah aplikasinya benar.'],
 
   'sma-01-aksara-unicode': ['Aksara Jawa tampil sebagai kotak kosong di sebagian ponsel. Setiap karakter memiliki nomor Unicode (titik kode), lalu dikemas ke dalam 1 sampai 4 byte dengan aturan UTF-8. Satu byte berisi 8 bit.',
-    'Jadilah petugas Kantor Pos Byte: kemas, buka, dan timbang paket byte dengan benar.'],
+    'Jadilah petugas Kantor Pos Byte. Kemas, buka, dan timbang paket byte dengan benar.'],
   'sma-02-kode-hemat': ['Papan tulisan berjalan sekolah menyimpan pantun di chip memori yang hanya muat 300 bit. Bit adalah angka 0 atau 1. Kalau setiap huruf memakai kode yang sama panjang, pantun tidak muat.',
     'Beri kode pendek untuk huruf yang sering muncul (kode Huffman) supaya pantun muat di chip.'],
   'sma-03-antrean-tumpukan': ['Aplikasi puskesmas menyimpan data dengan dua cara. Pada tumpukan, data yang terakhir masuk diambil lebih dulu, seperti tumpukan piring. Pada antrean, data yang pertama datang dilayani lebih dulu, seperti di loket.',

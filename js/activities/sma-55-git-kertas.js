@@ -110,7 +110,7 @@ const HEAD55 = {
   gabung: ['Gabung Tanpa Bentrok', 'Menggabungkan (merge) mempertemukan dua cabang. Git mencari leluhur bersama, yaitu commit terakhir yang dimiliki kedua cabang, lalu menyatukan perubahannya. Ketuk leluhur bersama, gabungkan soal-tiga ke main, lalu buat c5.', PENIMPA, 'Pilih saja yang lebih panjang.'],
   konflik: ['Anatomi Konflik', 'Konflik terjadi jika dua cabang mengubah baris yang sama dengan cara berbeda. Git menandainya dengan <<<<<<<, =======, dan >>>>>>>. Bandingkan kolom leluhur, main, dan cabang, lalu baca arti setiap penanda.', PENIMPA, 'Konflik? Hapus saja salah satu!'],
   selesai: ['Kalahkan Si Penimpa', 'Menyelesaikan konflik bukan memilih salah satu versi, tetapi menyusun hasil yang menjaga maksud kedua orang. Susun bagian akhir c6 yang memuat perubahan Dodi dan Rina sekaligus.', PENIMPA, 'Pakai versi jawaban-rapi saja, cepat!'],
-  buru: ['Buru Si Bug Penyusup', 'Pak Guru menemukan bug: jawaban yang benar dinilai salah. Uji setiap commit dengan jawaban 56, Jupiter, dan H2O. Commit pertama yang gagal adalah tempat bug masuk.', BUG55, 'Aku masuk lewat satu commit kecil.'],
+  buru: ['Buru Si Bug Penyusup', 'Pak Guru menemukan bug, yaitu jawaban yang benar dinilai salah. Uji setiap commit dengan jawaban 56, Jupiter, dan H2O. Commit pertama yang gagal adalah tempat bug masuk.', BUG55, 'Aku masuk lewat satu commit kecil.'],
   revert: ['Revert atau Perbaiki Maju', 'Revert membuat commit baru yang membatalkan perubahan sebuah commit lama tanpa menghapus riwayat. Perbaikan maju menulis commit baru yang memperbaiki bug. Batalkan c3 dengan revert, lalu bandingkan dengan perbaikan maju.', BUG55, 'Hapus saja riwayatnya!'],
   tim: ['Tim dan Cabang', 'Tiga anggota tim menyelesaikan fitur di cabang masing-masing. Gabungkan ketiga cabang ke main satu per satu. Jika muncul konflik, susun hasil yang menjaga semua fitur.', PENIMPA, 'Cabang terakhir menimpa semuanya!'],
   bos: ['Pencarian Kilat', 'Ada 16 commit, c1 sehat dan c16 rusak. Seperti pencarian biner, uji commit di tengah untuk membuang separuh kemungkinan (git bisect). Temukan commit pertama yang rusak dengan paling banyak 4 uji.', BUG55, '16 commit? Kau harus menguji semuanya!'],
@@ -441,7 +441,7 @@ function createGraf(root, ctx) {
         button('◀ Sebelumnya', () => ke(Math.max(0, k - 1))), button('Berikutnya ▶', () => ke(Math.min(LANGKAH.length - 1, k + 1)), 'primary'),
         button('Kembalikan label', () => { label = { ...L.label }; geser = null; draw(); }),
         ...[g ? button(tiga ? 'Kartu commit' : 'Perbandingan tiga kolom', () => { tiga = !tiga; draw(); }) : null].filter(Boolean)),
-      tiga && g ? el('div', { class: 'gk-panel' }, tigaKolom(COMMIT[g[0]].isi, COMMIT[g[1]].isi, COMMIT[g[2]].isi, g[3]), el('p', { class: 'gk-ket' }, gabung3(COMMIT[g[0]].isi, COMMIT[g[1]].isi, COMMIT[g[2]].isi).konflik.length ? 'Kedua pihak mengubah bagian akhir berkas dengan cara berbeda → konflik.' : 'Hanya satu pihak yang berubah → diambil otomatis.'))
+      tiga && g ? el('div', { class: 'gk-panel' }, tigaKolom(COMMIT[g[0]].isi, COMMIT[g[1]].isi, COMMIT[g[2]].isi, g[3]), el('p', { class: 'gk-ket' }, gabung3(COMMIT[g[0]].isi, COMMIT[g[1]].isi, COMMIT[g[2]].isi).konflik.length ? 'Kedua pihak mengubah bagian akhir berkas dengan cara berbeda, jadi terjadi konflik.' : 'Hanya satu pihak yang berubah, jadi diambil otomatis.'))
         : kartu(pilih));
   };
   draw();
