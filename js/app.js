@@ -132,7 +132,7 @@ function renderStart(a) {
   // Learning first: the clock is optional. Without it a race is won by the fewest mistakes.
   const waktuBtn = (v, label) => button(label, () => { timed = v; simpanWaktu.set(v); pilihWaktu.replaceChildren(...opsiWaktu()); }, timed === v ? 'small on' : 'small');
   const opsiWaktu = () => [el('span', null, '⏱️ Waktu:'), waktuBtn(true, 'Dengan waktu'), waktuBtn(false, 'Tanpa waktu'),
-    el('small', null, timed ? 'Jam berjalan setelah tombol Mulai ditekan. Dalam lomba, yang paling cepat selesai menjadi juara.' : 'Tidak ada jam. Dalam lomba, yang paling sedikit salah menjadi juara.')];
+    el('small', null, timed ? 'Jam baru berjalan setelah tombol Mulai ditekan. Dalam lomba, pemain yang paling cepat selesai akan menjadi juara.' : 'Tidak ada jam yang berjalan. Dalam lomba, pemain yang paling sedikit salah akan menjadi juara.')];
   const pilihWaktu = el('div', { class: 'pilih-waktu' }, opsiWaktu());
   const counts = [2, 3, 4].filter((n) => n <= a.maxPlayers);
   const dots = (n) => el('span', { class: 'mode-dots' }, PLAYER_COLORS.slice(0, n).map((c) => el('i', { style: { background: c } })));
@@ -145,15 +145,15 @@ function renderStart(a) {
 
   const modes = [
     onTap(el('button', { class: 'mode', type: 'button' }, dots(1),
-      el('b', null, 'Sendiri / Kelas'),
-      el('small', null, 'Semua soal dikerjakan di satu layar. Cocok untuk satu anak, atau satu kelas yang dipandu guru.')), () => open('sendiri')),
+      el('b', null, 'Sendiri/Kelas'),
+      el('small', null, 'Semua soal dikerjakan di satu layar. Mode ini cocok untuk satu anak, atau untuk satu kelas yang dipandu oleh guru.')), () => open('sendiri')),
     el('div', { class: 'mode' }, dots(4),
       el('b', null, 'Bergiliran'),
-      el('small', null, 'Tim-tim bergantian menjawab di layar yang sama dan mengumpulkan poin. Pilih jumlah tim:'),
+      el('small', null, 'Setiap tim mendapat giliran menjawab di layar yang sama dan mengumpulkan poin dari jawabannya. Pilih jumlah timnya:'),
       pick('giliran', 'tim')),
     el('div', { class: 'mode' }, el('span', { class: 'mode-dots split' }, '◧'),
       el('b', null, 'Berlomba'),
-      el('small', null, 'Layar dibagi. Setiap pemain mengerjakan soal yang sama di bagiannya. Dengan waktu, yang paling cepat selesai menang. Tanpa waktu, yang paling sedikit salah menang. Pilih jumlah pemain:'),
+      el('small', null, 'Layar dibagi menjadi beberapa bagian, dan setiap pemain mengerjakan soal yang sama di bagiannya masing-masing. Aturan juaranya tertulis di bagian Waktu. Pilih jumlah pemainnya:'),
       pick('lomba', 'pemain')),
     ...(a.extraModes || []).map((x) => onTap(el('button', { class: 'mode free', type: 'button' },
       el('span', { class: 'mode-dots' }, x.icon),
@@ -164,12 +164,12 @@ function renderStart(a) {
     toolbar(a.title, '#/'),
     el('div', { class: 'page start' },
       el('div', { class: 'start-icon' }, a.icon),
-      el('p', { class: 'meta' }, `${a.id} · ${jenjangOf(a).label} · ${a.age} · ${a.topic}`, ' ', katBadge(a)),
-      ALOKASI[a.id] && el('p', { class: 'meta alokasi' }, `🕘 Di kelas: ${ALOKASI[a.id]} · di layar: ${a.rounds} soal`),
+      el('p', { class: 'meta' }, `${jenjangOf(a).label}, usia ${a.age.replace(/ th$/, ' tahun')}. Topik: ${a.topic}`, ' ', katBadge(a)),
+      ALOKASI[a.id] && el('p', { class: 'meta alokasi' }, `🕘 Waktu di kelas sekitar ${ALOKASI[a.id]}. Di layar ini ada ${a.rounds} soal.`),
       PENGANTAR[a.id] ? el('div', { class: 'start-isi' }, story(a), el('div', { class: 'modes-kolom' }, pilihWaktu, el('div', { class: 'modes' }, modes)))
         : [el('p', { class: 'goal' }, a.goal), pilihWaktu, el('div', { class: 'modes' }, modes)],
-      a.source && el('p', { class: 'credit' }, 'Konsep terinspirasi dari ',
-        el('a', { href: a.source.url, target: '_blank', rel: 'noopener' }, a.source.name), '.')));
+      el('p', { class: 'credit' }, `Kode aktivitas: ${a.id}.`,
+        a.source ? [' Konsep aktivitas ini terinspirasi dari ', el('a', { href: a.source.url, target: '_blank', rel: 'noopener' }, a.source.name), '.'] : null)));
 }
 
 // The worksheet's introduction: situation, problem and why it matters, the task.

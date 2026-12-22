@@ -172,7 +172,7 @@ export function runSession(root, activity, { mode, players, extra, first = 0, se
         body.append(el('div', { class: 'pane-done' },
           el('div', { class: 'big' }, place ? MEDALS[place - 1] : '✅'),
           el('div', null, place ? `Juara ${place}!` : 'Selesai!'),
-          el('div', { class: 'small' }, timed ? `Waktu ${formatTime(state.doneAt)} · Salah ${state.mistakes}` : `Salah ${state.mistakes}`)));
+          el('div', { class: 'small' }, timed ? `Waktu ${formatTime(state.doneAt)}, salah ${state.mistakes} kali` : `Salah ${state.mistakes} kali`)));
       }
       if (finished.length === paneCount) setTimeout(showResults, mode === 'race' ? 900 : 300);
     }
@@ -193,14 +193,14 @@ export function runSession(root, activity, { mode, players, extra, first = 0, se
   function resultRows() {
     if (mode === 'race' && timed) {
       return finished.map((i, place) => row(i, `${MEDALS[place]} ${nameOf(i)}`,
-        `${formatTime(panes[i].state.doneAt)} · salah ${panes[i].state.mistakes}`));
+        `Waktu ${formatTime(panes[i].state.doneAt)}, salah ${panes[i].state.mistakes} kali`));
     }
     if (mode === 'race') {
       // Without a clock the fewest mistakes win; equal mistakes share a place.
       const order = finished.slice().sort((a, b) => panes[a].state.mistakes - panes[b].state.mistakes);
       return order.map((i) => {
         const place = order.findIndex((j) => panes[j].state.mistakes === panes[i].state.mistakes);
-        return row(i, `${MEDALS[place]} ${nameOf(i)}`, `salah ${panes[i].state.mistakes}`);
+        return row(i, `${MEDALS[place]} ${nameOf(i)}`, `Salah ${panes[i].state.mistakes} kali`);
       });
     }
     const s = panes[0].state;
@@ -208,7 +208,7 @@ export function runSession(root, activity, { mode, players, extra, first = 0, se
       return s.points.map((p, i) => ({ p, i })).sort((a, b) => b.p - a.p)
         .map(({ p, i }) => row(i, nameOf(i), `${p} poin`));
     }
-    return [row(0, '⭐ Hebat!', timed ? `${formatTime(s.doneAt)} · salah ${s.mistakes}` : `salah ${s.mistakes}`)];
+    return [row(0, '⭐ Hebat!', timed ? `Waktu ${formatTime(s.doneAt)}, salah ${s.mistakes} kali` : `Salah ${s.mistakes} kali`)];
   }
 
   function row(i, label, detail) {
@@ -220,14 +220,14 @@ export function runSession(root, activity, { mode, players, extra, first = 0, se
     stage.append(el('div', { class: 'results' },
       el('div', { class: 'results-card' },
         el('h2', null, title),
-        teams ? el('p', { class: 'small-note' }, 'Benar tanpa salah 3 poin, salah sekali 2 poin, selebihnya 1 poin.') : null,
-        mode === 'race' && !timed ? el('p', { class: 'small-note' }, 'Tanpa waktu: yang paling sedikit salah menjadi juara.') : null,
+        teams ? el('p', { class: 'small-note' }, 'Jawaban yang benar tanpa salah mendapat 3 poin, benar setelah salah sekali mendapat 2 poin, dan selebihnya mendapat 1 poin.') : null,
+        mode === 'race' && !timed ? el('p', { class: 'small-note' }, 'Lomba ini tanpa waktu, jadi pemain yang paling sedikit salah menjadi juara.') : null,
         el('ol', null, resultRows()),
-        teams ? el('p', { class: 'small-note' }, `Main lagi: ${nameOf((teamOffset + 1) % teams)} mendapat giliran pertama.`) : null,
+        teams ? el('p', { class: 'small-note' }, `Jika main lagi, ${nameOf((teamOffset + 1) % teams)} akan mendapat giliran pertama.`) : null,
         el('div', { class: 'row' },
-          button('Main lagi, soal baru', () => onReplay(false), 'primary'),
+          button('Main lagi dengan soal baru', () => onReplay(false), 'primary'),
           button('Ulangi soal yang sama', () => onReplay(true)),
-          button('Ganti mode', () => onExit())))));
+          button('Pilih mode lain', () => onExit())))));
   }
 
   panes.forEach((p) => p.tick());

@@ -304,7 +304,7 @@ button:focus-visible, a:focus-visible { outline: 4px solid #f59e0b; outline-offs
 .pixel-board.solved .cell { border-color: transparent; }
 .pixel-board.solved .cell.on { background: var(--player); }
 .tools { min-height: 9cqmin; }
-.reveal { margin: 0; font-weight: 800; color: var(--good); font-size: clamp(0.8rem, 5cqmin, 2rem); }
+.reveal { margin: 0; text-align: center; font-weight: 800; color: var(--good); font-size: clamp(0.8rem, 5cqmin, 2rem); }
 
 /* Bilangan biner: lampu gapura & anak timbangan */
 .target { font-size: clamp(2rem, 15cqmin, 8rem); font-weight: 900; line-height: 1; color: var(--player, var(--primary)); font-variant-numeric: tabular-nums; }
@@ -5257,6 +5257,7 @@ code.beda { background: #fee2e2 !important; color: #991b1b !important; }
 .tp-prog-teks { font-weight: 900; font-size: clamp(0.8rem, 3.8cqmin, 1.8rem); padding: 0.8cqmin 2cqmin; border-radius: 2cqmin; background: #ede9fe; color: var(--ink); text-align: center; }
 .tp-sawah { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 0.6cqmin; width: min(90cqw, calc(var(--cols) * 13cqmin)); }
 .tp-kepala { text-align: center; font-weight: 800; color: var(--muted); font-size: clamp(0.6rem, 2.6cqmin, 1.2rem); }
+.tp-kepala:first-child { font-size: clamp(0.5rem, 2.1cqmin, 1rem); white-space: nowrap; align-self: end; justify-self: center; }
 .tp-petak { position: relative; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; aspect-ratio: 1; border-radius: 1cqmin; background: #a3d977; border: max(2px, 0.4cqmin) solid #4d7c0f; font-size: clamp(0.7rem, 4cqmin, 2rem); }
 .tp-pematang { background: #d6b48a; border-color: #92400e; }
 .tp-luar { background: transparent; border-color: transparent; }

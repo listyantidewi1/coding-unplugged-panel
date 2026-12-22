@@ -65,8 +65,8 @@ export function dalamDuaNaik(graf, awal) {
 // The route letter of each ride: the first active route that passes both stops.
 export const trayekAntara = (a, b, aktif = SEMUA) => SEMUA.find((k) => aktif.includes(k) && TRAYEK[k].includes(a) && TRAYEK[k].includes(b));
 export function petunjuk(jalur, aktif = SEMUA) {
-  if (!jalur) return 'Tidak ada rute.';
-  if (jalur.length === 1) return 'Sudah di tujuan.';
+  if (!jalur) return 'Tidak ada rute yang bisa ditempuh.';
+  if (jalur.length === 1) return 'Kamu sudah berada di tujuan.';
   const naik = jalur.slice(1).map((h, i) => `${trayekAntara(jalur[i], h, aktif)} sampai ${h}`);
   return `Naik angkot ${naik[0].replace(' sampai', ` dari ${jalur[0]} sampai`)}${naik.slice(1).map((x, i, a) => `${i === a.length - 1 ? ', lalu pindah ke angkot ' : ', pindah ke angkot '}${x}`).join('')}.`;
 }
@@ -89,7 +89,7 @@ const antreView = (q, judul = 'antrean') => el('div', { class: 'ba-antre' }, el(
 export default {
   id: 'sma-46-bfs-angkot',
   title: 'Mencari Rute Angkot dengan BFS',
-  topic: 'Graf dalam kode: dictionary daftar ketetanggaan, BFS dengan antrean dan catatan asal, menyusun jalur, lapisan BFS, serta akibat bug pada pencatatan simpul',
+  topic: 'Graf dalam kode Python dan pencarian rute dengan BFS',
   jenjang: 'sma',
   age: '16–18 th',
   icon: '🚐',
@@ -98,9 +98,9 @@ export default {
   maxPlayers: 4,
   goal: 'Bangun graf trayek angkot Wanasari, telusuri BFS dari Terminal ke Desa, susun rutenya, lalu selidiki versi tumpukan Dodi dan versi Rudi tanpa pemeriksaan asal.',
   extraModes: [
-    { id: 'bfs', icon: '🌊', label: 'BFS Langkah demi Langkah', desc: 'Pilih halte awal dan tujuan, matikan trayek, lalu lihat antrean, asal, dan lapisan setiap halte.', create: createSteps },
-    { id: 'versi', icon: '🧪', label: 'Versi Kode', desc: 'Bandingkan BFS dengan antrean, versi tumpukan Dodi, dan versi Rudi tanpa pemeriksaan asal.', create: createVersions },
-    { id: 'giliran', icon: '🗺️', label: 'Tim Memilih Tujuan', desc: 'Satu tim memilih awal dan tujuan, tim lain mengetuk rute dengan pindah paling sedikit.', create: createTeams },
+    { id: 'bfs', icon: '🌊', label: 'BFS Langkah demi Langkah', desc: 'Pilih halte awal dan halte tujuan, matikan trayek tertentu, lalu lihat isi antrean, catatan asal, dan lapisan setiap halte.', create: createSteps },
+    { id: 'versi', icon: '🧪', label: 'Versi Kode', desc: 'Bandingkan BFS yang memakai antrean dengan versi tumpukan buatan Dodi dan versi buatan Rudi yang tidak memeriksa catatan asal.', create: createVersions },
+    { id: 'giliran', icon: '🗺️', label: 'Tim Memilih Tujuan', desc: 'Satu tim memilih halte awal dan halte tujuan, lalu tim lain mengetuk rute dengan pindah angkot paling sedikit.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act bfs-angkot ba-utama bm-main' });
@@ -114,38 +114,38 @@ export default {
       const head = (no, judul, tujuan) => wrap.append(misiHead(no, judul, tujuan, '🚐'));
       if (r === 0 || r === 1) {
         const h = r === 0 ? 'Terminal' : 'Pasar';
-        head(1, 'Kartu Tetangga', `Susun kartu tetangga ${h}: halte yang bisa dicapai dengan sekali naik. Ketuk halte di peta sesuai urutan program membangunnya (trayek A sampai F, halte sesuai urutan trayek).`);
+        head(1, 'Kartu Tetangga', `Susun kartu tetangga untuk ${h}, yaitu daftar halte yang bisa dicapai dari ${h} dengan sekali naik angkot. Ketuk halte di peta sesuai urutan program membangun daftar itu: trayek dibaca dari A sampai F, dan halte dibaca sesuai urutannya di setiap trayek.`);
         neighbourCard(wrap, ctx, graf, h, () => next());
       } else if (r === 2 || r === 3 || r === 5) {
         const [awal, tujuan] = r === 5 ? ['SMA', 'Kampus'] : ['Terminal', 'Desa'];
-        head(2, 'Mesin BFS', r === 2 ? `Jadilah mesin BFS dari ${awal} ke ${tujuan}. Ambil kartu terdepan antrean, lalu masukkan tetangga barunya ke belakang dan pasang panah asal. Jalankan 5 putaran.`
-          : r === 3 ? `Lanjutkan mesin BFS ${awal} → ${tujuan} dari putaran 6 sampai ${tujuan} diambil dari antrean.` : `Penumpang baru: dari ${awal} ke ${tujuan}. Jalankan mesin BFS sampai ${tujuan} diambil.`);
+        head(2, r === 5 ? 'Riak dari SMA' : 'Riak dari Terminal', r === 2 ? `Jadilah mesin BFS yang mencari rute dari ${awal} ke ${tujuan}. Pada setiap putaran, ambil kartu terdepan di antrean, masukkan tetangganya yang baru ke bagian belakang antrean, lalu pasang panah asal pada tetangga itu. Jalankan 5 putaran.`
+          : r === 3 ? `Lanjutkan mesin BFS dari ${awal} ke ${tujuan}, mulai dari putaran 6 sampai ${tujuan} diambil dari antrean.` : `Ada penumpang baru yang ingin pergi dari ${awal} ke ${tujuan}. Jalankan mesin BFS sampai ${tujuan} diambil dari antrean.`);
         bfsMachine(wrap, ctx, { graf, awal, tujuan, from: r === 3 ? 5 : 0, until: r === 2 ? 5 : Infinity, onEnd(e) {
-          if (e.done) say(e.msg, '', `${tujuan} diambil pada pengambilan ke-${e.pops}. Mesin berhenti (baris 4). Panah asal kini menunjuk jalan pulang.`);
-          else say(e.msg, '', `5 putaran selesai. Antrean: ${e.q.join(', ')}. Halte yang masuk lebih dulu diambil lebih dulu.`);
+          if (e.done) say(e.msg, '', `${tujuan} diambil pada pengambilan ke-${e.pops}, sehingga mesin berhenti di baris 4. Sekarang panah asal menunjukkan jalan pulang ke ${awal}.`);
+          else say(e.msg, '', `5 putaran sudah selesai. Isi antrean sekarang: ${e.q.join(', ')}. Halte yang masuk lebih dulu juga diambil lebih dulu.`);
           next(3600);
         } });
       } else if (r === 4) {
-        head(3, 'Ikuti Panah', 'Mesin BFS sudah selesai. Mulai dari Desa, ketuk halte yang ditunjuk panah asal sampai Terminal, lalu pilih angkot untuk setiap naik.');
+        head(3, 'Ikuti Panah', 'Mesin BFS sudah selesai bekerja. Mulai dari Desa, ketuk halte yang ditunjuk oleh panah asal sampai tiba di Terminal. Setelah itu, pilih angkot untuk setiap kali naik.');
         followArrows(wrap, ctx, graf, 'Terminal', 'Desa', () => next(4200));
       } else if (r === 6 || r === 7) {
-        head(4, 'Dua Mesin Rusak', 'Mesin BFS ini rusak. Perhatikan mesinnya berjalan, lalu tebak kerusakannya: mesin Dodi atau mesin Rudi?');
+        head(4, 'Dua Mesin Rusak', 'Mesin BFS ini rusak. Perhatikan cara mesin berjalan, lalu tebak kerusakannya. Apakah ini mesin buatan Dodi atau mesin buatan Rudi?');
         sabotage(wrap, ctx, graf, r === 6 ? 'dodi' : 'rudi', () => next(5200));
       } else if (r === 8) {
-        head(5, 'Wilayah Sekali Pindah', 'Ketuk semua halte yang bisa dicapai dari Terminal dengan paling banyak dua kali naik (sekali pindah), lalu Periksa.');
+        head(5, 'Wilayah Sekali Pindah', 'Ketuk semua halte yang bisa dicapai dari Terminal dengan paling banyak dua kali naik angkot (artinya paling banyak sekali pindah), lalu tekan Periksa.');
         const H = dalamDuaNaik(graf, 'Terminal'); const on = new Set(); let fin = false;
-        const msg = el('p', { class: 'reveal hint' }, 'Ketuk halte untuk menandai atau membatalkan.');
+        const msg = el('p', { class: 'reveal hint' }, 'Ketuk sebuah halte untuk menandainya, dan ketuk lagi untuk membatalkannya.');
         const box = el('div', { class: 'bm-peta' });
         const draw = () => fill(box, peta({ kelas: (h) => (h === 'Terminal' ? 'awal' : on.has(h) ? (fin && !H.includes(h) ? 'dodi' : 'jalur') : ''), onPick: fin ? null : (h) => { if (h === 'Terminal') return; on.has(h) ? on.delete(h) : on.add(h); ctx.sound.tap(); draw(); } }));
         draw();
         wrap.append(box, el('div', { class: 'kode-baris' }, button('Periksa', () => {
           if (fin) return;
           const miss = H.filter((h) => !on.has(h)); const extra = [...on].filter((h) => !H.includes(h));
-          if (miss.length || extra.length) { ctx.mistake(); shake(box); say(msg, 'bad', `Belum tepat: ${extra.length ? `${extra.join(', ')} perlu lebih dari dua kali naik. ` : ''}${miss.length ? `Masih ada ${miss.length} halte yang terlewat.` : ''}`); return; }
-          fin = true; ctx.sound.good(); draw(); say(msg, '', `Tepat: ${H.length} halte. Hanya Desa dan Taman yang perlu tiga kali naik. BFS menemukan halte lapis demi lapis: 1 naik, lalu 2 naik.`); next(4200);
+          if (miss.length || extra.length) { ctx.mistake(); shake(box); say(msg, 'bad', `Belum tepat. ${extra.length ? `${extra.join(', ')} perlu lebih dari dua kali naik. ` : ''}${miss.length ? `Masih ada ${miss.length} halte yang terlewat.` : ''}`); return; }
+          fin = true; ctx.sound.good(); draw(); say(msg, '', `Tepat, ada ${H.length} halte. Hanya Desa dan Taman yang perlu tiga kali naik. BFS menemukan halte lapis demi lapis, yaitu halte dengan 1 kali naik lebih dulu, lalu halte dengan 2 kali naik.`); next(4200);
         }, 'primary')), msg);
       } else {
-        head(6, 'Hari Minggu', 'Trayek D libur. Tunjukkan rute Terminal ke Pelabuhan dengan naik paling sedikit: ketuk halte satu per satu, setiap ketukan = sekali naik angkot yang beroperasi.');
+        head('Bos', 'Hari Minggu', 'Hari ini trayek D libur. Tunjukkan rute dari Terminal ke Pelabuhan dengan naik angkot paling sedikit. Ketuk halte satu per satu. Setiap ketukan berarti sekali naik angkot yang masih beroperasi.');
         sundayRoute(wrap, ctx, () => next(4200));
       }
     }
@@ -156,7 +156,7 @@ export default {
 const KODE_MESIN = ['antrean = deque([awal])', 'while antrean:', '    s = antrean.popleft()', '    if s == tujuan: break', '    for t in graf[s]:', '        if t not in asal:', '            asal[t] = s', '            antrean.append(t)'];
 
 // The queue lane: cards enter at the back (right) and leave from the front (left).
-function lane(q, { onTap: tap = null, judul = 'antrean: ambil dari depan ⟵ masuk dari belakang' } = {}) {
+function lane(q, { onTap: tap = null, judul = 'Antrean: kartu diambil dari depan dan masuk dari belakang' } = {}) {
   return el('div', { class: 'bm-lajur' }, el('small', null, judul),
     el('div', { class: 'bm-kartu-kartu' }, q.length ? q.map((h, i) => { const b = el('button', { type: 'button', class: `bm-kartu ${i === 0 ? 'depan' : ''}` }, h); if (tap) onTap(b, () => tap(h, i)); else b.disabled = true; return b; }) : el('i', null, 'kosong')));
 }
@@ -164,7 +164,7 @@ function lane(q, { onTap: tap = null, judul = 'antrean: ambil dari depan ⟵ mas
 // Tap the stops of graf[h] in the order the program appends them.
 function neighbourCard(host, ctx, graf, h, done) {
   const want = graf[h]; const got = [];
-  const msg = el('p', { class: 'reveal hint' }, `Program membaca trayek A, B, C, … dan menambahkan halte lain di trayek yang memuat ${h}.`);
+  const msg = el('p', { class: 'reveal hint' }, `Program membaca trayek A, B, C, dan seterusnya, lalu menambahkan halte lain yang berada di trayek yang sama dengan ${h}.`);
   const box = el('div', { class: 'bm-peta' });
   const card = el('div', { class: 'bm-kartu-tetangga' });
   const legend = el('div', { class: 'bm-legenda' }, Object.keys(TRAYEK).map((k) => el('span', { style: { '--tr': WARNA[k][1] } }, el('b', null, k), ` ${TRAYEK[k].join(' – ')}`)));
@@ -177,12 +177,12 @@ function neighbourCard(host, ctx, graf, h, done) {
     if (x === h || got.includes(x)) return;
     if (x !== nx) {
       ctx.mistake(); shake(box);
-      if (!want.includes(x)) say(msg, 'bad', `${x} tidak satu trayek dengan ${h}.`);
-      else { const k = Object.keys(TRAYEK).find((t) => TRAYEK[t].includes(h) && TRAYEK[t].includes(x)); say(msg, 'bad', `${x} memang tetangga (trayek ${k}), tetapi program belum sampai di sana. Baca trayek dari A dan halte dari kiri.`); }
+      if (!want.includes(x)) say(msg, 'bad', `${x} tidak berada di trayek yang sama dengan ${h}.`);
+      else { const k = Object.keys(TRAYEK).find((t) => TRAYEK[t].includes(h) && TRAYEK[t].includes(x)); say(msg, 'bad', `${x} memang tetangga ${h} (trayek ${k}), tetapi program belum sampai di sana. Baca trayek mulai dari A, dan baca halte dari kiri.`); }
       return;
     }
     got.push(x); ctx.sound.tap(); msg.className = 'reveal hint'; draw();
-    if (got.length === want.length) { ctx.sound.good(); say(msg, '', `graf["${h}"] punya ${want.length} tetangga. Urutan ini menentukan urutan halte masuk antrean BFS nanti.`); done(); }
+    if (got.length === want.length) { ctx.sound.good(); say(msg, '', `graf["${h}"] memiliki ${want.length} tetangga. Urutan ini menentukan urutan halte masuk ke antrean BFS nanti.`); done(); }
   }
   draw();
   host.append(el('div', { class: 'bm-dua' }, box, el('div', { class: 'bm-samping' }, card, legend)), msg);
@@ -194,24 +194,24 @@ function bfsMachine(host, ctx, { graf, awal, tujuan, from = 0, until = Infinity,
   let q = from ? [...R.steps[from - 1].q] : [awal];
   let asal = from ? { ...R.steps[from - 1].asal } : { [awal]: null };
   let pops = from; let s = null; let todo = []; let baru = []; let over = false;
-  const msg = el('p', { class: 'reveal hint' }, 'Ketuk kartu terdepan antrean (paling kiri).');
+  const msg = el('p', { class: 'reveal hint' }, 'Ketuk kartu terdepan di antrean, yaitu kartu yang paling kiri.');
   const box = el('div', { class: 'bm-peta' });
   const side = el('div', { class: 'bm-samping' });
   const line = () => (over ? 3 : !s ? 2 : todo.length ? 6 : 4);
   function draw() {
     fill(box, peta({ kelas: (h) => [h === awal ? 'awal' : '', h === tujuan ? 'tujuan' : '', h === s ? 'kini' : '', baru.includes(h) ? 'baru' : '', h in asal ? `lap${J[h]}` : ''].join(' '), sub: (h) => (h in asal ? (asal[h] ? `← ${asal[h]}` : 'awal') : ''), onPick: s && todo.length ? add : null }));
-    fill(side, el('p', { class: 'bm-putaran' }, s ? `Putaran ${pops}: s = "${s}"` : `Putaran ${pops + 1}: ambil kartu`),
+    fill(side, el('p', { class: 'bm-putaran' }, s ? `Putaran ${pops}: s = "${s}"` : `Putaran ${pops + 1}: ambil kartu terdepan`),
       lane(q, { onTap: s ? null : take }),
       s ? el('div', { class: 'bm-cek' }, el('small', null, `for t in graf["${s}"]:`), el('div', null, graf[s].map((t) => el('span', { class: t in asal && !baru.includes(t) ? 'lama' : baru.includes(t) ? 'baru' : 'tunggu' }, t)))) : null,
       pyCode(KODE_MESIN, { hl: [line()], cls: 'bm-kode' }));
   }
   function take(h, i) {
     if (over || s) return;
-    if (i !== 0) { ctx.mistake(); shake(side); say(msg, 'bad', `Antrean melayani yang datang lebih dulu: ambil "${q[0]}" di depan, bukan "${h}".`); return; }
+    if (i !== 0) { ctx.mistake(); shake(side); say(msg, 'bad', `Antrean melayani yang datang lebih dulu. Ambil "${q[0]}" yang ada di depan, bukan "${h}".`); return; }
     q = q.slice(1); s = h; pops++; baru = []; ctx.sound.tap();
     if (s === tujuan) { over = true; draw(); ctx.sound.good(); onEnd({ done: true, pops, msg, q }); return; }
     todo = graf[s].filter((t) => !(t in asal));
-    say(msg, 'hint', todo.length ? `Periksa tetangga "${s}" dari kiri. Ketuk di peta setiap halte yang belum punya panah asal.` : `Semua tetangga "${s}" sudah punya asal. Tidak ada yang masuk antrean.`);
+    say(msg, 'hint', todo.length ? `Periksa tetangga "${s}" mulai dari kiri. Ketuk di peta setiap halte yang belum memiliki panah asal.` : `Semua tetangga "${s}" sudah memiliki asal, sehingga tidak ada halte yang masuk ke antrean.`);
     draw();
     if (!todo.length) setTimeout(endTurn, 1400);
   }
@@ -219,14 +219,14 @@ function bfsMachine(host, ctx, { graf, awal, tujuan, from = 0, until = Infinity,
     if (!s || !todo.length || h === s) return;
     if (h === todo[0]) { asal[h] = s; q = [...q, h]; baru.push(h); todo.shift(); ctx.sound.tap(); msg.className = 'reveal hint'; draw(); if (!todo.length) setTimeout(endTurn, 700); return; }
     ctx.mistake(); shake(box);
-    if (h in asal) say(msg, 'bad', `"${h}" sudah punya panah asal (${asal[h] ?? 'awal'}). Mesin melewatinya.`);
-    else if (!graf[s].includes(h)) say(msg, 'bad', `"${h}" tidak bisa dicapai dengan sekali naik dari "${s}".`);
-    else say(msg, 'bad', `Mesin membaca graf["${s}"] dari kiri: "${todo[0]}" dulu.`);
+    if (h in asal) say(msg, 'bad', `"${h}" sudah memiliki panah asal (${asal[h] ?? 'awal'}), sehingga mesin melewatinya.`);
+    else if (!graf[s].includes(h)) say(msg, 'bad', `"${h}" tidak bisa dicapai dari "${s}" dengan sekali naik.`);
+    else say(msg, 'bad', `Mesin membaca graf["${s}"] dari kiri, jadi "${todo[0]}" diperiksa lebih dulu.`);
   }
   function endTurn() {
     s = null; baru = [];
     if (pops >= until) { over = true; draw(); onEnd({ done: false, pops, msg, q }); return; }
-    say(msg, 'hint', 'Ketuk kartu terdepan antrean.'); draw();
+    say(msg, 'hint', 'Ketuk kartu terdepan di antrean.'); draw();
   }
   draw();
   host.append(el('div', { class: 'bm-dua' }, box, side), msg);
@@ -235,7 +235,7 @@ function bfsMachine(host, ctx, { graf, awal, tujuan, from = 0, until = Infinity,
 // Walk the asal arrows back from the goal, then name the angkot for each ride.
 function followArrows(host, ctx, graf, awal, tujuan, done) {
   const R = cariRute(graf, awal, tujuan); const want = [...R.jalur].reverse();
-  let back = [tujuan]; let rides = []; const msg = el('p', { class: 'reveal hint' }, `Panah asal "${tujuan}" menunjuk ke mana?`);
+  let back = [tujuan]; let rides = []; const msg = el('p', { class: 'reveal hint' }, `Panah asal di "${tujuan}" menunjuk ke halte mana?`);
   const box = el('div', { class: 'bm-peta' }); const side = el('div', { class: 'bm-samping' });
   const jalur = () => [...back].reverse();
   function draw() {
@@ -248,13 +248,13 @@ function followArrows(host, ctx, graf, awal, tujuan, done) {
   }
   function step(h) {
     const at = back[back.length - 1];
-    if (h !== R.asal[at]) { ctx.mistake(); shake(box); say(msg, 'bad', `Panah di "${at}" bertuliskan ← ${R.asal[at]}. Ikuti panahnya.`); return; }
+    if (h !== R.asal[at]) { ctx.mistake(); shake(box); say(msg, 'bad', `Panah di "${at}" menunjuk ke ${R.asal[at]}. Ikuti arah panahnya.`); return; }
     back.push(h); ctx.sound.tap();
-    if (h === awal) say(msg, 'hint', `Sampai di awal. jalur.reverse() memberi ${pyRepr(jalur())}. Sekarang pilih angkot untuk setiap naik.`);
+    if (h === awal) say(msg, 'hint', `Kamu sudah sampai di halte awal. Perintah jalur.reverse() menghasilkan ${pyRepr(jalur())}. Sekarang pilih angkot untuk setiap kali naik.`);
     draw();
   }
   function ride(k, a, b) {
-    if (!(TRAYEK[k].includes(a) && TRAYEK[k].includes(b))) { ctx.mistake(); shake(side); say(msg, 'bad', `Angkot ${k} tidak lewat ${a} dan ${b} sekaligus.`); return; }
+    if (!(TRAYEK[k].includes(a) && TRAYEK[k].includes(b))) { ctx.mistake(); shake(side); say(msg, 'bad', `Angkot ${k} tidak melewati ${a} dan ${b} sekaligus.`); return; }
     rides.push(k); ctx.sound.tap(); draw();
     if (rides.length === jalur().length - 1) { ctx.sound.good(); say(msg, '', `${petunjuk(jalur())} ${pindahText(jalur())}.`); done(); }
   }
@@ -265,7 +265,7 @@ function followArrows(host, ctx, graf, awal, tujuan, done) {
 // Watch a broken machine run (Dodi: pop(), Rudi: no asal check), then name it.
 function sabotage(host, ctx, graf, versi, done) {
   const R = cariRute(graf, 'Terminal', 'Desa', versi, 14);
-  const box = el('div', { class: 'bm-peta' }); const side = el('div', { class: 'bm-samping' }); const msg = el('p', { class: 'reveal hint' }, 'Mesin berjalan sendiri…');
+  const box = el('div', { class: 'bm-peta' }); const side = el('div', { class: 'bm-samping' }); const msg = el('p', { class: 'reveal hint' }, 'Mesin sedang berjalan sendiri…');
   const cards = el('div', { class: 'bm-sabot' });
   let k = 0; let fin = false;
   const show = () => {
@@ -273,17 +273,17 @@ function sabotage(host, ctx, graf, versi, done) {
     const end = k >= R.steps.length;
     fill(box, peta({ jalur: end && R.jalur ? R.jalur : null, kelas: (h) => [h === 'Terminal' ? 'awal' : '', h === 'Desa' ? 'tujuan' : '', st && h === st.s ? 'kini' : '', end && R.jalur?.includes(h) ? 'dodi' : h in asal ? 'ditemu' : ''].join(' '), sub: (h) => (h in asal ? (asal[h] ? `← ${asal[h]}` : 'awal') : '') }));
     fill(side, el('p', { class: 'bm-putaran' }, st ? `Pengambilan ${k}: "${st.s}"` : 'Mulai'), lane(st ? st.q : ['Terminal'], { judul: 'antrean' }),
-      end ? el('p', { class: 'ba-hasil salah' }, R.jalur ? `Hasil: ${R.jalur.join(' – ')} (${pindahText(R.jalur)})` : `Mesin dihentikan: ${R.ambil} pengambilan, antrean ${R.steps[R.steps.length - 1].q.length} kartu. asal["Terminal"] = "${R.asal.Terminal}"`) : null);
+      end ? el('p', { class: 'ba-hasil salah' }, R.jalur ? `Hasil: ${R.jalur.join(' – ')} (${pindahText(R.jalur)})` : `Mesin dihentikan setelah ${R.ambil} pengambilan, dan antrean berisi ${R.steps[R.steps.length - 1].q.length} kartu. asal["Terminal"] = "${R.asal.Terminal}"`) : null);
   };
-  const OPT = [['dodi', '🔧 Mesin Dodi', 's = antrean.pop()  (ambil dari belakang)'], ['rudi', '🔧 Mesin Rudi', 'tanpa baris  if t not in asal:'], ['bersih', '✅ Tidak rusak', 'mesin BFS biasa']];
+  const OPT = [['dodi', '🔧 Mesin Dodi', 's = antrean.pop()  (ambil dari belakang)'], ['rudi', '🔧 Mesin Rudi', 'baris  if t not in asal:  dihapus'], ['bersih', '✅ Tidak rusak', 'mesin BFS biasa']];
   const timer = setInterval(() => { k++; show(); if (k >= R.steps.length) { clearInterval(timer); offer(); } }, 650);
   function offer() {
-    say(msg, 'hint', R.jalur ? 'Mesin menemukan rute, tetapi naiknya lebih banyak dari BFS biasa (3 kali naik). Mesin siapa ini?' : 'Mesin tidak berhenti sendiri dan rantai asalnya berputar. Mesin siapa ini?');
+    say(msg, 'hint', R.jalur ? 'Mesin ini menemukan rute, tetapi jumlah naiknya lebih banyak daripada BFS biasa yang cukup 3 kali naik. Mesin siapakah ini?' : 'Mesin ini tidak berhenti sendiri, dan rantai asalnya berputar-putar. Mesin siapakah ini?');
     fill(cards, ...OPT.map(([v, t, d]) => onTap(el('button', { type: 'button', class: 'bm-sabot-kartu' }, el('b', null, t), el('code', null, d)), () => {
       if (fin) return;
-      if (v !== versi) { ctx.mistake(); shake(cards); say(msg, 'bad', v === 'bersih' ? 'Mesin BFS biasa memberi Terminal – Pasar – Perumahan – Desa (3 kali naik) dan berhenti sendiri.' : 'Bukan. Perhatikan dari mana kartu diambil dan apakah halte bisa mendapat panah asal dua kali.'); return; }
+      if (v !== versi) { ctx.mistake(); shake(cards); say(msg, 'bad', v === 'bersih' ? 'Mesin BFS biasa menghasilkan rute Terminal – Pasar – Perumahan – Desa (3 kali naik) dan berhenti sendiri.' : 'Bukan. Perhatikan dari mana kartu diambil, dan apakah sebuah halte bisa mendapat panah asal dua kali.'); return; }
       fin = true; ctx.sound.good();
-      say(msg, '', versi === 'dodi' ? 'Tepat! pop() mengambil kartu terakhir, jadi mesin menyelam ke satu arah (seperti DFS) dan tidak menjamin naik paling sedikit.' : 'Tepat! Tanpa pemeriksaan asal, halte yang sudah ditemukan dimasukkan lagi dan panah asalnya ditimpa: asal["Terminal"] menjadi "Pasar", rantai asal berputar, antrean tidak pernah habis.');
+      say(msg, '', versi === 'dodi' ? 'Tepat! pop() mengambil kartu yang paling akhir masuk, sehingga mesin terus menyelam ke satu arah (seperti DFS) dan tidak menjamin jumlah naik yang paling sedikit.' : `Tepat! Tanpa pemeriksaan asal, halte yang sudah ditemukan dimasukkan lagi ke antrean dan panah asalnya ditimpa. Akibatnya, asal["Terminal"] menjadi "${R.asal.Terminal}", rantai asal berputar-putar, dan antrean tidak pernah habis.`);
       done();
     })));
   }
@@ -296,17 +296,17 @@ function sabotage(host, ctx, graf, versi, done) {
 function sundayRoute(host, ctx, done) {
   const aktif = Object.keys(TRAYEK).filter((k) => k !== 'D'); const g2 = bangunGraf(aktif); const best = cariRute(g2, 'Terminal', 'Pelabuhan').jalur;
   let rute = ['Terminal']; let fin = false;
-  const msg = el('p', { class: 'reveal hint' }, 'Garis putus-putus: trayek D tidak beroperasi.');
+  const msg = el('p', { class: 'reveal hint' }, 'Garis putus-putus menunjukkan trayek D yang tidak beroperasi hari ini.');
   const box = el('div', { class: 'bm-peta' }); const info = el('p', { class: 'bm-putaran' });
-  const draw = () => { fill(box, peta({ aktif, jalur: rute.length > 1 ? rute : null, kelas: (h) => [h === 'Terminal' ? 'awal' : '', h === 'Pelabuhan' ? 'tujuan' : '', rute.includes(h) ? 'jalur' : ''].join(' '), onPick: fin ? null : pick })); info.textContent = `${rute.join(' – ')} · ${rute.length - 1} kali naik`; };
+  const draw = () => { fill(box, peta({ aktif, jalur: rute.length > 1 ? rute : null, kelas: (h) => [h === 'Terminal' ? 'awal' : '', h === 'Pelabuhan' ? 'tujuan' : '', rute.includes(h) ? 'jalur' : ''].join(' '), onPick: fin ? null : pick })); info.textContent = `${rute.join(' – ')} (${rute.length - 1} kali naik)`; };
   function pick(h) {
     const last = rute[rute.length - 1];
     if (h === last) { if (rute.length > 1) { rute.pop(); draw(); } return; }
-    if (!g2[last]?.includes(h)) { ctx.mistake(); shake(box); say(msg, 'bad', `Tidak ada angkot yang beroperasi langsung dari ${last} ke ${h} hari ini.`); return; }
+    if (!g2[last]?.includes(h)) { ctx.mistake(); shake(box); say(msg, 'bad', `Hari ini tidak ada angkot yang beroperasi langsung dari ${last} ke ${h}.`); return; }
     rute.push(h); ctx.sound.tap(); draw();
     if (h !== 'Pelabuhan') return;
-    if (rute.length === best.length) { fin = true; ctx.sound.good(); say(msg, '', `Tepat, ${rute.length - 1} kali naik! Hari biasa cukup 2 kali (lewat Alun-alun dengan angkot D). Programnya cukup membangun ulang graf tanpa trayek D; fungsi BFS tidak berubah.`); done(); return; }
-    ctx.mistake(); say(msg, 'bad', `Sampai dengan ${rute.length - 1} kali naik, tetapi bisa lebih sedikit. Coba lagi.`); setTimeout(() => { rute = ['Terminal']; draw(); }, 1800);
+    if (rute.length === best.length) { fin = true; ctx.sound.good(); say(msg, '', `Tepat, cukup ${rute.length - 1} kali naik! Pada hari biasa, rutenya cukup 2 kali naik (lewat Alun-alun dengan angkot D). Program hanya perlu membangun ulang graf tanpa trayek D, sedangkan fungsi BFS-nya tidak berubah.`); done(); return; }
+    ctx.mistake(); say(msg, 'bad', `Rutemu sampai dengan ${rute.length - 1} kali naik, tetapi masih bisa lebih sedikit. Coba lagi.`); setTimeout(() => { rute = ['Terminal']; draw(); }, 1800);
   }
   draw();
   host.append(box, info, msg);
@@ -324,11 +324,11 @@ function createSteps(root, ctx) {
     const asal = st ? st.asal : { [awal]: null }; const q = st ? st.q : [awal];
     const kelas = (h) => [h === awal ? 'awal' : '', h === tujuan ? 'tujuan' : '', st && h === st.s ? 'kini' : '', st && st.baru.includes(h) ? 'baru' : '', h in asal && versi === 'bfs' && h in J ? `lap${J[h]}` : h in asal ? 'ditemu' : '', end && R.jalur?.includes(h) ? 'jalur' : ''].join(' ');
     const sub = (h) => (h in asal ? `asal: ${asal[h] ?? 'None'}` : '');
-    const status = !st ? `antrean = deque(['${awal}'])` : st.tujuan ? `Putaran ${k}: ${st.s} adalah tujuan, berhenti di baris 24.` : `Putaran ${k}: ambil ${st.s}; baru: ${st.baru.join(', ') || '—'}`;
+    const status = !st ? `antrean = deque(['${awal}'])` : st.tujuan ? `Putaran ${k}: ${st.s} adalah tujuan, sehingga mesin berhenti di baris 24.` : `Putaran ${k}: ambil ${st.s}. Halte baru: ${st.baru.join(', ') || 'tidak ada'}.`;
     let akhir = null;
-    if (end) akhir = R.jalur ? el('p', { class: 'reveal good' }, `${L(R.jalur)} · ${pindahText(R.jalur)}. ${petunjuk(R.jalur, aktif)}`)
-      : R.berhenti ? el('p', { class: 'reveal bad' }, R.berhenti === 'rantai' ? `Dihentikan oleh batas langkah: rantai asal berputar ${R.rantai.join(' → ')} → …` : `Dihentikan oleh batas langkah: sudah ${R.ambil} pengambilan dan antrean masih berisi ${R.steps[n - 1].q.length} halte.`)
-        : el('p', { class: 'reveal bad' }, `${tujuan} tidak bisa dicapai: cari_rute mengembalikan None.`);
+    if (end) akhir = R.jalur ? el('p', { class: 'reveal good' }, `${L(R.jalur)} (${pindahText(R.jalur)}). ${petunjuk(R.jalur, aktif)}`)
+      : R.berhenti ? el('p', { class: 'reveal bad' }, R.berhenti === 'rantai' ? `Mesin dihentikan karena rantai asalnya berputar: ${R.rantai.join(' → ')} → …` : `Mesin dihentikan oleh batas langkah. Sudah ada ${R.ambil} pengambilan, dan antrean masih berisi ${R.steps[n - 1].q.length} halte.`)
+        : el('p', { class: 'reveal bad' }, `${tujuan} tidak bisa dicapai, sehingga cari_rute mengembalikan None.`);
     wrap.replaceChildren(el('p', { class: 'prompt' }, `BFS: ${awal} → ${tujuan}`),
       el('div', { class: 'ba-atur' }, el('div', { class: 'seg' }, SEMUA.map((t) => onTap(el('button', { class: `seg-btn ba-tr ${aktif.includes(t) ? 'on' : ''}`, type: 'button', style: { '--tr': WARNA[t][1] } }, t), () => { aktif = aktif.includes(t) ? aktif.filter((x) => x !== t) : SEMUA.filter((x) => x === t || aktif.includes(x)); reset(); draw(); }))),
         el('div', { class: 'seg' }, [['bfs', 'popleft()'], ['dodi', 'pop() Dodi'], ['rudi', 'tanpa cek Rudi']].map(([v, t]) => onTap(el('button', { class: `seg-btn ${versi === v ? 'on' : ''}`, type: 'button' }, t), () => { versi = v; reset(); draw(); }))),
@@ -350,13 +350,13 @@ function createVersions(root, ctx) {
   const VERSI = [['bfs', 'Antrean (BFS)', 'sekarang = antrean.popleft()'], ['dodi', 'Tumpukan (Dodi)', 'sekarang = antrean.pop()'], ['rudi', 'Tanpa pemeriksaan asal (Rudi)', 'baris 26 dihapus']];
   const draw = () => {
     const graf = bangunGraf();
-    wrap.replaceChildren(el('p', { class: 'prompt' }, `Versi kode: ${awal} → ${tujuan}`),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, `Perbandingan versi kode untuk rute dari ${awal} ke ${tujuan}`),
       el('div', { class: 'ba-atur' }, button(pilih ? `Ketuk halte ${pilih}…` : '📍 Pilih awal dan tujuan', () => { pilih = 'awal'; draw(); })),
       ...(pilih ? [peta({ kelas: (h) => (h === awal ? 'awal' : h === tujuan ? 'tujuan' : ''), onPick: (h) => { if (pilih === 'awal') { awal = h; pilih = 'tujuan'; } else { tujuan = h; pilih = null; } draw(); } })] : []),
       el('div', { class: 'ba-tiga' }, VERSI.map(([v, judul, ubah]) => { const R = cariRute(graf, awal, tujuan, v, 300);
         return el('div', { class: `ba-versi ${R.jalur ? '' : 'salah'}` }, el('b', null, judul), el('code', null, ubah), peta({ jalur: R.jalur, kelas: (h) => (R.jalur?.includes(h) ? (v === 'bfs' ? 'jalur' : 'dodi') : ''), cls: 'mini' }),
-          el('p', { class: 'ba-hasil' }, R.jalur ? L(R.jalur) : R.berhenti === 'rantai' ? `Dihentikan oleh batas langkah: rantai asal berputar ${R.rantai.slice(0, 6).join(' → ')} → …` : 'Dihentikan oleh batas langkah'),
-          el('small', null, R.jalur ? pindahText(R.jalur) : ''), el('small', null, `${R.ambil} pengambilan · antrean terpanjang ${R.maxQ}`)); })));
+          el('p', { class: 'ba-hasil' }, R.jalur ? L(R.jalur) : R.berhenti === 'rantai' ? `Mesin dihentikan karena rantai asalnya berputar: ${R.rantai.slice(0, 6).join(' → ')} → …` : 'Mesin dihentikan oleh batas langkah.'),
+          el('small', null, R.jalur ? pindahText(R.jalur) : ''), el('small', null, `${R.ambil} kali pengambilan, antrean terpanjang ${R.maxQ} halte`)); })));
   };
   draw();
 }
@@ -369,22 +369,22 @@ function createTeams(root, ctx) {
   function start(nT) {
     const pts = Array(nT).fill(0); const turns = nT * 2; let t = 0;
     function step() {
-      if (t >= turns) { finishBoard(wrap, ctx, { title: 'Tim Memilih Tujuan selesai', pts, again: () => pickTeams(wrap, 'Tim Memilih Tujuan', start) }); return; }
+      if (t >= turns) { finishBoard(wrap, ctx, { title: 'Permainan Tim Memilih Tujuan sudah selesai', pts, again: () => pickTeams(wrap, 'Tim Memilih Tujuan', start) }); return; }
       const boss = t % nT; let awal = null; let tujuan = null;
-      const draw = () => wrap.replaceChildren(scoreBar(pts, boss), el('p', { class: 'prompt' }, !awal ? `Tim ${boss + 1}: ketuk halte awal` : `Tim ${boss + 1}: ketuk halte tujuan`),
+      const draw = () => wrap.replaceChildren(scoreBar(pts, boss), el('p', { class: 'prompt' }, !awal ? `Tim ${boss + 1}: ketuk halte awal.` : `Tim ${boss + 1}: ketuk halte tujuan.`),
         peta({ kelas: (h) => (h === awal ? 'awal' : ''), onPick: (h) => { if (!awal) { awal = h; draw(); } else if (h !== awal) { tujuan = h; guess(boss, awal, tujuan); } } }));
       draw();
     }
     function guess(boss, awal, tujuan) {
       const who = (boss + 1) % nT; const best = cariRute(graf, awal, tujuan); const min = best.jalur.length - 1; let rute = [awal]; let fin = false;
       const msg = el('p', { class: 'reveal info' }, 'Ketuk halte satu per satu sesuai rute. Setiap halte harus bisa dicapai dengan sekali naik dari halte sebelumnya.');
-      const draw = () => wrap.replaceChildren(scoreBar(pts, who), el('p', { class: 'prompt' }, `Tim ${who + 1}: rute ${awal} → ${tujuan} dengan pindah paling sedikit`),
-        el('div', { class: 'ba-dua lebar' }, peta({ jalur: rute, kelas: (h) => [h === awal ? 'awal' : '', h === tujuan ? 'tujuan' : '', rute.includes(h) ? 'jalur' : ''].join(' '), onPick: fin ? null : (h) => { const last = rute[rute.length - 1]; if (h === last) return; if (!graf[last].includes(h)) { ctx.sound.bad(); say(msg, 'bad', `${h} tidak bisa dicapai dengan sekali naik dari ${last}.`); return; } rute.push(h); ctx.sound.tap(); draw(); } }),
+      const draw = () => wrap.replaceChildren(scoreBar(pts, who), el('p', { class: 'prompt' }, `Tim ${who + 1}: ketuk rute dari ${awal} ke ${tujuan} dengan pindah angkot paling sedikit.`),
+        el('div', { class: 'ba-dua lebar' }, peta({ jalur: rute, kelas: (h) => [h === awal ? 'awal' : '', h === tujuan ? 'tujuan' : '', rute.includes(h) ? 'jalur' : ''].join(' '), onPick: fin ? null : (h) => { const last = rute[rute.length - 1]; if (h === last) return; if (!graf[last].includes(h)) { ctx.sound.bad(); say(msg, 'bad', `${h} tidak bisa dicapai dari ${last} dengan sekali naik.`); return; } rute.push(h); ctx.sound.tap(); draw(); } }),
           el('div', { class: 'ba-samping' }, el('p', { class: 'ba-hasil' }, rute.join(' – ')), el('p', { class: 'ba-ket' }, rute.length > 1 ? petunjuk(rute) : ' '),
             el('div', { class: 'kode-baris' }, button('⌫', () => { if (!fin && rute.length > 1) { rute.pop(); draw(); } }), button('Periksa', () => {
-              if (fin) return; if (rute[rute.length - 1] !== tujuan) { say(msg, 'bad', `Rute belum sampai ${tujuan}.`); return; }
+              if (fin) return; if (rute[rute.length - 1] !== tujuan) { say(msg, 'bad', `Rutenya belum sampai di ${tujuan}.`); return; }
               fin = true; const naik = rute.length - 1; const ok = naik === min; if (ok) { pts[who] += 2; ctx.sound.good(); } else { ctx.mistake(); ctx.sound.bad(); }
-              say(msg, ok ? 'good' : 'bad', ok ? `Tepat: ${naik} kali naik, paling sedikit. BFS memberi ${best.jalur.join(' – ')}. +2` : `Rutemu ${naik} kali naik, padahal bisa ${min} kali: ${best.jalur.join(' – ')}.`); draw();
+              say(msg, ok ? 'good' : 'bad', ok ? `Tepat, ${naik} kali naik adalah yang paling sedikit. BFS memberi rute ${best.jalur.join(' – ')}. Tim mendapat 2 poin.` : `Rutemu ${naik} kali naik, padahal bisa cukup ${min} kali: ${best.jalur.join(' – ')}.`); draw();
             }, 'primary'), ...(fin ? [button('Lanjut ➜', () => { t++; step(); }, 'primary')] : [])), msg)));
       draw();
     }
