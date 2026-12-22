@@ -75,7 +75,7 @@ function pipeBoard(host, ctx, { map, edit = false, onChange, onDrop, locked = ()
     const bs = branch.map((k) => { const x = X(pts[k][0]); const y = Y(pts[k][1]); const ang = angles(pts, pipa, k); return `<g data-p="${k}" data-drag="1" class="pa-cabang"><circle cx="${x}" cy="${y}" r="34" fill="transparent"/><circle cx="${x}" cy="${y}" r="17" fill="${sel === k ? '#fed7aa' : '#f97316'}" stroke="#7c2d12" stroke-width="3"/><text x="${x}" y="${y + 6}" font-size="17" font-weight="900" text-anchor="middle" fill="#fff">${k}</text>${ang.length === 3 ? `<text x="${x}" y="${y + 40}" font-size="15" font-weight="800" text-anchor="middle" fill="#7c2d12">${ang.map((a) => `${Math.round(a)}°`).join(' ')}</text>` : ''}</g>`; });
     box.innerHTML = `<svg viewBox="0 0 700 400" role="img" aria-label="Peta dusun dan pipa">${ghost.join('')}${lines.join('')}${dots.join('')}${bs.join('')}</svg>`;
     const ok = connected(dusun, pipa);
-    info.textContent = `Total pipa ${hideLen ? '?' : km(total(pts, pipa))} km${ok ? '' : ' · belum semua dusun tersambung'}${mstOn ? ` · pohon merentang minimum (ungu) ${km(total(pts, mst(pts, dusun)))} km` : ''}`;
+    info.textContent = `Total panjang pipa ${hideLen ? '?' : km(total(pts, pipa))} km${ok ? '' : ' · belum semua dusun tersambung'}${mstOn ? ` · pohon merentang minimum (ungu) ${km(total(pts, mst(pts, dusun)))} km` : ''}`;
     info.className = `reveal ${ok ? 'info' : 'bad'}`;
   }
   let drag = null;
@@ -120,7 +120,7 @@ function dragRound(wrap, ctx, { map, prompt, hint, done }) {
   const msg = el('p', { class: 'reveal hint' }, hint);
   let fin = false;
   wrap.append(el('p', { class: 'prompt' }, prompt));
-  const b = pipeBoard(wrap, ctx, { map, locked: () => fin, onDrop(t) { if (t - map.best < 0.01) { fin = true; say(msg, '', `${km(t)} km: terpendek (tepatnya ${km(map.best)} km). Sudut di setiap titik cabang 120°.`); done(); } else say(msg, 'info', `${km(t)} km. Masih bisa lebih pendek: lihat sudut di titik cabang.`); } });
+  const b = pipeBoard(wrap, ctx, { map, locked: () => fin, onDrop(t) { if (t - map.best < 0.01) { fin = true; say(msg, '', `Panjangnya ${km(t)} km, dan itu yang terpendek (tepatnya ${km(map.best)} km). Sudut di setiap titik cabang adalah 120°.`); done(); } else say(msg, 'info', `Panjangnya ${km(t)} km. Pipanya masih bisa lebih pendek. Lihat sudut di titik cabang.`); } });
   wrap.append(el('div', { class: 'kode-baris' }, button('🧼 Bantuan selaput sabun', () => { if (fin) return; ctx.mistake(); b.set(relax(b.pts, b.pipa, b.branch, 3)); say(msg, 'info', `Selaput sabun menarik titik cabang sedikit: ${km(b.total())} km. Seret lagi.`); })), msg);
   return b;
 }
@@ -153,7 +153,7 @@ function budgetRound(wrap, ctx, { map, budget, start, done, win, hint }) {
     onDrop(t) {
       gauge.set(t);
       if (t <= budget + 1e-9) { fin = true; ctx.sound.good(); say(msg, '', win(t, b)); done(); return; }
-      say(msg, 'info', `${km(t)} km: benang kurang ${km(t - budget)} km. Perhatikan sudut di titik cabang.`);
+      say(msg, 'info', `Panjangnya ${km(t)} km, jadi benangnya kurang ${km(t - budget)} km. Perhatikan sudut di titik cabang.`);
     },
   });
   gauge.set(b.total());
@@ -170,8 +170,8 @@ function angleRound(wrap, ctx, { map, done }) {
     locked: () => fin,
     onDrop(t) {
       const a = angles(b.pts, b.pipa, 'S');
-      if (a.length === 3 && a.every((x) => Math.abs(x - 120) <= 3)) { fin = true; ctx.sound.good(); say(msg, '', `Tiga pipa, tiga sudut 120°: ${km(t)} km, jaringan terpendek. Untuk n dusun paling banyak ada n − 2 titik cabang seperti ini.`); done(); return; }
-      say(msg, 'info', a.length === 3 ? `Sudut ${a.map((x) => `${Math.round(x)}°`).join(', ')}. Geser menjauhi sudut yang terlalu besar.` : 'Seret titik cabang ke dalam segitiga.');
+      if (a.length === 3 && a.every((x) => Math.abs(x - 120) <= 3)) { fin = true; ctx.sound.good(); say(msg, '', `Tiga pipa bertemu dengan tiga sudut 120°. Panjangnya ${km(t)} km, dan inilah jaringan terpendek. Untuk n dusun, paling banyak ada n − 2 titik cabang seperti ini.`); done(); return; }
+      say(msg, 'info', a.length === 3 ? `Sudutnya ${a.map((x) => `${Math.round(x)}°`).join(', ')}. Geser titik cabang menjauhi sudut yang terlalu besar.` : 'Seret titik cabang ke dalam segitiga.');
     },
   });
   wrap.append(msg);
@@ -197,18 +197,18 @@ function rivalRound(wrap, ctx, { map, ours, rivals, done }) {
     const t = lengthOf(rivals[n]);
     const d = t - ours;
     const truth = Math.abs(d) < 0.005 ? 'sama' : d < 0 ? 'pendek' : 'panjang';
-    if (v !== truth) { ctx.mistake(); shake(node || area); say(msg, 'bad', 'Lihat sudut di titik cabangnya. Coba lagi.'); return; }
+    if (v !== truth) { ctx.mistake(); shake(node || area); say(msg, 'bad', 'Belum tepat. Lihat sudut di titik cabangnya.'); return; }
     wait = true;
     ctx.sound.good();
     draw(true);
-    say(msg, '', truth === 'sama' ? `${km(t)} km: sama panjang. Semua titik cabangnya 120°, hanya diputar.` : `${km(t)} km: lebih panjang ${km(d)} km, sekitar ${rp(d)}.`);
+    say(msg, '', truth === 'sama' ? `Panjangnya ${km(t)} km, jadi sama panjang. Semua sudut di titik cabangnya 120°, hanya bentuknya diputar.` : `Panjangnya ${km(t)} km, jadi lebih panjang ${km(d)} km. Biayanya lebih mahal sekitar ${rp(d)}.`);
     n++;
     if (n === rivals.length) { fill(tools); done(); return; }
-    setTimeout(() => { if (!area.isConnected) return; wait = false; draw(false); say(msg, 'info', 'Tebak dulu, baru panjangnya dibuka.'); }, 3000);
+    setTimeout(() => { if (!area.isConnected) return; wait = false; draw(false); say(msg, 'info', 'Tebak dulu, lalu panjangnya akan dibuka.'); }, 3000);
   }
   fill(tools, [['⬇️ Lebih pendek', 'pendek'], ['🟰 Sama', 'sama'], ['⬆️ Lebih panjang', 'panjang']].map(([l, v]) => button(l, (e) => answer(v, e?.currentTarget))));
   wrap.append(area, tools, msg);
-  say(msg, 'info', 'Tebak dulu, baru panjangnya dibuka.');
+  say(msg, 'info', 'Tebak dulu, lalu panjangnya akan dibuka.');
   draw(false);
 }
 
@@ -249,14 +249,14 @@ const HEAD15 = {
 export default {
   id: 'sma-15-pipa-air',
   title: 'Pipa Air Bersih Antardusun',
-  topic: 'Pohon Steiner: titik cabang, sudut 120°, dan perbandingan dengan pohon merentang minimum',
+  topic: 'Pohon Steiner, titik cabang, sudut 120°, dan perbandingan dengan pohon merentang minimum',
   jenjang: 'sma',
   age: '16–18 th',
   icon: '🚰',
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid menghitung panjang jaringan dengan teorema Pythagoras, menunjukkan bahwa titik cabang bisa memperpendek jaringan, mengenali aturan tiga pipa bersudut 120°, membandingkan pohon Steiner dengan pohon merentang minimum, dan menjelaskan mengapa persoalan ini sulit untuk banyak titik.',
+  goal: 'Murid menghitung panjang jaringan dengan teorema Pythagoras, menunjukkan bahwa titik cabang bisa memperpendek jaringan, dan mengenali aturan tiga pipa bersudut 120°. Murid juga membandingkan pohon Steiner dengan pohon merentang minimum dan menjelaskan mengapa persoalan ini sulit untuk banyak titik.',
   extraModes: [
     { id: 'peta', icon: '🗺️', label: 'Papan Pipa', desc: 'Pilih segitiga, persegi, persegi panjang, atau peta acak 5 dusun. Tambah titik cabang, sambung pipa dengan mengetuk, seret, dan bandingkan dengan pohon merentang minimum.', create: createBoard },
     { id: 'giliran', icon: '🔁', label: 'Geser Bergiliran', desc: 'Tim bergantian menggeser titik cabang sekali. Geseran yang memperpendek jaringan mendapat poin.', create: createTeams },
@@ -276,11 +276,11 @@ export default {
       let solved = false;
       const next = (wait = 4800) => { if (!solved) { solved = true; if (ctx.solved()) setTimeout(render, wait); } };
       const head = (k, no) => wrap.append(misiHead(no, ...HEAD15[k], '🚰'));
-      if (r === 0) { head('segitiga', 1); budgetRound(wrap, ctx, { map: PETA.segitiga, budget: 3.5, start: { S: [1, 0] }, hint: 'Titik cabang di tengah sisi: 3,73 km. Benang hanya 3,5 km.', win: (t) => `${km(t)} km, muat! Titik berat: 3 × 1,15 = 3,46 km, sudut 120°. Hemat 0,54 km dari 4 km: sekitar 13 % atau Rp43 juta.`, done: () => next(5600) }); }
-      else if (r === 1) { head('persegi', 2); budgetRound(wrap, ctx, { map: P, budget: 2.75, start: { P: [0.3, 0.8], Q: [0.7, 0.2] }, hint: 'Bentuk X di pusat: 2,83 km. Benang hanya 2,75 km. Seret P dan Q.', win: (t) => `${km(t)} km, muat! Tepatnya 1 + √3 ≈ 2,73 km, titik cabang 0,29 km dari sisi. X 2,83 dan pohon merentang minimum 3 tidak muat.`, done: () => next(5600) }); }
+      if (r === 0) { head('segitiga', 1); budgetRound(wrap, ctx, { map: PETA.segitiga, budget: 3.5, start: { S: [1, 0] }, hint: 'Jika titik cabang ada di tengah sisi, panjangnya 3,73 km. Padahal benangnya hanya 3,5 km.', win: (t) => `Panjangnya ${km(t)} km, jadi muat! Di titik berat, panjangnya 3 × 1,15 = 3,46 km dan sudutnya 120°. Jaringan ini hemat 0,54 km dari 4 km, yaitu sekitar 13 % atau Rp43 juta.`, done: () => next(5600) }); }
+      else if (r === 1) { head('persegi', 2); budgetRound(wrap, ctx, { map: P, budget: 2.75, start: { P: [0.3, 0.8], Q: [0.7, 0.2] }, hint: 'Bentuk X di pusat panjangnya 2,83 km. Padahal benangnya hanya 2,75 km. Seret P dan Q.', win: (t) => `Panjangnya ${km(t)} km, jadi muat! Tepatnya 1 + √3 ≈ 2,73 km, dengan titik cabang 0,29 km dari sisi. Bentuk X (2,83 km) dan pohon merentang minimum (3 km) tidak muat.`, done: () => next(5600) }); }
       else if (r === 2) { head('saingan', 3); rivalRound(wrap, ctx, { map: P, ours: 1 + R3, rivals: [
         { who: 'Tim Kembar', note: 'titik cabang 0,4 km dari sisi', cabang: { P: [0.4, 0.5], Q: [0.6, 0.5] } },
-        { who: 'Tim Miring', note: 'P ke dua dusun atas, Q ke dua dusun bawah', cabang: { P: [0.5, 1 - s], Q: [0.5, s] }, pipa: [['P', 'A'], ['P', 'B'], ['Q', 'C'], ['Q', 'D'], ['P', 'Q']] },
+        { who: 'Tim Miring', note: 'P ke dua dusun atas dan Q ke dua dusun bawah', cabang: { P: [0.5, 1 - s], Q: [0.5, s] }, pipa: [['P', 'A'], ['P', 'B'], ['Q', 'C'], ['Q', 'D'], ['P', 'Q']] },
         { who: 'Tim Lurus', note: 'tanpa titik cabang', cabang: {}, pipa: [['A', 'B'], ['B', 'C'], ['C', 'D']] }], done: () => next(5200) }); }
       else if (r === 3) { head('sudut', 4); angleRound(wrap, ctx, { map: { label: 'Segitiga miring', dusun: { K: ['Krajan', 0, 0], N: ['Ngasem', 3, 0], T: ['Tegal', 0.8, 1.8] }, cabang: { S: [1.6, 0.25] }, pipa: [['S', 'K'], ['S', 'N'], ['S', 'T']] }, done: () => next(5600) }); }
       else if (r === 4) { head('panjang', 5); budgetRound(wrap, ctx, { map: L, budget: 3.77, start: { P: [0.5, 0.8], Q: [1.5, 0.2] }, hint: 'Pusat: 4,47 km. Pohon merentang minimum: 4 km. Benang 3,77 km.', win: (t) => `${km(t)} km, muat! Tepatnya 2 + √3 ≈ 3,73 km, pipa tengah sejajar sisi panjang.`, done: () => next(5600) }); }
@@ -288,10 +288,10 @@ export default {
       else if (r === 6) { head('persegi', 2); budgetRound(wrap, ctx, { map: rect.map, budget: budgetOf(rect.best), hint: `Persegi panjang ${km(rect.w)} × ${km(rect.h)} km. Benang ${km(budgetOf(rect.best))} km.`, win: (t) => `${km(t)} km, muat! Terpendek ${km(rect.w)} + √3 × ${km(rect.h)} ≈ ${km(rect.best)} km.`, done: () => next(5600) }); }
       else if (r === 7) { head('saingan', 3); rivalRound(wrap, ctx, { map: L, ours: 2 + R3, rivals: [
         { who: 'Tim Pusat', note: 'satu titik cabang di pusat', cabang: { P: [1, 0.5] }, pipa: [['P', 'A'], ['P', 'B'], ['P', 'C'], ['P', 'D']] },
-        { who: 'Tim Kembar', note: 'titik cabang di tengah tiap separuh', cabang: { P: [0.5, 0.5], Q: [1.5, 0.5] } },
+        { who: 'Tim Kembar', note: 'titik cabang di tengah setiap separuh', cabang: { P: [0.5, 0.5], Q: [1.5, 0.5] } },
         { who: 'Tim Tepat', note: 'titik cabang 0,29 km dari sisi pendek', cabang: { P: [s, 0.5], Q: [2 - s, 0.5] } }], done: () => next(5200) }); }
       else if (r === 8) { head('sudut', 4); angleRound(wrap, ctx, { map: tri2.map, done: () => next(5600) }); }
-      else { head('boss', 'Bos'); budgetRound(wrap, ctx, { map: LEBAR, budget: 3.09, hint: 'Benang 3,09 km. Seret S.', win: (t) => `${km(t)} km, muat! Sudut di Tegal lebih dari 120°, jadi titik cabang terbaik ada di Tegal sendiri. Paling banyak n − 2 titik cabang: kadang tidak perlu sama sekali.`, done: () => next(5600) }); }
+      else { head('boss', 'Bos'); budgetRound(wrap, ctx, { map: LEBAR, budget: 3.09, hint: 'Benang 3,09 km. Seret S.', win: (t) => `Panjangnya ${km(t)} km, jadi muat! Sudut di Tegal lebih dari 120°, jadi titik cabang terbaik ada di Tegal sendiri. Jumlah titik cabang paling banyak n − 2, dan kadang tidak diperlukan sama sekali.`, done: () => next(5600) }); }
     }
     render();
   },
@@ -316,13 +316,13 @@ function createBoard(root, ctx) {
     map = m; host.replaceChildren();
     b = pipeBoard(host, ctx, { map, edit: true, onDrop(t) { if (map.best && b.ok() && t - map.best < 0.01) { ctx.sound.win(); say(out, '', `${km(t)} km: terpendek!`); } } });
     if (!map.pipa.length) b.useMst();
-    out.textContent = map.best ? `Terpendek untuk peta ini: ${km(map.best)} km.` : 'Mulai dari pohon merentang minimum. Tambah titik cabang lalu sambung ulang pipanya.';
+    out.textContent = map.best ? `Jaringan terpendek untuk peta ini adalah ${km(map.best)} km.` : 'Mulailah dari pohon merentang minimum. Tambah titik cabang, lalu sambung ulang pipanya.';
     maps.replaceChildren(...Object.values(PETA).map((p) => onTap(el('button', { class: `seg-btn ${p === map ? 'on' : ''}`, type: 'button' }, p.label), () => reset(p))),
       onTap(el('button', { class: `seg-btn ${!map.best ? 'on' : ''}`, type: 'button' }, '🎲 Peta acak 5 dusun'), () => reset(randomMap(ctx.rand))));
   }
   tools.append(
-    onTap(el('button', { class: 'seg-btn', type: 'button' }, '➕ Titik cabang'), () => { const id = b.addBranch(); say(out, id ? 'info' : 'bad', id ? `Titik cabang ${id} ditambahkan. Ketuk ${id} lalu sebuah dusun untuk memasang pipa.` : 'Paling banyak n − 2 titik cabang.'); }),
-    onTap(el('button', { class: 'seg-btn', type: 'button' }, '🧼 Selaput sabun'), () => { b.set(relax(b.pts, b.pipa, b.branch)); say(out, 'info', `Titik cabang ditarik ke letak terbaik untuk sambungan ini: ${km(b.total())} km.`); }),
+    onTap(el('button', { class: 'seg-btn', type: 'button' }, '➕ Titik cabang'), () => { const id = b.addBranch(); say(out, id ? 'info' : 'bad', id ? `Titik cabang ${id} ditambahkan. Ketuk ${id}, lalu ketuk sebuah dusun untuk memasang pipa.` : 'Paling banyak n − 2 titik cabang.'); }),
+    onTap(el('button', { class: 'seg-btn', type: 'button' }, '🧼 Selaput sabun'), () => { b.set(relax(b.pts, b.pipa, b.branch)); say(out, 'info', `Titik cabang ditarik ke letak terbaik untuk sambungan ini, dan panjangnya menjadi ${km(b.total())} km.`); }),
     onTap(el('button', { class: 'seg-btn', type: 'button' }, '🟣 Pohon merentang minimum'), () => b.toggleMst()),
     onTap(el('button', { class: 'seg-btn', type: 'button' }, '↩️ Ulang'), () => reset(map)));
   wrap.append(el('p', { class: 'prompt' }, 'Papan pipa air'), maps, tools, host, out);
@@ -339,7 +339,7 @@ function createTeams(root, ctx) {
     const pts = Array(n).fill(0);
     let team = 0; let turns = 0; let fin = false;
     const head = el('div');
-    const msg = el('p', { class: 'reveal hint' }, 'Seret satu titik cabang sekali. Jika jaringan menjadi lebih pendek +1; mencapai terpendek +2.');
+    const msg = el('p', { class: 'reveal hint' }, 'Seret satu titik cabang satu kali. Tim mendapat 1 poin jika jaringannya menjadi lebih pendek, dan 2 poin jika mencapai yang terpendek.');
     const drawHead = () => head.replaceChildren(scoreBar(pts, team), el('p', { class: 'prompt' }, `Giliran Tim ${team + 1} · ${map.label}`));
     wrap.replaceChildren(head);
     drawHead();
@@ -349,8 +349,8 @@ function createTeams(root, ctx) {
       locked: () => fin,
       onDrop(t, before) {
         turns++;
-        if (t - map.best < 0.01) { pts[team] += 2; ctx.sound.win(); say(msg, '', `Tim ${team + 1} mencapai ${km(t)} km, terpendek! +2.`); drawHead(); end(`Terpendek ${km(map.best)} km tercapai.`); return; }
-        if (t < before - 0.005) { pts[team]++; ctx.sound.good(); say(msg, '', `Tim ${team + 1}: ${km(before)} → ${km(t)} km, +1.`); } else { ctx.sound.bad(); say(msg, 'bad', `Tim ${team + 1}: ${km(before)} → ${km(t)} km, tidak lebih pendek.`); }
+        if (t - map.best < 0.01) { pts[team] += 2; ctx.sound.win(); say(msg, '', `Tim ${team + 1} mencapai ${km(t)} km, yaitu yang terpendek, dan mendapat 2 poin!`); drawHead(); end(`Terpendek ${km(map.best)} km tercapai.`); return; }
+        if (t < before - 0.005) { pts[team]++; ctx.sound.good(); say(msg, '', `Tim ${team + 1} memperpendek jaringan dari ${km(before)} menjadi ${km(t)} km dan mendapat 1 poin.`); } else { ctx.sound.bad(); say(msg, 'bad', `Geseran Tim ${team + 1} mengubah panjangnya dari ${km(before)} menjadi ${km(t)} km, jadi tidak lebih pendek.`); }
         team = (team + 1) % n; drawHead();
         if (turns >= n * 4) end(`Waktu habis: ${km(t)} km; terpendek ${km(map.best)} km.`);
       },

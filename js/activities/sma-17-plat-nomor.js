@@ -45,7 +45,7 @@ export function run(d, text) {
   for (let i = 0; i < text.length; i++) { const n = step(d, s, text[i]); if (!n) return { path, dead: { state: s, char: text[i], i }, ok: false }; s = n; path.push(s); }
   return { path, dead: null, ok: d.accept.includes(s) };
 }
-export const verdict = (d, text) => { const r = run(d, text); return r.ok ? `diterima (berakhir di ${r.path[r.path.length - 1]})` : r.dead ? `ditolak: mati di ${r.dead.state} ketika membaca "${show(r.dead.char)}"` : `ditolak: berhenti di ${r.path[r.path.length - 1]}, bukan keadaan terima`; };
+export const verdict = (d, text) => { const r = run(d, text); return r.ok ? `diterima (berakhir di ${r.path[r.path.length - 1]})` : r.dead ? `ditolak karena mati di ${r.dead.state} ketika membaca "${show(r.dead.char)}"` : `ditolak karena berhenti di ${r.path[r.path.length - 1]}, yang bukan keadaan terima`; };
 // Shortest text on which two plate automata disagree (BFS over state pairs).
 export function distinguish(d1, d2, alphabet = ['A', '1', '0', ' ', 'a']) {
   const seen = new Set(); const q = [[d1.start, d2.start, '']];
@@ -130,7 +130,7 @@ function traceRound(wrap, ctx, { d, texts, done }) {
   const tapState = (t) => {
     const text = texts[ti]; if (k >= text.length) return;
     const want = step(d, s, text[k]);
-    if (t !== want) { ctx.mistake(); shake(box); say(msg, 'bad', want ? `Dari ${s}, karakter ${show(text[k])} mengikuti panah ke ${want}.` : `Dari ${s} tidak ada panah untuk ${show(text[k])}: tekan "Mati".`); return; }
+    if (t !== want) { ctx.mistake(); shake(box); say(msg, 'bad', want ? `Dari ${s}, karakter ${show(text[k])} mengikuti panah ke ${want}.` : `Dari ${s} tidak ada panah untuk ${show(text[k])}, jadi tekan "Mati".`); return; }
     s = t; path.push(t); k++; ctx.sound.tap(); draw();
     if (k === text.length) finish(text);
   };
@@ -150,7 +150,7 @@ function tableEditor(host, ctx, { T, accept, editable = (s) => true, onEdit }) {
     box.replaceChildren(el('table', { class: 'pn-tabel' }, el('tr', null, el('th', null, 'Keadaan'), ...d.labels.map((l) => el('th', null, l))),
       ...Object.keys(PLAT_T).map((s) => el('tr', null, onTap(el('th', { class: `pn-kepala ${accept.has(s) ? 'terima' : ''}` }, accept.has(s) ? `◎ ${s}` : s), () => { if (!editable(s)) return; if (accept.has(s)) accept.delete(s); else accept.add(s); ctx.sound.tap(); draw(); if (onEdit) onEdit(); }),
         ...d.labels.map((l) => onTap(el('td', { class: `${editable(s) ? 'ubah' : ''} ${sel && sel[0] === s && sel[1] === l ? 'pilih' : ''}` }, T[s][l] || '–'), () => { if (!editable(s)) return; sel = [s, l]; draw(); }))))));
-    picker.replaceChildren(...(sel ? ['–', ...Object.keys(PLAT_T)].map((t) => onTap(el('button', { class: 'seg-btn', type: 'button' }, t), () => { if (t === '–') delete T[sel[0]][sel[1]]; else T[sel[0]][sel[1]] = t; sel = null; ctx.sound.tap(); draw(); if (onEdit) onEdit(); })) : [el('span', { class: 'pn-ket' }, 'Ketuk kotak untuk memilih tujuan; ketuk nama keadaan untuk menjadikannya keadaan terima (◎).')]));
+    picker.replaceChildren(...(sel ? ['–', ...Object.keys(PLAT_T)].map((t) => onTap(el('button', { class: 'seg-btn', type: 'button' }, t), () => { if (t === '–') delete T[sel[0]][sel[1]]; else T[sel[0]][sel[1]] = t; sel = null; ctx.sound.tap(); draw(); if (onEdit) onEdit(); })) : [el('span', { class: 'pn-ket' }, 'Ketuk kotak untuk memilih tujuannya. Ketuk nama keadaan untuk menjadikannya keadaan terima (◎).')]));
   };
   host.append(box, picker);
   draw();
@@ -203,7 +203,7 @@ function pionRound(wrap, ctx, { d, texts, draw: paint, auto = () => false, win =
   const msg = el('p', { class: 'reveal info' });
   const text = () => texts[ti];
   const draw = () => { fill(pita, el('small', null, `📎 Pita ${ti + 1}/${texts.length}`), tape(text(), phase === 'jalan' || dead ? k : -1, dead)); box.innerHTML = paint({ cur: dead ? null : s, path, dead: dead ? s : null }); mati.classList.toggle('isi', dead); };
-  function start() { k = 0; s = d.start; path = [s]; dead = false; phase = 'jalan'; g.show(text()); fill(tools); draw(); say(msg, 'info', `Pembaca pita: ${jenis(d, text()[0])}. Ketuk keadaan tujuan pion, atau MATI.`); go(); }
+  function start() { k = 0; s = d.start; path = [s]; dead = false; phase = 'jalan'; g.show(text()); fill(tools); draw(); say(msg, 'info', `Pembaca pita membaca ${jenis(d, text()[0])}. Ketuk keadaan tujuan pion, atau MATI.`); go(); }
   function go() {
     if (phase !== 'jalan') return;
     if (k >= text().length) { toGate(); return; }
@@ -218,10 +218,10 @@ function pionRound(wrap, ctx, { d, texts, draw: paint, auto = () => false, win =
   function tapState(t) {
     if (phase !== 'jalan' || auto(s) || k >= text().length) return;
     const c = text()[k]; const want = step(d, s, c);
-    if (t !== want) { ctx.mistake(); shake(box); say(msg, 'bad', want ? `Yang dibaca ${jenis(d, c)}. Cari panah berlabel itu dari ${s}.` : `Tidak ada panah untuk ${jenis(d, c)} dari ${s}. Ke mana pion jatuh?`); return; }
+    if (t !== want) { ctx.mistake(); shake(box); say(msg, 'bad', want ? `Yang dibaca adalah ${jenis(d, c)}. Cari panah berlabel itu dari ${s}.` : `Tidak ada panah untuk ${jenis(d, c)} dari ${s}. Ke mana pion jatuh?`); return; }
     s = t; path.push(t); k++; ctx.sound.tap(); draw();
     if (k < text().length && !auto(s)) say(msg, 'info', `Berikutnya: ${jenis(d, text()[k])}.`);
-    else if (auto(s) && k < text().length) say(msg, 'info', 'Pion masuk lorong: setiap karakter harus persis sama. Lihat penghitungnya.');
+    else if (auto(s) && k < text().length) say(msg, 'info', 'Pion masuk ke lorong. Setiap karakter harus persis sama. Lihat penghitungnya.');
     go();
   }
   function tapDead(node) {
@@ -232,13 +232,13 @@ function pionRound(wrap, ctx, { d, texts, draw: paint, auto = () => false, win =
   }
   function toGate() {
     phase = 'palang'; draw();
-    say(msg, 'info', dead ? `Pion jatuh ke MATI di ${s} ketika membaca ${show(text()[k])}. Penjaga palang: buka atau tutup?` : `Pita habis, pion berhenti di ${s}. Penjaga palang: buka atau tutup?`);
+    say(msg, 'info', dead ? `Pion jatuh ke MATI di ${s} ketika membaca ${show(text()[k])}. Sebagai penjaga palang, apakah kamu membuka atau menutupnya?` : `Pitanya habis, dan pion berhenti di ${s}. Sebagai penjaga palang, apakah kamu membuka atau menutupnya?`);
     fill(tools, gateButtons(pickGate));
   }
   function pickGate(open, node) {
     if (phase !== 'palang') return;
     const ok = !dead && d.accept.includes(s);
-    if (open !== ok) { ctx.mistake(); shake(node || tools); say(msg, 'bad', dead ? 'Pion sudah mati: teks pasti ditolak.' : ok ? `${s} keadaan terima (lingkaran ganda).` : `${s} bukan keadaan terima: tidak berlingkaran ganda.`); return; }
+    if (open !== ok) { ctx.mistake(); shake(node || tools); say(msg, 'bad', dead ? 'Pion sudah mati, jadi teksnya pasti ditolak.' : ok ? `${s} keadaan terima (lingkaran ganda).` : `${s} bukan keadaan terima, karena tidak berlingkaran ganda.`); return; }
     phase = 'tunggu'; fill(tools); g.set(ok ? 'buka' : 'tolak'); ctx.sound.good();
     const t = text();
     ti++;
@@ -279,11 +279,11 @@ function buildRound(wrap, ctx, { keep, keepAcc, done }) {
   }
   onState(box, (s) => {
     if (fin) return;
-    if (mode === 'terima') { if (keepAcc.includes(s)) { say(msg, 'info', `${s} sudah keadaan terima dari awal.`); return; } if (acc.has(s)) acc.delete(s); else acc.add(s); ctx.sound.tap(); draw(); return; }
+    if (mode === 'terima') { if (keepAcc.includes(s)) { say(msg, 'info', `${s} sudah menjadi keadaan terima dari awal.`); return; } if (acc.has(s)) acc.delete(s); else acc.add(s); ctx.sound.tap(); draw(); return; }
     if (!from || to) { from = s; to = null; } else if (s === from) from = null; else to = s;
     ctx.sound.tap(); draw();
-    if (from && !to) say(msg, 'info', `Asal ${from}. Ketuk keadaan tujuan.`);
-    else if (to) say(msg, 'info', `Pilih label untuk panah ${from} → ${to}. Ketuk lagi untuk melepas.`);
+    if (from && !to) say(msg, 'info', `Panah ini berasal dari ${from}. Ketuk keadaan tujuannya.`);
+    else if (to) say(msg, 'info', `Pilih label untuk panah ${from} → ${to}. Ketuk lagi untuk melepasnya.`);
   });
   function test() {
     if (fin) return;
@@ -291,11 +291,11 @@ function buildRound(wrap, ctx, { keep, keepAcc, done }) {
     const res = P.samples.map((t) => ({ t, want: P.re.test(t), got: run(d, t).ok }));
     fill(grid, res.map(({ t, want, got }) => el('span', { class: want === got ? 'v-ok' : 'v-no' }, `${want === got ? '✓' : '✗'} ${show(t)}`)));
     const bad = res.filter((x) => x.want !== x.got);
-    if (bad.length) { ctx.mistake(); say(msg, 'bad', `${bad.length} plat dijawab salah, misalnya ${show(bad[0].t)}: seharusnya ${bad[0].want ? 'sah' : 'tidak sah'}, mesinmu ${verdict(d, bad[0].t)}.`); return; }
+    if (bad.length) { ctx.mistake(); say(msg, 'bad', `Ada ${bad.length} plat yang dijawab salah, misalnya ${show(bad[0].t)}. Plat itu seharusnya ${bad[0].want ? 'sah' : 'tidak sah'}, tetapi di mesinmu ${verdict(d, bad[0].t)}.`); return; }
     const t = distinguish(d, P);
     if (t !== null) { ctx.mistake(); say(msg, 'bad', `Lulus 12 plat, tetapi pengecoh ${show(t) || '(kosong)'} dijawab salah: mesinmu ${verdict(d, t)}.`); return; }
     fin = true; from = null; to = null; draw(); ctx.sound.good();
-    say(msg, '', 'Mesin lulus! Bukan hanya 12 plat: untuk teks apa pun jawabannya sama dengan mesin acuan.');
+    say(msg, '', 'Mesinmu lulus! Bukan hanya untuk 12 plat, tetapi untuk teks apa pun jawabannya sama dengan mesin acuan.');
     done();
   }
   wrap.append(modes, picker, box, grid, msg);
@@ -311,7 +311,7 @@ function queueRound(wrap, ctx, { plates, done }) {
   const line = el('div', { class: 'pl17-antre' });
   const box = el('div', { class: 'pn-diagram kecil' });
   const tools = el('div', { class: 'pl17-tombol' });
-  const msg = el('p', { class: 'reveal info' }, 'Sah atau tidak? Putuskan dulu, lalu pion acuan menelusurinya.');
+  const msg = el('p', { class: 'reveal info' }, 'Apakah platnya sah? Putuskan dulu, lalu pion acuan menelusurinya.');
   const draw = () => { g.show(plates[i] ?? ''); box.innerHTML = diagram(P); fill(line, plates.map((t, j) => el('span', { class: j < i ? (marks[j] ? 'v-ok' : 'v-no') : j === i ? 'kini' : '' }, j < i ? (marks[j] ? '✓' : '✗') : '🚗', el('small', null, show(t))))); };
   function pick(open) {
     if (busy || i >= plates.length) return;
@@ -321,11 +321,11 @@ function queueRound(wrap, ctx, { plates, done }) {
     marks[i] = open === ok;
     g.set(open ? 'buka' : 'tolak');
     animate(box, P, t, () => {
-      say(msg, open === ok ? '' : 'bad', `${show(t)}: ${ok ? 'sah' : 'tidak sah'}, ${verdict(P, t)}.${open === ok ? '' : open ? ' 🚨 Mobil tidak sah lolos!' : ' 😠 Mobil sah tertahan!'}`);
+      say(msg, open === ok ? '' : 'bad', `${show(t)} ${ok ? 'sah' : 'tidak sah'}, ${verdict(P, t)}.${open === ok ? '' : open ? ' 🚨 Mobil yang tidak sah lolos!' : ' 😠 Mobil yang sah tertahan!'}`);
       setTimeout(() => {
         if (!box.isConnected) return;
         i++; busy = false;
-        if (i >= plates.length) { const n = marks.filter(Boolean).length; draw(); fill(tools); ctx.sound.good(); say(msg, '', `${n} dari ${plates.length} keputusan tepat. Pion acuan memeriksa setiap plat dengan satu langkah per karakter.`); done(); return; }
+        if (i >= plates.length) { const n = marks.filter(Boolean).length; draw(); fill(tools); ctx.sound.good(); say(msg, '', `Ada ${n} dari ${plates.length} keputusan yang tepat. Pion acuan memeriksa setiap plat dengan satu langkah per karakter.`); done(); return; }
         draw();
       }, 1700);
     }, 110);
@@ -368,10 +368,10 @@ function regexRound(wrap, ctx, { done }) {
     showGrid();
     const re = regex();
     const bad = P.samples.filter((t) => P.re.test(t) !== re.test(t));
-    if (bad.length) { ctx.mistake(); say(msg, 'bad', `${bad.length} plat salah dinilai, misalnya ${show(bad[0])}: seharusnya ${P.re.test(bad[0]) ? 'sah' : 'tidak sah'}. Tukar ubinnya.`); return; }
-    if (TILES[holes[3]] === '*') { ctx.mistake(); say(msg, 'bad', 'Lulus 12 plat, tetapi pengecoh WS␣12␣A␣B juga lolos: * membolehkan grup huruf akhir berulang. Grup itu boleh ada paling banyak sekali.'); return; }
+    if (bad.length) { ctx.mistake(); say(msg, 'bad', `Ada ${bad.length} plat yang salah dinilai, misalnya ${show(bad[0])}. Plat itu seharusnya ${P.re.test(bad[0]) ? 'sah' : 'tidak sah'}. Tukar ubinnya.`); return; }
+    if (TILES[holes[3]] === '*') { ctx.mistake(); say(msg, 'bad', 'Polamu lulus 12 plat, tetapi pengecoh WS␣12␣A␣B juga lolos, karena * membolehkan grup huruf akhir berulang. Grup itu boleh ada paling banyak sekali.'); return; }
     ctx.sound.good(); phase = 'jangkar'; draw();
-    say(msg, 'info', 'Tepat! Sekarang Andi menghapus ^ dan $, jadi pola boleh cocok di bagian mana pun. Ketuk semua plat tidak sah yang kini ikut lolos.');
+    say(msg, 'info', 'Tepat! Sekarang Andi menghapus ^ dan $, jadi pola boleh cocok di bagian mana pun. Ketuk semua plat tidak sah yang sekarang ikut lolos.');
     showGrid(tapPlate);
   }
   const sneaky = P.samples.map((t, j) => (!P.re.test(t) && reWith(false).test(t) ? j : null)).filter((j) => j != null);
@@ -380,7 +380,7 @@ function regexRound(wrap, ctx, { done }) {
     const t = P.samples[j];
     if (!sneaky.includes(j)) { ctx.mistake(); shake(node); say(msg, 'bad', P.re.test(t) ? `${show(t)} memang sah, bukan menyelinap.` : `Tidak ada potongan ${show(t)} yang cocok dengan pola.`); return; }
     found.add(j); ctx.sound.tap(); showGrid(tapPlate);
-    if (found.size < sneaky.length) { say(msg, 'info', `${show(t)} lolos karena potongan ${show(reWith(false).exec(t)[0])} cocok. Masih ada ${sneaky.length - found.size}.`); return; }
+    if (found.size < sneaky.length) { say(msg, 'info', `${show(t)} lolos karena potongan ${show(reWith(false).exec(t)[0])} cocok. Masih ada ${sneaky.length - found.size} plat lagi.`); return; }
     phase = 'menang'; draw(); showGrid(); ctx.sound.good();
     say(msg, '', `Plat ${sneaky.map((x) => x + 1).join(', ')} lolos tanpa ^ dan $. Jangkar memaksa pola mencocokkan seluruh teks, dari awal sampai akhir.`);
     done();
@@ -400,12 +400,12 @@ function programRound(wrap, ctx, { done }) {
   const grid = el('div', { class: 'pl17-hasil' });
   const msg = el('p', { class: 'reveal info' }, 'Baris 6 masih kosong. Pilih syarat yang membuat program sama dengan automata.');
   const draw = () => fill(code, PROG17.map((t, i) => el('div', { class: `${i === lit ? 'kini' : ''} ${phase === 'hapus' && i >= 5 ? 'coret' : ''}` }, el('small', null, i + 1), i === 5 ? (cond ? t.replace('▢', cond) : el('span', null, 'JIKA ', el('b', { class: 'pl17-lubang kosong' }, '▢'), ' MAKA')) : t, i === 2 && count != null ? el('em', null, ` ×${count}`) : null)));
-  const OPTS = [['keadaan termasuk TERIMA', true], ['keadaan = q11', 'WS␣507 berhenti di q6 yang juga keadaan terima, tetapi akan ditolak.'], ['keadaan ≠ q0', 'WS␣31␣ berhenti di q8 tetapi akan dinyatakan sah.']];
+  const OPTS = [['keadaan termasuk TERIMA', true], ['keadaan = q11', 'WS␣507 berhenti di q6 yang juga keadaan terima, tetapi akan ditolak.'], ['keadaan ≠ q0', 'WS␣31␣ berhenti di q8, tetapi akan dinyatakan sah.']];
   fill(tools, ctx.rand.shuffle([...OPTS]).map(([t, ok]) => onTap(el('button', { type: 'button', class: 'pl17-chip kode' }, t), (e) => {
     if (phase !== 'syarat') return;
     if (ok !== true) { ctx.mistake(); shake(e.currentTarget); say(msg, 'bad', ok); return; }
     cond = t; phase = 'hapus'; ctx.sound.tap(); draw(); fill(tools);
-    say(msg, 'info', 'Rudi menghapus syarat itu: baris 6–8 menjadi TAMPILKAN "sah" saja. Ketuk plat tidak sah yang kini lolos.');
+    say(msg, 'info', 'Rudi menghapus syarat itu, sehingga baris 6–8 menjadi TAMPILKAN "sah" saja. Ketuk plat tidak sah yang sekarang lolos.');
     fill(grid, P.samples.map((x, j) => onTap(el('button', { type: 'button' }, `${j + 1}. ${show(x)}`), (ev) => tapPlate(j, ev.currentTarget))));
   })));
   function tapPlate(j, node) {
@@ -414,10 +414,10 @@ function programRound(wrap, ctx, { done }) {
     if (r.ok) { ctx.mistake(); shake(node); say(msg, 'bad', `${show(t)} memang sah.`); return; }
     if (r.dead) { ctx.mistake(); shake(node); say(msg, 'bad', `${show(t)} mati di ${r.dead.state}, jadi program sudah BERHENTI di baris 5.`); return; }
     ctx.sound.tap(); phase = 'hitung'; draw(); fill(grid);
-    say(msg, 'info', `${show(t)} tidak pernah mati: berhenti di q8, lalu dinyatakan sah. Terakhir: untuk WS␣1234␣AB, berapa kali baris 3 dijalankan?`);
+    say(msg, 'info', `${show(t)} tidak pernah mati. Pion berhenti di q8, lalu dinyatakan sah. Pertanyaan terakhir, untuk WS␣1234␣AB, berapa kali baris 3 dijalankan?`);
     fill(tools, [4, 7, 10, 11].map((n) => onTap(el('button', { type: 'button', class: 'pl17-chip' }, `${n} kali`), (e) => {
       if (phase !== 'hitung') return;
-      if (n !== 10) { ctx.mistake(); shake(e.currentTarget); say(msg, 'bad', 'Baris 3 ada di dalam UNTUK SETIAP: hitung karakter pitanya, spasi juga.'); return; }
+      if (n !== 10) { ctx.mistake(); shake(e.currentTarget); say(msg, 'bad', 'Baris 3 ada di dalam UNTUK SETIAP, jadi hitung karakter pitanya, termasuk spasi.'); return; }
       phase = 'jalan'; fill(tools); ctx.sound.tap(); play('WS 1234 AB');
     })));
   }
@@ -425,7 +425,7 @@ function programRound(wrap, ctx, { done }) {
     let k = 0; count = 0;
     const tick = () => {
       if (!code.isConnected) return;
-      if (k >= t.length) { lit = 6; draw(); fill(pita, tape(t)); ctx.sound.good(); say(msg, '', `Baris 3 berjalan 10 kali, satu per karakter, dan paling banyak 11 kali untuk plat sah (WS␣1234␣ABC). Waktunya sebanding panjang teks. Bonus: plat sah berkode WS ada 9.999 × 18.279 = 182.771.721.`); done(); return; }
+      if (k >= t.length) { lit = 6; draw(); fill(pita, tape(t)); ctx.sound.good(); say(msg, '', `Baris 3 berjalan 10 kali, satu per karakter, dan paling banyak 11 kali untuk plat sah (WS␣1234␣ABC). Waktunya sebanding dengan panjang teks. Sebagai tambahan, jumlah plat sah berkode WS adalah 9.999 × 18.279 = 182.771.721.`); done(); return; }
       lit = 2; count++; k++; draw(); fill(pita, tape(t, k - 1)); setTimeout(tick, 330);
     };
     tick();
@@ -465,7 +465,7 @@ const HEAD17 = {
   antre: ['Antrean Mobil', 'Mobil antre di gerbang parkir. Untuk setiap plat, putuskan apakah palang dibuka (plat sah) atau ditutup. Pion acuan menjalankan automata untuk membuktikan apakah keputusanmu benar.'],
   pola: ['Rumus Pola', 'Programmer biasanya menulis aturan plat sebagai ekspresi reguler, yaitu rumus pola teks. [A-Z] berarti satu huruf kapital, [0-9] satu angka, dan {1,2} berarti muncul 1 sampai 2 kali. Isi lubang rumus dengan ubin yang tepat supaya polanya sama dengan aturan plat.'],
   surel: ['Gerbang Surel', 'Gerbang yang sama dipakai untuk memeriksa alamat surel sekolah. Nama sebelum @ boleh sepanjang apa pun, jadi automata ini memiliki panah yang berputar kembali ke keadaan yang sama. Geser pion mengikuti pita dan putuskan apakah alamatnya sah.'],
-  boss: ['Mesin Jadi Program', 'Automata bisa ditulis sebagai program: tabel TRANSISI menyimpan semua panah, dan program memindahkan keadaan untuk setiap karakter. Lengkapi bagian program yang kosong, lalu cari celah, yaitu tulisan yang lolos padahal seharusnya ditolak.'],
+  boss: ['Mesin Jadi Program', 'Automata bisa ditulis sebagai program. Tabel TRANSISI menyimpan semua panah, dan program memindahkan keadaan untuk setiap karakter. Lengkapi bagian program yang kosong, lalu cari celah, yaitu tulisan yang lolos padahal seharusnya ditolak.'],
 };
 
 export default {
@@ -478,7 +478,7 @@ export default {
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid menelusuri teks pada automata, melengkapi tabel transisi dan keadaan terima automata plat nomor, menguji plat, membaca dan menulis ekspresi reguler sederhana, merancang automata dengan putaran, dan menjelaskan mengapa pemeriksaan automata cepat.',
+  goal: 'Murid menelusuri teks pada automata, melengkapi tabel transisi dan keadaan terima automata plat nomor, serta menguji plat. Murid juga membaca dan menulis ekspresi reguler sederhana, merancang automata dengan putaran, dan menjelaskan mengapa pemeriksaan automata cepat.',
   extraModes: [
     { id: 'lab', icon: '🧪', label: 'Lab Automata', desc: 'Pilih kode rombel, plat nomor, atau alamat surel. Ketik teks dan jalankan langkah demi langkah. Tampilkan ekspresi reguler. Buat tabel plat sendiri dan bandingkan dengan acuan.', create: createLab },
     { id: 'giliran', icon: '🔁', label: 'Teks Pengecoh', desc: 'Setiap giliran mendapat automata plat yang memiliki satu bug tersembunyi. Tim menulis teks pengecoh dan mendapat poin jika automata itu menjawab salah.', create: createTeams },
@@ -497,15 +497,15 @@ export default {
       let solved = false;
       const next = (wait = 5200) => { if (!solved) { solved = true; if (ctx.solved()) setTimeout(render, wait); } };
       const head = (k, no) => wrap.append(misiHead(no, ...HEAD17[k], '🚧'));
-      if (r === 0) { head('pion', 1); pionRound(wrap, ctx, { d: R, texts: ['XI 3', 'XII 7', 'IX 2'], draw: rombel, win: 'Hanya X, XI, atau XII lalu spasi lalu 1–9 yang membuka palang.', done: () => next() }); }
+      if (r === 0) { head('pion', 1); pionRound(wrap, ctx, { d: R, texts: ['XI 3', 'XII 7', 'IX 2'], draw: rombel, win: 'Hanya X, XI, atau XII yang diikuti spasi dan angka 1–9 yang membuka palang.', done: () => next() }); }
       else if (r === 1) { head('pion', 1); pionRound(wrap, ctx, { d: R, texts: ['XIII 2', 'X 0', 'XI'], draw: rombel, win: 'XI tidak pernah mati, tetapi pita habis di k2 yang bukan keadaan terima.', done: () => next() }); }
       else if (r === 2) { head('rakit', 2); buildRound(wrap, ctx, { keep: (s, l) => !((['q4', 'q5', 'q6'].includes(s) && l !== SP) || (['q4', 'q5', 'q6', 'q7'].includes(s) && l === SP)), keepAcc: ['q9', 'q10', 'q11'], done: () => next(6000) }); }
       else if (r === 3) { head('antre', 3); queueRound(wrap, ctx, { plates: DFA.plat.samples, done: () => next() }); }
       else if (r === 4) { head('pola', 4); regexRound(wrap, ctx, { done: () => next(6000) }); }
-      else if (r === 5) { head('surel', 5); pionRound(wrap, ctx, { d: DFA.surel, texts: ['rina.ayu@contoh.sch.id', '.rina@contoh.sch.id', 'rina..ayu@contoh.sch.id'], draw: surelSvg, auto: isChain, win: 'Putaran di p1 membuat nama boleh sepanjang apa pun, tetapi titik tidak boleh di awal atau berdua.', done: () => next() }); }
+      else if (r === 5) { head('surel', 5); pionRound(wrap, ctx, { d: DFA.surel, texts: ['rina.ayu@contoh.sch.id', '.rina@contoh.sch.id', 'rina..ayu@contoh.sch.id'], draw: surelSvg, auto: isChain, win: 'Putaran di p1 membuat nama boleh sepanjang apa pun, tetapi titik tidak boleh di awal atau berurutan dua kali.', done: () => next() }); }
       else if (r === 6) { head('antre', 3); queueRound(wrap, ctx, { plates, done: () => next() }); }
       else if (r === 7) { head('rakit', 2); buildRound(wrap, ctx, { keep: (s) => !['q0', 'q1', 'q2', 'q8', 'q9', 'q10'].includes(s), keepAcc: ['q4', 'q5', 'q6', 'q7'], done: () => next(6000) }); }
-      else if (r === 8) { head('surel', 5); pionRound(wrap, ctx, { d: DFA.surel, texts: ['bayu@contoh.sch', 'rina.@contoh.sch.id', `${nama}@contoh.sch.id`], draw: surelSvg, auto: isChain, win: 'Lorong harus ditempuh sampai c14; berhenti di tengah sama dengan ditolak.', done: () => next() }); }
+      else if (r === 8) { head('surel', 5); pionRound(wrap, ctx, { d: DFA.surel, texts: ['bayu@contoh.sch', 'rina.@contoh.sch.id', `${nama}@contoh.sch.id`], draw: surelSvg, auto: isChain, win: 'Lorong harus ditempuh sampai c14. Jika berhenti di tengah, teksnya ditolak.', done: () => next() }); }
       else { head('boss', 'Bos'); programRound(wrap, ctx, { done: () => next(7000) }); }
     }
     render();
@@ -532,7 +532,7 @@ function createLab(root, ctx) {
     box.innerHTML = diagram(cur());
     chips.replaceChildren(textChips(text));
   };
-  tools.append(button('▶️ Jalankan', () => { const d = cur(); animate(box, d, text, () => { const ok = DFA[key].re.test(text); const r = run(d, text); say(out, r.ok === ok ? '' : 'bad', `${show(text) || '(kosong)'}: ${verdict(d, text)}. Ekspresi reguler acuan: ${ok ? 'cocok' : 'tidak cocok'}.`); }); }, 'primary'),
+  tools.append(button('▶️ Jalankan', () => { const d = cur(); animate(box, d, text, () => { const ok = DFA[key].re.test(text); const r = run(d, text); say(out, r.ok === ok ? '' : 'bad', `${show(text) || '(kosong)'} ${verdict(d, text)}. Menurut ekspresi reguler acuan, teks ini ${ok ? 'cocok' : 'tidak cocok'}.`); }); }, 'primary'),
     button('Ekspresi reguler', () => say(out, 'info', DFA[key].regex)),
     button('Bandingkan dengan acuan', () => { if (!mine) { say(out, 'info', 'Pilih "Tabel plat buatanku" dulu.'); return; } const t = distinguish(ed.dfa, DFA.plat); say(out, t === null ? '' : 'bad', t === null ? 'Automatamu sama dengan acuan untuk semua teks.' : `Berbeda! Teks terpendek: "${show(t) || '(kosong)'}". Acuan: ${verdict(DFA.plat, t)}; punyamu: ${verdict(ed.dfa, t)}.`); }));
   const kb = keyboard((c) => { if (c === '⌫') text = text.slice(0, -1); else if (c === 'clear') text = ''; else if (text.length < 30) text += c; chips.replaceChildren(textChips(text)); });
@@ -552,7 +552,7 @@ function createTeams(root, ctx) {
       const team = turn % n; const bug = order[turn]; const d = buggy(bug);
       let text = ''; let tries = 0; let fin = false;
       const chips = el('div');
-      const msg = el('p', { class: 'reveal hint' }, `Automata ini memiliki satu bug. Tulis teks yang dijawab salah olehnya. Tiga percobaan.`);
+      const msg = el('p', { class: 'reveal hint' }, `Automata ini memiliki satu bug. Tulis teks yang dijawab salah olehnya. Kamu memiliki tiga percobaan.`);
       const box = el('div', { class: 'pn-diagram kecil' });
       box.innerHTML = diagram(d);
       const draw = () => chips.replaceChildren(textChips(text));
@@ -560,12 +560,12 @@ function createTeams(root, ctx) {
         if (fin) return;
         tries++;
         const want = DFA.plat.re.test(text); const got = run(d, text).ok;
-        if (want !== got) { fin = true; pts[team]++; ctx.sound.good(); say(msg, '', `Terkecoh! "${show(text)}" seharusnya ${want ? 'sah' : 'tidak sah'}, tetapi automata menjawab ${got ? 'sah' : 'tidak sah'}. Bugnya: ${bug.name}. Tim ${team + 1} mendapat 1 poin.`); turn++; setTimeout(play, 3600); return; }
+        if (want !== got) { fin = true; pts[team]++; ctx.sound.good(); say(msg, '', `Automatanya terkecoh! "${show(text)}" seharusnya ${want ? 'sah' : 'tidak sah'}, tetapi automata menjawab ${got ? 'sah' : 'tidak sah'}. Bugnya adalah ${bug.name}. Tim ${team + 1} mendapat 1 poin.`); turn++; setTimeout(play, 3600); return; }
         ctx.sound.bad();
-        if (tries >= 3) { fin = true; say(msg, 'bad', `Tidak terkecoh. Bugnya: ${bug.name}; contoh pengecoh terpendek "${show(distinguish(d, DFA.plat))}".`); turn++; setTimeout(play, 4200); return; }
+        if (tries >= 3) { fin = true; say(msg, 'bad', `Automatanya tidak terkecoh. Bugnya adalah ${bug.name}, dan contoh pengecoh terpendeknya "${show(distinguish(d, DFA.plat))}".`); turn++; setTimeout(play, 4200); return; }
         say(msg, 'bad', `Automata menjawab benar (${got ? 'sah' : 'tidak sah'}). Sisa ${3 - tries} percobaan.`);
       };
-      wrap.replaceChildren(scoreBar(pts, team), el('p', { class: 'prompt' }, `Tim ${team + 1}, kecoh automata plat ini`), box, chips,
+      wrap.replaceChildren(scoreBar(pts, team), el('p', { class: 'prompt' }, `Tim ${team + 1}, kecohlah automata plat ini`), box, chips,
         keyboard((c) => { if (c === '⌫') text = text.slice(0, -1); else if (c === 'clear') text = ''; else if (text.length < 16) text += c; draw(); }),
         el('div', { class: 'kode-baris' }, button('Uji teks', go, 'primary')), msg);
       draw();
