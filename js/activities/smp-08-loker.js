@@ -109,7 +109,7 @@ function hashRound(wrap, ctx, { name, done }) {
   let focus = 'sum';
   let finished = false;
   const row = el('div', { class: 'hash-baris' });
-  const msg = el('p', { class: 'reveal info' }, 'A = 1, B = 2, …, Z = 26. Jumlahkan semua angkanya, lalu cari sisa pembagiannya dengan 11.');
+  const msg = el('p', { class: 'reveal info' }, 'Isi jumlahnya lebih dulu, lalu isi sisa pembagiannya.');
   function draw(wrong = []) {
     const box = (k) => onTap(el('button', { class: `ck-isi ${focus === k ? 'fokus' : ''} ${wrong.includes(k) ? 'salah' : ''}`, type: 'button', 'data-k': k }, vals[k] || '…'), () => { focus = k; draw(); });
     row.replaceChildren(el('div', { class: 'huruf-nilai' }, [...name].map((ch) => el('span', null, el('b', null, ch), el('small', null, val(ch))))),
@@ -165,7 +165,7 @@ function placeRound(wrap, ctx, { names, done }) {
     }
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Isi loker sesuai urutan kedatangan murid. Nilai hash adalah sisa pembagian jumlah huruf dengan 11, yang ditulis "mod 11". Jika lokernya sudah terisi, pakai loker kosong berikutnya.'), info, stage);
+  wrap.append(el('p', { class: 'prompt' }, 'Isi loker sesuai urutan kedatangan murid. Nilai hash adalah sisa pembagian jumlah nilai huruf dengan 11, yang ditulis "mod 11". Jika lokernya sudah terisi, pakai loker kosong berikutnya.'), info, stage);
 }
 
 // Open lockers one by one, following the rule, until found or empty.

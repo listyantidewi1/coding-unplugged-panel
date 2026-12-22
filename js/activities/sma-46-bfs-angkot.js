@@ -283,7 +283,7 @@ function sabotage(host, ctx, graf, versi, done) {
       if (fin) return;
       if (v !== versi) { ctx.mistake(); shake(cards); say(msg, 'bad', v === 'bersih' ? 'Mesin BFS biasa menghasilkan rute Terminal – Pasar – Perumahan – Desa (3 kali naik) dan berhenti sendiri.' : 'Bukan. Perhatikan dari mana kartu diambil, dan apakah sebuah halte bisa mendapat panah asal dua kali.'); return; }
       fin = true; ctx.sound.good();
-      say(msg, '', versi === 'dodi' ? 'Tepat! pop() mengambil kartu yang paling akhir masuk, sehingga mesin terus menyelam ke satu arah (seperti DFS) dan tidak menjamin jumlah naik yang paling sedikit.' : 'Tepat! Tanpa pemeriksaan asal, halte yang sudah ditemukan dimasukkan lagi ke antrean dan panah asalnya ditimpa. Akibatnya, asal["Terminal"] menjadi "Pasar", rantai asal berputar-putar, dan antrean tidak pernah habis.');
+      say(msg, '', versi === 'dodi' ? 'Tepat! pop() mengambil kartu yang paling akhir masuk, sehingga mesin terus menyelam ke satu arah (seperti DFS) dan tidak menjamin jumlah naik yang paling sedikit.' : `Tepat! Tanpa pemeriksaan asal, halte yang sudah ditemukan dimasukkan lagi ke antrean dan panah asalnya ditimpa. Akibatnya, asal["Terminal"] menjadi "${R.asal.Terminal}", rantai asal berputar-putar, dan antrean tidak pernah habis.`);
       done();
     })));
   }
