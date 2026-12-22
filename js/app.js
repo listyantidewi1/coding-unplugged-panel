@@ -145,7 +145,7 @@ function renderStart(a) {
 
   const modes = [
     onTap(el('button', { class: 'mode', type: 'button' }, dots(1),
-      el('b', null, 'Sendiri atau Bersama Kelas'),
+      el('b', null, 'Sendiri/Kelas'),
       el('small', null, 'Semua soal dikerjakan di satu layar. Mode ini cocok untuk satu anak, atau untuk satu kelas yang dipandu oleh guru.')), () => open('sendiri')),
     el('div', { class: 'mode' }, dots(4),
       el('b', null, 'Bergiliran'),

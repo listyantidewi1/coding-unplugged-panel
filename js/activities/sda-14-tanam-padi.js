@@ -122,7 +122,7 @@ const PLAN = [
   { f: 's1', prog: LONG, prompt: 'Ini adalah program robot untuk Sawah 1. Program ini ditulis panjang, tanpa kartu ULANGI. Setiap kartu ➡️ MAJU dan 🌱 TANAM dihitung satu. Ada berapa kartu di program ini? Ketuk jawabanmu.', opts: [6, 8, 12, 14], ans: 12 },
   { f: 's1', prompt: 'Program yang panjang ini bisa diringkas dengan kartu ULANGI. Program singkat mana yang membuat robot bekerja persis sama seperti program panjangnya? Ketuk jawabanmu.', subject: () => progNode(LONG),
     progOpts: [[L(6, 'M', 'T')], [L(6, 'T', 'M')], [L(12, 'M', 'T')], [L(3, 'M', 'T')]], playAns: [L(6, 'M', 'T')] },
-  { f: 's1', prog: [L(6, 'M', 'T')], prompt: 'Sekarang hitung kartu di program singkat ini. Kartu ULANGI dihitung satu, lalu tambahkan kartu yang ada di dalam kurungnya. Ada berapa kartu seluruhnya? Ketuk jawabanmu.', opts: [2, 3, 4, 7], ans: 3 },
+  { f: 's1', prog: [L(6, 'M', 'T')], prompt: 'Sekarang hitung kartu di program singkat ini. Kartu ULANGI dihitung sebagai satu kartu, lalu tambahkan kartu yang ada di dalam kurungnya. Ada berapa kartu seluruhnya? Ketuk jawabanmu.', opts: [2, 3, 4, 7], ans: 3 },
   { f: 's1', prog: [L(4, 'M', 'T', 'T')], prompt: 'Bayangkan robot menjalankan program ini di Sawah 1. Setiap kartu 🌱 membuat robot menanam satu bibit. Berapa bibit yang ditanam seluruhnya? Ketuk jawabanmu.', opts: [4, 6, 8, 12], ans: 8 },
   { f: 's1', prog: [L(3, 'M', 'M', 'T')], prompt: 'Bayangkan robot menjalankan program ini mulai dari pematang. Robot maju dulu, baru menanam. Petak nomor berapa saja yang akan ditanami? Ketuk jawabanmu.', opts: ['1, 3, 5', '2, 4, 6', '1, 2, 3', '3 dan 6'], ans: '2, 4, 6' },
   { f: 's2', prog: [L(7, 'M', 'T')], prompt: 'Ini adalah program buatan Raka untuk Sawah 2. Ada satu petak yang terlewat dan tidak ditanami. Petak nomor berapa itu? Ketuk jawabanmu.', opts: ['1', '7', '8', 'tidak ada'], ans: '8' },
@@ -130,7 +130,7 @@ const PLAN = [
   { f: 's2', prog: [L(8, 'T', 'M')], prompt: 'Sari menulis program ULANGI 8 KALI ( 🌱 ➡️ ). Dengan program ini, robot menanam dulu, baru maju. Di mana bibit pertama akan ditanam? Ketuk jawabanmu.', opts: ['di pematang', 'di petak 1'], ans: 'di pematang' },
   { f: 's2', prog: [L(8, 'T', 'M')], prompt: 'Program Sari membuat bibit pertama jatuh di pematang. Bagaimana cara memperbaikinya supaya semua bibit masuk ke petak sawah? Ketuk jawabanmu.', opts: ['tukar urutan kartunya menjadi ( ➡️ 🌱 )', 'ganti angkanya menjadi 9', 'tambahkan satu ➡️ di akhir'], ans: 'tukar urutan kartunya menjadi ( ➡️ 🌱 )', playAns: [L(8, 'M', 'T')] },
   { f: 'dua', prog: Q5, prompt: 'Sekarang ada tantangan di sawah dua baris! Ikuti program ini dengan jarimu. Robot menanam di baris atas, lalu berbelok dan menanam di baris bawah. Berapa bibit yang ditanam seluruhnya? Ketuk jawabanmu.', opts: [6, 7, 8, 9], ans: 8 },
-  { f: 'dua', prog: Q5, prompt: 'Ikuti program yang sama sampai selesai. Ingat, setiap kartu ↪️ membuat robot berbelok ke kanan. Di akhir program, robot menghadap ke arah mana? Ketuk jawabanmu.', opts: ['➡️ kanan', '⬇️ bawah', '⬅️ kiri', '⬆️ atas'], ans: '⬅️ kiri' },
+  { f: 'dua', prog: Q5, prompt: 'Ikuti program yang sama sampai selesai. Ingat, kartu ↪️ BELOK KANAN membuat robot berputar ke kanan tanpa pindah petak. Di akhir program, robot menghadap ke arah mana? Ketuk jawabanmu.', opts: ['➡️ kanan', '⬇️ bawah', '⬅️ kiri', '⬆️ atas'], ans: '⬅️ kiri' },
 ];
 
 function round(wrap, ctx, p, next) {

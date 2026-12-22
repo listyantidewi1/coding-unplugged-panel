@@ -15,7 +15,7 @@ export const KONTEKS = {
     'Temukan gerakan yang diulang dan hitung berapa kali diulang.'],
   'paud-07-jika-lampu': ['Saat menyeberang jalan, kita mengikuti aturan lampu: jika lampu merah, kita berhenti; jika hijau, kita boleh jalan.',
     'Pasangkan setiap keadaan dengan tindakan yang tepat.'],
-  'paud-08-ayam-tersesat': ['Teman kita menyusun kartu panah untuk mengantar anak ayam pulang ke kandang, tetapi ada satu panah yang salah. Karena panah itu, anak ayam bisa tercebur ke kolam atau bertemu dengan kucing.',
+  'paud-08-ayam-tersesat': ['Teman kita menyusun kartu panah untuk mengantar anak ayam pulang ke kandang. Namun, ada satu panah yang salah. Akibatnya, anak ayam bisa tercebur ke kolam atau bertemu kucing.',
     'Ikuti panahnya satu per satu, temukan panah yang salah, lalu perbaiki panah itu.'],
   'paud-09-ya-tidak': ['Dalam permainan tebak benda, jawaban hanya ya atau tidak. Matahari berarti ya dan bulan berarti tidak, jadi setiap benda punya kode dari matahari dan bulan.',
     'Isi kode setiap benda dan tebak benda dari kodenya.'],

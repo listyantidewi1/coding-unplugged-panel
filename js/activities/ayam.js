@@ -336,7 +336,7 @@ export const paudAyamTersesat = {
         const res = run(puzzle.map, program);
         animate(board, res, () => {
           busy = false;
-          msg.textContent = MESSAGES[res.end];
+          msg.textContent = res.end === 'pulang' ? `Benar! Panah ke-${i + 1} memang salah. ${MESSAGES.pulang}` : `Belum tepat. ${MESSAGES[res.end]} Coba periksa panah yang lain.`;
           msg.classList.toggle('bad', res.end !== 'pulang');
           if (res.end === 'pulang') { next(); return; }
           ctx.mistake();
@@ -367,7 +367,7 @@ export const paudAyamTersesat = {
       });
       drawStrip();
       wrap.append(
-        el('p', { class: 'prompt' }, 'Program buatan teman ini memiliki satu panah yang salah, sehingga anak ayam tidak sampai ke kandang. Tekan tombol Satu Langkah untuk menjalankan panahnya satu per satu. Jika sudah menemukan panah yang salah, ketuk panah itu, lalu pilih panah yang benar.'),
+        el('p', { class: 'prompt' }, 'Program buatan teman ini memiliki satu panah yang salah. Karena itu, anak ayam tidak sampai ke kandang. Tekan tombol Satu Langkah untuk menjalankan panahnya satu per satu. Jika sudah menemukan panah yang salah, ketuk panah itu. Lalu, pilih panah yang benar.'),
         el('div', { class: 'yard-layout' }, board.node,
           el('div', { class: 'yard-side' }, el('div', { class: 'label' }, 'Program buatan teman:'), strip, picker, el('div', { class: 'row' }, go, step), msg)));
     }

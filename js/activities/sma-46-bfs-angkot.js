@@ -118,7 +118,7 @@ export default {
         neighbourCard(wrap, ctx, graf, h, () => next());
       } else if (r === 2 || r === 3 || r === 5) {
         const [awal, tujuan] = r === 5 ? ['SMA', 'Kampus'] : ['Terminal', 'Desa'];
-        head(2, 'Mesin BFS', r === 2 ? `Jadilah mesin BFS yang mencari rute dari ${awal} ke ${tujuan}. Pada setiap putaran, ambil kartu terdepan di antrean, masukkan tetangganya yang baru ke bagian belakang antrean, lalu pasang panah asal pada tetangga itu. Jalankan 5 putaran.`
+        head(2, r === 5 ? 'Riak dari SMA' : 'Riak dari Terminal', r === 2 ? `Jadilah mesin BFS yang mencari rute dari ${awal} ke ${tujuan}. Pada setiap putaran, ambil kartu terdepan di antrean, masukkan tetangganya yang baru ke bagian belakang antrean, lalu pasang panah asal pada tetangga itu. Jalankan 5 putaran.`
           : r === 3 ? `Lanjutkan mesin BFS dari ${awal} ke ${tujuan}, mulai dari putaran 6 sampai ${tujuan} diambil dari antrean.` : `Ada penumpang baru yang ingin pergi dari ${awal} ke ${tujuan}. Jalankan mesin BFS sampai ${tujuan} diambil dari antrean.`);
         bfsMachine(wrap, ctx, { graf, awal, tujuan, from: r === 3 ? 5 : 0, until: r === 2 ? 5 : Infinity, onEnd(e) {
           if (e.done) say(e.msg, '', `${tujuan} diambil pada pengambilan ke-${e.pops}, sehingga mesin berhenti di baris 4. Sekarang panah asal menunjukkan jalan pulang ke ${awal}.`);
@@ -145,7 +145,7 @@ export default {
           fin = true; ctx.sound.good(); draw(); say(msg, '', `Tepat, ada ${H.length} halte. Hanya Desa dan Taman yang perlu tiga kali naik. BFS menemukan halte lapis demi lapis, yaitu halte dengan 1 kali naik lebih dulu, lalu halte dengan 2 kali naik.`); next(4200);
         }, 'primary')), msg);
       } else {
-        head(6, 'Hari Minggu', 'Hari ini trayek D libur. Tunjukkan rute dari Terminal ke Pelabuhan dengan naik angkot paling sedikit. Ketuk halte satu per satu. Setiap ketukan berarti sekali naik angkot yang masih beroperasi.');
+        head('Bos', 'Hari Minggu', 'Hari ini trayek D libur. Tunjukkan rute dari Terminal ke Pelabuhan dengan naik angkot paling sedikit. Ketuk halte satu per satu. Setiap ketukan berarti sekali naik angkot yang masih beroperasi.');
         sundayRoute(wrap, ctx, () => next(4200));
       }
     }
@@ -211,7 +211,7 @@ function bfsMachine(host, ctx, { graf, awal, tujuan, from = 0, until = Infinity,
     q = q.slice(1); s = h; pops++; baru = []; ctx.sound.tap();
     if (s === tujuan) { over = true; draw(); ctx.sound.good(); onEnd({ done: true, pops, msg, q }); return; }
     todo = graf[s].filter((t) => !(t in asal));
-    say(msg, 'hint', todo.length ? `Periksa tetangga "${s}" mulai dari kiri. Ketuk di peta setiap halte yang belum mempunyai panah asal.` : `Semua tetangga "${s}" sudah mempunyai asal, sehingga tidak ada halte yang masuk ke antrean.`);
+    say(msg, 'hint', todo.length ? `Periksa tetangga "${s}" mulai dari kiri. Ketuk di peta setiap halte yang belum memiliki panah asal.` : `Semua tetangga "${s}" sudah memiliki asal, sehingga tidak ada halte yang masuk ke antrean.`);
     draw();
     if (!todo.length) setTimeout(endTurn, 1400);
   }
@@ -219,7 +219,7 @@ function bfsMachine(host, ctx, { graf, awal, tujuan, from = 0, until = Infinity,
     if (!s || !todo.length || h === s) return;
     if (h === todo[0]) { asal[h] = s; q = [...q, h]; baru.push(h); todo.shift(); ctx.sound.tap(); msg.className = 'reveal hint'; draw(); if (!todo.length) setTimeout(endTurn, 700); return; }
     ctx.mistake(); shake(box);
-    if (h in asal) say(msg, 'bad', `"${h}" sudah mempunyai panah asal (${asal[h] ?? 'awal'}), sehingga mesin melewatinya.`);
+    if (h in asal) say(msg, 'bad', `"${h}" sudah memiliki panah asal (${asal[h] ?? 'awal'}), sehingga mesin melewatinya.`);
     else if (!graf[s].includes(h)) say(msg, 'bad', `"${h}" tidak bisa dicapai dari "${s}" dengan sekali naik.`);
     else say(msg, 'bad', `Mesin membaca graf["${s}"] dari kiri, jadi "${todo[0]}" diperiksa lebih dulu.`);
   }

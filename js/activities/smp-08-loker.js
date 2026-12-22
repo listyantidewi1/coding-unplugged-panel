@@ -239,7 +239,7 @@ function createHallway(root, ctx) {
   }
   function store() {
     if (busy || !typed) return;
-    if (lockers.includes(typed)) { note = `${typed} sudah mempunyai loker.`; draw(); return; }
+    if (lockers.includes(typed)) { note = `${typed} sudah memiliki loker.`; draw(); return; }
     const copy = [...lockers];
     const path = insert(copy, typed);
     const name = typed;
