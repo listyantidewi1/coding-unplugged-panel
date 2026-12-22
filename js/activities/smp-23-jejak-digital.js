@@ -312,7 +312,7 @@ function createTeams(root, ctx) {
         turn++;
         if (leak) { found.push(key); pts[team]++; ctx.sound.good(); } else ctx.sound.bad();
         if (found.length === LEAKS.length) return finish();
-        play(leak ? `Tim ${team + 1} menemukan: ${CATS.find(([k]) => k === leak[2])[1].toLowerCase()}.` : `Tim ${team + 1}, itu bukan kebocoran.`, leak ? null : key);
+        play(leak ? `Tim ${team + 1} menemukan ${CATS.find(([k]) => k === leak[2])[1].toLowerCase()}.` : `Tim ${team + 1}, itu bukan kebocoran.`, leak ? null : key);
       } }),
       el('p', { class: 'reveal info' }, note || 'Kebocoran yang sudah ditemukan tidak bisa diketuk lagi.'));
   }

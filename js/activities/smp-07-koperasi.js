@@ -59,8 +59,8 @@ export default {
       const next = () => { if (!solved) { solved = true; if (ctx.solved()) setTimeout(render, 2400); } };
       const ask = (prompt, opts, columns = 1, subject = null) => choice(wrap, { prompt, subject, ctx, shuffle: true, onRight: next, columns, options: opts.map(([label, correct]) => ({ label: String(label), correct })) });
       if (r === 0) huntRound(wrap, ctx, { done: next });
-      else if (r === 1) selectRound(wrap, ctx, { prompt: 'Koperasi sekarang mencatat dengan dua tabel: Tabel Barang dan Tabel Penjualan. Saring Tabel Penjualan: ketuk semua baris penjualan hari Rabu, lalu tekan Periksa.', want: JUAL.filter(match({ col: 'hari', v: 'Rabu' })).map((x) => x.no), done: next });
-      else if (r === 2) selectRound(wrap, ctx, { prompt: 'Saring lagi: ketuk semua baris penjualan yang jumlahnya 5 atau lebih, lalu tekan Periksa.', want: JUAL.filter(match({ col: 'min', v: 5 })).map((x) => x.no), done: next });
+      else if (r === 1) selectRound(wrap, ctx, { prompt: 'Koperasi sekarang mencatat dengan dua tabel, yaitu Tabel Barang dan Tabel Penjualan. Saring Tabel Penjualan dengan mengetuk semua baris penjualan hari Rabu, lalu tekan Periksa.', want: JUAL.filter(match({ col: 'hari', v: 'Rabu' })).map((x) => x.no), done: next });
+      else if (r === 2) selectRound(wrap, ctx, { prompt: 'Sekarang saring lagi. Ketuk semua baris penjualan yang jumlahnya 5 atau lebih, lalu tekan Periksa.', want: JUAL.filter(match({ col: 'min', v: 5 })).map((x) => x.no), done: next });
       else if (r === 3) numberRound(wrap, ctx, { prompt: 'Berapa buku tulis (B01) yang terjual minggu ini?', boxes: [['Buku tulis', sold('B01')]], done: next });
       else if (r === 4) numberRound(wrap, ctx, { prompt: 'Berapa kali air mineral (B06) tercatat, dan berapa botol jumlah semuanya?', boxes: [['Kali tercatat', JUAL.filter((x) => x.kode === 'B06').length], ['Botol', sold('B06')]], done: next });
       else if (r === 5) incomeRound(wrap, ctx, { done: next });

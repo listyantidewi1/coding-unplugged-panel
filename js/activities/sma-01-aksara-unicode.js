@@ -110,7 +110,7 @@ function packRound(wrap, ctx, cp, done) {
   const cuts = new Set();
   let placed = false;
   const labels = [];
-  const msg = el('p', { class: 'reveal info' }, `Pita bit ${cpName(cp)} panjangnya ${sig.length} bit. Kotak pertama memakai awalan, kotak lanjutan memakai 10, sisanya slot x untuk pita.`);
+  const msg = el('p', { class: 'reveal info' }, `Pita bit ${cpName(cp)} panjangnya ${sig.length} bit. Kotak pertama memakai awalan, kotak lanjutan memakai 10, dan sisanya adalah slot x untuk pita.`);
   const board = el('div', { class: 'kpb-meja' });
   const tape = () => (n ? cpBits(cp, n) : sig);
   const pieces = () => { const t = tape(); const out = []; let s = 0; for (let i = 1; i <= t.length; i++) if (i === t.length || cuts.has(i)) { out.push(t.slice(s, i)); s = i; } return out; };
@@ -128,18 +128,18 @@ function packRound(wrap, ctx, cp, done) {
       return;
     }
     n = k; ctx.sound.good();
-    say(msg, 'info', `Benar, ${k} kotak dengan ${RANGES[k - 1][2]} slot x.${RANGES[k - 1][2] > sig.length ? ` Pita ditambah ${RANGES[k - 1][2] - sig.length} nol di depan.` : ''} Hitung slot kosong tiap kotak, lalu ketuk ✂ untuk memotong pita.`);
+    say(msg, 'info', `Benar, ${k} kotak dengan ${RANGES[k - 1][2]} slot x.${RANGES[k - 1][2] > sig.length ? ` Pita ditambah ${RANGES[k - 1][2] - sig.length} nol di depan.` : ''} Hitung slot kosong di setiap kotak, lalu ketuk ✂ untuk memotong pita.`);
     draw();
   }
   function insert() {
     if (!n || placed) return;
     const p = pieces();
     const sizes = slotSizes(n);
-    if (p.length !== n) { ctx.mistake(); shake(board); say(msg, 'bad', `Pita harus jadi ${n} potongan, satu untuk tiap kotak. Sekarang ada ${p.length}.`); return; }
+    if (p.length !== n) { ctx.mistake(); shake(board); say(msg, 'bad', `Pita harus menjadi ${n} potongan, satu untuk setiap kotak. Sekarang ada ${p.length} potongan.`); return; }
     const j = p.findIndex((x, i) => x.length !== sizes[i]);
     if (j >= 0) { ctx.mistake(); shake(board); say(msg, 'bad', `Potongan ${j + 1} berisi ${p[j].length} bit, tetapi kotak ${j + 1} memiliki ${sizes[j]} slot kosong.`); return; }
     placed = true; ctx.sound.good();
-    say(msg, 'info', 'Pas! Sekarang baca tiap kotak sebagai heksadesimal (4 bit = 1 angka) dan tempel labelnya.');
+    say(msg, 'info', 'Pas! Sekarang baca setiap kotak sebagai heksadesimal (4 bit = 1 angka) dan tempel labelnya.');
     draw();
   }
   function stamp(j, h) {
@@ -157,7 +157,7 @@ function packRound(wrap, ctx, cp, done) {
       el('div', { class: 'kpb-kiri' }, charBox(cp)),
       el('div', { class: 'kpb-kanan' },
         n ? null : el('div', { class: 'kpb-pilih' }, [1, 2, 3, 4].map((k) => onTap(el('button', { class: 'kpb-nampan', type: 'button', 'data-n': k }, el('b', null, `${k} kotak`), el('small', null, `${RANGES[k - 1][2]} slot x`)), () => pickN(k)))),
-        placed ? null : el('div', { class: 'kpb-pita' }, el('small', null, n ? 'Pita bit: ketuk ✂ di antara bit untuk memotong' : 'Pita bit titik kode'),
+        placed ? null : el('div', { class: 'kpb-pita' }, el('small', null, n ? 'Ketuk ✂ di antara bit untuk memotong pita' : 'Pita bit titik kode'),
           el('div', { class: 'kpb-pita-bit' }, [...t].flatMap((b, i) => [
             i > 0 && n ? onTap(el('button', { class: `kpb-gunting ${cuts.has(i) ? 'on' : ''}`, type: 'button', 'data-cut': i, 'aria-label': `potong sebelum bit ${i + 1}` }, cuts.has(i) ? '✂' : '·'), () => { if (cuts.has(i)) cuts.delete(i); else cuts.add(i); ctx.sound.tap(); draw(); }) : null,
             el('span', { class: `kpb-bit ${i < pad ? 'nol' : ''} au-w${n ? pieceOf(i) % 4 : 0}` }, b)]))),
@@ -201,31 +201,31 @@ function unpackRound(wrap, ctx, bytes, done, { broken = false } = {}) {
   function open(i) {
     if (phase !== 'buka' || i !== unit().start) return;
     opened.add(i); phase = 'hitung'; ctx.sound.tap();
-    say(msg, 'info', `Kotak ${hex(bytes[i])} = ${byteBits(bytes[i])}. Lihat awalannya: berapa kotak membentuk satu karakter?`);
+    say(msg, 'info', `Kotak ${hex(bytes[i])} = ${byteBits(bytes[i])}. Lihat awalannya. Berapa kotak yang membentuk satu karakter?`);
     draw();
   }
   function count(k) {
     if (phase !== 'hitung') return;
     const cur = unit();
-    if (k !== cur.n) { ctx.mistake(); say(msg, 'bad', 'Belum tepat. 0… = 1 kotak, 110… = 2, 1110… = 3, 11110… = 4.'); return; }
+    if (k !== cur.n) { ctx.mistake(); say(msg, 'bad', 'Belum tepat. Awalan 0 berarti 1 kotak, 110 berarti 2 kotak, 1110 berarti 3 kotak, dan 11110 berarti 4 kotak.'); return; }
     for (let i = cur.start; i < cur.start + k && i < bytes.length; i++) opened.add(i);
     phase = 'pilih'; ctx.sound.good(); makeOptions();
     if (cur.bad) {
       const at = cur.start + cur.len;
-      say(msg, 'bad', at < bytes.length ? `Awas: kotak ${hex(bytes[at])} = ${byteBits(bytes[at])} tidak diawali 10. Ada kotak yang hilang!` : 'Awas: kotaknya kurang. Ada kotak yang hilang!');
-    } else say(msg, 'info', `Gabungkan bit berwarna: ${cpName(cur.cp)}. Karakter apakah ini?`);
+      say(msg, 'bad', at < bytes.length ? `Awas! Kotak ${hex(bytes[at])} = ${byteBits(bytes[at])} tidak diawali 10. Ada kotak yang hilang!` : 'Awas! Kotaknya kurang. Ada kotak yang hilang!');
+    } else say(msg, 'info', `Bit yang berwarna digabungkan menjadi ${cpName(cur.cp)}. Karakter apakah ini?`);
     draw();
   }
   function choose(o) {
     if (phase !== 'pilih') return;
     const cur = unit();
-    if (!!o.bad !== !!cur.bad || (!cur.bad && o.cp !== cur.cp)) { ctx.mistake(); say(msg, 'bad', cur.bad ? 'Kotak lanjutan harus diawali 10. Paket ini rusak.' : `Bukan itu. Cari karakter ${cpName(cur.cp)}.`); return; }
+    if (!!o.bad !== !!cur.bad || (!cur.bad && o.cp !== cur.cp)) { ctx.mistake(); say(msg, 'bad', cur.bad ? 'Kotak lanjutan harus diawali 10. Paket ini rusak.' : `Belum tepat. Cari karakter ${cpName(cur.cp)}.`); return; }
     results[u] = cur.bad ? '⚠' : glyphOf(cur.cp);
     for (let i = cur.start + cur.len; i < cur.start + cur.n; i++) opened.delete(i);
     for (let i = cur.start; i < cur.start + cur.len; i++) opened.add(i);
     ctx.sound.good(); u += 1; phase = 'buka';
     if (u === us.length) {
-      say(msg, '', `Isi paket: ${results.join(' ')}. ${broken ? 'Berkat awalan 10, pembaca bisa melompati bagian rusak dan tetap membaca karakter berikutnya.' : 'Awalan kotak pertama memberi tahu panjang setiap karakter.'}`);
+      say(msg, '', `Isi paketnya adalah ${results.join(' ')}. ${broken ? 'Berkat awalan 10, pembaca bisa melompati bagian rusak dan tetap membaca karakter berikutnya.' : 'Awalan kotak pertama memberi tahu panjang setiap karakter.'}`);
       draw(); done(); return;
     }
     say(msg, 'info', 'Karakter tercatat. Buka kotak berikutnya.');
@@ -267,7 +267,7 @@ function shipRound(wrap, ctx, { groups, after = [], done }) {
   let sel = -1;
   let weighed = false;
   let ask = 0;
-  const msg = el('p', { class: 'reveal info' }, 'Ketuk kartu, lalu ketuk nampan sesuai banyak kotak per karakter. Spasi dan tanda baca ikut dihitung.');
+  const msg = el('p', { class: 'reveal info' }, 'Ketuk kartu, lalu ketuk nampan yang sesuai dengan jumlah kotak setiap karakter. Spasi dan tanda baca ikut dihitung.');
   const board = el('div', { class: 'kpb-meja kolom' });
   const card = (c, i) => onTap(el('button', { class: `kpb-kartu kecil ${sel === i ? 'pilih' : ''} ${weighed ? `t${c.n}` : ''}`, type: 'button', 'data-i': i }, el('b', { class: 'aksara' }, c.show), c.k > 1 ? el('small', null, `${c.k} karakter`) : null), () => {
     if (weighed) return;
@@ -279,7 +279,7 @@ function shipRound(wrap, ctx, { groups, after = [], done }) {
     if (weighed) return;
     if (where.some((w) => !w)) { say(msg, 'bad', 'Masih ada kartu di meja.'); shake(board); return; }
     const wrong = cards.map((c, i) => (where[i] !== c.n ? i : -1)).filter((i) => i >= 0);
-    if (wrong.length) { wrong.forEach((i) => { where[i] = 0; }); ctx.mistake(); say(msg, 'bad', `${wrong.length} kartu salah nampan dan kembali ke meja. Huruf Latin 1 kotak, aksara Nusantara 3, emoji 4.`); draw(); return; }
+    if (wrong.length) { wrong.forEach((i) => { where[i] = 0; }); ctx.mistake(); say(msg, 'bad', `Ada ${wrong.length} kartu yang salah nampan dan kembali ke meja. Huruf Latin memerlukan 1 kotak, aksara Nusantara 3 kotak, dan emoji 4 kotak.`); draw(); return; }
     weighed = true; ctx.sound.good();
     const total = cards.reduce((t, c) => t + c.k * c.n, 0);
     say(msg, 'info', `Timbangan: ${[1, 2, 3, 4].map((n) => [n, cards.filter((c) => c.n === n).reduce((t, c) => t + c.k, 0)]).filter(([, k]) => k).map(([n, k]) => `${k} × ${n}`).join(' + ')} kotak.`);
@@ -344,17 +344,17 @@ function clockRound(wrap, ctx, tasks, done) {
     u = task.kind === 'kirim' ? 0 : task.at; from = u; moved = 0;
     stage = task.kind === 'baca' ? 'pilih' : 'putar';
     if (task.opts) task.opts = ctx.rand.shuffle(task.opts);
-    say(msg, 'info', task.kind === 'kirim' ? `Kirim ${task.label}: putar token ke pola yang tepat. Nilai bertanda disembunyikan; mulai dari 00000000.`
+    say(msg, 'info', task.kind === 'kirim' ? `Kirim ${task.label} dengan memutar token ke pola yang tepat. Nilai bertandanya disembunyikan. Mulailah dari 00000000.`
       : task.kind === 'baca' ? `Sensor mengirim ${toBits(task.at)}. Berapa suhunya?`
-        : `${sv(fromBits(toBits(task.at)))} + ${task.add}: putar token searah jarum jam tepat ${task.add} langkah.`);
+        : `${sv(fromBits(toBits(task.at)))} + ${task.add}. Putar token searah jarum jam tepat ${task.add} langkah.`);
     draw();
   }
   function turn(d) {
     if (stage !== 'putar') return;
     const before = u;
     u = (((u + d) % 256) + 256) % 256; moved += d; ctx.sound.tap();
-    if (d > 0 && before + d >= 256) say(msg, 'info', 'Token melewati 11111111 → 00000000: bit ke-9 dibuang, putaran dimulai lagi.');
-    else if (d > 0 && before <= 127 && before + d >= 128) say(msg, 'bad', 'Token melewati 01111111 → 10000000: dari 127 melompat ke −128. Itulah luapan.');
+    if (d > 0 && before + d >= 256) say(msg, 'info', 'Token melewati 11111111 → 00000000. Bit ke-9 dibuang, dan putaran dimulai lagi.');
+    else if (d > 0 && before <= 127 && before + d >= 128) say(msg, 'bad', 'Token melewati 01111111 → 10000000, sehingga nilainya melompat dari 127 ke −128. Itulah yang disebut luapan.');
     draw();
   }
   function next() {
@@ -366,7 +366,7 @@ function clockRound(wrap, ctx, tasks, done) {
     const task = tasks[t];
     if (stage !== 'putar') return;
     if (task.kind === 'kirim') {
-      if (u !== task.target) { ctx.mistake(); shake(board); say(msg, 'bad', `Pola ${toBits(u)} belum ${task.label}. Bilangan negatif ada di bagian merah: −1 satu langkah mundur dari 00000000.`); return; }
+      if (u !== task.target) { ctx.mistake(); shake(board); say(msg, 'bad', `Pola ${toBits(u)} belum bernilai ${task.label}. Bilangan negatif berada di bagian merah. Nilai −1 adalah satu langkah mundur dari 00000000.`); return; }
       stage = 'selesai'; ctx.sound.good(); say(msg, '', `Terkirim: ${toBits(u)} (posisi ${u}) = ${task.label}. Posisi ${u} = 256 − ${256 - u}.`); draw(); next(); return;
     }
     if (moved !== task.add) { ctx.mistake(); say(msg, 'bad', `Token baru berputar ${moved} langkah, seharusnya ${task.add}.`); return; }
@@ -375,7 +375,7 @@ function clockRound(wrap, ctx, tasks, done) {
   }
   function pick(o) {
     if (stage !== 'pilih') return;
-    if (!o[1]) { ctx.mistake(); say(msg, 'bad', 'Belum tepat. Pola dengan bit pertama 1 bernilai negatif: nilai tanpa tanda − 256.'); return; }
+    if (!o[1]) { ctx.mistake(); say(msg, 'bad', 'Belum tepat. Pola yang bit pertamanya 1 bernilai negatif, yaitu nilai tanpa tanda − 256.'); return; }
     stage = 'selesai'; ctx.sound.good(); say(msg, '', o[2]); draw(); next();
   }
   function draw() {
@@ -404,12 +404,12 @@ function doublerRound(wrap, ctx, num, done) {
   const bits = [];
   const seen = [num];
   let over = false;
-  const msg = el('p', { class: 'reveal info' }, 'Tekan ×2. Jika hasilnya 1 atau lebih, bit 1 keluar; jika kurang dari 1, bit 0 keluar.');
+  const msg = el('p', { class: 'reveal info' }, 'Tekan ×2. Jika hasilnya 1 atau lebih, bit 1 keluar. Jika kurang dari 1, bit 0 keluar.');
   const board = el('div', { class: 'kpb-meja' });
   const repeatAt = () => seen.indexOf(rest) < seen.length - 1;
   function times() {
     if (over || product !== null) return;
-    if (repeatAt()) { ctx.mistake(); say(msg, 'bad', `Lihat catatan sisa: ${dec(rest)} sudah pernah muncul. Apa artinya?`); return; }
+    if (repeatAt()) { ctx.mistake(); say(msg, 'bad', `Lihat catatan sisanya. Nilai ${dec(rest)} sudah pernah muncul. Apa artinya?`); return; }
     product = rest * 2; ctx.sound.tap();
     say(msg, 'info', `${dec(rest)} × 2 = ${dec(product)}. Bit mana yang keluar?`); draw();
   }
@@ -419,7 +419,7 @@ function doublerRound(wrap, ctx, num, done) {
     if (b !== want) { ctx.mistake(); say(msg, 'bad', `${dec(product)} ${want ? 'sudah' : 'belum'} mencapai 1.`); return; }
     bits.push(b); rest = product % 1000; product = null; seen.push(rest); ctx.sound.good();
     if (rest === 0) { over = true; say(msg, '', `Sisa 0, mesin berhenti: ${dec(num)} = 0,${bits.join('')}₂ dalam ${bits.length} langkah.`); draw(); done(); return; }
-    say(msg, 'info', `Sisa ${dec(rest)}. Lanjutkan, atau tekan 🔁 jika sisa ini pernah muncul.`); draw();
+    say(msg, 'info', `Sisanya ${dec(rest)}. Lanjutkan, atau tekan 🔁 jika sisa ini pernah muncul.`); draw();
   }
   function repeat() {
     if (over || product !== null) return;
@@ -446,14 +446,14 @@ function doublerRound(wrap, ctx, num, done) {
 }
 
 const ROUND_HEAD = {
-  pack: ['Kemas Paket', 'Kantor Pos Byte mengirim setiap karakter di dalam kotak byte menurut aturan UTF-8 (1 byte = 8 bit). Nomor karakter, yang disebut titik kode (misalnya U+A9B2), ditulis sebagai pita bit. Satu kotak memiliki 7 tempat bit, dua kotak 11, tiga kotak 16, dan empat kotak 21. Pilih banyak kotak paling sedikit yang muat, potong pita bit, masukkan ke kotak, lalu tempel label heksa (isi setiap kotak ditulis dengan dua angka 0–9 dan A–F).'],
+  pack: ['Kemas Paket', 'Kantor Pos Byte mengirim setiap karakter di dalam kotak byte menurut aturan UTF-8 (1 byte = 8 bit). Nomor karakter, yang disebut titik kode (misalnya U+A9B2), ditulis sebagai pita bit. Satu kotak memiliki 7 tempat bit, dua kotak 11, tiga kotak 16, dan empat kotak 21. Pilih jumlah kotak paling sedikit yang muat, potong pita bit, masukkan ke kotak, lalu tempel label heksa, yaitu isi setiap kotak yang ditulis dengan dua angka 0–9 dan A–F.'],
   unpack: ['Buka Paket', 'Paket datang hanya berlabel heksa. Awalan bit kotak pertama memberi tahu ukuran paket: 0 berarti 1 kotak, 110 berarti 2 kotak, 1110 berarti 3 kotak, dan 11110 berarti 4 kotak. Kotak lanjutan selalu diawali 10. Buka kotak pertama, tentukan berapa kotak untuk satu karakter, lalu tebak karakternya.'],
   lost: ['Paket Hilang', 'Satu kotak hilang di perjalanan sehingga ada karakter yang rusak. Ingat, kotak lanjutan selalu diawali 10. Buka paket satu per satu. Jika kotak yang seharusnya lanjutan tidak diawali 10, tandai karakter itu rusak dan lanjutkan ke karakter berikutnya. Berhasil jika semua karakter yang utuh terbaca.'],
-  ship: ['Ongkos Kirim', 'Dimas mengirim status yang mencampur huruf Latin, aksara Jawa, dan emoji. Ongkos kirim dihitung per byte. Banyak kotak bergantung pada titik kodenya: sampai U+007F 1 kotak, sampai U+07FF 2 kotak, sampai U+FFFF 3 kotak, dan di atasnya 4 kotak. Taruh setiap kartu karakter di nampan yang sesuai, lalu tekan Timbang.'],
-  clock: ['Jam 8 Bit', 'Sensor ruang pembeku mengirim suhu dalam 8 bit, yang hanya memiliki 256 pola. Dengan aturan komplemen dua, pola 0 sampai 127 berarti bilangan positif dan pola 128 sampai 255 berarti −128 sampai −1, sehingga suhu di bawah nol bisa dikirim. Jam 256 posisi menunjukkan kedua arti itu. Putar token sampai pola bitnya sesuai suhu yang diminta, lalu tekan Kirim.'],
+  ship: ['Ongkos Kirim', 'Dimas mengirim status yang mencampur huruf Latin, aksara Jawa, dan emoji. Ongkos kirim dihitung per byte. Jumlah kotaknya bergantung pada titik kodenya. Sampai U+007F perlu 1 kotak, sampai U+07FF 2 kotak, sampai U+FFFF 3 kotak, dan di atasnya 4 kotak. Taruh setiap kartu karakter di nampan yang sesuai, lalu tekan Timbang.'],
+  clock: ['Jam 8 Bit', 'Sensor ruang pembeku mengirim suhu dalam 8 bit, yang hanya memiliki 256 pola. Dengan aturan komplemen dua, pola 0 sampai 127 berarti bilangan positif dan pola 128 sampai 255 berarti −128 sampai −1, sehingga suhu di bawah nol bisa dikirim. Jam 256 posisi menunjukkan kedua arti itu. Putar token sampai pola bitnya sesuai dengan suhu yang diminta, lalu tekan Kirim.'],
   sum: ['Jam 8 Bit: Penjumlahan', 'Menjumlah di jam 8 bit berarti memutar token ke depan sebanyak angka yang ditambahkan. Karena hanya ada 256 posisi, token yang melewati puncak kembali ke awal, dan nilai bertandanya bisa melompat dari positif ke negatif. Putar token sesuai tugas, lalu amati apa yang terjadi ketika token melewati puncak dan dasar jam.'],
-  frac: ['Mesin Pengganda', 'Sensor juga mengirim angka pecahan, misalnya 0,625, yang harus disimpan dalam biner. Caranya: kalikan pecahan dengan 2. Jika hasilnya 1 atau lebih, bit 1 keluar dan angka 1 dibuang. Jika kurang dari 1, bit 0 keluar. Ulangi dengan sisanya. Bit yang keluar berurutan adalah pecahan binernya.'],
-  boss: ['Emoji Keluarga', 'Emoji keluarga tampak satu gambar, tetapi tersusun dari 5 titik kode: tiga emoji orang yang direkatkan dua ZWJ (penyambung tidak terlihat). Taruh setiap kartu di nampan sesuai banyak kotaknya, lalu tekan Timbang. Berhasil jika total byte paket emoji ini tepat.'],
+  frac: ['Mesin Pengganda', 'Sensor juga mengirim angka pecahan, misalnya 0,625, yang harus disimpan dalam biner. Caranya, kalikan pecahan dengan 2. Jika hasilnya 1 atau lebih, bit 1 keluar dan angka 1 dibuang. Jika kurang dari 1, bit 0 keluar. Ulangi dengan sisanya. Bit yang keluar berurutan adalah pecahan binernya.'],
+  boss: ['Emoji Keluarga', 'Emoji keluarga tampak satu gambar, tetapi tersusun dari 5 titik kode: tiga emoji orang yang direkatkan dua ZWJ (penyambung tidak terlihat). Taruh setiap kartu di nampan yang sesuai dengan jumlah kotaknya, lalu tekan Timbang. Berhasil jika total byte paket emoji ini tepat.'],
 };
 
 export default {
@@ -466,10 +466,10 @@ export default {
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid mengubah titik kode Unicode ke byte UTF-8 dan sebaliknya, menghitung ukuran teks campuran aksara dan emoji, menyimpan bilangan negatif dengan komplemen dua dan mengenali luapan, serta menjelaskan mengapa 0,1 + 0,2 tidak tepat 0,3.',
+  goal: 'Murid mengubah titik kode Unicode ke byte UTF-8 dan sebaliknya, serta menghitung ukuran teks campuran aksara dan emoji. Murid juga menyimpan bilangan negatif dengan komplemen dua, mengenali luapan, dan menjelaskan mengapa 0,1 + 0,2 tidak tepat 0,3.',
   extraModes: [
-    { id: 'pengurai', icon: '🔤', label: 'Pengurai UTF-8', desc: 'Pilih atau ketik karakter untuk melihat titik kode, bit, dan byte. Atau masukkan byte heksadesimal untuk dibaca balik, lengkap dengan penanda byte tidak sah.', create: createParser },
-    { id: 'jam', icon: '🕛', label: 'Jam Komplemen Dua', desc: 'Lingkaran 256 posisi: nilai tanpa tanda dan bertanda untuk setiap pola 8 bit, dan penjumlahan sebagai langkah berputar.', create: createClock },
+    { id: 'pengurai', icon: '🔤', label: 'Pengurai UTF-8', desc: 'Pilih atau ketik karakter untuk melihat titik kode, bit, dan byte. Kamu juga bisa memasukkan byte heksadesimal untuk dibaca balik, dan byte yang tidak sah akan ditandai.', create: createParser },
+    { id: 'jam', icon: '🕛', label: 'Jam Komplemen Dua', desc: 'Lingkaran 256 posisi ini menunjukkan nilai tanpa tanda dan bertanda untuk setiap pola 8 bit. Penjumlahan menjadi langkah berputar.', create: createClock },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act aksara-unicode kpb-main' });
@@ -491,8 +491,8 @@ export default {
         shipRound(wrap, ctx, {
           groups: [['Hanacaraka'], [' = '], ['ꦲ'], ['ꦤ'], ['ꦕ'], ['ꦫ'], ['ꦏ'], [' '], ['🙂']],
           after: [
-            { q: 'Berapa byte UTF-8 status ini?', opts: [['33 byte', true], ['20 byte'], ['80 byte'], ['24 byte']], hint: 'Jumlahkan isi nampan: karakter × kotak.', end: '33 byte untuk 20 titik kode. Dalam UTF-32 setiap titik kode 4 byte: 20 × 4 = 80 byte.' },
-            { q: 'Batas status 100 byte. Berapa yang muat?', opts: [['33 aksara Jawa atau 100 huruf Latin', true], ['100 aksara Jawa'], ['25 aksara Jawa atau 100 huruf Latin'], ['50 aksara Jawa atau 50 huruf Latin']], hint: 'Aksara Jawa 3 byte, huruf Latin 1 byte.', end: '100 ÷ 3 = 33 aksara Jawa, atau 100 huruf Latin. Batas dalam byte merugikan aksara Nusantara.' },
+            { q: 'Berapa byte UTF-8 status ini?', opts: [['33 byte', true], ['20 byte'], ['80 byte'], ['24 byte']], hint: 'Jumlahkan isi nampan: karakter × kotak.', end: 'Status ini memerlukan 33 byte untuk 20 titik kode. Dalam UTF-32, setiap titik kode memerlukan 4 byte, jadi 20 × 4 = 80 byte.' },
+            { q: 'Batas status adalah 100 byte. Berapa status yang muat?', opts: [['33 aksara Jawa atau 100 huruf Latin', true], ['100 aksara Jawa'], ['25 aksara Jawa atau 100 huruf Latin'], ['50 aksara Jawa atau 50 huruf Latin']], hint: 'Aksara Jawa 3 byte, huruf Latin 1 byte.', end: '100 ÷ 3 = 33 aksara Jawa, atau 100 huruf Latin. Batas dalam byte merugikan aksara Nusantara.' },
           ],
           done: () => next(4200),
         });
@@ -506,7 +506,7 @@ export default {
         head('sum', 4);
         clockRound(wrap, ctx, [
           { kind: 'jumlah', at: 238, add: 25 },
-          { kind: 'jumlah', at: 100, add: 50, opts: [['−106', true, '100 + 50 = 150 tidak muat di −128..127, jadi terbaca 150 − 256 = −106. Luapan!'], ['150'], ['127'], ['−150']] },
+          { kind: 'jumlah', at: 100, add: 50, opts: [['−106', true, '100 + 50 = 150 tidak muat di antara −128 dan 127, jadi terbaca 150 − 256 = −106. Terjadi luapan!'], ['150'], ['127'], ['−150']] },
         ], () => next(4200));
       } else if (r === 4) { head('frac', 5); doublerRound(wrap, ctx, 625, () => next()); }
       else if (r === 8) { head('frac', 5); doublerRound(wrap, ctx, 100, () => next(5200)); }
@@ -516,8 +516,8 @@ export default {
         shipRound(wrap, ctx, {
           groups: [['👨'], ['‍', 'ZWJ'], ['👩'], ['‍', 'ZWJ'], ['👧']],
           after: [
-            { q: 'Berapa byte UTF-8 emoji keluarga ini?', opts: [['18 byte', true], ['4 byte'], ['20 byte'], ['12 byte']], hint: 'Tiga emoji × 4 kotak + dua ZWJ × 3 kotak.', end: '3 × 4 + 2 × 3 = 18 byte untuk satu gambar.' },
-            { q: 'Nama grup dibatasi 10 titik kode. Berapa emoji keluarga yang muat?', opts: [['2', true], ['10'], ['1'], ['3']], hint: 'Satu emoji keluarga = 5 titik kode.', end: '10 ÷ 5 = 2. Batas 10 titik kode hanya memuat 2 emoji keluarga, walaupun tampak seperti 2 gambar saja.' },
+            { q: 'Berapa byte UTF-8 emoji keluarga ini?', opts: [['18 byte', true], ['4 byte'], ['20 byte'], ['12 byte']], hint: 'Tiga emoji × 4 kotak + dua ZWJ × 3 kotak.', end: 'Satu gambar ini memerlukan 3 × 4 + 2 × 3 = 18 byte.' },
+            { q: 'Nama grup dibatasi 10 titik kode. Berapa emoji keluarga yang muat?', opts: [['2', true], ['10'], ['1'], ['3']], hint: 'Satu emoji keluarga terdiri dari 5 titik kode.', end: '10 ÷ 5 = 2. Batas 10 titik kode hanya memuat 2 emoji keluarga, walaupun tampak seperti 2 gambar saja.' },
           ],
           done: () => next(4600),
         });
@@ -598,7 +598,7 @@ function createClock(root, ctx) {
           el('b', null, 'Pola 8 bit (ketuk untuk membalik bit)'),
           bitRow(bits, (i) => { bits = bits.slice(0, i) + (bits[i] === '1' ? '0' : '1') + bits.slice(i + 1); path = null; draw(); }),
           el('p', { class: 'reveal info' }, `Tanpa tanda: ${parseInt(bits, 2)} · Bertanda: ${v}`),
-          el('div', { class: 'seg' }, [['−n: balik dan tambah 1', () => { bits = toBits(-v === 128 ? -128 : -v); path = null; }], ['Nol', () => { bits = '00000000'; path = null; }]].map(([l, fn]) => onTap(el('button', { class: 'seg-btn', type: 'button' }, l), () => { fn(); draw(); }))),
+          el('div', { class: 'seg' }, [['−n, yaitu balik dan tambah 1', () => { bits = toBits(-v === 128 ? -128 : -v); path = null; }], ['Nol', () => { bits = '00000000'; path = null; }]].map(([l, fn]) => onTap(el('button', { class: 'seg-btn', type: 'button' }, l), () => { fn(); draw(); }))),
           el('b', null, `Tambahkan ${add >= 0 ? '+' : ''}${add}`),
           el('div', { class: 'seg' }, [-50, -10, -1, 1, 10, 25, 50, 100].map((x) => onTap(el('button', { class: `seg-btn ${add === x ? 'on' : ''}`, type: 'button' }, `${x > 0 ? '+' : ''}${x}`), () => { add = x; draw(); }))),
           button('Putar ➜', () => { path = [parseInt(bits, 2), add, v, sum, wrapAround]; bits = toBits(sum); draw(); }, 'primary'),

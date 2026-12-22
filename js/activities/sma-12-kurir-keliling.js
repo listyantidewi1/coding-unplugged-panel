@@ -130,7 +130,7 @@ function routeBoard(host, ctx, { map: m, rule = 'bebas', start = 'G', table = tr
       if (m.d(last, c) > min) {
         const best = m.ids.filter((x) => !route.includes(x) && m.d(last, x) === min);
         ctx.mistake(); shake(box);
-        say(info, 'bad', `Dari ${last}, kota terdekat yang belum didatangi: ${best.join(' atau ')} (${min} km), bukan ${c} (${m.d(last, c)} km).`);
+        say(info, 'bad', `Dari ${last}, kota terdekat yang belum didatangi adalah ${best.join(' atau ')} (${min} km), bukan ${c} (${m.d(last, c)} km).`);
         if (onBad) onBad(c, m.d(last, c) - min);
         return;
       }
@@ -149,17 +149,17 @@ function routeBoard(host, ctx, { map: m, rule = 'bebas', start = 'G', table = tr
 export default {
   id: 'sma-12-kurir-keliling',
   title: 'Kurir Keliling Enam Kota',
-  topic: 'Perjalanan pedagang keliling: tetangga terdekat, mencoba semua rute, dan 2-opt',
+  topic: 'Perjalanan pedagang keliling dengan tetangga terdekat, mencoba semua rute, dan 2-opt',
   jenjang: 'sma',
   age: '16–18 th',
   icon: '🛵',
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid menghitung banyak rute dengan aturan perkalian, menjalankan heuristik tetangga terdekat, mencari rute terpendek, membandingkan hasil heuristik dengan rute terpendek, memperbaiki rute dengan membalik ruas yang bersilangan, dan menjelaskan pertumbuhan (n − 1)! : 2.',
+  goal: 'Murid menghitung jumlah rute dengan aturan perkalian, menjalankan heuristik tetangga terdekat, dan membandingkan hasilnya dengan rute terpendek. Murid juga memperbaiki rute dengan membalik ruas yang bersilangan dan menjelaskan pertumbuhan (n − 1)! : 2.',
   extraModes: [
     { id: 'peta', icon: '🗺️', label: 'Peta Rute', desc: 'Gambar rute sendiri, jalankan tetangga terdekat dari kota mana pun, perbaiki dengan 2-opt, tunjukkan rute terpendek, dan buat peta acak 5–10 kota.', create: createMap },
-    { id: 'giliran', icon: '🔁', label: 'Rute Bergiliran', desc: 'Tim bergantian menambah satu kota ke rute bersama. Panjang ruas yang ditambahkan menjadi skor tim, skor terkecil menang.', create: createTeams },
+    { id: 'giliran', icon: '🔁', label: 'Rute Bergiliran', desc: 'Tim bergantian menambah satu kota ke rute bersama. Panjang ruas yang ditambahkan menjadi skor tim, dan skor terkecil menang.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kurir-keliling kr-main' });
@@ -178,39 +178,39 @@ export default {
       if (r === 0) {
         head(1, 'Kurir Malas', 'Kurir mengantar paket dari Gudang ke lima kota lalu pulang ke Gudang. Tangki motornya hanya cukup 70 km, jadi rutenya harus pendek. Kurir malas selalu pergi ke kota terdekat yang belum didatangi. Ketuk kota-kotanya sesuai cara kurir malas, lalu pulang ke Gudang, dan lihat apakah bensinnya cukup.');
         courier(wrap, ctx, { map: PETA, tank: 70, rule: 'nn', onEnd(e) {
-          if (e.stalled) say(e.msg, 'bad', `Mogok! Rute ${fmtRoute(e.route)} membutuhkan ${tourLen(PETA, e.route)} km. Bensin habis di ruas ${e.at}, ${e.short} km sebelum ${e.home}.`);
+          if (e.stalled) say(e.msg, 'bad', `Motornya mogok! Rute ${fmtRoute(e.route)} membutuhkan ${tourLen(PETA, e.route)} km. Bensinnya habis di ruas ${e.at}, ${e.short} km sebelum ${e.home}.`);
           next(4200);
         } });
       } else if (r === 1 || r === 7 || r === 9) {
         const m = r === 1 ? PETA : MAPS[r]; const tank = r === 1 ? 70 : tankFor(m); const best = shortest(m).best;
-        head(r === 1 ? 2 : r === 7 ? 6 : 8, 'Rute Hemat Bensin', `Susun rute sendiri yang mendatangi semua kota lalu kembali ke Gudang. Tangki ${tank} km, jadi total jarak rute tidak boleh melebihi ${tank} km.${r > 1 ? ' Peta baru!' : ''}`);
+        head(r === 1 ? 2 : r === 7 ? 6 : 8, 'Rute Hemat Bensin', `Susun rute sendiri yang mendatangi semua kota lalu kembali ke Gudang. Tangkinya hanya cukup untuk ${tank} km, jadi total jarak rute tidak boleh melebihi ${tank} km.${r > 1 ? ' Peta baru!' : ''}`);
         courier(wrap, ctx, { map: m, tank, onEnd(e) {
-          if (e.stalled) { ctx.mistake(); say(e.msg, 'bad', `Mogok di ruas ${e.at}! Coba rute lain.`); setTimeout(e.reset, 2200); return; }
+          if (e.stalled) { ctx.mistake(); say(e.msg, 'bad', `Motornya mogok di ruas ${e.at}! Coba rute yang lain.`); setTimeout(e.reset, 2200); return; }
           const n = e.len === best ? 3 : e.len - best <= 3 ? 2 : 1;
-          e.msg.replaceChildren(stars(n), ` Sampai! ${e.len} km, sisa bensin ${tank - e.len} km.${n < 3 ? ` Rute terpendek ${best} km.` : ' Ini rute terpendek!'}`);
+          e.msg.replaceChildren(stars(n), ` Kurir sampai! Rutenya ${e.len} km, dan sisa bensinnya cukup untuk ${tank - e.len} km.${n < 3 ? ` Rute terpendek adalah ${best} km.` : ' Ini rute terpendek!'}`);
           e.msg.className = 'reveal';
           next(3800);
         } });
       } else if (r === 2 || r === 3) {
         const [a, z] = r === 2 ? ['A', 'E'] : ['D', 'E'];
         const best = r === 2 ? 65 : 68;
-        head(r + 1, 'Bagi Tugas', `Untuk lima kota ada 60 rute berbeda, jadi kelasmu membagi tugas untuk mencoba semuanya. Timmu memegang kantong (${a}, ${z}): 6 rute yang kota keduanya ${a} dan kota terakhirnya ${z}. Temukan rute terpendek di kantongmu.`);
+        head(r + 1, 'Bagi Tugas', `Untuk lima kota ada 60 rute berbeda, jadi kelasmu membagi tugas untuk mencoba semuanya. Timmu memegang kantong (${a}, ${z}), yaitu 6 rute yang kota keduanya ${a} dan kota terakhirnya ${z}. Temukan rute terpendek di kantongmu.`);
         const tried = new Map();
         const log = el('div', { class: 'kr-kantong' });
-        const drawLog = () => log.replaceChildren(el('small', null, `Kantong (${a}, ${z}): ${tried.size} dari 6 rute dicoba`), ...[...tried].sort((p, q) => p[1] - q[1]).map(([k, v]) => el('span', { class: v === best ? 'terbaik' : '' }, `${k} = ${v} km`)));
+        const drawLog = () => log.replaceChildren(el('small', null, `Kantong (${a}, ${z}), ${tried.size} dari 6 rute sudah dicoba`), ...[...tried].sort((p, q) => p[1] - q[1]).map(([k, v]) => el('span', { class: v === best ? 'terbaik' : '' }, `${k} = ${v} km`)));
         drawLog();
         courier(wrap, ctx, { map: PETA, pocket: [a, z], side: log, onEnd(e) {
           tried.set(fmtRoute(e.route), e.len); drawLog();
-          if (e.len === best) { say(e.msg, '', `${e.len} km: terpendek di kantong (${a}, ${z}). Gabungkan hasil 10 kantong, dan kelas menemukan rute terpendek dari 60 rute.`); next(4200); return; }
-          say(e.msg, 'bad', `${e.len} km. Masih ada rute lebih pendek di kantong ini.`); setTimeout(e.reset, 1600);
+          if (e.len === best) { say(e.msg, '', `Rutenya ${e.len} km, dan ini yang terpendek di kantong (${a}, ${z}). Jika hasil 10 kantong digabungkan, kelasmu menemukan rute terpendek dari 60 rute.`); next(4200); return; }
+          say(e.msg, 'bad', `Rutenya ${e.len} km. Masih ada rute yang lebih pendek di kantong ini.`); setTimeout(e.reset, 1600);
         } });
       } else if (r === 4 || r === 5) {
         const s = r === 4 ? 'D' : 'E';
-        head(r + 1, 'Mulai dari Kota Lain', `Hasil kurir malas bergantung pada kota tempat ia mulai. Kini ia berangkat dari ${PETA.kota[s][0]} (${s}), dengan tangki 70 km. Ketuk kota terdekat berikutnya sampai semua didatangi. Apakah rutenya lebih hemat daripada jika mulai dari Gudang (86 km)?`);
+        head(r + 1, 'Mulai dari Kota Lain', `Hasil kurir malas bergantung pada kota tempat ia mulai. Sekarang ia berangkat dari ${PETA.kota[s][0]} (${s}), dengan tangki 70 km. Ketuk kota terdekat berikutnya sampai semua didatangi. Apakah rutenya lebih hemat daripada jika mulai dari Gudang (86 km)?`);
         courier(wrap, ctx, { map: PETA, tank: 70, rule: 'nn', start: s, onEnd(e) {
           const len = tourLen(PETA, e.route);
-          if (e.stalled) say(e.msg, 'bad', `Mogok ${e.short} km sebelum ${e.home}: rute ini ${len} km. Mulai dari kota lain tidak selalu menolong.`);
-          else say(e.msg, '', `${len} km, sampai! Ditulis dari Gudang: ${fmtRoute(rotateTo(e.route))}. Sama dengan rute terpendek, tetapi itu kebetulan.`);
+          if (e.stalled) say(e.msg, 'bad', `Motornya mogok ${e.short} km sebelum ${e.home}, karena rute ini ${len} km. Mulai dari kota lain tidak selalu menolong.`);
+          else say(e.msg, '', `Kurir sampai dengan rute ${len} km! Jika ditulis dari Gudang, rutenya ${fmtRoute(rotateTo(e.route))}. Rute ini sama dengan rute terpendek, tetapi itu kebetulan.`);
           next(4200);
         } });
       } else {
@@ -287,13 +287,13 @@ function courier(host, ctx, { map: m, tank = null, rule = 'bebas', start = 'G', 
     const ok = allowed();
     if (!ok.includes(c)) {
       shake(svg);
-      if (c === route[0]) say(msg, 'bad', 'Datangi semua kota dulu, baru pulang.');
+      if (c === route[0]) say(msg, 'bad', 'Datangi semua kota dulu, lalu pulang.');
       else if (pocket && c === pocket[1]) say(msg, 'bad', `${c} adalah kota terakhir di kantong ini. Datangi kota lain dulu.`);
       return;
     }
     if (rule === 'nn') {
       const min = Math.min(...ok.map((x) => m.d(here, x)));
-      if (m.d(here, c) > min) { ctx.mistake(); shake(svg); say(msg, 'bad', `Kurir malas tidak ke ${c} (${m.d(here, c)} km). Kota terdekat dari ${here}: ${ok.filter((x) => m.d(here, x) === min).join(' atau ')} (${min} km).`); return; }
+      if (m.d(here, c) > min) { ctx.mistake(); shake(svg); say(msg, 'bad', `Kurir malas tidak ke ${c} (${m.d(here, c)} km). Kota terdekat dari ${here} adalah ${ok.filter((x) => m.d(here, x) === min).join(' atau ')} (${min} km).`); return; }
     }
     msg.className = 'reveal hint';
     go(c);
@@ -328,8 +328,8 @@ function untangle(host, ctx, m, route, done) {
         finished = !crossings(m, r).length; picked = [];
         const len = tourLen(m, r);
         draw();
-        if (finished) { ctx.sound.good(); say(msg, '', `Terurai! ${fmtRoute(r)} = ${len} km, hemat ${before - len} km. Membalik urutan kota di antara dua ruas yang bersilangan disebut 2-opt.`); done(len, before); }
-        else { say(msg, '', `${len} km. Masih ada ruas yang bersilangan: urai lagi.`); cross.splice(0, cross.length, ...crossings(m, r)); }
+        if (finished) { ctx.sound.good(); say(msg, '', `Ruasnya sudah terurai! Rute ${fmtRoute(r)} panjangnya ${len} km, jadi hemat ${before - len} km. Membalik urutan kota di antara dua ruas yang bersilangan disebut 2-opt.`); done(len, before); }
+        else { say(msg, '', `Rutenya sekarang ${len} km. Masih ada ruas yang bersilangan, jadi urai lagi.`); cross.splice(0, cross.length, ...crossings(m, r)); }
       }, 700);
     }
   });
@@ -351,7 +351,7 @@ function createMap(root, ctx) {
     host.replaceChildren();
     b = routeBoard(host, ctx, { map: m, onDone: (t) => { const s = shortest(m).best; if (t === s) ctx.sound.win(); say(out, t === s ? '' : 'bad', `${t} km${t === s ? ': terpendek!' : `; terpendek ${s} km`}.`); } });
     out.textContent = `${m.ids.length} kota: ${fmtNum(countRoutes(m.ids.length))} rute berbeda.`;
-    starts.replaceChildren('Tetangga terdekat dari: ', ...m.ids.map((c) => onTap(el('button', { class: 'seg-btn', type: 'button' }, c), () => { const r = rotateTo(nearest(m, c)); b.set(r); say(out, '', `Tetangga terdekat dari ${c}: ${tourLen(m, r)} km (ditulis dari gudang).`); })));
+    starts.replaceChildren('Tetangga terdekat dari: ', ...m.ids.map((c) => onTap(el('button', { class: 'seg-btn', type: 'button' }, c), () => { const r = rotateTo(nearest(m, c)); b.set(r); say(out, '', `Rute tetangga terdekat dari ${c} panjangnya ${tourLen(m, r)} km (ditulis dari gudang).`); })));
   }
   tools.append(
     onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Peta contoh'), () => { m = PETA; reset(); }),
@@ -360,12 +360,12 @@ function createMap(root, ctx) {
     onTap(el('button', { class: 'seg-btn', type: 'button' }, '+'), () => { k = Math.min(9, k + 1); m = randomMap(ctx.rand, k); reset(); }),
     onTap(el('button', { class: 'seg-btn', type: 'button' }, '↩️ Ulang'), () => { b.reset(); out.textContent = ''; }),
     onTap(el('button', { class: 'seg-btn', type: 'button' }, '🔧 Perbaiki (2-opt)'), () => {
-      if (!b.done) { say(out, 'bad', 'Lengkapi rute dulu.'); return; }
+      if (!b.done) { say(out, 'bad', 'Lengkapi rutenya dulu.'); return; }
       const mv = twoOpt(m, b.route);
       if (!mv) { say(out, '', `Tidak ada pembalikan yang memperpendek rute (${tourLen(m, b.route)} km). 2-opt berhenti di sini.`); return; }
       b.set(mv.route); say(out, '', `Balik ${b.route.slice(mv.i + 1, mv.j + 1).reverse().join('–')}: hemat ${mv.gain} km, sekarang ${tourLen(m, mv.route)} km.`);
     }),
-    onTap(el('button', { class: 'seg-btn', type: 'button' }, '🏁 Terpendek'), () => { const s = shortest(m); b.set(s.route); say(out, '', `Terpendek: ${fmtRoute(s.route)} = ${s.best} km, dicari di antara ${fmtNum(countRoutes(m.ids.length))} rute.`); }));
+    onTap(el('button', { class: 'seg-btn', type: 'button' }, '🏁 Terpendek'), () => { const s = shortest(m); b.set(s.route); say(out, '', `Rute terpendeknya ${fmtRoute(s.route)} dengan ${s.best} km, dicari di antara ${fmtNum(countRoutes(m.ids.length))} rute.`); }));
   wrap.append(el('p', { class: 'prompt' }, 'Peta rute kurir'), tools, starts, host, out);
   reset();
 }
@@ -380,7 +380,7 @@ function createTeams(root, ctx) {
     const pts = Array(n).fill(0);
     let team = 0;
     const head = el('div');
-    const msg = el('p', { class: 'reveal hint' }, 'Ketuk satu kota untuk ditambahkan ke rute. Panjang ruasnya menjadi skor timmu: makin kecil makin baik.');
+    const msg = el('p', { class: 'reveal hint' }, 'Ketuk satu kota untuk ditambahkan ke rute. Panjang ruasnya menjadi skor timmu, dan makin kecil makin baik.');
     const drawHead = () => head.replaceChildren(scoreBar(pts, team, ' km'), el('p', { class: 'prompt' }, `Giliran Tim ${team + 1}`));
     wrap.replaceChildren(head);
     drawHead();
@@ -392,7 +392,7 @@ function createTeams(root, ctx) {
         const back = m.d(rt[rt.length - 1], 'G');
         pts[team] += back;
         const s = shortest(m).best;
-        say(msg, '', `Tim ${team + 1} menempuh ruas kembali ke gudang (${back} km). Rute bersama ${t} km, terpendek ${s} km.`);
+        say(msg, '', `Tim ${team + 1} menempuh ruas kembali ke gudang (${back} km). Rute bersama panjangnya ${t} km, sedangkan yang terpendek ${s} km.`);
         setTimeout(() => finishBoard(wrap, ctx, { title: `Rute bersama ${t} km; terpendek ${s} km.`, pts, unit: 'km', low: true, again: () => pickTeams(wrap, 'Rute Bergiliran', start) }), 3200);
       },
     });

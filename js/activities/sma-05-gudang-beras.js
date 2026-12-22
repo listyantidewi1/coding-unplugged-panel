@@ -68,7 +68,7 @@ function board(host, ctx, { arr, rule = 'bebas', onDone, onRound, speed = 170 })
     if (want !== null && i - g[0] !== want) {
       ctx.mistake();
       shake(row);
-      say(info, 'bad', rule === 'pertama' ? `Aturannya: pivot adalah karung pertama di kelompok (${group[0]}).` : group.length < 3 ? `Kelompok 2 karung memakai karung pertama (${group[0]}).` : `Lihat pertama, tengah, dan terakhir: ${[0, Math.floor((group.length - 1) / 2), group.length - 1].map((k) => group[k]).join(', ')}. Yang beratnya di tengah: ${group[want]}.`);
+      say(info, 'bad', rule === 'pertama' ? `Menurut aturannya, pivot adalah karung pertama di kelompok (${group[0]}).` : group.length < 3 ? `Kelompok 2 karung memakai karung pertama (${group[0]}).` : `Lihat karung pertama, tengah, dan terakhir, yaitu ${[0, Math.floor((group.length - 1) / 2), group.length - 1].map((k) => group[k]).join(', ')}. Yang beratnya di tengah adalah ${group[want]}.`);
       return;
     }
     run(g, i - g[0]);
@@ -182,7 +182,7 @@ function regu(host, ctx, { arr, pick = 'pertama', auto = false, manual = false, 
     const want = pick === 'pertama' || gr.length < 3 ? 0 : pick === 'tengah3' ? median3Index(gr) : null;
     if (want !== null && i - g[0] !== want) {
       ctx.mistake(); shake(row);
-      say(info, 'bad', pick === 'pertama' ? `Aturan hari ini: pivot adalah karung pertama di kelompok yang menyala (${gr[0]}).` : gr.length < 3 ? `Kelompok 2 karung memakai karung pertama (${gr[0]}).` : `Bandingkan tiga karung yang menyala: ${mid3(g).map((k) => gr[k]).join(', ')}. Pivot adalah yang beratnya di tengah: bukan yang paling ringan, bukan yang paling berat.`);
+      say(info, 'bad', pick === 'pertama' ? `Menurut aturan hari ini, pivot adalah karung pertama di kelompok yang menyala (${gr[0]}).` : gr.length < 3 ? `Kelompok 2 karung memakai karung pertama (${gr[0]}).` : `Bandingkan tiga karung yang menyala, yaitu ${mid3(g).map((k) => gr[k]).join(', ')}. Pivot adalah karung yang beratnya di tengah, jadi bukan yang paling ringan dan bukan yang paling berat.`);
       return;
     }
     start(g, i - g[0]);
@@ -192,7 +192,7 @@ function regu(host, ctx, { arr, pick = 'pertama', auto = false, manual = false, 
     const gr = items.slice(lo, hi).map((x) => x.w);
     pivotI = lo + p;
     lanes = { lo, hi, pivot: gr[p], queue: gr.filter((_, k) => k !== p), idx: gr.map((_, k) => k).filter((k) => k !== p), k: 0, kiri: [], kanan: [] };
-    say(info, 'info', manual ? `Pivot ${gr[p]} kg. Setiap karung naik ke timbangan (1 kupon), lalu kirim ke lajur yang tepat.` : `Pivot ${gr[p]} kg. Regu menimbang ${gr.length - 1} karung lain, satu kupon per timbangan.`);
+    say(info, 'info', manual ? `Pivotnya ${gr[p]} kg. Setiap karung naik ke timbangan dengan 1 kupon. Kirim karung itu ke lajur yang tepat.` : `Pivotnya ${gr[p]} kg. Regu menimbang ${gr.length - 1} karung lain dengan satu kupon untuk setiap timbangan.`);
     weigh();
   }
   function weigh() {
@@ -210,11 +210,11 @@ function regu(host, ctx, { arr, pick = 'pertama', auto = false, manual = false, 
     if (!lanes || lanes.k >= lanes.queue.length || (!machine && !manual)) return;
     const w = lanes.queue[lanes.k];
     const want = w < lanes.pivot ? 'kiri' : 'kanan';
-    if (side !== want) { ctx.mistake(); shake(scale); say(info, 'bad', `${w} kg ${w < lanes.pivot ? 'lebih ringan' : 'lebih berat'} dari pivot ${lanes.pivot} kg: lajur ${want}.`); return; }
+    if (side !== want) { ctx.mistake(); shake(scale); say(info, 'bad', `${w} kg ${w < lanes.pivot ? 'lebih ringan' : 'lebih berat'} daripada pivot ${lanes.pivot} kg, jadi masuk ke lajur ${want}.`); return; }
     items[cmpI].side = side;
     lanes[side].push(w);
     lanes.k++;
-    if (manual) say(info, 'info', `${w} ke lajur ${side}.`);
+    if (manual) say(info, 'info', `Karung ${w} kg masuk ke lajur ${side}.`);
     if (manual) weigh(); else setTimeout(weigh, speed / 2);
   }
   function finish() {
@@ -232,7 +232,7 @@ function regu(host, ctx, { arr, pick = 'pertama', auto = false, manual = false, 
     drawScale();
     draw();
     const g = cur();
-    if (!g) { draw(); say(info, '', `Semua karung berjajar. Kupon terpakai: ${total}.`); if (onDone) onDone(total); return; }
+    if (!g) { draw(); say(info, '', `Semua karung sudah berjajar. Kupon yang terpakai ${total}.`); if (onDone) onDone(total); return; }
     say(info, 'info', `${pivot} kg sudah di tempatnya. Lanjut ke kelompok ${group(g).join(', ')} (kelompok kiri dulu).`);
     if (auto) setTimeout(() => { const gr = group(g); start(g, pick === 'tengah3' ? median3Index(gr) : 0); }, speed * 2);
   }
@@ -240,7 +240,7 @@ function regu(host, ctx, { arr, pick = 'pertama', auto = false, manual = false, 
   draw();
   drawScale();
   if (auto) setTimeout(() => { const g = cur(); start(g, pick === 'tengah3' ? median3Index(group(g)) : 0); }, 500);
-  else say(info, 'info', pick === 'pertama' ? 'Ketuk karung pertama di kelompok yang menyala untuk menancapkan bendera pivot.' : pick === 'tengah3' ? 'Tiga karung menyala bergaris. Ketuk yang beratnya di tengah sebagai pivot (memilih pivot tidak memakai kupon).' : 'Ketuk karung mana saja di kelompok yang menyala sebagai pivot.');
+  else say(info, 'info', pick === 'pertama' ? 'Ketuk karung pertama di kelompok yang menyala untuk menancapkan bendera pivot.' : pick === 'tengah3' ? 'Ada tiga karung menyala yang bergaris. Ketuk yang beratnya di tengah sebagai pivot. Memilih pivot tidak memakai kupon.' : 'Ketuk karung mana saja di kelompok yang menyala untuk dijadikan pivot.');
   return { get total() { return total; } };
 }
 
@@ -273,7 +273,7 @@ function fewestRound(wrap, ctx, { n, done }) {
       onTap(el('button', { class: `seg-btn ${mode === 'jajar' ? 'on' : ''}`, type: 'button', 'data-mode': 'jajar' }, '📏 Jajarkan'), () => { mode = 'jajar'; sel = []; draw(); }));
     fill(sacks, names.map((nm, i) => onTap(el('button', { class: `rh-karung ${sel.includes(i) ? 'pilih' : ''} ${order.includes(i) ? 'dipakai' : ''}`, type: 'button', 'data-s': nm },
       el('b', null, nm), el('span', null, finished ? `${kg[open[0][i]]} kg` : '? kg')), () => tap(i))));
-    fill(log, el('small', null, `Susunan yang masih mungkin: ${open.length} dari ${perms.length}`), facts.map(([a, b]) => el('span', null, `${names[a]} < ${names[b]}`)));
+    fill(log, el('small', null, `Susunan yang masih mungkin ada ${open.length} dari ${perms.length}`), facts.map(([a, b]) => el('span', null, `${names[a]} < ${names[b]}`)));
     fill(line, el('small', null, 'Jajaran:'), Array.from({ length: n }, (_, k) => el('span', { class: order[k] != null ? 'isi' : '' }, order[k] != null ? names[order[k]] : '·')),
       order.length && !finished ? onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Ulang'), () => { order = []; draw(); }) : null);
   };
@@ -292,7 +292,7 @@ function fewestRound(wrap, ctx, { n, done }) {
       const known = facts.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
       facts.push(lighterA ? [a, b] : [b, a]);
       ctx.sound.tap();
-      say(msg, known ? 'bad' : 'info', `${names[lighterA ? b : a]} lebih berat dari ${names[lighterA ? a : b]}.${known ? ' Timbangan ini sudah kamu ketahui: kupon terbuang.' : ''} ${open.length === 1 ? 'Kini hanya satu susunan yang mungkin. Jajarkan!' : `${open.length} susunan masih mungkin.`}`);
+      say(msg, known ? 'bad' : 'info', `${names[lighterA ? b : a]} lebih berat daripada ${names[lighterA ? a : b]}.${known ? ' Hasil timbangan ini sudah kamu ketahui, jadi kuponnya terbuang.' : ''} ${open.length === 1 ? 'Kini hanya satu susunan yang mungkin. Jajarkan!' : `Masih ada ${open.length} susunan yang mungkin.`}`);
       draw();
       return;
     }
@@ -306,7 +306,7 @@ function fewestRound(wrap, ctx, { n, done }) {
       ctx.mistake(); shake(line);
       const other = open.find((p) => !order.every((s, k) => p[s] === k));
       const alt = other ? names.map((_, s) => s).sort((x, y) => other[x] - other[y]).map((s) => names[s]).join(' < ') : '';
-      say(msg, 'bad', fits.length ? `Belum pasti: timbanganmu juga cocok dengan ${alt}. Timbang lagi.` : `Jajaran ini bertentangan dengan hasil timbangan.`);
+      say(msg, 'bad', fits.length ? `Belum pasti, karena timbanganmu juga cocok dengan ${alt}. Timbang lagi.` : `Jajaran ini bertentangan dengan hasil timbangan.`);
       order = [];
       setTimeout(draw, 1400);
       return;
@@ -315,7 +315,7 @@ function fewestRound(wrap, ctx, { n, done }) {
     ctx.sound.good();
     draw();
     const k = facts.length;
-    say(msg, '', `Benar. ${order.map((s) => `${names[s]} ${kg[open[0][s]]} kg`).join(' < ')}. ${k} timbangan; batas bawah ⌈log₂ ${n}!⌉ = ${lb}${k <= lb ? ', tidak bisa lebih hemat!' : '. Bisakah lebih hemat?'}`);
+    say(msg, '', `Benar. ${order.map((s) => `${names[s]} ${kg[open[0][s]]} kg`).join(' < ')}. Kamu memakai ${k} timbangan, dan batas bawahnya ⌈log₂ ${n}!⌉ = ${lb}${k <= lb ? ', jadi tidak bisa lebih hemat lagi!' : '. Bisakah lebih hemat?'}`);
     done(k);
   }
   draw();
@@ -330,7 +330,7 @@ function saboteurRound(wrap, ctx, { goal = 23, done }) {
   const slots = el('div', { class: 'rh-susun' });
   const pick = el('div', { class: 'seg rh-pool' });
   const host = el('div', { class: 'gb-papan' });
-  const msg = el('p', { class: 'reveal info' }, `Susun 10 karung untuk regu lawan. Mereka memakai nilai tengah dari tiga. Buat mereka memakai paling sedikit ${goal} kupon (susunan urut hanya 19).`);
+  const msg = el('p', { class: 'reveal info' }, `Susun 10 karung untuk regu lawan. Mereka memakai nilai tengah dari tiga. Buat mereka memakai paling sedikit ${goal} kupon. Susunan yang sudah urut hanya memakai 19 kupon.`);
   const draw = () => {
     fill(slots, Array.from({ length: 10 }, (_, k) => el('span', { class: seq[k] != null ? 'isi' : '' }, seq[k] != null ? String(seq[k]) : '·')));
     if (seq.length >= 10) { fill(pick); return; }
@@ -349,11 +349,11 @@ function saboteurRound(wrap, ctx, { goal = 23, done }) {
       tries++;
       if (total < goal) {
         ctx.mistake();
-        say(msg, 'bad', `Regu lawan hanya memakai ${total} kupon. ${tries > 1 ? 'Petunjuk: pastikan karung yang terlihat (pertama, tengah, terakhir) selalu memuat karung paling ringan, supaya pivotnya karung terkecil kedua.' : 'Coba susunan lain.'}`);
+        say(msg, 'bad', `Regu lawan hanya memakai ${total} kupon. ${tries > 1 ? 'Petunjuknya, pastikan karung yang terlihat (pertama, tengah, dan terakhir) selalu memuat karung paling ringan, supaya pivotnya adalah karung terkecil kedua.' : 'Coba susunan yang lain.'}`);
         setTimeout(() => { seq = []; host.replaceChildren(); draw(); }, 2600);
         return;
       }
-      say(msg, '', `Sabotase berhasil: ${total} kupon, ${total - 19} di atas kasus terbaik 19. ${total >= 25 ? 'Itu maksimum untuk nilai tengah dari tiga!' : 'Maksimumnya 25.'}`);
+      say(msg, '', `Sabotasenya berhasil! Regu lawan memakai ${total} kupon, yaitu ${total - 19} kupon di atas kasus terbaik 19. ${total >= 25 ? 'Itu jumlah terbanyak untuk nilai tengah dari tiga!' : 'Jumlah terbanyaknya adalah 25.'}`);
       done(total);
     } });
   }
@@ -362,9 +362,9 @@ function saboteurRound(wrap, ctx, { goal = 23, done }) {
 }
 
 const HEAD05 = {
-  pilah: ['Timbang dan Pilah', 'Regu gudang menjajarkan karung dari yang paling ringan. Setiap kali dua karung dibandingkan di timbangan, satu kupon tenaga disobek, dan sehari hanya ada 30 kupon. Caranya: pilih satu karung sebagai pivot (karung pembanding). Di misi ini pivot selalu karung pertama. Karung lain ditimbang dengan pivot, lalu dikirim ke lajur ringan atau berat. Ulangi pada setiap lajur sampai semua urut.'],
-  urut: ['Hari Sial: Kiriman Sudah Urut', 'Hari sial: karung datang sudah urut dari yang paling ringan. Regu tetap memakai karung pertama sebagai pivot (karung pembanding). Jalankan seperti Misi 1, lalu lihat apakah 30 kupon tenaga cukup dan mengapa.'],
-  tengah: ['Nilai Tengah dari Tiga', 'Siasat baru untuk memilih pivot (karung pembanding): lihat karung pertama, tengah, dan terakhir, lalu pilih yang beratnya di tengah. Pivot seperti ini membagi karung menjadi dua lajur yang lebih seimbang, sehingga kupon tenaga lebih hemat. Memilih pivot tidak memakai kupon.'],
+  pilah: ['Timbang dan Pilah', 'Regu gudang menjajarkan karung dari yang paling ringan. Setiap kali dua karung dibandingkan di timbangan, satu kupon tenaga disobek, dan sehari hanya ada 30 kupon. Caranya, pilih satu karung sebagai pivot (karung pembanding). Di misi ini pivot selalu karung pertama. Karung lain ditimbang dengan pivot, lalu dikirim ke lajur ringan atau berat. Ulangi pada setiap lajur sampai semua urut.'],
+  urut: ['Hari Sial: Kiriman Sudah Urut', 'Hari ini hari sial, karena karung datang sudah urut dari yang paling ringan. Regu tetap memakai karung pertama sebagai pivot (karung pembanding). Jalankan seperti Misi 1, lalu lihat apakah 30 kupon tenaga cukup dan mengapa.'],
+  tengah: ['Nilai Tengah dari Tiga', 'Ada siasat baru untuk memilih pivot (karung pembanding). Lihat karung pertama, tengah, dan terakhir, lalu pilih yang beratnya di tengah. Pivot seperti ini membagi karung menjadi dua lajur yang lebih seimbang, sehingga kupon tenaga lebih hemat. Memilih pivot tidak memakai kupon.'],
   bebas: ['Pilih Pivot Sendiri', 'Kamu bebas memilih pivot (karung pembanding) di setiap kelompok. Pivot terbaik membagi kelompok menjadi dua lajur yang hampir sama besar, karena itulah yang paling hemat kupon. Usahakan memakai kupon sesedikit mungkin.'],
   sedikit: ['Timbang Paling Sedikit', 'Kali ini berat karung tersembunyi. Timbangan hanya menunjukkan karung mana yang lebih berat, dan setiap timbangan memakai satu kupon. Timbang pasangan karung sampai hanya tersisa satu susunan yang mungkin, lalu jajarkan karung dari yang paling ringan. Berhasil jika jajarannya benar dengan timbangan sesedikit mungkin.'],
   boss: ['Penyabot', 'Sekarang kamu regu lawan yang ingin membuat regu gudang boros tenaga. Mereka selalu memilih pivot dengan siasat nilai tengah dari tiga. Susun 10 karung sedemikian rupa sehingga siasat itu memakai kupon sebanyak mungkin.'],
@@ -380,10 +380,10 @@ export default {
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid menjalankan quicksort sebagai regu gudang yang membayar satu kupon per penimbangan: memilah karung dengan pivot pertama, mengalami kasus terburuk pada kiriman urut, memakai nilai tengah dari tiga, memilih pivot sendiri menuju kasus terbaik T(n), membuktikan batas bawah log₂(n!) dengan timbangan tersembunyi, dan menyusun kiriman penyabot.',
+  goal: 'Murid menjalankan quicksort sebagai regu gudang yang membayar satu kupon untuk setiap penimbangan. Murid memilah karung dengan pivot pertama, mengalami kasus terburuk pada kiriman yang sudah urut, dan memakai nilai tengah dari tiga. Murid juga mencari kasus terbaik T(n), membuktikan batas bawah log₂(n!) dengan timbangan tersembunyi, dan menyusun kiriman penyabot.',
   extraModes: [
     { id: 'gudang', icon: '🏭', label: 'Lantai Gudang', desc: 'Pilih susunan karung (acak, urut, terbalik, contoh, atau ketik sendiri), lalu pilih pivot sendiri atau jalankan otomatis. Total dibandingkan dengan kasus terbaik dan batas bawah.', create: createFloor },
-    { id: 'giliran', icon: '🔁', label: 'Pivot Bergiliran', desc: 'Setiap tim mengurutkan susunan karung yang sama dengan memilih pivot sendiri. Perbandingan paling sedikit menang.', create: createTeams },
+    { id: 'giliran', icon: '🔁', label: 'Pivot Bergiliran', desc: 'Setiap tim mengurutkan susunan karung yang sama dengan memilih pivot sendiri. Tim dengan perbandingan paling sedikit menang.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act gudang-beras rh-main' });
@@ -401,13 +401,13 @@ export default {
       const floor = () => { const h = el('div', { class: 'gb-papan' }); wrap.append(h); return h; };
       const target = (arr, rule, goal) => {
         const h = floor();
-        const go = () => { h.replaceChildren(); regu(h, ctx, { arr, pick: rule, onDone(t) { if (t > goal) { ctx.mistake(); say(h.querySelector('.reveal'), 'bad', `${t} kupon, lebih dari ${goal}. Ulangi: pilih pivot yang membagi kelompok hampir sama besar.`); setTimeout(go, 2600); return; } say(h.querySelector('.reveal'), '', `${t} kupon: kasus terbaik untuk ${arr.length} karung adalah T(${arr.length}) = ${best(arr.length)}.`); next(4600); } }); };
+        const go = () => { h.replaceChildren(); regu(h, ctx, { arr, pick: rule, onDone(t) { if (t > goal) { ctx.mistake(); say(h.querySelector('.reveal'), 'bad', `Kamu memakai ${t} kupon, lebih dari ${goal}. Ulangi dan pilih pivot yang membagi kelompok hampir sama besar.`); setTimeout(go, 2600); return; } say(h.querySelector('.reveal'), '', `Kamu memakai ${t} kupon. Kasus terbaik untuk ${arr.length} karung adalah T(${arr.length}) = ${best(arr.length)}.`); next(4600); } }); };
         go();
       };
-      if (r === 0) { head('pilah', 1); regu(floor(), ctx, { arr: race ? KARUNG.slice(0, 7) : KARUNG, pick: 'pertama', manual: true, onDone: (t) => { if (!race) say(wrap.querySelector('.gb-papan .reveal'), '', `Semua berjajar dengan ${t} kupon (9 + 1 + 6 + 5 + 1 + 2 + 1). Kelompok k karung selalu membutuhkan k − 1 timbangan.`); next(5000); } }); }
-      else if (r === 1) { head('urut', 1); regu(floor(), ctx, { arr: URUT, pick: 'pertama', speed: 110, onEmpty: ({ fixed }) => { say(wrap.querySelector('.gb-papan .reveal'), '', `Kupon habis setelah 30 timbangan, baru ${fixed.join(', ')} di tempatnya. Lajur ringan selalu kosong: 9 + 8 + … + 1 = 45 kupon untuk selesai.`); next(6500); } }); }
+      if (r === 0) { head('pilah', 1); regu(floor(), ctx, { arr: race ? KARUNG.slice(0, 7) : KARUNG, pick: 'pertama', manual: true, onDone: (t) => { if (!race) say(wrap.querySelector('.gb-papan .reveal'), '', `Semua karung berjajar dengan ${t} kupon (9 + 1 + 6 + 5 + 1 + 2 + 1). Kelompok k karung selalu membutuhkan k − 1 timbangan.`); next(5000); } }); }
+      else if (r === 1) { head('urut', 1); regu(floor(), ctx, { arr: URUT, pick: 'pertama', speed: 110, onEmpty: ({ fixed }) => { say(wrap.querySelector('.gb-papan .reveal'), '', `Kupon habis setelah 30 timbangan, padahal baru ${fixed.join(', ')} yang berada di tempatnya. Lajur ringannya selalu kosong, jadi dibutuhkan 9 + 8 + … + 1 = 45 kupon untuk selesai.`); next(6500); } }); }
       else if (r === 2) { head('tengah', 2); regu(floor(), ctx, { arr: URUT, pick: 'tengah3', speed: 130, onDone: (t) => { say(wrap.querySelector('.gb-papan .reveal'), '', `Kiriman urut kini hanya ${t} kupon, bukan 45. Pivotnya 42, 26, 33, 56, 47, 63.`); next(5000); } }); }
-      else if (r === 3) { head('tengah', 2); regu(floor(), ctx, { arr: KARUNG, pick: 'tengah3', speed: 130, onDone: (t) => { say(wrap.querySelector('.gb-papan .reveal'), '', `${t} kupon, lebih hemat dari 25 dengan pivot pertama.`); next(5000); } }); }
+      else if (r === 3) { head('tengah', 2); regu(floor(), ctx, { arr: KARUNG, pick: 'tengah3', speed: 130, onDone: (t) => { say(wrap.querySelector('.gb-papan .reveal'), '', `Kamu memakai ${t} kupon, lebih hemat daripada 25 kupon dengan pivot pertama.`); next(5000); } }); }
       else if (r === 4) { head('sedikit', 4); fewestRound(wrap, ctx, { n: 3, done: () => next(5000) }); }
       else if (r === 5) { head('bebas', 3); target(free8, 'bebas', best(8)); }
       else if (r === 6) { head('sedikit', 4); fewestRound(wrap, ctx, { n: 4, done: () => next(5600) }); }
@@ -440,11 +440,11 @@ function createFloor(root, ctx) {
   function reset() {
     host.replaceChildren();
     const n = arr.length;
-    sum.textContent = `${n} karung · kasus terbaik ${best(n)} · batas bawah ⌈log₂ ${n}!⌉ = ${lowerBound(n)} · pivot pertama: ${quicksort(arr).total} · tengah dari tiga: ${quicksort(arr, median3Index).total} · terburuk ${worst(n)}`;
+    sum.textContent = `${n} karung · kasus terbaik ${best(n)} · batas bawah ⌈log₂ ${n}!⌉ = ${lowerBound(n)} · pivot pertama ${quicksort(arr).total} · tengah dari tiga ${quicksort(arr, median3Index).total} · terburuk ${worst(n)}`;
     const b = board(host, ctx, { arr, onDone: (t) => { ctx.sound.win(); } });
     if (mode !== 'bebas') b.start(mode);
   }
-  wrap.append(el('p', { class: 'prompt' }, 'Lantai gudang: urutkan karung dengan quicksort.'),
+  wrap.append(el('p', { class: 'prompt' }, 'Urutkan karung di lantai gudang dengan quicksort.'),
     el('div', { class: 'seg' }, [['lembar', 'Contoh'], ['acak', '🎲 Acak'], ['urut', 'Sudah urut'], ['terbalik', 'Urut terbalik']].map(([k, l]) => onTap(el('button', { class: 'seg-btn', type: 'button' }, l), () => { arr = arrangement(k, ctx); reset(); })), input),
     el('div', { class: 'seg' }, [['bebas', 'Pilih pivot sendiri'], ['pertama', '▶ Pivot pertama'], ['tengah3', '▶ Nilai tengah dari tiga']].map(([k, l]) => onTap(el('button', { class: 'seg-btn', type: 'button' }, l), () => { mode = k; reset(); }))),
     host, sum);
@@ -458,7 +458,7 @@ function createTeams(root, ctx) {
   let arr = [];
   function start(n) { pts = Array(n).fill(null); arr = arrangement('acak', ctx, 10); turn(0); }
   function turn(t) {
-    if (t >= pts.length) return finishBoard(wrap, ctx, { title: `Semua tim selesai. Kasus terbaik untuk 10 karung: ${best(10)} perbandingan.`, pts, unit: 'perbandingan', low: true, again: () => pickTeams(wrap, 'Pivot Bergiliran', start) });
+    if (t >= pts.length) return finishBoard(wrap, ctx, { title: `Semua tim selesai. Kasus terbaik untuk 10 karung adalah ${best(10)} perbandingan.`, pts, unit: 'perbandingan', low: true, again: () => pickTeams(wrap, 'Pivot Bergiliran', start) });
     const host = el('div', { class: 'gb-papan' });
     wrap.replaceChildren(scoreBar(pts.map((p) => (p == null ? '–' : p)), t), el('p', { class: 'prompt' }, `Giliran Tim ${t + 1}, urutkan dengan perbandingan sesedikit mungkin.`), host);
     board(host, ctx, { arr, onDone: (total) => { pts[t] = total; ctx.sound.good(); setTimeout(() => turn(t + 1), 2000); } });

@@ -101,7 +101,7 @@ function scaleRound(wrap, ctx, { ws, props, done }) {
     const p = props[n];
     const A = sum(p.a.map((i) => ws[i]));
     const B = sum(ws) - A;
-    if (fair !== (A === B)) { ctx.mistake(); shake(stage); say(msg, 'bad', fair ? 'Coba jumlahkan lagi: beratnya belum sama.' : 'Coba jumlahkan lagi: beratnya sama.'); return; }
+    if (fair !== (A === B)) { ctx.mistake(); shake(stage); say(msg, 'bad', fair ? 'Coba jumlahkan lagi, karena beratnya belum sama.' : 'Coba jumlahkan lagi, karena beratnya sudah sama.'); return; }
     wait = true;
     clock.stop();
     times.push(clock.secs());
@@ -109,8 +109,8 @@ function scaleRound(wrap, ctx, { ws, props, done }) {
     draw(true);
     fill(tools);
     n++;
-    if (n < props.length) { say(msg, '', `${A} dan ${B} kg: ${A === B ? 'adil' : 'tidak adil'}. Diperiksa dalam ${clock.secs()} detik.`); setTimeout(() => { if (stage.isConnected) { say(msg, 'info', 'Jumlahkan berat kedua truk, lalu putuskan.'); start(); } }, 2600); return; }
-    say(msg, '', `${A} dan ${B} kg: ${A === B ? 'adil' : 'tidak adil'}. Setiap usulan diperiksa dalam beberapa detik: ${ws.length} penjumlahan saja.`);
+    if (n < props.length) { say(msg, '', `Beratnya ${A} dan ${B} kg, jadi ${A === B ? 'adil' : 'tidak adil'}. Kamu memeriksanya dalam ${clock.secs()} detik.`); setTimeout(() => { if (stage.isConnected) { say(msg, 'info', 'Jumlahkan berat kedua truk, lalu putuskan.'); start(); } }, 2600); return; }
+    say(msg, '', `Beratnya ${A} dan ${B} kg, jadi ${A === B ? 'adil' : 'tidak adil'}. Setiap usulan bisa diperiksa dalam beberapa detik, karena hanya perlu ${ws.length} penjumlahan.`);
     done();
   }
   wrap.append(stage, tools, msg);
@@ -123,7 +123,7 @@ function raceRound(wrap, ctx, { ws, done }) {
   const msg = el('p', { class: 'reveal hint' }, 'Ketuk karung untuk memindahkannya ke truk lain.');
   let fin = false;
   wrap.append(el('div', { class: 'gk11-usulan' }, el('b', null, `🏁 Lomba Cari · ${ws.length} karung, ${sum(ws)} kg`), clock.node));
-  trucks(wrap, ctx, { ws, locked: () => fin, onFair(tries) { fin = true; clock.stop(); ctx.sound.good(); say(msg, '', `Adil: ${sum(ws) / 2} dan ${sum(ws) / 2} kg setelah ${tries} percobaan, ${clock.secs()} detik. Memeriksa cepat, mencari lama.`); done(); } });
+  trucks(wrap, ctx, { ws, locked: () => fin, onFair(tries) { fin = true; clock.stop(); ctx.sound.good(); say(msg, '', `Pembagiannya adil, yaitu ${sum(ws) / 2} dan ${sum(ws) / 2} kg, setelah ${tries} percobaan dalam ${clock.secs()} detik. Memeriksa itu cepat, tetapi mencari itu lama.`); done(); } });
   wrap.append(msg);
 }
 
@@ -132,7 +132,7 @@ function robotRound11(wrap, ctx, { ws, done }) {
   const g = greedySplit(ws);
   let k = 0;
   const stage = el('div', { class: 'gk11-meja' });
-  const msg = el('p', { class: 'reveal info' }, 'Robot mengambil karung terberat dan menaruhnya di truk yang lebih ringan (sama berat: truk A). Ketuk truk tujuannya.');
+  const msg = el('p', { class: 'reveal info' }, 'Robot mengambil karung terberat dan menaruhnya di truk yang lebih ringan. Jika sama berat, pilih truk A. Ketuk truk tujuannya.');
   function draw() {
     const A = k ? g.steps[k - 1].A : 0;
     const B = k ? g.steps[k - 1].B : 0;
@@ -156,8 +156,8 @@ function robotRound11(wrap, ctx, { ws, done }) {
     k++;
     ctx.sound.tap();
     draw();
-    if (k < g.steps.length) { say(msg, 'info', `Karung ${ws[s.i]} kg ke truk ${name}.`); return; }
-    say(msg, '', `Truk A ${g.A} kg, truk B ${g.B} kg: ${g.A === g.B ? 'adil' : `selisih ${Math.abs(g.A - g.B)} kg, padahal pembagian adil ada`}. Robot cepat, tetapi tidak menjamin adil.`);
+    if (k < g.steps.length) { say(msg, 'info', `Karung ${ws[s.i]} kg masuk ke truk ${name}.`); return; }
+    say(msg, '', `Truk A berisi ${g.A} kg dan truk B berisi ${g.B} kg, jadi ${g.A === g.B ? 'adil' : `selisih ${Math.abs(g.A - g.B)} kg, padahal pembagian adil ada`}. Robot bekerja cepat, tetapi tidak menjamin hasilnya adil.`);
     done();
   }
   wrap.append(stage, msg);
@@ -182,7 +182,7 @@ function calcRound(wrap, ctx, { done }) {
   const msg = el('p', { class: 'reveal info' });
   function draw() {
     const q = CALC11[c];
-    fill(card, el('div', { class: 'pp8-kejadian' }, el('small', null, `🌌 Pesanan ${c + 1} dari ${CALC11.length}`), el('b', null, `Gudang dengan ${q.n} karung. Komputer memeriksa 10⁸ pembagian per detik.`), el('span', null, 'Berapa lama mencoba semua pembagian?')));
+    fill(card, el('div', { class: 'pp8-kejadian' }, el('small', null, `🌌 Pesanan ${c + 1} dari ${CALC11.length}`), el('b', null, `Sebuah gudang memiliki ${q.n} karung. Komputer memeriksa 10⁸ pembagian per detik.`), el('span', null, 'Berapa lama mencoba semua pembagian?')));
     fill(view, el('span', null, '📦 ', el('b', null, n), ' karung'), el('span', null, '🔢 2', el('sup', null, n), ' = ', el('b', null, fmtSci(2 ** n)), ' pembagian'), el('span', null, '✅ memeriksa satu: ', el('b', null, `${n} penjumlahan`)));
     fill(opts, order.map(([l, ok]) => button(l, (ev) => pick(ok, ev?.currentTarget), n === q.n ? 'primary' : '')));
   }
@@ -190,18 +190,18 @@ function calcRound(wrap, ctx, { done }) {
   function pick(ok, node) {
     if (wait) return;
     const q = CALC11[c];
-    if (n !== q.n) { ctx.sound.bad(); say(msg, 'bad', `Atur dulu: ${q.n} karung.`); return; }
+    if (n !== q.n) { ctx.sound.bad(); say(msg, 'bad', `Atur dulu jumlahnya menjadi ${q.n} karung.`); return; }
     if (!ok) { ctx.mistake(); shake(node || opts); say(msg, 'bad', `2^${q.n} : 10⁸ detik. Hitung lagi.`); return; }
     ctx.sound.good();
     say(msg, '', q.a);
     c++;
     wait = true;
     if (c === CALC11.length) { done(); return; }
-    setTimeout(() => { if (!card.isConnected) return; wait = false; order = ctx.rand.shuffle(CALC11[c].opts); draw(); say(msg, 'info', 'Atur banyak karung, lalu pilih perkiraan waktunya.'); }, 3200);
+    setTimeout(() => { if (!card.isConnected) return; wait = false; order = ctx.rand.shuffle(CALC11[c].opts); draw(); say(msg, 'info', 'Atur jumlah karung, lalu pilih perkiraan waktunya.'); }, 3200);
   }
   fill(dial, button('−10', () => step(-10)), button('−1', () => step(-1)), button('+1', () => step(1)), button('+10', () => step(10)));
   wrap.append(card, view, dial, opts, msg);
-  say(msg, 'info', 'Atur banyak karung, lalu pilih perkiraan waktunya.');
+  say(msg, 'info', 'Atur jumlah karung, lalu pilih perkiraan waktunya.');
   draw();
 }
 
@@ -243,7 +243,7 @@ function sudokuRound11(wrap, ctx, { grid: G, who, done }) {
     if (found.size < bad.length) { say(msg, 'bad', `${g.label} (${vals.join(', ')}): angka ${dup} muncul dua kali.`); return; }
     fin = true;
     const names = bad.map((id) => groups.find((x) => x.id === id).label.toLowerCase());
-    say(msg, '', `Sudoku ${who} salah di ${names.slice(0, -1).join(', ')} dan ${names[names.length - 1]}. Cukup 12 kelompok diperiksa.`);
+    say(msg, '', `Sudoku ${who} salah di ${names.slice(0, -1).join(', ')} dan ${names[names.length - 1]}. Hanya 12 kelompok yang perlu diperiksa.`);
     done();
   }
   wrap.append(board, tabs, msg);
@@ -291,11 +291,11 @@ function proofRound(wrap, ctx, { done }) {
   let fin = false;
   let t;
   let best = Infinity;
-  const msg = el('p', { class: 'reveal hint' }, `Total ${sum(ws)} kg. Ketua yakin tidak ada pembagian adil. Cari pembagian paling dekat, lalu nyatakan.`);
+  const msg = el('p', { class: 'reveal hint' }, `Total ${sum(ws)} kg. Ketua yakin tidak ada pembagian adil. Cari pembagian yang paling dekat, lalu tekan Nyatakan.`);
   const machine = el('div', { class: 'gk11-mesin' }, el('span', null, '💻 Komputer siap memeriksa semua pembagian.'));
-  wrap.append(el('div', { class: 'gk11-usulan' }, el('b', null, '🔍 Tantangan Ketua'), el('small', null, 'Selisih terkecil yang kamu temukan: '), el('b', { class: 'gk11-terbaik' }, '–')));
+  wrap.append(el('div', { class: 'gk11-usulan' }, el('b', null, '🔍 Tantangan Ketua'), el('small', null, 'Selisih terkecil yang kamu temukan adalah '), el('b', { class: 'gk11-terbaik' }, '–')));
   t = trucks(wrap, ctx, { ws, locked: () => fin, onCheck() { const A = sum([...t.inA].map((i) => ws[i])); const d = Math.abs(sum(ws) - 2 * A); if (d < best) { best = d; wrap.querySelector('.gk11-terbaik').textContent = `${d} kg`; } } });
-  wrap.append(machine, el('div', { class: 'kode-baris' }, button('🚫 Nyatakan: tidak ada yang adil', () => {
+  wrap.append(machine, el('div', { class: 'kode-baris' }, button('🚫 Nyatakan tidak ada yang adil', () => {
     if (fin) return;
     fin = true;
     let k = 0;
@@ -308,34 +308,34 @@ function proofRound(wrap, ctx, { done }) {
       fill(machine, el('span', null, '💻 Semua ', el('b', null, s.tried), ' pembagian gagal'), el('span', null, 'selisih terkecil ', el('b', null, `${s.best} kg`)));
       if (best > s.best) { fin = false; ctx.mistake(); say(msg, 'bad', `Benar, tidak ada. Namun, kamu belum menemukan yang paling dekat (${s.best} kg). Cari dulu, lalu nyatakan lagi.`); return; }
       ctx.sound.good();
-      say(msg, '', `Selisih ${s.best} kg sudah paling dekat. Membuktikan "ada" cukup satu contoh; membuktikan "tidak ada" membutuhkan memeriksa semua ${s.tried} pembagian.`);
+      say(msg, '', `Selisih ${s.best} kg sudah paling dekat. Untuk membuktikan "ada", satu contoh sudah cukup. Untuk membuktikan "tidak ada", semua ${s.tried} pembagian harus diperiksa.`);
       done();
     }, 40);
   }, 'primary')), msg);
 }
 
 const HEAD11 = {
-  timbang: ['Meja Timbang', 'Sepuluh karung kopi harus dibagi ke dua truk dengan muatan sama berat, karena kedua sopir dibayar sama. Memeriksa usulan pembagian itu cepat: cukup jumlahkan berat setiap truk. Periksa setiap usulan, lalu tekan Adil atau Tidak adil. Jam mencatat waktumu.'],
+  timbang: ['Meja Timbang', 'Sepuluh karung kopi harus dibagi ke dua truk dengan muatan sama berat, karena kedua sopir dibayar sama. Memeriksa usulan pembagian itu cepat, karena berat setiap truk tinggal dijumlahkan. Periksa setiap usulan, lalu tekan Adil atau Tidak adil. Jam mencatat waktumu.'],
   cari: ['Lomba Cari', 'Sekarang cari pembagianmu sendiri. Menemukan pembagian yang adil jauh lebih lama daripada memeriksanya. Pindahkan karung sampai kedua truk sama berat. Penghitung mencatat berapa pembagian yang sudah kamu coba.'],
-  robot: ['Robot Penyeimbang', 'Robot penyeimbang memakai cara rakus: ambil karung terberat yang tersisa, lalu taruh di truk yang sedang lebih ringan. Tebak truk tujuan setiap karung sebelum robot bergerak, lalu lihat apakah hasilnya benar-benar adil.'],
-  semesta: ['Kalkulator Alam Semesta', 'Mencoba semua pembagian pasti menemukan jawaban, tetapi setiap karung baru menggandakan banyak pembagian. Komputer memeriksa 10⁸ pembagian per detik. Perkirakan berapa lama untuk gudang yang lebih besar.'],
-  sudoku: ['Periksa Sudoku', 'Masalah yang mudah diperiksa tetapi sulit dicari ada di mana-mana, termasuk sudoku. Jawaban sudoku 4 × 4 benar jika setiap baris, kolom, dan kotak berisi 1, 2, 3, dan 4 tepat satu kali. Periksa jawaban ini dan ketuk kelompok yang salah.'],
+  robot: ['Robot Penyeimbang', 'Robot penyeimbang memakai cara rakus. Robot mengambil karung terberat yang tersisa, lalu menaruhnya di truk yang sedang lebih ringan. Tebak truk tujuan setiap karung sebelum robot bergerak, lalu lihat apakah hasilnya benar-benar adil.'],
+  semesta: ['Kalkulator Alam Semesta', 'Mencoba semua pembagian pasti menemukan jawaban, tetapi setiap karung baru menggandakan jumlah pembagian. Komputer memeriksa 10⁸ pembagian per detik. Perkirakan berapa lama untuk gudang yang lebih besar.'],
+  sudoku: ['Periksa Sudoku', 'Masalah yang jawabannya mudah diperiksa tetapi sulit dicari ada di mana-mana, termasuk sudoku. Jawaban sudoku 4 × 4 benar jika setiap baris, kolom, dan kotak berisi 1, 2, 3, dan 4 tepat satu kali. Periksa jawaban ini dan ketuk kelompok yang salah.'],
   boss: ['Buktikan Tidak Ada', 'Ketua kelompok tani yakin karung ini tidak bisa dibagi adil. Membuktikan bahwa pembagian adil tidak ada jauh lebih sulit daripada memeriksa sebuah usulan. Pindahkan karung antartruk, cari pembagian dengan selisih paling kecil, lalu tekan Nyatakan.'],
 };
 
 export default {
   id: 'sma-11-mudah-dicek',
   title: 'Mudah Dicek, Sulit Dicari',
-  topic: 'P dan NP: memeriksa jawaban lawan mencari jawaban',
+  topic: 'P dan NP: memeriksa jawaban dibandingkan dengan mencari jawaban',
   jenjang: 'sma',
   age: '16–18 th',
   icon: '🚚',
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid memeriksa usulan pembagian karung ke dua truk, mencari pembagian yang adil, menghitung 2ⁿ kemungkinan dan waktunya, mencoba cara rakus, dan membandingkan memeriksa dengan mencari pada sudoku dan PIN sebagai pengantar P dan NP.',
+  goal: 'Murid memeriksa usulan pembagian karung ke dua truk, mencari pembagian yang adil, serta menghitung 2ⁿ kemungkinan dan waktunya. Murid juga mencoba cara rakus dan membandingkan memeriksa dengan mencari pada sudoku dan PIN sebagai pengantar P dan NP.',
   extraModes: [
-    { id: 'truk', icon: '🚚', label: 'Dua Truk', desc: 'Pindahkan karung antartruk dengan pemeriksaan seketika dan penghitung percobaan. Tombol cara rakus, pencarian komputer, dan kalkulator 2ⁿ.', create: createTrucks },
+    { id: 'truk', icon: '🚚', label: 'Dua Truk', desc: 'Pindahkan karung antartruk. Layar langsung memeriksa hasilnya dan menghitung percobaanmu. Tersedia juga tombol cara rakus, pencarian komputer, dan kalkulator 2ⁿ.', create: createTrucks },
     { id: 'giliran', icon: '🔁', label: 'Teka-teki Rahasia', desc: 'Satu tim diam-diam membagi karung. Layar menambah karung penyeimbang. Tim berikutnya mencari pembagian adil dengan percobaan terbatas.', create: createTeams },
   ],
   create(root, ctx) {
@@ -381,7 +381,7 @@ function createTrucks(root, ctx) {
   wrap.append(el('p', { class: 'prompt' }, 'Dua truk kopi'),
     el('div', { class: 'seg' }, onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Karung contoh'), () => { ws = KARUNG; reset(); }), onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Karung tantangan'), () => { ws = TANPA; reset(); }), onTap(el('button', { class: 'seg-btn', type: 'button' }, '🎲 Karung acak'), () => { ws = random(); reset(); }),
       onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Cara rakus'), () => { const g = greedySplit(ws); t.set(g.steps.filter((s) => s.truck === 'A').map((s) => s.i)); out.textContent = `Cara rakus: A ${g.A} kg, B ${g.B} kg.`; }),
-      onTap(el('button', { class: 'seg-btn', type: 'button' }, '💻 Cari semua'), () => { const s = search(ws); if (s.fair.length) t.set(s.fair[0]); out.textContent = `Komputer mencoba ${s.tried} pembagian: ${s.fair.length ? `${s.fair.length} pembagian adil` : `tidak ada yang adil, selisih terkecil ${s.best} kg`}.`; })),
+      onTap(el('button', { class: 'seg-btn', type: 'button' }, '💻 Cari semua'), () => { const s = search(ws); if (s.fair.length) t.set(s.fair[0]); out.textContent = `Komputer mencoba ${s.tried} pembagian. Hasilnya, ${s.fair.length ? `ada ${s.fair.length} pembagian yang adil` : `tidak ada yang adil, selisih terkecil ${s.best} kg`}.`; })),
     host, out, calc);
   reset();
   drawCalc();
@@ -398,7 +398,7 @@ function createTeams(root, ctx) {
       if (turn >= n * 2) return finishBoard(wrap, ctx, { title: 'Permainan selesai.', pts, again: () => pickTeams(wrap, 'Teka-teki Rahasia', start) });
       const maker = turn % n; const solver = (maker + 1) % n;
       const base = Array.from({ length: 7 }, () => ctx.rand.int(20, 70));
-      const msg = el('p', { class: 'reveal hint' }, `Tim ${maker + 1}, pilih karung untuk truk A secara rahasia (Tim ${solver + 1} jangan melihat), lalu ketuk Kunci. Makin mirip berat kedua truk, makin kecil karung penyeimbangnya dan makin sulit teka-tekinya.`);
+      const msg = el('p', { class: 'reveal hint' }, `Tim ${maker + 1}, pilih karung untuk truk A secara rahasia, lalu tekan Kunci. Tim ${solver + 1} jangan melihat! Makin mirip berat kedua truk, makin kecil karung penyeimbangnya dan makin sulit teka-tekinya.`);
       wrap.replaceChildren(scoreBar(pts, maker), el('p', { class: 'prompt' }, `Tim ${maker + 1} membuat teka-teki`));
       const t = trucks(wrap, ctx, { ws: base });
       wrap.append(el('div', { class: 'kode-baris' }, button('Kunci', () => {
@@ -417,7 +417,7 @@ function createTeams(root, ctx) {
       trucks(wrap, ctx, {
         ws,
         locked: () => fin,
-        onCheck(tries) { if (!fin && tries >= LIMIT) lose(`${LIMIT} percobaan habis. Poin untuk Tim ${maker + 1}.`); },
+        onCheck(tries) { if (!fin && tries >= LIMIT) lose(`Kesempatan ${LIMIT} percobaan sudah habis. Poin untuk Tim ${maker + 1}.`); },
         onFair() { fin = true; pts[solver]++; ctx.sound.good(); say(msg, '', `Ditemukan! Poin untuk Tim ${solver + 1}.`); turn++; setTimeout(make, 2600); },
       });
       wrap.append(el('div', { class: 'kode-baris' }, button('Menyerah', () => { if (!fin) lose(`Poin untuk Tim ${maker + 1}.`); })), msg);

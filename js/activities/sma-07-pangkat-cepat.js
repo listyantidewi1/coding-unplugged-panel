@@ -59,7 +59,7 @@ function chainBoard(host, ctx, { base = 3, target, mod = null, limit = null, onR
   function draw() {
     chips.replaceChildren(...have.map((e) => onTap(el('button', { class: `pk-chip ${sel === e ? 'on' : ''} ${e === target ? 'sasaran' : ''}`, type: 'button', 'data-e': e }, el('b', null, `${base}${sup(e)}`), el('small', null, mod ? `sisa ${powMod(base, e, mod)}` : big(base, e))), () => tap(e))));
     log.replaceChildren(...lines.slice(-6).map((l) => el('div', null, l)));
-    info.textContent = `Sasaran ${base}${sup(target)}${mod ? ` (sisa bagi ${mod})` : ''} · perkalian: ${muls}${limit ? ` dari paling banyak ${limit}` : ''} · cara biasa: ${target - 1}`;
+    info.textContent = `Sasaran ${base}${sup(target)}${mod ? ` (sisa bagi ${mod})` : ''} · perkalian ${muls}${limit ? ` dari paling banyak ${limit}` : ''} · cara biasa ${target - 1}`;
   }
   function tap(e) {
     if (!b.enabled || have.includes(target)) return;
@@ -86,7 +86,7 @@ function bisectRound(wrap, ctx, { N = 2, done }) {
   const { rows } = bisect(N);
   let k = 0;
   const stage = el('div');
-  const msg = el('p', { class: 'reveal info' }, `Jika t² lebih dari ${N}, t menjadi batas atas; jika kurang, batas bawah.`);
+  const msg = el('p', { class: 'reveal info' }, `Jika t² lebih dari ${N}, t menjadi batas atas. Jika kurang, t menjadi batas bawah.`);
   const draw = () => {
     const r = rows[Math.min(k, rows.length - 1)];
     const lo = k < rows.length ? r.lo : r.up ? r.lo : r.t;
@@ -176,7 +176,7 @@ function mesin(host, ctx, { base, target, limit = null, mod = null, dial = false
       const clock = remClock(mod);
       fill(side, clock.node, onTap(el('button', { class: 'btn primary', type: 'button', 'data-aksi': 'kunci' }, '🔒 Kunci sisa'), () => {
         const want = prod % mod;
-        if (clock.value !== want) { ctx.mistake(); shake(side); say(info, 'bad', `Belum. ${prod} = ${Math.floor(prod / mod)} × ${mod} + ${want}: sisanya ${want}.`); return; }
+        if (clock.value !== want) { ctx.mistake(); shake(side); say(info, 'bad', `Belum tepat. ${prod} = ${Math.floor(prod / mod)} × ${mod} + ${want}, jadi sisanya ${want}.`); return; }
         nc.r = want;
         ctx.sound.good();
         fill(side);
@@ -197,10 +197,10 @@ function mesin(host, ctx, { base, target, limit = null, mod = null, dial = false
       if (onReach) onReach(muls, nc);
       return;
     }
-    if (limit && muls >= limit) { ctx.mistake(); say(info, 'bad', `Sudah ${muls} perkalian tanpa sampai ${B}${sup(target)}. Ketuk Ulang dan cari jalan lain.`); return; }
-    say(info, 'info', `Kartu baru ${B}${sup(nc.e)}${mod ? ` (sisa ${nc.r})` : ''}. Sasaran ${B}${sup(target)}.`);
+    if (limit && muls >= limit) { ctx.mistake(); say(info, 'bad', `Kamu sudah memakai ${muls} perkalian, tetapi belum sampai di ${B}${sup(target)}. Tekan Ulang dan cari jalan lain.`); return; }
+    say(info, 'info', `Kamu mendapat kartu baru ${B}${sup(nc.e)}${mod ? ` (sisa ${nc.r})` : ''}. Sasarannya ${B}${sup(target)}.`);
   }
-  const reset = () => { have = [{ e: 1, r: mod ? base % mod : null }]; slots = []; muls = 0; pending = null; done = false; fill(side); draw(); say(info, 'info', 'Mulai lagi dari satu kartu.'); };
+  const reset = () => { have = [{ e: 1, r: mod ? base % mod : null }]; slots = []; muls = 0; pending = null; done = false; fill(side); draw(); say(info, 'info', 'Mulailah lagi dari satu kartu.'); };
   host.append(machine, cards, side, el('div', { class: 'kode-baris' }, button('Ulang', reset)), info);
   draw();
   say(info, 'info', `Ketuk dua kartu (atau satu kartu dua kali) untuk memasukkannya ke mesin. Cara biasa membutuhkan ${target - 1} perkalian.`);
@@ -211,9 +211,9 @@ function forgeRound(wrap, ctx, { target, limit, done }) {
   const host = el('div', { class: 'pk-papan' });
   wrap.append(host);
   const m = mesin(host, ctx, { base: 3, target, limit, onReach(muls, c) {
-    if (limit && muls > limit) { ctx.mistake(); say(m.info, 'bad', `Sampai dengan ${muls} perkalian; bisa dengan ${limit}. Ketuk Ulang.`); return; }
+    if (limit && muls > limit) { ctx.mistake(); say(m.info, 'bad', `Kamu sampai dengan ${muls} perkalian, padahal bisa dengan ${limit}. Tekan Ulang untuk mencoba lagi.`); return; }
     const q = squaringCost(target);
-    say(m.info, '', `3${sup(target)} = ${big(3, target)} dengan ${muls} perkalian; cara biasa ${target - 1}. ${target} = ${binary(target)}₂: kuadrat berulang ${q.sq} + ${q.extra} = ${q.total}.`);
+    say(m.info, '', `3${sup(target)} = ${big(3, target)} dengan ${muls} perkalian, sedangkan cara biasa memerlukan ${target - 1}. Karena ${target} = ${binary(target)}₂, kuadrat berulang memerlukan ${q.sq} + ${q.extra} = ${q.total} perkalian.`);
     done();
   } });
 }
@@ -228,7 +228,7 @@ function rootRound(wrap, ctx, { N, done }) {
   const { rows } = bisect(N);
   let k = 0;
   const stage = el('div');
-  const msg = el('p', { class: 'reveal info' }, `t ada di tengah kedua penjepit. Jika t² lebih dari ${N}, akar ada di bawah t: pindahkan penjepit atas. Jika kurang, pindahkan penjepit bawah.`);
+  const msg = el('p', { class: 'reveal info' }, `t ada di tengah kedua penjepit. Jika t² lebih dari ${N}, akarnya ada di bawah t, jadi pindahkan penjepit atas. Jika kurang, pindahkan penjepit bawah.`);
   const draw = () => {
     const r = rows[Math.min(k, rows.length - 1)];
     const lo = k < rows.length ? r.lo : r.up ? r.lo : r.t;
@@ -242,7 +242,7 @@ function rootRound(wrap, ctx, { N, done }) {
     k++;
     ctx.sound.tap();
     draw();
-    if (k === rows.length) { const last = rows.at(-1); const lo = last.up ? last.lo : last.t; say(msg, '', `√${N} ≈ ${dec(Math.floor(lo * 1000) / 1000)} setelah ${rows.length} langkah: kedua penjepit sama sampai tiga angka desimal. Setiap langkah membagi dua lebar selang.`); done(); }
+    if (k === rows.length) { const last = rows.at(-1); const lo = last.up ? last.lo : last.t; say(msg, '', `√${N} ≈ ${dec(Math.floor(lo * 1000) / 1000)} setelah ${rows.length} langkah, karena kedua penjepit sudah sama sampai tiga angka desimal. Setiap langkah membagi dua lebar selang.`); done(); }
   };
   draw();
   wrap.append(stage, el('div', { class: 'kode-baris' }, onTap(el('button', { class: 'btn primary', type: 'button', 'data-jepit': 'bawah' }, '🗜 Penjepit bawah ke t'), () => pick(false)), onTap(el('button', { class: 'btn primary', type: 'button', 'data-jepit': 'atas' }, '🗜 Penjepit atas ke t'), () => pick(true))), msg);
@@ -252,24 +252,24 @@ const HEAD07 = {
   kartu: ['Kartu Pangkat', 'Ponsel menghitung pangkat bilangan raksasa untuk mengamankan koneksi, jadi perkaliannya harus sesedikit mungkin. Mesin mulai dengan kartu 3¹. Setiap kali dua kartu dikalikan, pangkatnya dijumlahkan dan lahir kartu baru, misalnya 3¹ × 3¹ = 3². Capai pangkat sasaran dengan perkalian sesedikit mungkin.'],
   jam: ['Jam Sisa', 'Pada perhitungan sungguhan, hasil pangkat terlalu besar untuk disimpan, jadi yang disimpan hanya sisa baginya. Setiap kali lahir kartu baru, putar jarum jam sisa ke sisa bagi hasil perkaliannya. Berhasil jika pangkat sasaran tercapai dengan sisa yang benar.'],
   buka: ['Gembok Angka', 'Sebuah rahasia dikunci dengan memangkatkannya dengan 27, lalu mengambil sisa bagi 55. Untuk membukanya, pangkatkan pesan terkunci dengan 3 dan ambil sisa bagi 55 lagi. Beginilah cara kerja sandi RSA mini. Pakai kartu pangkat dan jam sisa untuk membuka gemboknya.'],
-  akar: ['Pemburu Akar', 'Kalkulator ini tidak memiliki tombol √, tetapi akar tetap bisa dicari. Akar ada di antara dua penjepit. Ambil t di tengah keduanya. Jika t² lebih dari sasaran, pindahkan penjepit atas ke t. Jika kurang, pindahkan penjepit bawah ke t. Ulangi sampai kedua penjepit sama sampai tiga angka desimal.'],
+  akar: ['Pemburu Akar', 'Kalkulator ini tidak memiliki tombol √, tetapi akar tetap bisa dicari. Akar ada di antara dua penjepit. Ambil nilai t di tengah keduanya. Jika t² lebih dari sasaran, pindahkan penjepit atas ke t. Jika kurang, pindahkan penjepit bawah ke t. Ulangi sampai kedua penjepit sama sampai tiga angka desimal.'],
   boss: ['Lebih Hemat dari Biner', 'Kuadrat berulang membutuhkan 6 perkalian untuk mencapai 3¹⁵. Ternyata ada cara yang lebih hemat. Gabungkan kartu dengan cerdik untuk mencapai 3¹⁵ hanya dengan 5 perkalian.'],
 };
 
 export default {
   id: 'sma-07-pangkat-cepat',
   title: 'Pangkat Cepat dan Tebak Akar',
-  topic: 'Bagi-dan-taklukkan: kuadrat berulang, sisa bagi pangkat, dan metode bagi dua',
+  topic: 'Bagi-dan-taklukkan, kuadrat berulang, sisa bagi pangkat, dan metode bagi dua',
   jenjang: 'sma',
   age: '16–18 th',
   icon: '⚡',
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid menjalankan mesin penggabung kartu pangkat untuk mencapai pangkat sasaran dengan perkalian sesedikit mungkin, memutar jam sisa untuk menghitung sisa bagi pangkat besar dan membuka gembok angka, serta memburu akar dengan dua penjepit yang membagi dua selang.',
+  goal: 'Murid menjalankan mesin penggabung kartu pangkat untuk mencapai pangkat sasaran dengan perkalian sesedikit mungkin. Murid juga memutar jam sisa untuk menghitung sisa bagi pangkat besar dan membuka gembok angka, serta mencari akar dengan dua penjepit yang membagi dua selang.',
   extraModes: [
     { id: 'pangkat', icon: '✖️', label: 'Penghitung Langkah Pangkat', desc: 'Pilih bilangan pokok, pangkat sasaran, dan sisa bagi. Bangun pangkatnya dengan mengalikan pangkat yang sudah ada dan bandingkan dengan cara biasa dan cara paling hemat.', create: createPower },
-    { id: 'akar', icon: '📏', label: 'Tebak Akar', desc: 'Garis bilangan dengan selang yang menyempit setiap kali memilih lebih atau kurang.', create: createRoot },
+    { id: 'akar', icon: '📏', label: 'Tebak Akar', desc: 'Garis bilangan ini memiliki selang yang menyempit setiap kali kamu memilih lebih atau kurang.', create: createRoot },
     { id: 'giliran', icon: '🔁', label: 'Menuju Sasaran', desc: 'Tim bergantian menambah satu perkalian menuju pangkat sasaran. Tim yang sampai tepat di sasaran mendapat poin.', create: createTeams },
   ],
   create(root, ctx) {
@@ -286,7 +286,7 @@ export default {
       const head = (key, no) => wrap.append(misiHead(no, ...HEAD07[key], '⚡'));
       if (r === 0) { head('kartu', 1); forgeRound(wrap, ctx, { target: 16, limit: 4, done: () => next() }); }
       else if (r === 1) { head('kartu', 1); forgeRound(wrap, ctx, { target: 13, limit: 5, done: () => next() }); }
-      else if (r === 2) { head('jam', 2); clockRound(wrap, ctx, { base: 5, target: 13, mod: 23, done: () => next(5200), end: (rem, m) => `5¹³ = 1.220.703.125, sisa bagi 23 = ${rem}. ${m} perkalian, dan angka yang dikalikan tidak pernah lebih dari 22.` }); }
+      else if (r === 2) { head('jam', 2); clockRound(wrap, ctx, { base: 5, target: 13, mod: 23, done: () => next(5200), end: (rem, m) => `5¹³ = 1.220.703.125, dan sisa baginya oleh 23 adalah ${rem}. Kamu memakai ${m} perkalian, dan angka yang dikalikan tidak pernah lebih dari 22.` }); }
       else if (r === 3) { head('akar', 3); rootRound(wrap, ctx, { N: 2, done: () => next(5200) }); }
       else if (r === 4) { head('kartu', 1); forgeRound(wrap, ctx, { target: 27, limit: 6, done: () => next() }); }
       else if (r === 5) { head('jam', 2); clockRound(wrap, ctx, { base: 7, target: 27, mod: 55, done: () => next(5200), end: (rem, m) => `7²⁷ bersisa ${rem} jika dibagi 55, dengan ${m} perkalian. Angka 28 ini adalah gembok untuk rahasia 7.` }); }
@@ -341,11 +341,11 @@ function createTeams(root, ctx) {
   const TARGETS = [15, 27, 100, 45];
   function start(n) { pts = Array(n).fill(0); team = 0; ti = 0; play(); }
   function play() {
-    if (ti >= TARGETS.length) return finishBoard(wrap, ctx, { title: 'Semua sasaran tercapai.', pts, again: () => pickTeams(wrap, 'Menuju Sasaran', start) });
+    if (ti >= TARGETS.length) return finishBoard(wrap, ctx, { title: 'Semua sasaran sudah tercapai.', pts, again: () => pickTeams(wrap, 'Menuju Sasaran', start) });
     const target = TARGETS[ti];
     const head = el('div');
     const host = el('div', { class: 'pk-papan' });
-    const msg = el('p', { class: 'reveal hint' }, 'Satu perkalian per giliran. Yang perkaliannya tepat menghasilkan sasaran mendapat poin.');
+    const msg = el('p', { class: 'reveal hint' }, 'Setiap giliran hanya satu perkalian. Tim yang perkaliannya tepat menghasilkan sasaran mendapat poin.');
     const drawHead = () => head.replaceChildren(scoreBar(pts, team), el('p', { class: 'prompt' }, `Sasaran 3${sup(target)} · giliran Tim ${team + 1}`));
     wrap.replaceChildren(head, host, msg);
     drawHead();
@@ -355,7 +355,7 @@ function createTeams(root, ctx) {
       onReach(m) {
         pts[team]++;
         board.enabled = false;
-        say(msg, '', `Tim ${team + 1} sampai di 3${sup(target)}! Seluruhnya ${m} perkalian (paling hemat ${shortestChain(target).len}).`);
+        say(msg, '', `Tim ${team + 1} sampai di 3${sup(target)}! Seluruhnya dipakai ${m} perkalian, sedangkan yang paling hemat ${shortestChain(target).len}.`);
         team = (team + 1) % pts.length;
         ti++;
         setTimeout(play, 3000);

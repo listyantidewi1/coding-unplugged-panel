@@ -84,8 +84,8 @@ function cableBoard(host, ctx, { rule = 'bebas', cost = {}, onPick, onDone, onBa
     }
     let best = null;
     if (rule === 'kruskal') { const all = withCost(cost).filter((e) => !chosen.includes(e[3]) && !u.same(e[0], e[1])).sort((x, y) => x[2] - y[2]); best = all[0]; }
-    if (rule === 'prim') { const tr = inTree(); best = primNext(chosen, tr, cost); if (!(tr.has(a) || tr.has(d))) { ctx.mistake(); shake(box); say(info, 'bad', `Cara Prim tumbuh dari dusun yang sudah tersambung (mulai Krajan). ${nama(KABEL[i])} belum menyentuhnya.`); if (onBad) onBad(i, 'jauh'); return; } }
-    if (best && c(i) > best[2]) { ctx.mistake(); shake(box); say(info, 'bad', `Masih ada kabel lebih murah yang ${rule === 'prim' ? 'menyambung dusun baru' : 'tidak membuat putaran'}: ${nama(KABEL[best[3]])} (${best[2]}).`); if (onBad) onBad(i, 'mahal', c(i) - best[2]); return; }
+    if (rule === 'prim') { const tr = inTree(); best = primNext(chosen, tr, cost); if (!(tr.has(a) || tr.has(d))) { ctx.mistake(); shake(box); say(info, 'bad', `Cara Prim tumbuh dari dusun yang sudah tersambung, mulai dari Krajan. ${nama(KABEL[i])} belum menyentuhnya.`); if (onBad) onBad(i, 'jauh'); return; } }
+    if (best && c(i) > best[2]) { ctx.mistake(); shake(box); say(info, 'bad', `Masih ada kabel lebih murah yang ${rule === 'prim' ? 'menyambung dusun baru' : 'tidak membuat putaran'}, yaitu ${nama(KABEL[best[3]])} (${best[2]}).`); if (onBad) onBad(i, 'mahal', c(i) - best[2]); return; }
     chosen = [...chosen, i];
     ctx.sound.tap();
     draw();
@@ -136,7 +136,7 @@ function kruskalRound(wrap, ctx, { cost = {}, done }) {
   const queue = el('div', { class: 'tk9-antre' });
   const money = budget();
   const ctl = el('div', { class: 'kode-baris' });
-  const msg = el('p', { class: 'reveal info' }, 'Kabel datang dari yang termurah. Dusun yang tersambung berbagi warna kelompok. Kabel di antara dua dusun sewarna membuat putaran.');
+  const msg = el('p', { class: 'reveal info' }, 'Kabel datang dari yang termurah. Dusun yang tersambung berbagi warna kelompok. Kabel di antara dua dusun yang sewarna membuat putaran.');
   const draw = () => {
     const cur = order[k];
     box.innerHTML = mapSvg({ chosen: take, cut: refused, lit: cur != null ? [cur] : [], cost, tap: false, color: groupColors(take) });
@@ -150,7 +150,7 @@ function kruskalRound(wrap, ctx, { cost = {}, done }) {
     const i = order[k];
     const col = groupColors(take);
     const loop = col[KABEL[i][0]] === col[KABEL[i][1]];
-    if (yes === loop) { ctx.mistake(); shake(ctl); say(msg, 'bad', loop ? `${DUSUN[KABEL[i][0]][0]} dan ${DUSUN[KABEL[i][1]][0]} sudah sewarna: kabel ini membuat putaran.` : `${DUSUN[KABEL[i][0]][0]} dan ${DUSUN[KABEL[i][1]][0]} beda warna: kabel ini menggabungkan dua kelompok. Ambil!`); return; }
+    if (yes === loop) { ctx.mistake(); shake(ctl); say(msg, 'bad', loop ? `${DUSUN[KABEL[i][0]][0]} dan ${DUSUN[KABEL[i][1]][0]} sudah sewarna, jadi kabel ini membuat putaran.` : `${DUSUN[KABEL[i][0]][0]} dan ${DUSUN[KABEL[i][1]][0]} berbeda warna, jadi kabel ini menggabungkan dua kelompok. Ambil!`); return; }
     (yes ? take : refused).push(i);
     k++;
     ctx.sound.tap();
@@ -158,7 +158,7 @@ function kruskalRound(wrap, ctx, { cost = {}, done }) {
       for (; k < order.length; k++) refused.push(order[k]);
       draw();
       const total = take.reduce((s, x) => s + c(x), 0);
-      say(msg, '', `Satu warna setelah kabel ke-6: ${take.map(cname).join(', ')}. Biaya ${total} juta; memasang kedua belas kabel ${KABEL.reduce((s, _, x) => s + c(x), 0)} juta. Sisa kabel pasti membuat putaran.`);
+      say(msg, '', `Semua dusun menjadi satu warna setelah kabel ke-6, dengan kabel ${take.map(cname).join(', ')}. Biayanya ${total} juta, padahal memasang kedua belas kabel memerlukan ${KABEL.reduce((s, _, x) => s + c(x), 0)} juta. Kabel yang tersisa pasti membuat putaran.`);
       done(total);
       return;
     }
@@ -176,7 +176,7 @@ function zoneRound(wrap, ctx, { done }) {
   const picked = [];
   wrap.append(money.node, host, log);
   money.set(0);
-  const b = cableBoard(host, ctx, { rule: 'prim', onPick(i) { picked.push(i); money.set(picked.reduce((s, x) => s + KABEL[x][2], 0)); fill(log, picked.map((x) => el('span', { class: 'ambil' }, `${cname(x)} ${KABEL[x][2]}`))); }, onDone(total) { b.enabled = false; say(host.querySelector('.reveal'), '', `Zona sinyal menutup ketujuh dusun: ${picked.map(cname).join(', ')} = ${total} juta. Sama dengan Kruskal, urutannya saja yang beda.`); done(); } });
+  const b = cableBoard(host, ctx, { rule: 'prim', onPick(i) { picked.push(i); money.set(picked.reduce((s, x) => s + KABEL[x][2], 0)); fill(log, picked.map((x) => el('span', { class: 'ambil' }, `${cname(x)} ${KABEL[x][2]}`))); }, onDone(total) { b.enabled = false; say(host.querySelector('.reveal'), '', `Zona sinyal sudah menutup ketujuh dusun dengan kabel ${picked.map(cname).join(', ')}, dan biayanya ${total} juta. Hasilnya sama dengan Kruskal, hanya urutannya yang berbeda.`); done(); } });
   say(host.querySelector('.reveal'), 'info', 'Dusun hijau ada di zona sinyal (mulai dari Krajan). Ketuk kabel termurah yang menyeberang keluar zona.');
 }
 
@@ -191,17 +191,17 @@ function offerRound(wrap, ctx, { kind, done }) {
     let offer = [idx('K', 'N'), idx('K', 'S'), idx('N', 'S'), idx('S', 'T'), idx('T', 'G'), idx('N', 'W'), idx('W', 'P')];
     const tot = () => offer.reduce((s, i) => s + KABEL[i][2], 0);
     const draw = (red = []) => { box.innerHTML = mapSvg({ chosen: offer, red, tap: true }); money.set(tot()); };
-    say(msg, 'info', `Tawaran CV Kilat: 7 kabel, ${tot()} juta. Satu kabel bisa dibuang tanpa memutus dusun mana pun. Ketuk kabel yang dibuang supaya hemat sebanyak mungkin.`);
+    say(msg, 'info', `CV Kilat menawarkan 7 kabel seharga ${tot()} juta. Satu kabel bisa dibuang tanpa memutus dusun mana pun. Ketuk kabel yang sebaiknya dibuang supaya biayanya hemat sebanyak mungkin.`);
     onMap(box, '[data-e]', (g) => {
       const i = Number(g.dataset.e);
       if (!offer.includes(i) || offer.length < 7) return;
       const rest = offer.filter((x) => x !== i);
       if (reach(rest).size < 7) { ctx.mistake(); shake(box); say(msg, 'bad', `Tanpa ${cname(i)}, ada dusun yang terputus. Cari kabel di putaran.`); return; }
-      if (i !== idx('K', 'N')) { ctx.mistake(); shake(box); say(msg, 'bad', `${cname(i)} memang di putaran Krajan–Sumberejo–Ngasem, tetapi bukan yang termahal di putaran itu.`); return; }
+      if (i !== idx('K', 'N')) { ctx.mistake(); shake(box); say(msg, 'bad', `${cname(i)} memang berada di putaran Krajan–Sumberejo–Ngasem, tetapi bukan yang termahal di putaran itu.`); return; }
       offer = rest;
       ctx.sound.good();
       draw();
-      say(msg, '', `Putaran K–S–N dipotong di kabel termahalnya (K–N 12): ${tot()} juta, sama dengan jaringan termurah.`);
+      say(msg, '', `Putaran K–S–N dipotong di kabel termahalnya (K–N 12). Biayanya menjadi ${tot()} juta, sama dengan jaringan termurah.`);
       done();
     });
     draw();
@@ -211,7 +211,7 @@ function offerRound(wrap, ctx, { kind, done }) {
     const selE = new Set();
     const selD = new Set();
     const draw = (ok = false) => { box.innerHTML = mapSvg({ chosen: offer, red: [...selE], mark: selD, tapNode: !ok, tap: !ok }); money.set(offer.reduce((s, i) => s + KABEL[i][2], 0)); };
-    say(msg, 'info', 'Tawaran UD Irit: 6 kabel, 52 juta. Ada yang salah. Ketuk semua kabel yang membentuk putaran dan dusun yang terputus, lalu periksa.');
+    say(msg, 'info', 'UD Irit menawarkan 6 kabel seharga 52 juta, tetapi ada yang salah. Ketuk semua kabel yang membentuk putaran dan dusun yang terputus, lalu periksa.');
     onMap(box, '[data-e],[data-d]', (g) => {
       if (g.dataset.d) { const d = g.dataset.d; if (selD.has(d)) selD.delete(d); else selD.add(d); }
       else { const i = Number(g.dataset.e); if (!offer.includes(i)) return; if (selE.has(i)) selE.delete(i); else selE.add(i); }
@@ -220,11 +220,11 @@ function offerRound(wrap, ctx, { kind, done }) {
     });
     fill(ctl, onTap(el('button', { class: 'btn primary', type: 'button', 'data-aksi': 'periksa' }, '🔍 Periksa'), () => {
       const same = (a, b) => a.size === b.size && [...a].every((x) => b.has(x));
-      if (!same(selE, want.e) || !same(selD, want.d)) { ctx.mistake(); shake(box); say(msg, 'bad', !same(selD, want.d) ? 'Periksa dusun: ikuti kabel dari Krajan, dusun mana yang tidak tercapai?' : 'Periksa putaran: kabel mana yang bisa diikuti melingkar kembali ke dusun awal?'); return; }
+      if (!same(selE, want.e) || !same(selD, want.d)) { ctx.mistake(); shake(box); say(msg, 'bad', !same(selD, want.d) ? 'Periksa dusunnya. Jika kabel diikuti dari Krajan, dusun mana yang tidak tercapai?' : 'Periksa putarannya. Kabel mana yang bisa diikuti melingkar kembali ke dusun awal?'); return; }
       ctx.sound.good();
       fill(ctl);
       draw(true);
-      say(msg, '', 'Ketemu: putaran K–S–N memboroskan satu kabel, dan Pandanwangi tidak tersambung. 6 kabel belum tentu pohon merentang: harus tanpa putaran dan menyambung semua.');
+      say(msg, '', 'Kesalahannya ditemukan! Putaran K–S–N memboroskan satu kabel, dan Pandanwangi tidak tersambung. Enam kabel belum tentu menjadi pohon merentang, karena harus tanpa putaran dan menyambung semua dusun.');
       done();
     }));
     draw();
@@ -236,7 +236,7 @@ function offerRound(wrap, ctx, { kind, done }) {
       const i = Number(g.dataset.e);
       if (picked.includes(i) || picked.length >= 6) return;
       const cheaper = KABEL.map((_, x) => x).filter((x) => !picked.includes(x) && KABEL[x][2] < KABEL[i][2]);
-      if (cheaper.length) { ctx.mistake(); shake(box); say(msg, 'bad', `Masih ada kabel yang lebih murah dari ${KABEL[i][2]}: ${cheaper.map((x) => `${cname(x)} ${KABEL[x][2]}`).join(', ')}.`); return; }
+      if (cheaper.length) { ctx.mistake(); shake(box); say(msg, 'bad', `Masih ada kabel yang lebih murah daripada ${KABEL[i][2]}, yaitu ${cheaper.map((x) => `${cname(x)} ${KABEL[x][2]}`).join(', ')}.`); return; }
       picked.push(i);
       ctx.sound.tap();
       draw();
@@ -271,12 +271,12 @@ function eventRound9(wrap, ctx, { events, done }) {
     const [i, v] = events[e];
     const after = kruskal({ [i]: v }).take;
     const same = after.length === base.length && after.every((x) => base.includes(x));
-    if (safe !== same) { ctx.mistake(); shake(ctl); say(msg, 'bad', same ? `Periksa lagi: ${base.includes(i) ? 'kabel di jaringan yang makin murah' : 'kabel di luar jaringan yang makin mahal'} tidak mengubah apa pun.` : `${base.includes(i) ? 'Kabel ini ada di jaringan dan makin mahal' : 'Kabel ini di luar jaringan dan makin murah'}: mungkin ada pengganti yang lebih murah.`); return; }
+    if (safe !== same) { ctx.mistake(); shake(ctl); say(msg, 'bad', same ? `Periksa lagi. ${base.includes(i) ? 'Kabel di jaringan yang makin murah' : 'Kabel di luar jaringan yang makin mahal'} tidak mengubah apa pun.` : `${base.includes(i) ? 'Kabel ini ada di jaringan dan makin mahal' : 'Kabel ini di luar jaringan dan makin murah'}, jadi mungkin ada pengganti yang lebih murah.`); return; }
     ctx.sound.good();
     if (same) { say(msg, 'info', `Aman: jaringan tetap, ${after.reduce((s, x) => s + (x === i ? v : KABEL[x][2]), 0)} juta.`); return nextCard(); }
     phase = 'tukar';
     out = null;
-    say(msg, 'info', base.includes(i) ? `Ketuk kabel jaringan yang keluar, lalu kabel pengganti termurah yang menyambung lagi.` : 'Kabel murah baru masuk. Ketuk dulu kabel yang masuk, lalu kabel termahal di putaran yang terbentuk untuk dikeluarkan.');
+    say(msg, 'info', base.includes(i) ? `Ketuk kabel jaringan yang dikeluarkan, lalu kabel pengganti termurah yang menyambung lagi.` : 'Ada kabel murah yang baru masuk. Ketuk dulu kabel yang masuk, lalu kabel termahal di putaran yang terbentuk untuk dikeluarkan.');
     draw();
   }
   onMap(box, '[data-e]', (g) => {
@@ -289,7 +289,7 @@ function eventRound9(wrap, ctx, { events, done }) {
     const first = base.includes(i) ? leave : enter;
     const second = base.includes(i) ? enter : leave;
     if (out == null) {
-      if (t !== first) { ctx.mistake(); shake(box); say(msg, 'bad', base.includes(i) ? `Yang keluar adalah kabel yang biayanya berubah: ${cname(i)}.` : `Yang masuk adalah kabel yang kini murah: ${cname(i)}.`); return; }
+      if (t !== first) { ctx.mistake(); shake(box); say(msg, 'bad', base.includes(i) ? `Yang keluar adalah kabel yang biayanya berubah, yaitu ${cname(i)}.` : `Yang masuk adalah kabel yang sekarang murah, yaitu ${cname(i)}.`); return; }
       out = t;
       ctx.sound.tap();
       box.innerHTML = mapSvg({ chosen: base, red: base.includes(i) ? [t] : [], lit: base.includes(i) ? [] : [t], cost: { [i]: v }, tap: true });
@@ -304,8 +304,8 @@ function eventRound9(wrap, ctx, { events, done }) {
   });
   function nextCard() {
     e++;
-    if (e === events.length) { setTimeout(() => { say(msg, '', 'Aturan cepat: kabel di luar jaringan yang naik, atau kabel di jaringan yang turun, pasti aman.'); done(); }, 1800); return; }
-    setTimeout(() => { phase = 'tebak'; draw(); say(msg, 'info', 'Kartu berikutnya. Semua biaya lain kembali seperti semula.'); }, 2800);
+    if (e === events.length) { setTimeout(() => { say(msg, '', 'Ada aturan cepatnya. Kabel di luar jaringan yang harganya naik, atau kabel di jaringan yang harganya turun, pasti aman.'); done(); }, 1800); return; }
+    setTimeout(() => { phase = 'tebak'; draw(); say(msg, 'info', 'Ini kartu berikutnya. Semua biaya lain kembali seperti semula.'); }, 2800);
   }
   draw();
   say(msg, 'info', 'Satu kabel berubah biaya. Apakah jaringan termurah tetap sama?');
@@ -334,13 +334,13 @@ function stormRound(wrap, ctx, { done }) {
       if (net.includes(t) || t === cut) return;
       if (reach([...net, t]).size < 7) { ctx.mistake(); shake(box); say(msg, 'bad', `${cname(t)} tidak menyalakan Wonorejo dan Pandanwangi.`); return; }
       const better = KABEL.map((_, x) => x).filter((x) => x !== cut && !net.includes(x) && reach([...net, x]).size === 7 && KABEL[x][2] < KABEL[t][2]);
-      if (better.length) { ctx.mistake(); shake(box); say(msg, 'bad', `${cname(t)} menyambung, tetapi ada yang lebih murah.`); return; }
+      if (better.length) { ctx.mistake(); shake(box); say(msg, 'bad', `${cname(t)} menyambungkan kedua bagian, tetapi ada yang lebih murah.`); return; }
       backup = t;
       phase = 'badai';
       net = [...base, t];
       ctx.sound.good();
       draw();
-      say(msg, 'info', `Cadangan ${cname(t)} (${KABEL[t][2]}) dipasang di samping jaringan semula: ${[...base, t].reduce((s, x) => s + KABEL[x][2], 0)} juta. Kini kamu Tim Badai: putuskan satu kabel yang memadamkan dusun terbanyak.`);
+      say(msg, 'info', `Cadangan ${cname(t)} (${KABEL[t][2]}) dipasang di samping jaringan semula, jadi biayanya ${[...base, t].reduce((s, x) => s + KABEL[x][2], 0)} juta. Sekarang kamu menjadi Tim Badai. Putuskan satu kabel yang memadamkan dusun terbanyak.`);
       return;
     }
     if (phase !== 'badai' || !net.includes(t)) return;
@@ -350,9 +350,9 @@ function stormRound(wrap, ctx, { done }) {
     ctx.sound.tap();
     draw([t], left);
     const most = Math.max(...net.map((x) => KODE9.filter((d) => !reach(net.filter((y) => y !== x)).has(d)).length));
-    if (dark.length < most) { say(msg, 'info', `Putus ${cname(t)}: ${dark.length ? `${dark.map((d) => DUSUN[d][0]).join(', ')} padam` : 'tidak ada yang padam, ada jalan lain'}. Coba kabel lain.`); return; }
+    if (dark.length < most) { say(msg, 'info', `Jika ${cname(t)} putus, ${dark.length ? `${dark.map((d) => DUSUN[d][0]).join(', ')} padam` : 'tidak ada yang padam karena ada jalan lain'}. Coba kabel yang lain.`); return; }
     phase = 'selesai';
-    say(msg, '', `Putus ${cname(t)}: ${dark.length} dusun padam (${dark.map((d) => DUSUN[d][0]).join(', ')}). Satu cadangan hanya melindungi kabel di putarannya. Makin andal, makin mahal.`);
+    say(msg, '', `Jika ${cname(t)} putus, ${dark.length} dusun padam (${dark.map((d) => DUSUN[d][0]).join(', ')}). Satu cadangan hanya melindungi kabel di putarannya. Makin andal sebuah jaringan, makin mahal biayanya.`);
     done();
   });
   draw();
@@ -374,7 +374,7 @@ function boruvkaRound(wrap, ctx, { done }) {
     box.innerHTML = mapSvg({ chosen: take, tap: true, color: groupColors(take), lit: phase === 1 && d ? touch(d).filter((i) => !take.includes(i)) : [], mark: new Set(phase === 1 && d ? [d] : []) });
     money.set(take.reduce((s, x) => s + KABEL[x][2], 0));
   };
-  const ask = () => say(msg, 'info', `Babak 1: wakil ${DUSUN[KODE9[k]][0]} menunjuk kabel termurah yang menyentuh dusunnya.`);
+  const ask = () => say(msg, 'info', `Ini babak 1. Wakil ${DUSUN[KODE9[k]][0]} menunjuk kabel termurah yang menyentuh dusunnya.`);
   onMap(box, '[data-e]', (g) => {
     const t = Number(g.dataset.e);
     if (phase === 1) {
@@ -386,18 +386,18 @@ function boruvkaRound(wrap, ctx, { done }) {
       if (k < KODE9.length) { draw(); ask(); return; }
       phase = 2;
       draw();
-      say(msg, 'info', `Babak 1 selesai serentak: ${take.length} kabel, 2 kelompok warna. Babak 2: ketuk kabel termurah yang menghubungkan kedua kelompok.`);
+      say(msg, 'info', `Babak 1 selesai serentak dengan ${take.length} kabel dan 2 kelompok warna. Di babak 2, ketuk kabel termurah yang menghubungkan kedua kelompok.`);
       return;
     }
     if (phase !== 2) return;
     const col = groupColors(take);
     const between = KABEL.map((_, i) => i).filter((i) => col[KABEL[i][0]] !== col[KABEL[i][1]]).sort((a, b) => KABEL[a][2] - KABEL[b][2]);
-    if (t !== between[0]) { ctx.mistake(); shake(box); say(msg, 'bad', col[KABEL[t][0]] === col[KABEL[t][1]] ? 'Kabel itu di dalam satu kelompok: putaran.' : 'Ada kabel antarkelompok yang lebih murah.'); return; }
+    if (t !== between[0]) { ctx.mistake(); shake(box); say(msg, 'bad', col[KABEL[t][0]] === col[KABEL[t][1]] ? 'Kabel itu berada di dalam satu kelompok, jadi membuat putaran.' : 'Ada kabel antarkelompok yang lebih murah.'); return; }
     take.push(t);
     phase = 3;
     ctx.sound.good();
     draw();
-    say(msg, '', `${cname(t)} menyatukan semuanya: ${take.reduce((s, x) => s + KABEL[x][2], 0)} juta, sama dengan Kruskal dan Prim. Rapat serentak cocok untuk banyak komputer yang bekerja bersamaan.`);
+    say(msg, '', `${cname(t)} menyatukan semuanya dengan biaya ${take.reduce((s, x) => s + KABEL[x][2], 0)} juta, sama dengan Kruskal dan Prim. Rapat serentak cocok untuk banyak komputer yang bekerja bersamaan.`);
     done();
   });
   draw();
@@ -406,28 +406,28 @@ function boruvkaRound(wrap, ctx, { done }) {
 }
 
 const HEAD09 = {
-  kruskal: ['Kruskal Berwarna', 'Desa ingin menyambungkan tujuh dusun ke internet dengan biaya kabel termurah. Setiap dusun cukup tersambung lewat satu jalur, jadi kabel yang menutup putaran hanya membuang uang. Algoritma Kruskal: periksa kabel dari yang termurah, ambil jika menyambungkan dusun yang belum tersambung, dan tolak jika menutup putaran.'],
+  kruskal: ['Kruskal Berwarna', 'Desa ingin menyambungkan tujuh dusun ke internet dengan biaya kabel termurah. Setiap dusun cukup tersambung lewat satu jalur, jadi kabel yang menutup putaran hanya membuang uang. Di misi ini kamu memakai algoritma Kruskal. Periksa kabel dari yang termurah, ambil jika menyambungkan dusun yang belum tersambung, dan tolak jika menutup putaran.'],
   prim: ['Zona Sinyal', 'Algoritma Prim menumbuhkan zona sinyal dari balai desa di Krajan. Setiap kali, pilih kabel termurah yang menghubungkan dusun di dalam zona dengan dusun di luar zona. Ulangi sampai semua dusun masuk zona, lalu bandingkan biayanya dengan Kruskal.'],
-  tawaran: ['Periksa Tawaran', 'Kontraktor lain mengajukan tawaran jaringan kabel. Jaringan termurah tidak memiliki putaran dan memakai kabel sesedikit mungkin, yaitu satu kurang dari banyak dusun. Periksa tawarannya dan tunjukkan kelemahannya.'],
+  tawaran: ['Periksa Tawaran', 'Kontraktor lain mengajukan tawaran jaringan kabel. Jaringan termurah tidak memiliki putaran dan memakai kabel sesedikit mungkin, yaitu jumlah dusun dikurangi satu. Periksa tawarannya dan tunjukkan kelemahannya.'],
   kejadian: ['Kartu Kejadian', 'Harga satu kabel berubah. Kadang jaringan termurah tetap, kadang satu kabel harus ditukar. Baca kartu kejadian, lalu putuskan apakah jaringan tetap atau harus menukar kabel.'],
   badai: ['Tim Badai', 'Badai memutus satu kabel, sehingga sebagian dusun terputus dari internet. Pasang kabel cadangan termurah yang menyambungkan kembali kedua bagian, lalu uji jaringan sebagai Tim Badai.'],
-  boss: ['Rapat Serentak', 'Cara ketiga untuk membangun jaringan termurah: semua dusun memilih bersamaan. Setiap dusun atau kelompok menunjuk kabel termurah yang keluar darinya, lalu kelompok yang tersambung disatukan. Ulangi sampai semua dusun menjadi satu kelompok. Ketuk angka biaya pada kabel yang dipilih.'],
+  boss: ['Rapat Serentak', 'Ada cara ketiga untuk membangun jaringan termurah, yaitu semua dusun memilih bersamaan. Setiap dusun atau kelompok menunjuk kabel termurah yang keluar darinya, lalu kelompok yang tersambung disatukan. Ulangi sampai semua dusun menjadi satu kelompok. Ketuk angka biaya pada kabel yang dipilih.'],
 };
 
 export default {
   id: 'sma-09-kabel-dusun',
   title: 'Kabel Internet Antardusun',
-  topic: 'Pohon merentang minimum: cara Kruskal, Prim, dan Borůvka',
+  topic: 'Pohon merentang minimum dengan cara Kruskal, Prim, dan Borůvka',
   jenjang: 'sma',
   age: '16–18 th',
   icon: '🔌',
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid menjadi tim teknis tender kabel desa: memasang kabel termurah dengan kartu warna kelompok (Kruskal) dan zona sinyal (Prim), membongkar tawaran kontraktor lain, menghadapi kartu kejadian yang mengubah biaya, memasang cadangan ketika badai, dan menjalankan rapat serentak (Borůvka).',
+  goal: 'Murid menjadi tim teknis tender kabel desa. Murid memasang kabel termurah dengan kartu warna kelompok (Kruskal) dan zona sinyal (Prim), serta membongkar tawaran kontraktor lain. Murid juga menghadapi kartu kejadian yang mengubah biaya, memasang cadangan ketika badai, dan menjalankan rapat serentak (Borůvka).',
   extraModes: [
     { id: 'peta', icon: '🗺️', label: 'Peta Kabel', desc: 'Pasang kabel bebas atau dengan aturan Kruskal atau Prim. Ubah biaya sebuah kabel dan putuskan kabel untuk melihat dusun yang terputus.', create: createMap },
-    { id: 'giliran', icon: '🔁', label: 'Kabel Bergiliran', desc: 'Tim bergantian memilih satu kabel. Kabel yang membuat putaran atau lebih mahal dari pilihan terbaik menambah biaya tim itu.', create: createTeams },
+    { id: 'giliran', icon: '🔁', label: 'Kabel Bergiliran', desc: 'Tim bergantian memilih satu kabel. Kabel yang membuat putaran atau lebih mahal daripada pilihan terbaik menambah biaya tim itu.', create: createTeams },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kabel-dusun tk9-main' });
@@ -469,8 +469,8 @@ function createMap(root, ctx) {
   let selEdit = 7;
   function reset() {
     host.replaceChildren();
-    board = cableBoard(host, ctx, { rule, cost, onDone: (t) => { ctx.sound.win(); say(out, '', `Tersambung semua: ${t} juta (termurah ${kruskal(cost).total} juta).`); } });
-    out.textContent = `Termurah untuk biaya ini: ${kruskal(cost).total} juta.`;
+    board = cableBoard(host, ctx, { rule, cost, onDone: (t) => { ctx.sound.win(); say(out, '', `Semua dusun tersambung dengan biaya ${t} juta, sedangkan yang termurah ${kruskal(cost).total} juta.`); } });
+    out.textContent = `Jaringan termurah untuk biaya ini adalah ${kruskal(cost).total} juta.`;
     seg();
   }
   const segBox = el('div', { class: 'seg' });
@@ -499,7 +499,7 @@ function createTeams(root, ctx) {
     team = 0;
     const head = el('div');
     const host = el('div', { class: 'kd-papan' });
-    const msg = el('p', { class: 'reveal hint' }, 'Pilih kabel termurah yang tidak membuat putaran. Salah pilih menambah biaya tim.');
+    const msg = el('p', { class: 'reveal hint' }, 'Pilih kabel termurah yang tidak membuat putaran. Pilihan yang salah menambah biaya tim.');
     const drawHead = () => head.replaceChildren(scoreBar(pts, team, ' jt'), el('p', { class: 'prompt' }, `Giliran Tim ${team + 1}`));
     wrap.replaceChildren(head, host, msg);
     drawHead();
@@ -507,7 +507,7 @@ function createTeams(root, ctx) {
     cableBoard(host, ctx, {
       rule: 'kruskal',
       onPick() { ctx.sound.good(); turn(); },
-      onBad(i, why, extra) { pts[team] += why === 'mahal' ? extra : KABEL[i][2]; say(msg, 'bad', `Tim ${team + 1} +${why === 'mahal' ? extra : KABEL[i][2]} juta.`); turn(); },
+      onBad(i, why, extra) { pts[team] += why === 'mahal' ? extra : KABEL[i][2]; say(msg, 'bad', `Biaya Tim ${team + 1} bertambah ${why === 'mahal' ? extra : KABEL[i][2]} juta.`); turn(); },
       onDone() { setTimeout(() => finishBoard(wrap, ctx, { title: 'Jaringan selesai: 45 juta. Tambahan biaya paling kecil menang.', pts, unit: 'juta', low: true, again: () => pickTeams(wrap, 'Kabel Bergiliran', start) }), 1500); },
     });
   }
