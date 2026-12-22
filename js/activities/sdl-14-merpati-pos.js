@@ -95,10 +95,10 @@ export default {
   source: { name: 'CS Unplugged: Network Protocols', url: 'https://www.csunplugged.org/en/topics/' },
   rounds: 9,
   maxPlayers: 4,
-  goal: 'Murid melihat masalah kata hilang dan urutan tertukar, memakai nomor urut, balasan, dan kirim ulang sampai pesan utuh, lalu merumuskan protokolnya.',
+  goal: 'Murid melihat masalah ketika ada kata yang hilang dan urutannya tertukar. Murid lalu memakai nomor urut, balasan, dan kirim ulang sampai pesannya utuh, dan merumuskan protokolnya.',
   extraModes: [
     { id: 'simulasi', icon: '⛰️', label: 'Simulasi Dua Desa', desc: 'Atur sendiri peluang merpati tersesat, urutan tiba yang acak, nomor urut, balasan, dan kirim ulang otomatis, lalu amati hasilnya.', create: createSim },
-    { id: 'dua-sisi', icon: '🤝', label: 'Pengirim dan Penerima', desc: 'Dua tim di dua sisi panel: satu tim mengirim pesan, tim lain membalas, sementara layar diam-diam menyesatkan beberapa merpati.', create: createTwoSides },
+    { id: 'dua-sisi', icon: '🤝', label: 'Pengirim dan Penerima', desc: 'Dua tim berdiri di dua sisi panel. Satu tim mengirim pesan dan tim lain membalas, sementara layar diam-diam menyesatkan beberapa merpati.', create: createTwoSides },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act merpati-act' });
@@ -114,16 +114,16 @@ export default {
       if (r === 0) live = roundPlain(wrap, ctx, next);
       else if (r === 1) live = roundNumbered(wrap, ctx, next);
       else if (r === 2) live = roundResend(wrap, ctx, next);
-      else if (r === 3) ask(wrap, ctx, next, 'Penerima menerima kata yang sama dua kali. Mengapa bisa terjadi?', [
-        ['Merpati balasan tersesat, jadi Pengirim mengirim ulang kata yang sebenarnya sudah tiba', true],
+      else if (r === 3) ask(wrap, ctx, next, 'Penerima menerima kata yang sama dua kali. Mengapa hal itu bisa terjadi?', [
+        ['Merpati yang membawa balasan tersesat, jadi Pengirim mengirim ulang kata yang sebenarnya sudah tiba', true],
         ['Angin menggandakan merpati'], ['Pengirim salah menulis kata'],
       ]);
       else if (r === 4) ask(wrap, ctx, next, 'Bagaimana Penerima tahu bahwa kata itu dobel?', [
-        ['Dari nomor urutnya: nomor itu sudah dimiliki, jadi kartunya dibuang', true],
+        ['Dari nomor urutnya. Kartu dengan nomor itu sudah ada, jadi kartu yang baru dibuang', true],
         ['Dari warna kertasnya'], ['Tidak bisa tahu sama sekali'],
       ]);
       else if (r === 5) orderRound(wrap, ctx, next);
-      else if (r === 6) ask(wrap, ctx, next, 'Mana yang BUKAN kesamaan merpati pos dan paket data di internet?', [
+      else if (r === 6) ask(wrap, ctx, next, 'Mana yang BUKAN merupakan kesamaan antara merpati pos dan paket data di internet?', [
         ['Keduanya selalu tiba berurutan', true],
         ['Pesan dipecah menjadi potongan kecil'], ['Potongan bisa hilang di jalan'], ['Potongan diberi nomor urut'],
       ], 2);
@@ -149,7 +149,7 @@ function roundPlain(wrap, ctx, next) {
   const q = el('div');
   const go = button('🕊️ Lepaskan merpati', () => {
     go.disabled = true;
-    v.fly(f, { n: 8, onLand: (c) => recv.land(c), done: () => ask(q, ctx, next, 'Kata-kata tiba seperti di Desa Bawah. Apa masalahnya?', [
+    v.fly(f, { n: 8, onLand: (c) => recv.land(c), done: () => ask(q, ctx, next, 'Lihat kata-kata yang tiba di Desa Bawah. Apa masalahnya?', [
       ['Ada kata yang hilang dan urutannya tertukar, jadi artinya bisa berubah', true], ['Tidak ada masalah, pesannya utuh'], ['Hanya urutannya yang tertukar'],
     ]) });
   }, 'primary');
@@ -174,18 +174,18 @@ function roundNumbered(wrap, ctx, next) {
       n: 8, onLand: (c) => recv.land(c),
       done() {
         ready = true;
-        const msg = el('p', { class: 'reveal info' }, 'Ketuk kotak nomor yang hilang, lalu Periksa.');
+        const msg = el('p', { class: 'reveal info' }, 'Ketuk kotak nomor yang hilang, lalu tekan Periksa.');
         const check = button('Periksa', () => {
           const want = f.lost.map((c) => c.no).sort().join();
           if ([...marked].sort().join() !== want) { msg.className = 'reveal bad'; msg.textContent = 'Belum tepat. Nomor mana yang belum tiba?'; shake(msg); ctx.mistake(); return; }
           q.replaceChildren();
-          ask(q, ctx, next, `Nomor yang hilang: ${f.lost.map((c) => c.no).join(', ')}. Apakah Penerima tahu KATA yang hilang?`, [['Tidak, Penerima hanya tahu nomornya', true], ['Ya, katanya bisa ditebak dengan pasti']]);
+          ask(q, ctx, next, `Nomor yang hilang adalah ${f.lost.map((c) => c.no).join(', ')}. Apakah Penerima tahu KATA yang hilang?`, [['Tidak, Penerima hanya tahu nomornya', true], ['Ya, katanya bisa ditebak dengan pasti']]);
         }, 'primary');
         q.append(msg, check);
       },
     });
   }, 'primary');
-  wrap.append(el('p', { class: 'prompt' }, 'Ronde 2: sekarang setiap kartu diberi nomor urut dan jumlah seluruh kartu, misalnya 3 dari 8. Lepaskan merpatinya, lalu ketuk kotak nomor yang tidak tiba dan tekan Periksa.'), v.node, el('div', { class: 'row' }, go), q);
+  wrap.append(el('p', { class: 'prompt' }, 'Ini adalah Ronde 2. Sekarang setiap kartu diberi nomor urut dan jumlah seluruh kartu, misalnya 3 dari 8. Lepaskan merpatinya, lalu ketuk kotak nomor yang tidak tiba dan tekan Periksa.'), v.node, el('div', { class: 'row' }, go), q);
   return v;
 }
 
@@ -207,7 +207,7 @@ function roundResend(wrap, ctx, next) {
   });
   const recv = receiverBoard(n, { numbered: true });
   const v = valley(send.node, recv.node);
-  const msg = el('p', { class: 'reveal info' }, 'Kiriman 1: kirim semua nomor 1 sampai 8.');
+  const msg = el('p', { class: 'reveal info' }, 'Untuk kiriman pertama, kirim semua nomor dari 1 sampai 8.');
   const table = el('tbody');
   const counter = counterBox();
   const paint = () => {
@@ -260,14 +260,14 @@ function roundResend(wrap, ctx, next) {
               return;
             }
             msg.className = replyLost ? 'reveal bad' : 'reveal info';
-            msg.textContent = replyLost ? 'Merpati balasan tersesat! Pilih nomor yang dikirim ulang, lalu Kirim.' : `Balasan tiba: "${reply.word}". Pilih nomor yang dikirim ulang, lalu Kirim.`;
+            msg.textContent = replyLost ? 'Merpati yang membawa balasan tersesat! Pilih nomor yang akan dikirim ulang, lalu tekan Kirim.' : `Balasan yang tiba berbunyi "${reply.word}". Pilih nomor yang akan dikirim ulang, lalu tekan Kirim.`;
           },
         });
       },
     });
   }, 'primary');
   paint();
-  wrap.append(el('p', { class: 'prompt' }, 'Ronde 3: kamu Pengirimnya. Penerima akan membalas dengan nomor kartu yang sudah diterima. Pilih nomor kartu yang dikirim, tekan Kirim, baca balasannya, lalu kirim ulang kartu yang belum diterima sampai pesan lengkap.'), v.node,
+  wrap.append(el('p', { class: 'prompt' }, 'Di Ronde 3, kamu menjadi Pengirim. Penerima akan membalas dengan nomor kartu yang sudah diterima. Pilih nomor kartu yang akan dikirim, lalu tekan Kirim. Setelah itu, baca balasannya dan kirim ulang kartu yang belum diterima sampai pesannya lengkap.'), v.node,
     el('div', { class: 'merpati-bawah' }, el('div', { class: 'col' }, el('div', { class: 'row' }, go, counter.node), msg),
       el('table', { class: 'tabel-kiriman' }, el('thead', null, el('tr', null, ['Kiriman', 'Dikirim', 'Tiba', 'Balasan?'].map((h) => el('th', null, h)))), table)));
   return v;
@@ -297,7 +297,7 @@ function orderRound(wrap, ctx, next) {
     });
     return b;
   });
-  wrap.append(el('p', { class: 'prompt' }, 'Aturan berkirim pesan disebut protokol. Susun protokol untuk Pengirim: ketuk aturan-aturan ini sesuai urutan yang benar, dari yang dilakukan pertama.'),
+  wrap.append(el('p', { class: 'prompt' }, 'Aturan berkirim pesan disebut protokol. Susun protokol untuk Pengirim. Ketuk aturan-aturan ini sesuai urutan yang benar, mulai dari yang dilakukan paling awal.'),
     el('div', { class: 'protokol-wrap' }, el('div', { class: 'opts', style: { '--cols': 1 } }, buttons), list));
 }
 
@@ -345,8 +345,8 @@ function roundReply(wrap, ctx, next, r) {
       },
       done() {
         ready = true;
-        if (findDup) { msg.textContent = 'Ada kartu yang tiba dua kali. Ketuk kartu dobel di daftar kartu yang tiba.'; q.append(msg); return; }
-        msg.textContent = 'Susun balasan: ketuk nomor yang SUDAH diterima, lalu Kirim balasan.';
+        if (findDup) { msg.textContent = 'Ada kartu yang tiba dua kali. Ketuk kartu yang dobel di daftar kartu yang tiba.'; q.append(msg); return; }
+        msg.textContent = 'Susun balasanmu. Ketuk nomor yang SUDAH diterima, lalu tekan Kirim balasan.';
         q.append(msg, button('Kirim balasan', () => {
           const want = [...recv.have.keys()].sort((a, b) => a - b).join();
           if ([...marked].sort((a, b) => a - b).join() !== want) { msg.className = 'reveal bad'; msg.textContent = 'Balasan harus menyebut semua nomor yang sudah diterima, tidak lebih.'; shake(msg); ctx.mistake(); return; }
@@ -357,7 +357,7 @@ function roundReply(wrap, ctx, next, r) {
       },
     });
   }, 'primary');
-  wrap.append(el('p', { class: 'prompt' }, findDup ? 'Kamu Penerima. Kadang Pengirim mengirim ulang kartu yang sebenarnya sudah tiba. Lepaskan merpatinya, lalu cari dan ketuk kartu yang tiba dua kali!' : 'Kamu Penerima. Lepaskan merpatinya, lalu tulis balasan untuk Pengirim: ketuk semua nomor kartu yang sudah kamu terima, lalu tekan Kirim balasan.'), v.node, el('div', { class: 'row' }, go), q);
+  wrap.append(el('p', { class: 'prompt' }, findDup ? 'Kamu menjadi Penerima. Kadang-kadang Pengirim mengirim ulang kartu yang sebenarnya sudah tiba. Lepaskan merpatinya, lalu cari dan ketuk kartu yang tiba dua kali!' : 'Kamu menjadi Penerima. Lepaskan merpatinya, lalu tulis balasan untuk Pengirim. Ketuk semua nomor kartu yang sudah kamu terima, lalu tekan Kirim balasan.'), v.node, el('div', { class: 'row' }, go), q);
   return v;
 }
 
@@ -406,7 +406,7 @@ function createSim(root, ctx) {
               if (!lost) got.forEach((k) => confirmed.add(k));
               if (confirmed.size === n) { finish(true); return; }
               if (!opt.resend || batches >= 12) { finish(recv.have.size === n); return; }
-              status.textContent = lost ? 'Balasan tersesat. Kirim ulang semua yang belum pasti…' : `Balasan: ${reply.word}. Kirim ulang ${toResend(n, confirmed).join(' ')}…`;
+              status.textContent = lost ? 'Balasannya tersesat. Semua kartu yang belum pasti diterima dikirim ulang…' : `Balasan: ${reply.word}. Kirim ulang ${toResend(n, confirmed).join(' ')}…`;
               batch(toResend(n, confirmed));
             },
           });
@@ -416,7 +416,7 @@ function createSim(root, ctx) {
     function finish(whole) {
       show(whole);
       status.className = whole ? 'reveal' : 'reveal bad';
-      status.textContent = whole ? `Pesan tiba utuh dengan ${stats.terkirim} merpati.` : 'Pesan tidak utuh atau urutannya kacau.';
+      status.textContent = whole ? `Pesannya tiba dengan utuh memakai ${stats.terkirim} merpati.` : 'Pesannya tidak utuh atau urutannya kacau.';
       whole ? ctx.sound.win() : ctx.sound.bad();
     }
     const toggle = (labelText, key, dep) => button(`${opt[key] ? '✓' : '✗'} ${labelText}`, () => { opt[key] = !opt[key]; if (!opt.numbered) opt.reply = false; if (!opt.reply) opt.resend = false; go(); }, `small ${opt[key] ? 'on' : ''} ${dep === false ? 'off' : ''}`);
@@ -441,7 +441,7 @@ function createTwoSides(root, ctx) {
     live?.stop();
     const input = el('input', { class: 'txt wide', value: words.join(' '), 'aria-label': 'pesan', maxlength: 80 });
     const pick = button('Pesan contoh lain', () => { input.value = POOL[Math.floor(Math.random() * POOL.length)].join(' '); }, 'small ghost');
-    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Tim Pengirim: tulis pesanmu, 3 sampai 10 kata, lalu tekan Mulai. Tim Penerima menunggu di sisi lain.'), el('div', { class: 'row wrap' }, input, pick),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, 'Tim Pengirim menulis pesan yang terdiri atas 3 sampai 10 kata, lalu menekan Mulai. Tim Penerima menunggu di sisi lain.'), el('div', { class: 'row wrap' }, input, pick),
       button('Mulai', () => {
         const w = input.value.trim().toUpperCase().split(/\s+/).filter(Boolean).slice(0, 10);
         if (w.length < 3) { shake(input); return; }
@@ -461,7 +461,7 @@ function createTwoSides(root, ctx) {
     const recv = receiverBoard(n, { numbered: true });
     const inbox = el('p', { class: 'kotak-balasan' }, 'Belum ada balasan.');
     const counter = counterBox();
-    const status = el('p', { class: 'reveal info' }, 'Pengirim: ketuk kartu yang mau dikirim.');
+    const status = el('p', { class: 'reveal info' }, 'Pengirim, ketuk kartu yang akan dikirim.');
     const paint = () => {
       send.cards.forEach((c, i) => c.classList.toggle('pilih', picked.has(i + 1)));
       replyKeys.forEach((k, i) => k.classList.toggle('on', replyPick.has(i + 1)));
@@ -474,7 +474,7 @@ function createTwoSides(root, ctx) {
       birds += cards.length;
       picked.clear();
       paint();
-      v.fly(flight(cards, rand, { loss: 6 }), { n, onLand: (c) => recv.land(c), done: () => { flying = false; status.textContent = 'Penerima: ketuk nomor yang sudah diterima, lalu Kirim balasan.'; } });
+      v.fly(flight(cards, rand, { loss: 6 }), { n, onLand: (c) => recv.land(c), done: () => { flying = false; status.textContent = 'Penerima, ketuk nomor yang sudah diterima, lalu tekan Kirim balasan.'; } });
     }, 'primary');
     const replyBtn = button('🕊️ Kirim balasan', () => {
       if (flying) return;
@@ -484,14 +484,14 @@ function createTwoSides(root, ctx) {
       replyPick.clear();
       paint();
       const lost = rand.int(1, 6) === 1;
-      v.fly(lost ? { arrived: [], lost: [reply] } : { arrived: [reply], lost: [] }, { back: true, n, onLand: () => { inbox.textContent = `Balasan: ${reply.word}`; }, done: () => { flying = false; status.textContent = 'Pengirim: kirim ulang yang perlu.'; } });
+      v.fly(lost ? { arrived: [], lost: [reply] } : { arrived: [reply], lost: [] }, { back: true, n, onLand: () => { inbox.textContent = `Balasan: ${reply.word}`; }, done: () => { flying = false; status.textContent = 'Pengirim, kirim ulang kartu yang belum diterima.'; } });
     }, 'primary');
     const readBtn = button('📜 Baca pesan', () => {
       if (recv.have.size === n) {
         status.className = 'reveal';
-        status.textContent = `Pesan utuh: "${words.join(' ')}" dengan ${birds} merpati. 🎉`;
+        status.textContent = `Pesan "${words.join(' ')}" tiba dengan utuh memakai ${birds} merpati. 🎉`;
         ctx.sound.win();
-      } else { status.className = 'reveal bad'; status.textContent = `Masih kurang ${n - recv.have.size} kata.`; ctx.sound.bad(); }
+      } else { status.className = 'reveal bad'; status.textContent = `Pesannya masih kurang ${n - recv.have.size} kata.`; ctx.sound.bad(); }
     }, 'small');
     const v = valley(el('div', { class: 'col' }, send.node, sendBtn, inbox), el('div', { class: 'col' }, recv.node, el('div', { class: 'keys balas-keys' }, replyKeys), el('div', { class: 'row' }, replyBtn, readBtn)));
     live = v;

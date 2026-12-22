@@ -47,14 +47,14 @@ function street(wrap, ctx, { numbers, target, sorted, name, next }) {
     ctx.sound.tap();
     if (numbers[i] === target) {
       houses[i].classList.add('found');
-      finish(`Ketemu! Nomor ${target} ada di urutan ${i + 1}, dengan ${knocks} ketukan.`);
+      finish(`Ditemukan! Nomor ${target} ada di rumah urutan ke-${i + 1}. Kamu memakai ${knocks} ketukan.`);
       return;
     }
     if (sorted) {
       if (target < numbers[i]) hi = Math.min(hi, i - 1); else lo = Math.max(lo, i + 1);
       houses.forEach((h, k) => h.classList.toggle('out', (k < lo || k > hi) && !opened.has(k)));
       msg.className = 'reveal';
-      msg.textContent = target < numbers[i] ? `${numbers[i]} terlalu besar: cari ke kiri ⬅️` : `${numbers[i]} terlalu kecil: cari ke kanan ➡️`;
+      msg.textContent = target < numbers[i] ? `${numbers[i]} terlalu besar, jadi cari ke kiri ⬅️` : `${numbers[i]} terlalu kecil, jadi cari ke kanan ➡️`;
     }
   }
   const none = button('🚫 Nomor ini tidak ada', () => {
@@ -63,13 +63,13 @@ function street(wrap, ctx, { numbers, target, sorted, name, next }) {
     if (!absent || !sure) {
       ctx.mistake();
       msg.className = 'reveal bad';
-      msg.textContent = absent ? 'Belum bisa yakin: masih ada rumah yang mungkin.' : 'Nomor itu ada di jalan ini!';
+      msg.textContent = absent ? 'Kamu belum bisa yakin, karena masih ada rumah yang mungkin.' : 'Nomor itu ada di jalan ini!';
       return;
     }
-    finish(`Benar, nomor ${target} tidak ada. Yakin setelah ${knocks} ketukan.`);
+    finish(`Benar, nomor ${target} tidak ada. Kamu bisa yakin setelah ${knocks} ketukan.`);
   }, 'small');
   wrap.append(
-    el('p', { class: 'prompt' }, `${name}: cari rumah nomor ${target}. Papan nomor rumah tertutup. Ketuk sebuah rumah untuk membuka papan nomornya. Usahakan ketukanmu sesedikit mungkin! Jika yakin nomornya tidak ada, tekan Nomor ini tidak ada.`),
+    el('p', { class: 'prompt' }, `${name}: cari rumah nomor ${target}. Semua papan nomornya tertutup. Ketuk sebuah rumah untuk membuka papan nomornya. Usahakan ketukanmu sesedikit mungkin! Jika yakin nomornya tidak ada, tekan Nomor ini tidak ada.`),
     el('div', { class: `street ${n > 15 ? 'long' : ''}`, style: { '--n': Math.min(n, n > 31 ? 21 : n > 15 ? 16 : n) } }, houses),
     el('div', { class: 'row' }, counter, none, sorted ? el('small', { class: 'small-note' }, 'Nomor rumah urut dari kecil ke besar') : el('small', { class: 'small-note' }, 'Nomor rumah acak')),
     msg);
@@ -97,7 +97,7 @@ export default {
   source: { name: 'CS Unplugged: Searching Algorithms', url: 'https://www.csunplugged.org/en/topics/searching-algorithms/' },
   rounds: 7,
   maxPlayers: 4,
-  goal: 'Murid mencari rumah satu per satu pada nomor acak, lalu mulai dari tengah pada nomor yang urut, dan menemukan pola banyaknya ketukan.',
+  goal: 'Murid mencari rumah satu per satu di jalan yang nomornya acak, lalu mencari dari tengah di jalan yang nomornya urut. Setelah itu, murid menemukan pola banyaknya ketukan.',
   extraModes: [{ id: 'jalan', icon: '🛣️', label: 'Pilih Jalan', desc: 'Pilih jalan dengan 7, 15, 31, atau 63 rumah, bernomor acak atau urut, lalu cari nomor rumah yang ditentukan layar.', create: createStreet }],
   create(root, ctx) {
     const wrap = el('div', { class: 'act rumah' });
@@ -120,7 +120,7 @@ export default {
         });
       } else if (r === 4) {
         choice(wrap, {
-          prompt: 'Dengan cara "mulai dari tengah", jalan dengan 1 rumah butuh paling banyak 1 ketukan, 3 rumah butuh 2, 7 rumah butuh 3, dan 15 rumah butuh 4. Kalau ada 31 rumah, paling banyak berapa ketukan? Ketuk jawabanmu.', ctx, onRight: next, columns: 4,
+          prompt: 'Dengan cara "mulai dari tengah", jalan dengan 1 rumah membutuhkan paling banyak 1 ketukan. Jalan dengan 3 rumah membutuhkan 2 ketukan, 7 rumah 3 ketukan, dan 15 rumah 4 ketukan. Kalau ada 31 rumah, paling banyak berapa ketukan yang dibutuhkan? Ketuk jawabanmu.', ctx, onRight: next, columns: 4,
           options: [5, 8, 16, 31].map((x) => ({ label: String(x), correct: x === maxKnocks(31) })),
         });
       } else {

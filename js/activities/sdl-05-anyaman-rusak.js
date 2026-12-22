@@ -90,7 +90,7 @@ function fillRound(wrap, ctx, motif, next) {
     },
   });
   wrap.append(
-    el('p', { class: 'prompt' }, 'Perajin menambahkan kotak penyeimbang (berbingkai putus-putus) di tepi tikar. Gunanya: setiap baris dan setiap kolom harus punya kotak gelap berjumlah GENAP. Ketuk kotak penyeimbang untuk menggelapkan atau memutihkannya.'),
+    el('p', { class: 'prompt' }, 'Perajin menambahkan kotak penyeimbang (yang berbingkai putus-putus) di tepi tikar. Dengan kotak itu, jumlah kotak gelap di setiap baris dan setiap kolom harus GENAP. Ketuk kotak penyeimbang untuk menggelapkan atau memutihkannya.'),
     m.node,
     el('div', { class: 'row' }, helpButton(m)));
 }
@@ -102,7 +102,7 @@ function helpButton(m) {
 }
 
 // Find the one flipped square.
-function findRound(wrap, ctx, values, next, prompt = 'Tikar ini dikirim, dan di jalan satu kotak rusak sehingga warnanya berubah. Cari baris dan kolom yang jumlah kotak gelapnya GANJIL. Kotak rusak ada di persilangannya. Ketuk kotak itu!') {
+function findRound(wrap, ctx, values, next, prompt = 'Tikar ini dikirim. Di perjalanan, ada satu kotak yang rusak sehingga warnanya berubah. Cari baris dan kolom yang jumlah kotak gelapnya GANJIL. Kotak yang rusak ada di persilangan baris dan kolom itu. Ketuk kotaknya!') {
   const bad = oddCell(values);
   let done = false;
   const msg = el('p', { class: 'reveal' });
@@ -142,14 +142,14 @@ const ISBN_TYPO = [9, 7, 8, 6, 2, 3, 0, 0, 1, 2, 8, 4, 1];
 export default {
   id: 'sdl-05-anyaman-rusak',
   title: 'Anyaman yang Rusak',
-  topic: 'Deteksi galat (paritas)',
+  topic: 'Deteksi error (paritas)',
   jenjang: 'sd-lanjut',
   age: '10–12 tahun',
   icon: '🧺',
   source: { name: 'CS Unplugged: Error Detection and Correction', url: 'https://www.csunplugged.org/en/topics/error-detection-and-correction/' },
   rounds: 8,
   maxPlayers: 4,
-  goal: 'Murid melengkapi kotak penyeimbang agar setiap baris dan kolom genap, menemukan satu kotak yang rusak, dan memeriksa nomor ISBN dengan digit cek.',
+  goal: 'Murid melengkapi kotak penyeimbang supaya setiap baris dan kolom genap, menemukan satu kotak yang rusak, dan memeriksa nomor ISBN dengan digit cek.',
   extraModes: [
     { id: 'kirim', icon: '📦', label: 'Tikar Sendiri', desc: 'Susun motif 5 × 5 dan lengkapi kotak penyeimbangnya. Setelah dikirim, layar atau tim perajin merusak satu kotak, dan tim pemeriksa mencarinya.', create: createOwn },
     { id: 'isbn', icon: '📚', label: 'Cek ISBN', desc: 'Ketik ISBN 13 angka dari buku sungguhan. Layar menunjukkan perkalian 1 dan 3, jumlahnya, dan apakah nomornya benar.', create: createIsbn },
@@ -163,22 +163,22 @@ export default {
       const next = () => { if (ctx.solved()) setTimeout(render, 2400); };
       if (r === 0) fillRound(wrap, ctx, parse(MOTIF), next);
       else if (r === 1) findRound(wrap, ctx, parse(BROKEN_1), next);
-      else if (r === 2) findRound(wrap, ctx, parse(BROKEN_2), next, 'Ini tikar lain, dan satu kotaknya rusak lagi. Cari baris dan kolom yang jumlah kotak gelapnya ganjil, lalu ketuk kotak di persilangannya.');
+      else if (r === 2) findRound(wrap, ctx, parse(BROKEN_2), next, 'Ini adalah tikar lain, dan satu kotaknya juga rusak. Cari baris dan kolom yang jumlah kotak gelapnya ganjil, lalu ketuk kotak di persilangannya.');
       else if (r === 3) {
         const m = mat(parse(BROKEN_2), { counts: true });
         m.mark(5 * N + 1, 'found');
         choice(wrap, {
-          prompt: 'Kotak rusak pada tikar tadi ada di baris 6, kolom 2. Kotak itu termasuk bagian motif atau bagian kotak penyeimbang? Ketuk jawabanmu.', subject: m.node, ctx, onRight: next, columns: 2,
+          prompt: 'Kotak yang rusak pada tikar tadi ada di baris 6 kolom 2. Kotak itu termasuk bagian motif atau bagian kotak penyeimbang? Ketuk jawabanmu.', subject: m.node, ctx, onRight: next, columns: 2,
           options: [{ label: 'kotak penyeimbang', correct: true }, { label: 'motif' }],
         });
       } else if (r === 4) {
         choice(wrap, {
-          prompt: 'Nomor ISBN di buku juga punya angka pemeriksa. Setiap angka dikali 1 dan 3 secara bergantian, dan hasilnya ada di baris "Hasil". Jumlahkan semua angka di baris itu. Berapa jumlahnya? Ketuk jawabanmu.', subject: isbnTable(ISBN_OK), ctx, onRight: next, columns: 4,
+          prompt: 'Nomor ISBN di buku juga memiliki angka pemeriksa. Setiap angka dikali 1 dan 3 secara bergantian, dan hasilnya ada di baris "Hasil". Jumlahkan semua angka di baris itu. Berapa jumlahnya? Ketuk jawabanmu.', subject: isbnTable(ISBN_OK), ctx, onRight: next, columns: 4,
           options: [86, 90, 96, 100].map((n) => ({ label: String(n), correct: n === isbnSum(ISBN_OK) })),
         });
       } else if (r === 5) {
         choice(wrap, {
-          prompt: 'ISBN yang benar selalu menghasilkan jumlah kelipatan 10. Ada salah ketik: 978-623-00-1284-1. Lihat jumlahnya. Apakah jumlahnya kelipatan 10? Ketuk jawabanmu.', subject: isbnTable(ISBN_TYPO), ctx, onRight: next, columns: 2,
+          prompt: 'ISBN yang benar selalu menghasilkan jumlah kelipatan 10. Nomor 978-623-00-1284-1 ini salah ketik. Lihat jumlahnya. Apakah jumlah itu kelipatan 10? Ketuk jawabanmu.', subject: isbnTable(ISBN_TYPO), ctx, onRight: next, columns: 2,
           options: [{ label: 'ya, nomornya benar' }, { label: 'tidak, ada yang salah', correct: true }],
         });
       } else {
@@ -234,11 +234,11 @@ function createOwn(root, ctx) {
     msg.textContent = '';
     const texts = {
       motif: 'Ketuk kotak di bagian 5 × 5 untuk membuat motif tikarmu. Setelah selesai, tekan Lanjut.',
-      imbang: 'Sekarang isi kotak penyeimbang di tepi tikar, supaya setiap baris dan setiap kolom punya kotak gelap berjumlah genap.',
-      siap: 'Tikar siap dikirim! Tekan Kirim supaya layar merusak satu kotak secara acak, atau tekan Perajin membalik supaya tim perajin merusak satu kotak secara diam-diam.',
-      perajin: 'Tim perajin: ketuk SATU kotak untuk membalik warnanya. Tim lain tutup mata dulu!',
-      periksa: 'Tim pemeriksa: satu kotak sudah rusak. Cari baris dan kolom yang jumlah kotak gelapnya ganjil, lalu ketuk kotak yang rusak.',
-      selesai: 'Hebat, kotak rusaknya ketemu! Buat tikar baru, atau kirim tikar yang sama lagi.',
+      imbang: 'Sekarang isi kotak penyeimbang di tepi tikar supaya jumlah kotak gelap di setiap baris dan setiap kolom genap.',
+      siap: 'Tikarnya siap dikirim! Tekan Kirim supaya layar merusak satu kotak secara acak, atau tekan Perajin membalik supaya tim perajin merusak satu kotak secara diam-diam.',
+      perajin: 'Tim perajin, ketuk SATU kotak untuk membalik warnanya. Tim lain menutup mata dulu, ya!',
+      periksa: 'Tim pemeriksa, ada satu kotak yang sudah rusak. Cari baris dan kolom yang jumlah kotak gelapnya ganjil, lalu ketuk kotak yang rusak.',
+      selesai: 'Hebat, kotak yang rusak sudah ditemukan! Buat tikar baru, atau kirim tikar yang sama lagi.',
     };
     prompt.textContent = texts[s];
     const btns = {
@@ -271,7 +271,7 @@ function createIsbn(root) {
     if (digits.length === 13) {
       const ok = isbnSum(digits) % 10 === 0;
       verdict.className = ok ? 'reveal' : 'reveal bad';
-      verdict.textContent = ok ? `Jumlah ${isbnSum(digits)} adalah kelipatan 10: nomornya benar ✓` : `Jumlah ${isbnSum(digits)} bukan kelipatan 10: ada angka yang salah ✗`;
+      verdict.textContent = ok ? `Jumlah ${isbnSum(digits)} adalah kelipatan 10, jadi nomornya benar ✓` : `Jumlah ${isbnSum(digits)} bukan kelipatan 10, jadi ada angka yang salah ✗`;
     } else verdict.textContent = digits.length ? `${13 - digits.length} angka lagi` : '';
   }
   const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].map((k) => onTap(el('button', { class: 'key', type: 'button' }, k), () => { if (digits.length < 13) { digits.push(Number(k)); draw(); } }));

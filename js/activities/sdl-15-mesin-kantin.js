@@ -114,12 +114,12 @@ const orderText = (r) => (r.order.length ? r.order.map((k) => MENU[k].name + (ME
 
 // Round 1: spot the problems on Versi 1.
 const PROBLEMS = {
-  kontras: 'Tulisan kecil abu-abu di latar biru tua, sulit dibaca',
-  singkatan: 'Singkatan menu tidak jelas (NSG, ES T, JRK)',
+  kontras: 'Tulisannya kecil dan abu-abu di latar biru tua, sehingga sulit dibaca',
+  singkatan: 'Singkatan menu tidak jelas, misalnya NSG, ES T, dan JRK',
   harga: 'Harga ditulis singkat "10K", bukan Rp10.000',
   gambar: 'Tidak ada gambar makanan',
-  warna: 'OK dan X hanya dibedakan warna, arti X tidak jelas',
-  ringkasan: 'Setelah OK langsung "TERIMA KASIH": pesanan dan total tidak ditampilkan',
+  warna: 'Tombol OK dan X hanya dibedakan dengan warna, dan arti X tidak jelas',
+  ringkasan: 'Setelah menekan OK, layar langsung menulis "TERIMA KASIH" tanpa menampilkan pesanan dan totalnya',
   sambal: 'Tidak ada pilihan dengan atau tanpa sambal',
 };
 function spotRound(wrap, ctx, next) {
@@ -157,10 +157,10 @@ function spotRound(wrap, ctx, next) {
 }
 
 const PERSONAS = [
-  { who: 'Dinda, kelas 1, belum lancar membaca', lens: 'baca', opts: [['Gambar besar untuk setiap menu dan tombol suara yang membacakan menu', true], ['Tulisan dibuat lebih banyak dan lebih panjang'], ['Warna latar dibuat lebih gelap']] },
-  { who: 'Pak Darto, penjaga sekolah, sulit membaca tulisan kecil', lens: 'buram', opts: [['Tulisan besar dan kontras, hitam di atas putih, ada tombol perbesar tulisan', true], ['Pakai singkatan supaya tulisannya pendek'], ['Tulisan abu-abu supaya tampak lembut']] },
-  { who: 'Bima, memakai kursi roda', lens: 'tinggi', opts: [['Layar dipasang lebih rendah atau bisa dimiringkan, tombol penting di bagian bawah', true], ['Tombol penting diletakkan di bagian paling atas'], ['Layar dipasang lebih tinggi agar terlihat dari jauh']] },
-  { who: 'Lia, sulit membedakan merah dan hijau', lens: 'mh', opts: [['Tombol diberi tulisan dan bentuk, misalnya ✓ Pesan dan ✗ Batal', true], ['Hijau pada tombol OK dibuat lebih terang'], ['Tulisan di tombol dihapus supaya rapi']] },
+  { who: 'Dinda yang masih kelas 1 dan belum lancar membaca', lens: 'baca', opts: [['Gambar besar untuk setiap menu dan tombol suara yang membacakan menu', true], ['Tulisannya dibuat lebih banyak dan lebih panjang'], ['Warna latar dibuat lebih gelap']] },
+  { who: 'Pak Darto, penjaga sekolah, sulit membaca tulisan kecil', lens: 'buram', opts: [['Tulisannya besar dan kontras, yaitu hitam di atas putih, dan ada tombol untuk memperbesar tulisan', true], ['Pakai singkatan supaya tulisannya pendek'], ['Tulisan abu-abu supaya tampak lembut']] },
+  { who: 'Bima, memakai kursi roda', lens: 'tinggi', opts: [['Layarnya dipasang lebih rendah atau bisa dimiringkan, dan tombol yang penting ada di bagian bawah', true], ['Tombol penting diletakkan di bagian paling atas'], ['Layarnya dipasang lebih tinggi supaya terlihat dari jauh']] },
+  { who: 'Lia yang sulit membedakan warna merah dan hijau', lens: 'mh', opts: [['Tombolnya diberi tulisan dan bentuk, misalnya ✓ Pesan dan ✗ Batal', true], ['Warna hijau pada tombol OK dibuat lebih terang'], ['Tulisan di tombol dihapus supaya rapi']] },
 ];
 
 // Checklist items and how to break each one in Versi 2.
@@ -182,10 +182,10 @@ export default {
   source: { name: 'CS Unplugged: Human Computer Interaction', url: 'https://www.csunplugged.org/en/topics/human-computer-interaction/' },
   rounds: 9,
   maxPlayers: 4,
-  goal: 'Murid menemukan masalah pada layar yang buruk, menguji layar yang lebih baik sebagai pembeli, memikirkan pengguna yang beragam, dan memeriksa rancangan dengan daftar periksa.',
+  goal: 'Murid menemukan masalah pada layar yang buruk, lalu menguji layar yang lebih baik sebagai pembeli. Murid juga memikirkan pengguna yang beragam dan memeriksa rancangan dengan daftar periksa.',
   extraModes: [
     { id: 'bengkel', icon: '🛠️', label: 'Bengkel Layar', desc: 'Rancang sampai tiga layar mesin kantin, hubungkan tombolnya, lalu uji dan lihat lewat Kacamata Pengguna.', create: (root, ctx) => workshop(root, ctx, {}) },
-    { id: 'penguji', icon: '🧪', label: 'Perancang dan Penguji', desc: 'Satu tim merancang layar, tim lain mengujinya tanpa melihat proses merancang, lalu bertukar peran.', create: (root, ctx) => workshop(root, ctx, { handoff: true }) },
+    { id: 'penguji', icon: '🧪', label: 'Perancang dan Penguji', desc: 'Satu tim merancang layar, dan tim lain mengujinya tanpa melihat proses merancangnya. Setelah itu, kedua tim bertukar peran.', create: (root, ctx) => workshop(root, ctx, { handoff: true }) },
   ],
   create(root, ctx) {
     const wrap = el('div', { class: 'act kantin' });
@@ -198,7 +198,7 @@ export default {
       const ask = (prompt, opts, subject) => choice(wrap, { prompt, subject, ctx, onRight: next, columns: 1, options: ctx.rand.shuffle(opts).map(([label, correct]) => ({ label, correct })) });
       if (r === 0) spotRound(wrap, ctx, next);
       else if (r === 1) ask(`Bisakah pembeli "${TASK.toLowerCase().replace('.', '')}" dengan Layar Versi 1?`, [
-        ['Tidak: tidak ada pilihan sambal dan tidak jelas cara memilih dua menu', true], ['Bisa, cukup tekan NSG lalu OK'], ['Bisa, tekan X untuk tanpa sambal'],
+        ['Tidak, karena tidak ada pilihan sambal dan cara memilih dua menu tidak jelas', true], ['Bisa, cukup tekan NSG lalu OK'], ['Bisa, tekan X untuk tanpa sambal'],
       ], renderScreen(V1[0]));
       else if (r === 2) {
         const host = el('div', { class: 'kantin-uji' });
@@ -207,18 +207,18 @@ export default {
         const retry = button('Coba lagi', () => { res.textContent = ''; retry.hidden = true; test.restart(); }, 'small');
         retry.hidden = true;
         test = runTest(host, V2, ctx, {
-          prompt: `Kamu pembeli di kantin. Tugasmu: ${TASK} Ketuk tombol di layar mesin seperti pembeli sungguhan.`,
+          prompt: `Kamu adalah pembeli di kantin. Tugasmu: ${TASK} Ketuk tombol di layar mesin seperti pembeli sungguhan.`,
           onDone(x) {
             res.className = x.ok ? 'reveal' : 'reveal bad';
-            res.textContent = x.ok ? `Pesanan benar! ${x.taps} sentuhan, ${x.misses} meleset, ${Math.round(x.ms / 1000)} detik.` : `Pesananmu: ${orderText(x)}. Belum sesuai tugas.`;
+            res.textContent = x.ok ? `Pesananmu benar! Kamu memakai ${x.taps} ketukan, ${x.misses} di antaranya meleset, dalam ${Math.round(x.ms / 1000)} detik.` : `Pesananmu adalah ${orderText(x)}. Pesanan itu belum sesuai dengan tugasnya.`;
             if (x.ok) next(); else { ctx.mistake(); retry.hidden = false; }
           },
         });
-        wrap.append(el('p', { class: 'prompt' }, 'Layar Versi 2 sudah diperbaiki. Ujilah sebagai pembeli: kerjakan tugasnya dengan mengetuk tombol di layar mesin.'), el('div', { class: 'kantin-layout' }, host, el('div', { class: 'kantin-side' }, res, retry)));
+        wrap.append(el('p', { class: 'prompt' }, 'Layar Versi 2 sudah diperbaiki. Ujilah layar ini sebagai pembeli. Kerjakan tugasnya dengan mengetuk tombol di layar mesin.'), el('div', { class: 'kantin-layout' }, host, el('div', { class: 'kantin-side' }, res, retry)));
       } else if (r <= 6) {
         const p = PERSONAS[r - 3];
         const sub = el('div', { class: `persona-view ${p.lens === 'tinggi' ? 'tinggi' : ''}` }, renderScreen(V1[0], { lens: p.lens === 'tinggi' ? '' : p.lens }), p.lens === 'tinggi' ? el('span', { class: 'kursi' }, '🧑‍🦽') : null);
-        ask(`Apa yang kamu ubah agar mesin mudah dipakai ${p.who}?`, p.opts, sub);
+        ask(`Apa yang akan kamu ubah supaya mesin ini mudah dipakai oleh ${p.who}?`, p.opts, sub);
       } else {
         const keys = Object.keys(CHECKS);
         const k = keys[(r - 7 + ctx.rand.int(0, keys.length - 1)) % keys.length];
@@ -300,7 +300,7 @@ function workshop(root, ctx, { handoff = false }) {
       onDone(x) {
         x.ok ? ctx.sound.win() : ctx.sound.bad();
         results.push({ team, ...x });
-        res.replaceChildren(el('p', { class: x.ok ? 'reveal' : 'reveal bad' }, x.ok ? 'Pesanan benar!' : `Pesanan: ${orderText(x)}. Belum sesuai tugas.`),
+        res.replaceChildren(el('p', { class: x.ok ? 'reveal' : 'reveal bad' }, x.ok ? 'Pesanan benar!' : `Pesanannya adalah ${orderText(x)}. Pesanan itu belum sesuai dengan tugasnya.`),
           el('p', { class: 'reveal info' }, `${x.taps} sentuhan · ${x.misses} meleset (titik merah) · ${Math.round(x.ms / 1000)} detik`),
           el('div', { class: 'row wrap' }, button('Uji lagi', test, 'small'), button('✏️ Kembali merancang', edit, 'small'),
             handoff ? button('Tukar peran', () => { team = 3 - team; design = clone(V1); at = 0; sel = null; edit(); }, 'small primary') : null),

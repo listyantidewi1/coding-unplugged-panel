@@ -91,9 +91,9 @@ function chart(results) {
 }
 
 const QUESTIONS = [
-  { q: 'Kamus kecil berisi 31 kata. Dengan Cara Tengah, setiap pertanyaan membuang separuh kata yang tersisa. Paling banyak berapa kali bertanya sampai kata rahasia pasti ketemu? Ketuk jawabanmu.', opts: [5, 8, 15, 31], a: 5 },
-  { q: 'Perhatikan polanya. Dengan 1 pertanyaan kita bisa mencari di 1 kata, 2 pertanyaan di 3 kata, 3 di 7 kata, 4 di 15 kata, dan 5 di 31 kata. Dengan 6 pertanyaan, paling banyak berapa kata? Ketuk jawabanmu.', opts: [36, 62, 63, 64], a: 63 },
-  { q: 'Sekarang kamusnya berisi 1.000 kata. Dengan Cara Tengah, paling banyak berapa kali bertanya sampai kata rahasia pasti ketemu? Ketuk jawabanmu.', opts: [10, 50, 100, 500], a: 10 },
+  { q: 'Kamus kecil berisi 31 kata. Dengan Cara Tengah, setiap pertanyaan membuang separuh kata yang tersisa. Paling banyak berapa kali kita bertanya sampai kata rahasianya pasti ditemukan? Ketuk jawabanmu.', opts: [5, 8, 15, 31], a: 5 },
+  { q: 'Perhatikan polanya. Dengan 1 pertanyaan, kita bisa mencari di antara 1 kata. Dengan 2 pertanyaan, kita bisa mencari di antara 3 kata. Lalu, 3 pertanyaan untuk 7 kata, 4 pertanyaan untuk 15 kata, dan 5 pertanyaan untuk 31 kata. Dengan 6 pertanyaan, paling banyak berapa kata? Ketuk jawabanmu.', opts: [36, 62, 63, 64], a: 63 },
+  { q: 'Sekarang kamusnya berisi 1.000 kata. Dengan Cara Tengah, paling banyak berapa kali kita bertanya sampai kata rahasianya pasti ditemukan? Ketuk jawabanmu.', opts: [10, 50, 100, 500], a: 10 },
 ];
 
 export default {
@@ -106,7 +106,7 @@ export default {
   source: { name: 'CS Unplugged: Searching Algorithms', url: 'https://www.csunplugged.org/en/topics/searching-algorithms/' },
   rounds: 8,
   maxPlayers: 4,
-  goal: 'Murid membandingkan Cara Urut dan Cara Tengah, menemukan tangga gandakan, dan menebak bilangan 1–1.000 dalam 10 tebakan atau kurang.',
+  goal: 'Murid membandingkan Cara Urut dan Cara Tengah, menemukan pola bahwa kata bisa berlipat dua dengan satu pertanyaan tambahan, dan menebak bilangan 1–1.000 dalam 10 tebakan atau kurang.',
   extraModes: [
     { id: 'kamus', icon: '📗', label: 'Kamus Virtual', desc: 'Pilih kamus 31, 100, atau 1.000 kata, cari kata rahasianya, lalu bandingkan banyak pertanyaanmu di grafik.', create: createDictionary },
     { id: 'angka', icon: '🔢', label: 'Tebak Angka 1–1.000', desc: 'Layar memikirkan bilangan 1 sampai 1.000. Tebak bilangannya dengan petunjuk lebih besar atau lebih kecil.', create: createNumber },
@@ -118,8 +118,8 @@ export default {
       wrap.replaceChildren();
       const r = ctx.round;
       const next = () => { if (ctx.solved()) setTimeout(render, 2600); };
-      if (r === 0) search(wrap, ctx, { words: ANIMALS, secret: ctx.rand.int(0, 30), prompt: 'Layar menyimpan satu nama hewan rahasia dari daftar yang urut abjad. Cari dengan CARA URUT: ketuk nomor 1, lalu 2, lalu 3, dan seterusnya sampai ketemu. Hitung berapa kali kamu bertanya.', done: next });
-      else if (r === 1) search(wrap, ctx, { words: ANIMALS, secret: ctx.rand.int(0, 30), prompt: 'Sekarang cari dengan CARA TENGAH: ketuk kata yang ada di tengah. Layar menjawab apakah kata rahasia ada sebelum atau sesudahnya. Lalu ketuk kata di tengah bagian yang masih mungkin, sampai ketemu.', done: next });
+      if (r === 0) search(wrap, ctx, { words: ANIMALS, secret: ctx.rand.int(0, 30), prompt: 'Layar menyimpan satu nama hewan rahasia dari daftar yang urut abjad. Cari nama itu dengan CARA URUT. Ketuk nomor 1, lalu 2, lalu 3, dan seterusnya sampai ditemukan. Hitung berapa kali kamu bertanya.', done: next });
+      else if (r === 1) search(wrap, ctx, { words: ANIMALS, secret: ctx.rand.int(0, 30), prompt: 'Sekarang cari dengan CARA TENGAH. Ketuk kata yang ada di tengah. Layar akan menjawab apakah kata rahasianya ada sebelum atau sesudah kata itu. Lalu, ketuk kata di tengah bagian yang masih mungkin sampai kata rahasianya ditemukan.', done: next });
       else if (r <= 4) {
         const q = QUESTIONS[r - 2];
         choice(wrap, { prompt: q.q, ctx, onRight: next, columns: 4, options: q.opts.map((x) => ({ label: x.toLocaleString('id-ID'), correct: x === q.a })) });
@@ -128,7 +128,7 @@ export default {
         choice(wrap, {
           prompt: 'Rina berkata, "Kalau kamusnya dua kali lebih tebal, Cara Tengah hanya perlu satu pertanyaan tambahan." Apakah Rina benar? Ketuk jawabanmu.', ctx, onRight: next, columns: 1,
           options: [
-            { label: 'Benar: tanya pertama membuang separuh, sisanya setebal kamus semula', correct: true },
+            { label: 'Benar. Pertanyaan pertama membuang separuh kamus, dan sisanya setebal kamus semula', correct: true },
             { label: 'Salah: tanyanya juga jadi dua kali lipat' },
           ],
         });
@@ -151,7 +151,7 @@ function numberRound(wrap, ctx, secret, done) {
   const words = Array.from({ length: 1000 }, (_, i) => String(i + 1));
   search(wrap, ctx, {
     words, secret: secret - 1, hintAfter: 10, terms: ['lebih kecil', 'lebih besar'],
-    prompt: 'Layar memikirkan satu bilangan rahasia dari 1 sampai 1.000. Ketik tebakanmu dengan tombol angka, lalu tekan Tanya. Layar menjawab lebih kecil, lebih besar, atau ketemu.',
+    prompt: 'Layar memikirkan satu bilangan rahasia dari 1 sampai 1.000. Ketik tebakanmu dengan tombol angka, lalu tekan Tanya. Layar akan menjawab apakah bilangan rahasianya lebih kecil, lebih besar, atau sudah tepat.',
     done,
   });
 }
@@ -168,7 +168,7 @@ function createDictionary(root, ctx) {
     wrap.append(inner, graph);
     search(inner, ctx, {
       words: DICTS[size], secret: Math.floor(Math.random() * size),
-      prompt: size === 31 ? 'Cari hewan rahasia di daftar ini. Ketuk sebuah kata untuk bertanya, dan layar menjawab apakah hewan rahasia ada sebelum atau sesudahnya.' : `Kamus ${size.toLocaleString('id-ID')} kata: ketik nomor kata yang ingin kamu tanyakan, lalu tekan Tanya. Layar menjawab apakah kata rahasia ada sebelum atau sesudahnya.`,
+      prompt: size === 31 ? 'Cari hewan rahasia di daftar ini. Ketuk sebuah kata untuk bertanya, dan layar akan menjawab apakah hewan rahasianya ada sebelum atau sesudah kata itu.' : `Kamus ini berisi ${size.toLocaleString('id-ID')} kata. Ketik nomor kata yang ingin kamu tanyakan, lalu tekan Tanya. Layar akan menjawab apakah kata rahasianya ada sebelum atau sesudah kata itu.`,
       done(asks) {
         results[size] = asks;
         ctx.sound.win();
@@ -187,7 +187,7 @@ function createNumber(root, ctx) {
     wrap.replaceChildren();
     numberRound(wrap, ctx, 1 + Math.floor(Math.random() * 1000), (asks) => {
       ctx.sound.win();
-      wrap.append(el('p', { class: 'reveal' }, asks <= 10 ? `Ketemu dalam ${asks} tebakan, tidak lebih dari 10!` : `Ketemu dalam ${asks} tebakan. Dengan Cara Tengah cukup 10.`), button('Main lagi', go, 'primary'));
+      wrap.append(el('p', { class: 'reveal' }, asks <= 10 ? `Hebat! Kamu menemukannya dalam ${asks} tebakan, tidak lebih dari 10.` : `Kamu menemukannya dalam ${asks} tebakan. Dengan Cara Tengah, 10 tebakan sudah cukup.`), button('Main lagi', go, 'primary'));
     });
   }
   go();

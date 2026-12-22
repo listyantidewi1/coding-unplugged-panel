@@ -58,7 +58,7 @@ export const RIDES = {
   komidi: { name: 'Komidi putar', icon: '🎠', board: 'Pengunjung setinggi minimal 100 cm, atau didampingi orang dewasa.', cond: OR(C('tinggi', '≥', 100), F('didampingi')) },
   kora: { name: 'Kora-kora', icon: '🚣', board: 'Tinggi minimal 130 cm dan umur minimal 10 tahun.', cond: AND(C('tinggi', '≥', 130), C('umur', '≥', 10)) },
   senggol: { name: 'Mobil senggol', icon: '🚗', board: 'Umur minimal 7 tahun dan tidak membawa makanan.', cond: AND(C('umur', '≥', 7), NOT(F('makanan'))) },
-  bianglala: { name: 'Bianglala', icon: '🎡', board: 'Tidak beroperasi saat hujan. Pengunjung setinggi minimal 110 cm atau didampingi orang dewasa.', cond: AND(NOT(F('hujan')), OR(C('tinggi', '≥', 110), F('didampingi'))) },
+  bianglala: { name: 'Bianglala', icon: '🎡', board: 'Wahana ini tidak beroperasi ketika hujan. Pengunjung setinggi minimal 110 cm atau didampingi orang dewasa.', cond: AND(NOT(F('hujan')), OR(C('tinggi', '≥', 110), F('didampingi'))) },
   hantu: { name: 'Rumah hantu', icon: '👻', board: 'Umur minimal 8 tahun. Anak yang lebih muda boleh masuk bila didampingi orang dewasa.', cond: OR(C('umur', '≥', 8), F('didampingi')) },
   kereta: { name: 'Kereta mini', icon: '🚂', board: 'Khusus anak yang tingginya kurang dari 120 cm dan tidak membawa makanan.', cond: AND(C('tinggi', '<', 120), NOT(F('makanan'))) },
 };
@@ -136,25 +136,25 @@ const KORA_GT = AND(C('tinggi', '>', 130), C('umur', '≥', 10));
 // Worksheet questions in order. `ride` shows a gate condition with the
 // visitors; `table` shows a truth table.
 const PLAN = [
-  { table: TT_BLANK, prompt: 'Soal 1. Tabel kebenaran ini memakai B untuk benar dan S untuk salah. A DAN B benar hanya jika keduanya benar. Jika A benar dan B salah, apa nilai A DAN B? Ketuk jawabanmu.', opts: textOpts('S (salah)', ['B (benar)']), cells: [[2, 2]] },
+  { table: TT_BLANK, prompt: 'Tabel kebenaran ini memakai B untuk benar dan S untuk salah. A DAN B benar hanya jika keduanya benar. Jika A benar dan B salah, apa nilai A DAN B? Ketuk jawabanmu.', opts: textOpts('S (salah)', ['B (benar)']), cells: [[2, 2]] },
   { table: TT_BLANK, prompt: 'A ATAU B benar jika paling sedikit salah satunya benar. Jika A salah dan B benar, apa nilai A ATAU B? Ketuk jawabanmu.', opts: textOpts('B (benar)', ['S (salah)']), cells: [[3, 3]] },
-  { table: TT_BLANK, prompt: 'BUKAN membalik nilai: benar menjadi salah, salah menjadi benar. Jika A benar, apa nilai BUKAN A? Ketuk jawabanmu.', opts: textOpts('S (salah)', ['B (benar)']), cells: [[1, 4], [2, 4]] },
+  { table: TT_BLANK, prompt: 'BUKAN membalik nilai, yaitu benar menjadi salah dan salah menjadi benar. Jika A benar, apa nilai BUKAN A? Ketuk jawabanmu.', opts: textOpts('S (salah)', ['B (benar)']), cells: [[1, 4], [2, 4]] },
   { table: TT_BLANK, prompt: 'Isi kolom A DAN B untuk keempat baris tabel. Apa isinya dari baris atas ke bawah? Ketuk jawabanmu.', opts: textOpts('B, S, S, S', ['B, B, B, S', 'S, S, S, B', 'B, S, S, B']), cells: [1, 2, 3, 4].map((r) => [r, 2]) },
   { table: TT_BLANK, prompt: 'Isi kolom A ATAU B untuk keempat baris tabel. Apa isinya dari baris atas ke bawah? Ketuk jawabanmu.', opts: textOpts('B, B, B, S', ['B, S, S, S', 'S, B, B, S', 'B, B, S, S']), reveal: TT },
-  { ride: 'komidi', prompt: 'Soal 2. Di pasar malam, setiap wahana punya papan aturan. Lampu gerbang hijau jika pengunjung boleh naik, merah jika tidak. Lihat aturan komidi putar dan data setiap anak. Siapa yang lampunya merah? Ketuk jawabanmu.', opts: textOpts('Fajar', ['Ani', 'Budi', 'Hasan']) },
+  { ride: 'komidi', prompt: 'Di pasar malam, setiap wahana memiliki papan aturan. Lampu gerbangnya hijau jika pengunjung boleh naik, dan merah jika tidak. Lihat aturan komidi putar dan data setiap anak. Siapa yang lampunya merah? Ketuk jawabanmu.', opts: textOpts('Fajar', ['Ani', 'Budi', 'Hasan']) },
   { ride: 'kora', prompt: 'Lihat aturan kora-kora. Siapa saja yang boleh naik? Ketuk jawabanmu.', opts: textOpts('Eka dan Gita', ['Citra, Eka, dan Gita', 'Eka saja', 'Citra dan Eka']) },
   { ride: 'senggol', prompt: 'Lihat aturan mobil senggol. Siapa saja yang boleh naik? Ketuk jawabanmu.', opts: textOpts('Citra, Eka, dan Hasan', ['Citra, Dedi, Eka, dan Hasan', 'Eka dan Gita', 'Citra, Eka, Gita, dan Hasan']) },
-  { ride: 'kora', prompt: 'Citra lebih tinggi daripada Gita, tetapi Citra tidak boleh naik kora-kora. Mengapa? Ketuk jawabanmu.', opts: textOpts('Syaratnya DAN. Tinggi Citra cukup, tetapi umurnya baru 9 tahun.', ['Tinggi Citra kurang dari 130 cm.', 'Citra tidak didampingi orang dewasa.']) },
+  { ride: 'kora', prompt: 'Citra lebih tinggi daripada Gita, tetapi Citra tidak boleh naik kora-kora. Mengapa? Ketuk jawabanmu.', opts: textOpts('Syaratnya memakai DAN. Tinggi Citra cukup, tetapi umurnya baru 9 tahun.', ['Tinggi Citra kurang dari 130 cm.', 'Citra tidak didampingi orang dewasa.']) },
   { rides: ['komidi', 'kora', 'senggol'], prompt: 'Siapa yang boleh naik ketiga wahana sekaligus? Ketuk jawabanmu.', opts: textOpts('Eka', ['Gita', 'Citra', 'Hasan']) },
-  { cond: WRONG_KOMIDI, label: '🎠 Gerbang yang salah', prompt: 'Soal 3. Petugas salah memasang syarat di gerbang komidi putar. Dengan syarat yang salah ini, siapa saja yang lampunya hijau? Ketuk jawabanmu.', opts: textOpts('Gita dan Hasan', ['Budi, Gita, dan Hasan', 'Gita saja', 'semua kecuali Fajar']) },
-  { cond: WRONG_KOMIDI, label: '🎠 Gerbang yang salah', prompt: 'Siapa yang ditolak gerbang ini, padahal menurut papan aturan komidi putar ia boleh naik? Ketuk jawabanmu.', opts: textOpts('Ani, Budi, Citra, Dedi, dan Eka', ['Ani, Citra, Dedi, dan Eka', 'Budi dan Fajar', 'Fajar saja']) },
+  { cond: WRONG_KOMIDI, label: '🎠 Gerbang yang salah', prompt: 'Petugas salah memasang syarat di gerbang komidi putar. Dengan syarat yang salah ini, siapa saja yang lampunya hijau? Ketuk jawabanmu.', opts: textOpts('Gita dan Hasan', ['Budi, Gita, dan Hasan', 'Gita saja', 'semua kecuali Fajar']) },
+  { cond: WRONG_KOMIDI, label: '🎠 Gerbang yang salah', prompt: 'Siapa yang ditolak oleh gerbang ini, padahal menurut papan aturan komidi putar ia boleh naik? Ketuk jawabanmu.', opts: textOpts('Ani, Budi, Citra, Dedi, dan Eka', ['Ani, Citra, Dedi, dan Eka', 'Budi dan Fajar', 'Fajar saja']) },
   { cond: WRONG_KOMIDI, label: '🎠 Gerbang yang salah', prompt: 'Kata mana di syarat gerbang yang harus diganti supaya sesuai papan aturan? Ketuk jawabanmu.', opts: textOpts('DAN diganti ATAU', ['ATAU diganti DAN', '≥ diganti >', 'tambahkan BUKAN']), play: RIDES.komidi.cond },
-  { ride: 'kora', only: 'Gita', prompt: 'Soal 4a. Tinggi Gita tepat 130 cm dan umurnya tepat 10 tahun. Tanda ≥ berarti lebih dari atau sama dengan. Apakah Gita boleh naik kora-kora? Ketuk jawabanmu.', opts: textOpts('Ya, karena ≥ juga benar bila nilainya sama.', ['Tidak, karena 130 belum lebih dari 130.']) },
+  { ride: 'kora', only: 'Gita', prompt: 'Tinggi Gita tepat 130 cm dan umurnya tepat 10 tahun. Tanda ≥ berarti lebih dari atau sama dengan. Apakah Gita boleh naik kora-kora? Ketuk jawabanmu.', opts: textOpts('Ya, karena ≥ juga benar bila nilainya sama.', ['Tidak, karena 130 belum lebih dari 130.']) },
   { cond: KORA_GT, label: '🚣 Kora-kora dengan >', prompt: 'Petugas salah menulis tinggi > 130 (lebih dari 130, tidak termasuk 130). Dengan syarat ini, siapa saja yang boleh naik kora-kora? Ketuk jawabanmu.', opts: textOpts('hanya Eka', ['Eka dan Gita', 'Citra dan Eka', 'tidak ada']) },
-  { board: 'bianglala', prompt: 'Soal 5a. Baca papan aturan bianglala. Syarat mana yang tepat untuk aturan itu? Ketuk jawabanmu.', conds: [RIDES.bianglala.cond, OR(AND(NOT(F('hujan')), C('tinggi', '≥', 110)), F('didampingi')), AND(F('hujan'), OR(C('tinggi', '≥', 110), F('didampingi'))), AND(NOT(F('hujan')), OR(C('tinggi', '≥', 100), F('didampingi')))] },
+  { board: 'bianglala', prompt: 'Baca papan aturan bianglala. Syarat mana yang tepat untuk aturan itu? Ketuk jawabanmu.', conds: [RIDES.bianglala.cond, OR(AND(NOT(F('hujan')), C('tinggi', '≥', 110)), F('didampingi')), AND(F('hujan'), OR(C('tinggi', '≥', 110), F('didampingi'))), AND(NOT(F('hujan')), OR(C('tinggi', '≥', 100), F('didampingi')))] },
   { ride: 'bianglala', prompt: 'Malam ini tidak hujan. Dengan syarat bianglala, siapa yang ditolak? Ketuk jawabanmu.', opts: textOpts('Ani dan Fajar', ['Fajar saja', 'Ani, Budi, dan Fajar', 'Ani, Fajar, dan Hasan']) },
   { ride: 'bianglala', env: { hujan: true }, prompt: 'Sekarang turun hujan. Dengan syarat yang sama, siapa yang boleh naik bianglala? Ketuk jawabanmu.', opts: textOpts('tidak ada', ['Budi, Gita, dan Hasan', 'semua kecuali Ani dan Fajar']) },
-  { table: DEMORGAN.map((r, i) => (i ? [r[0], r[1], '', ''] : r)), reveal: DEMORGAN, prompt: 'Tantangan. Bandingkan dua syarat di tabel untuk semua kemungkinan membawa makanan dan minuman. Apakah kedua syarat selalu memberi hasil yang sama? Ketuk jawabanmu.', opts: textOpts('Ya, selalu sama.', ['Tidak, berbeda bila hanya membawa makanan.', 'Tidak, berbeda bila membawa keduanya.']) },
+  { table: DEMORGAN.map((r, i) => (i ? [r[0], r[1], '', ''] : r)), reveal: DEMORGAN, prompt: 'Sekarang ada tantangan! Bandingkan dua syarat di tabel untuk semua kemungkinan membawa makanan dan minuman. Apakah kedua syarat selalu memberi hasil yang sama? Ketuk jawabanmu.', opts: textOpts('Ya, selalu sama.', ['Tidak, hasilnya berbeda bila pengunjung hanya membawa makanan.', 'Tidak, hasilnya berbeda bila pengunjung membawa keduanya.']) },
 ];
 
 function round(wrap, ctx, p, next) {
@@ -209,7 +209,7 @@ export default {
   source: null,
   rounds: PLAN.length,
   maxPlayers: 4,
-  goal: 'Murid mengisi tabel kebenaran, menguji syarat gerbang wahana untuk 8 pengunjung, memperbaiki DAN yang seharusnya ATAU, dan menyusun syarat untuk aturan baru.',
+  goal: 'Murid mengisi tabel kebenaran dan menguji syarat gerbang wahana untuk 8 pengunjung. Murid juga memperbaiki DAN yang seharusnya ATAU, lalu menyusun syarat untuk aturan baru.',
   extraModes: [
     { id: 'gerbang', icon: '🚦', label: 'Penyusun Syarat', desc: 'Susun syarat gerbang dari blok DAN, ATAU, dan BUKAN, lalu jalankan 8 pengunjung lewat gerbang dan lihat siapa yang boleh naik.', create: createGate },
     { id: 'pengecoh', icon: '🔁', label: 'Pengunjung Pengecoh', desc: 'Satu tim menyusun syarat gerbang. Tim lain membuat kartu pengunjung untuk menguji apakah syaratnya benar.', create: createTrick },
@@ -320,13 +320,13 @@ function createGate(root, ctx) {
   const env = { hujan: false };
   let target = null, stop = null;
   const info = el('p', { class: 'swh-info' });
-  const board = el('p', { class: 'swh-papan' }, 'Bebas: susun syarat apa saja.');
+  const board = el('p', { class: 'swh-papan' }, 'Susun syarat apa saja sesukamu.');
   const out = el('div', { class: 'swh-keluaran' });
   const b = builder(ctx, () => { info.textContent = ''; });
   const rainBtn = button('☀️ Tidak hujan', () => { env.hujan = !env.hujan; rainBtn.textContent = env.hujan ? '🌧️ Hujan' : '☀️ Tidak hujan'; ctx.sound.tap(); }, 'small');
   const pick = (k) => {
     target = k ? RIDES[k].cond : null;
-    board.textContent = k ? `${RIDES[k].icon} ${RIDES[k].name}: "${RIDES[k].board}" Susun syaratnya.` : 'Bebas: susun syarat apa saja.';
+    board.textContent = k ? `${RIDES[k].icon} ${RIDES[k].name}: "${RIDES[k].board}" Susun syaratnya.` : 'Susun syarat apa saja sesukamu.';
     b.clear(); out.replaceChildren(); info.textContent = '';
   };
   const rides = el('div', { class: 'row' }, el('span', { class: 'label' }, 'Papan aturan'),
@@ -344,12 +344,12 @@ function createGate(root, ctx) {
       target,
       onDone: (wrong) => {
         b.lock(false); go.disabled = false;
-        if (!target) { info.textContent = `Boleh naik: ${passers(b.cond, env).join(', ') || 'tidak ada'}.`; ctx.sound.good(); return; }
+        if (!target) { info.textContent = `Pengunjung yang boleh naik: ${passers(b.cond, env).join(', ') || 'tidak ada'}.`; ctx.sound.good(); return; }
         // Both weather states and the boundary heights count for the check.
         const sameAll = [false, true].every((h) => VISITORS.every((v) => test(b.cond, v, { hujan: h }) === test(target, v, { hujan: h })));
-        if (!wrong && sameAll) { info.textContent = '✅ Gerbang cocok dengan papan aturan untuk semua 8 pengunjung, saat hujan maupun tidak.'; ctx.sound.win(); }
-        else if (!wrong) { info.textContent = '⚠️ Cocok untuk cuaca ini, tetapi tidak cocok saat cuaca berganti. Coba tombol hujan.'; ctx.sound.bad(); }
-        else { info.textContent = `✗ ${wrong} pengunjung mendapat hasil yang berbeda dari papan aturan (baris merah).`; ctx.sound.bad(); }
+        if (!wrong && sameAll) { info.textContent = '✅ Gerbangmu cocok dengan papan aturan untuk kedelapan pengunjung, baik ketika hujan maupun tidak.'; ctx.sound.win(); }
+        else if (!wrong) { info.textContent = '⚠️ Gerbangmu cocok untuk cuaca ini, tetapi tidak cocok ketika cuacanya berganti. Coba tekan tombol hujan.'; ctx.sound.bad(); }
+        else { info.textContent = `✗ Ada ${wrong} pengunjung yang hasilnya berbeda dari papan aturan. Lihat baris yang merah.`; ctx.sound.bad(); }
       },
     });
     stop = g.stop;
@@ -374,7 +374,7 @@ function createTrick(root, ctx) {
     const ride = RIDES[keys[turn % keys.length]];
     const info = el('p', { class: 'swh-info' });
     const b = builder(ctx);
-    const head = el('p', { class: 'prompt' }, `Tim ${a + 1}: susun syarat gerbang yang sesuai dengan papan aturan ini, memakai blok DAN, ATAU, dan BUKAN.`);
+    const head = el('p', { class: 'prompt' }, `Tim ${a + 1}, susun syarat gerbang yang sesuai dengan papan aturan ini. Pakai blok DAN, ATAU, dan BUKAN.`);
     const ready = button('Syarat siap ✓', () => {
       if (!b.complete()) { info.textContent = '⛔ Masih ada bagian syarat yang kosong (□).'; shake(b.area); return; }
       b.lock(true); ready.remove(); makeCards();
@@ -382,7 +382,7 @@ function createTrick(root, ctx) {
     wrap.replaceChildren(head, el('p', { class: 'swh-papan' }, `${ride.icon} ${ride.name}: "${ride.board}"`), b.node, ready, info);
 
     function makeCards() {
-      head.textContent = `Tim ${bTeam + 1}: buat 3 kartu pengunjung pengecoh, misalnya tepat di nilai batas.`;
+      head.textContent = `Tim ${bTeam + 1}, buat 3 kartu pengunjung pengecoh, misalnya tepat di nilai batas.`;
       const cards = [0, 1, 2].map((i) => ({ name: `Tamu ${i + 1}`, umur: 8, tinggi: 120, didampingi: false, makanan: false, face: '🧒' }));
       const row = el('div', { class: 'swh-pengecoh' });
       const draw = () => row.replaceChildren(...cards.map((v) => el('div', { class: 'swh-kartu edit' },
@@ -398,7 +398,7 @@ function createTrick(root, ctx) {
           target: ride.cond,
           onDone: (wrong) => {
             if (wrong) { score[bTeam] += wrong; ctx.sound.win(); } else { score[a] += 2; ctx.sound.good(); }
-            info.textContent = `${wrong ? `Tim ${bTeam + 1} menemukan ${wrong} pengunjung yang salah diperiksa gerbang.` : `Gerbang Tim ${a + 1} tahan uji.`} Syarat yang tepat: ${ctext(ride.cond)}. Skor · Tim 1: ${score[0]} · Tim 2: ${score[1]}`;
+            info.textContent = `${wrong ? `Tim ${bTeam + 1} menemukan ${wrong} pengunjung yang salah diperiksa oleh gerbang.` : `Gerbang Tim ${a + 1} lolos semua ujian.`} Syarat yang tepat adalah ${ctext(ride.cond)}. Skor · Tim 1: ${score[0]} · Tim 2: ${score[1]}`;
             wrap.append(button('🔁 Tukar peran', () => { turn++; start(); }, 'primary'));
           },
         });

@@ -6,16 +6,16 @@ import { el, button, shake } from '../core/util.js';
 import { choice, dnd } from '../core/kit.js';
 
 export const MACHINES = [
-  { icon: '🌀', name: 'Kipas angin', how: 'Berputar sesuai tombol kecepatan yang ditekan.', smart: false, why: 'Tombol yang sama selalu memberi putaran yang sama. Tidak ada yang dipelajari.' },
-  { icon: '🧮', name: 'Kalkulator', how: 'Menghitung dengan aturan matematika.', smart: false, why: 'Sangat cepat, tetapi hanya menjalankan aturan hitung yang tetap.' },
-  { icon: '🍚', name: 'Penanak nasi', how: 'Pindah ke "hangat" bila panasnya sudah cukup.', smart: false, why: 'Aturannya tetap: jika panas cukup, pindah ke hangat.' },
-  { icon: '💡', name: 'Lampu jalan otomatis', how: 'Menyala bila sensor cahaya merasakan gelap.', smart: false, why: 'Punya sensor, tetapi hanya satu aturan: jika gelap, nyalakan lampu.' },
+  { icon: '🌀', name: 'Kipas angin', how: 'Berputar sesuai tombol kecepatan yang ditekan.', smart: false, why: 'Tombol yang sama selalu memberi putaran yang sama. Mesin ini tidak mempelajari apa pun.' },
+  { icon: '🧮', name: 'Kalkulator', how: 'Menghitung dengan aturan matematika.', smart: false, why: 'Mesin ini sangat cepat, tetapi hanya menjalankan aturan hitung yang tetap.' },
+  { icon: '🍚', name: 'Penanak nasi', how: 'Pindah ke "hangat" bila panasnya sudah cukup.', smart: false, why: 'Aturannya tetap, yaitu jika panasnya cukup, mesin pindah ke "hangat".' },
+  { icon: '💡', name: 'Lampu jalan otomatis', how: 'Menyala bila sensor cahaya merasakan gelap.', smart: false, why: 'Mesin ini memiliki sensor, tetapi hanya memiliki satu aturan, yaitu jika gelap, nyalakan lampu.' },
   { icon: '🚪', name: 'Pintu otomatis di toko', how: 'Terbuka bila sensor merasakan ada gerakan.', smart: false, why: 'Aturannya tetap: jika ada gerakan, buka pintu.' },
-  { icon: '🎙️', name: 'Asisten suara di HP', how: 'Mengerti perintah lisan, misalnya "Telepon Ibu".', smart: true, why: 'Dilatih dengan sangat banyak contoh suara untuk mengenali kata-kata.' },
-  { icon: '📱', name: 'Buka kunci HP dengan wajah', how: 'Mengenali wajah pemilik HP dari kamera.', smart: true, why: 'Dilatih mengenali pola wajah; tebakannya bisa salah.' },
-  { icon: '🌐', name: 'Penerjemah otomatis', how: 'Menerjemahkan kalimat ke bahasa lain.', smart: true, why: 'Belajar dari sangat banyak contoh kalimat dan terjemahannya.' },
-  { icon: '🎬', name: 'Rekomendasi video', how: 'Menyarankan video yang mungkin kamu sukai.', smart: true, why: 'Menebak dari pola tontonan banyak orang; tebakannya bisa meleset.' },
-  { icon: '🗺️', name: 'Aplikasi peta', how: 'Memperkirakan jalan mana yang akan macet.', smart: true, why: 'Membuat perkiraan dari pola lalu lintas yang sangat banyak.' },
+  { icon: '🎙️', name: 'Asisten suara di HP', how: 'Mengerti perintah lisan, misalnya "Telepon Ibu".', smart: true, why: 'Mesin ini dilatih dengan sangat banyak contoh suara supaya bisa mengenali kata-kata.' },
+  { icon: '📱', name: 'Buka kunci HP dengan wajah', how: 'Mengenali wajah pemilik HP dari kamera.', smart: true, why: 'Mesin ini dilatih untuk mengenali pola wajah, dan tebakannya bisa salah.' },
+  { icon: '🌐', name: 'Penerjemah otomatis', how: 'Menerjemahkan kalimat ke bahasa lain.', smart: true, why: 'Mesin ini belajar dari sangat banyak contoh kalimat dan terjemahannya.' },
+  { icon: '🎬', name: 'Rekomendasi video', how: 'Menyarankan video yang mungkin kamu sukai.', smart: true, why: 'Mesin ini menebak dari pola tontonan banyak orang, dan tebakannya bisa meleset.' },
+  { icon: '🗺️', name: 'Aplikasi peta', how: 'Memperkirakan jalan mana yang akan macet.', smart: true, why: 'Mesin ini membuat perkiraan dari pola lalu lintas yang sangat banyak.' },
 ];
 const SENSES = [
   { sense: '👁️ Mata', sensor: '📷 Kamera', tool: 'kamera HP, CCTV' },
@@ -24,15 +24,15 @@ const SENSES = [
   { sense: '👃 Hidung', sensor: '💨 Sensor gas atau asap', tool: 'detektor asap' },
 ];
 export const STORIES = [
-  { text: 'Aplikasi KA membantu dokter memeriksa foto rontgen sehingga penyakit lebih cepat ketahuan.', key: 'B', why: 'Dokter tetap memeriksa dan memutuskan; KA membantu dokter bekerja lebih cepat.' },
-  { text: 'Rani memakai aplikasi pengubah wajah untuk membuat foto temannya terlihat jelek, lalu menyebarkannya di grup kelas.', key: 'R', why: 'Menyakiti teman dan tanpa izin. Rani sebaiknya menghapus foto itu dan meminta maaf.' },
-  { text: 'Asisten suara membantu Kakek, yang matanya kurang awas, menelepon cucunya.', key: 'B', why: 'KA membantu orang yang punya keterbatasan.' },
-  { text: 'Doni meminta aplikasi KA menuliskan seluruh karangannya, lalu mengakuinya sebagai tulisannya sendiri.', key: 'R', why: 'Tidak jujur dan Doni tidak belajar. Karangan ditulis sendiri; penggunaan KA disampaikan dengan jujur.' },
+  { text: 'Aplikasi KA membantu dokter memeriksa foto rontgen sehingga penyakit lebih cepat ketahuan.', key: 'B', why: 'Dokter tetap memeriksa dan memutuskan. KA hanya membantu dokter bekerja lebih cepat.' },
+  { text: 'Rani memakai aplikasi pengubah wajah untuk membuat foto temannya terlihat jelek, lalu menyebarkannya di grup kelas.', key: 'R', why: 'Perbuatan ini menyakiti teman dan dilakukan tanpa izin. Rani sebaiknya menghapus foto itu dan meminta maaf.' },
+  { text: 'Asisten suara membantu Kakek, yang matanya kurang awas, menelepon cucunya.', key: 'B', why: 'KA membantu orang yang memiliki keterbatasan.' },
+  { text: 'Doni meminta aplikasi KA menuliskan seluruh karangannya, lalu mengakuinya sebagai tulisannya sendiri.', key: 'R', why: 'Perbuatan ini tidak jujur, dan Doni menjadi tidak belajar. Karangan sebaiknya ditulis sendiri, dan pemakaian KA disampaikan dengan jujur.' },
   { text: 'Kamera pengenal wajah di gerbang sekolah mencatat kehadiran murid tanpa memberi tahu orang tua.', key: 'H', why: 'Wajah adalah data pribadi. Sekolah perlu meminta izin, menjelaskan tujuannya, dan menyimpan datanya dengan aman.' },
   { text: 'Penerjemah otomatis salah menerjemahkan kata dari bahasa daerah sehingga seseorang tersinggung.', key: 'H', why: 'KA bisa salah. Terjemahan penting perlu diperiksa oleh orang yang mengerti bahasanya.' },
 ];
 const BRH = { B: '👍 Membantu', R: '👎 Merugikan', H: '⚠️ Perlu hati-hati' };
-const KEY_QUESTIONS = 'Dua pertanyaan kunci: (1) Apakah ia hanya menjalankan aturan tetap, hasilnya selalu sama? (2) Apakah ia dilatih dengan banyak contoh untuk mengenali pola dan menebak?';
+const KEY_QUESTIONS = 'Pikirkan dua pertanyaan kunci ini. (1) Apakah mesin itu hanya menjalankan aturan tetap, sehingga hasilnya selalu sama? (2) Apakah mesin itu dilatih dengan banyak contoh supaya bisa mengenali pola dan menebak?';
 
 function sortMachines(wrap, ctx, done) {
   const cards = ctx.rand.shuffle(MACHINES).map((m) => el('div', { class: 'mesin-kartu', 'data-drag': m.name }, el('span', { class: 'mesin-ikon' }, m.icon), el('b', null, m.name), el('small', null, m.how)));
@@ -50,7 +50,7 @@ function sortMachines(wrap, ctx, done) {
       shake(item);
       ctx.mistake();
       info.className = 'reveal bad';
-      info.textContent = `${m.name}: coba pikirkan lagi. ${KEY_QUESTIONS}`;
+      info.textContent = `Belum tepat untuk ${m.name}. ${KEY_QUESTIONS}`;
       return;
     }
     item.classList.add('locked');
@@ -80,7 +80,7 @@ function matchSenses(wrap, ctx, done) {
     ctx.sound.good();
     if (--left === 0) done();
   });
-  wrap.append(el('p', { class: 'prompt' }, 'Manusia merasakan dunia dengan indra, mesin dengan sensor. Jodohkan setiap indra manusia dengan sensor mesin yang mirip: seret kartu sensor ke baris indranya.'), area);
+  wrap.append(el('p', { class: 'prompt' }, 'Manusia merasakan dunia dengan indra, sedangkan mesin memakai sensor. Jodohkan setiap indra manusia dengan sensor mesin yang mirip. Seret kartu sensor ke baris indranya.'), area);
 }
 
 // Pixel numbers: what a camera really hands the computer.
@@ -99,9 +99,9 @@ export default {
   source: { name: 'gagasan pembelajaran KA untuk anak dari CS Unplugged', url: 'https://www.csunplugged.org/en/topics/' },
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid membedakan mesin yang menjalankan aturan tetap dan mesin yang dilatih dengan banyak contoh, menjodohkan indra dengan sensor, dan menimbang cerita pemakaian KA yang membantu atau merugikan.',
+  goal: 'Murid membedakan mesin yang menjalankan aturan tetap dan mesin yang dilatih dengan banyak contoh. Murid juga menjodohkan indra dengan sensor dan menimbang cerita pemakaian kecerdasan artifisial (KA) yang membantu atau merugikan.',
   extraModes: [
-    { id: 'kelas', icon: '🗳️', label: 'Membantu atau Merugikan?', desc: 'Panel menampilkan satu cerita, murid mengetuk B (membantu), R (merugikan), atau H (perlu hati-hati), lalu jumlah pilihan tampil untuk diskusi.', create: createVote },
+    { id: 'kelas', icon: '🗳️', label: 'Membantu atau Merugikan?', desc: 'Layar menampilkan satu cerita, lalu murid mengetuk B (membantu), R (merugikan), atau H (perlu hati-hati). Jumlah setiap pilihan ditampilkan sebagai bahan diskusi.', create: createVote },
     { id: 'debat', icon: '⭐', label: 'Debat Dua Tim', desc: 'Tim bergantian mengambil kartu mesin atau cerita dan menyampaikan alasannya, lalu guru memberi bintang.', create: createDebate },
   ],
   create(root, ctx) {
@@ -115,8 +115,8 @@ export default {
       const next = () => { if (!solved) { solved = true; if (ctx.solved()) setTimeout(render, 2600); } };
       const ask = (prompt, opts, subject, columns = 1) => choice(wrap, { prompt, subject, ctx, onRight: next, columns, options: ctx.rand.shuffle(opts).map(([label, correct]) => ({ label, correct })) });
       if (r === 0) sortMachines(wrap, ctx, next);
-      else if (r === 1) ask('Lampu jalan otomatis punya sensor cahaya dan menyala sendiri saat gelap. Apakah mesin yang punya sensor berarti cerdas? Ketuk jawabanmu.', [
-        ['Tidak: lampu jalan hanya menjalankan satu aturan tetap, "jika gelap, nyalakan"', true], ['Ya: semua mesin yang punya sensor pasti cerdas'], ['Ya: karena lampunya menyala sendiri'],
+      else if (r === 1) ask('Lampu jalan otomatis memiliki sensor cahaya dan menyala sendiri ketika gelap. Apakah mesin yang memiliki sensor pasti cerdas? Ketuk jawabanmu.', [
+        ['Tidak, karena lampu jalan hanya menjalankan satu aturan tetap, "jika gelap, nyalakan"', true], ['Ya, semua mesin yang memiliki sensor pasti cerdas'], ['Ya: karena lampunya menyala sendiri'],
       ]);
       else if (r === 2) matchSenses(wrap, ctx, next);
       else if (r === 3) ask('Ketika kamera "melihat" seekor kucing, apa yang sebenarnya diterima komputer? Lihat gambar piksel di atas, lalu ketuk jawabanmu.', [
@@ -132,7 +132,7 @@ export default {
         const s = stories[(r - 6) % stories.length];
         const why = el('p', { class: 'reveal' });
         choice(wrap, {
-          prompt: `Baca ceritanya: ${s.text} Menurutmu, pemakaian KA ini membantu, merugikan, atau perlu hati-hati? Ketuk jawabanmu.`, ctx, columns: 3,
+          prompt: `Baca cerita ini. ${s.text} Menurutmu, pemakaian KA ini membantu, merugikan, atau perlu hati-hati? Ketuk jawabanmu.`, ctx, columns: 3,
           onRight() { why.textContent = s.why; wrap.append(why); next(); },
           options: Object.entries(BRH).map(([k, label]) => ({ label, correct: k === s.key })),
         });
@@ -184,7 +184,7 @@ function createDebate(root, ctx) {
       : el('div', { class: 'cerita-kartu' }, c.s.text, el('p', { class: 'small-note' }, 'Membantu, merugikan, atau perlu hati-hati? Apa yang sebaiknya dilakukan?'));
     const hint = el('p', { class: 'reveal info', hidden: true }, c.m ? `${c.m.smart ? '🧠 Cerdas' : '⚙️ Non-cerdas'}: ${c.m.why}` : `${BRH[c.s.key]}: ${c.s.why}`);
     const score = el('div', { class: 'row' }, [0, 1].map((t) => el('span', { class: `tim-skor t${t} ${t === team ? 'giliran' : ''}` }, `Tim ${t + 1}: ${'⭐'.repeat(stars[t]) || '0'}`)));
-    wrap.replaceChildren(score, el('p', { class: 'prompt' }, `Giliran Tim ${team + 1}: baca kartunya, lalu sampaikan pendapat dan alasanmu. Tim lain boleh menanggapi, dan guru memberi bintang.`), card,
+    wrap.replaceChildren(score, el('p', { class: 'prompt' }, `Sekarang giliran Tim ${team + 1}. Baca kartunya, lalu sampaikan pendapat dan alasanmu. Tim lain boleh menanggapi, dan guru memberi bintang.`), card,
       el('div', { class: 'row wrap' }, button('⭐ Tim 1', () => { stars[0]++; ctx.sound.good(); show2(); }, 'small'), button('⭐ Tim 2', () => { stars[1]++; ctx.sound.good(); show2(); }, 'small'),
         button('Lihat pembahasan', () => { hint.hidden = false; }, 'small ghost'), button('Kartu berikutnya ➜', () => { team = 1 - team; show(); }, 'primary')), hint);
     function show2() { score.replaceChildren(...[0, 1].map((t) => el('span', { class: `tim-skor t${t} ${t === team ? 'giliran' : ''}` }, `Tim ${t + 1}: ${'⭐'.repeat(stars[t]) || '0'}`))); }

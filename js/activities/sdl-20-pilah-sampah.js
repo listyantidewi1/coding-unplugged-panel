@@ -21,8 +21,8 @@ export const ITEMS = [
 // Tricky items for the testing team. "lainnya" is neither organik, plastik,
 // kertas nor logam, so only a program whose last basket is ABU-ABU sorts it.
 const POOL = [
-  { name: 'kotak minuman', icon: '🧃', jenis: 'lainnya', note: 'bahan berlapis, tidak bisa dijual sebagai kertas' },
-  { name: 'baterai bekas', icon: '🔋', jenis: 'lainnya', note: 'nanti dipisahkan petugas ke wadah khusus' },
+  { name: 'kotak minuman', icon: '🧃', jenis: 'lainnya', note: 'bahannya berlapis, jadi tidak bisa dijual sebagai kertas' },
+  { name: 'baterai bekas', icon: '🔋', jenis: 'lainnya', note: 'nanti dipisahkan oleh petugas ke wadah khusus' },
   { name: 'pecahan genteng', icon: '🧱', jenis: 'lainnya' },
   { name: 'tulang ikan', icon: '🐟', jenis: 'organik' },
   { name: 'tempurung kelapa', icon: '🥥', jenis: 'organik' },
@@ -35,7 +35,7 @@ export const BINS = ['HIJAU', 'KUNING', 'BIRU', 'ABU-ABU'];
 const BIN_CLS = { HIJAU: 'hijau', KUNING: 'kuning', BIRU: 'biru', 'ABU-ABU': 'abu' };
 // The four-basket rule used to judge programs.
 const RIGHT = { organik: 'HIJAU', plastik: 'KUNING', kertas: 'BIRU', logam: 'ABU-ABU', lainnya: 'ABU-ABU' };
-const RULE_TEXT = 'Aturan 4 keranjang: organik HIJAU, plastik KUNING, kertas BIRU, logam dan lainnya ABU-ABU.';
+const RULE_TEXT = 'Aturan 4 keranjang adalah organik ke HIJAU, plastik ke KUNING, kertas ke BIRU, serta logam dan lainnya ke ABU-ABU.';
 
 export const test = (item, cond) => (cond === 'anorganik' ? item.jenis !== 'organik' : item.jenis === cond);
 
@@ -93,26 +93,26 @@ const PLAN = [
   ...[3, 6, 9].map((no) => {
     const row = A.rows[no - 1];
     const fake = ['tidak, tidak → ABU-ABU', 'tidak, ya → KUNING', 'ya, – → HIJAU', 'tidak, – → ABU-ABU'].filter((t) => t !== traceLabel(row)).slice(0, 3);
-    return { prog: PROG_A, item: row.item, prompt: `Soal 1. Robot memeriksa sampah nomor ${no} dengan program di samping. Apa jawaban robot untuk "organik?" lalu "plastik?", dan ke keranjang mana sampah itu masuk? Tanda – berarti pertanyaan itu tidak ditanyakan. Ketuk jawabanmu.`, opts: tallyOpts(traceLabel(row), fake) };
+    return { prog: PROG_A, item: row.item, prompt: `Robot memeriksa sampah nomor ${no} dengan program di samping. Apa jawaban robot untuk "organik?" lalu "plastik?", dan ke keranjang mana sampah itu masuk? Tanda – berarti pertanyaan itu tidak ditanyakan. Ketuk jawabanmu.`, opts: tallyOpts(traceLabel(row), fake) };
   }),
-  { prog: PROG_A, all: true, prompt: 'Ke-12 sampah di gambar lewat satu per satu di ban berjalan. Setelah semuanya dipilah dengan program ini, berapa isi setiap keranjang? Ketuk jawabanmu.', opts: tallyOpts(tally(A), ['HIJAU 4, KUNING 4, ABU-ABU 4', 'HIJAU 4, KUNING 3, ABU-ABU 2', 'HIJAU 5, KUNING 3, ABU-ABU 4']) },
-  { prog: PROG_A, all: true, prompt: 'Untuk ke-12 sampah ini, berapa kali robot menanyakan "organik?"? Ketuk jawabanmu.', nums: [4, 8, 12, 20], ans: A.checks[0] },
-  { prog: PROG_A, all: true, prompt: 'Untuk ke-12 sampah ini, berapa kali robot menanyakan "plastik?"? Ketuk jawabanmu.', nums: [3, 8, 12, 20], ans: A.checks[1] },
+  { prog: PROG_A, all: true, prompt: 'Kedua belas sampah di gambar lewat satu per satu di ban berjalan. Setelah semuanya dipilah dengan program ini, berapa isi setiap keranjang? Ketuk jawabanmu.', opts: tallyOpts(tally(A), ['HIJAU 4, KUNING 4, ABU-ABU 4', 'HIJAU 4, KUNING 3, ABU-ABU 2', 'HIJAU 5, KUNING 3, ABU-ABU 4']) },
+  { prog: PROG_A, all: true, prompt: 'Untuk kedua belas sampah ini, berapa kali robot menanyakan "organik?"? Ketuk jawabanmu.', nums: [4, 8, 12, 20], ans: A.checks[0] },
+  { prog: PROG_A, all: true, prompt: 'Untuk kedua belas sampah ini, berapa kali robot menanyakan "plastik?"? Ketuk jawabanmu.', nums: [3, 8, 12, 20], ans: A.checks[1] },
   { prog: PROG_A, prompt: 'Robot lebih jarang menanyakan "plastik?" daripada "organik?". Mengapa begitu? Ketuk jawabanmu.',
-    opts: tallyOpts('"Plastik?" ada di JIKA TIDAK, jadi hanya diperiksa untuk sampah yang bukan organik', ['robot lupa memeriksa sebagian sampah', 'sampah plastik hanya 3 buah']) },
-  { prog: PROG_DIKA, item: ITEMS[1], prompt: 'Soal 2. Dika menulis program yang berbeda, lihat di samping. Dengan program Dika, botol plastik masuk ke keranjang apa? Ketuk jawabanmu.', opts: tallyOpts(DIKA.rows[1].bin, ['KUNING', 'HIJAU']) },
-  { prog: PROG_DIKA, all: true, prompt: 'Jika ke-12 sampah ini dipilah dengan program Dika, berapa isi setiap keranjang? Ketuk jawabanmu.', opts: tallyOpts(tally(DIKA), ['HIJAU 4, KUNING 3, ABU-ABU 5', 'HIJAU 0, KUNING 3, ABU-ABU 9', 'HIJAU 4, KUNING 8, ABU-ABU 0']) },
+    opts: tallyOpts('Pertanyaan "plastik?" ada di JIKA TIDAK, jadi hanya diajukan untuk sampah yang bukan organik', ['robot lupa memeriksa sebagian sampah', 'sampah plastik hanya 3 buah']) },
+  { prog: PROG_DIKA, item: ITEMS[1], prompt: 'Dika menulis program yang berbeda, seperti terlihat di samping. Dengan program Dika, botol plastik masuk ke keranjang apa? Ketuk jawabanmu.', opts: tallyOpts(DIKA.rows[1].bin, ['KUNING', 'HIJAU']) },
+  { prog: PROG_DIKA, all: true, prompt: 'Jika kedua belas sampah ini dipilah dengan program Dika, berapa isi setiap keranjang? Ketuk jawabanmu.', opts: tallyOpts(tally(DIKA), ['HIJAU 4, KUNING 3, ABU-ABU 5', 'HIJAU 0, KUNING 3, ABU-ABU 9', 'HIJAU 4, KUNING 8, ABU-ABU 0']) },
   { prog: PROG_DIKA, prompt: 'Dengan program Dika, keranjang KUNING untuk plastik tidak pernah terisi. Mengapa? Ketuk jawabanmu.',
-    opts: tallyOpts('plastik juga anorganik, jadi sudah masuk ABU-ABU pada pemeriksaan pertama', ['tidak ada sampah plastik di ban berjalan', 'keranjang KUNING terlalu jauh']) },
-  { prompt: 'Soal 3. Program A memeriksa organik dulu, lalu plastik. Program mana yang tetap memakai pemeriksaan "anorganik" tetapi hasil pemilahannya sama dengan Program A? Ketuk program yang benar.',
+    opts: tallyOpts('karena plastik juga anorganik, jadi sudah masuk ke ABU-ABU pada pemeriksaan pertama', ['karena tidak ada sampah plastik di ban berjalan', 'keranjang KUNING terlalu jauh']) },
+  { prompt: 'Program A memeriksa organik dulu, lalu plastik. Program mana yang tetap memakai pemeriksaan "anorganik" tetapi hasil pemilahannya sama dengan Program A? Ketuk program yang benar.',
     progs: [PROG_FIX, PROG_DIKA,
       { rules: [{ cond: 'anorganik', bin: 'KUNING' }, { cond: 'plastik', bin: 'ABU-ABU' }], last: 'HIJAU' },
       { rules: [{ cond: 'plastik', bin: 'KUNING' }, { cond: 'anorganik', bin: 'HIJAU' }], last: 'ABU-ABU' }] },
-  { prog: PROG_KERTAS, all: true, prompt: 'Soal 4. Sekarang ada keranjang BIRU untuk kertas, dan programnya ditambah satu pemeriksaan. Setelah ke-12 sampah dipilah, berapa isi setiap keranjang? Ketuk jawabanmu.',
+  { prog: PROG_KERTAS, all: true, prompt: 'Sekarang ada keranjang BIRU untuk kertas, dan programnya ditambah satu pemeriksaan. Setelah kedua belas sampah dipilah, berapa isi setiap keranjang? Ketuk jawabanmu.',
     opts: tallyOpts(tally(sortAll(PROG_KERTAS)), ['HIJAU 4, KUNING 3, BIRU 3, ABU-ABU 5', 'HIJAU 4, KUNING 3, BIRU 5, ABU-ABU 0', 'HIJAU 4, KUNING 0, BIRU 3, ABU-ABU 5']) },
-  { prog: PROG_KERTAS, all: true, prompt: 'Dengan program ini, sampah nomor berapa saja yang masuk keranjang BIRU? Ketuk jawabanmu.',
+  { prog: PROG_KERTAS, all: true, prompt: 'Dengan program ini, sampah nomor berapa saja yang masuk ke keranjang BIRU? Ketuk jawabanmu.',
     opts: tallyOpts(sortAll(PROG_KERTAS).bins.BIRU.map((i) => i.no).join(', '), ['3, 8', '2, 6, 10', '4, 7']) },
-  { prog: PROG_A, prompt: 'Tantangan. Bulan depan, setengah dari semua sampah adalah plastik. Pertanyaan apa yang sebaiknya ditanyakan robot paling dulu supaya jumlah pemeriksaannya paling sedikit? Ketuk jawabanmu.',
+  { prog: PROG_A, prompt: 'Sekarang ada tantangan! Bayangkan bulan depan setengah dari semua sampah adalah plastik. Pertanyaan apa yang sebaiknya ditanyakan robot paling dulu supaya jumlah pemeriksaannya paling sedikit? Ketuk jawabanmu.',
     opts: tallyOpts('plastik', ['organik', 'anorganik', 'logam']) },
 ];
 
@@ -137,7 +137,7 @@ export default {
   source: null,
   rounds: PLAN.length,
   maxPlayers: 4,
-  goal: 'Murid menjalankan program JIKA … MAKA … JIKA TIDAK di dalam perulangan dengan tabel jejak, menemukan urutan syarat yang salah, memperbaikinya, dan menambah cabang baru.',
+  goal: 'Murid menjalankan program JIKA … MAKA … JIKA TIDAK di dalam perulangan dengan tabel jejak. Murid juga menemukan dan memperbaiki urutan syarat yang salah, lalu menambahkan cabang baru.',
   extraModes: [
     { id: 'pemilah', icon: '🤖', label: 'Pemilah Robot', desc: 'Susun sendiri aturan robot pemilah, jalankan ban berjalan, lalu lihat ke keranjang mana setiap sampah masuk dan berapa kali robot memeriksa.', create: createSorter },
     { id: 'uji', icon: '🧪', label: 'Uji Pengecoh', desc: 'Satu tim menyusun program pemilah untuk 4 keranjang. Tim lain mencoba mengecohnya dengan sampah yang sulit dipilah.', create: createTest },
@@ -275,12 +275,12 @@ function createSorter(root, ctx) {
       const right = r.rows.filter((row) => row.bin === RIGHT[row.item.jenis]).length;
       const idle = [...Array(board.prog.rules.length + 1).keys()].filter((i) => !r.ran.has(i)).length;
       info.textContent = `Isi keranjang: ${tally(r)}. Pemeriksaan: ${r.checks.map((c, i) => `${board.prog.rules[i].cond}? ${c} kali`).join(', ')}, seluruhnya ${r.total}.`
-        + `${idle ? ` ⚠️ ${idle} blok tidak pernah dijalankan (bergaris).` : ''} Menurut aturan 4 keranjang, ${right} dari 12 sampah benar.`;
+        + `${idle ? ` ⚠️ Ada ${idle} blok yang tidak pernah dijalankan, yaitu blok yang bergaris.` : ''} Menurut aturan 4 keranjang, ${right} dari 12 sampah masuk ke keranjang yang benar.`;
       if (right === 12) ctx.sound.win(); else ctx.sound.good();
     },
   });
   wrap.append(
-    el('p', { class: 'prompt' }, 'Ketuk nama pemeriksaan atau warna keranjang di program untuk mengubahnya. Tekan + JIKA untuk menambah pemeriksaan. Lalu tekan Jalankan untuk melihat ke-12 sampah dipilah.'),
+    el('p', { class: 'prompt' }, 'Ketuk nama pemeriksaan atau warna keranjang di program untuk mengubahnya. Tekan + JIKA untuk menambah pemeriksaan. Setelah itu, tekan Jalankan untuk melihat kedua belas sampah dipilah.'),
     el('div', { class: 'row' }, el('span', { class: 'label' }, 'Contoh'),
       button('Program A', () => board.set(PROG_A), 'small'), button('Program Dika', () => board.set(PROG_DIKA), 'small'),
       button('+ JIKA', () => board.add(), 'small')),
@@ -300,11 +300,11 @@ function createTest(root, ctx) {
     stop?.();
     const a = turn % 2, b = 1 - a;
     const board = ruleEditor(ctx, PROG_A);
-    const head = el('p', { class: 'prompt' }, `Tim ${a + 1}: susun program yang memilah sampah ke 4 keranjang sesuai aturan. Tim ${b + 1} akan mengujinya dengan sampah pengecoh.`);
+    const head = el('p', { class: 'prompt' }, `Tim ${a + 1}, susun program yang memilah sampah ke 4 keranjang sesuai aturan. Tim ${b + 1} akan mengujinya dengan sampah pengecoh.`);
     const info = el('p', { class: 'pls-info' });
     const ready = button('Program siap ✓', () => {
       board.lock(true); ready.remove(); addBtn.remove();
-      head.textContent = `Tim ${b + 1}: pilih 4 sampah pengecoh untuk menguji program Tim ${a + 1}.`;
+      head.textContent = `Tim ${b + 1}, pilih 4 sampah pengecoh untuk menguji program Tim ${a + 1}.`;
       const picked = [];
       const pool = el('div', { class: 'pls-pool' }, POOL.map((it) => {
         const card = onTap(el('button', { class: 'pls-sampah pilih', type: 'button' }, el('span', null, it.icon), el('small', null, it.name)), () => {
@@ -328,7 +328,7 @@ function createTest(root, ctx) {
           done: () => {
             const wrong = r.rows.filter(isWrong);
             score[b] += wrong.length; score[a] += r.rows.length - wrong.length;
-            info.textContent = `${wrong.length ? `✗ ${wrong.length} sampah salah keranjang: ${wrong.map((w) => `${w.item.name} (${w.item.jenis}, seharusnya ${RIGHT[w.item.jenis]})`).join('; ')}.` : '✅ Semua sampah pengecoh masuk keranjang yang benar.'}`
+            info.textContent = `${wrong.length ? `✗ Ada ${wrong.length} sampah yang salah keranjang, yaitu ${wrong.map((w) => `${w.item.name} (${w.item.jenis}, seharusnya ${RIGHT[w.item.jenis]})`).join(', ')}.` : '✅ Semua sampah pengecoh masuk ke keranjang yang benar.'}`
               + ` Skor · Tim 1: ${score[0]} · Tim 2: ${score[1]}`;
             if (wrong.length) ctx.sound.bad(); else ctx.sound.win();
             side.append(button('🔁 Tukar peran', () => { turn++; start(); }, 'primary'));

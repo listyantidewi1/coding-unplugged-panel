@@ -9,16 +9,16 @@ import { choice, dnd } from '../core/kit.js';
 const LIGHTS = { H: { icon: '🟢', name: 'Hijau', desc: 'boleh dibagikan.' }, K: { icon: '🟡', name: 'Kuning', desc: 'tanya orang tua dulu.' }, M: { icon: '🔴', name: 'Merah', desc: 'rahasia, jangan dibagikan.' } };
 export const INFO = [
   { no: 1, icon: '🏷️', text: 'Nama panggilan', key: 'H', why: 'Nama panggilan saja tidak cukup untuk menemukanmu.' },
-  { no: 2, icon: '⚽', text: 'Hobi, misalnya bermain bola', key: 'H', why: 'Hobi aman dibagikan dan bisa jadi bahan obrolan.' },
+  { no: 2, icon: '⚽', text: 'Hobi, misalnya bermain bola', key: 'H', why: 'Hobi aman untuk dibagikan dan bisa menjadi bahan obrolan.' },
   { no: 3, icon: '🍜', text: 'Makanan favorit', key: 'H', why: 'Makanan favorit tidak bisa dipakai untuk mencarimu.' },
-  { no: 4, icon: '🏫', text: 'Nama sekolah lengkap', key: 'K', why: 'Bisa dipakai orang untuk mencari tempatmu setiap hari.' },
-  { no: 5, icon: '📸', text: 'Foto berseragam dengan nama sekolah', key: 'K', why: 'Menunjukkan wajahmu dan di mana kamu bisa ditemui.' },
-  { no: 6, icon: '🏠', text: 'Alamat rumah', key: 'M', why: 'Alamat membahayakan keselamatanmu dan keluargamu.' },
+  { no: 4, icon: '🏫', text: 'Nama sekolah lengkap', key: 'K', why: 'Informasi ini bisa dipakai orang untuk mencari tempatmu setiap hari.' },
+  { no: 5, icon: '📸', text: 'Foto berseragam dengan nama sekolah', key: 'K', why: 'Foto ini menunjukkan wajahmu dan tempat kamu bisa ditemui.' },
+  { no: 6, icon: '🏠', text: 'Alamat rumah', key: 'M', why: 'Alamat yang tersebar bisa membahayakan keselamatanmu dan keluargamu.' },
   { no: 7, icon: '📱', text: 'Nomor HP', key: 'M', why: 'Orang asing bisa menghubungimu langsung, tanpa sepengetahuan orang tua.' },
-  { no: 8, icon: '🔑', text: 'Kata sandi akun', key: 'M', why: 'Kata sandi adalah kunci akunmu. Tidak untuk siapa pun, termasuk teman.' },
-  { no: 9, icon: '🔢', text: 'Kode OTP (kode yang masuk lewat SMS)', key: 'M', why: 'Kode OTP adalah kunci masuk akun. Jangan pernah dibagikan.' },
-  { no: 10, icon: '🎂', text: 'Tanggal lahir lengkap', key: 'K', why: 'Bisa dipakai untuk menebak kata sandi atau berpura-pura menjadi dirimu.' },
-  { no: 11, icon: '🚪', text: '"Aku sedang sendirian di rumah."', key: 'M', why: 'Memberi tahu orang asing bahwa kamu tidak dijaga. Berbahaya.' },
+  { no: 8, icon: '🔑', text: 'Kata sandi akun', key: 'M', why: 'Kata sandi adalah kunci akunmu. Jangan berikan kepada siapa pun, termasuk teman.' },
+  { no: 9, icon: '🔢', text: 'Kode OTP (kode yang masuk lewat SMS)', key: 'M', why: 'Kode OTP adalah kunci untuk masuk ke akunmu. Jangan pernah membagikannya.' },
+  { no: 10, icon: '🎂', text: 'Tanggal lahir lengkap', key: 'K', why: 'Informasi ini bisa dipakai untuk menebak kata sandi atau berpura-pura menjadi dirimu.' },
+  { no: 11, icon: '🚪', text: '"Aku sedang sendirian di rumah."', key: 'M', why: 'Informasi ini memberi tahu orang asing bahwa kamu tidak dijaga. Itu berbahaya.' },
   { no: 12, icon: '📄', text: 'Foto kartu keluarga', key: 'M', why: 'Berisi data pribadi seluruh keluarga.' },
 ];
 
@@ -33,12 +33,12 @@ const CHATS = [
   {
     from: 'Nomor tidak dikenal',
     parts: [['Hai, ', null], ['aku teman ibumu.', 'Mengaku kenal keluargamu'], [' Ibumu minta kamu mengirim ', null], ['foto kartu keluarga', 'Meminta data keluarga'], [' dan ', null], ['kode yang baru masuk ke HP-mu.', 'Meminta kode OTP']],
-    act: [['Jangan kirim apa pun; tanyakan langsung kepada ibu dengan menelepon atau bertemu', true], ['Kirim saja karena dia kenal ibu'], ['Kirim kodenya saja tanpa foto']],
+    act: [['Jangan kirim apa pun, dan tanyakan langsung kepada ibu dengan menelepon atau bertemu', true], ['Kirim saja karena dia kenal ibu'], ['Kirim kodenya saja tanpa foto']],
   },
   {
     from: 'Teman gim baru',
-    parts: [['Kamu anak yang hebat. ', null], ['Jangan bilang orang tuamu, ya. Ini rahasia kita berdua.', 'Meminta merahasiakan dari orang tua'], [' ', null], ['Kamu tinggal di mana?', 'Menanyakan tempat tinggal']],
-    act: [['Berhenti membalas, simpan tangkapan layar, dan segera cerita kepada orang tua atau guru', true], ['Simpan rahasianya karena sudah berjanji'], ['Sebutkan nama kampungnya saja']],
+    parts: [['Kamu anak yang hebat. ', null], ['Jangan bilang orang tuamu, ya. Ini rahasia kita berdua.', 'Meminta kamu merahasiakannya dari orang tua'], [' ', null], ['Kamu tinggal di mana?', 'Menanyakan tempat tinggal']],
+    act: [['Berhenti membalas, simpan tangkapan layar, dan segera bercerita kepada orang tua atau guru', true], ['Simpan rahasianya karena sudah berjanji'], ['Sebutkan nama kampungnya saja']],
   },
 ];
 
@@ -51,11 +51,11 @@ export function analyze(pw) {
   const log10 = pw.length && pool ? pw.length * Math.log10(pool) : 0;
   const warn = [];
   const low = pw.toLowerCase();
-  if (COMMON.includes(low)) warn.push('Termasuk kata sandi yang paling sering dipakai, jadi paling dulu dicoba.');
+  if (COMMON.includes(low)) warn.push('Kata sandi ini termasuk yang paling sering dipakai, jadi akan dicoba paling awal.');
   else if (/^(\d)\1+$/.test(pw) || '0123456789'.includes(pw) || '9876543210'.includes(pw)) { if (pw.length >= 3) warn.push('Angka berurutan atau berulang mudah ditebak.'); }
-  if (/^[a-z]+\d{2,4}$/i.test(pw)) warn.push('Pola nama atau kata lalu tahun mudah ditebak oleh orang yang mengenalmu.');
-  if (WORDS.includes(low)) warn.push('Hanya satu kata yang ada di kamus.');
-  if (pw.length && pw.length < 8) warn.push('Terlalu pendek. Pakai paling sedikit 12 karakter, lebih baik kalimat sandi.');
+  if (/^[a-z]+\d{2,4}$/i.test(pw)) warn.push('Pola nama atau kata yang diikuti tahun mudah ditebak oleh orang yang mengenalmu.');
+  if (WORDS.includes(low)) warn.push('Kata sandi ini hanya terdiri atas satu kata yang ada di kamus.');
+  if (pw.length && pw.length < 8) warn.push('Kata sandi ini terlalu pendek. Pakai paling sedikit 12 karakter, dan lebih baik lagi kalimat sandi.');
   const level = !pw ? 0 : warn.length || log10 < 8 ? 1 : log10 < 14 ? 2 : 3;
   return { length: pw.length, sets, pool, log10, warn, level };
 }
@@ -77,7 +77,7 @@ export default {
   source: { name: 'Gagasan pembelajaran keamanan digital', url: 'https://www.csunplugged.org/en/topics/' },
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid memilah informasi yang boleh, perlu izin, dan tidak boleh dibagikan, mengenali tanda bahaya dalam pesan, dan memahami mengapa kalimat sandi yang panjang lebih kuat.',
+  goal: 'Murid memilah informasi yang boleh, perlu izin, dan tidak boleh dibagikan. Murid juga mengenali tanda bahaya dalam pesan dan memahami mengapa kalimat sandi yang panjang lebih kuat.',
   extraModes: [
     { id: 'sandi', icon: '🔑', label: 'Pengukur Kalimat Sandi', desc: 'Ketik sebuah contoh kata sandi (jangan kata sandi aslimu). Layar menunjukkan panjangnya, jenis karakter yang dipakai, dan banyak kemungkinan tebakannya. Tidak ada yang disimpan.', create: createMeter },
     { id: 'kuis', icon: '🚦', label: 'Kuis Dua Tim', desc: 'Dua tim berhadapan. Sebuah kartu informasi muncul di tengah. Tim yang lebih dulu mengetuk warna lampu yang tepat mendapat poin.', create: createQuiz },
@@ -93,13 +93,13 @@ export default {
       const ask = (prompt, opts, subject, columns = 1, shuffle = true) => choice(wrap, { prompt, subject, ctx, onRight: next, columns, options: (shuffle ? ctx.rand.shuffle(opts) : opts).map(([label, correct]) => ({ label, correct })) });
       if (r === 0) lightsRound(wrap, ctx, next);
       else if (r <= 3) chatRound(wrap, ctx, CHATS[r - 1], next);
-      else if (r === 4) ask('Sebuah PIN terdiri dari 4 angka, dan setiap angka bisa 0 sampai 9. Jadi banyak kemungkinannya 10 × 10 × 10 × 10. Berapa hasilnya? Ketuk jawabanmu.', [['10.000', true], ['40'], ['1.000'], ['4.000']], null, 4, false);
-      else if (r === 5) ask('Sekarang PIN-nya 6 angka, dan setiap angka tetap bisa 0 sampai 9. Ada berapa banyak kemungkinan PIN? Ketuk jawabanmu.', [['1.000.000', true], ['60'], ['100.000'], ['600.000']], null, 4, false);
-      else if (r === 6) ask('Sebuah kata sandi terdiri dari 3 huruf kecil, dan setiap huruf bisa a sampai z (26 huruf). Jadi banyak kemungkinannya 26 × 26 × 26. Berapa hasilnya? Ketuk jawabanmu.', [['17.576', true], ['78'], ['2.600'], ['676']], null, 4, false);
+      else if (r === 4) ask('Sebuah PIN terdiri dari 4 angka, dan setiap angka bisa 0 sampai 9. Jadi, banyak kemungkinannya adalah 10 × 10 × 10 × 10. Berapa hasilnya? Ketuk jawabanmu.', [['10.000', true], ['40'], ['1.000'], ['4.000']], null, 4, false);
+      else if (r === 5) ask('Sekarang PIN-nya terdiri dari 6 angka, dan setiap angka tetap bisa 0 sampai 9. Ada berapa banyak kemungkinan PIN? Ketuk jawabanmu.', [['1.000.000', true], ['60'], ['100.000'], ['600.000']], null, 4, false);
+      else if (r === 6) ask('Sebuah kata sandi terdiri dari 3 huruf kecil, dan setiap huruf bisa a sampai z (26 huruf). Jadi, banyak kemungkinannya adalah 26 × 26 × 26. Berapa hasilnya? Ketuk jawabanmu.', [['17.576', true], ['78'], ['2.600'], ['676']], null, 4, false);
       else if (r === 7) ask('Jika PIN ditambah satu angka lagi, apa yang terjadi pada banyak kemungkinannya? Ketuk jawabanmu.', [['10 kali lipat', true], ['bertambah 10'], ['2 kali lipat'], ['tetap sama']], null, 2, false);
       else if (r === 8) ask('Kata sandi yang kuat sulit ditebak orang lain. Kata sandi mana yang paling kuat? Ketuk jawabanmu.', [['PayungKodok7SendokPelangi!', true], ['123456'], ['rina2015'], ['kucing']], null, 2);
       else ask('Rina memakai kata sandi "rina2015". Mengapa kata sandi ini lemah? Ketuk jawabanmu.', [
-        ['Berisi nama dan tahun yang mudah ditebak oleh orang yang mengenalmu', true], ['Karena ada angkanya'], ['Karena terlalu panjang'],
+        ['Karena berisi nama dan tahun yang mudah ditebak oleh orang yang mengenal Rina', true], ['Karena ada angkanya'], ['Karena terlalu panjang'],
       ]);
     }
     render();
@@ -119,7 +119,7 @@ function lightsRound(wrap, ctx, done) {
   dnd(area, (item, target) => {
     const it = INFO.find((x) => x.no === +item.dataset.drag);
     const lamp = target.closest('[data-drop]');
-    if (lamp.dataset.drop !== it.key) { shake(item); ctx.mistake(); info.className = 'reveal bad'; info.textContent = `${it.text}: coba pikirkan lagi. Bisakah orang memakainya untuk mencarimu atau masuk ke akunmu?`; return; }
+    if (lamp.dataset.drop !== it.key) { shake(item); ctx.mistake(); info.className = 'reveal bad'; info.textContent = `Belum tepat untuk "${it.text}". Coba pikirkan lagi. Bisakah orang memakainya untuk mencarimu atau masuk ke akunmu?`; return; }
     item.removeAttribute('data-drag');
     item.classList.add('locked');
     lamp.querySelector('.lampu-isi').append(item);
@@ -128,7 +128,7 @@ function lightsRound(wrap, ctx, done) {
     info.textContent = `${LIGHTS[it.key].icon} ${it.text}: ${it.why}`;
     if (--left === 0) done();
   });
-  wrap.append(el('p', { class: 'prompt' }, 'Lampu Lalu Lintas Informasi. Kamu sedang mengobrol dengan teman baru di gim daring. Kamu belum pernah bertemu dengannya. Setiap kartu berisi satu informasi tentang dirimu. Taruh kartu di lampu hijau jika boleh dibagikan, kuning jika harus tanya orang tua dulu, atau merah jika rahasia.'), area, info);
+  wrap.append(el('p', { class: 'prompt' }, 'Kamu sedang mengobrol dengan teman baru di gim daring. Kamu belum pernah bertemu dengannya. Setiap kartu berisi satu informasi tentang dirimu. Taruh kartu di lampu hijau jika boleh dibagikan, kuning jika harus tanya orang tua dulu, atau merah jika rahasia.'), area, info);
 }
 
 function chatRound(wrap, ctx, chat, done) {
@@ -148,7 +148,7 @@ function chatRound(wrap, ctx, chat, done) {
     });
     return s;
   }));
-  wrap.append(el('p', { class: 'prompt' }, `Tanda Bahaya. Kamu menerima pesan ini dari orang yang tidak kamu kenal. Baca pesannya, lalu ketuk setiap bagian yang mencurigakan. Ada ${need} bagian yang harus ditemukan.`),
+  wrap.append(el('p', { class: 'prompt' }, `Kamu menerima pesan ini dari orang yang tidak kamu kenal. Baca pesannya, lalu ketuk setiap bagian yang mencurigakan. Ada ${need} bagian yang harus ditemukan.`),
     el('div', { class: 'hp-layar' }, el('div', { class: 'hp-atas' }, `💬 ${chat.from}`), bubble, el('small', { class: 'small-note' }, 'Pesan rekaan untuk latihan.')), signs, q);
 }
 
@@ -171,7 +171,7 @@ function createMeter(root, ctx) {
   input.addEventListener('input', show);
   const examples = el('div', { class: 'row wrap' }, ['123456', 'rina2015', 'kucing', 'PayungKodok7SendokPelangi!'].map((x) => button(x, () => { input.value = x; show(); }, 'small ghost')),
     button('Hapus', () => { input.value = ''; show(); }, 'small ghost'));
-  wrap.append(el('p', { class: 'peringatan' }, '🔒 Pakai contoh saja, jangan kata sandi aslimu. Ketikan tidak disimpan dan tidak dikirim ke mana pun.'), input, examples, meter, out);
+  wrap.append(el('p', { class: 'peringatan' }, '🔒 Pakai contoh saja, jangan kata sandi aslimu. Ketikanmu tidak disimpan dan tidak dikirim ke mana pun.'), input, examples, meter, out);
   show();
   return { destroy() { input.value = ''; } };
 }
@@ -201,7 +201,7 @@ function createQuiz(root, ctx) {
       over = true;
       t == null ? ctx.sound.bad() : ctx.sound.good();
       msg.className = 'reveal';
-      msg.textContent = `${t == null ? 'Belum ada yang tepat.' : `Tim ${t + 1} dapat poin!`} ${LIGHTS[it.key].icon} ${LIGHTS[it.key].name}: ${it.why}`;
+      msg.textContent = `${t == null ? 'Belum ada yang tepat.' : `Tim ${t + 1} mendapat poin!`} ${LIGHTS[it.key].icon} ${LIGHTS[it.key].name}: ${it.why}`;
       wrap.querySelector('.kuis-tengah').append(button('Kartu berikutnya ➜', () => { k++; show(); }, 'primary'));
     };
     wrap.replaceChildren(el('div', { class: 'kuis-grid' }, side(0), el('div', { class: 'kuis-tengah' }, el('small', { class: 'small-note' }, `Kartu ${(k % deck.length) + 1} dari ${deck.length}`), infoCard(it, { class: 'info-kartu besar' }), msg), side(1)));

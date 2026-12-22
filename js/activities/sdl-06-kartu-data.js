@@ -41,7 +41,7 @@ function groupRound(wrap, ctx, next) {
     ctx.sound.tap();
     if (--left === 0) next();
   });
-  wrap.append(el('p', { class: 'prompt' }, 'Setiap kartu berisi data seorang murid kelas 5B. Kelompokkan kartunya menurut cara murid itu ke sekolah: seret setiap kartu ke kelompok yang cocok.'), area);
+  wrap.append(el('p', { class: 'prompt' }, 'Setiap kartu berisi data seorang murid kelas 5B. Kelompokkan kartu-kartu itu menurut cara murid pergi ke sekolah. Seret setiap kartu ke kelompok yang cocok.'), area);
 }
 
 // 2. Tap the cards from the nearest home to the farthest.
@@ -84,20 +84,20 @@ function filterRound(wrap, ctx, q, next) {
       ctx.mistake();
       shake(tray);
       msg.className = 'reveal bad';
-      msg.textContent = 'Belum tepat. Ingat: kedua syarat harus terpenuhi.';
+      msg.textContent = 'Belum tepat. Ingat, kedua syaratnya harus terpenuhi.';
       return;
     }
     done = true;
     msg.className = 'reveal';
-    msg.textContent = `Benar: ${[...picked].join(', ')}.`;
+    msg.textContent = `Benar! Murid yang cocok adalah ${[...picked].join(', ')}.`;
     next();
   }, 'primary');
   wrap.append(el('p', { class: 'prompt' }, q.text), tray, el('div', { class: 'row' }, check, msg));
 }
 
 const FILTERS = [
-  { text: 'Saring datanya: cari murid yang suka mangga DAN berjalan kaki ke sekolah. Kedua syarat harus benar. Ketuk kartu yang cocok, lalu tekan Periksa.', test: (c) => c.fruit === 'mangga' && c.way === 'jalan kaki' },
-  { text: 'Saring datanya: cari murid yang rumahnya LEBIH DARI 3 km DAN diantar motor. Kedua syarat harus benar. Ketuk kartu yang cocok, lalu tekan Periksa.', test: (c) => c.km > 3 && c.way === 'diantar motor' },
+  { text: 'Saring datanya. Cari murid yang suka mangga DAN berjalan kaki ke sekolah. Kedua syarat harus benar. Ketuk kartu yang cocok, lalu tekan Periksa.', test: (c) => c.fruit === 'mangga' && c.way === 'jalan kaki' },
+  { text: 'Saring datanya. Cari murid yang rumahnya LEBIH DARI 3 km DAN diantar motor. Kedua syarat harus benar. Ketuk kartu yang cocok, lalu tekan Periksa.', test: (c) => c.km > 3 && c.way === 'diantar motor' },
 ];
 
 function randomFilter(rand) {
@@ -105,9 +105,9 @@ function randomFilter(rand) {
   const fruit = rand.pick(FRUITS);
   const km = rand.int(1, 4);
   const forms = [
-    { text: `Saring: siapa yang ${way} DAN suka ${fruit}?`, test: (c) => c.way === way && c.fruit === fruit },
-    { text: `Saring: siapa yang rumahnya LEBIH DARI ${km} km DAN suka ${fruit}?`, test: (c) => c.km > km && c.fruit === fruit },
-    { text: `Saring: siapa yang rumahnya PALING JAUH ${km} km?`, test: (c) => c.km <= km },
+    { text: `Saring datanya. Siapa yang ${way} DAN suka ${fruit}?`, test: (c) => c.way === way && c.fruit === fruit },
+    { text: `Saring datanya. Siapa yang rumahnya LEBIH DARI ${km} km DAN suka ${fruit}?`, test: (c) => c.km > km && c.fruit === fruit },
+    { text: `Saring datanya. Siapa yang rumahnya PALING JAUH ${km} km?`, test: (c) => c.km <= km },
   ];
   const ok = forms.filter((f) => CARDS.some(f.test));
   return rand.pick(ok.length ? ok : forms.slice(2));
@@ -138,7 +138,7 @@ export default {
   source: null,
   rounds: 8,
   maxPlayers: 4,
-  goal: 'Murid mengelompokkan, mengurutkan, dan menyaring kartu data dengan dua syarat, menarik kesimpulan dari pola, dan menebak data baru.',
+  goal: 'Murid mengelompokkan, mengurutkan, dan menyaring kartu data dengan dua syarat. Setelah itu, murid menarik kesimpulan dari polanya dan menebak data baru.',
   extraModes: [
     { id: 'tabel', icon: '🧮', label: 'Tabel Data', desc: 'Olah data kartu murid dengan tombol Kelompokkan, Urutkan, Saring dua syarat, dan Tebak untuk murid baru.', create: createTable },
     { id: 'survei', icon: '📋', label: 'Survei Kelas', desc: 'Guru membuat tiga pertanyaan, lalu murid bergiliran mengisi kartunya. Tabel dan diagram batang langsung terbentuk.', create: createSurvey },
@@ -176,7 +176,7 @@ export default {
         choice(wrap, {
           prompt: 'Tadi kita menebak cara Kiki ke sekolah dari pola data. Apakah tebakan dari data pasti benar? Ketuk jawabanmu.', ctx, onRight: next, columns: 1,
           options: ctx.rand.shuffle([
-            { label: 'Belum tentu. Tebakan dari pola hanya perkiraan; bisa saja Kiki naik sepeda.', correct: true },
+            { label: 'Belum tentu. Tebakan dari pola hanyalah perkiraan. Bisa saja Kiki naik sepeda.', correct: true },
             { label: 'Pasti benar, karena datanya sudah diurutkan.' },
             { label: 'Pasti salah, karena Kiki tidak ada di tabel.' },
           ]),
@@ -262,9 +262,9 @@ function createSurvey(root, ctx) {
   function setup() {
     const inputs = qs.map((x) => ({ q: el('input', { class: 'txt', value: x.q, 'aria-label': 'pertanyaan' }), o: el('input', { class: 'txt wide', value: x.opts, 'aria-label': 'pilihan jawaban' }) }));
     wrap.replaceChildren(
-      el('p', { class: 'prompt' }, 'Guru: tulis tiga pertanyaan survei beserta pilihan jawabannya. Pisahkan setiap pilihan dengan koma, lalu tekan Mulai survei.'),
+      el('p', { class: 'prompt' }, 'Guru menulis tiga pertanyaan survei beserta pilihan jawabannya. Pisahkan setiap pilihan dengan koma, lalu tekan Mulai survei.'),
       el('div', { class: 'survey-setup' }, inputs.map((x, k) => el('div', { class: 'row' }, el('b', null, `${k + 1}.`), x.q, x.o))),
-      el('p', { class: 'small-note' }, 'Data hanya ada di layar ini dan hilang saat halaman ditutup.'),
+      el('p', { class: 'small-note' }, 'Data ini hanya ada di layar ini dan akan hilang ketika halamannya ditutup.'),
       button('Mulai survei ➜', () => {
         inputs.forEach((x, k) => { qs[k].q = x.q.value.trim() || `Pertanyaan ${k + 1}`; qs[k].opts = x.o.value; });
         rows.length = 0;
@@ -288,7 +288,7 @@ function createSurvey(root, ctx) {
       fill();
     }, 'primary');
     wrap.replaceChildren(
-      el('p', { class: 'prompt' }, `Kartu ke-${rows.length + 1}: satu murid maju, menulis nama, dan memilih jawaban untuk setiap pertanyaan, lalu menekan Simpan kartuku.`),
+      el('p', { class: 'prompt' }, `Ini adalah kartu ke-${rows.length + 1}. Satu murid maju, menulis namanya, dan memilih jawaban untuk setiap pertanyaan. Setelah itu, ia menekan Simpan kartuku.`),
       el('div', { class: 'survey-layout' }, el('div', { class: 'survey-form' }, nameEl, groups, el('div', { class: 'row' }, save, button('Ubah pertanyaan', setup, 'small ghost'))), results()));
   }
   function results() {

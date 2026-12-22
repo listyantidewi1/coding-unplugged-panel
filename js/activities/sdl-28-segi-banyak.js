@@ -120,25 +120,25 @@ const nums = (list, ans) => ({ nums: list, ans });
 
 // Worksheet questions in order. The turtle draws once the answer is right.
 const PLAN = [
-  { prog: poly(4, 90), prompt: 'Soal 1. Penyu menggambar garis saat berjalan. Ia mulai menghadap ke atas dan menjalankan program ini. Bangun apa yang tergambar? Ketuk jawabanmu.', opts: textOpts('persegi, sisi 5 cm', ['segitiga, sisi 5 cm', 'segi lima, sisi 5 cm', 'garis lurus 20 cm']) },
+  { prog: poly(4, 90), prompt: 'Penyu menggambar garis ketika berjalan. Ia mulai menghadap ke atas dan menjalankan program ini. Bangun apa yang tergambar? Ketuk jawabanmu.', opts: textOpts('persegi, sisi 5 cm', ['segitiga, sisi 5 cm', 'segi lima, sisi 5 cm', 'garis lurus 20 cm']) },
   { prog: poly(4, 90), prompt: 'Jumlahkan semua belokan penyu. Selama program berjalan, penyu berputar seluruhnya berapa derajat? Ketuk jawabanmu.', ...nums([90, 180, 270, 360], 360) },
   { prog: poly(4, 90), prompt: 'Penyu mulai menghadap ke atas. Ketika program selesai, penyu menghadap ke mana? Ketuk jawabanmu.', opts: textOpts('atas', ['kanan', 'bawah', 'kiri']) },
-  { prog: poly(3, 60), prompt: 'Soal 2. Raka ingin menggambar segitiga dengan program ini. Apakah garisnya kembali ke titik awal? Ketuk jawabanmu.', opts: textOpts('Tidak. Terbentuk tiga sisi dari segi enam.', ['Ya. Terbentuk segitiga sama sisi.', 'Tidak. Terbentuk garis lurus.']) },
-  { prog: poly(3, 60), prompt: 'Supaya kembali ke titik awal, penyu harus berputar 360 derajat seluruhnya. Segitiga punya 3 belokan, jadi setiap belokan 360 : 3 = berapa derajat? Ketuk jawabanmu.', ...nums([60, 90, 120, 180], 120), play: poly(3, 120) },
-  { prog: poly(5, '…'), prompt: 'Soal 3. Penyu ingin menggambar segi lima dengan 5 sisi sama panjang. Berapa derajat sudut beloknya? Ketuk jawabanmu.', ...nums([60, 72, 90, 108], 72), play: poly(5, 72) },
+  { prog: poly(3, 60), prompt: 'Raka ingin menggambar segitiga dengan program ini. Apakah garisnya kembali ke titik awal? Ketuk jawabanmu.', opts: textOpts('Tidak. Garisnya hanya membentuk tiga sisi dari segi enam.', ['Ya. Terbentuk segitiga sama sisi.', 'Tidak. Terbentuk garis lurus.']) },
+  { prog: poly(3, 60), prompt: 'Supaya kembali ke titik awal, penyu harus berputar 360 derajat seluruhnya. Segitiga memiliki 3 belokan. Jadi, berapa derajat setiap belokannya (360 : 3)? Ketuk jawabanmu.', ...nums([60, 90, 120, 180], 120), play: poly(3, 120) },
+  { prog: poly(5, '…'), prompt: 'Penyu ingin menggambar segi lima dengan 5 sisi sama panjang. Berapa derajat sudut beloknya? Ketuk jawabanmu.', ...nums([60, 72, 90, 108], 72), play: poly(5, 72) },
   { prog: poly(6, '…'), prompt: 'Berapa derajat sudut belok untuk segi enam? Ketuk jawabanmu.', ...nums([45, 60, 90, 120], 60), play: poly(6, 60) },
   { prog: poly(8, '…'), prompt: 'Berapa derajat sudut belok untuk segi delapan? Ketuk jawabanmu.', ...nums([36, 40, 45, 135], 45), play: poly(8, 45) },
   { prog: poly(10, '…'), prompt: 'Berapa derajat sudut belok untuk segi sepuluh? Ketuk jawabanmu.', ...nums([30, 36, 60, 144], 36), play: poly(10, 36) },
-  { prog: poly(6, 60), prompt: 'Perhatikan jawabanmu tadi. Pola apa yang kamu temukan? Sudut belok × banyak sisi = berapa? Ketuk jawabanmu.', ...nums([180, 270, 360, 720], 360) },
-  { prog: poly(4, 72), prompt: 'Soal 4. Sari ingin menggambar segi lima dengan program ini. Apa yang salah dengan gambarnya? Ketuk jawabanmu.', opts: textOpts('Baru 4 sisi dan tidak tertutup, karena penyu baru berputar 288 derajat.', ['Sudutnya harus 90 derajat.', 'Sisinya terlalu panjang.']) },
+  { prog: poly(6, 60), prompt: 'Perhatikan jawabanmu tadi. Pola apa yang kamu temukan? Berapa hasil sudut belok × banyak sisi? Ketuk jawabanmu.', ...nums([180, 270, 360, 720], 360) },
+  { prog: poly(4, 72), prompt: 'Sari ingin menggambar segi lima dengan program ini. Apa yang salah dengan gambarnya? Ketuk jawabanmu.', opts: textOpts('Gambarnya baru memiliki 4 sisi dan tidak tertutup, karena penyu baru berputar 288 derajat.', ['Sudutnya harus 90 derajat.', 'Sisinya terlalu panjang.']) },
   { prog: poly(4, 72), prompt: 'Program mana yang memperbaiki program Sari sehingga menjadi segi lima tertutup? Ketuk jawabanmu.', opts: textOpts('ULANGI 5 [ MAJU 5, BELOK KANAN 72 ]', ['ULANGI 4 [ MAJU 5, BELOK KANAN 90 ]', 'ULANGI 4 [ MAJU 5, BELOK KANAN 108 ]', 'ULANGI 5 [ MAJU 5, BELOK KANAN 108 ]']), play: poly(5, 72) },
-  { prog: poly(36, 10, 1), prompt: 'Soal 5. Program ini menggambar bentuk yang terlihat seperti lingkaran. Sebenarnya bangun ini punya berapa sisi? Ketuk jawabanmu.', ...nums([10, 36, 72, 360], 36) },
+  { prog: poly(36, 10, 1), prompt: 'Program ini menggambar bentuk yang terlihat seperti lingkaran. Sebenarnya, berapa sisi yang dimiliki bangun ini? Ketuk jawabanmu.', ...nums([10, 36, 72, 360], 36) },
   { prog: poly(36, 10, 1), prompt: 'Program mana yang menggambar bentuk yang lebih bulat tetapi tetap tertutup? Ketuk jawabanmu.', opts: textOpts('ULANGI 72 [ MAJU 0,5, BELOK KANAN 5 ]', ['ULANGI 72 [ MAJU 0,5, BELOK KANAN 4 ]', 'ULANGI 36 [ MAJU 0,5, BELOK KANAN 5 ]', 'ULANGI 18 [ MAJU 2, BELOK KANAN 10 ]']), play: poly(72, 5, 0.5) },
-  { prog: poly(5, 144), prompt: 'Soal 6. Sekarang penyu berbelok 144 derajat setiap kali. Bentuk apa yang tergambar? Ketuk jawabanmu.', opts: textOpts('bintang lima', ['segi lima', 'segi sepuluh', 'segitiga']) },
+  { prog: poly(5, 144), prompt: 'Sekarang penyu berbelok 144 derajat setiap kali. Bentuk apa yang tergambar? Ketuk jawabanmu.', opts: textOpts('bintang lima', ['segi lima', 'segi sepuluh', 'segitiga']) },
   { prog: poly(5, 144), prompt: 'Penyu berbelok 144 derajat sebanyak 5 kali. Berapa derajat ia berputar seluruhnya? Ketuk jawabanmu.', ...nums([360, 576, 720, 1080], 720) },
-  { prog: poly(5, 144), prompt: 'Satu putaran penuh adalah 360 derajat. Jadi penyu berputar berapa kali putaran penuh? Ketuk jawabanmu.', ...nums([1, 2, 3, 5], 2) },
-  { prog: poly(5, 72), prompt: 'Bandingkan BELOK KANAN 144 dengan BELOK KANAN 72. Apa bedanya? Ketuk jawabanmu.', opts: textOpts('72 membentuk segi lima dengan 1 putaran. 144 melompati satu sudut, garisnya bersilangan, dan berputar 2 kali.', ['Tidak ada bedanya.', '72 membentuk bintang yang lebih kecil.']) },
-  { prog: poly(8, '…'), prompt: 'Tantangan. Penyu ingin menggambar bintang berujung 8 dengan 3 putaran penuh. Berapa derajat BELOK KANAN yang harus ditulis? Ketuk jawabanmu.', ...nums([45, 108, 135, 150], 135), play: poly(8, 135) },
+  { prog: poly(5, 144), prompt: 'Satu putaran penuh adalah 360 derajat. Jadi, berapa kali penyu melakukan putaran penuh? Ketuk jawabanmu.', ...nums([1, 2, 3, 5], 2) },
+  { prog: poly(5, 72), prompt: 'Bandingkan BELOK KANAN 144 dengan BELOK KANAN 72. Apa bedanya? Ketuk jawabanmu.', opts: textOpts('Belokan 72 membentuk segi lima dengan 1 putaran. Belokan 144 melompati satu sudut, sehingga garisnya bersilangan dan penyu berputar 2 kali.', ['Tidak ada bedanya.', 'Belokan 72 membentuk bintang yang lebih kecil.']) },
+  { prog: poly(8, '…'), prompt: 'Sekarang ada tantangan! Penyu ingin menggambar bintang berujung 8 dengan 3 putaran penuh. Berapa derajat BELOK KANAN yang harus ditulis? Ketuk jawabanmu.', ...nums([45, 108, 135, 150], 135), play: poly(8, 135) },
 ];
 
 function round(wrap, ctx, p, next) {
@@ -166,7 +166,7 @@ export default {
   source: null,
   rounds: PLAN.length,
   maxPlayers: 4,
-  goal: 'Murid menemukan bahwa sudut belok penyu × banyak sisi = 360 untuk segi banyak, memperbaiki program yang belum tertutup, dan menemukan sudut untuk bintang.',
+  goal: 'Murid menemukan bahwa hasil kali sudut belok penyu dan banyak sisi segi banyak selalu 360. Murid juga memperbaiki program yang gambarnya belum tertutup dan menemukan sudut untuk bintang.',
   extraModes: [
     { id: 'penyu', icon: '🐢', label: 'Penyu Gambar', desc: 'Susun program dari kartu MAJU, BELOK, dan ULANGI, lalu lihat penyu menggambarnya.', create: createEditor },
     { id: 'sudut', icon: '🎚️', label: 'Penjelajah Sudut', desc: 'Geser banyak ulangan dan sudut belok. Gambarnya langsung berubah sehingga kamu bisa mencari pola.', create: createSlider },
@@ -329,7 +329,7 @@ function createGuess(root, ctx) {
     const sn = slider('Banyak ulangan', 2, 20, st.n, (v) => { st.n = v; upd(); });
     const sa = slider('Sudut belok', 1, 180, st.a, (v) => { st.a = v; upd(); });
     const ready = button('Program siap ✓', guessStage, 'primary');
-    wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${a + 1}: tulis program penyu secara diam-diam. Gambarnya belum ditampilkan.`), el('div', { class: 'sgb-kiri' }, sn.node, sa.node, code), ready);
+    wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${a + 1}, tulis program penyu secara diam-diam. Gambarnya belum ditampilkan.`), el('div', { class: 'sgb-kiri' }, sn.node, sa.node, code), ready);
 
     function guessStage() {
       const pad = sketch();
@@ -348,12 +348,12 @@ function createGuess(root, ctx) {
           done: () => {
             const right = pick === family(st.n, st.a);
             if (right) { score[bt]++; ctx.sound.win(); } else ctx.sound.bad();
-            info.textContent = `${right ? `✅ Tebakan Tim ${bt + 1} tepat!` : `✗ Bentuknya: ${FAMILIES.find((f) => f.id === family(st.n, st.a)).label}.`} Skor · Tim 1: ${score[0]} · Tim 2: ${score[1]}`;
+            info.textContent = `${right ? `✅ Tebakan Tim ${bt + 1} tepat!` : `✗ Bentuk yang benar adalah ${FAMILIES.find((f) => f.id === family(st.n, st.a)).label}.`} Skor · Tim 1: ${score[0]} · Tim 2: ${score[1]}`;
             wrap.append(button('🔁 Tukar peran', () => { turn++; start(); }, 'primary'));
           },
         });
       }, 'primary');
-      wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${bt + 1}: baca programnya, perkirakan bentuk yang akan tergambar dan pilih jenisnya, lalu tekan Jalankan untuk memeriksa.`), code,
+      wrap.replaceChildren(el('p', { class: 'prompt' }, `Tim ${bt + 1}, baca programnya, lalu perkirakan bentuk yang akan tergambar. Pilih jenisnya, lalu tekan Jalankan untuk memeriksanya.`), code,
         el('div', { class: 'sgb-kerja' }, el('div', { class: 'sgb-kiri' }, pad.node, button('Hapus gambar', pad.clear, 'small')), el('div', { class: 'sgb-kiri' }, opts, run), b.node), info);
     }
   }
