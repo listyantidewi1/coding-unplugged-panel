@@ -14,33 +14,33 @@ function svg(tag, attrs = {}, ...kids) { const n = document.createElementNS(SVG,
 // Pieces of the article; sus = a warning sign found by vertical reading.
 export const ARTICLE = [
   ['situs', 'WANASARI TERKINI · Portal Berita Independen Paling Terpercaya', false, 'Mengaku "paling terpercaya" justru belum membuktikan apa pun.'],
-  ['url', 'https://wanasari-terkini.example/terbongkar-calon-ketua-osis', false, 'Alamat situs saja belum menunjukkan apa-apa; periksa siapa pembuatnya dengan membaca lateral.'],
+  ['url', 'https://wanasari-terkini.example/terbongkar-calon-ketua-osis', false, 'Alamat situs saja belum menunjukkan apa-apa. Periksa siapa pembuatnya dengan membaca lateral.'],
   ['judul', 'TERBONGKAR! Calon Ketua OSIS Fajar Pakai Uang Kas Kelas untuk Kampanye', true, 'Judul berhuruf kapital dan bombastis untuk memancing emosi.'],
   ['penulis', 'Redaksi', true, 'Tidak ada nama penulis yang bisa dimintai tanggung jawab.'],
   ['tanggal', 'Rabu, 21 Oktober 2026', false, 'Tanggal terbit wajar dan tidak mencurigakan.'],
-  ['foto', 'Keterangan: "Fajar membagikan jajan yang dibeli dengan uang kas kelas, Selasa (20/10) pukul 07.00 di kantin sekolah."', false, 'Keterangan foto perlu diverifikasi nanti; dari halaman ini saja belum terlihat salah.'],
-  ['anonim', 'Seorang murid yang tidak mau disebut namanya mengatakan bahwa Fajar memakai uang kas kelas 11-3 untuk membeli jajan bagi calon pemilihnya. "Semua orang di kelas sudah tahu," katanya.', true, 'Satu-satunya sumber anonim yang tidak bisa diperiksa.'],
+  ['foto', 'Keterangan: "Fajar membagikan jajan yang dibeli dengan uang kas kelas, Selasa (20/10) pukul 07.00 di kantin sekolah."', false, 'Keterangan foto perlu diverifikasi nanti. Dari halaman ini saja, belum terlihat salah.'],
+  ['anonim', 'Seorang murid yang tidak mau disebut namanya mengatakan bahwa Fajar memakai uang kas kelas 11-3 untuk membeli jajan bagi calon pemilihnya. "Semua orang di kelas sudah tahu," katanya.', true, 'Satu-satunya sumbernya anonim dan tidak bisa diperiksa.'],
   ['konfirmasi', 'Hingga berita ini diturunkan, redaksi tidak menghubungi Fajar maupun panitia pemilihan.', true, 'Tidak ada konfirmasi dari pihak yang diberitakan.'],
-  ['video', 'Dalam video yang beredar, Fajar bahkan berteriak "Pokoknya kas kelas dipakai!"', false, 'Video perlu diperiksa rekaman lengkapnya; itu langkah lateral.'],
+  ['video', 'Dalam video yang beredar, Fajar bahkan berteriak "Pokoknya kas kelas dipakai!"', false, 'Rekaman lengkap videonya perlu diperiksa, dan itu termasuk langkah lateral.'],
   ['emosi', 'Sungguh memalukan! Apakah calon seperti ini pantas memimpin OSIS?', true, 'Kalimat emosional yang menghakimi, bukan melaporkan.'],
   ['bagikan', 'BAGIKAN SEBELUM DIHAPUS!', true, 'Ajakan mendesak supaya orang menyebarkan tanpa berpikir.'],
-  ['tentang', 'Tentang kami: Wanasari Terkini adalah portal berita independen paling terpercaya di Wanasari sejak 2010.', false, 'Situs bisa menulis apa saja tentang dirinya sendiri; penilaian harus datang dari pihak lain.'],
+  ['tentang', 'Tentang kami: Wanasari Terkini adalah portal berita independen paling terpercaya di Wanasari sejak 2010.', false, 'Situs bisa menulis apa saja tentang dirinya sendiri, jadi penilaian harus datang dari pihak lain.'],
 ];
 
 export const TABS = [
   ['T1', 'Data pendaftaran domain', '🌐', 'wanasari-terkini.example: didaftarkan Minggu, 18 Oktober 2026. Nama pendaftar disembunyikan.', 'lemah', 'Situs baru didaftarkan 3 hari sebelum artikel terbit, bukan "sejak 2010", dan pemiliknya disembunyikan.'],
-  ['T2', 'Pencarian nama situs', '🔎', '"Wanasari Terkini": hanya dua hasil, keduanya unggahan akun anonim yang membagikan artikel yang sama. Tidak ada media lain yang pernah mengutip situs ini.', 'lemah', 'Situs tidak memiliki rekam jejak dan tidak pernah dikutip media lain.'],
-  ['T3', 'Profil calon di situs sekolah', '🏫', '"Fajar, ketua kelas 11-3, calon ketua OSIS nomor urut 2."', 'netral', 'Hanya membuktikan Fajar ketua kelas 11-3 dan calon ketua OSIS; tidak membuktikan atau membantah klaim.'],
+  ['T2', 'Pencarian nama situs', '🔎', 'Pencarian "Wanasari Terkini" hanya memberi dua hasil. Keduanya adalah unggahan akun anonim yang membagikan artikel yang sama. Tidak ada media lain yang pernah mengutip situs ini.', 'lemah', 'Situs tidak memiliki rekam jejak dan tidak pernah dikutip media lain.'],
+  ['T3', 'Profil calon di situs sekolah', '🏫', '"Fajar, ketua kelas 11-3, calon ketua OSIS nomor urut 2."', 'netral', 'Hanya membuktikan Fajar ketua kelas 11-3 dan calon ketua OSIS, tetapi tidak membuktikan atau membantah klaim.'],
   ['T4', 'Pengumuman Panitia Pemilihan OSIS', '📢', 'Rabu, 21 Oktober 2026 pukul 10.00: "Panitia telah memeriksa laporan dana kampanye kedua calon dan rekap kas kelas 11-3. Tidak ada uang kas kelas yang dipakai untuk kampanye. Laporan dana kampanye dapat dilihat di ruang OSIS."', 'lemah', 'Sumber resmi yang memeriksa langsung membantah klaim.'],
   ['T5', 'Rekap kas kelas 11-3 bulan Oktober', '📒', 'Saldo awal Rp480.000; menjenguk teman yang dirawat Rp150.000; fotokopi soal latihan Rp20.000; saldo akhir Rp310.000.', 'lemah', 'Tidak ada pengeluaran untuk jajan atau kampanye, dan hitungannya cocok: 480.000 − 150.000 − 20.000 = 310.000.'],
-  ['T6', 'Akun penyebar pertama', '👤', '@infoosis_wanasari: dibuat Sabtu, 17 Oktober 2026, memiliki tiga unggahan yang semuanya menyerang Fajar, dan tidak mencantumkan pengelolanya.', 'lemah', 'Akun baru, anonim, dan hanya menyerang satu calon: ciri akun yang sengaja dibuat untuk menjatuhkan seseorang.'],
+  ['T6', 'Akun penyebar pertama', '👤', '@infoosis_wanasari: dibuat Sabtu, 17 Oktober 2026, memiliki tiga unggahan yang semuanya menyerang Fajar, dan tidak mencantumkan pengelolanya.', 'lemah', 'Akun baru, anonim, dan hanya menyerang satu calon. Ini ciri akun yang sengaja dibuat untuk menjatuhkan seseorang.'],
 ];
 export const EXTRA = [
-  ['G', 'Cari gambar terbalik', '🖼', 'Urut dari yang paling lama: foto yang sama paling awal muncul di situs resmi sekolah pada Juni 2025 dengan keterangan "Bakti sosial kelas 10-3: membagikan makanan ringan kepada anak-anak panti asuhan yang berkunjung ke sekolah."', 'lemah', 'Foto asli, tetapi dari kejadian lain: konteks keliru.'],
+  ['G', 'Cari gambar terbalik', '🖼', 'Urut dari yang paling lama: foto yang sama paling awal muncul di situs resmi sekolah pada Juni 2025 dengan keterangan "Bakti sosial kelas 10-3: membagikan makanan ringan kepada anak-anak panti asuhan yang berkunjung ke sekolah."', 'lemah', 'Fotonya asli, tetapi dari kejadian lain, jadi konteksnya keliru.'],
   ['V', 'Cari video lengkap', '🎬', 'Rekaman lengkap rapat kelas 11-3 (3 menit), diunggah sekretaris kelas di kanal kelas pada Jumat, 2 Oktober 2026.', 'lemah', 'Klip 12 detik dipotong dari rapat kelas tentang menjenguk teman sakit.'],
 ];
 const RATE = [['lemah', 'Melemahkan'], ['dukung', 'Mendukung'], ['netral', 'Netral']];
-const RATE_HINT = { T1: 'Bandingkan tanggal pendaftaran dengan "sejak 2010" dan tanggal artikel.', T2: 'Jika situs berita sungguhan, apakah media lain pernah mengutipnya?', T3: 'Apakah kartu ini membuktikan atau membantah pemakaian kas? Atau hanya identitas?', T4: 'Siapa yang menulis ini, dan apa yang mereka periksa?', T5: 'Adakah pengeluaran untuk jajan atau kampanye? Cocokkah hitungannya?', T6: 'Kapan akun dibuat, siapa pengelolanya, dan siapa yang diserangnya?', G: 'Kapan dan untuk acara apa foto itu pertama muncul?', V: 'Apa isi rapat yang sebenarnya?' };
+const RATE_HINT = { T1: 'Bandingkan tanggal pendaftaran dengan "sejak 2010" dan tanggal artikel.', T2: 'Jika situs berita sungguhan, apakah media lain pernah mengutipnya?', T3: 'Apakah kartu ini membuktikan atau membantah pemakaian kas? Atau hanya menunjukkan identitas?', T4: 'Siapa yang menulis ini, dan apa yang mereka periksa?', T5: 'Adakah pengeluaran untuk jajan atau kampanye? Cocokkah hitungannya?', T6: 'Kapan akun dibuat, siapa pengelolanya, dan siapa yang diserangnya?', G: 'Kapan dan untuk acara apa foto itu pertama muncul?', V: 'Apa isi rapat yang sebenarnya?' };
 
 export const CLUES = [['spanduk', 'Spanduk di belakang bertuliskan "…akti Sosial 2025", bukan kegiatan Oktober 2026.'], ['bayangan', 'Bayangannya pendek, kira-kira setengah tinggi badan: sekitar tengah hari. Pukul 07.00 bayangan kira-kira dua kali tinggi badan.'], ['kantin', 'Kantin beratap seng di latar sudah dibongkar pada Januari 2026 (kartu K).']];
 export const CARD_K = 'Kartu K · Pengumuman sekolah, Januari 2026: kantin lama beratap seng dibongkar dan diganti gedung kantin baru berdinding kaca.';
@@ -55,9 +55,9 @@ export const EVIDENCE = [['T4', 'Panitia sudah memeriksa: tidak ada kas kelas un
 function shareBar(ctx, state) {
   const out = el('span', { class: 'bl-sebar' });
   const b = onTap(el('button', { class: 'bl-bagikan', type: 'button' }, '📤 Bagikan'), () => {
-    if (state.checked) { out.textContent = 'Pemeriksaan selesai: jangan teruskan tautannya; bagikan kartu cek fakta.'; return; }
+    if (state.checked) { out.textContent = 'Pemeriksaannya sudah selesai. Jangan teruskan tautannya, tetapi bagikan kartu cek fakta.'; return; }
     state.shared = (state.shared || 0) + 1; ctx.mistake(); shake(b); ctx.sound.bad();
-    const n = 40 * 3 ** state.shared; out.textContent = `Terkirim ke grup lain: sekitar ${n.toLocaleString('id-ID')} orang ikut menerima hoaks. Berhenti dulu!`;
+    const n = 40 * 3 ** state.shared; out.textContent = `Tautannya terkirim ke grup lain, dan sekitar ${n.toLocaleString('id-ID')} orang ikut menerima hoaks. Berhenti dulu!`;
   });
   return el('div', { class: 'bl-bar' }, b, out);
 }
@@ -99,7 +99,7 @@ function tabCard([id, name, icon, text], rated) {
 // Simulated browser: open a tab from the search menu, then rate it.
 function browserRound(wrap, ctx, { sources, title, done, state }) {
   const rated = {}; let open = null;
-  const msg = el('p', { class: 'reveal info' }, 'Buka tab baru, lalu nilai: apakah isinya melemahkan artikel, mendukung, atau netral?');
+  const msg = el('p', { class: 'reveal info' }, 'Buka tab baru, lalu nilai apakah isinya melemahkan artikel, mendukung, atau netral.');
   const host = el('div', { class: 'bl-peramban' });
   const draw = () => host.replaceChildren(
     el('div', { class: 'bl-tabbar' }, el('span', { class: 'bl-tabk aktif-kecil' }, '📰 Artikel'), ...Object.keys(rated).map((id) => el('span', { class: `bl-tabk ${rated[id]}` }, id)), open && !rated[open[0]] ? el('span', { class: 'bl-tabk aktif' }, open[0]) : null),
@@ -117,7 +117,7 @@ function photoRound(wrap, ctx, { done, state }) {
   const found = new Set(); let gOpen = false; let time = 12;
   const msg = el('p', { class: 'reveal info' }, 'Ketuk tiga petunjuk di foto yang membantah keterangan "Selasa (20/10) pukul 07.00 di kantin sekolah", lalu cari gambar terbalik.');
   const host = el('div', { class: 'bl-dua' });
-  const check = () => { if (found.size === 3 && gOpen) { state.checked = true; say(msg, '', 'Empat petunjuk: spanduk 2025, bayangan siang, kantin lama, dan foto Juni 2025.'); setTimeout(done, 2000); } };
+  const check = () => { if (found.size === 3 && gOpen) { state.checked = true; say(msg, '', 'Ada empat petunjuk, yaitu spanduk 2025, bayangan siang, kantin lama, dan foto Juni 2025.'); setTimeout(done, 2000); } };
   const draw = () => host.replaceChildren(el('div', { class: 'bl-foto-wadah' }, photo({ found, onClue: (k) => { if (found.has(k)) return; found.add(k); ctx.sound.good(); say(msg, '', CLUES.find((c) => c[0] === k)[1]); draw(); check(); } }), el('small', null, 'Keterangan artikel: "Fajar membagikan jajan…, Selasa (20/10) pukul 07.00 di kantin sekolah."')),
     el('div', { class: 'bl-kanan' }, el('div', { class: 'bl-temuan' }, CLUES.map(([k, t]) => el('div', { class: found.has(k) ? 'ya' : '' }, found.has(k) ? `✓ ${t}` : '…')), found.has('kantin') ? el('div', { class: 'kartu' }, CARD_K) : null),
       el('div', { class: 'seg' }, [7, 12].map((t) => onTap(el('button', { class: `seg-btn ${time === t ? 'on' : ''}`, type: 'button' }, `Bayangan pukul ${t === 7 ? '07.00' : '12.00'}`), () => { time = t; draw(); }))), shadowSim(time),
@@ -137,10 +137,10 @@ function videoRound(wrap, ctx, { done, state }) {
       if (marked.has(i)) return;
       if (!cut) { ctx.mistake(); say(msg, 'bad', 'Bagian ini ada di klip.'); return; }
       marked.add(i); ctx.sound.tap(); draw();
-      if (need.every((n) => marked.has(n))) { state.checked = true; say(msg, '', 'Yang dipotong: alasan kas dipakai (teman sakit) dan janji tidak memakai kas untuk kampanye.'); setTimeout(done, 2000); }
+      if (need.every((n) => marked.has(n))) { state.checked = true; say(msg, '', 'Yang dipotong adalah alasan kas dipakai (teman sakit) dan janji tidak memakai kas untuk kampanye.'); setTimeout(done, 2000); }
     }))));
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Verifikasi video: bagian mana yang dipotong?'), shareBar(ctx, state), host, msg);
+  wrap.append(el('p', { class: 'prompt' }, 'Verifikasi video dengan mencari bagian yang dipotong'), shareBar(ctx, state), host, msg);
 }
 
 function matchRound(wrap, ctx, { done }) {
@@ -157,7 +157,7 @@ function matchRound(wrap, ctx, { done }) {
       if (Object.keys(got).length === ROLES.length) { say(msg, '', 'Memeriksa fakta adalah kerja bersama, dan pembaca adalah pertahanan terakhir.'); done(); }
     }))));
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Ekosistem periksa fakta: pasangkan pihak dan perannya.'), host, msg);
+  wrap.append(el('p', { class: 'prompt' }, 'Pasangkan pihak dan perannya di ekosistem periksa fakta.'), host, msg);
 }
 
 function factCardRound(wrap, ctx, { done }) {
@@ -168,33 +168,33 @@ function factCardRound(wrap, ctx, { done }) {
     el('b', null, 'Bukti (pilih tiga)'), el('div', { class: 'bl-bukti' }, EVIDENCE.map(([k, t]) => onTap(el('button', { class: `bl-item ${picked.has(k) ? 'pilih' : ''}`, type: 'button' }, t), () => { if (picked.has(k)) picked.delete(k); else if (picked.size < 3) picked.add(k); draw(); })))),
   el('div', { class: 'bl-kartu-cek' }, el('b', null, '✅ CEK FAKTA'), el('p', null, 'Klaim: Fajar memakai kas kelas untuk kampanye.'), el('p', null, `Status: ${status === 'keliru' ? 'KELIRU' : status === 'konteks' ? 'KONTEKS KELIRU' : status === 'benar' ? 'BENAR' : '…'}`), el('ol', null, [...picked].map((k) => el('li', null, EVIDENCE.find((e) => e[0] === k)[1]))), el('p', null, 'Jangan teruskan tautannya.'),
     button('Kirim kartu ke grup', () => {
-      if (status !== 'keliru') { ctx.mistake(); say(msg, 'bad', status === 'konteks' ? 'Fotonya memang konteks keliru, tetapi klaim utamanya (kas dipakai untuk kampanye) dibantah panitia: keliru.' : 'Klaim itu dibantah panitia dan bukti lain.'); return; }
+      if (status !== 'keliru') { ctx.mistake(); say(msg, 'bad', status === 'konteks' ? 'Fotonya memang konteks keliru, tetapi klaim utamanya (kas dipakai untuk kampanye) dibantah panitia, jadi keliru.' : 'Klaim itu dibantah panitia dan bukti lain.'); return; }
       const bad = [...picked].filter((k) => !EVIDENCE.find((e) => e[0] === k)[2]);
-      if (picked.size < 3 || bad.length) { ctx.mistake(); say(msg, 'bad', bad.length ? 'Pendapat atau kartu identitas bukan bukti yang membantah klaim.' : 'Pilih tiga bukti.'); return; }
-      ctx.sound.good(); say(msg, '', 'Kartu cek fakta singkat, berbukti, dan bersumber.'); done();
+      if (picked.size < 3 || bad.length) { ctx.mistake(); say(msg, 'bad', bad.length ? 'Pendapat atau kartu identitas bukan bukti yang membantah klaim.' : 'Pilih tiga bukti terlebih dahulu.'); return; }
+      ctx.sound.good(); say(msg, '', 'Kartu cek faktanya singkat, berbukti, dan bersumber.'); done();
     }, 'primary')));
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Tantangan: kartu cek fakta untuk grup kelas'), host, msg);
+  wrap.append(el('p', { class: 'prompt' }, 'Tantangan kartu cek fakta untuk grup kelas'), host, msg);
 }
 
 // ---------- Tahan Hoaks Sebelum Pemilihan: the ten missions ----------
 export const RESULTS = [['r1', 'Juni 2025', 'Situs resmi SMA Wanasari', '"Bakti sosial kelas 10-3: membagikan makanan ringan kepada anak-anak panti asuhan."'], ['r2', 'Juli 2025', 'Blog alumni (unggah ulang)', '"Kenangan bakti sosial tahun ini 💛"'], ['r3', '21 Okt 2026 · 06.30', 'wanasari-terkini.example', '"Fajar membagikan jajan yang dibeli dengan uang kas kelas…"'], ['r4', '21 Okt 2026 · 07.15', '@infoosis_wanasari', '"Lihat kelakuan calon ketua OSIS ini! Bagikan!"']];
-export const KINDS = [['konteks', '📎 Foto asli, konteks keliru', true, 'Fotonya asli dari bakti sosial Juni 2025, lalu dipakai dengan keterangan baru yang salah.'], ['sunting', '✂️ Hasil suntingan', false, 'Foto yang sama sudah ada sejak Juni 2025 dengan isi yang sama; tidak ada yang disunting, hanya keterangannya yang diganti.'], ['ka', '🤖 Buatan KA', false, 'Foto ini sudah terbit di situs sekolah pada Juni 2025 dengan kejadian nyata, jadi bukan gambar buatan.']];
-export const PROFILE = [['nama', '@infoosis_wanasari', false, 'Nama akun bisa dibuat siapa saja; nama saja belum membuktikan apa pun.'], ['bio', 'Info terpercaya seputar OSIS Wanasari ✅', false, 'Akun bisa menulis apa saja tentang dirinya, termasuk tanda centang di bio. Ini bukan bukti, tetapi juga bukan tanda bahaya yang kuat.'], ['dibuat', '📅 Bergabung Sabtu, 17 Oktober 2026', true, 'Akun baru dibuat beberapa hari sebelum pemilihan.'], ['pengelola', '👤 Pengelola: tidak dicantumkan', true, 'Tidak ada orang yang bisa dimintai tanggung jawab.'], ['u1', '"TERBONGKAR! Calon nomor 2 pakai kas kelas!" (tautan)', true, 'Unggahan ini menyerang Fajar.'], ['u2', '"Calon nomor 2 cuma pencitraan, jangan dipilih!"', true, 'Unggahan ini juga menyerang Fajar.'], ['u3', '"Masih mau pilih calon nomor 2? Mikir!"', true, 'Ketiga unggahannya menyerang satu calon yang sama.']];
-export const CHAT1 = [['a', 'Kuteruskan ke grup lain: "Benar nggak sih ini?"', false, 'Tautannya tetap sampai ke lebih banyak orang, dan banyak yang hanya membaca judulnya. +100 penerima.'], ['b', '(Diam saja, tidak membalas apa pun.)', false, 'Hoaks tetap beredar di grup ini tanpa ada yang meluruskan.'], ['c', 'Teman-teman, artikel itu keliru: fotonya bakti sosial Juni 2025, videonya dipotong dari rapat kelas, dan panitia sudah mengumumkan tidak ada kas kelas untuk kampanye. Yuk jangan diteruskan, aku lapor ke panitia ya.', true, 'Sopan, berbukti, bersumber, mengajak berhenti, dan melapor.'], ['d', 'Pembuat artikel ini pasti anak kelas sebelah, dasar pengecut!', false, 'Menuduh dan menghina tanpa bukti justru menambah masalah baru.']];
-export const CHAT2 = [['e', 'Iya, teruskan saja supaya adil, biar mereka menilai sendiri.', false, 'Banyak orang hanya membaca judulnya, jadi hoaksnya tetap menyebar. +100 penerima.'], ['f', 'Jangan diteruskan, Ran. Kalau mau, kirim kartu cek faktanya saja ke grup alumni.', true, 'Yang dibagikan bukti dan sumbernya, bukan tautan hoaksnya.']];
-export const STATUS = [['KELIRU', true, ''], ['KONTEKS KELIRU', false, 'Fotonya memang konteks keliru, tetapi klaim utamanya (kas dipakai untuk kampanye) dibantah panitia: KELIRU.'], ['BENAR', false, 'Klaim itu dibantah panitia, rekap kas, foto asli, dan rekaman lengkap.']];
+export const KINDS = [['konteks', '📎 Foto asli, konteks keliru', true, 'Fotonya asli dari bakti sosial Juni 2025, lalu dipakai dengan keterangan baru yang salah.'], ['sunting', '✂️ Hasil suntingan', false, 'Foto yang sama sudah ada sejak Juni 2025 dengan isi yang sama. Tidak ada yang disunting, hanya keterangannya yang diganti.'], ['ka', '🤖 Buatan KA', false, 'Foto ini sudah terbit di situs sekolah pada Juni 2025 dengan kejadian nyata, jadi bukan gambar buatan.']];
+export const PROFILE = [['nama', '@infoosis_wanasari', false, 'Nama akun bisa dibuat siapa saja, jadi nama saja belum membuktikan apa pun.'], ['bio', 'Info terpercaya seputar OSIS Wanasari ✅', false, 'Akun bisa menulis apa saja tentang dirinya, termasuk tanda centang di bio. Ini bukan bukti, tetapi juga bukan tanda bahaya yang kuat.'], ['dibuat', '📅 Bergabung Sabtu, 17 Oktober 2026', true, 'Akun baru dibuat beberapa hari sebelum pemilihan.'], ['pengelola', '👤 Pengelola: tidak dicantumkan', true, 'Tidak ada orang yang bisa dimintai tanggung jawab.'], ['u1', '"TERBONGKAR! Calon nomor 2 pakai kas kelas!" (tautan)', true, 'Unggahan ini menyerang Fajar.'], ['u2', '"Calon nomor 2 cuma pencitraan, jangan dipilih!"', true, 'Unggahan ini juga menyerang Fajar.'], ['u3', '"Masih mau pilih calon nomor 2? Mikir!"', true, 'Ketiga unggahannya menyerang satu calon yang sama.']];
+export const CHAT1 = [['a', 'Kuteruskan ke grup lain: "Benar nggak sih ini?"', false, 'Tautannya tetap sampai ke lebih banyak orang, dan banyak yang hanya membaca judulnya. +100 penerima.'], ['b', '(Diam saja, tidak membalas apa pun.)', false, 'Hoaks tetap beredar di grup ini tanpa ada yang meluruskan.'], ['c', 'Teman-teman, artikel itu keliru: fotonya bakti sosial Juni 2025, videonya dipotong dari rapat kelas, dan panitia sudah mengumumkan tidak ada kas kelas untuk kampanye. Yuk jangan diteruskan, aku lapor ke panitia ya.', true, 'Balasan ini sopan, berbukti, bersumber, mengajak berhenti, dan melapor.'], ['d', 'Pembuat artikel ini pasti anak kelas sebelah, dasar pengecut!', false, 'Menuduh dan menghina tanpa bukti justru menambah masalah baru.']];
+export const CHAT2 = [['e', 'Iya, teruskan saja supaya adil, biar mereka menilai sendiri.', false, 'Banyak orang hanya membaca judulnya, jadi hoaksnya tetap menyebar. +100 penerima.'], ['f', 'Jangan diteruskan, Ran. Kalau mau, kirim kartu cek faktanya saja ke grup alumni.', true, 'Yang dibagikan adalah bukti dan sumbernya, bukan tautan hoaksnya.']];
+export const STATUS = [['KELIRU', true, ''], ['KONTEKS KELIRU', false, 'Fotonya memang konteks keliru, tetapi klaim utamanya (kas dipakai untuk kampanye) dibantah panitia, jadi KELIRU.'], ['BENAR', false, 'Klaim itu dibantah panitia, rekap kas, foto asli, dan rekaman lengkap.']];
 export const CALLS = [['ajak', 'Jangan teruskan tautannya; bagikan kartu ini.', true, ''], ['malu', 'Sebarkan ke semua grup supaya pembuatnya malu!', false, 'Kartu cek fakta meluruskan informasi, bukan mempermalukan orang.']];
 export const CLAIM = 'Fajar memakai kas kelas untuk kampanye.';
 export const words = (t) => t.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 const HEAD28 = {
   vertikal: ['Baca Vertikal', 'Artikel "TERBONGKAR!" tentang calon ketua OSIS Fajar beredar di grup kelas, dan meteran menunjukkan berapa orang yang sudah menerimanya. Membaca vertikal berarti memeriksa artikel dari atas ke bawah tanpa meninggalkan halamannya. Ketuk enam tanda mencurigakan di halaman artikel, lalu nilai halaman "Tentang kami".'],
-  tab1: ['Buka Tab', 'Membaca lateral berarti meninggalkan artikel dan membuka tab baru untuk memeriksa siapa pembuatnya dan apa kata sumber lain. Buka tab baru, lalu taruh setiap temuan di timbangan: melemahkan, netral, atau mendukung artikel.'],
+  tab1: ['Buka Tab', 'Membaca lateral berarti meninggalkan artikel dan membuka tab baru untuk memeriksa siapa pembuatnya dan apa kata sumber lain. Buka tab baru, lalu taruh setiap temuan di timbangan, apakah melemahkan, netral, atau mendukung artikel.'],
   tab2: ['Buka Tab Lagi', 'Periksa tiga tab berikutnya, termasuk pengumuman resmi panitia dan rekap kas kelas. Timbang setiap temuan, lalu beri cap pada artikelnya.'],
   foto: ['Selidiki Foto', 'Artikel memakai foto Fajar membagikan makanan dengan keterangan "Selasa pukul 07.00 di kantin". Foto sering diambil dari kejadian lain. Temukan tiga petunjuk di foto yang membantah keterangan itu.'],
   balik: ['Cari Gambar Terbalik', 'Pencarian gambar terbalik menemukan tempat lain foto itu pernah muncul. Unggahan paling lama menunjukkan asal fotonya. Urutkan hasil pencarian dari yang paling lama, lalu tentukan jenis foto tersebut.'],
   video: ['Video Terpotong', 'Klip pendek bisa menyesatkan jika bagian pentingnya dibuang. Bandingkan klip dengan rekaman lengkap rapat kelas. Tandai bagian yang dibuang, lalu cari tab yang sejalan dengan rekaman lengkap.'],
-  ekosistem: ['Ekosistem Periksa Fakta', 'Melawan hoaks membutuhkan banyak pihak: panitia resmi, pemeriksa fakta, platform, dan kita sendiri. Seret setiap pihak ke perannya.'],
+  ekosistem: ['Ekosistem Periksa Fakta', 'Melawan hoaks membutuhkan banyak pihak, yaitu panitia resmi, pemeriksa fakta, platform, dan kita sendiri. Seret setiap pihak ke perannya.'],
   grup: ['Tahan Sebaran di Grup', 'Hoaks sudah masuk grup kelas. Balasan yang baik menahan sebaran tanpa mempermalukan pengirim dan menunjukkan sumber yang benar. Pilih balasan yang menahan hoaks di grup.'],
   akun: ['Akun Penyebar', 'Hoaks pertama kali disebar oleh sebuah akun. Akun palsu memiliki tanda bahaya, misalnya baru dibuat atau meniru akun resmi. Ketuk tanda bahaya di profil akun itu, lalu ambil tindakan yang tepat.'],
   bos: ['Kartu Cek Fakta', 'Kartu cek fakta yang singkat dan jelas lebih mudah dibagikan daripada hoaksnya. Rakit kartu cek fakta paling banyak 60 kata, berisi klaim, status, dan buktinya, untuk menghentikan meteran sebaran.'],
@@ -204,11 +204,11 @@ const msg28 = (t) => el('p', { class: 'reveal info' }, t);
 // The spread meter: +100 receivers every 20 seconds until the mission is done; sharing early adds 300.
 function spreadMeter(ctx, start) {
   let n = start; let stopped = false;
-  const num = el('b'); const bar = el('i'); const note = el('small', null, '+100 setiap 20 detik sampai hoaks ditahan');
+  const num = el('b'); const bar = el('i'); const note = el('small', null, 'bertambah 100 setiap 20 detik sampai hoaks ditahan');
   const node = el('div', { class: 'bl28-meteran' });
   const draw = () => { num.textContent = `${n.toLocaleString('id-ID')} penerima`; bar.style.width = `${Math.min(100, n / 30)}%`; };
   const share = onTap(el('button', { class: 'bl28-bagikan', type: 'button' }, '📤 Bagikan'), () => {
-    if (stopped) { note.textContent = 'Yang dibagikan kartu cek fakta, bukan tautannya.'; return; }
+    if (stopped) { note.textContent = 'Yang dibagikan adalah kartu cek fakta, bukan tautannya.'; return; }
     n += 300; ctx.mistake(); ctx.sound.bad(); shake(node); note.textContent = 'Kamu ikut menyebarkan sebelum memeriksa: +300 penerima!'; draw();
   });
   fill(node, el('span', null, '📈 Hoaks sampai ke'), num, el('span', { class: 'bl28-meter-batang' }, bar), note, share);
@@ -262,7 +262,7 @@ function balanceRound(area, ctx, { meter, ids, pre = [], verdict = false, done }
     if (pan.dataset.drop !== s[4]) { ctx.mistake(); shake(card); say(msg, 'bad', RATE_HINT[s[0]]); return; }
     placed[s[0]] = s[4]; open.replaceChildren(); ctx.sound.tap(); tilt(); drawMenu(); say(msg, '', s[5]);
     if (!sources.every((x) => x[0] in placed)) return;
-    if (!verdict) { over = true; meter.stop(); setTimeout(() => say(msg, '', 'Tiga tab, tiga temuan. Timbangan mulai miring ke "melemahkan".'), 1600); done(); return; }
+    if (!verdict) { over = true; meter.stop(); setTimeout(() => say(msg, '', 'Kamu sudah membuka tiga tab dan mendapat tiga temuan. Timbangan mulai miring ke "melemahkan".'), 1600); done(); return; }
     over = true; setTimeout(stamp, 1500);
   });
   function stamp() {
@@ -271,7 +271,7 @@ function balanceRound(area, ctx, { meter, ids, pre = [], verdict = false, done }
       if (row.classList.contains('beres')) return;
       if (why) { ctx.mistake(); shake(e.currentTarget); say(msg, 'bad', why); return; }
       row.classList.add('beres'); e.currentTarget.classList.add('on'); ctx.sound.tap(); meter.stop();
-      say(msg, '', 'Situs baru dan anonim, tanpa rekam jejak, akun penyebarnya dibuat untuk menyerang, dan klaimnya dibantah panitia serta rekap kas.'); done();
+      say(msg, '', 'Situsnya baru dan anonim, tanpa rekam jejak, akun penyebarnya dibuat untuk menyerang, dan klaimnya dibantah panitia serta rekap kas.'); done();
     })));
     area.insertBefore(row, msg);
   }
@@ -294,20 +294,20 @@ function photoClueRound(area, ctx, { meter, done }) {
     else kantin();
   } }));
   function sunClock() {
-    say(msg, 'info', 'Bayangan di foto pendek, kira-kira setengah tinggi badan. Putar jam matahari: pukul berapa bayangannya sepanjang itu?');
+    say(msg, 'info', 'Bayangan di foto pendek, kira-kira setengah tinggi badan. Putar jam matahari. Pukul berapa bayangannya sepanjang itu?');
     const sim = el('div', { class: 'bl28-sim' });
     const draw = () => { fill(sim, shadowSim(time)); jam.querySelectorAll('.bl28-jam').forEach((b) => b.classList.toggle('on', +b.dataset.t === time)); };
     const jam = el('div', { class: 'bl28-yt' }, [7, 9, 12, 15].map((t) => onTap(el('button', { class: 'bl28-jam', type: 'button', 'data-t': t }, `${String(t).padStart(2, '0')}.00`), () => { time = t; ctx.sound.tap(); draw(); })));
     const pinBtn = button('📌 Cocok dengan foto', () => {
       if (found.has('bayangan')) return;
-      if (time !== 12) { ctx.mistake(); shake(sim); say(msg, 'bad', `Bayangan pukul ${String(time).padStart(2, '0')}.00 ${time === 7 ? 'kira-kira dua kali tinggi badan' : 'kira-kira sama dengan tinggi badan'}, lebih panjang dari bayangan di foto.`); return; }
+      if (time !== 12) { ctx.mistake(); shake(sim); say(msg, 'bad', `Bayangan pukul ${String(time).padStart(2, '0')}.00 ${time === 7 ? 'kira-kira dua kali tinggi badan' : 'kira-kira sama dengan tinggi badan'}, lebih panjang daripada bayangan di foto.`); return; }
       panel.remove(); add('bayangan');
     }, 'primary');
     const panel = el('div', { class: 'bl28-panel' }, el('b', null, '☀️ Jam matahari'), jam, sim, pinBtn);
     side.querySelector('.bl28-panel')?.remove(); side.append(panel); draw();
   }
   function kantin() {
-    say(msg, 'info', 'Kantin di foto beratap seng. Masih seperti ini kantin sekolah sekarang? Ambil kartu K di meja guru.');
+    say(msg, 'info', 'Kantin di foto beratap seng. Apakah kantin sekolah sekarang masih seperti ini? Ambil kartu K di meja guru.');
     side.querySelector('.bl28-panel')?.remove();
     const panel = el('div', { class: 'bl28-panel' }, onTap(el('button', { class: 'bl28-tuas', type: 'button', 'data-k': 'kartuK' }, '🗂️ Ambil kartu K'), () => { panel.replaceChildren(el('div', { class: 'bl28-kartuk' }, CARD_K)); add('kantin'); }));
     side.append(panel);
@@ -319,7 +319,7 @@ function photoClueRound(area, ctx, { meter, done }) {
 
 // Misi 3: reverse image search, oldest first.
 function reverseRound(area, ctx, { meter, done }) {
-  const msg = msg28('Hasil pencarian gambar terbalik datang acak. Seret setiap hasil ke garis waktu, dari yang paling lama.');
+  const msg = msg28('Hasil pencarian gambar terbalik datang secara acak. Seret setiap hasil ke garis waktu, dari yang paling lama.');
   const slots = RESULTS.map((r, i) => el('div', { class: 'bl28-slot', 'data-drop': i }, el('small', null, i === 0 ? '⏮ paling lama' : i === RESULTS.length - 1 ? 'paling baru ⏭' : `${i + 1}`)));
   const tray = el('div', { class: 'bl28-baki' }, ctx.rand.shuffle(RESULTS.map((r) => r[0])).map((id) => { const r = RESULTS.find((x) => x[0] === id); return el('div', { class: 'bl28-hasil', 'data-drag': id }, el('b', null, r[1]), el('span', null, r[2]), el('small', null, r[3])); }));
   let left = RESULTS.length;
@@ -327,14 +327,14 @@ function reverseRound(area, ctx, { meter, done }) {
   dnd(board, (card, slot) => {
     if (!left || slot.classList.contains('isi')) return;
     const i = RESULTS.findIndex((r) => r[0] === card.dataset.drag);
-    if (+slot.dataset.drop !== i) { ctx.mistake(); shake(card); say(msg, 'bad', 'Belum urut. Bandingkan tanggalnya: tahun dulu, lalu bulan, lalu jam.'); return; }
+    if (+slot.dataset.drop !== i) { ctx.mistake(); shake(card); say(msg, 'bad', 'Belum urut. Bandingkan tahunnya dulu, lalu bulannya, lalu jamnya.'); return; }
     card.classList.add('locked'); slot.replaceChildren(card); slot.classList.add('isi'); ctx.sound.tap();
     if (--left) { say(msg, '', 'Tepat.'); return; }
-    say(msg, 'info', 'Kemunculan pertama: situs resmi sekolah, Juni 2025. Foto ini termasuk jenis apa?');
+    say(msg, 'info', 'Kemunculan pertamanya di situs resmi sekolah pada Juni 2025. Foto ini termasuk jenis apa?');
     const row = el('div', { class: 'bl28-yt' }, KINDS.map(([k, l, ok, why]) => onTap(el('button', { class: 'bl28-tuas', type: 'button', 'data-k': k }, l), (e) => {
       if (row.classList.contains('beres')) return;
       if (!ok) { ctx.mistake(); shake(e.currentTarget); say(msg, 'bad', why); return; }
-      row.classList.add('beres'); e.currentTarget.classList.add('on'); ctx.sound.tap(); meter.stop(); say(msg, '', `${why} Itulah sebabnya hasil diurutkan dari yang paling lama: yang dicari kemunculan pertama.`); done();
+      row.classList.add('beres'); e.currentTarget.classList.add('on'); ctx.sound.tap(); meter.stop(); say(msg, '', `${why} Itulah sebabnya hasil diurutkan dari yang paling lama, karena yang dicari adalah kemunculan pertama.`); done();
     })));
     area.insertBefore(row, msg);
   });
@@ -349,7 +349,7 @@ function cutRound(area, ctx, { meter, done }) {
     if (stage !== 1 || marked.has(i)) return;
     if (!cut) { ctx.mistake(); shake(p); say(msg, 'bad', 'Bagian ini ada di klip.'); return; }
     marked.add(i); p.classList.add('potong'); ctx.sound.tap();
-    if (need.every((n) => marked.has(n))) { stage = 2; say(msg, '', 'Yang dibuang: alasan kas dipakai (menjenguk teman yang dirawat) dan janji tidak memakai kas untuk kampanye.'); setTimeout(link, 1600); }
+    if (need.every((n) => marked.has(n))) { stage = 2; say(msg, '', 'Yang dibuang adalah alasan kas dipakai (menjenguk teman yang dirawat) dan janji tidak memakai kas untuk kampanye.'); setTimeout(link, 1600); }
   }); }));
   const clip = el('div', { class: 'bl-transkrip klip' }, el('b', null, '📱 Klip yang beredar (12 detik)'), el('p', null, el('i', null, 'FAJAR: '), '"…pokoknya kas kelas dipakai! Setuju?"'), el('p', null, el('i', null, 'MURID-MURID: '), '"Setujuuu!"'));
   const side = el('div', { class: 'bl28-kanan' }, clip);
@@ -358,7 +358,7 @@ function cutRound(area, ctx, { meter, done }) {
     fill(side, el('b', null, '🗂️ Tab dari Misi 2'), el('div', { class: 'bl28-tab-tab' }, TABS.map(([id, n, ic]) => onTap(el('button', { class: 'bl28-sumber', type: 'button', 'data-t': id }, `${ic} ${id} · ${n}`), (e) => {
       if (stage !== 2) return;
       if (id !== 'T5') { ctx.mistake(); shake(e.currentTarget); say(msg, 'bad', 'Cari tab yang mencatat ke mana uang kas dipakai.'); return; }
-      stage = 3; e.currentTarget.classList.add('on'); ctx.sound.tap(); meter.stop(); say(msg, '', 'T5: kas dipakai Rp150.000 untuk menjenguk teman yang dirawat, sejalan dengan rapat kelas. Klip yang dipotong membalik arti ucapan Fajar.'); done();
+      stage = 3; e.currentTarget.classList.add('on'); ctx.sound.tap(); meter.stop(); say(msg, '', 'Jawabannya T5. Kas dipakai Rp150.000 untuk menjenguk teman yang dirawat, sejalan dengan rapat kelas. Klip yang dipotong membalik arti ucapan Fajar.'); done();
     }))));
   }
   area.append(el('div', { class: 'bl28-dua' }, full, side), msg);
@@ -396,7 +396,7 @@ function chatRound(area, ctx, { meter, done }) {
   offer(CHAT1, () => {
     log.append(el('div', { class: 'bl28-gelembung' }, el('b', null, 'Bima'), 'Oh, makasih. Kuhapus dari grup sebelah 🙏'), el('div', { class: 'bl28-gelembung' }, el('b', null, 'Rani'), 'Tapi bisa saja benar, kan? Kuteruskan ke grup alumni ya, biar mereka nilai sendiri.')); log.scrollTop = log.scrollHeight;
     say(msg, 'info', 'Rani mau meneruskan tautannya. Balas Rani.');
-    offer(CHAT2, () => { replies.replaceChildren(); log.append(el('div', { class: 'bl28-gelembung' }, el('b', null, 'Rani'), 'Oke, kukirim kartu cek faktanya saja 👍')); log.scrollTop = log.scrollHeight; meter.stop(); say(msg, '', 'Tautan yang diteruskan dengan "benar nggak sih?" tetap menyebarkan hoaks. Yang diteruskan buktinya.'); done(); });
+    offer(CHAT2, () => { replies.replaceChildren(); log.append(el('div', { class: 'bl28-gelembung' }, el('b', null, 'Rani'), 'Oke, kukirim kartu cek faktanya saja 👍')); log.scrollTop = log.scrollHeight; meter.stop(); say(msg, '', 'Tautan yang diteruskan dengan "benar nggak sih?" tetap menyebarkan hoaks. Yang diteruskan adalah buktinya.'); done(); });
   });
   area.append(el('div', { class: 'bl28-dua' }, log, replies), msg);
 }
@@ -421,7 +421,7 @@ function accountRound(area, ctx, { meter, done }) {
     fill(acts, [['lapor', '🚩 Laporkan ke platform dan panitia', ''], ['ikut', '➕ Ikuti supaya tahu unggahan berikutnya', 'Mengikuti dan berinteraksi justru menaikkan jangkauan akun itu.'], ['maki', '💬 Balas dengan makian', 'Makian memancing keributan dan ikut menaikkan jangkauan unggahannya.']].map(([k, l, why]) => onTap(el('button', { class: 'bl28-tuas', type: 'button', 'data-k': k }, l), (e) => {
       if (stage !== 2) return;
       if (why) { ctx.mistake(); shake(e.currentTarget); say(msg, 'bad', why); return; }
-      stage = 3; e.currentTarget.classList.add('on'); ctx.sound.tap(); meter.stop(); say(msg, '', 'Dilaporkan. Platform bisa memberi label atau membatasi sebarannya, dan panitia bisa memberi keterangan resmi.'); done();
+      stage = 3; e.currentTarget.classList.add('on'); ctx.sound.tap(); meter.stop(); say(msg, '', 'Akunnya sudah dilaporkan. Platform bisa memberi label atau membatasi sebarannya, dan panitia bisa memberi keterangan resmi.'); done();
     })));
   }
   area.append(card, acts, msg);
@@ -429,8 +429,8 @@ function accountRound(area, ctx, { meter, done }) {
 
 // Misi Bos: the fact-check card, at most 60 words.
 function factCardBoss(area, ctx, { meter, done }) {
-  const msg = msg28('Seret blok ke kartu: satu status, tiga bukti, dan satu ajakan. Paling banyak 60 kata.');
-  const blocks = [...STATUS.map(([t, ok, why], i) => ({ id: `s${i}`, type: 'status', text: t, ok, why })), ...EVIDENCE.map(([k, t, ok]) => ({ id: `b${k}`, type: 'bukti', text: t, ok, why: k === 'T3' ? 'Profil calon hanya identitas; tidak membantah klaim.' : 'Pendapat bukan bukti yang bisa diperiksa.' })), ...CALLS.map(([k, t, ok, why]) => ({ id: `a${k}`, type: 'ajak', text: t, ok, why }))];
+  const msg = msg28('Seret blok ke kartu, yaitu satu status, tiga bukti, dan satu ajakan. Paling banyak 60 kata.');
+  const blocks = [...STATUS.map(([t, ok, why], i) => ({ id: `s${i}`, type: 'status', text: t, ok, why })), ...EVIDENCE.map(([k, t, ok]) => ({ id: `b${k}`, type: 'bukti', text: t, ok, why: k === 'T3' ? 'Profil calon hanya menunjukkan identitas dan tidak membantah klaim.' : 'Pendapat bukan bukti yang bisa diperiksa.' })), ...CALLS.map(([k, t, ok, why]) => ({ id: `a${k}`, type: 'ajak', text: t, ok, why }))];
   const B = Object.fromEntries(blocks.map((b) => [b.id, b]));
   const slots = [['status', 'Status'], ['bukti', 'Bukti 1'], ['bukti', 'Bukti 2'], ['bukti', 'Bukti 3'], ['ajak', 'Ajakan']].map(([t, l], i) => el('div', { class: 'bl28-blok-slot', 'data-drop': `${t}-${i}` }, el('small', null, l)));
   const count = el('b', { class: 'bl28-kata' });
@@ -443,11 +443,11 @@ function factCardBoss(area, ctx, { meter, done }) {
   dnd(board, (card, slot) => {
     if (!left || slot.classList.contains('isi')) return;
     const b = B[card.dataset.drag]; const type = slot.dataset.drop.split('-')[0];
-    if (b.type !== type) { ctx.mistake(); shake(card); say(msg, 'bad', `Blok ini bagian ${b.type === 'status' ? 'status' : b.type === 'bukti' ? 'bukti' : 'ajakan'}, bukan ${type === 'status' ? 'status' : type === 'bukti' ? 'bukti' : 'ajakan'}.`); return; }
+    if (b.type !== type) { ctx.mistake(); shake(card); say(msg, 'bad', `Blok ini adalah bagian ${b.type === 'status' ? 'status' : b.type === 'bukti' ? 'bukti' : 'ajakan'}, bukan ${type === 'status' ? 'status' : type === 'bukti' ? 'bukti' : 'ajakan'}.`); return; }
     if (!b.ok) { ctx.mistake(); shake(card); say(msg, 'bad', b.why); return; }
     card.classList.add('locked'); slot.replaceChildren(card); slot.classList.add('isi'); put.add(b.id); ctx.sound.tap(); const n = drawCount();
     if (--left) { say(msg, '', 'Tepat.'); return; }
-    meter.stop(); say(msg, '', `Kartu cek fakta ${n} kata, berbukti dan bersumber. Meteran berhenti di ${meter.n.toLocaleString('id-ID')} penerima.`); done();
+    meter.stop(); say(msg, '', `Kartu cek faktanya ${n} kata, berbukti, dan bersumber. Meteran berhenti di ${meter.n.toLocaleString('id-ID')} penerima.`); done();
   });
   drawCount();
   area.append(board, msg);
@@ -463,9 +463,9 @@ export default {
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Tahan Hoaks Sebelum Pemilihan: baca vertikal lalu buka tab untuk membaca lateral, selidiki foto dan video, kenali ekosistem periksa fakta, tahan sebaran di grup kelas, lalu rakit kartu cek fakta sebelum meteran sebaran makin tinggi.',
+  goal: 'Murid menahan hoaks sebelum pemilihan OSIS. Murid membaca vertikal, lalu membuka tab untuk membaca lateral, serta menyelidiki foto dan video. Murid juga mengenali ekosistem periksa fakta, menahan sebaran di grup kelas, dan merakit kartu cek fakta sebelum meteran sebaran makin tinggi.',
   extraModes: [
-    { id: 'peramban', icon: '🗂', label: 'Simulasi Peramban', desc: 'Artikel di tab utama. Buka tab baru untuk data domain, nama situs, profil, pengumuman, rekap kas, akun penyebar, gambar, dan video lengkap.', create: createBrowser },
+    { id: 'peramban', icon: '🗂', label: 'Simulasi Peramban', desc: 'Artikelnya ada di tab utama. Buka tab baru untuk data domain, nama situs, profil, pengumuman, rekap kas, akun penyebar, gambar, dan video lengkap.', create: createBrowser },
     { id: 'giliran', icon: '🕵️', label: 'Tim Pemeriksa', desc: 'Tim bergiliran membuka satu tab dan menilainya. Penilaian benar mendapat poin, dan menekan "Bagikan" sebelum pemeriksaan selesai mengurangi poin.', create: createTeams },
   ],
   create(root, ctx) {
@@ -502,7 +502,7 @@ function createBrowser(root, ctx) {
   const state = { checked: false };
   let view = 'artikel'; const rated = {}; const found = new Set(); let time = 12;
   const sources = [...TABS, ...EXTRA];
-  const msg = el('p', { class: 'reveal info' }, 'Membaca lateral: tinggalkan halaman, buka tab baru, dan periksa apa kata sumber lain.');
+  const msg = el('p', { class: 'reveal info' }, 'Untuk membaca lateral, tinggalkan halaman, buka tab baru, dan periksa apa kata sumber lain.');
   function draw() {
     const S = sources.find((s) => s[0] === view);
     let body;
@@ -528,7 +528,7 @@ function createTeams(root, ctx) {
       if (!left.length) { finishBoard(wrap, ctx, { title: 'Pemeriksaan selesai', pts, again: () => pickTeams(wrap, 'Tim Pemeriksa', start) }); return; }
       const t = k % nT; let open = null;
       const msg = el('p', { class: 'reveal info' }, `Tim ${t + 1}, buka satu tab dari menu, lalu nilai isinya.`);
-      const bar = el('div', { class: 'bl-bar' }, onTap(el('button', { class: 'bl-bagikan', type: 'button' }, '📤 Bagikan'), () => { pts[t] -= 3; ctx.sound.bad(); say(msg, 'bad', `Tim ${t + 1} membagikan sebelum pemeriksaan selesai: −3 poin. Hoaks sampai ke ${(120 * (k + 1)).toLocaleString('id-ID')} orang.`); draw(); }));
+      const bar = el('div', { class: 'bl-bar' }, onTap(el('button', { class: 'bl-bagikan', type: 'button' }, '📤 Bagikan'), () => { pts[t] -= 3; ctx.sound.bad(); say(msg, 'bad', `Tim ${t + 1} membagikan sebelum pemeriksaan selesai, jadi poinnya berkurang 3. Hoaks sampai ke ${(120 * (k + 1)).toLocaleString('id-ID')} orang.`); draw(); }));
       const host = el('div');
       const draw = () => { wrap.replaceChildren(scoreBar(pts, t), el('p', { class: 'prompt' }, `Tim ${t + 1}, buka satu tab`), bar, host, msg); };
       host.replaceChildren(el('div', { class: 'bl-dua' }, articleView(), el('div', { class: 'bl-menu' }, el('b', null, '＋ Buka tab baru'), left.map((s) => onTap(el('button', { class: 'seg-btn', type: 'button' }, `${s[2]} ${s[1]}`), () => {

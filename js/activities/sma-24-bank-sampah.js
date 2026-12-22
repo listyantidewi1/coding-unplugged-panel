@@ -21,7 +21,7 @@ export const PERSONAS = [
 
 export const EMPATHY = [[1, '"Tulisan di buku tabungan terlalu kecil."', 'katakan'], [2, 'Selalu datang paling pagi membawa sampah yang sudah dicuci dan dipilah.', 'lakukan'], [3, 'Menduga catatan saldonya pernah keliru, tetapi tidak pernah menanyakannya.', 'pikirkan'], [4, 'Bangga karena sampahnya bisa menjadi tabungan untuk sekolah cucu.', 'rasakan'], [5, '"Saya ingin tahu saldo tanpa harus ke balai dusun."', 'katakan'], [6, 'Meminta cucunya membacakan pesan di ponsel.', 'lakukan'], [7, 'Cemas salah menekan tombol di ponsel.', 'rasakan'], [8, 'Mengira aplikasi ponsel hanya untuk anak muda.', 'pikirkan']];
 const QUAD = [['katakan', '💬 Katakan'], ['pikirkan', '💭 Pikirkan'], ['lakukan', '🖐 Lakukan'], ['rasakan', '❤️ Rasakan']];
-const EMPATHY_WHY = { katakan: 'Ini kutipan langsung yang ia ucapkan.', pikirkan: 'Ini tidak diucapkan, tetapi tersirat dari sikapnya.', lakukan: 'Ini tindakan yang terlihat.', rasakan: 'Perasaan: bangga, cemas, senang.' };
+const EMPATHY_WHY = { katakan: 'Ini kutipan langsung yang ia ucapkan.', pikirkan: 'Ini tidak diucapkan, tetapi tersirat dari sikapnya.', lakukan: 'Ini tindakan yang terlihat.', rasakan: 'Bagian Rasakan untuk perasaan, misalnya bangga, cemas, atau senang.' };
 
 export const STATEMENTS = [['a', 'Bagaimana kita membuat aplikasi bank sampah?', 'luas'], ['b', 'Bagaimana kita membuat tombol hijau selebar 2 cm di halaman saldo?', 'sempit'], ['c', 'Bagaimana kita membantu Mbah Sumi mengetahui saldonya tanpa harus membaca tulisan kecil, supaya ia yakin tabungannya tercatat benar?', 'tepat']];
 const RATING = [['luas', 'Terlalu luas'], ['sempit', 'Terlalu sempit'], ['tepat', 'Tepat']];
@@ -415,7 +415,7 @@ function batasRound(area, ctx, { done }) {
         say(msg, '', `Pengelola memeriksa ${ask.length} dari 20 foto, dan semuanya tercatat benar, termasuk 3 tebakan KA yang salah. KA hanya mengusulkan, dan manusia yang memutuskan.`); done();
       };
       fill(host, el('p', { class: 'bs24-sub' }, `🧑 Kamu pengelola · foto ${j + 1} dari ${ask.length}`),
-        phone('Catat setoran', [el('span', { class: 'bs24-f-ikon besar' }, KIND[a][0]), el('p', null, `📷 Tebakan: ${KIND[g][0]} ${KIND[g][1].toLowerCase()}`), el('p', null, `dengan keyakinan ${c}%. Benarkah?`),
+        phone('Catat setoran', [el('span', { class: 'bs24-f-ikon besar' }, KIND[a][0]), el('p', null, `📷 Tebakan: ${KIND[g][0]} ${KIND[g][1].toLowerCase()}`), el('p', null, `Keyakinannya ${c}%. Benarkah?`),
           onTap(el('button', { class: 'bs-hp-btn', type: 'button', 'data-ya': '' }, '✓ Ya'), (e) => pickKind(g, e.currentTarget)),
           el('div', { class: 'bs24-ganti' }, el('small', null, '🔁 Ganti jenis:'), Object.keys(KIND).filter((k) => k !== g).map((k) => onTap(el('button', { class: 'bs-hp-btn', type: 'button', 'data-k': k }, KIND[k][0]), (e) => pickKind(k, e.currentTarget))))], 'bs24-hp'));
     };
