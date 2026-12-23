@@ -1,7 +1,7 @@
 // Besok Es Laris? — SD Lanjut (10–12 tahun), memperkirakan dari data dan akibat data keliru.
 // Points on a grid, a line whose two ends can be moved, and a wrong record.
 
-import { acak, adu, button, dua, el, kabar, kolom, lengkapi, lukis, onTap, panel, ronde, stepper, tabel, tahap, tanya, uji } from './sdl-kit.js';
+import { acak, adu, button, dua, el, kabar, kolom, lengkapi, lukis, onTap, panel, ronde, simpanan, stepper, tabel, tahap, tanya, uji } from './sdl-kit.js';
 
 const HARI = [[30, 35], [27, 25], [32, 50], [28, 35], [26, 20], [33, 55], [29, 35], [31, 50]];
 const CATATAN = (sorot) => { const t = tabel(['Hari ke-', ...HARI.map((_, i) => i + 1)], [['🌡️ Suhu siang (°C)', ...HARI.map((h) => h[0])], ['🍡 Es terjual (batang)', ...HARI.map((h) => h[1])]]); if (sorot !== undefined) t.sel.forEach((b) => b[sorot + 1].classList.add('sorot')); return t; };
@@ -60,14 +60,14 @@ const ENAM = [[25, 14], [26.6, 20], [28.4, 34], [30, 36], [31.8, 52], [33.6, 56]
 const KECIL = [['A', [24, 74]], ['B', [10, 66]], ['C', [15, 36]]];
 const tigaGaris = () => el('div', { class: 'sl-dua' }, KECIL.map(([h, [a, b]]) => panel(`Garis ${h}`, lukis(240, 190, `<rect width="240" height="190" fill="#fff"/><path d="M24,10V170H230" stroke="#334155" stroke-width="3" fill="none"/><path d="M34,${165 - a * 2}L224,${165 - b * 2}" stroke="#c62828" stroke-width="4"/>${ENAM.map(([s, n]) => `<circle cx="${44 + (s - 25) * 19}" cy="${165 - n * 2}" r="6" fill="#1e3a5f"/>`).join('')}`, { tinggi: 26, lebar: 24 }))));
 
-let garisku = [15, 65];
+const garisku = simpanan([15, 65]);
 function tarik(wrap, ctx, next) {
   const pesan = kabar(), r = penggaris(HARI, [45, 45], () => pesan.hapus());
   const b = button('Ini garis perkiraanku', () => {
     if (b.disabled) return;
     const g = r.g.kini, m = jauh(HARI, g), atas = HARI.filter(([s, n]) => n > nilai(g, s)).length;
     if (m > 5) { ctx.mistake(); pesan.salah(g[1] <= g[0] ? 'Titik-titiknya makin naik ke kanan. Garismu juga harus naik ke kanan.' : atas >= 6 ? 'Sebagian besar titik masih berada di atas garismu. Naikkan garisnya.' : atas <= 2 ? 'Sebagian besar titik masih berada di bawah garismu. Turunkan garisnya.' : 'Garismu belum mengikuti arah titik-titik. Ubah tinggi kedua ujungnya.'); return; }
-    b.disabled = true; b.remove(); garisku = g.slice(); r.g.lepas(); r.st.forEach((s) => { s.mati = true; });
+    b.disabled = true; b.remove(); garisku.taruh(ctx, g.slice()); r.g.lepas(); r.st.forEach((s) => { s.mati = true; });
     ctx.sound.good();
     const h = Math.round(nilai(g, 34));
     r.g.tegak(34, h);
@@ -125,7 +125,7 @@ export default {
       uji(() => grafik({ titik: HARI }), [{ teks: 'Dari kiri ke kanan, bagaimana letak titik-titik itu?', opsi: ['Makin naik', 'Makin turun', 'Tetap sama tinggi'], benar: 'Makin naik', salah: 'Bandingkan titik paling kiri dan titik paling kanan.', ok: 'Benar. Polanya sekarang terlihat lebih jelas daripada pada tabel.' }])),
     tahap(uji(tigaGaris, [{ teks: 'Komputer mencari satu garis lurus yang paling dekat dengan semua titik. Garis itu disebut garis perkiraan. Garis mana yang paling baik untuk enam titik ini?', opsi: ['A', 'B', 'C'], benar: 'B', salah: 'Pada garis itu, banyak titik berada jauh dari garisnya.', ok: 'Benar. Sebagian titik berada sedikit di atas garis B, dan sebagian sedikit di bawahnya.' }]),
       tarik,
-      uji(() => grafik({ titik: HARI, garis: garisku }), [{ teks: 'Garismu mungkin sedikit berbeda dari garis temanmu. Mengapa hal itu wajar?', opsi: ['Letaknya diperkirakan dengan mata', 'Data setiap anak berbeda', 'Salah satu garis pasti keliru'], benar: 'Letaknya diperkirakan dengan mata', salah: 'Kalian memakai titik yang sama. Apa yang berbeda?', ok: 'Benar. Semua garis yang dekat dengan titik-titik itu memberi perkiraan yang mirip.' }], 2800)),
+      uji((ctx) => grafik({ titik: HARI, garis: garisku.ambil(ctx) }), [{ teks: 'Garismu mungkin sedikit berbeda dari garis temanmu. Mengapa hal itu wajar?', opsi: ['Letaknya diperkirakan dengan mata', 'Data setiap anak berbeda', 'Salah satu garis pasti keliru'], benar: 'Letaknya diperkirakan dengan mata', salah: 'Kalian memakai titik yang sama. Apa yang berbeda?', ok: 'Benar. Semua garis yang dekat dengan titik-titik itu memberi perkiraan yang mirip.' }], 2800)),
     tahap(gambarTitik({ teks: 'Pada hari ke-9, adik Rahma yang mencatat.', daftar: SEMBILAN, mulai: 8, sesudah: 'Titiknya sudah digambar. Perhatikan letaknya.' }),
       uji(() => grafik({ titik: SEMBILAN, nama: (i) => (i === 8 ? 'hari ke-9' : '') }), [{ teks: 'Apa yang janggal pada titik hari ke-9?', opsi: ['Harinya sangat panas, tetapi es yang terjual sangat sedikit', 'Suhunya paling rendah', 'Es yang terjual paling banyak'], benar: 'Harinya sangat panas, tetapi es yang terjual sangat sedikit', salah: 'Bandingkan titik itu dengan titik hari ke-6 yang suhunya hampir sama.', ok: 'Benar. Titik itu jauh di bawah titik lain.' }]),
       geser,

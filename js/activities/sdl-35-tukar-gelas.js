@@ -106,7 +106,7 @@ const aduPendek = adu('tukar-gelas', {
     const tp = tulisProgram({ palet: H.flatMap((a) => H.filter((b) => b !== a).map((b) => T(a, b))), maks: 6, sound: ctx.sound, onUbah: (x) => { b.disabled = !x.length; } });
     const b = button('Program kami siap', () => { b.remove(); tp.kunci(); tp.kartu.remove(); siap({ tp, g }); }, 'primary');
     b.disabled = true;
-    return kolom(dua(panel('Awal', g.node), panel('Tujuan', deret(tujuan).node)), tp.node, tp.kartu, b);
+    return kolom(dua(panel('Awal', g.node), panel('Tujuan', deret(tujuan).node)), dua(tp.node, tp.kartu), b);
   },
   ulang: '🔁 Tujuan baru',
   banding: async (a, b, { awal, tujuan }) => {

@@ -59,6 +59,9 @@ export const tahap = (...bagian) => (wrap, ctx, next) => {
 
 const bikin = (x, ctx) => (typeof x === 'function' ? x(ctx) : x);
 
+// Work that a later round uses again. Every pane keeps its own.
+export const simpanan = (awal) => { const m = new WeakMap(); return { ambil: (ctx) => m.get(ctx) ?? awal, taruh: (ctx, v) => m.set(ctx, v) }; };
+
 // A step with a series of questions under one scene.
 export const uji = (adegan, soal, jeda = 2600, cls = '') => (wrap, ctx, next) => {
   const a = bikin(adegan, ctx);
@@ -114,7 +117,7 @@ export const lengkapi = ({ teks, adegan, opsi, jawab, salah, ok, sesudah, jeda =
   const x = isian(node, opsi, { rupa, sound: ctx.sound, onUbah: (n) => { cek.disabled = !x.penuh(); pesan.hapus(); onUbah?.(n, a, x); } });
   const cek = button(tombol, () => {
     if (cek.disabled) return;
-    const keliru = typeof jawab === 'function' ? jawab(x.nilai) : Object.keys(jawab).filter((i) => ![jawab[i]].flat().map(String).includes(String(x.nilai[i])));
+    const keliru = typeof jawab === 'function' ? jawab(x.nilai, ctx) : Object.keys(jawab).filter((i) => ![jawab[i]].flat().map(String).includes(String(x.nilai[i])));
     if (keliru.length) {
       ctx.mistake();
       x.tandai(keliru);
@@ -334,7 +337,7 @@ export const pilihSemua = ({ teks, adegan, opsi, rupa = String, benar, salah, ok
   const cek = button(tombol, () => {
     if (kunci) return;
     if (!pilih.size) { pesan.info('Belum ada yang dipilih. Ketuk pilihanmu dulu.'); return; }
-    const p = [...pilih], m = typeof benar === 'function' ? benar(p) : p.length === benar.length && benar.every((x) => pilih.has(x)) ? '' : salah;
+    const p = [...pilih], m = typeof benar === 'function' ? benar(p, ctx) : p.length === benar.length && benar.every((x) => pilih.has(x)) ? '' : salah;
     if (m) { ctx.mistake(); pesan.salah(m); return; }
     kunci = true; cek.remove(); ctx.sound.good(); pesan.ok(typeof ok === 'function' ? ok(p) : ok); sesudah?.(p, a); next(jeda);
   }, 'primary');

@@ -1,7 +1,7 @@
 // Pameran Rumah Pintar — SD Lanjut (10–12 tahun), proyek sensor, kejadian, variabel, dan logika.
 // A cardboard house reacts to events; children test its rules and write their own.
 
-import { button, dua, duaTim, el, isian, jika, kabar, ketika, kolom, langkah, lengkapi, lubang, lukis, panel, program, ronde, tabel, tahap, tanya, uji } from './sdl-kit.js';
+import { button, dua, duaTim, el, isian, jika, kabar, ketika, kolom, langkah, lengkapi, lubang, lukis, panel, program, ronde, simpanan, tabel, tahap, tanya, uji } from './sdl-kit.js';
 
 // ---- Genta's house ----
 const bola = (x, y, k) => `<g class="rpt-lampu ${k}"><circle class="sinar" cx="${x}" cy="${y}" r="42"/><circle class="kaca" cx="${x}" cy="${y}" r="15"/></g>`;
@@ -13,7 +13,7 @@ function rumah({ nomor = false, tinggi = 46, lebar = 52 } = {}) {
     <path d="M85,200V222M300,152V182" stroke="#64748b" stroke-width="3"/>${bola(85, 236, 'teras')}${bola(300, 196, 'ruang')}
     <rect x="452" y="62" width="30" height="18" rx="4" fill="#64748b"/><rect x="160" y="232" width="34" height="14" rx="4" fill="#64748b"/><rect x="500" y="154" width="54" height="12" rx="5" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/><rect x="376" y="222" width="34" height="34" rx="6" fill="#fff" stroke="#64748b" stroke-width="2"/><circle cx="393" cy="239" r="11" fill="#dc2626"/>
     <g class="rpt-asap" font-size="40"><text x="556" y="282">💨</text></g><g class="rpt-alarm" font-size="44"><text x="654" y="206">🔔</text></g>
-    <rect x="232" y="280" width="130" height="66" rx="8" fill="#1e293b"/><text x="297" y="296" font-size="14" style="fill:#fff">OTAK RUMAH</text><rect x="246" y="308" width="102" height="28" rx="6" fill="#fde7bd"/><text class="rpt-orang" x="297" y="323" font-size="17">orang</text><g class="rpt-anak" font-size="40"></g>
+    <rect x="232" y="280" width="130" height="66" rx="8" fill="#1e293b"/><text x="297" y="294" font-size="18" style="fill:#fff">OTAK RUMAH</text><rect x="238" y="306" width="118" height="34" rx="6" fill="#fde7bd"/><text class="rpt-orang" x="297" y="324" font-size="22">orang</text><g class="rpt-anak" font-size="40"></g>
     ${nomor ? no(1, 502, 58) + no(2, 214, 236) + no(3, 574, 178) + no(4, 393, 204) + no(5, 122, 240) + no(6, 338, 200) + no(7, 654, 246) : ''}`, { cls: 'rpt-rumah', tinggi, lebar });
   d.atur = (s) => { d.classList.toggle('gelap', s.gelap); d.classList.toggle('t', s.teras); d.classList.toggle('r', s.ruang); d.classList.toggle('a', s.alarm); d.classList.toggle('s', s.asap); d.querySelector('.rpt-orang').textContent = `orang = ${s.orang}`; d.querySelector('.rpt-anak').innerHTML = Array.from({ length: s.orang }, (_, i) => `<text x="${222 + i * 42}" y="252">🧒</text>`).join(''); };
   return d;
@@ -43,7 +43,7 @@ const kartuUji = ([h, k, harap], ...isi) => panel(`Kartu uji ${h}`, el('ol', { c
 const T2 = 'u|JIKA {hari gelap} MAKA NYALAKAN {lampu ruang}', T3 = 'u|JIKA {orang = 0} MAKA MATIKAN {lampu ruang}';
 const PERBAIKAN = ['JIKA hari gelap MAKA NYALAKAN lampu ruang', 'JIKA hari terang MAKA NYALAKAN lampu ruang', 'JIKA orang = 0 MAKA MATIKAN lampu ruang', 'JIKA orang > 0 MAKA MATIKAN lampu ruang'];
 function ujiUlang(a, selesai, ctx, pesan) {
-  const r = rumah({ tinggi: 40 }), ket = el('b', { class: 'rpt-ket' }, '');
+  const r = rumah({ tinggi: 56, lebar: 66 }), ket = el('b', { class: 'rpt-ket' }, '');
   (a.node ?? a).replaceChildren(kolom(r, ket));
   const alur = UJI.slice(0, 2).flatMap(([h, k]) => [[h, null], ...k.map((x) => [h, x])]);
   let s = AWAL;
@@ -57,7 +57,7 @@ const ALAT = { lampu: ['💡', 'mati', 'nyala'], alarm: ['🔔', 'diam', 'bunyi'
 const PERINTAH = { 'NYALAKAN lampu': ['lampu', 1], 'MATIKAN lampu': ['lampu', 0], 'BUNYIKAN alarm': ['alarm', 1], 'MATIKAN alarm': ['alarm', 0], 'NYALAKAN kipas': ['kipas', 1], 'MATIKAN kipas': ['kipas', 0], 'BUKA jendela': ['jendela', 1], 'TUTUP jendela': ['jendela', 0], 'TUTUP atap jemuran': ['atap jemuran', 1], 'BUKA atap jemuran': ['atap jemuran', 0], 'NYALAKAN penyiram tanaman': ['penyiram tanaman', 1], 'MATIKAN penyiram tanaman': ['penyiram tanaman', 0] };
 const SYARAT = { 'tanpa syarat': () => true, 'orang > 0': (f) => f.orang > 0, 'BUKAN hujan': (f) => !f.hujan, 'gelap DAN orang > 0': (f) => f.gelap && f.orang > 0, 'gelap ATAU hujan': (f) => f.gelap || f.hujan };
 const LOGIKA = /DAN|ATAU|BUKAN/;
-let rumahku = [{ e: 'udara menjadi panas', s: 'BUKAN hujan', p: 'BUKA jendela' }, { e: 'hujan turun', s: 'tanpa syarat', p: 'TUTUP jendela' }, { e: 'hari menjadi gelap', s: 'orang > 0', p: 'NYALAKAN lampu' }];
+const rumahku = simpanan([{ e: 'udara menjadi panas', s: 'BUKAN hujan', p: 'BUKA jendela' }, { e: 'hujan turun', s: 'tanpa syarat', p: 'TUTUP jendela' }, { e: 'hari menjadi gelap', s: 'orang > 0', p: 'NYALAKAN lampu' }]);
 const mulai = () => ({ orang: 0, gelap: false, hujan: false, alat: Object.fromEntries(Object.keys(ALAT).map((a) => [a, 0])) });
 function jalankan(aturan, s, k) {
   const n = { ...s, alat: { ...s.alat } }, kena = [];
@@ -81,7 +81,7 @@ function masalah(a) {
 
 // Three test cards for one's own house.
 function ujiRumah(wrap, ctx, next) {
-  let aturan = rumahku, lulus = 0, no1 = 1;
+  let aturan = rumahku.ambil(ctx), lulus = 0, no1 = 1;
   function kartu() {
     const pesan = kabar(), alur = [], alat = alatDari(aturan), papan = papanAlat(aturan), tulisan = el('b', { class: 'rpt-alur' }, 'Ketuk kejadian untuk menyusun kartu uji.');
     const kj = [...new Set(aturan.flatMap((r) => [r.e, ...(r.s.includes('orang') ? ['orang masuk'] : []), ...(r.s.includes('gelap') ? ['hari menjadi gelap'] : []), ...(r.s.includes('hujan') ? ['hujan turun'] : [])]))];
@@ -104,7 +104,7 @@ function ujiRumah(wrap, ctx, next) {
     wrap.append(tanya(`Buat kartu uji ${no1} dari 3 untuk rumahmu. Susun urutan kejadiannya, pilih harapannya, lalu jalankan.`), dua(tulisAturan(aturan), kolom(tulisan, el('span', { class: 'rpt-harap' }, 'Harapan: ', harap), papan)), pilih, jalan, pesan.node);
   }
   function perbaiki() {
-    lengkapi({ teks: 'Perbaiki aturan rumahmu, lalu uji lagi.', adegan: () => kolom(tulisAturan(aturan), FORM()), opsi: OPSIF, jawab: (n) => { const m = masalah(baca(n)); if (!m) aturan = rumahku = baca(n); return m ? m[1] : []; }, salah: (k, n) => masalah(baca(n))[0], ok: 'Aturannya sudah diperbarui.', jeda: 900 })(wrap, ctx, () => { setTimeout(() => { if (wrap.isConnected) { wrap.replaceChildren(); kartu(); } }, 900); });
+    lengkapi({ teks: 'Perbaiki aturan rumahmu, lalu uji lagi.', adegan: () => kolom(tulisAturan(aturan), FORM()), opsi: OPSIF, jawab: (n) => { const m = masalah(baca(n)); if (!m) { aturan = baca(n); rumahku.taruh(ctx, aturan); } return m ? m[1] : []; }, salah: (k, n) => masalah(baca(n))[0], ok: 'Aturannya sudah diperbarui.', jeda: 900 })(wrap, ctx, () => { setTimeout(() => { if (wrap.isConnected) { wrap.replaceChildren(); kartu(); } }, 900); });
   }
   function label() {
     const NM = ['Rumah Siaga', 'Rumah Hemat', 'Rumah Teduh', 'Rumah Ceria'], pesan = kabar();
@@ -159,7 +159,7 @@ export default {
         { teks: 'Apa yang disimpan otak rumah dalam variabel orang?', opsi: ['Jumlah orang di dalam rumah', 'Nama pemilik rumah', 'Jumlah lampu yang menyala'], benar: 'Jumlah orang di dalam rumah', salah: 'Lihat nama variabelnya.', ok: 'Benar. Angkanya berubah saat orang masuk atau keluar.' },
         { teks: 'Tombol darurat bukan sensor. Mengapa tombol itu tetap termasuk masukan?', opsi: ['Tombol itu mengirim kabar kepada otak rumah saat ditekan', 'Tombol itu berwarna merah', 'Tombol itu membunyikan dirinya sendiri'], benar: 'Tombol itu mengirim kabar kepada otak rumah saat ditekan', salah: 'Apa yang terjadi saat tombol itu ditekan?', ok: 'Benar. Otak rumah yang kemudian membunyikan alarm.' }], 2800)),
     tahap(lengkapi({ teks: 'Jalankan enam kartu kejadian satu per satu. Isi nomor aturan yang dijalankan dan nilai variabel orang sesudahnya.', adegan: () => { const t = tabelK(); return { node: dua(PROG(), t.node), t }; }, opsi: (i) => (i[0] === 'a' ? [1, 2, 3, 4, 5, 6] : [0, 1, 2, 3]), jawab: Object.fromEntries(KARTU.flatMap(([, a], i) => [[`a${i}`, a], [`o${i}`, URUT[i + 1].orang]])), salah: 'Cari aturan dengan kejadian yang sama, lalu lihat apakah nilai orang berubah.', ok: 'Benar. Sekarang, lihat keadaan rumahnya.', tombol: 'Periksa dan jalankan',
-      sesudah: ({ node, t }, selesai, ctx) => { const r = rumah({ tinggi: 40, lebar: 46 }); node.firstElementChild.replaceWith(r); langkah(r, 7, 1000, (i) => { r.atur(URUT[i]); if (i) { kata(URUT[i]).forEach((w, c) => t.isi(i, 3 + c, w)); ctx.sound.hop(); } }, () => selesai(1800)); } }),
+      sesudah: ({ node, t }, selesai, ctx) => { const r = rumah({ tinggi: 56, lebar: 60 }); node.firstElementChild.replaceWith(r); langkah(r, 7, 1000, (i) => { r.atur(URUT[i]); if (i) { kata(URUT[i]).forEach((w, c) => t.isi(i, 3 + c, w)); ctx.sound.hop(); } }, () => selesai(1800)); } }),
       uji(() => dua(PROG(), tabelK(true).node), [
         { teks: 'Mengapa lampu ruang menyala pada kartu K3?', opsi: ['Hari menjadi gelap, dan ada 2 orang di dalam rumah', 'Ada asap di dapur', 'Orang selalu menyalakan lampu sendiri'], benar: 'Hari menjadi gelap, dan ada 2 orang di dalam rumah', salah: 'Baca syarat JIKA pada aturan 4.', ok: 'Benar. Syarat orang > 0 terpenuhi.' },
         { teks: 'Aturan 6 memakai kata ATAU. Kapan alarm berbunyi?', opsi: ['Hanya jika kedua kejadian terjadi bersamaan', 'Jika ada asap, atau jika tombol darurat ditekan', 'Hanya jika tombol darurat ditekan'], benar: 'Jika ada asap, atau jika tombol darurat ditekan', salah: 'ATAU berarti salah satu kejadian saja sudah cukup.', ok: 'Benar. Satu kejadian saja sudah membunyikan alarm.' }], 2800)),
@@ -167,7 +167,7 @@ export default {
       lengkapi({ teks: 'Tambahkan satu perintah pada aturan 2 dan satu perintah pada aturan 3 supaya kartu uji A dan B lulus.', adegan: () => dua(kolom(panel('Aturan 2', program([ketika('KETIKA {orang masuk}', 'o|TAMBAH {orang} {1}')], { nomor: false }).node, lubang('a')), panel('Aturan 3', program([ketika('KETIKA {orang keluar}', 'o|KURANGI {orang} {1}')], { nomor: false }).node, lubang('b'))), kolom(kartuUji(UJI[0]), kartuUji(UJI[1]))), opsi: PERBAIKAN, jawab: { a: PERBAIKAN[0], b: PERBAIKAN[2] }, salah: 'Pada uji A, orang masuk saat hari sudah gelap. Pada uji B, orang terakhir keluar saat lampu masih menyala.', ok: 'Benar. Jalankan lagi kedua kartu uji itu.', tombol: 'Periksa dan jalankan', sesudah: ujiUlang }),
       uji(() => PROG([T2], [T3]), [{ teks: 'Mengapa program sebaiknya diuji oleh kelompok lain?', opsi: ['Mereka memikirkan urutan kejadian yang tidak terpikir oleh perancangnya', 'Mereka lebih pandai', 'Supaya perancangnya tidak perlu bekerja'], benar: 'Mereka memikirkan urutan kejadian yang tidak terpikir oleh perancangnya', salah: 'Siapa yang menemukan kesalahan pada rumah Genta?', ok: 'Benar. Orang lain melihat hal yang terlewat.' }], 2800)),
     tahap(lengkapi({ teks: 'Anisa ingin atap jemuran menutup saat hujan turun. Atap itu juga harus menutup saat hari menjadi gelap. Lengkapi aturannya.', adegan: () => program([ketika('KETIKA {hujan turun} {?0} {hari menjadi gelap}', 'b|TUTUP {atap jemuran}')], { nomor: false }).node, opsi: ['DAN', 'ATAU', 'BUKAN'], jawab: { 0: 'ATAU' }, salah: 'Atap harus menutup walaupun hanya satu kejadian yang terjadi.', ok: 'Benar. Salah satu kejadian saja sudah cukup.' }),
-      lengkapi({ teks: 'Sekarang, tulis tiga aturan untuk rumah pintarmu. Pakailah paling sedikit dua sensor dan dua alat. Satu aturan harus memakai DAN, ATAU, atau BUKAN.', adegan: FORM, opsi: OPSIF, jawab: Object.assign((n) => { const a = baca(n), m = masalah(a); if (!m) rumahku = a; return m ? m[1] : []; }, { contoh: { e1: 'udara menjadi panas', s1: 'BUKAN hujan', p1: 'BUKA jendela', e2: 'hujan turun', s2: 'tanpa syarat', p2: 'TUTUP jendela', e3: 'hari menjadi gelap', s3: 'orang > 0', p3: 'NYALAKAN lampu' } }), salah: (k, n) => masalah(baca(n))[0], ok: 'Bagus. Rumahmu sudah memiliki tiga aturan. Pada soal berikutnya, rumah itu akan diuji.' })),
+      lengkapi({ teks: 'Sekarang, tulis tiga aturan untuk rumah pintarmu. Pakailah paling sedikit dua sensor dan dua alat. Satu aturan harus memakai DAN, ATAU, atau BUKAN.', adegan: FORM, opsi: OPSIF, jawab: Object.assign((n, ctx) => { const a = baca(n), m = masalah(a); if (!m) rumahku.taruh(ctx, a); return m ? m[1] : []; }, { contoh: { e1: 'udara menjadi panas', s1: 'BUKAN hujan', p1: 'BUKA jendela', e2: 'hujan turun', s2: 'tanpa syarat', p2: 'TUTUP jendela', e3: 'hari menjadi gelap', s3: 'orang > 0', p3: 'NYALAKAN lampu' } }), salah: (k, n) => masalah(baca(n))[0], ok: 'Bagus. Rumahmu sudah memiliki tiga aturan. Pada soal berikutnya, rumah itu akan diuji.' })),
     ujiRumah,
   ]),
 };
