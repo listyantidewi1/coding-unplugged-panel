@@ -324,3 +324,19 @@ export function adu(cls, { teks, baru, sisi, banding, ulang = '🔁 Soal baru' }
     mulai();
   };
 }
+
+// Choose every option that fits: opsi are texts (or nodes with a value), benar is a list or a function of the chosen list that returns '' when it is right.
+export const pilihSemua = ({ teks, adegan, opsi, rupa = String, benar, salah, ok, sesudah, jeda = 2600, tombol = 'Periksa', cls = '' }) => (wrap, ctx, next) => {
+  const pilih = new Set(), pesan = kabar(), a = adegan ? (typeof adegan === 'function' ? adegan(ctx) : adegan) : null;
+  let kunci = false;
+  const daftar = (typeof opsi === 'function' ? opsi() : opsi);
+  const node = el('div', { class: `sl-banyak ${cls}` }, daftar.map((o) => { const b = el('button', { class: 'sl-pilih', type: 'button', 'aria-pressed': 'false' }, rupa(o)); return onTap(b, () => { if (kunci) return; if (pilih.has(o)) pilih.delete(o); else pilih.add(o); b.classList.toggle('pilih', pilih.has(o)); b.setAttribute('aria-pressed', String(pilih.has(o))); ctx.sound.tap(); pesan.hapus(); }); }));
+  const cek = button(tombol, () => {
+    if (kunci) return;
+    if (!pilih.size) { pesan.info('Belum ada yang dipilih. Ketuk pilihanmu dulu.'); return; }
+    const p = [...pilih], m = typeof benar === 'function' ? benar(p) : p.length === benar.length && benar.every((x) => pilih.has(x)) ? '' : salah;
+    if (m) { ctx.mistake(); pesan.salah(m); return; }
+    kunci = true; cek.remove(); ctx.sound.good(); pesan.ok(typeof ok === 'function' ? ok(p) : ok); sesudah?.(p, a); next(jeda);
+  }, 'primary');
+  wrap.append(tanya(teks), a ?? '', node, cek, pesan.node);
+};
