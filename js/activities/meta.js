@@ -2,45 +2,45 @@
 export const PENGANTAR = {
  "paud-01-pola": [
   "<i>Dibacakan oleh orang dewasa:</i>",
-  "Minggu depan sekolah kita berulang tahun. Bu Guru sedang menghias kelas dengan rangkaian bendera kertas. Bentuk benderanya bulat dan segitiga, dipasang bergantian: bulat, segitiga, bulat, segitiga. Susunan yang berulang seperti itu namanya <b>pola</b>.",
-  "Rangkaian bendera itu belum selesai, dan ada satu bendera yang terpasang keliru. Kalau kita tahu polanya, kita bisa menebak bendera apa yang harus dipasang berikutnya. Komputer juga pandai mencari pola. Dengan pola, komputer bisa menebak apa yang akan datang berikutnya.",
-  "Ayo bantu Bu Guru! Kita lanjutkan polanya, cari bentuk yang tidak sesuai, lalu buat pola kita sendiri."
+  "Minggu depan, sekolah kita berulang tahun. Bu Guru sedang menghias kelas dengan rangkaian bendera kertas. Ada bendera yang bulat, dan ada bendera yang berbentuk segitiga. Bendera itu dipasang bergantian, yaitu bulat, segitiga, bulat, segitiga. Susunan yang berulang seperti itu disebut <b>pola</b>.",
+  "Rangkaian bendera itu belum selesai. Ada juga satu bendera yang terpasang keliru. Kalau kita tahu polanya, kita bisa menebak bendera yang harus dipasang berikutnya. Komputer juga pandai mencari pola. Dengan pola, komputer bisa menebak hal yang akan datang berikutnya.",
+  "Ayo, kita bantu Bu Guru! Kita lanjutkan polanya, lalu kita cari bentuk yang tidak sesuai. Setelah itu, kita buat pola kita sendiri."
  ],
  "paud-02-kelompok": [
   "<i>Dibacakan oleh orang dewasa:</i>",
-  "Jam bermain sudah selesai. Mainan di sudut bermain berserakan di lantai: ada bola, mobil-mobilan, balok, dan boneka. Bu Guru menyiapkan keranjang supaya besok pagi mainan mudah dicari.",
-  "Supaya rapi, mainan harus dikelompokkan. Caranya, kita perhatikan satu ciri saja, misalnya warnanya, dan tidak usah memikirkan ciri yang lain. Komputer juga mengelompokkan isinya dengan cara seperti ini. Foto dikumpulkan dengan foto, lagu dengan lagu, supaya cepat ditemukan.",
-  "Ayo bantu membereskan mainan! Kita kelompokkan mainan menurut warna, lalu dengan cara lain, kemudian kita tebak aturan sebuah keranjang."
+  "Jam bermain sudah selesai. Mainan di sudut bermain berserakan di lantai. Ada bola, mobil-mobilan, balok, dan boneka. Bu Guru menyiapkan keranjang supaya besok pagi mainan mudah dicari.",
+  "Supaya rapi, mainan harus dikelompokkan. Caranya, kita perhatikan satu ciri saja, misalnya warnanya. Ciri yang lain tidak usah kita pikirkan dulu. Komputer juga mengelompokkan isinya dengan cara seperti ini. Foto dikumpulkan dengan foto, dan lagu dikumpulkan dengan lagu. Dengan begitu, isinya cepat ditemukan.",
+  "Ayo, kita bantu membereskan mainan! Pertama, kita kelompokkan mainan menurut warnanya. Lalu, kita kelompokkan dengan cara lain. Setelah itu, kita tebak aturan sebuah keranjang."
  ],
  "paud-03-langkah": [
   "<i>Dibacakan oleh orang dewasa:</i>",
-  "Setiap pagi Dika bersiap berangkat ke sekolah. Ia ingin memakai sepatu sendiri tanpa dibantu Ibu. Ternyata memakai sepatu bukan satu pekerjaan saja. Ada beberapa langkah kecil, dan urutannya harus benar. Kalau sepatu dipakai sebelum kaus kaki, wah, repot!",
-  "Pekerjaan besar menjadi mudah kalau kita pecah menjadi langkah-langkah kecil. Komputer juga bekerja seperti itu. Pekerjaan yang besar dipecah menjadi langkah kecil, lalu dikerjakan satu per satu.",
-  "Ayo bantu Dika! Kita urutkan langkah memakai sepatu, cari langkah yang hilang saat mencuci tangan, lalu gambar langkah-langkah membereskan mainan."
+  "Setiap pagi, Dika bersiap untuk berangkat ke sekolah. Ia ingin memakai sepatu sendiri tanpa dibantu Ibu. Ternyata, memakai sepatu bukan hanya satu pekerjaan. Ada beberapa langkah kecil, dan urutannya harus benar. Kalau sepatu dipakai sebelum kaus kaki, wah, repot!",
+  "Pekerjaan yang besar menjadi mudah kalau kita pecah menjadi langkah-langkah kecil. Komputer juga bekerja seperti itu. Pekerjaan yang besar dipecah menjadi langkah-langkah kecil, lalu dikerjakan satu per satu.",
+  "Ayo, kita bantu Dika! Pertama, kita urutkan langkah memakai sepatu. Lalu, kita cari langkah yang hilang saat mencuci tangan. Setelah itu, kita gambar langkah-langkah membereskan mainan."
  ],
  "paud-04-antar-ayam": [
   "<i>Dibacakan oleh orang dewasa:</i>",
-  "Di halaman belakang rumah Nenek ada seekor anak ayam kecil berbulu kuning. Sejak pagi ia asyik mencari cacing sampai jauh dari induknya. Sekarang hari sudah sore. Induk ayam menunggu di kandang, tetapi anak ayam lupa jalan pulang.",
-  "Anak ayam hanya bisa berjalan kalau ada yang memberi petunjuk. Petunjuknya berupa <b>kartu panah</b>. Setiap kartu menyuruh anak ayam berjalan satu kotak ke arah panah. Robot dan komputer juga bekerja seperti ini: mereka mengikuti perintah satu per satu, persis seperti yang kita susun.",
-  "Hati-hati, di halaman ada dua ekor kucing. Anak ayam takut kucing, jadi jangan sampai ia lewat kotak kucing, ya. Ayo kita susun kartu panah untuk mengantar anak ayam pulang ke kandang!"
+  "Di halaman belakang rumah Nenek, ada seekor anak ayam kecil berbulu kuning. Sejak pagi, ia asyik mencari cacing sampai jauh dari induknya. Sekarang, hari sudah sore. Induk ayam menunggu di kandang. Sayangnya, anak ayam lupa jalan pulang.",
+  "Anak ayam hanya bisa berjalan kalau ada yang memberi petunjuk. Petunjuknya berupa <b>kartu panah</b>. Setiap kartu menyuruh anak ayam berjalan satu kotak ke arah panah. Robot dan komputer juga bekerja seperti ini. Mereka mengikuti perintah satu per satu, persis seperti yang kita susun.",
+  "Hati-hati, di halaman ada dua ekor kucing. Anak ayam takut pada kucing. Jadi, jangan sampai anak ayam lewat di kotak kucing, ya. Ayo, kita susun kartu panah untuk mengantar anak ayam pulang ke kandang!"
  ],
  "paud-05-kacang-hijau": [
   "<i>Dibacakan oleh orang dewasa:</i>",
-  "Hari ini kelas kita akan menanam kacang hijau di dalam gelas. Bu Guru sudah menyiapkan gelas bening, kapas, air, dan biji kacang hijau. Kalau dirawat setiap hari, biji kecil itu akan tumbuh menjadi kecambah berdaun hijau.",
-  "Menanam ada urutannya. Kapas harus dibasahi dulu, baru biji ditaruh di atasnya. Kalau urutannya tertukar, biji bisa kering dan tidak tumbuh. Komputer juga harus mengerjakan langkah dengan urutan yang benar. Kalau urutannya salah, hasilnya ikut salah.",
-  "Ayo kita cari tahu urutan tumbuhnya kacang hijau, pilih cara menanam yang benar, lalu tanam dan amati kacang hijau kita sendiri selama lima hari."
+  "Hari ini, kelas kita akan menanam kacang hijau di dalam gelas. Bu Guru sudah menyiapkan gelas bening, kapas, air, dan biji kacang hijau. Kalau dirawat setiap hari, biji kecil itu akan tumbuh menjadi kecambah berdaun hijau.",
+  "Menanam juga ada urutannya. Kapas harus dibasahi dulu, baru biji ditaruh di atasnya. Kalau urutannya tertukar, biji bisa kering dan tidak tumbuh. Komputer juga harus mengerjakan langkah dengan urutan yang benar. Kalau urutannya salah, hasilnya ikut salah.",
+  "Ayo, kita cari tahu urutan tumbuhnya kacang hijau. Lalu, kita pilih cara menanam yang benar. Setelah itu, kita tanam dan amati kacang hijau kita sendiri selama lima hari."
  ],
  "paud-06-gerak-ulang": [
   "<i>Dibacakan oleh orang dewasa:</i>",
-  "Setiap pagi sebelum belajar, kita bernyanyi sambil bergerak bersama, misalnya dengan lagu \"Kepala Pundak Lutut Kaki\". Coba perhatikan baik-baik. Ada gerakan yang kita lakukan lagi dan lagi.",
-  "Gerakan yang diulang bisa ditulis dengan singkat. Daripada menggambar tepukan yang sama berkali-kali, kita cukup menulis \"ulangi tiga kali\". Komputer juga memakai perintah <b>ulangi</b> seperti ini, supaya orang tidak perlu menulis perintah yang sama berkali-kali.",
-  "Ayo kita temukan gerakan yang diulang, tulis tepukan dengan kotak \"ulangi\", lalu buat gerakan berulang kita sendiri!"
+  "Setiap pagi sebelum belajar, kita bernyanyi sambil bergerak bersama. Salah satu lagunya adalah \"Kepala Pundak Lutut Kaki\". Coba perhatikan baik-baik. Ada gerakan yang kita lakukan lagi dan lagi.",
+  "Gerakan yang diulang bisa ditulis dengan singkat. Kita tidak perlu menggambar tepukan yang sama berkali-kali. Kita cukup menulis \"ulangi tiga kali\". Komputer juga memakai perintah <b>ulangi</b> seperti ini. Dengan begitu, orang tidak perlu menulis perintah yang sama berkali-kali.",
+  "Ayo, kita cari gerakan yang diulang! Lalu, kita tulis tepukan dengan kotak \"ulangi\". Setelah itu, kita buat gerakan berulang kita sendiri."
  ],
  "paud-07-jika-lampu": [
   "<i>Dibacakan oleh orang dewasa:</i>",
-  "Di dekat sekolah ada jalan raya yang ramai. Di sana ada zebra cross dan lampu penyeberangan yang berganti warna. Kita selalu menyeberang bersama orang dewasa, sambil memperhatikan lampunya.",
-  "Lampu itu memberi kita aturan. <b>Jika</b> lampu merah, <b>maka</b> kita berhenti. Jika lampu hijau, maka kita boleh jalan. Aturan \"jika … maka …\" membuat semua orang tahu apa yang harus dilakukan, sehingga jalan menjadi aman. Komputer juga memakai aturan jika–maka untuk memutuskan apa yang harus dikerjakan.",
-  "Ayo kita pasangkan setiap keadaan dengan tindakan yang tepat, lalu buat aturan jika–maka kita sendiri!"
+  "Di dekat sekolah ada jalan raya yang ramai. Di sana ada <i>zebra cross</i>, yaitu tempat menyeberang yang bergaris putih. Ada juga lampu penyeberangan yang berganti warna. Kita selalu menyeberang bersama orang dewasa sambil memperhatikan lampunya.",
+  "Lampu itu memberi kita aturan. <b>Jika</b> lampu merah, <b>maka</b> kita berhenti. Jika lampu hijau, maka kita boleh berjalan. Dengan aturan \"jika … maka …\", semua orang tahu apa yang harus dilakukan. Jalan pun menjadi aman. Komputer juga memakai aturan jika–maka untuk memutuskan apa yang harus dikerjakannya.",
+  "Ayo, kita pasangkan setiap keadaan dengan tindakan yang tepat! Setelah itu, kita buat aturan jika–maka kita sendiri."
  ],
  "paud-08-ayam-tersesat": [
   "<i>Dibacakan oleh orang dewasa:</i>",
@@ -50,27 +50,27 @@ export const PENGANTAR = {
  ],
  "paud-09-ya-tidak": [
   "<i>Dibacakan oleh orang dewasa:</i>",
-  "Di kelas kita ada permainan tebak benda. Satu anak memikirkan sebuah benda, lalu teman-teman bertanya. Jawabannya hanya boleh \"ya\" atau \"tidak\". Supaya jawabannya bisa dicatat tanpa menulis, kita pakai dua gambar saja: matahari untuk <b>ya</b> dan bulan untuk <b>tidak</b>.",
-  "Dengan tiga pertanyaan, setiap benda mendapat kode dari matahari dan bulan. Komputer menyimpan semua hal dengan cara yang mirip. Ia hanya memakai dua tanda, seperti lampu nyala dan lampu mati. Dengan banyak sekali tanda, komputer bisa menyimpan gambar, lagu, dan cerita.",
-  "Ayo kita isi kode setiap benda, tebak benda dari kodenya, lalu buat kode benda rahasia kita sendiri!"
+  "Di kelas kita ada permainan tebak benda. Satu anak memikirkan sebuah benda, lalu teman-temannya bertanya. Jawabannya hanya boleh \"ya\" atau \"tidak\". Kita ingin mencatat jawabannya tanpa menulis huruf. Jadi, kita pakai dua gambar saja. Matahari berarti <b>ya</b>, dan bulan berarti <b>tidak</b>.",
+  "Dengan tiga pertanyaan, setiap benda mendapat kode dari matahari dan bulan. Komputer menyimpan semua hal dengan cara yang mirip. Komputer hanya memakai dua tanda, seperti lampu yang menyala dan lampu yang mati. Dengan banyak sekali tanda, komputer bisa menyimpan gambar, lagu, dan cerita.",
+  "Ayo, kita isi kode setiap benda! Lalu, kita tebak benda dari kodenya. Setelah itu, kita buat kode untuk benda rahasia kita sendiri."
  ],
  "paud-10-tombol": [
   "<i>Dibacakan oleh orang dewasa:</i>",
-  "Di rumah dan di sekolah ada banyak tombol: di remote televisi, di tablet, dan di telepon genggam. Banyak tombol tidak bertuliskan huruf, hanya bergambar. Walaupun begitu, kita bisa menebak gunanya dari gambarnya, misalnya segitiga kecil untuk memutar video.",
-  "Tombol yang baik membuat siapa saja mudah memakai alat, termasuk adik kecil yang belum bisa membaca dan kakek atau nenek yang sulit membaca tulisan kecil. Orang yang membuat aplikasi komputer harus memikirkan gambar tombol dengan sungguh-sungguh, supaya pemakainya tidak bingung.",
-  "Ayo kita tebak arti setiap tombol, pilih remote yang lebih mudah dipakai, lalu rancang tombol kita sendiri!"
+  "Di rumah dan di sekolah ada banyak tombol. Ada tombol di <i>remote</i> televisi, di tablet, dan di ponsel. Banyak tombol tidak bertuliskan huruf dan hanya bergambar. Walaupun begitu, kita bisa menebak gunanya dari gambarnya. Misalnya, segitiga kecil berarti memutar video.",
+  "Tombol yang baik membuat alat mudah dipakai oleh siapa saja. Adik kecil yang belum bisa membaca pun bisa memakainya. Kakek atau nenek yang sulit membaca tulisan kecil juga bisa. Orang yang membuat aplikasi komputer harus memikirkan gambar tombol dengan sungguh-sungguh. Dengan begitu, pemakainya tidak bingung.",
+  "Ayo, kita tebak arti setiap tombol! Lalu, kita pilih <i>remote</i> yang lebih mudah dipakai. Setelah itu, kita rancang tombol kita sendiri."
  ],
  "paud-11-kalau-bel": [
   "<i>Dibacakan oleh orang dewasa:</i>",
-  "Di sekolah, kita mendengar banyak bunyi. Kalau bel berbunyi, kita masuk kelas atau pulang. Kalau Bu Guru bertepuk tangan, kita diam dan mendengarkan. Kita tidak perlu disuruh satu per satu, karena kita sudah tahu apa yang harus dilakukan ketika bunyi itu terdengar.",
-  "Robot dan komputer juga begitu. Mereka diberi <b>aturan</b>: \"Kalau ada bunyi ini, lakukan gerakan itu.\" Lalu mereka menunggu. Ketika sesuatu terjadi, misalnya tombol ditekan atau bunyi terdengar, barulah mereka bergerak. Kalau tidak terjadi apa-apa, mereka diam saja.",
-  "Ayo kita bermain menjadi Robi, robot kelas kita! Kita dengarkan bunyinya, bergerak sesuai aturan, lalu membuat aturan kita sendiri."
+  "Di sekolah, kita mendengar banyak bunyi. Kalau bel berbunyi, kita masuk kelas atau pulang. Kalau Bu Guru bertepuk tangan, kita diam dan mendengarkan. Kita tidak perlu disuruh satu per satu. Kita sudah tahu apa yang harus dilakukan ketika bunyi itu terdengar.",
+  "Robot dan komputer juga begitu. Mereka diberi <b>aturan</b>, misalnya \"Kalau ada bunyi ini, lakukan gerakan itu.\" Lalu, mereka menunggu. Ketika sesuatu terjadi, barulah mereka bergerak. Misalnya, ada tombol yang ditekan atau ada bunyi yang terdengar. Kalau tidak terjadi apa-apa, mereka diam saja.",
+  "Ayo, kita bermain menjadi Robi, robot kelas kita! Kita dengarkan bunyinya, lalu bergerak sesuai dengan aturan. Setelah itu, kita buat aturan kita sendiri."
  ],
  "paud-12-kalung-manik": [
   "<i>Dibacakan oleh orang dewasa:</i>",
-  "Kelas kita akan membuat kalung manik-manik untuk hadiah Hari Ibu. Bu Guru tidak menggambar setiap kalung satu per satu. Bu Guru cukup menuliskan <b>program kalung</b> dengan kartu: kartu manik merah, kartu manik kuning, dan kartu <b>ulangi</b>. Siapa pun yang membaca program itu akan membuat kalung yang sama persis.",
-  "Komputer juga bekerja seperti itu. Komputer membaca program dan menjalankannya satu per satu, tepat seperti yang tertulis. Kalau programnya salah, hasilnya juga salah, walaupun komputernya bekerja dengan rajin. Karena itu, kita perlu memeriksa hasilnya dan memperbaiki program yang salah.",
-  "Ayo kita jalankan program kalung, cari program yang cocok dengan gambar kalung, perbaiki program yang salah, lalu buat program kalung kita sendiri!"
+  "Kelas kita akan membuat kalung manik-manik untuk hadiah Hari Ibu. Bu Guru tidak menggambar setiap kalung satu per satu. Bu Guru cukup menulis <b>program kalung</b> dengan kartu. Ada kartu manik merah, kartu manik kuning, dan kartu <b>ulangi</b>. Siapa pun yang membaca program itu akan membuat kalung yang sama persis.",
+  "Komputer juga bekerja seperti itu. Komputer membaca program, lalu menjalankannya satu per satu. Komputer menjalankannya tepat seperti yang tertulis. Kalau programnya salah, hasilnya juga salah, walaupun komputer bekerja dengan rajin. Karena itu, kita perlu memeriksa hasilnya dan memperbaiki program yang salah.",
+  "Ayo, kita jalankan program kalung! Lalu, kita cari program yang cocok dengan gambar kalung. Setelah itu, kita perbaiki program yang salah dan buat program kalung kita sendiri."
  ],
  "paud-13-susun-mangkuk": [
   "<i>Dibacakan oleh orang dewasa:</i>",
