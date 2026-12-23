@@ -173,7 +173,7 @@ const PLAN = [
     progs: [Q4B, [L(6, 'W', L(6, 'M'), 'W', 'P')], [L(6, 'W', L(4, 'M'), 'W', 'P')], [L(5, 'W', L(5, 'M'), 'W', 'P')]] },
   { prog: Q3, prompt: 'Program papan catur memerlukan 63 kartu jika ditulis tanpa ULANGI, tetapi hanya memerlukan 12 kartu jika memakai ULANGI. Berapa kartu yang dihemat? Ketuk jawabanmu.', nums: [45, 51, 53, 75], ans: 51 },
   { prog: Q4B, prompt: 'Sekarang perhatikan program pola tepi. Jika ditulis tanpa ULANGI, berapa kartu yang dibutuhkan? Ketuk jawabanmu.', nums: [8, 36, 42, 48], ans: 48 },
-  { prog: Q6, prompt: 'Program Raka salah, karena robot ikut mengecat selasar di luar teras. Teras itu hanya memiliki 6 kolom. Di kolom ke berapa robot mengecat selasar? Ketuk jawabanmu.', nums: [5, 6, 7, 8], ans: 7 },
+  { prog: Q6, prompt: 'Program Raka salah, karena robot ikut mengecat selasar di luar teras. Teras itu hanya memiliki 6 kolom. Di kolom keberapa robot mengecat selasar? Ketuk jawabanmu.', nums: [5, 6, 7, 8], ans: 7 },
   { prog: Q6, prompt: 'Selama program Raka berjalan, berapa kali robot mengecat selasar? Ketuk jawabanmu.', nums: [1, 3, 6, 18], ans: 6 },
   { prog: Q6, play: Q2, prompt: 'Bagaimana cara memperbaiki program Raka supaya robot tidak mengecat selasar lagi? Ketuk jawabanmu.',
     texts: ['ganti ULANGI 4 di dalam menjadi ULANGI 3', 'ganti ULANGI 6 di luar menjadi ULANGI 5', 'hapus satu MAJU'] },

@@ -46,7 +46,7 @@ function satuKelompok(wrap, ctx, next) {
   g.node.classList.add('satu');
   beruntun(wrap, ctx, g.node, [
     { teks: 'Semua murid mengerjakan enam pekerjaan satu per satu. Satu kotak waktu sama dengan 5 menit. Berapa kotak waktu yang terpakai?', opsi: [6, 10, 11, 12], benar: 11, salah: 'Hitung kotak waktu setiap pekerjaan, yaitu 2 + 2 + 1 + 3 + 2 + 1.', ok: 'Benar. 2 + 2 + 1 + 3 + 2 + 1 = 11 kotak waktu.' },
-    { teks: 'Semua pekerjaan selesai pada menit ke berapa?', opsi: [30, 50, 55, 60], benar: 55, salah: 'Lihat angka menit di bawah ujung kartu terakhir.', ok: 'Benar. Pekerjaan terakhir selesai pada menit ke-55.' },
+    { teks: 'Semua pekerjaan selesai pada menit keberapa?', opsi: [30, 50, 55, 60], benar: 55, salah: 'Lihat angka menit di bawah ujung kartu terakhir.', ok: 'Benar. Pekerjaan terakhir selesai pada menit ke-55.' },
     { teks: 'Waktu kerja bakti hanya 30 menit. Selesaikah semua pekerjaan itu?', opsi: ['selesai', 'tidak selesai'], benar: 'tidak selesai', salah: 'Garis merah adalah menit ke-30. Lihat pekerjaan yang melewatinya.', ok: 'Benar. Karena itu, kelas akan dibagi menjadi dua kelompok.' },
   ], () => next(2800));
 }
@@ -58,8 +58,8 @@ function rencanaIlham(wrap, ctx, next) {
   const g = garis({ tim: TIM.slice(0, 2), n: 8, batas: 6, jadwal: [['sapu', 'papan', 'tanaman'], ['pel', 'jendela', 'rak']] });
   g.node.classList.add('diam');
   beruntun(wrap, ctx, g.node, [
-    { teks: 'Ilham membagi pekerjaan untuk dua kelompok yang bekerja pada waktu yang sama. Kelompok Ilham selesai pada menit ke berapa?', opsi: [15, 20, 35], benar: 20, salah: 'Lihat ujung kartu terakhir pada baris Kelompok Ilham.', ok: 'Benar. 10 + 5 + 5 = 20 menit.' },
-    { teks: 'Kelompok Uli selesai pada menit ke berapa?', opsi: [20, 30, 35, 40], benar: 35, salah: 'Lihat ujung kartu terakhir pada baris Kelompok Uli.', ok: 'Benar. 10 + 15 + 10 = 35 menit.' },
+    { teks: 'Ilham membagi pekerjaan untuk dua kelompok yang bekerja pada waktu yang sama. Kelompok Ilham selesai pada menit keberapa?', opsi: [15, 20, 35], benar: 20, salah: 'Lihat ujung kartu terakhir pada baris Kelompok Ilham.', ok: 'Benar. 10 + 5 + 5 = 20 menit.' },
+    { teks: 'Kelompok Uli selesai pada menit keberapa?', opsi: [20, 30, 35, 40], benar: 35, salah: 'Lihat ujung kartu terakhir pada baris Kelompok Uli.', ok: 'Benar. 10 + 15 + 10 = 35 menit.' },
     { teks: 'Lantai harus selesai disapu dahulu, baru boleh dipel. Pekerjaan mana yang dimulai terlalu awal?', opsi: pilihKerja('sapu', 'pel', 'jendela', 'rak'), benar: KERJA.pel[0], salah: 'Lihat dua pekerjaan lantai. Keduanya dimulai pada menit ke-0.', ok: 'Benar. Mengepel dimulai pada menit ke-0, padahal lantai belum selesai disapu.', sesudah: () => g.tandai('pel') },
     { teks: 'Mengepel lantai harus menunggu sampai pekerjaan apa selesai?', opsi: pilihKerja('papan', 'sapu', 'tanaman'), benar: KERJA.sapu[0], salah: 'Pekerjaan itu juga dilakukan di lantai.', ok: 'Benar. Menyapu lantai selesai pada menit ke-10.', sesudah: () => g.tandai('sapu') },
   ], () => next(2800));
@@ -69,7 +69,7 @@ function rencanaUli(wrap, ctx, next) {
   const g = garis({ tim: TIM.slice(0, 2), n: 8, batas: 6, jadwal: [['sapu', 'papan', 'tanaman'], ['jendela', 'pel', 'rak']] });
   g.node.classList.add('diam');
   beruntun(wrap, ctx, g.node, [
-    { teks: 'Uli memperbaiki rencana itu. Sekarang, mengepel lantai dimulai pada menit ke berapa?', opsi: [0, 10, 15, 25], benar: 15, salah: 'Lihat ujung kiri kartu mengepel lantai.', ok: 'Benar. Kelompok Uli mengelap jendela dahulu sampai menit ke-15.', sesudah: () => g.tandai('pel') },
+    { teks: 'Uli memperbaiki rencana itu. Sekarang, mengepel lantai dimulai pada menit keberapa?', opsi: [0, 10, 15, 25], benar: 15, salah: 'Lihat ujung kiri kartu mengepel lantai.', ok: 'Benar. Kelompok Uli mengelap jendela dahulu sampai menit ke-15.', sesudah: () => g.tandai('pel') },
     { teks: 'Pada menit ke-15, apakah lantai sudah selesai disapu?', opsi: ['sudah', 'belum'], benar: 'sudah', salah: 'Kelompok Ilham selesai menyapu pada menit ke-10.', ok: 'Benar. Jadi, lantai boleh dipel.' },
     { teks: 'Waktu kerja bakti hanya 30 menit. Selesaikah semua pekerjaan dengan rencana Uli?', opsi: ['selesai', 'tidak selesai'], benar: 'tidak selesai', mulai: () => g.tandai(), salah: 'Lihat pekerjaan yang melewati garis merah.', ok: 'Benar. Semua pekerjaan baru selesai pada menit ke-35.' },
     { teks: 'Kelompok mana yang bekerja lebih lama?', opsi: ['Kelompok Ilham', 'Kelompok Uli'], benar: 'Kelompok Uli', salah: 'Bandingkan panjang kedua baris.', ok: 'Benar. Kelompok Uli bekerja 35 menit, sedangkan Kelompok Ilham hanya 20 menit.' },

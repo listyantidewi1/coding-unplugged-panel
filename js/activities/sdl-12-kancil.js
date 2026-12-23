@@ -296,7 +296,7 @@ export default {
       else if (r === 6) ed = editor(wrap, ctx, { map: MAP_A, start: SARI, prompt: 'Di Bagian D2, program Sari membuat Kancil berhenti di D2 dan belum sampai di E2. Jalankan langkah demi langkah, cari bagian yang kurang atau salah, lalu perbaiki programnya.', onRun });
       else {
         const map = randomC(ctx.rand, 2);
-        ed = editor(wrap, ctx, { map, palette: ['maju', 'lompat', 'ulangi', 'jika'], prompt: 'Di Peta C Acak, letak buaya berubah setiap kali dijalankan. Buat satu program dengan ULANGI dan JIKA yang berhasil di mana pun buayanya berada, lalu tekan Jalankan.', onRun });
+        ed = editor(wrap, ctx, { map, palette: ['maju', 'lompat', 'ulangi', 'jika'], prompt: 'Di Peta C Acak, letak buaya dipilih secara acak. Buat satu program dengan ULANGI dan JIKA yang tetap berhasil di mana pun buayanya berada, lalu tekan Jalankan.', onRun });
       }
     }
     render();
