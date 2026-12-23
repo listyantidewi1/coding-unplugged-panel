@@ -1,4 +1,4 @@
-// Mencari Rute Angkot dengan BFS — SMA/SMK (16–18 tahun), coding. The Wanasari
+// Mencari Rute Angkot dengan BFS — SMA/SMK (16–18 tahun), coding. The Wanaloka
 // angkot network as an adjacency dictionary built from the route data, BFS with
 // a queue and an asal record, rebuilding the path, BFS layers, Dodi's stack
 // version, Rudi's version without the asal check (stopped by a step limit), and
@@ -96,7 +96,7 @@ export default {
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Bangun graf trayek angkot Wanasari, telusuri BFS dari Terminal ke Desa, susun rutenya, lalu selidiki versi tumpukan Dodi dan versi Rudi tanpa pemeriksaan asal.',
+  goal: 'Bangun graf trayek angkot Wanaloka, telusuri BFS dari Terminal ke Desa, susun rutenya, lalu selidiki versi tumpukan Dodi dan versi Rudi tanpa pemeriksaan asal.',
   extraModes: [
     { id: 'bfs', icon: '🌊', label: 'BFS Langkah demi Langkah', desc: 'Pilih halte awal dan halte tujuan, matikan trayek tertentu, lalu lihat isi antrean, catatan asal, dan lapisan setiap halte.', create: createSteps },
     { id: 'versi', icon: '🧪', label: 'Versi Kode', desc: 'Bandingkan BFS yang memakai antrean dengan versi tumpukan buatan Dodi dan versi buatan Rudi yang tidak memeriksa catatan asal.', create: createVersions },

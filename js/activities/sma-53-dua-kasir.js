@@ -129,7 +129,7 @@ const akhirTeks = (S) => `stok ${S.stok}, ${kirimTeks(S)}`;
 const kunciTeks = (S) => kunciOf(S.v).map((L) => `${NAMA_KUNCI[L]}: ${S.pegang[L] ? `dipegang ${S.pegang[L]}` : 'bebas'}`).join(' · ');
 
 // ---- Permainan: Promo Tengah Malam ----
-// The team runs the shop server of Usaha Tenun Ikat Wanasari at midnight: two
+// The team runs the shop server of Usaha Tenun Ikat Wanaloka at midnight: two
 // cashiers run one line each time the scheduler points at them, the lock card
 // is dragged from cashier to cashier, and Si Penjadwal Jahil hunts for the
 // worst order. Every state comes from langkah(), the same machine as the

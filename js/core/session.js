@@ -28,7 +28,7 @@ function fitPrompts(body) {
     mark();
     const act = body.firstElementChild;
     body.classList.remove('rapat', 'rapat-2');
-    if (!act || !act.querySelector('.prompt')) return;
+    if (!act || !act.querySelector('.prompt') || act.classList.contains('gulir')) return;
     for (const c of ['rapat', 'rapat-2']) {
       if (act.scrollHeight <= act.clientHeight + 4) break;
       body.classList.add(c);

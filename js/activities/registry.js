@@ -11,7 +11,8 @@ import paudJikaLampu from './paud-07-jika-lampu.js';
 import paudYaTidak from './paud-09-ya-tidak.js';
 import paudTombol from './paud-10-tombol.js';
 import sdaGambarRahasia from './sda-09-gambar-rahasia.js';
-import { sdaTimbangan, sdlLampuGapura } from './bit-sum.js';
+import { sdaTimbangan } from './bit-sum.js';
+import sdlLampuGapura from './sdl-01-lampu-gapura.js';
 import { sdaRumahNenek, sdaRuteSalah } from './kampung.js';
 import sdaMotifBatik from './sda-01-motif-batik.js';
 import sdaRumahAdat from './sda-02-rumah-adat.js';
@@ -196,6 +197,38 @@ import sdlKuisBuatanku from './sdl-29-kuis-buatanku.js';
 import sdlLampuPenyeberangan from './sdl-30-lampu-penyeberangan.js';
 import sdlDetektifBug from './sdl-31-detektif-bug.js';
 import sdlCeritaInteraktif from './sdl-32-cerita-interaktif.js';
+import sdlDiagramNasi from './sdl-33-diagram-nasi.js';
+import sdlMejaHajatan from './sdl-34-meja-hajatan.js';
+import sdlTukarGelas from './sdl-35-tukar-gelas.js';
+import sdlSilsilah from './sdl-36-silsilah.js';
+import sdlMenaraGelas from './sdl-37-menara-gelas.js';
+import sdlKataKunci from './sdl-38-kata-kunci.js';
+import sdlSuit from './sdl-39-suit.js';
+import sdlPerahuKecil from './sdl-40-perahu-kecil.js';
+import sdlPanggungKoordinat from './sdl-41-panggung-koordinat.js';
+import sdlKelasKomputer from './sdl-42-kelas-komputer.js';
+import sdlKardusBantuan from './sdl-43-kardus-bantuan.js';
+import sdlUndianDuduk from './sdl-44-undian-duduk.js';
+import sdlPengenalAngka from './sdl-45-pengenal-angka.js';
+import sdlSandiwaraRadio from './sdl-46-sandiwara-radio.js';
+import sdlJalurEvakuasi from './sdl-47-jalur-evakuasi.js';
+import sdlHadiahPalsu from './sdl-48-hadiah-palsu.js';
+import sdlTakaranBubur from './sdl-49-takaran-bubur.js';
+import sdlSambungKalimat from './sdl-50-sambung-kalimat.js';
+import sdlAkuarium from './sdl-51-akuarium.js';
+import sdlDuaKeran from './sdl-52-dua-keran.js';
+import sdlTombolUrungkan from './sdl-53-tombol-urungkan.js';
+import sdlDetektifLayangan from './sdl-54-detektif-layangan.js';
+import sdlGambarBergerak from './sdl-55-gambar-bergerak.js';
+import sdlIndraSensor from './sdl-56-indra-sensor.js';
+import sdlEsLaris from './sdl-57-es-laris.js';
+import sdlAngklung from './sdl-58-angklung.js';
+import sdlPetaBus from './sdl-59-peta-bus.js';
+import sdlSaranBuku from './sdl-60-saran-buku.js';
+import sdlPosterGawai from './sdl-61-poster-gawai.js';
+import sdlGelasBelajar from './sdl-62-gelas-belajar.js';
+import sdlAdilkahMesin from './sdl-63-adilkah-mesin.js';
+import sdlRumahPintar from './sdl-64-rumah-pintar.js';
 import smaRapikanKode from './sma-54-rapikan-kode.js';
 
 export const JENJANG = [
@@ -279,6 +312,12 @@ export const activities = [
   sdaKerjaBakti, sdaPapanPermainan, sdaIzinFoto, sdaFotoGabungan,
   sdlUbinTeras, sdlPilahSampah, sdlCelengan, sdlSampaiPenuh, sdlRobotLabirin, sdlTangkapMangga, sdlMotifTenun, sdlDaftarBelanja, sdlSyaratWahana, sdlSegiBanyak,
   sdlKuisBuatanku, sdlLampuPenyeberangan, sdlDetektifBug, sdlCeritaInteraktif,
+  sdlDiagramNasi, sdlMejaHajatan, sdlTukarGelas, sdlSilsilah, sdlMenaraGelas, sdlKataKunci,
+  sdlSuit, sdlPerahuKecil, sdlPanggungKoordinat, sdlKelasKomputer, sdlKardusBantuan, sdlUndianDuduk,
+  sdlPengenalAngka, sdlSandiwaraRadio, sdlJalurEvakuasi, sdlHadiahPalsu, sdlTakaranBubur, sdlSambungKalimat,
+  sdlAkuarium, sdlDuaKeran, sdlTombolUrungkan, sdlDetektifLayangan, sdlGambarBergerak, sdlIndraSensor,
+  sdlEsLaris, sdlAngklung, sdlPetaBus, sdlSaranBuku, sdlPosterGawai, sdlGelasBelajar,
+  sdlAdilkahMesin, sdlRumahPintar,
   smaRapikanKode,
 ]
   .sort((a, b) => order(a) - order(b) || a.id.localeCompare(b.id));

@@ -63,6 +63,8 @@ export const sound = {
     if (muted) return;
     [440, 554, 659, 880].forEach((f, i) => tone(f, i * 0.06, 0.12, 'sine', 0.08));
   },
+  // One bamboo-like note, for the angklung activity.
+  nada(f, lama = 0.45) { if (!muted) { tone(f, 0, lama, 'triangle', 0.22); tone(f * 2, 0, lama * 0.6, 'sine', 0.07); } },
   // School bell, bamboo kentongan and whistle for the event activity.
   bell() {
     if (muted) return;

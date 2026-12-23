@@ -51,7 +51,7 @@ export function tanggal2026(rand) { const n = Math.floor(rand.next() * 365); con
 const uniq = (xs) => [...new Set(xs)];
 
 // ---- Permainan: Roda Weton ----
-// The team keeps the Desa Wanasari calendar with a two-ring weton wheel (7 days
+// The team keeps the Desa Wanaloka calendar with a two-ring weton wheel (7 days
 // outside, 5 pasaran inside), library cards, the weton machine, and a hunt for
 // Si Kabisat Palsu: the fake 29 February 1900 and 2100 in Rudi's code.
 const HEAD52 = {
