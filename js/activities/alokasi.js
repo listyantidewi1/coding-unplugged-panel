@@ -69,7 +69,7 @@ export const ALOKASI = {
   'sda-30-papan-permainan': '70 menit, dibagi menjadi dua pertemuan',
   'sda-31-izin-foto': '35–45 menit',
   'sda-32-foto-gabungan': '35–45 menit',
-  'sdl-01-lampu-gapura': '45–60 menit',
+  'sdl-01-lampu-gapura': '60 menit',
   'sdl-02-piksel-warna': '45–60 menit',
   'sdl-03-sandi-senter': '60 menit',
   'sdl-04-hemat-kuota': '45–60 menit',

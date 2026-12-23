@@ -1,8 +1,5 @@
-// Two binary-number worksheets share one engine: a few items worth 1, 2, 4,
-// 8, … are switched on or off until they add up to the target number, and
-// the on/off row is the binary code.
-//   sdl-01-lampu-gapura — lampu gapura 17-an (16 8 4 2 1)
-//   sda-08-timbangan    — anak timbangan pedagang pasar (8 4 2 1 kg)
+// Anak Timbangan Ajaib (sda-08): weights worth 8, 4, 2 and 1 kg are switched on
+// or off until they add up to the target, and the on/off row is the binary code.
 
 import { el, onTap } from '../core/util.js';
 import { choice } from '../core/kit.js';
@@ -169,13 +166,6 @@ function bitSum({ values, skin, opening, prompt, readPrompt, freePrompt, extraMo
   }
 }
 
-const lampSkin = {
-  cls: 'lamps',
-  item: (v) => el('button', { class: 'lamp', type: 'button', 'aria-pressed': 'false', 'aria-label': `lampu ${v}` },
-    el('span', { class: 'bulb' }), el('span', { class: 'val' }, v)),
-  scene: (row) => el('div', { class: 'gapura' }, el('div', { class: 'gapura-top' }, 'DIRGAHAYU RI'), row.row),
-};
-
 // Pan balance: goods on the left, chosen weights on the right; the beam tilts
 // toward the heavier side.
 const weightSkin = {
@@ -221,27 +211,4 @@ export const sdaTimbangan = bitSum({
     { id: 'tantangan', icon: '🏋️', label: 'Tantangan 16 kg', desc: 'Ada anak timbangan baru 16 kg. Timbang beras seberat 16 sampai 31 kg.', values: [16, 8, 4, 2, 1], min: 16 },
   ],
   goal: 'Pedagang hanya memiliki anak timbangan 1, 2, 4, dan 8 kg. Anak menimbang 1–15 kg dan mencatat timbangan yang dipakai (1) atau tidak (0).',
-});
-
-export const sdlLampuGapura = bitSum({
-  id: 'sdl-01-lampu-gapura',
-  title: 'Lampu Gapura 17-an',
-  topic: 'Bilangan biner',
-  jenjang: 'sd-lanjut',
-  age: '10–12 tahun',
-  icon: '💡',
-  source: { name: 'CS Unplugged: Binary Numbers', url: 'https://www.csunplugged.org/en/topics/binary-numbers/' },
-  values: [16, 8, 4, 2, 1],
-  skin: lampSkin,
-  // The worksheet: 17 and 8, then 5, 12, 20, 31, then read three codes.
-  opening: [17, 8, 5, 12, 20, 31, { baca: 0b01011 }, { baca: 0b10110 }, { baca: 0b11001 }],
-  rounds: 9,
-  prompt: 'Gapura 17-an memiliki lima lampu dengan nilai 16, 8, 4, 2, dan 1. Ketuk lampu untuk menyalakan atau mematikannya. Nyalakan lampu sampai jumlah nilai lampu yang menyala sama dengan angka berikut.',
-  readPrompt: 'Lihat lampu gapura yang menyala. Jumlahkan nilai semua lampu yang menyala. Angka berapa yang ditampilkan gapura? Ketuk jawabanmu.',
-  freePrompt: 'Nyalakan dan matikan lampu sesukamu, atau tekan Hitung. Amati lampu mana yang paling sering berganti.',
-  extraModes: [
-    { id: 'kebalikan', icon: '🔁', label: 'Baca Kode', desc: 'Beberapa lampu sudah menyala, lalu anak menebak bilangan yang ditampilkan.', kind: 'baca' },
-    { id: 'tantangan', icon: '➕', label: 'Lampu Keenam', desc: 'Pak RT menambah lampu keenam bernilai 32. Tampilkan bilangan 32 sampai 63.', values: [32, 16, 8, 4, 2, 1], min: 32 },
-  ],
-  goal: 'Lima lampu gapura memiliki nilai 16, 8, 4, 2, dan 1. Anak menyalakan lampu untuk menampilkan tanggal 17 dan bulan 8, lalu menulis kodenya dengan 0 dan 1.',
 });

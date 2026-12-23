@@ -31,6 +31,7 @@ const FILES = [
   'js/activities/paud-10-tombol.js',
   'js/activities/sda-09-gambar-rahasia.js',
   'js/activities/bit-sum.js',
+  'js/activities/sdl-01-lampu-gapura.js',
   'js/activities/kampung.js',
   'js/activities/sda-01-motif-batik.js',
   'js/activities/sda-02-rumah-adat.js',

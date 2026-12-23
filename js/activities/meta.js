@@ -378,9 +378,9 @@ export const PENGANTAR = {
   "Karena itu, kita perlu memeriksa foto yang aneh. Ayo, belajar memeriksa foto dengan tiga pertanyaan!"
  ],
  "sdl-01-lampu-gapura": [
-  "Menjelang 17 Agustus, Karang Taruna di kampungmu menghias gapura dengan bendera, umbul-umbul, dan lima lampu bulat yang berjajar. Kak Bima, ketua panitia, punya ide: lampu-lampu itu dipakai untuk menampilkan angka, misalnya tanggal dan bulan kemerdekaan, supaya warga yang lewat bisa membacanya. Masalahnya, lampunya hanya lima, dan setiap lampu hanya bisa <b>menyala</b> atau <b>mati</b>. Bagaimana lima lampu bisa menampilkan angka sampai puluhan?",
-  "Kuncinya, setiap lampu diberi nilai yang berbeda. Cara ini sama dengan cara komputer menyimpan angka. Di dalam komputer ada miliaran saklar kecil yang hanya bisa nyala atau mati, yang ditulis <b>1</b> dan <b>0</b>. Setiap 1 atau 0 disebut <b>bit</b>, dan bilangan yang ditulis dengan bit disebut <b>bilangan biner</b>.",
-  "Di aktivitas ini kamu akan menampilkan tanggal kemerdekaan dengan lampu gapura, mengubah bilangan menjadi kode lampu dan sebaliknya, lalu menemukan pola di balik nilai lampu."
+  "Menjelang 17 Agustus, Karang Taruna di kampungmu menghias gapura dengan bendera, umbul-umbul, dan lima lampu bulat. Kak Bima, ketua panitia, ingin lampu-lampu itu menampilkan bilangan, misalnya tanggal 17 dan bulan 8.",
+  "Masalahnya, setiap lampu hanya dapat <b>menyala</b> atau <b>mati</b>. Panitia sepakat untuk memberi nilai pada setiap lampu, tetapi mereka belum sepakat tentang besarnya. Rangga, Ifa, dan Kak Bima memiliki usul yang berbeda.",
+  "Dalam aktivitas ini, kamu akan menguji ketiga usul itu dan mencari usul yang dapat menampilkan paling banyak bilangan. Usul yang terpilih ternyata sama dengan cara komputer menyimpan bilangan. Setelah itu, kamu akan menampilkan tanggal kemerdekaan dan menyelidiki akibat sebuah lampu yang putus."
  ],
  "sdl-02-piksel-warna": [
   "Sanggar seni di desamu akan mengadakan pertunjukan wayang kulit. Dimas, anggota sanggar, diminta membuat poster digital bergambar gunungan, yaitu wayang berbentuk gunung yang ditancapkan saat pertunjukan dibuka dan ditutup. Poster itu akan dikirim lewat telepon genggam ke grup warga. Dimas penasaran: bagaimana sebenarnya gambar berwarna disimpan di dalam telepon dan komputer? Mengapa ada gambar yang tajam, tetapi ada juga yang kotak-kotak?",

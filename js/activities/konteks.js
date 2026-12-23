@@ -139,8 +139,8 @@ export const KONTEKS = {
   'sda-32-foto-gabungan': ['Paman Wira memperlihatkan foto ikan yang berdiri di atas pohon. Gambar di layar mudah digunting dan digabung. Hasilnya disebut foto gabungan, dan ada orang yang memakainya untuk menipu.',
     'Periksa setiap foto dengan tiga pertanyaan, lalu temukan bagian yang ditempel.'],
 
-  'sdl-01-lampu-gapura': ['Karang Taruna ingin menampilkan angka di gapura dengan lima lampu yang hanya bisa nyala atau mati. Setiap lampu diberi nilai yang berbeda, yaitu 16, 8, 4, 2, dan 1.',
-    'Nyalakan lampu yang nilainya berjumlah tepat angka yang diminta.'],
+  'sdl-01-lampu-gapura': ['Karang Taruna ingin menampilkan bilangan di gapura, misalnya tanggal 17 dan bulan 8. Setiap lampu diberi nilai, tetapi Rangga, Ifa, dan Kak Bima memiliki usul nilai yang berbeda.',
+    'Uji ketiga usul itu, lalu tulis dan baca bilangan dengan kode lampu.'],
   'sdl-02-piksel-warna': ['Dimas membuat poster digital gunungan untuk pertunjukan wayang. Gambar di layar tersusun dari kotak-kotak kecil berwarna yang disebut piksel, dan setiap warna disimpan sebagai kode angka.',
     'Baca dan tulis kode warna piksel supaya gambarnya tampil benar.'],
   'sdl-03-sandi-senter': ['Dua regu Pramuka bertukar pesan pada malam hari hanya dengan senter. Kedipan nyala dan mati bisa menjadi huruf bila ada aturan yang disepakati, yaitu kode.',
