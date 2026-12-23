@@ -537,6 +537,166 @@ export const PENGANTAR = {
   "Cerita interaktif sebenarnya sebuah program. Di dalamnya ada <b>urutan</b> (tokoh berbicara dan berpindah satu per satu), <b>perulangan</b> (kejadian yang terjadi berkali-kali), <b>percabangan</b> (pilihan pembaca dan syarat JIKA), <b>kejadian</b> (sesuatu terjadi ketika pembaca mengetuk), dan <b>variabel</b> (penghitung bintang). Semua unsur yang kamu pelajari di aktivitas coding sebelumnya dipakai bersama-sama di sini.",
   "Di aktivitas ini kamu akan membaca program cerita <i>Kancil dan Siput</i>, menguji draf cerita <i>Timun Mas</i> yang masih punya bug, lalu membuat cerita interaktifmu sendiri: merencanakan tiga adegan di papan cerita, menulis programnya dengan kartu, mengujinya bersama teman, dan menyiapkannya untuk dibagikan."
  ],
+ "sdl-33-diagram-nasi": [
+  "Setiap sore, Nenek menanak nasi dengan panci di atas kompor. Nasi buatan Nenek selalu pulen dan tidak pernah gosong. Nurul ingin mencatat cara Nenek supaya adiknya, Jali, juga bisa belajar. Namun, catatan berupa kalimat panjang sulit diikuti. Di tengah jalan, ada bagian yang harus diulang dan ada pertanyaan yang harus dijawab dulu.",
+  "Karena itu, Nurul menggambar cara Nenek sebagai <b>diagram alir</b>. Diagram alir adalah gambar urutan langkah yang dihubungkan dengan panah. Pemrogram sering menggambar diagram alir sebelum menulis program. Dengan diagram itu, mereka dapat melihat langkah yang diulang dan saat komputer harus memilih.",
+  "Dalam aktivitas ini, kamu akan membaca diagram alir Nurul dan menjalankannya dengan penanda. Setelah itu, kamu akan mencari panah yang salah pada diagram Jali, lalu menggambar diagram alirmu sendiri."
+ ],
+ "sdl-34-meja-hajatan": [
+  "Minggu depan, keluarga Gendis mengadakan hajatan syukuran. Pak Sugeng, ayah Gendis, menyewa meja persegi dan kursi lipat. Meja-meja itu dirapatkan memanjang di bawah tenda. Setiap sisi meja yang kosong diberi satu kursi.",
+  "Pak Sugeng ingin memesan kursi untuk 20 meja. Gendis bisa saja menggambar 20 meja, lalu menghitung kursinya satu per satu. Namun, cara itu lama dan mudah salah. Gendis memilih cara lain, yaitu mencari <b>pola</b> dari susunan yang kecil.",
+  "Dari sebuah pola, kita dapat menulis <b>aturan umum</b> yang berlaku untuk banyak meja berapa pun. Komputer juga bekerja dengan aturan seperti itu. Dalam aktivitas ini, kamu akan menghitung kursi, menemukan polanya, lalu menulis aturannya."
+ ],
+ "sdl-35-tukar-gelas": [
+  "Kelompok Arka dan Rian sedang menyiapkan percobaan warna di kelas. Menurut petunjuk di papan tulis, gelas A harus berisi air biru dan gelas B harus berisi air merah. Rian keliru menuang. Sekarang, gelas A berisi air merah dan gelas B berisi air biru.",
+  "Huruf A dan B sudah ditulis dengan spidol pada gelasnya sehingga menukar letak gelas tidak menolong. Pewarna makanan di kelas juga sudah habis sehingga air itu tidak boleh dibuang. Satu-satunya jalan adalah menukar isi kedua gelas tanpa mencampurnya.",
+  "Pemrogram sering menghadapi masalah yang sama. Komputer menyimpan data di dalam <b>variabel</b>, yaitu kotak bernama yang berisi satu nilai. Untuk menukar isi dua variabel, komputer memerlukan satu kotak tambahan yang disebut <b>variabel bantu</b>. Dalam aktivitas ini, kamu akan menemukan alasannya dengan gelas, lalu mencobanya dengan angka."
+ ],
+ "sdl-36-silsilah": [
+  "Setiap tahun, keluarga besar Kakek Rustam berkumpul di rumah Kakek. Tahun ini, Oka kebingungan. Dua anak kecil bernama Embun dan Tirta memanggilnya \"Om Oka\", padahal Oka baru kelas 5.",
+  "Kakek Rustam tertawa, lalu mengambil selembar kertas besar. Kakek menulis namanya di bagian atas dan menulis nama ketiga anaknya di bawahnya. Di bawah nama setiap anak, Kakek menulis nama cucu-cucunya, lalu menarik garis. Gambar seperti itu disebut silsilah.",
+  "Susunan yang bercabang seperti silsilah disebut <b>pohon</b>. Komputer memakai pohon untuk menyimpan banyak hal, misalnya folder dan berkas. Dalam aktivitas ini, kamu akan membaca pohon, menelusuri jalurnya, lalu menyusun pohon dari sebuah daftar."
+ ],
+ "sdl-37-menara-gelas": [
+  "Kelas Vito dan Jihan mengikuti lomba menyusun menara gelas bertingkat. Baris paling bawah berisi 5 gelas, baris di atasnya berisi 4 gelas, dan begitu seterusnya sampai 1 gelas di puncak.",
+  "Jihan menjadi pemberi perintah. Mula-mula, ia menulis lima perintah yang hampir sama, yaitu susun 5 gelas, susun 4 gelas, dan seterusnya. Vito mengusulkan cara yang lebih singkat. Perintahnya cukup satu, tetapi angkanya berubah pada setiap putaran.",
+  "Pemrogram menyebut angka yang berubah seperti itu <b>penghitung</b>. Penghitung disimpan di dalam variabel, lalu diubah sedikit demi sedikit di dalam perulangan. Dalam aktivitas ini, kamu akan menjalankan program menara, mencari kesalahan program, lalu merancang menaramu sendiri."
+ ],
+ "sdl-38-kata-kunci": [
+  "Tadi malam, Naufal melihat bulan sabit. Seminggu yang lalu, bulan tampak bulat penuh. Naufal ingin tahu penyebabnya, lalu Bu Hesti mengizinkannya mencari di internet dengan komputer kelas.",
+  "Naufal mengetik kata <i>bulan</i> pada mesin pencari. Hasilnya ribuan halaman. Ada resep kue bulan, nama bulan dalam kalender, dan iklan teropong. Jawaban yang dicarinya tidak terlihat.",
+  "<b>Mesin pencari</b> tidak memahami isi kepala kita. Mesin itu hanya mencocokkan <b>kata kunci</b> dengan kata di dalam halaman. Dalam aktivitas ini, kamu akan menjadi mesin pencari, memilih kata kunci yang tepat, lalu memeriksa sumber yang layak dipercaya."
+ ],
+ "sdl-39-suit": [
+  "Zidan dan Alya ingin bermain kasti, tetapi keduanya ingin memukul lebih dulu. Mereka menentukan giliran dengan suit. Jempol berarti gajah, telunjuk berarti orang, dan kelingking berarti semut.",
+  "Zidan mengacungkan jempol, sedangkan Alya mengacungkan kelingking. Zidan yakin gajahnya menang karena gajah paling besar. Namun, menurut aturan suit, semut mengalahkan gajah karena semut dapat masuk ke telinga gajah.",
+  "Supaya tidak ada lagi perdebatan, Zidan ingin membuat program wasit. Wasit harus melihat dua pilihan sekaligus, lalu mengumumkan hasilnya. Pemrogram memakai <b>tabel keputusan</b> agar tidak ada kemungkinan yang terlupa. Dalam aktivitas ini, kamu akan mengisi tabel itu, menguji program wasit, lalu memperbaikinya."
+ ],
+ "sdl-40-perahu-kecil": [
+  "Pagi ini Pak Karto hendak pergi ke pasar di seberang sungai. Ia membawa seekor ayam dan sekarung jagung untuk dijual. Ia juga membawa seekor musang yang kakinya terluka untuk diperiksa oleh mantri hewan.",
+  "Perahu Pak Karto kecil. Selain Pak Karto, perahu itu hanya dapat membawa satu muatan. Padahal, musang suka memangsa ayam dan ayam suka memakan jagung. Jika tidak dijaga oleh Pak Karto, ayam atau jagung itu bisa habis dimakan.",
+  "Pak Karto harus berpikir sebelum mendayung. Ia mencatat <b>keadaan</b> di kedua tepi sungai setelah setiap penyeberangan, lalu memilih langkah yang aman. Pemrogram juga bekerja seperti itu saat memecahkan masalah yang rumit. Dalam aktivitas ini, kamu akan mencatat keadaan, menghindari keadaan yang berbahaya, lalu mencari penyeberangan yang paling singkat."
+ ],
+ "sdl-41-panggung-koordinat": [
+  "Kelas Lintang akan menampilkan pentas boneka pada acara akhir semester. Lintang menjadi sutradara, sedangkan Satria menggerakkan boneka di panggung kardus.",
+  "Saat latihan, Lintang sering meminta Satria menggeser boneka sedikit ke kanan. Satria bingung karena ia tidak tahu jarak yang dimaksud. Boneka pun sering berhenti di tempat yang keliru.",
+  "Mereka lalu menggambar petak pada panggung dan memberi nomor pada setiap kolom dan baris. Sekarang setiap petak memiliki alamat yang disebut <b>koordinat</b>. Pemrogram juga memakai koordinat untuk menaruh dan menggerakkan tokoh di layar. Dalam aktivitas ini, kamu akan membaca koordinat, menjalankan perintah gerak, lalu menulis program untuk sebuah adegan."
+ ],
+ "sdl-42-kelas-komputer": [
+  "Farah sedang mengetik pantun di komputer sekolah ketika listrik tiba-tiba padam. Setelah komputer menyala lagi, pantun Farah hilang. Anehnya, gambar yang disimpan Kevin kemarin masih ada.",
+  "Farah dan Kevin bertanya kepada Bu Yasmin. Bu Yasmin tidak langsung menjawab. Ia mengajak seluruh kelas bermain peran menjadi sebuah komputer.",
+  "Lima murid menjadi lima bagian komputer, yaitu papan ketik, prosesor, memori, penyimpanan, dan layar. Setiap bagian memiliki tugasnya sendiri, dan semuanya harus bekerja sama. Dalam aktivitas ini, kamu akan mengenal tugas setiap bagian, mengikuti perjalanan sebuah perintah, lalu menyelidiki akibatnya jika satu bagian tidak bekerja."
+ ],
+ "sdl-43-kardus-bantuan": [
+  "Hujan deras turun selama tiga hari sehingga sungai meluap. Puluhan keluarga di kampung sebelah terpaksa mengungsi. Warga kampung Mutia mengumpulkan bantuan di balai desa. Kak Wisnu mengatur posko bantuan itu, dan Mutia membantunya sepulang sekolah.",
+  "Bantuan terus berdatangan, padahal kardus di posko tinggal sedikit. Setiap kardus hanya kuat memuat barang seberat 10 kg. Jika kardus diisi sembarangan, banyak ruang terbuang dan kardus cepat habis.",
+  "Mutia dan Kak Wisnu memiliki cara mengisi kardus yang berbeda. Cara yang dipilih untuk menyelesaikan sebuah masalah disebut <b>strategi</b>. Pemrogram sering membandingkan beberapa strategi untuk masalah yang sama sebelum memilih salah satunya. Dalam aktivitas ini, kamu akan mencoba dua strategi, membandingkan hasilnya, lalu menguji apakah satu strategi selalu menang."
+ ],
+ "sdl-44-undian-duduk": [
+  "Setiap awal bulan, Bu Rini mengundi tempat duduk di kelasnya. Dengan undian, setiap murid berpeluang duduk di depan dan berganti teman sebangku. Biasanya Bu Rini memakai kertas gulung yang disimpan di dalam stoples.",
+  "Bulan ini Faisal ingin membantu dengan sebuah program. Programnya memilih nomor kursi secara acak. <b>Bilangan acak</b> adalah bilangan yang tidak dapat ditebak sebelum keluar, seperti mata dadu. Komputer memakai bilangan acak saat mengundi, mengocok kartu, atau mengacak urutan lagu.",
+  "Faisal menguji programnya dengan enam murid dan enam kursi. Ternyata hasil undiannya kacau. Dalam aktivitas ini, kamu akan menjalankan program Faisal, menemukan penyebab kekacauan itu, lalu memperbaikinya dengan bantuan sebuah daftar."
+ ],
+ "sdl-45-pengenal-angka": [
+  "Ilma dan teman-temannya berkunjung ke kantor pos. Di sana Pak Harun menunjukkan mesin pemilah surat. Mesin itu membaca kode pos pada ribuan amplop setiap hari, padahal kode pos itu ditulis dengan tangan.",
+  "Ilma heran karena tulisan setiap orang berbeda. Pak Harun menjelaskan bahwa mesin itu tidak mengerti angka seperti manusia. Mesin hanya menyimpan contoh setiap angka, lalu mencari contoh yang paling mirip dengan tulisan pada amplop. Cara kerja seperti itu disebut <b>mengenali pola</b>. Kecerdasan artifisial (KA) memakai cara serupa saat mengenali tulisan, wajah, dan suara.",
+  "Dalam aktivitas ini, kamu akan berperan sebagai mesin pengenal angka. Kamu akan menghitung kotak yang berbeda, memilih contoh yang paling mirip, lalu menyelidiki saat mesin salah menebak."
+ ],
+ "sdl-46-sandiwara-radio": [
+  "Setiap Jumat, radio sekolah menyiarkan acara lewat pengeras suara di halaman. Minggu ini Bu Utari menyiapkan sandiwara radio berjudul <i>Hujan Pertama</i>. Galuh menjadi pencerita, Togar memainkan pianika, dan Abel membuat efek bunyi.",
+  "Pendengar sandiwara radio tidak melihat apa pun, jadi semua kejadian harus terdengar pada saat yang tepat. Agar kompak, para pemeran memakai <b>pesan</b>. Satu pemeran menyiarkan pesan, lalu setiap pemeran yang memiliki aturan untuk pesan itu langsung bergerak.",
+  "Pemrogram memakai cara yang sama untuk mengatur banyak tokoh dalam permainan dan animasi. Dalam aktivitas ini, kamu akan menjalankan sandiwara itu, menemukan pesan yang tidak ditanggapi, lalu menambahkan adegan baru."
+ ],
+ "sdl-47-jalur-evakuasi": [
+  "Sekolah Naomi berlantai dua dan berada di daerah rawan gempa. Setiap awal semester, sekolah itu mengadakan latihan evakuasi, yaitu latihan berpindah ke tempat yang aman. Saat sirene berbunyi, semua murid berlindung di bawah meja. Setelah itu, mereka berjalan dengan tertib menuju titik kumpul di halaman.",
+  "Pak Ridwan memimpin latihan itu, dan Naomi membantunya mencatat waktu. Hari ini kelas V turun sangat lama karena murid menumpuk di depan tangga. Naomi mengusulkan agar pintu kelas dibuka lebih lebar. Pak Ridwan mengajaknya menghitung lebih dulu.",
+  "Setiap pintu dan tangga hanya dapat dilewati sejumlah orang setiap menit. Banyaknya orang itu disebut <b>kapasitas</b>. Bagian jalur yang kapasitasnya paling kecil adalah bagian yang paling sempit, dan orang sering menjulukinya leher botol. Dalam aktivitas ini, kamu akan menirukan evakuasi di atas kertas. Tiruan seperti itu disebut <b>simulasi</b>. Dengan simulasi, kamu dapat menguji sebuah usulan tanpa mengulang latihannya."
+ ],
+ "sdl-48-hadiah-palsu": [
+  "Ardi meminjam ponsel ibunya untuk mengerjakan tugas sekolah. Tiba-tiba sebuah pesan masuk. Pesan itu menyebutkan bahwa nomor ibunya memenangkan undian sepeda motor. Ardi hampir mengetuk tautan pada pesan itu.",
+  "Kak Salma, kakak Ardi, cepat-cepat menahannya. Ia tahu bahwa banyak pesan seperti itu dikirim oleh penipu. Penipu berpura-pura memberi hadiah atau mengaku sebagai orang yang kita kenal. Mereka ingin mencuri uang atau informasi rahasia, misalnya kata sandi dan kode rahasia.",
+  "Untunglah, pesan penipuan hampir selalu meninggalkan jejak yang sama. Dalam aktivitas ini, kamu akan belajar mengenali empat tanda bahaya pada pesan. Setelah itu, kamu akan memeriksa delapan pesan, menyusun langkah yang aman, dan berlatih menolak desakan penipu."
+ ],
+ "sdl-49-takaran-bubur": [
+  "Warga di lingkungan tempat tinggal Cahya akan mengadakan syukuran di balai warga. Bu Marni memimpin dapur dan akan memasak bubur merah putih. Cahya membantu menghitung bahan yang harus dibeli.",
+  "Jumlah tamu terus berubah. Kemarin tercatat 20 tamu, dan hari ini sudah 35 tamu. Setiap kali jumlah tamu berubah, Cahya harus menghitung ulang semua bahan. Cahya lalu membuat <b>fungsi</b>. Fungsi adalah sekumpulan perintah bernama yang menerima masukan, menghitung, lalu memberikan hasilnya. Pemrogram memakai fungsi supaya sebuah hitungan cukup ditulis satu kali dan dapat dipakai berulang-ulang.",
+  "Dalam aktivitas ini, kamu akan memanggil fungsi takaran beras, memakai hasilnya untuk menghitung belanja, lalu menulis fungsi sendiri. Kamu juga akan menguji fungsi buatan Cahya dan menemukan kesalahannya."
+ ],
+ "sdl-50-sambung-kalimat": [
+  "Esti sering meminjam ponsel ibunya untuk mengirim pesan kepada Nenek. Baru satu kata yang diketiknya, ponsel sudah menawarkan kata berikutnya. Esti merasa heran. Dari mana ponsel tahu kata yang ingin ditulisnya?",
+  "Di sekolah, Esti dan Damar mencari jawabannya di buku perpustakaan. Ternyata ponsel tidak membaca pikiran. Ponsel mencatat kata yang sering muncul sesudah kata lain pada banyak contoh kalimat. Dari catatan itu, ponsel menebak kata berikutnya. Banyak <b>kecerdasan artifisial (KA)</b> yang pandai menulis juga bekerja dengan menebak kata berikutnya.",
+  "Esti dan Damar ingin meniru cara itu dengan kertas dan dadu. Dalam aktivitas ini, kamu akan membantu mereka membuat mesin penyambung kalimat. Kamu akan mencatat kata berikutnya dari buku contoh, menyambung kalimat baru, lalu mengganti buku contohnya."
+ ],
+ "sdl-51-akuarium": [
+  "Di pojok kelas Nilam ada akuarium kecil berisi tiga ikan. Untuk pameran karya, Nilam dan Ranu ingin membuat akuarium tiruan yang ikannya bergerak sendiri. Nilam mengira setiap ikan memerlukan program sendiri. Kalau ikannya bertambah, programnya akan makin banyak.",
+  "Ranu memiliki cara yang lebih ringkas. Semua ikan cukup menjalankan satu program yang sama. Setiap ikan diberi <b>kartu sifat</b>, yaitu catatan tentang warna, kecepatan, dan arahnya. Dalam pemrograman, benda yang memiliki sifat sendiri seperti ini disebut <b>objek</b>. Tokoh dalam permainan, tombol di layar, dan ikan di akuarium tiruan adalah contoh objek.",
+  "Dalam aktivitas ini, kamu akan menjalankan tiga ikan di akuarium berpetak dan menebak letaknya. Kamu juga akan mengubah sifat ikan, menyelidiki ikan misteri, lalu membuat ikanmu sendiri."
+ ],
+ "sdl-52-dua-keran": [
+  "Sekolah Irfan akan mengikuti lomba sekolah sehat. Bu Laila, kepala sekolah, ingin membangun tempat cuci tangan baru di dekat kantin. Dana sekolah terbatas, jadi Bu Laila harus memilih antara dua keran dan tiga keran.",
+  "Jika kerannya terlalu sedikit, antrean menjadi panjang dan anak-anak malas mencuci tangan. Jika kerannya terlalu banyak, dana sekolah terbuang. Irfan mengusulkan sebuah <b>simulasi</b>. Simulasi adalah tiruan sederhana dari kejadian sungguhan yang dijalankan untuk melihat hasilnya. Dengan simulasi, sekolah dapat mencoba kedua pilihan itu di atas kertas sebelum membangun.",
+  "Dalam aktivitas ini, kamu akan menirukan kedatangan anak dengan dadu. Kamu akan mencatat panjang antrean untuk dua keran dan tiga keran, lalu memberi saran kepada Bu Laila."
+ ],
+ "sdl-53-tombol-urungkan": [
+  "Qori sedang menggambar pemandangan dengan aplikasi gambar di komputer kelas. Ia sudah menggambar rumah, pohon, dan matahari. Ternyata mataharinya terlalu besar. Qori menekan tombol <b>urungkan</b>, lalu matahari itu hilang dari layar.",
+  "Pandu merasa heran. Di layar ada tiga benda, tetapi aplikasi itu tahu benda mana yang harus dihapus. Rahasianya ada pada cara aplikasi mencatat perintah. Setiap perintah menggambar dicatat pada sebuah kartu, lalu kartu itu ditaruh di atas kartu sebelumnya. Susunan seperti ini disebut <b>tumpukan</b>. Tombol urungkan mengambil kartu paling atas, yaitu kartu yang terakhir ditaruh.",
+  "Dalam aktivitas ini, kamu akan menjadi aplikasi gambar itu. Kamu akan menumpuk kartu perintah, menebak gambar yang tersisa, dan memperbaiki program yang keliru. Setelah itu, kamu akan menyelidiki tombol <b>ulangi lagi</b>."
+ ],
+ "sdl-54-detektif-layangan": [
+  "Lomba layang-layang di lapangan desa baru saja selesai ketika hujan turun. Kak Rama, panitia lomba, buru-buru menyimpan empat layang-layang peserta di meja panitia. Label nama pada layang-layang itu luntur terkena air hujan. Keempat pemiliknya, yaitu Asep, Tiur, Wening, dan Lukas, sudah pulang.",
+  "Kak Rama ingin mengantarkan setiap layang-layang kepada pemiliknya sore itu juga. Ia hanya memiliki keterangan dari beberapa penonton. Setiap keterangan tidak langsung menyebut semua pemilik. Namun, keterangan itu dapat digabungkan dengan <b>tabel logika</b>. Pada tabel itu, pasangan yang tidak mungkin dicoret satu per satu sampai jawabannya tersisa.",
+  "Dalam aktivitas ini, kamu menjadi detektif yang membantu Kak Rama. Kamu akan menandai tabel, menemukan pemilik setiap layang-layang, lalu menyelidiki gulungan benang yang juga tertukar. Pada akhirnya, kamu akan membuat kasus sendiri untuk temanmu."
+ ],
+ "sdl-55-gambar-bergerak": [
+  "Yuni membawa buku kecil buatannya ke kelas. Di setiap lembar buku itu ada gambar bola tersenyum bernama Si Bulat. Gambarnya hampir sama, tetapi letak Si Bulat sedikit berbeda di setiap lembar. Saat Yuni membalik lembar-lembarnya dengan cepat, Si Bulat tampak jatuh.",
+  "Luthfi merasa heran karena semua gambar itu sebenarnya diam. Begitulah cara kerja <b>animasi</b>. Film kartun dan gambar bergerak di ponsel juga dibuat dari banyak gambar diam. Setiap gambar disebut <b>bingkai</b>. Bingkai ditampilkan bergantian dengan <b>jeda</b> yang singkat sehingga mata kita melihat gerakan.",
+  "Dalam aktivitas ini, kamu akan melengkapi bingkai, menulis program animasi, dan mengatur jedanya. Kamu juga akan memperbaiki bingkai yang salah, lalu membuat buku gambar bergerak milikmu sendiri."
+ ],
+ "sdl-56-indra-sensor": [
+  "Pagi itu, Pak Jamal membawa sebuah kotak kecil ke kelas. Kotak itu memiliki empat <b>sensor</b>, yaitu alat yang membuat mesin dapat merasakan keadaan di sekitarnya. Ada sensor jarak, sensor cahaya, sensor suhu, dan sensor bunyi. Setiap sensor menampilkan hasilnya sebagai angka. Banyak mesin di sekitar kita memakai sensor, misalnya lampu taman otomatis dan termometer digital.",
+  "Syifa mengangkat tangan. Menurutnya, manusia sudah memiliki mata, telinga, dan kulit untuk merasakan semua itu. Pak Jamal tersenyum, lalu menyiapkan empat pos di kelas. Di setiap pos, murid memakai indranya lebih dulu. Setelah itu, murid membandingkan hasilnya dengan <b>kartu sensor</b>, yaitu catatan angka dari kotak tadi.",
+  "Dalam aktivitas ini, kamu mengikuti keempat pos itu bersama kelas Syifa. Kamu akan menemukan hal yang mudah bagi indra manusia dan hal yang mudah bagi sensor mesin. Pada akhirnya, kamu akan memilih pekerjaan yang cocok untuk manusia dan pekerjaan yang cocok untuk mesin."
+ ],
+ "sdl-57-es-laris": [
+  "Pak Hamid menjual es lilin di tepi lapangan dekat sekolah. Setiap pagi, ia bingung menentukan banyak es yang harus dibawa. Jika es terlalu banyak, sisanya mencair dan terbuang. Jika es terlalu sedikit, pembeli pulang dengan kecewa.",
+  "Rahma, anak Pak Hamid, ingin membantu ayahnya. Selama delapan hari, ia mencatat suhu siang dan banyak es yang terjual. Di sekolah, Rahma belajar bahwa komputer dapat memperkirakan sesuatu dari data lama. Komputer mencari pola pada data itu, lalu memakainya untuk memperkirakan hal yang belum terjadi. Prakiraan cuaca di ponsel dibuat dengan cara seperti itu.",
+  "Dalam aktivitas ini, kamu bekerja seperti komputer itu. Kamu akan menggambar data Rahma sebagai titik, menarik <b>garis perkiraan</b>, lalu memperkirakan penjualan besok. Setelah itu, kamu akan melihat akibat dari satu data yang keliru."
+ ],
+ "sdl-58-angklung": [
+  "Di ruang seni, Bu Euis membagikan lima angklung kepada kelompok Cecep dan Lilis. Setiap angklung hanya memiliki satu nada. Karena itu, sebuah lagu baru terdengar jika setiap pemain berbunyi tepat pada gilirannya.",
+  "Bu Euis menulis lagu sebagai <b>daftar nada</b>, yaitu deretan angka yang dibaca dari kiri ke kanan. Angka 1 berarti do, angka 2 berarti re, dan seterusnya. Setiap pemain menunggu sampai angkanya ditunjuk. Komputer memainkan musik dengan cara yang mirip. Komputer membaca daftar nada satu per satu, lalu membunyikannya.",
+  "Dalam aktivitas ini, kamu menjadi pemain sekaligus pemrogram lagu. Kamu akan memainkan lagu dari program, meringkas bagian lagu yang berulang, lalu menulis lagu pendek untuk kelompok lain."
+ ],
+ "sdl-59-peta-bus": [
+  "Yola baru pindah ke Kota Arunika (rekaan). Sabtu ini, ia ingin naik bus dari Halte Pelabuhan ke Museum. Di halte, ia melihat peta kota yang besar. Peta itu memuat sungai, danau, taman, jalan kecil, dan banyak sekali bangunan. Jalur bus sulit ditemukan di antara semua gambar itu.",
+  "Kak Agnes, petugas informasi di halte, mengajak Yola membuat peta yang berbeda. Peta itu hanya memuat hal yang diperlukan penumpang bus, sedangkan hal lain sengaja dibuang. Cara berpikir seperti ini disebut <b>abstraksi</b>, yaitu memilih hal yang penting dan mengabaikan hal lain. Pemrogram memakai abstraksi setiap kali menyederhanakan masalah yang rumit.",
+  "Dalam aktivitas ini, kamu membantu Yola. Kamu akan memilih hal yang penting dari peta kota, menggambar peta jalur bus, lalu mencari rute dengan pergantian bus paling sedikit."
+ ],
+ "sdl-60-saran-buku": [
+  "Perpustakaan sekolah memiliki rak baru yang berisi delapan buku cerita. Thoriq sudah membaca tiga di antaranya dan menyukai ketiganya. Sekarang ia bingung memilih buku berikutnya. Bu Puspa, pustakawan sekolah, tidak langsung menunjuk sebuah buku. Ia mengeluarkan setumpuk kartu yang disebutnya mesin pemberi saran.",
+  "Setiap kartu mencatat buku kesukaan seorang pembaca. Mesin mencari pembaca yang pilihannya paling mirip dengan pilihan Thoriq, lalu menyarankan buku kesukaan pembaca itu. Banyak aplikasi video dan lagu memberi saran dengan cara serupa. Aplikasi itu memakai kecerdasan artifisial (KA) untuk mengenali pola pilihan jutaan orang. Cara ini cepat dan sering tepat. Namun, saran seperti ini juga memiliki kelemahan.",
+  "Dalam aktivitas ini, kamu menjalankan mesin Bu Puspa dengan tanganmu sendiri. Kamu akan menghitung kesamaan pilihan dan memberi saran buku. Setelah itu, kamu menemukan kelemahan mesin dan memperbaikinya."
+ ],
+ "sdl-61-poster-gawai": [
+  "Kelas Ulfa dan Niko mengikuti lomba poster dengan tema bijak memakai gawai. Gawai adalah alat seperti ponsel dan tablet. Niko sudah mengumpulkan banyak kalimat dan gambar dari berbagai tempat. Ulfa masih ragu. Ia ingin tahu apakah semua kalimat itu benar dan apakah semua gambar itu boleh dipakai.",
+  "Poster adalah <b>konten</b>, yaitu karya yang dibuat untuk dilihat orang lain. Konten yang baik memenuhi tiga syarat. Isinya benar, gambarnya berizin, dan sumbernya ditulis. Ketiga syarat ini makin penting saat konten diunggah ke internet karena konten cepat menyebar.",
+  "Dalam aktivitas ini, kamu membantu Ulfa dan Niko. Kamu akan memilah kartu fakta, memilih gambar, merancang poster, lalu memeriksa poster tim lain."
+ ],
+ "sdl-62-gelas-belajar": [
+  "Yakob jago bermain ambil lidi. Mince belum pernah menang melawannya. Suatu sore, Mince membawa tiga gelas plastik berisi manik-manik. Katanya, gelas-gelas itu adalah mesin yang dapat belajar bermain.",
+  "Mesin Mince tidak diberi tahu cara menang. Mula-mula mesin itu memilih langkah secara acak sehingga sering kalah. Setiap kali kalah, satu langkah yang buruk dibuang dari gelasnya. Lama-kelamaan, langkah yang tersisa hanyalah langkah yang baik. Sebagian kecerdasan artifisial (KA) belajar dengan cara serupa, yaitu dari menang dan kalah dalam ribuan percobaan.",
+  "Dalam aktivitas ini, kamu menjalankan mesin gelas itu. Kamu akan menelusuri catatan permainannya, melatih mesinmu sendiri, lalu menyelidiki mengapa mesin itu makin jarang kalah."
+ ],
+ "sdl-63-adilkah-mesin": [
+  "Sekolah Vania akan mengikuti lomba lari estafet. Satu regu beranggota empat pelari. Tahun ini, Pak Idris memakai mesin pemilih regu supaya pemilihan berjalan cepat. Delapan anak mendaftar sebagai calon. Ketika hasilnya muncul di layar, Vania tidak terpilih. Vania heran karena ia merasa larinya cepat.",
+  "Mesin itu memakai <b>kecerdasan artifisial (KA)</b>. Mesin belajar dari contoh, yaitu data regu tahun lalu, lalu menyusun aturannya sendiri. KA dibuat untuk membantu manusia dan tidak boleh merugikan siapa pun. Namun, aturan mesin dapat keliru jika contohnya kurang lengkap. Oleh karena itu, manusia harus memeriksa hasil mesin dan tetap menjadi pengambil keputusan.",
+  "Dalam aktivitas ini, kamu membantu Vania dan Pak Idris. Kamu akan menjalankan aturan mesin, mencari anak yang dirugikan, lalu menulis aturan yang lebih adil."
+ ],
+ "sdl-64-rumah-pintar": [
+  "Kelas 6 menyiapkan pameran karya akhir tahun. Kelompok Genta membuat rumah pintar dari kardus bekas. Menurut Genta, lampunya menyala sendiri saat hari gelap dan alarmnya berbunyi saat ada asap. Rumah itu tidak memakai listrik. Anggota kelompoklah yang memerankan sensor, otak rumah, dan alatnya. Bu Hasnah meminta kelompok Anisa menguji rumah itu sebelum pameran dibuka.",
+  "Rumah pintar memakai semua hal yang sudah kamu pelajari. <b>Sensor</b> melaporkan <b>kejadian</b>, misalnya hari menjadi gelap. <b>Program</b> berisi aturan untuk setiap kejadian. Program mencatat angka dalam <b>variabel</b> dan memeriksa syarat dengan <b>logika</b>. Jika satu aturan terlupa, rumah bisa bertingkah aneh.",
+  "Dalam aktivitas ini, kamu menjalankan program rumah Genta dan mengujinya dengan kartu. Setelah itu, kelompokmu merancang rumah pintar sendiri, menguji rumah kelompok lain, lalu memamerkan hasilnya."
+ ],
  "sma-01-aksara-unicode": [
   "Komunitas pegiat aksara di Kabupaten Wanasari (rekaan) sedang membuat aplikasi papan ketik aksara Jawa dan situs berita berbahasa Jawa beraksara. Saat diuji, muncul masalah aneh. Di ponsel tertentu, aksara Jawa tampil sebagai kotak-kotak kosong. Pesan yang mencampur huruf Latin, aksara, dan emoji ternyata berukuran lebih besar daripada perkiraan. Di bagian lain aplikasi, suhu pegunungan yang di bawah nol tersimpan sebagai angka besar yang aneh, dan 0,1 + 0,2 tidak menghasilkan tepat 0,3.",
   "Semua masalah ini berakar pada cara komputer menyimpan data sebagai bit. Teks dari semua bahasa di dunia disatukan oleh standar <b>Unicode</b> dan disimpan dengan pengodean seperti <b>UTF-8</b>. Bilangan negatif disimpan dengan <b>komplemen dua</b>, dan pecahan disimpan dalam biner yang tidak selalu tepat. Memahami pengodean ini adalah kunci untuk membuat aplikasi yang benar, juga untuk melestarikan aksara daerah di dunia digital.",
@@ -1234,6 +1394,38 @@ export const KATEGORI = {
  "sda-29-kerja-bakti": "ct",
  "sda-30-papan-permainan": "coding",
  "sda-31-izin-foto": "literasi",
- "sda-32-foto-gabungan": "literasi"
+ "sda-32-foto-gabungan": "literasi",
+ "sdl-33-diagram-nasi": "coding",
+ "sdl-34-meja-hajatan": "ct",
+ "sdl-35-tukar-gelas": "coding",
+ "sdl-36-silsilah": "ct",
+ "sdl-37-menara-gelas": "coding",
+ "sdl-38-kata-kunci": "literasi",
+ "sdl-39-suit": "coding",
+ "sdl-40-perahu-kecil": "ct",
+ "sdl-41-panggung-koordinat": "coding",
+ "sdl-42-kelas-komputer": "literasi",
+ "sdl-43-kardus-bantuan": "ct",
+ "sdl-44-undian-duduk": "coding",
+ "sdl-45-pengenal-angka": "ct",
+ "sdl-46-sandiwara-radio": "coding",
+ "sdl-47-jalur-evakuasi": "ct",
+ "sdl-48-hadiah-palsu": "literasi",
+ "sdl-49-takaran-bubur": "coding",
+ "sdl-50-sambung-kalimat": "ct",
+ "sdl-51-akuarium": "coding",
+ "sdl-52-dua-keran": "ct",
+ "sdl-53-tombol-urungkan": "coding",
+ "sdl-54-detektif-layangan": "ct",
+ "sdl-55-gambar-bergerak": "coding",
+ "sdl-56-indra-sensor": "literasi",
+ "sdl-57-es-laris": "ct",
+ "sdl-58-angklung": "coding",
+ "sdl-59-peta-bus": "ct",
+ "sdl-60-saran-buku": "ct",
+ "sdl-61-poster-gawai": "literasi",
+ "sdl-62-gelas-belajar": "ct",
+ "sdl-63-adilkah-mesin": "literasi",
+ "sdl-64-rumah-pintar": "coding"
 };
 export const PENGAYAAN = ["sda-08-timbangan", "sda-09-gambar-rahasia", "sda-13-tombol-lift", "sdl-01-lampu-gapura", "sdl-02-piksel-warna", "sdl-03-sandi-senter", "sdl-04-hemat-kuota", "sdl-05-anyaman-rusak", "sdl-09-rel-kereta", "sdl-13-kurir-kampung", "sdl-14-merpati-pos", "sdl-15-mesin-kantin", "sma-14-menara-bts", "sma-15-pipa-air", "sma-17-plat-nomor", "sma-21-sandi-berkunci", "sma-22-arisan-jujur", "smp-04-lagu-mampat", "smp-05-angka-cek", "smp-06-tebak-huruf", "smp-13-meja-bundar", "smp-16-gerbang-tol", "smp-18-sandi-geser", "smp-19-aplikasi-jadwal"];

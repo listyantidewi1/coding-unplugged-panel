@@ -12,8 +12,9 @@ export const acak = makeRng(newSeed());
 // ---------- boards that fill the pane ----------
 // Sets --z on the screen, the scale of everything on the board, to the largest
 // value that fits. A new question gets a new fit; within one question the board
-// only shrinks, so it does not jump while children work on it.
-const SKALA = Array.from({ length: 19 }, (_, i) => 1.5 - i * 0.05);
+// only shrinks, so it does not jump while children work on it. In a small
+// pane the text stays at least 12 px and a long board scrolls instead.
+const SKALA = Array.from({ length: 19 }, (_, i) => (30 - i) / 20);
 export function pas(wrap) {
   let soal = null, z = 1, ukuran = '';
   const muat = (v) => {
@@ -22,17 +23,25 @@ export function pas(wrap) {
     const isi = [...wrap.children].reduce((n, x) => n + x.offsetHeight, 0);
     return isi < wrap.clientHeight * (v > 1 ? 0.84 : 0.97);
   };
+  const lebarPas = (v) => { wrap.style.setProperty('--z', v); return wrap.scrollWidth <= wrap.clientWidth + 1; };
   const cari = (mulai) => {
+    wrap.classList.remove('gulir');
+    wrap.style.setProperty('--z', 1);
+    wrap.style.fontSize = 'var(--f)';
+    const huruf = parseFloat(getComputedStyle(wrap).fontSize), batas = SKALA.findLast((v) => v * huruf >= 12) ?? 1.5;
+    wrap.style.fontSize = '';
     // The same marks as session.js, set early so that the prompt has its real size.
     wrap.querySelectorAll('.prompt').forEach((p) => { const n = p.textContent.length; p.classList.toggle('panjang', n > 70 && n <= 150); p.classList.toggle('sangat-panjang', n > 150); });
     wrap.parentElement?.classList.remove('rapat', 'rapat-2');
-    z = SKALA.slice(mulai).find(muat) ?? SKALA.at(-1); wrap.style.setProperty('--z', z);
+    z = SKALA.slice(mulai).find((v) => v >= batas && muat(v));
+    if (!z) { wrap.classList.add('gulir'); z = SKALA.slice(SKALA.indexOf(batas)).find(lebarPas) ?? SKALA.at(-1); }
+    wrap.style.setProperty('--z', z);
   };
   const atur = () => {
     if (!wrap.isConnected || !wrap.clientHeight) return;
     const p = wrap.querySelector('.prompt'), u = `${wrap.clientWidth}x${wrap.clientHeight}`;
-    if (p !== soal || u !== ukuran) { soal = p; ukuran = u; cari(0); }
-    else if (wrap.scrollWidth > wrap.clientWidth + 1 || wrap.scrollHeight > wrap.clientHeight + 1) cari(SKALA.indexOf(z) + 1);
+    if (p !== soal || u !== ukuran) { if (p !== soal) wrap.scrollTop = 0; soal = p; ukuran = u; cari(0); }
+    else if (wrap.scrollWidth > wrap.clientWidth + 1 || (wrap.scrollHeight > wrap.clientHeight + 1 && !wrap.classList.contains('gulir'))) cari(SKALA.indexOf(z) + 1);
   };
   new MutationObserver(atur).observe(wrap, { childList: true, subtree: true, characterData: true });
   new ResizeObserver(atur).observe(wrap);
@@ -96,6 +105,8 @@ export function isian(node, opsi, { onUbah, rupa = (v) => String(v), sound } = {
     sound?.tap();
     const kosong = semua.find((x) => !(x.dataset.i in nilai));
     ambil(kosong ? kosong.dataset.i : i);
+    const gulir = kosong?.closest('.gulir');
+    if (gulir) { const k = kosong.getBoundingClientRect(), g = gulir.getBoundingClientRect(); if (k.bottom > g.bottom - g.height * 0.25 || k.top < g.top) gulir.scrollBy({ top: k.top - g.top - g.height / 2, behavior: 'smooth' }); }
     onUbah?.(nilai, api);
   }
   semua.forEach((b) => onTap(b, () => ambil(b.dataset.i)));
