@@ -162,7 +162,7 @@ const PLAN = [
   { prog: P1, numbers: true, prompt: 'Ini adalah program celengan Nisa selama seminggu. Kotak "tabungan" menyimpan isi celengannya. Jalankan programnya di kepalamu baris demi baris. Berapa isi tabungan sesudah baris 4 (Rabu)? Ketuk jawabanmu.', ...money([3000, 5000, 7000, 9000], 7000) },
   { prog: P1, numbers: true, prompt: 'Lanjutkan dari jawabanmu tadi. Berapa isi tabungan sesudah baris 5 (Kamis)? Ketuk jawabanmu.', ...money([3000, 4000, 7000, 11000], 3000) },
   { prog: P1, numbers: true, prompt: 'Berapa isi tabungan setelah semua baris dijalankan, yaitu di akhir minggu? Ketuk jawabanmu.', ...money([9000, 10000, 15000, 19000], 10000) },
-  { prog: P1, numbers: true, prompt: 'Sesudah baris ke berapa isi tabungan paling banyak? Ketuk jawabanmu.', opts: textOpts('sesudah baris 7 (Sabtu): 15.000', ['sesudah baris 8 (Minggu): 10.000', 'sesudah baris 4 (Rabu): 7.000']) },
+  { prog: P1, numbers: true, prompt: 'Sesudah baris keberapa isi tabungan paling banyak? Ketuk jawabanmu.', opts: textOpts('sesudah baris 7 (Sabtu): 15.000', ['sesudah baris 8 (Minggu): 10.000', 'sesudah baris 4 (Rabu): 7.000']) },
   { prog: P1, numbers: true, prompt: 'Jumlahkan semua uang yang masuk (TAMBAH), lalu jumlahkan semua uang yang keluar (KURANGI) selama seminggu. Berapa hasilnya? Ketuk jawabanmu.', opts: textOpts('masuk 19.000, keluar 9.000', ['masuk 17.000, keluar 9.000', 'masuk 19.000, keluar 5.000', 'masuk 10.000, keluar 9.000']) },
   { prog: P2A, prompt: 'Program ini memakai kotak bernama "kelereng". Berapa isi kotak kelereng setelah semua baris dijalankan? Ketuk jawabanmu.', ...money([5, 8, 11, 13], 11) },
   { prog: P2B, prompt: 'Ingat, ATUR mengganti isi kotak, sedangkan TAMBAH dan KURANGI mengubahnya. Berapa isi kotak tabungan di akhir? Ketuk jawabanmu.', ...money([1000, 6000, 7000, 11000], 1000) },
@@ -172,7 +172,7 @@ const PLAN = [
   { prompt: 'Program Nisa memiliki kesalahan (bug). Program mana yang sudah diperbaiki sehingga tabungannya menjadi 14.000? Ketuk program yang benar.', progs: [FIXED, [U(7, S('tambah', 'tabungan', 2000), S('atur', 'tabungan', 0))], [U(7, S('atur', 'tabungan', 2000))], [S('atur', 'tabungan', 0), U(7, S('atur', 'tabungan', 2000))]], play: FIXED },
   { prog: BUKU, blank: true, prompt: 'Nisa ingin membeli buku cerita seharga 25.000 dan menabung 3.000 setiap hari. Paling sedikit berapa KALI perulangannya supaya uangnya cukup? Ketuk jawabanmu.', ...money([8, 9, 10, 25], 9) },
   { prog: BUKU, prompt: 'Dengan ULANGI 9 KALI, berapa sisa tabungan Nisa setelah membeli buku? Ketuk jawabanmu.', ...money([0, 1000, 2000, 3000], 2000) },
-  { prog: NENEK, prompt: 'Sekarang ada tantangan! Pada hari ke-5, Nenek memberi tambahan 5.000. Pada hari ke berapa tabungan Nisa pertama kali cukup untuk membeli buku seharga 25.000? Ketuk jawabanmu.', ...money([5, 6, 7, 9], 7) },
+  { prog: NENEK, prompt: 'Sekarang ada tantangan! Pada hari ke-5, Nenek memberi tambahan 5.000. Pada hari keberapa tabungan Nisa pertama kali cukup untuk membeli buku seharga 25.000? Ketuk jawabanmu.', ...money([5, 6, 7, 9], 7) },
 ];
 
 // Bars of tabungan at the end of each turn of the outer ULANGI.

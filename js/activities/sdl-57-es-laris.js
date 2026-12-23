@@ -117,7 +117,7 @@ export default {
   extraModes: [{ id: 'adu-garis', icon: '📈', label: 'Adu Garis Perkiraan', desc: 'Dua tim menarik garis untuk titik data yang sama. Tim yang garisnya paling dekat dengan semua titik mendapat poin.', create: aduGaris }],
   create: ronde('sl laris', [
     uji(() => CATATAN().node, [
-      { teks: 'Rahma mencatat suhu siang dan banyak es lilin yang terjual selama delapan hari. Hari terpanas adalah hari ke berapa?', opsi: [3, 5, 6, 8], benar: 6, salah: 'Cari angka terbesar pada baris suhu siang.', ok: 'Benar. Suhunya 33 °C, dan es yang terjual 55 batang.' },
+      { teks: 'Rahma mencatat suhu siang dan banyak es lilin yang terjual selama delapan hari. Hari terpanas adalah hari keberapa?', opsi: [3, 5, 6, 8], benar: 6, salah: 'Cari angka terbesar pada baris suhu siang.', ok: 'Benar. Suhunya 33 °C, dan es yang terjual 55 batang.' },
       { teks: 'Berapa batang es yang terjual pada hari yang paling sejuk?', opsi: [20, 25, 35], benar: 20, salah: 'Cari suhu yang paling rendah, lalu lihat angka di bawahnya.', ok: 'Benar. Pada hari ke-5, suhunya hanya 26 °C.' },
       { teks: 'Apa hubungan antara suhu siang dan banyak es yang terjual?', opsi: ['Makin panas, makin banyak es yang terjual', 'Makin panas, makin sedikit es yang terjual', 'Tidak ada hubungannya'], benar: 'Makin panas, makin banyak es yang terjual', salah: 'Bandingkan hari ke-5 dan hari ke-6.', ok: 'Benar. Pola inilah yang akan dipakai untuk memperkirakan.' },
       { teks: 'Pada hari ke-1, 4, dan 7, es yang terjual sama banyak. Apakah suhunya juga sama?', opsi: ['Ya, suhunya sama', 'Tidak, suhunya berbeda'], benar: 'Tidak, suhunya berbeda', salah: 'Lihat suhu pada ketiga hari itu.', ok: 'Benar. Data dari kejadian nyata memang tidak selalu rapi.' }], 2800),

@@ -319,7 +319,7 @@ function mejaRound(area, ctx, { oops, done }, from) {
     const ok = (w.jenis === 'pinjam' && d === `b:${w.kode}` && t === `m:${w.who}`) || (w.jenis === 'kembali' && d === `s:${w.who}:${w.kode}` && t === `b:${w.kode}`);
     if (!ok) { oops(); shake(card); say(msg, 'bad', hint(w)); return; }
     S = jalankan(SKENARIO.slice(0, i + 1)); fase = w.jenis === 'pinjam' ? 'hari' : 'denda'; ctx.sound.tap(); draw();
-    say(msg, 'info', fase === 'hari' ? 'Buku keluar. Kembali paling lambat hari ke berapa?' : 'Buku kembali ke rak. Berapa dendanya?');
+    say(msg, 'info', fase === 'hari' ? 'Buku keluar. Kembali paling lambat hari keberapa?' : 'Buku kembali ke rak. Berapa dendanya?');
   });
   draw(); fill(box, host);
   area.append(box, msg);

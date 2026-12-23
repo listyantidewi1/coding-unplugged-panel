@@ -58,7 +58,7 @@ function sama(pilih) {
     const bawah = el('div', { class: 'tri-bawah' });
     const mulai = tombolMulai(p, ctx, () => {
       if (bawah.childElementCount) return;
-      teks.textContent = `Pada ketukan ke berapa Nala dan Tegar sama-sama ${KERJA[gerak]}? Ketuk angkanya.`;
+      teks.textContent = `Pada ketukan keberapa Nala dan Tegar sama-sama ${KERJA[gerak]}? Ketuk angkanya.`;
       bawah.append(pilihAngka(nala.map((_, i) => i + 1), ke, {
         benar() { p.kolom[ke - 1].classList.add('sama'); pesan.ok(`Benar. Pada ketukan ${ke}, keduanya ${KERJA[gerak]}.`); next(2200); },
         salah(n) { ctx.mistake(); pesan.salah(`Pada ketukan ${n}, Nala ${KERJA[nala[n - 1]]} dan Tegar ${KERJA[tegar[n - 1]]}.`); },
@@ -106,7 +106,7 @@ function perbaiki(pilih) {
     } });
     const mulai = tombolMulai(p, ctx, () => {
       bisa = true;
-      teks.textContent = 'Tos mereka belum bertemu. Pada ketukan ke berapa Tegar harus melakukan tos? Ketuk kartu Tegar pada ketukan itu.';
+      teks.textContent = 'Tos mereka belum bertemu. Pada ketukan keberapa Tegar harus melakukan tos? Ketuk kartu Tegar pada ketukan itu.';
     });
     wrap.append(teks, p.node, mulai, pesan.node);
   };

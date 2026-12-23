@@ -214,7 +214,7 @@ const PLAN = [
   { kasus: 4, orders: 22, prompt: 'Sekarang uji dengan 22 pesanan. Apa hasil programnya? Ketuk jawabanmu.', opts: textOpts('22 diserahkan, 0 kali "Maaf, habis"', ['20 diserahkan, 2 kali "Maaf, habis"', '0 diserahkan, 22 kali "Maaf, habis"']) },
   { kasus: 4, orders: 22, prompt: 'Berapa isi kotak sisa di akhir program, dan apa jenis bugnya? Ketuk jawabanmu.', opts: textOpts('20, variabel lupa diubah', ['0, variabel lupa diubah', '−2, syarat terbalik']) },
   { kasus: 4, orders: 22, prompt: 'Bagaimana cara memperbaiki programnya? Ketuk jawabanmu.', opts: textOpts('Tambahkan KURANGI sisa 1 tepat setelah SERAHKAN nasi goreng.', ['Tambahkan KURANGI sisa 1 setelah TAMPILKAN "Maaf, habis".', 'Ganti JIKA sisa > 0 menjadi JIKA sisa ≥ 0.']), fix: true },
-  { kasus: 5, tests: [2, 3, 4], prompt: 'Ada aturan baru, yaitu pembeli 3 porsi atau lebih mendapat potongan. Programmer mungkin salah menulis > padahal seharusnya ≥. Kasus uji mana yang bisa menemukan bug itu? Ketuk jawabanmu.', opts: textOpts('3 porsi', ['2 porsi', '4 porsi', '10 porsi']) },
+  { kasus: 5, tests: [2, 3, 4], prompt: 'Ada aturan baru, yaitu pembeli 3 porsi atau lebih mendapat potongan. Pemrogram mungkin salah menulis > padahal seharusnya ≥. Kasus uji mana yang bisa menemukan bug itu? Ketuk jawabanmu.', opts: textOpts('3 porsi', ['2 porsi', '4 porsi', '10 porsi']) },
   { kasus: 5, tests: [2, 3, 4], prompt: 'Kamu hanya boleh memilih tiga kasus uji. Tiga kasus uji mana yang paling baik untuk menguji aturan potongan ini? Ketuk jawabanmu.', opts: textOpts('2, 3, dan 4 porsi', ['1, 2, dan 10 porsi', '4, 5, dan 6 porsi', '3, 3, dan 3 porsi']) },
 ];
 
@@ -366,7 +366,7 @@ function createTracer(root, ctx) {
     }
   }
   show();
-  wrap.append(el('p', { class: 'prompt' }, 'Pilih sebuah kasus. Tulis dulu harapanmu, lalu jalankan program baris demi baris dan cari baris pertama yang hasilnya berbeda dari harapan. Kamu juga bisa mengubah nilai uji.'), tabs, host, info);
+  wrap.append(el('p', { class: 'prompt' }, 'Pilih sebuah kasus. Perkirakan dulu hasil yang benar. Lalu, jalankan programnya dan cari bagian yang hasilnya berbeda dari harapan. Pada beberapa kasus, kamu juga bisa mengubah nilai uji.'), tabs, host, info);
   return { destroy() { stop?.(); } };
 }
 

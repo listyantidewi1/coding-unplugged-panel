@@ -335,7 +335,7 @@ function makerForm(ctx, start, max = 5) {
   drawRows(); redraw();
   return {
     node: el('div', { class: 'kbk-kerja' }, el('div', { class: 'kbk-kiri' }, rows,
-      el('div', { class: 'row' }, toggle('second', '🔁 Kesempatan kedua: ya', '🔁 Kesempatan kedua: tidak'), toggle('ignoreCase', 'Aa Abaikan huruf besar/kecil: ya', 'Aa Abaikan huruf besar dan kecil: tidak'))), code),
+      el('div', { class: 'row' }, toggle('second', '🔁 Kesempatan kedua: ya', '🔁 Kesempatan kedua: tidak'), toggle('ignoreCase', 'Aa Abaikan huruf besar dan kecil: ya', 'Aa Abaikan huruf besar dan kecil: tidak'))), code),
     quiz,
     load(q2) { Object.assign(st, structuredClone(q2)); st.msgs = { ...q2.msgs }; drawRows(); redraw(); },
   };

@@ -71,7 +71,7 @@ function jalankanNurul(wrap, ctx, next) {
       setTimeout(() => { if (wrap.isConnected) { wrap.replaceChildren(); uji(() => dua(g.node, kolom(kejadian(1, 'Air cucian baru jernih pada cucian ke-3.'), kejadian(2, 'Air di panci habis pada menit ke-20.'))), [
         { teks: 'Berapa kali langkah "Cuci beras" dilewati?', opsi: [1, 2, 3], benar: 3, salah: 'Air cucian baru jernih pada cucian ke-3.', ok: 'Benar. Setelah cucian pertama dan kedua, jawabannya masih "tidak".' },
         { teks: 'Berapa kali pertanyaan "Air di panci sudah habis?" dilewati?', opsi: [1, 2, 3], benar: 3, salah: 'Pertanyaan itu dilewati pada menit ke-10, lalu setiap kali selesai menunggu 5 menit.', ok: 'Benar. Pertanyaan itu dilewati pada menit ke-10, ke-15, dan ke-20.' },
-        { teks: 'Pada menit ke berapa kompor dimatikan?', opsi: [20, 25, 30], benar: 30, salah: 'Air habis pada menit ke-20. Setelah itu, panci masih ditutup selama 10 menit.', ok: 'Benar. 20 + 10 = 30.' },
+        { teks: 'Pada menit keberapa kompor dimatikan?', opsi: [20, 25, 30], benar: 30, salah: 'Air habis pada menit ke-20. Setelah itu, panci masih ditutup selama 10 menit.', ok: 'Benar. 20 + 10 = 30.' },
       ])(wrap, ctx, next); } }, 2600);
     }
   };
@@ -129,7 +129,7 @@ function perbaikiJali(wrap, ctx, next) {
 
 const JALI_UJI = uji(() => { const g = diagram(JALI, { huruf: true }); const n = dua(kolom(ucap(orang('Jali', 'anak_l', { baju: '#59a14f', raut: 'kaget' }), 'Nasiku masih berair!'), kejadian(2, 'Air di panci habis pada menit ke-20.')), g.node); n.g = g; return n; }, [
   { teks: 'Ini bagian kedua diagram buatan Jali. Jalankan dari atas. Berapa kali pertanyaan "Air di panci sudah habis?" dilewati?', opsi: [1, 2, 3], benar: 1, salah: 'Pada menit ke-10, air belum habis. Ikuti panah b, lalu panah c.', ok: 'Benar. Nasi hanya diperiksa pada menit ke-10.' },
-  { teks: 'Pada menit ke berapa kompor dimatikan?', opsi: [10, 15, 20, 30], benar: 15, salah: 'Masak selama 10 menit, lalu tunggu 5 menit. Sesudah itu, ikuti panah c.', ok: 'Benar. Padahal, air baru habis pada menit ke-20.' },
+  { teks: 'Pada menit keberapa kompor dimatikan?', opsi: [10, 15, 20, 30], benar: 15, salah: 'Masak selama 10 menit, lalu tunggu 5 menit. Sesudah itu, ikuti panah c.', ok: 'Benar. Padahal, air baru habis pada menit ke-20.' },
   { teks: 'Panah mana yang salah arah?', opsi: ['a', 'b', 'c', 'd', 'e', 'f'], benar: 'c', salah: 'Lihat panah sesudah "Tunggu 5 menit". Ke mana seharusnya penanda pergi?', ok: 'Benar. Sesudah menunggu, air di panci harus diperiksa lagi.' },
 ], 1200);
 
