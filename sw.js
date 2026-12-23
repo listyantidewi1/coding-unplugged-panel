@@ -1,6 +1,6 @@
 // Offline support: cache the app shell so a panel keeps working when the
 // school network drops. Bump VERSION whenever files change.
-const VERSION = 'cu-v29';
+const VERSION = 'cu-v30';
 const FILES = [
   './',
   'index.html',
@@ -193,6 +193,24 @@ const FILES = [
   'js/activities/sda-14-tanam-padi.js',
   'js/activities/sda-15-gambar-perintah.js',
   'js/activities/sda-16-gerak-bernama.js',
+  'js/activities/gambar-sda.js',
+  'js/activities/sda-kit.js',
+  'js/activities/sda-17-antre-puskesmas.js',
+  'js/activities/sda-18-perahu-kertas.js',
+  'js/activities/sda-19-rahasia-kalender.js',
+  'js/activities/sda-20-robot-surat.js',
+  'js/activities/sda-21-kucing-hilang.js',
+  'js/activities/sda-22-tebak-stempel.js',
+  'js/activities/sda-23-pohon-tanya.js',
+  'js/activities/sda-24-papan-skor.js',
+  'js/activities/sda-25-duduk-di-mana.js',
+  'js/activities/sda-26-penjaga-sawah.js',
+  'js/activities/sda-27-baju-karnaval.js',
+  'js/activities/sda-28-boneka-jari.js',
+  'js/activities/sda-29-kerja-bakti.js',
+  'js/activities/sda-30-papan-permainan.js',
+  'js/activities/sda-31-izin-foto.js',
+  'js/activities/sda-32-foto-gabungan.js',
   'js/activities/sdl-19-ubin-teras.js',
   'js/activities/sdl-20-pilah-sampah.js',
   'js/activities/sdl-21-celengan.js',

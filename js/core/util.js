@@ -58,12 +58,16 @@ function appendAll(node, children) {
 // moment on a multi-touch panel (click events get dropped when touches overlap).
 // The click that follows a touch is ignored; a click with no pointer before it
 // comes from the keyboard and still activates.
+// The time of the last press or release is shared by the whole page: a handler may
+// redraw the board, and the click of the same touch then lands on the node that
+// took the place. Counting the release covers a finger that is held down for long.
+let lastPointer = -Infinity;
+for (const t of ['pointerdown', 'pointerup', 'pointercancel']) globalThis.addEventListener?.(t, () => { lastPointer = performance.now(); }, { capture: true, passive: true });
+
 export function onTap(node, handler) {
-  let lastPointer = -Infinity;
   node.addEventListener('pointerdown', (e) => {
     if (e.button > 0) return;
     e.preventDefault();
-    lastPointer = performance.now();
     handler(e);
   });
   node.addEventListener('click', (e) => {

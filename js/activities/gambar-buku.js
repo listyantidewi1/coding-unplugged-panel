@@ -204,6 +204,9 @@ const GB = {
   'nenek': [452, 289, 107, 221, '<ellipse cx="500" cy="502" rx="40" ry="7" fill="#1d3c6e" opacity="0.1"/><path d="M474,412 L467,494 H533 L526,412Z" fill="#5a4a6a"/><ellipse cx="486" cy="497" rx="13" ry="6" fill="#3a3f4b"/><ellipse cx="514" cy="497" rx="13" ry="6" fill="#3a3f4b"/><rect x="470" y="348" width="60" height="72" rx="16" fill="#8e6bbf"/><line x1="474" y1="360" x2="462" y2="402" stroke="#8e6bbf" stroke-width="14"/><circle cx="461" cy="408" r="8" fill="#f1c8a0"/><line x1="526" y1="360" x2="548" y2="330" stroke="#8e6bbf" stroke-width="14"/><circle cx="550" cy="324" r="8" fill="#f1c8a0"/><text x="500" y="326" font-size="66" class="e">👵</text>'],
 };
 
+// Lets another drawing file (gambar-sda.js) add its drawings to the same map.
+export const tambahGambar = (lain) => Object.assign(GB, lain);
+
 const NS = 'http://www.w3.org/2000/svg';
 
 // One drawing as an inline SVG. The size comes from CSS; `--w` keeps the width
