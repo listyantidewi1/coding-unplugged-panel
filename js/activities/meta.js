@@ -2,45 +2,45 @@
 export const PENGANTAR = {
  "paud-01-pola": [
   "<i>Dibacakan oleh orang dewasa:</i>",
-  "Minggu depan sekolah kita berulang tahun. Bu Guru sedang menghias kelas dengan rangkaian bendera kertas. Bentuk benderanya bulat dan segitiga, dipasang bergantian: bulat, segitiga, bulat, segitiga. Susunan yang berulang seperti itu namanya <b>pola</b>.",
-  "Rangkaian bendera itu belum selesai, dan ada satu bendera yang terpasang keliru. Kalau kita tahu polanya, kita bisa menebak bendera apa yang harus dipasang berikutnya. Komputer juga pandai mencari pola. Dengan pola, komputer bisa menebak apa yang akan datang berikutnya.",
-  "Ayo bantu Bu Guru! Kita lanjutkan polanya, cari bentuk yang tidak sesuai, lalu buat pola kita sendiri."
+  "Minggu depan, sekolah kita berulang tahun. Bu Guru sedang menghias kelas dengan rangkaian bendera kertas. Ada bendera yang bulat, dan ada bendera yang berbentuk segitiga. Bendera itu dipasang bergantian, yaitu bulat, segitiga, bulat, segitiga. Susunan yang berulang seperti itu disebut <b>pola</b>.",
+  "Rangkaian bendera itu belum selesai. Ada juga satu bendera yang terpasang keliru. Kalau kita tahu polanya, kita bisa menebak bendera yang harus dipasang berikutnya. Komputer juga pandai mencari pola. Dengan pola, komputer bisa menebak hal yang akan datang berikutnya.",
+  "Ayo, kita bantu Bu Guru! Kita lanjutkan polanya, lalu kita cari bentuk yang tidak sesuai. Setelah itu, kita buat pola kita sendiri."
  ],
  "paud-02-kelompok": [
   "<i>Dibacakan oleh orang dewasa:</i>",
-  "Jam bermain sudah selesai. Mainan di sudut bermain berserakan di lantai: ada bola, mobil-mobilan, balok, dan boneka. Bu Guru menyiapkan keranjang supaya besok pagi mainan mudah dicari.",
-  "Supaya rapi, mainan harus dikelompokkan. Caranya, kita perhatikan satu ciri saja, misalnya warnanya, dan tidak usah memikirkan ciri yang lain. Komputer juga mengelompokkan isinya dengan cara seperti ini. Foto dikumpulkan dengan foto, lagu dengan lagu, supaya cepat ditemukan.",
-  "Ayo bantu membereskan mainan! Kita kelompokkan mainan menurut warna, lalu dengan cara lain, kemudian kita tebak aturan sebuah keranjang."
+  "Jam bermain sudah selesai. Mainan di sudut bermain berserakan di lantai. Ada bola, mobil-mobilan, balok, dan boneka. Bu Guru menyiapkan keranjang supaya besok pagi mainan mudah dicari.",
+  "Supaya rapi, mainan harus dikelompokkan. Caranya, kita perhatikan satu ciri saja, misalnya warnanya. Ciri yang lain tidak usah kita pikirkan dulu. Komputer juga mengelompokkan isinya dengan cara seperti ini. Foto dikumpulkan dengan foto, dan lagu dikumpulkan dengan lagu. Dengan begitu, isinya cepat ditemukan.",
+  "Ayo, kita bantu membereskan mainan! Pertama, kita kelompokkan mainan menurut warnanya. Lalu, kita kelompokkan dengan cara lain. Setelah itu, kita tebak aturan sebuah keranjang."
  ],
  "paud-03-langkah": [
   "<i>Dibacakan oleh orang dewasa:</i>",
-  "Setiap pagi Dika bersiap berangkat ke sekolah. Ia ingin memakai sepatu sendiri tanpa dibantu Ibu. Ternyata memakai sepatu bukan satu pekerjaan saja. Ada beberapa langkah kecil, dan urutannya harus benar. Kalau sepatu dipakai sebelum kaus kaki, wah, repot!",
-  "Pekerjaan besar menjadi mudah kalau kita pecah menjadi langkah-langkah kecil. Komputer juga bekerja seperti itu. Pekerjaan yang besar dipecah menjadi langkah kecil, lalu dikerjakan satu per satu.",
-  "Ayo bantu Dika! Kita urutkan langkah memakai sepatu, cari langkah yang hilang saat mencuci tangan, lalu gambar langkah-langkah membereskan mainan."
+  "Setiap pagi, Dika bersiap untuk berangkat ke sekolah. Ia ingin memakai sepatu sendiri tanpa dibantu Ibu. Ternyata, memakai sepatu bukan hanya satu pekerjaan. Ada beberapa langkah kecil, dan urutannya harus benar. Kalau sepatu dipakai sebelum kaus kaki, wah, repot!",
+  "Pekerjaan yang besar menjadi mudah kalau kita pecah menjadi langkah-langkah kecil. Komputer juga bekerja seperti itu. Pekerjaan yang besar dipecah menjadi langkah-langkah kecil, lalu dikerjakan satu per satu.",
+  "Ayo, kita bantu Dika! Pertama, kita urutkan langkah memakai sepatu. Lalu, kita cari langkah yang hilang saat mencuci tangan. Setelah itu, kita gambar langkah-langkah membereskan mainan."
  ],
  "paud-04-antar-ayam": [
   "<i>Dibacakan oleh orang dewasa:</i>",
-  "Di halaman belakang rumah Nenek ada seekor anak ayam kecil berbulu kuning. Sejak pagi ia asyik mencari cacing sampai jauh dari induknya. Sekarang hari sudah sore. Induk ayam menunggu di kandang, tetapi anak ayam lupa jalan pulang.",
-  "Anak ayam hanya bisa berjalan kalau ada yang memberi petunjuk. Petunjuknya berupa <b>kartu panah</b>. Setiap kartu menyuruh anak ayam berjalan satu kotak ke arah panah. Robot dan komputer juga bekerja seperti ini: mereka mengikuti perintah satu per satu, persis seperti yang kita susun.",
-  "Hati-hati, di halaman ada dua ekor kucing. Anak ayam takut kucing, jadi jangan sampai ia lewat kotak kucing, ya. Ayo kita susun kartu panah untuk mengantar anak ayam pulang ke kandang!"
+  "Di halaman belakang rumah Nenek, ada seekor anak ayam kecil berbulu kuning. Sejak pagi, ia asyik mencari cacing sampai jauh dari induknya. Sekarang, hari sudah sore. Induk ayam menunggu di kandang. Sayangnya, anak ayam lupa jalan pulang.",
+  "Anak ayam hanya bisa berjalan kalau ada yang memberi petunjuk. Petunjuknya berupa <b>kartu panah</b>. Setiap kartu menyuruh anak ayam berjalan satu kotak ke arah panah. Robot dan komputer juga bekerja seperti ini. Mereka mengikuti perintah satu per satu, persis seperti yang kita susun.",
+  "Hati-hati, di halaman ada dua ekor kucing. Anak ayam takut pada kucing. Jadi, jangan sampai anak ayam lewat di kotak kucing, ya. Ayo, kita susun kartu panah untuk mengantar anak ayam pulang ke kandang!"
  ],
  "paud-05-kacang-hijau": [
   "<i>Dibacakan oleh orang dewasa:</i>",
-  "Hari ini kelas kita akan menanam kacang hijau di dalam gelas. Bu Guru sudah menyiapkan gelas bening, kapas, air, dan biji kacang hijau. Kalau dirawat setiap hari, biji kecil itu akan tumbuh menjadi kecambah berdaun hijau.",
-  "Menanam ada urutannya. Kapas harus dibasahi dulu, baru biji ditaruh di atasnya. Kalau urutannya tertukar, biji bisa kering dan tidak tumbuh. Komputer juga harus mengerjakan langkah dengan urutan yang benar. Kalau urutannya salah, hasilnya ikut salah.",
-  "Ayo kita cari tahu urutan tumbuhnya kacang hijau, pilih cara menanam yang benar, lalu tanam dan amati kacang hijau kita sendiri selama lima hari."
+  "Hari ini, kelas kita akan menanam kacang hijau di dalam gelas. Bu Guru sudah menyiapkan gelas bening, kapas, air, dan biji kacang hijau. Kalau dirawat setiap hari, biji kecil itu akan tumbuh menjadi kecambah berdaun hijau.",
+  "Menanam juga ada urutannya. Kapas harus dibasahi dulu, baru biji ditaruh di atasnya. Kalau urutannya tertukar, biji bisa kering dan tidak tumbuh. Komputer juga harus mengerjakan langkah dengan urutan yang benar. Kalau urutannya salah, hasilnya ikut salah.",
+  "Ayo, kita cari tahu urutan tumbuhnya kacang hijau. Lalu, kita pilih cara menanam yang benar. Setelah itu, kita tanam dan amati kacang hijau kita sendiri selama lima hari."
  ],
  "paud-06-gerak-ulang": [
   "<i>Dibacakan oleh orang dewasa:</i>",
-  "Setiap pagi sebelum belajar, kita bernyanyi sambil bergerak bersama, misalnya dengan lagu \"Kepala Pundak Lutut Kaki\". Coba perhatikan baik-baik. Ada gerakan yang kita lakukan lagi dan lagi.",
-  "Gerakan yang diulang bisa ditulis dengan singkat. Daripada menggambar tepukan yang sama berkali-kali, kita cukup menulis \"ulangi tiga kali\". Komputer juga memakai perintah <b>ulangi</b> seperti ini, supaya orang tidak perlu menulis perintah yang sama berkali-kali.",
-  "Ayo kita temukan gerakan yang diulang, tulis tepukan dengan kotak \"ulangi\", lalu buat gerakan berulang kita sendiri!"
+  "Setiap pagi sebelum belajar, kita bernyanyi sambil bergerak bersama. Salah satu lagunya adalah \"Kepala Pundak Lutut Kaki\". Coba perhatikan baik-baik. Ada gerakan yang kita lakukan lagi dan lagi.",
+  "Gerakan yang diulang bisa ditulis dengan singkat. Kita tidak perlu menggambar tepukan yang sama berkali-kali. Kita cukup menulis \"ulangi tiga kali\". Komputer juga memakai perintah <b>ulangi</b> seperti ini. Dengan begitu, orang tidak perlu menulis perintah yang sama berkali-kali.",
+  "Ayo, kita cari gerakan yang diulang! Lalu, kita tulis tepukan dengan kotak \"ulangi\". Setelah itu, kita buat gerakan berulang kita sendiri."
  ],
  "paud-07-jika-lampu": [
   "<i>Dibacakan oleh orang dewasa:</i>",
-  "Di dekat sekolah ada jalan raya yang ramai. Di sana ada zebra cross dan lampu penyeberangan yang berganti warna. Kita selalu menyeberang bersama orang dewasa, sambil memperhatikan lampunya.",
-  "Lampu itu memberi kita aturan. <b>Jika</b> lampu merah, <b>maka</b> kita berhenti. Jika lampu hijau, maka kita boleh jalan. Aturan \"jika … maka …\" membuat semua orang tahu apa yang harus dilakukan, sehingga jalan menjadi aman. Komputer juga memakai aturan jika–maka untuk memutuskan apa yang harus dikerjakan.",
-  "Ayo kita pasangkan setiap keadaan dengan tindakan yang tepat, lalu buat aturan jika–maka kita sendiri!"
+  "Di dekat sekolah ada jalan raya yang ramai. Di sana ada <i>zebra cross</i>, yaitu tempat menyeberang yang bergaris putih. Ada juga lampu penyeberangan yang berganti warna. Kita selalu menyeberang bersama orang dewasa sambil memperhatikan lampunya.",
+  "Lampu itu memberi kita aturan. <b>Jika</b> lampu merah, <b>maka</b> kita berhenti. Jika lampu hijau, maka kita boleh berjalan. Dengan aturan \"jika … maka …\", semua orang tahu apa yang harus dilakukan. Jalan pun menjadi aman. Komputer juga memakai aturan jika–maka untuk memutuskan apa yang harus dikerjakannya.",
+  "Ayo, kita pasangkan setiap keadaan dengan tindakan yang tepat! Setelah itu, kita buat aturan jika–maka kita sendiri."
  ],
  "paud-08-ayam-tersesat": [
   "<i>Dibacakan oleh orang dewasa:</i>",
@@ -50,27 +50,27 @@ export const PENGANTAR = {
  ],
  "paud-09-ya-tidak": [
   "<i>Dibacakan oleh orang dewasa:</i>",
-  "Di kelas kita ada permainan tebak benda. Satu anak memikirkan sebuah benda, lalu teman-teman bertanya. Jawabannya hanya boleh \"ya\" atau \"tidak\". Supaya jawabannya bisa dicatat tanpa menulis, kita pakai dua gambar saja: matahari untuk <b>ya</b> dan bulan untuk <b>tidak</b>.",
-  "Dengan tiga pertanyaan, setiap benda mendapat kode dari matahari dan bulan. Komputer menyimpan semua hal dengan cara yang mirip. Ia hanya memakai dua tanda, seperti lampu nyala dan lampu mati. Dengan banyak sekali tanda, komputer bisa menyimpan gambar, lagu, dan cerita.",
-  "Ayo kita isi kode setiap benda, tebak benda dari kodenya, lalu buat kode benda rahasia kita sendiri!"
+  "Di kelas kita ada permainan tebak benda. Satu anak memikirkan sebuah benda, lalu teman-temannya bertanya. Jawabannya hanya boleh \"ya\" atau \"tidak\". Kita ingin mencatat jawabannya tanpa menulis huruf. Jadi, kita pakai dua gambar saja. Matahari berarti <b>ya</b>, dan bulan berarti <b>tidak</b>.",
+  "Dengan tiga pertanyaan, setiap benda mendapat kode dari matahari dan bulan. Komputer menyimpan semua hal dengan cara yang mirip. Komputer hanya memakai dua tanda, seperti lampu yang menyala dan lampu yang mati. Dengan banyak sekali tanda, komputer bisa menyimpan gambar, lagu, dan cerita.",
+  "Ayo, kita isi kode setiap benda! Lalu, kita tebak benda dari kodenya. Setelah itu, kita buat kode untuk benda rahasia kita sendiri."
  ],
  "paud-10-tombol": [
   "<i>Dibacakan oleh orang dewasa:</i>",
-  "Di rumah dan di sekolah ada banyak tombol: di remote televisi, di tablet, dan di telepon genggam. Banyak tombol tidak bertuliskan huruf, hanya bergambar. Walaupun begitu, kita bisa menebak gunanya dari gambarnya, misalnya segitiga kecil untuk memutar video.",
-  "Tombol yang baik membuat siapa saja mudah memakai alat, termasuk adik kecil yang belum bisa membaca dan kakek atau nenek yang sulit membaca tulisan kecil. Orang yang membuat aplikasi komputer harus memikirkan gambar tombol dengan sungguh-sungguh, supaya pemakainya tidak bingung.",
-  "Ayo kita tebak arti setiap tombol, pilih remote yang lebih mudah dipakai, lalu rancang tombol kita sendiri!"
+  "Di rumah dan di sekolah ada banyak tombol. Ada tombol di <i>remote</i> televisi, di tablet, dan di ponsel. Banyak tombol tidak bertuliskan huruf dan hanya bergambar. Walaupun begitu, kita bisa menebak gunanya dari gambarnya. Misalnya, segitiga kecil berarti memutar video.",
+  "Tombol yang baik membuat alat mudah dipakai oleh siapa saja. Adik kecil yang belum bisa membaca pun bisa memakainya. Kakek atau nenek yang sulit membaca tulisan kecil juga bisa. Orang yang membuat aplikasi komputer harus memikirkan gambar tombol dengan sungguh-sungguh. Dengan begitu, pemakainya tidak bingung.",
+  "Ayo, kita tebak arti setiap tombol! Lalu, kita pilih <i>remote</i> yang lebih mudah dipakai. Setelah itu, kita rancang tombol kita sendiri."
  ],
  "paud-11-kalau-bel": [
   "<i>Dibacakan oleh orang dewasa:</i>",
-  "Di sekolah, kita mendengar banyak bunyi. Kalau bel berbunyi, kita masuk kelas atau pulang. Kalau Bu Guru bertepuk tangan, kita diam dan mendengarkan. Kita tidak perlu disuruh satu per satu, karena kita sudah tahu apa yang harus dilakukan ketika bunyi itu terdengar.",
-  "Robot dan komputer juga begitu. Mereka diberi <b>aturan</b>: \"Kalau ada bunyi ini, lakukan gerakan itu.\" Lalu mereka menunggu. Ketika sesuatu terjadi, misalnya tombol ditekan atau bunyi terdengar, barulah mereka bergerak. Kalau tidak terjadi apa-apa, mereka diam saja.",
-  "Ayo kita bermain menjadi Robi, robot kelas kita! Kita dengarkan bunyinya, bergerak sesuai aturan, lalu membuat aturan kita sendiri."
+  "Di sekolah, kita mendengar banyak bunyi. Kalau bel berbunyi, kita masuk kelas atau pulang. Kalau Bu Guru bertepuk tangan, kita diam dan mendengarkan. Kita tidak perlu disuruh satu per satu. Kita sudah tahu apa yang harus dilakukan ketika bunyi itu terdengar.",
+  "Robot dan komputer juga begitu. Mereka diberi <b>aturan</b>, misalnya \"Kalau ada bunyi ini, lakukan gerakan itu.\" Lalu, mereka menunggu. Ketika sesuatu terjadi, barulah mereka bergerak. Misalnya, ada tombol yang ditekan atau ada bunyi yang terdengar. Kalau tidak terjadi apa-apa, mereka diam saja.",
+  "Ayo, kita bermain menjadi Robi, robot kelas kita! Kita dengarkan bunyinya, lalu bergerak sesuai dengan aturan. Setelah itu, kita buat aturan kita sendiri."
  ],
  "paud-12-kalung-manik": [
   "<i>Dibacakan oleh orang dewasa:</i>",
-  "Kelas kita akan membuat kalung manik-manik untuk hadiah Hari Ibu. Bu Guru tidak menggambar setiap kalung satu per satu. Bu Guru cukup menuliskan <b>program kalung</b> dengan kartu: kartu manik merah, kartu manik kuning, dan kartu <b>ulangi</b>. Siapa pun yang membaca program itu akan membuat kalung yang sama persis.",
-  "Komputer juga bekerja seperti itu. Komputer membaca program dan menjalankannya satu per satu, tepat seperti yang tertulis. Kalau programnya salah, hasilnya juga salah, walaupun komputernya bekerja dengan rajin. Karena itu, kita perlu memeriksa hasilnya dan memperbaiki program yang salah.",
-  "Ayo kita jalankan program kalung, cari program yang cocok dengan gambar kalung, perbaiki program yang salah, lalu buat program kalung kita sendiri!"
+  "Kelas kita akan membuat kalung manik-manik untuk hadiah Hari Ibu. Bu Guru tidak menggambar setiap kalung satu per satu. Bu Guru cukup menulis <b>program kalung</b> dengan kartu. Ada kartu manik merah, kartu manik kuning, dan kartu <b>ulangi</b>. Siapa pun yang membaca program itu akan membuat kalung yang sama persis.",
+  "Komputer juga bekerja seperti itu. Komputer membaca program, lalu menjalankannya satu per satu. Komputer menjalankannya tepat seperti yang tertulis. Kalau programnya salah, hasilnya juga salah, walaupun komputer bekerja dengan rajin. Karena itu, kita perlu memeriksa hasilnya dan memperbaiki program yang salah.",
+  "Ayo, kita jalankan program kalung! Lalu, kita cari program yang cocok dengan gambar kalung. Setelah itu, kita perbaiki program yang salah dan buat program kalung kita sendiri."
  ],
  "paud-13-susun-mangkuk": [
   "<i>Dibacakan oleh orang dewasa:</i>",
@@ -218,69 +218,69 @@ export const PENGANTAR = {
   "Di layar, tidak semua gambar aman untuk diketuk. Gambar pilihan Ibu boleh diketuk. Gambar yang asing harus ditanyakan dulu. Ayo, berlatih bersama Zaki!"
  ],
  "sda-01-motif-batik": [
-  "Bu Ratna punya kios kain di pasar. Ia menjual kain batik dan tenun dari berbagai daerah di Nusantara. Setiap kain punya motif yang berulang dari ujung ke ujung. Hari ini ada kain yang sobek di bagian tengah, dan seorang pembeli ingin memesan kain baru dengan motif yang sama persis.",
-  "Untuk memperbaiki kain atau membuat yang baru, kita harus tahu <b>aturan</b> motifnya. Bentuknya boleh berbeda-beda, tetapi aturannya bisa ditulis singkat dengan huruf, misalnya A A B. Komputer juga mencari aturan seperti ini. Dengan aturan yang pendek, komputer bisa menyimpan dan menggambar ulang motif yang panjang.",
-  "Ayo jadi detektif motif! Kita cari bagian yang berulang, tulis aturannya dengan huruf, lalu rancang motif kita sendiri."
+  "Bu Ratna memiliki kios kain di pasar. Ia menjual kain batik dan kain tenun dari berbagai daerah di Nusantara. Setiap kain memiliki motif yang berulang dari ujung ke ujung. Hari ini, ada kain yang sobek di bagian tengah. Selain itu, seorang pembeli ingin memesan kain baru dengan motif yang sama persis.",
+  "Untuk memperbaiki kain atau membuat kain yang baru, kita harus mengetahui <b>aturan</b> motifnya. Bentuknya boleh berbeda-beda, tetapi aturannya bisa ditulis singkat dengan huruf, misalnya A A B. Komputer juga mencari aturan seperti ini. Dengan aturan yang pendek, komputer bisa menyimpan dan menggambar ulang motif yang panjang.",
+  "Ayo, kita menjadi detektif motif! Kita cari bagian yang berulang, lalu kita tulis aturannya dengan huruf. Setelah itu, kita rancang motif kita sendiri."
  ],
  "sda-02-rumah-adat": [
-  "Kelas 2 sedang belajar tentang keragaman budaya Indonesia. Bu Guru menempelkan gambar rumah gadang, rumah adat Minangkabau dari Sumatera Barat, di papan tulis. Atapnya runcing melengkung seperti tanduk kerbau. Kelihatannya rumit sekali untuk digambar.",
-  "Ternyata gambar yang rumit bisa dipecah menjadi bagian-bagian sederhana, yaitu bangun datar: segitiga, persegi, persegi panjang, dan lingkaran. Setelah dipecah, gambar itu mudah dihitung, digambar ulang, atau disusun kembali. Cara ini namanya <b>dekomposisi</b>. Komputer juga memecah pekerjaan yang besar menjadi bagian kecil-kecil, lalu mengerjakan bagian itu satu per satu.",
-  "Ayo kita pecah gambar rumah gadang menjadi bangun datar, susun potongan menjadi rumah baru, lalu gambar rumah adat daerahmu sendiri."
+  "Kelas 2 sedang belajar tentang keragaman budaya Indonesia. Bu Guru menempelkan gambar rumah gadang di papan tulis. Rumah gadang adalah rumah adat Minangkabau dari Sumatera Barat. Atapnya runcing dan melengkung seperti tanduk kerbau. Gambar itu kelihatannya rumit sekali.",
+  "Ternyata, gambar yang rumit bisa dipecah menjadi bagian-bagian yang sederhana. Bagian itu adalah bangun datar, yaitu segitiga, persegi, persegi panjang, dan lingkaran. Setelah dipecah, gambar itu mudah dihitung, digambar ulang, atau disusun kembali. Cara ini disebut <b>dekomposisi</b>. Komputer juga memecah pekerjaan yang besar menjadi bagian-bagian kecil. Lalu, komputer mengerjakan bagian itu satu per satu.",
+  "Ayo, kita pecah gambar rumah gadang menjadi bangun datar! Lalu, kita susun potongannya menjadi rumah baru. Setelah itu, gambarlah rumah adat dari daerahmu sendiri."
  ],
  "sda-03-rumah-nenek": [
-  "Hari Minggu, Sari mau ke rumah Nenek di ujung kampung. Ibu menitip pesan: \"Mampir ke warung dulu, ya, beli gula untuk Nenek.\" Di kampung Sari ada sawah dan sungai. Sawah tidak boleh diinjak, dan sungai hanya bisa diseberangi lewat jembatan.",
-  "Sari ingin menuliskan jalannya di kertas supaya adiknya juga bisa mengikutinya kapan-kapan. Petunjuknya ditulis dengan panah, satu panah untuk satu langkah. Kumpulan petunjuk yang diikuti langkah demi langkah seperti ini disebut <b>algoritma</b>. Kalau ditulis untuk komputer atau robot, namanya <b>program</b>. Jalan ke satu tempat bisa lebih dari satu, dan ada yang lebih pendek.",
-  "Ayo kita tulis panah dari rumah Sari ke warung lalu ke rumah Nenek, bandingkan dengan jalan temanmu, dan ikuti program Kakak."
+  "Pada hari Minggu, Sari mau pergi ke rumah Nenek di ujung kampung. Ibu menitip pesan, \"Mampir ke warung dulu, ya. Tolong beli gula untuk Nenek.\" Di kampung Sari, ada sawah dan sungai. Sawah tidak boleh diinjak. Sungai hanya bisa diseberangi lewat jembatan.",
+  "Sari ingin menuliskan jalannya di kertas supaya adiknya juga bisa mengikutinya kapan-kapan. Petunjuknya ditulis dengan panah. Satu panah berarti satu langkah. Kumpulan petunjuk yang diikuti langkah demi langkah seperti ini disebut <b>algoritma</b>. Kalau ditulis untuk komputer atau robot, algoritma disebut <b>program</b>. Jalan ke satu tempat bisa lebih dari satu, dan ada jalan yang lebih pendek.",
+  "Ayo, kita tulis panah dari rumah Sari ke warung, lalu ke rumah Nenek! Setelah itu, bandingkan jalanmu dengan jalan temanmu. Terakhir, ikuti program buatan Kakak."
  ],
  "sda-04-resep": [
-  "Siang ini Pak Joko kedatangan tamu dari desa sebelah. Hari sangat panas, jadi Pak Joko ingin menyuguhkan es teh manis. Ia punya kartu resep bergambar, tetapi kartu-kartu itu jatuh dan tercampur. Sekarang Pak Joko bingung, langkah mana yang harus dikerjakan lebih dulu.",
-  "Dalam resep, urutan langkah sangat penting. Ada langkah yang tidak boleh tertukar, dan ada juga langkah yang boleh ditukar tanpa mengubah hasil. Komputer bekerja dengan mengikuti petunjuk yang disebut <b>program</b>. Seperti orang yang membaca resep, komputer menjalankan petunjuk itu <b>persis</b> sesuai urutannya, tanpa menebak maksud kita.",
-  "Ayo bantu Pak Joko mengurutkan kartu resepnya, pikirkan apa yang terjadi kalau urutannya diubah, lalu tulis petunjukmu sendiri dan uji pada temanmu."
+  "Siang ini, Pak Joko kedatangan tamu dari desa sebelah. Hari sangat panas. Karena itu, Pak Joko ingin menyuguhkan es teh manis. Ia memiliki kartu resep bergambar, tetapi kartu-kartu itu jatuh dan tercampur. Sekarang, Pak Joko bingung. Langkah mana yang harus dikerjakan lebih dulu?",
+  "Dalam resep, urutan langkah sangat penting. Ada langkah yang tidak boleh tertukar. Ada juga langkah yang boleh ditukar tanpa mengubah hasilnya. Komputer bekerja dengan mengikuti petunjuk yang disebut <b>program</b>. Seperti orang yang membaca resep, komputer menjalankan petunjuk itu <b>persis</b> sesuai dengan urutannya. Komputer tidak menebak maksud kita.",
+  "Ayo, bantu Pak Joko mengurutkan kartu resepnya! Lalu, pikirkan apa yang terjadi kalau urutannya diubah. Setelah itu, tulis petunjukmu sendiri dan ujilah petunjuk itu bersama temanmu."
  ],
  "sda-05-senam-pagi": [
-  "Setiap Jumat pagi, semua murid berkumpul di lapangan untuk senam bersama. Bu Guru menuliskan urutan gerakannya di papan tulis supaya semua kelas bisa berlatih. Masalahnya, banyak gerakan yang sama: tangan ke atas, tangan ke samping, lalu tangan ke atas lagi, terus begitu. Papan tulis sampai penuh, dan murid sering salah menghitung.",
-  "Gerakan yang sama tidak perlu ditulis berkali-kali. Kita cukup menulisnya sekali di dalam kurung, lalu menulis berapa kali gerakan itu diulang. Cara ini namanya <b>perulangan</b>. Pembuat program komputer selalu memakainya, karena komputer sering harus mengerjakan hal yang sama ratusan kali.",
-  "Ayo bantu Bu Guru meringkas gerakan senam dengan blok <b>ulangi</b>, ubah blok ulangi menjadi gerakan panjang, lalu buat senam kita sendiri."
+  "Setiap Jumat pagi, semua murid berkumpul di lapangan untuk senam bersama. Bu Guru menuliskan urutan gerakannya di papan tulis supaya semua kelas bisa berlatih. Masalahnya, banyak gerakan yang sama. Tangan ke atas, tangan ke samping, lalu tangan ke atas lagi, begitu seterusnya. Papan tulis menjadi penuh, dan murid sering salah menghitung.",
+  "Gerakan yang sama tidak perlu ditulis berkali-kali. Kita cukup menulisnya sekali di dalam kurung. Lalu, kita menulis berapa kali gerakan itu diulang. Cara ini disebut <b>perulangan</b>. Pembuat program komputer selalu memakai cara ini. Komputer memang sering harus mengerjakan hal yang sama ratusan kali.",
+  "Ayo, bantu Bu Guru meringkas gerakan senam dengan blok <b>ulangi</b>! Lalu, ubah blok ulangi menjadi gerakan yang panjang. Setelah itu, kita buat senam kita sendiri."
  ],
  "sda-06-jika-hujan": [
-  "Dimas murid kelas 2. Setiap pagi, sebelum berangkat ke sekolah, ia harus memutuskan beberapa hal. Perlu membawa payung atau cukup memakai topi? Sempat sarapan dulu atau tidak? Hari ini perlu membawa baju olahraga atau buku gambar? Supaya tidak ada yang terlupa, Ibu membuatkan Dimas tiga <b>gerbang keputusan</b>.",
-  "Di setiap gerbang ada satu pertanyaan. Jika jawabannya YA, Dimas melakukan satu hal. Jika TIDAK, ia melakukan hal yang lain. Komputer juga memutuskan dengan cara ini, misalnya lampu taman yang menyala jika hari sudah gelap. Aturan \"jika … maka …, jika tidak …\" membuat komputer tahu apa yang harus dikerjakan dalam setiap keadaan.",
-  "Ayo kita ikuti gerbang keputusan Dimas pada hari yang berbeda, tebak keadaannya dari apa yang ia lakukan, lalu tulis aturanmu sendiri."
+  "Dimas adalah murid kelas 2. Setiap pagi sebelum berangkat ke sekolah, Dimas harus memutuskan beberapa hal. Apakah ia perlu membawa payung atau cukup memakai topi? Apakah ia sempat sarapan dulu? Apakah hari ini ia perlu membawa baju olahraga atau buku gambar? Supaya tidak ada yang terlupa, Ibu membuatkan Dimas tiga <b>gerbang keputusan</b>.",
+  "Di setiap gerbang ada satu pertanyaan. Jika jawabannya YA, Dimas melakukan satu hal. Jika jawabannya TIDAK, Dimas melakukan hal yang lain. Komputer juga memutuskan dengan cara ini. Misalnya, lampu taman menyala jika hari sudah gelap. Aturan seperti ini berbunyi \"jika … maka …, jika tidak …\". Dengan aturan ini, komputer tahu apa yang harus dikerjakan dalam setiap keadaan.",
+  "Ayo, ikuti gerbang keputusan Dimas pada hari yang berbeda! Lalu, tebak keadaan harinya dari hal yang Dimas lakukan. Setelah itu, tulis aturanmu sendiri."
  ],
  "sda-07-rute-salah": [
-  "Sari tinggal di kampung yang dilewati sawah dan sungai. Untuk pergi ke rumah Nenek, ia biasa mampir dulu ke warung. Tiga teman Sari, yaitu Bayu, Citra, dan Dodi, ikut menuliskan program panah untuk jalan itu. Sayangnya, ketika programnya dicoba, ada yang membuat Sari tercebur ke sawah, ada yang membuatnya tercebur ke sungai, dan ada yang berhenti sebelum sampai.",
-  "Kesalahan di dalam program disebut <i>bug</i>. Mencari dan memperbaiki <i>bug</i> disebut <b>debugging</b>. Pembuat program yang hebat pun sering membuat <i>bug</i>. Yang penting, mereka tahu cara menemukannya: menjalankan program langkah demi langkah sampai bertemu langkah pertama yang salah, lalu menguji lagi setelah diperbaiki.",
-  "Ayo jadi pemburu <i>bug</i>! Kita jalankan setiap program dengan jari, temukan panah yang salah, perbaiki, lalu buat teka-teki <i>bug</i> untuk temanmu."
+  "Sari tinggal di kampung yang dilewati sawah dan sungai. Saat pergi ke rumah Nenek, Sari biasa mampir dulu ke warung. Tiga teman Sari, yaitu Bayu, Citra, dan Dodi, menulis program panah untuk jalan itu. Sayangnya, ketiga program itu salah. Ada program yang membuat Sari tercebur ke sawah. Ada program yang membuat Sari tercebur ke sungai. Ada juga program yang berhenti sebelum Sari sampai.",
+  "Kesalahan di dalam program disebut <i>bug</i>. Kegiatan mencari dan memperbaiki <i>bug</i> disebut <b><i>debugging</i></b>. Pembuat program yang hebat pun sering membuat <i>bug</i>. Namun, mereka tahu cara menemukannya. Mereka menjalankan program langkah demi langkah sampai bertemu langkah pertama yang salah. Setelah memperbaiki langkah itu, mereka menguji programnya lagi dari awal.",
+  "Ayo, jadilah pemburu <i>bug</i>! Lalu, jalankan setiap program dengan jari dan temukan panah yang salah. Setelah itu, perbaiki panah itu dan buat teka-teki <i>bug</i> untuk temanmu."
  ],
  "sda-08-timbangan": [
-  "Setiap pagi Pak Darto membuka kios beras di pasar. Pembeli datang silih berganti. Ada yang membeli 3 kg, ada yang 6 kg, ada juga yang membeli 12 kg sekaligus untuk hajatan.",
-  "Pak Darto menimbang beras dengan timbangan dua lengan. Beras ditaruh di satu sisi dan anak timbangan di sisi lain. Kalau kedua sisi seimbang, berat berasnya pas. Anehnya, Pak Darto hanya punya empat anak timbangan: <b>8 kg, 4 kg, 2 kg, dan 1 kg</b>, masing-masing hanya satu. Kok bisa ia menimbang beras berapa saja, dari 1 kg sampai 15 kg?",
-  "Ternyata ada rahasianya. Rahasia yang sama dipakai komputer untuk menyimpan angka hanya dengan dua tanda, yaitu <b>1</b> dan <b>0</b>. Ayo bantu Pak Darto menimbang, lalu temukan rahasianya!"
+  "Setiap pagi, Pak Darto membuka kios beras di pasar. Pembeli datang silih berganti. Ada pembeli yang membeli 3 kg beras. Ada juga yang membeli 6 kg. Ada pula yang membeli 12 kg sekaligus untuk hajatan.",
+  "Pak Darto menimbang beras dengan timbangan dua lengan. Beras ditaruh di satu sisi, dan anak timbangan ditaruh di sisi lain. Kalau kedua sisi seimbang, berat berasnya sudah pas. Anehnya, Pak Darto hanya memiliki empat anak timbangan. Beratnya <b>8 kg, 4 kg, 2 kg, dan 1 kg</b>. Setiap anak timbangan hanya ada satu. Namun, ia bisa menimbang beras dari 1 kg sampai 15 kg. Bagaimana caranya?",
+  "Ternyata, ada rahasianya. Komputer memakai rahasia yang sama untuk menyimpan angka. Komputer hanya memakai dua tanda, yaitu <b>1</b> dan <b>0</b>. Ayo, bantu Pak Darto menimbang beras! Lalu, baca catatan Pak Darto. Setelah itu, temukan rahasianya."
  ],
  "sda-09-gambar-rahasia": [
-  "Rina dan sepupunya, Wulan, tinggal berjauhan di dua pulau yang berbeda. Setiap Minggu mereka bertelepon. Suatu hari Rina ingin menunjukkan gambar yang baru ia buat. Masalahnya, lewat telepon Wulan hanya bisa mendengar suara Rina. Gambarnya tidak bisa terlihat. Bagaimana caranya?",
-  "Rina punya ide. Gambarnya dibuat di kisi kotak-kotak. Setiap kotak hitam ia sebut <b>1</b>, setiap kotak putih ia sebut <b>0</b>. Wulan tinggal mewarnai kisinya sesuai angka yang ia dengar. Layar telepon dan komputer bekerja dengan cara yang mirip. Layar tersusun dari titik-titik kecil bernama <b>piksel</b>, dan setiap gambar disimpan sebagai deretan angka.",
-  "Ayo kita pecahkan kode gambar rahasia dari Rina, lalu buat gambar dan kode kita sendiri untuk ditebak teman."
+  "Rina dan sepupunya, Wulan, tinggal berjauhan di dua pulau yang berbeda. Setiap hari Minggu, mereka bertelepon. Suatu hari, Rina ingin menunjukkan gambar yang baru ia buat. Masalahnya, lewat telepon Wulan hanya bisa mendengar suara Rina. Wulan tidak bisa melihat gambar itu. Bagaimana caranya?",
+  "Rina memiliki ide. Ia membuat gambarnya di kisi kotak-kotak. Setiap kotak hitam ia sebut <b>1</b>, dan setiap kotak putih ia sebut <b>0</b>. Wulan tinggal mewarnai kisinya sesuai dengan angka yang ia dengar. Layar ponsel dan komputer bekerja dengan cara yang mirip. Layar tersusun dari titik-titik kecil yang bernama <b>piksel</b>. Setiap gambar disimpan sebagai deretan angka.",
+  "Ayo, pecahkan kode gambar rahasia dari Rina! Lalu, buat gambarmu sendiri di kisi kosong. Setelah itu, tulis kodenya supaya temanmu bisa menebak gambar itu."
  ],
  "sda-10-tabel-hewan": [
-  "Kebun binatang mini di pinggir kota baru saja kedatangan sembilan hewan. Pak Agus, petugas di sana, harus menyiapkan tempat untuk mereka. Hewan berkaki empat perlu kandang berpagar, hewan bersayap perlu kandang berjaring, dan hewan air perlu kolam. Pak Agus juga harus melapor kepada kepala kebun binatang berapa tempat yang perlu disiapkan.",
-  "Supaya tidak bingung, data hewan harus dikelompokkan dan dicatat dalam tabel. Dari tabel, kita bisa membuat piktogram dan menjawab pertanyaan dengan cepat. Komputer juga menyimpan data dalam tabel, sehingga orang mudah menemukan dan membandingkan data.",
-  "Ayo bantu Pak Agus mengelompokkan hewan, membuat piktogram, membaca datanya, dan memutuskan tempat untuk hewan yang baru datang."
+  "Kebun binatang mini di pinggir kota baru saja kedatangan sembilan hewan. Pak Agus, petugas di sana, harus menyiapkan tempat untuk hewan-hewan itu. Hewan berkaki empat memerlukan kandang berpagar. Hewan bersayap memerlukan kandang berjaring. Hewan air memerlukan kolam. Pak Agus juga harus melaporkan jumlah tempat itu kepada kepala kebun binatang.",
+  "Supaya tidak bingung, Pak Agus harus mengelompokkan data hewan dan mencatatnya dalam tabel. Dari tabel itu, kita bisa membuat piktogram dan menjawab pertanyaan dengan cepat. Piktogram adalah diagram yang memakai gambar. Komputer juga menyimpan data dalam tabel. Dengan tabel, orang mudah menemukan dan membandingkan data.",
+  "Ayo, bantu Pak Agus mengelompokkan hewan! Lalu, buat piktogram dan baca datanya. Setelah itu, putuskan tempat untuk hewan yang baru datang."
  ],
  "sda-11-cari-halaman": [
-  "Di pojok baca kelas 3 ada buku cerita rakyat yang tebal sekali, lebih dari 100 halaman. Bu Guru sering berkata, \"Buka halaman 63, ya,\" lalu menunggu semua murid menemukannya. Ada murid yang membalik halaman satu per satu dari depan, sehingga lama sekali. Ada juga yang langsung menemukannya hanya dengan beberapa kali membuka buku.",
-  "Apa rahasianya? Nomor halaman buku selalu <b>berurutan</b>. Kalau kita membuka buku di tengah, kita langsung tahu apakah halaman yang dicari ada di bagian depan atau di bagian belakang. Komputer memakai cara yang sama untuk mencari satu nama di antara ribuan nama yang sudah diurutkan, sehingga pencariannya selesai dalam sekejap.",
-  "Ayo kita cari beberapa halaman dengan bukaan sesedikit mungkin, lalu bandingkan dengan cara membalik satu per satu."
+  "Di pojok baca kelas 3 ada buku cerita rakyat yang tebal sekali. Tebalnya lebih dari 100 halaman. Bu Guru sering berkata, \"Buka halaman 63, ya,\" lalu menunggu semua murid menemukannya. Ada murid yang membalik halaman satu per satu dari depan. Cara itu lama sekali. Ada juga murid yang menemukan halaman itu hanya dengan beberapa kali membuka buku.",
+  "Apa rahasianya? Nomor halaman buku selalu <b>berurutan</b>. Saat membuka buku di tengah, kita langsung tahu letak halaman yang dicari. Halaman itu ada di bagian depan atau di bagian belakang. Komputer memakai cara yang sama untuk mencari satu nama di antara ribuan nama. Syaratnya, nama-nama itu sudah diurutkan. Dengan cara ini, pencarian selesai dalam sekejap.",
+  "Ayo, cari beberapa halaman dengan bukaan sesedikit mungkin! Lalu, bandingkan cara itu dengan cara membalik halaman satu per satu. Setelah itu, jelaskan mengapa membuka buku di tengah lebih cepat."
  ],
  "sda-12-baris-upacara": [
-  "Setiap Senin pagi sekolah mengadakan upacara bendera. Pak Guru ingin barisan kelas 3 rapi, dari yang <b>paling pendek di kiri</b> sampai <b>paling tinggi di kanan</b>. Tetapi anak-anak sudah berdiri acak, dan upacara sebentar lagi dimulai. Kalau semua anak bergerak sendiri-sendiri, barisan malah menjadi kacau.",
-  "Pak Guru punya akal. Ia memberi satu aturan sederhana yang diulang-ulang, yaitu membandingkan dua anak yang bersebelahan. Aturan sesederhana itu ternyata pasti membuat barisan urut. Komputer juga mengurutkan data dengan aturan yang diulang, misalnya mengurutkan nilai ulangan atau daftar nama dari A sampai Z.",
-  "Ayo kita jalankan aturan Pak Guru putaran demi putaran, hitung pertukarannya, dan temukan apa yang selalu terjadi setelah putaran pertama."
+  "Setiap Senin pagi, sekolah mengadakan upacara bendera. Pak Guru ingin barisan kelas 3 rapi. Urutannya dari yang <b>paling pendek di kiri</b> sampai yang <b>paling tinggi di kanan</b>. Namun, anak-anak sudah berdiri acak, dan upacara sebentar lagi dimulai. Kalau semua anak bergerak sendiri-sendiri, barisan malah menjadi kacau.",
+  "Pak Guru memiliki akal. Ia memberi satu aturan sederhana yang diulang-ulang. Aturan itu adalah membandingkan dua anak yang bersebelahan. Ternyata, aturan sesederhana itu pasti membuat barisan menjadi urut. Komputer juga mengurutkan data dengan aturan yang diulang. Contohnya, komputer mengurutkan nilai ulangan atau daftar nama dari A sampai Z.",
+  "Ayo, jalankan aturan Pak Guru putaran demi putaran! Lalu, hitung pertukarannya. Setelah itu, temukan hal yang selalu terjadi setelah putaran pertama."
  ],
  "sda-13-tombol-lift": [
-  "Perpustakaan kota punya gedung baru berlantai empat. Ruang buku anak ada di lantai 3. Sayangnya, banyak pengunjung bingung memakai lift-nya. Ada yang salah menekan tombol lantai. Ada yang ingin menahan pintu untuk neneknya, tetapi malah menekan tombol tutup pintu. Petugas perpustakaan pun meminta bantuan anak-anak untuk merancang panel tombol yang lebih mudah dipakai.",
-  "Tombol, layar, dan gambar yang kita tekan pada sebuah alat disebut <b>antarmuka</b>. Antarmuka yang baik membuat semua orang langsung paham tanpa perlu bertanya. Orang yang membuat aplikasi komputer dan telepon genggam juga merancang, menguji, dan memperbaiki antarmuka berkali-kali supaya pemakainya tidak bingung.",
-  "Ayo kita cari apa yang membingungkan di panel lift, rancang panel yang lebih baik, lalu uji rancanganmu pada teman."
+  "Perpustakaan kota memiliki gedung baru berlantai empat. Ruang buku anak ada di lantai 3. Sayangnya, banyak pengunjung bingung saat memakai liftnya. Ada pengunjung yang salah menekan tombol lantai. Ada juga yang ingin menahan pintu untuk neneknya, tetapi malah menekan tombol tutup pintu. Oleh karena itu, petugas perpustakaan meminta bantuan anak-anak. Mereka diminta merancang panel tombol yang lebih mudah dipakai.",
+  "Tombol, layar, dan gambar yang kita tekan pada sebuah alat disebut <b>antarmuka</b>. Antarmuka yang baik membuat semua orang langsung paham tanpa perlu bertanya. Pembuat aplikasi komputer dan ponsel juga merancang, menguji, dan memperbaiki antarmuka berkali-kali. Tujuannya adalah supaya pemakai tidak bingung.",
+  "Ayo, cari hal yang membingungkan di panel lift! Lalu, rancang panel yang lebih baik. Setelah itu, uji rancanganmu bersama teman."
  ],
  "sda-14-tanam-padi": [
   "Musim tanam sudah tiba di Desa Sukamakmur (rekaan). Pak Darto harus menanam bibit padi di banyak petak sawah. Biasanya, beliau menanam sambil membungkuk dari pagi sampai siang. Karena itu, tahun ini beliau mencoba memakai robot penanam padi milik kelompok tani. Robot itu hanya mengerti perintah dari kartu. Kartu <b>MAJU</b> menyuruh robot pindah satu petak ke depan. Kartu <b>TANAM</b> menyuruh robot menanam satu bibit di petak tempat ia berada.",
@@ -288,14 +288,14 @@ export const PENGANTAR = {
   "Ayo, tulis program untuk robot itu. Ringkas programnya dengan kartu ULANGI, lalu hitung bibit yang ditanam. Setelah itu, temukan kesalahan pada program yang membuat ada petak yang terlewat."
  ],
  "sda-15-gambar-perintah": [
-  "Kelas 2 sedang menyiapkan lomba menggambar untuk peringatan Hari Kemerdekaan. Pak Guru punya ide seru: gambarnya tidak dibuat dengan tangan bebas, tetapi oleh <b>pensil robot</b> yang berjalan di kertas berpetak. Pensil robot hanya bergerak kalau diberi perintah, misalnya \"➡️ 3\", yang artinya bergerak ke kanan 3 kotak sambil menggambar garis.",
-  "Dulu kita menulis satu panah untuk setiap langkah. Kalau garisnya panjang, panahnya banyak sekali dan mudah salah hitung. Sekarang angka di samping panah memberi tahu berapa kotak pensil harus bergerak. Angka seperti ini membuat program lebih pendek dan mudah diubah. Pemrogram komputer juga memakai perintah dengan angka untuk menggambar di layar.",
-  "Ayo jalankan perintah untuk menggambar persegi, tangga, dan huruf, pelajari kapan pensil harus diangkat, lalu tulis program untuk gambar bendera."
+  "Kelas 2 sedang menyiapkan lomba menggambar untuk peringatan Hari Kemerdekaan. Pak Guru memiliki ide yang seru. Gambarnya tidak dibuat dengan tangan bebas. Gambar itu dibuat oleh <b>pensil robot</b> yang berjalan di kertas berpetak. Pensil robot hanya bergerak kalau diberi perintah, misalnya \"➡️ 3\". Perintah itu berarti pensil bergerak ke kanan 3 kotak sambil menggambar garis.",
+  "Dulu, kita menulis satu panah untuk setiap langkah. Kalau garisnya panjang, panahnya banyak sekali dan kita mudah salah hitung. Sekarang, angka di samping panah menunjukkan berapa kotak pensil harus bergerak. Angka seperti ini membuat program lebih pendek dan lebih mudah diubah. Pemrogram komputer juga memakai perintah dengan angka untuk menggambar di layar.",
+  "Ayo, jalankan perintah untuk menggambar persegi, tangga, dan huruf! Lalu, pelajari kapan pensil harus diangkat. Setelah itu, tulis program untuk gambar bendera."
  ],
  "sda-16-gerak-bernama": [
-  "Kelas 3 akan menampilkan senam kreasi di pentas seni akhir semester. Bu Guru menuliskan urutan gerakannya di karton besar. Ternyata ada rangkaian gerakan yang muncul berkali-kali, misalnya tangan ke atas, kaki dibuka, lalu tepuk. Setiap kali rangkaian itu muncul, Bu Guru harus menulis ketiga gerakannya lagi, dan kartonnya cepat penuh.",
-  "Bu Guru lalu memberi nama pada rangkaian itu: <b>Bintang</b>. Artinya cukup ditulis sekali. Setelah itu, setiap kali ada tulisan \"Bintang\", semua murid tahu harus melakukan ketiga gerakannya. Pemrogram komputer juga memberi nama pada sekumpulan perintah. Kumpulan perintah yang diberi nama disebut <b>prosedur</b>. Kalau isinya perlu diubah, cukup diubah di satu tempat.",
-  "Ayo jalankan tarian yang memakai gerakan bernama, hitung gerakan yang dihemat, ubah arti sebuah gerakan, lalu buat gerakan bernamamu sendiri."
+  "Kelas 3 akan menampilkan senam kreasi di pentas seni akhir semester. Bu Guru menuliskan urutan gerakannya di karton besar. Ternyata, ada rangkaian gerakan yang muncul berkali-kali. Contohnya adalah tangan ke atas, kaki dibuka, lalu tepuk. Setiap kali rangkaian itu muncul, Bu Guru harus menulis ketiga gerakannya lagi. Akibatnya, kartonnya cepat penuh.",
+  "Bu Guru lalu memberi nama <b>Bintang</b> pada rangkaian itu. Arti nama itu cukup ditulis sekali. Setelah itu, setiap kali ada tulisan \"Bintang\", semua murid melakukan ketiga gerakannya. Pemrogram komputer juga memberi nama pada sekumpulan perintah. Kumpulan perintah yang diberi nama disebut <b>prosedur</b>. Kalau isinya perlu diubah, pemrogram cukup mengubahnya di satu tempat.",
+  "Ayo, jalankan tarian yang memakai gerakan bernama dan hitung kartu yang dihemat! Lalu, ubah arti sebuah gerakan. Setelah itu, buat gerakan bernamamu sendiri."
  ],
  "sda-17-antre-puskesmas": [
   "Pagi ini, Deni batuk. Ibu mengajaknya ke puskesmas di Desa Sukamakmur (rekaan). Ternyata, ruang tunggu sudah ramai. Di dekat pintu masuk, ada kotak berisi kartu nomor antrean. Setiap pasien yang datang mengambil satu kartu, lalu duduk di bangku.",
