@@ -241,6 +241,10 @@ const FILES = [
   'js/activities/sdl-46-sandiwara-radio.js',
   'js/activities/sdl-47-jalur-evakuasi.js',
   'js/activities/sdl-48-hadiah-palsu.js',
+  'js/activities/sdl-49-takaran-bubur.js',
+  'js/activities/sdl-50-sambung-kalimat.js',
+  'js/activities/sdl-51-akuarium.js',
+  'js/activities/sdl-52-dua-keran.js',
   'js/activities/sdl-kit.js',
   'js/activities/sma-54-rapikan-kode.js',
 ];
