@@ -94,7 +94,7 @@ export function checkScreen(scr, ids) {
 
 // A first-draft paper prototype with the usual flaws, used for scenario tests.
 export const DRAFT = {
-  beranda: { title: 'Bank Sampah Sukamakmur', body: ['Selamat datang'], go: [['☰', 'menu', 'ikon'], ['＋ Catat setoran', 'catat']] },
+  beranda: { title: 'Bank Sampah Sukaharum', body: ['Selamat datang'], go: [['☰', 'menu', 'ikon'], ['＋ Catat setoran', 'catat']] },
   menu: { title: 'Menu', body: [], go: [['Pengaturan', 'atur'], ['Saldo', 'saldo'], ['Rekap', 'rekap'], ['← Kembali', 'beranda']] },
   saldo: { title: 'Saldo', body: ['Mbah Sumi · Rp48.500', 'tgl 14/9 botol 3 kg Rp9.000 · tgl 7/9 kardus 2 kg Rp3.000'], small: true, go: [['← Kembali', 'menu']] },
   catat: { title: 'Catat setoran', body: ['Nasabah: Pak Wiryo', 'Jenis: kardus', 'Berat: 2,5 kg'], go: [['Simpan', 'tersimpan'], ['← Kembali', 'beranda']] },
@@ -182,7 +182,7 @@ const KRITERIA = [['masalah', 'Masalah jelas'], ['prototipe', 'Prototipe menjawa
 // The improved prototype after the cross test.
 export const BETTER = {
   ...DRAFT,
-  beranda: { title: 'Bank Sampah Sukamakmur', body: [], go: [['📒 Saldo saya', 'saldo'], ['＋ Catat setoran', 'catat'], ['📊 Rekap', 'rekap']] },
+  beranda: { title: 'Bank Sampah Sukaharum', body: [], go: [['📒 Saldo saya', 'saldo'], ['＋ Catat setoran', 'catat'], ['📊 Rekap', 'rekap']] },
   saldo: { title: 'Saldo Mbah Sumi', body: ['Rp48.500', '🔊 Dengarkan saldo'], big: true, go: [['↩ Kembali', 'beranda']] },
   tersimpan: { ...DRAFT.tersimpan, go: [['✏️ Ubah setoran', 'ubah'], ['Selesai', 'beranda']] },
   ubah: { title: 'Ubah setoran', body: ['Pak Wiryo · kardus 2,5 kg'], go: [] },

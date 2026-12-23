@@ -211,7 +211,7 @@ const HEAD30 = {
   bug: ['Buru Bug Sensor', 'Sensor suhu yang kabelnya lepas mengirim nilai −127, dan aturan lama mematikan kipas karena mengira udaranya dingin. Validasi berarti menolak nilai yang tidak masuk akal. Pasang batas validasi supaya nilai −127 dianggap sensor rusak, bukan suhu sungguhan.'],
   hilang: ['Pesan yang Hilang', 'Jika jaringan putus, pesan sensor tidak sampai dan pengendali tidak tahu ada masalah. Pesan rutin dan pengawas membuat diamnya sensor ketahuan. Nyalakan pesan rutin dan pengawas, lalu pasang pengaman yang tetap bekerja tanpa jaringan.'],
   batas: ['Uji Nilai Batas', 'Nilai batas adalah nilai tepat di tepi aturan, misalnya 30 atau 28, tempat bug paling sering bersembunyi. Seret tujuh nilai uji ke hasil yang akan diberikan aturan suhu versi 2.'],
-  sungai: ['Rancang Pemantau Sungai', 'Sekarang rancang perangkat IoT sendiri, yaitu pemantau banjir sungai Desa Sukamakmur. Rakit dari kartu blok, mulai dari sensor, ambang peringatan, ambang sirene, sampai pengaman yang sudah kamu pelajari.'],
+  sungai: ['Rancang Pemantau Sungai', 'Sekarang rancang perangkat IoT sendiri, yaitu pemantau banjir sungai Desa Sukaharum. Rakit dari kartu blok, mulai dari sensor, ambang peringatan, ambang sirene, sampai pengaman yang sudah kamu pelajari.'],
   badai: ['Uji Badai', 'Uji rancangan pemantau sungai dengan keadaan buruk, seperti listrik padam atau sensor salah baca. Seret setiap kartu badai ke hasil yang akan terjadi pada rakitanmu.'],
   bos: ['Hemat Kuota', 'Pemantau sungai mengirim pesan lewat kartu SIM yang kuotanya terbatas. Hitung jumlah pesan dan byte dalam sebulan, lalu pilih cara hemat kuota yang tetap aman bagi warga.'],
 };
@@ -376,7 +376,7 @@ function riverRound(area, ctx, { oops, done }) {
   const slots = SLOTS7.map(([k, l]) => el('div', { class: 'hk30-slot', 'data-drop': k }, el('small', null, l)));
   const tray = el('div', { class: 'hk30-baki' }, ctx.rand.shuffle(CARDS7.map((c) => c[0])).map((k) => el('div', { class: 'hk30-kartu', 'data-drag': k }, CARDS7.find((c) => c[0] === k)[2])));
   let left = SLOTS7.length;
-  const board = el('div', { class: 'hk30-papan' }, el('div', { class: 'hk30-rakit' }, el('b', null, '🌊 Pemantau Sungai Sukamakmur'), el('div', { class: 'hk30-slot-slot' }, slots)), tray);
+  const board = el('div', { class: 'hk30-papan' }, el('div', { class: 'hk30-rakit' }, el('b', null, '🌊 Pemantau Sungai Sukaharum'), el('div', { class: 'hk30-slot-slot' }, slots)), tray);
   dnd(board, (card, slot) => {
     if (!left || slot.classList.contains('isi')) return;
     const c = CARDS7.find((x) => x[0] === card.dataset.drag);
