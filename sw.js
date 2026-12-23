@@ -1,6 +1,6 @@
 // Offline support: cache the app shell so a panel keeps working when the
 // school network drops. Bump VERSION whenever files change.
-const VERSION = 'cu-v30';
+const VERSION = 'cu-v31';
 const FILES = [
   './',
   'index.html',
@@ -225,6 +225,15 @@ const FILES = [
   'js/activities/sdl-30-lampu-penyeberangan.js',
   'js/activities/sdl-31-detektif-bug.js',
   'js/activities/sdl-32-cerita-interaktif.js',
+  'js/activities/sdl-33-diagram-nasi.js',
+  'js/activities/sdl-34-meja-hajatan.js',
+  'js/activities/sdl-35-tukar-gelas.js',
+  'js/activities/sdl-36-silsilah.js',
+  'js/activities/sdl-37-menara-gelas.js',
+  'js/activities/sdl-38-kata-kunci.js',
+  'js/activities/sdl-39-suit.js',
+  'js/activities/sdl-40-perahu-kecil.js',
+  'js/activities/sdl-kit.js',
   'js/activities/sma-54-rapikan-kode.js',
 ];
 

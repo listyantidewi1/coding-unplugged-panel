@@ -1,0 +1,286 @@
+// Shared pieces for the SD Lanjut activities 33 to 64. Builds on sda-kit.js and
+// adds command programs, tables, blanks to fill, faces, and a two-team contest.
+
+import { beruntun, button, el, kabar, onTap, ronde as rondeDasar, shake, tanya } from './sda-kit.js';
+
+export * from './sda-kit.js';
+
+// ---------- boards that fill the pane ----------
+// Sets --z on the screen, the scale of everything on the board, to the largest
+// value that fits. A new question gets a new fit; within one question the board
+// only shrinks, so it does not jump while children work on it.
+const SKALA = Array.from({ length: 19 }, (_, i) => 1.5 - i * 0.05);
+export function pas(wrap) {
+  let soal = null, z = 1, ukuran = '';
+  const muat = (v) => {
+    wrap.style.setProperty('--z', v);
+    if (wrap.scrollWidth > wrap.clientWidth + 1 || wrap.scrollHeight > wrap.clientHeight + 1) return false;
+    const isi = [...wrap.children].reduce((n, x) => n + x.offsetHeight, 0);
+    return isi < wrap.clientHeight * (v > 1 ? 0.84 : 0.97);
+  };
+  const cari = (mulai) => { z = SKALA.slice(mulai).find(muat) ?? SKALA.at(-1); wrap.style.setProperty('--z', z); };
+  const atur = () => {
+    if (!wrap.isConnected || !wrap.clientHeight) return;
+    const p = wrap.querySelector('.prompt'), u = `${wrap.clientWidth}x${wrap.clientHeight}`;
+    if (p !== soal || u !== ukuran) { soal = p; ukuran = u; cari(0); }
+    else if (wrap.scrollWidth > wrap.clientWidth + 1 || wrap.scrollHeight > wrap.clientHeight + 1) cari(SKALA.indexOf(z) + 1);
+  };
+  new MutationObserver(atur).observe(wrap, { childList: true, subtree: true, characterData: true });
+  new ResizeObserver(atur).observe(wrap);
+}
+export const ronde = (cls, plan, jeda) => {
+  const siap = new WeakSet();
+  return rondeDasar(cls, plan.map((f) => (wrap, ctx, next) => { if (!siap.has(wrap)) { siap.add(wrap); pas(wrap); } f(wrap, ctx, next); }), jeda);
+};
+
+// ---------- steps inside one round ----------
+// Joins steps of the form (wrap, ctx, next) into one round.
+export const tahap = (...bagian) => (wrap, ctx, next) => {
+  let i = 0;
+  const lanjut = (t = 2200) => {
+    if (++i === bagian.length) { next(t); return; }
+    ctx.sound.good();
+    setTimeout(() => { if (wrap.isConnected) { wrap.replaceChildren(); bagian[i](wrap, ctx, lanjut); } }, t);
+  };
+  bagian[0](wrap, ctx, lanjut);
+};
+
+const bikin = (x, ctx) => (typeof x === 'function' ? x(ctx) : x);
+
+// A step with a series of questions under one scene.
+export const uji = (adegan, soal, jeda = 2600, cls = '') => (wrap, ctx, next) => {
+  const a = bikin(adegan, ctx);
+  beruntun(wrap, ctx, a, bikin(soal, a), () => next(jeda), cls);
+};
+
+// ---------- blanks ----------
+export const lubang = (i, cls = '') => el('button', { class: `sl-lubang ${cls}`, type: 'button', 'data-i': i, 'aria-label': 'kotak kosong' }, '');
+
+// Fills the blanks of `node` from a strip of options. `opsi` is one list for
+// all blanks or a function per blank; `rupa(v)` may draw an option.
+export function isian(node, opsi, { onUbah, rupa = (v) => String(v), sound } = {}) {
+  const semua = [...node.querySelectorAll('.sl-lubang')];
+  const nilai = {};
+  let aktif = null, kunci = false;
+  const strip = el('div', { class: 'sl-strip' });
+  const daftar = (i) => (typeof opsi === 'function' ? opsi(i, nilai) : Array.isArray(opsi) ? opsi : opsi[i]);
+  const cari = (i) => semua.find((x) => x.dataset.i === String(i));
+  function ambil(i) {
+    if (kunci) return;
+    aktif = i;
+    semua.forEach((x) => x.classList.toggle('aktif', x.dataset.i === String(i)));
+    strip.replaceChildren(...(i === null ? [] : daftar(i).map((v) => onTap(el('button', { class: 'sl-opsi', type: 'button' }, rupa(v)), () => atur(aktif, v)))));
+  }
+  function atur(i, v) {
+    if (kunci || i === null) return;
+    nilai[i] = v;
+    const b = cari(i);
+    b.replaceChildren(typeof rupa(v) === 'string' ? document.createTextNode(rupa(v)) : rupa(v));
+    b.classList.add('isi');
+    b.classList.remove('salah');
+    sound?.tap();
+    const kosong = semua.find((x) => !(x.dataset.i in nilai));
+    ambil(kosong ? kosong.dataset.i : i);
+    onUbah?.(nilai, api);
+  }
+  semua.forEach((b) => onTap(b, () => ambil(b.dataset.i)));
+  const api = {
+    strip, nilai, atur, ambil, cari,
+    penuh: () => semua.every((x) => x.dataset.i in nilai),
+    kunci() { kunci = true; semua.forEach((x) => x.classList.remove('aktif')); strip.replaceChildren(); },
+    tandai(salah) { semua.forEach((x) => x.classList.toggle('salah', salah.map(String).includes(x.dataset.i))); },
+  };
+  ambil(semua[0]?.dataset.i ?? null);
+  return api;
+}
+
+// A step where every blank must be filled correctly. `jawab` maps blank → value
+// (or a list of accepted values), or is a function that returns the wrong ones.
+export const lengkapi = ({ teks, adegan, opsi, jawab, salah, ok, sesudah, jeda = 2600, tombol = 'Periksa', rupa, onUbah, cls = '' }) => (wrap, ctx, next) => {
+  const a = bikin(adegan, ctx), pesan = kabar();
+  const node = a.node ?? a;
+  const x = isian(node, opsi, { rupa, sound: ctx.sound, onUbah: (n) => { cek.disabled = !x.penuh(); pesan.hapus(); onUbah?.(n, a, x); } });
+  const cek = button(tombol, () => {
+    if (cek.disabled) return;
+    const keliru = typeof jawab === 'function' ? jawab(x.nilai) : Object.keys(jawab).filter((i) => ![jawab[i]].flat().map(String).includes(String(x.nilai[i])));
+    if (keliru.length) {
+      ctx.mistake();
+      x.tandai(keliru);
+      keliru.forEach((i) => shake(x.cari(i)));
+      pesan.salah(typeof salah === 'function' ? salah(keliru, x.nilai) : salah);
+      return;
+    }
+    x.kunci();
+    cek.remove();
+    pesan.ok(typeof ok === 'function' ? ok(x.nilai) : ok);
+    if (sesudah) sesudah(a, () => next(jeda), ctx, pesan); else next(jeda);
+  }, 'primary');
+  cek.disabled = true;
+  wrap.append(tanya(teks), el('div', { class: `sl-rumpang ${cls}` }, node, x.strip), cek, pesan.node);
+};
+
+// ---------- programs ----------
+export const ulangi = (kepala, ...isi) => ({ w: 'ulangi', kepala, isi });
+export const ketika = (kepala, ...isi) => ({ w: 'ketika', kepala, isi });
+export const fungsi = (kepala, ...isi) => ({ w: 'fungsi', kepala, isi });
+export const jika = (kepala, isi, lain) => ({ w: 'jika', kepala, isi: [isi].flat(), lain: lain && [lain].flat() });
+
+// Command text: {A} is a white pill and {?2} is blank number 2.
+export function perintah(teks) {
+  return teks.split(/(\{[^}]*\})/).filter(Boolean).map((b) => (b[0] !== '{' ? el('span', null, b.trim())
+    : b[1] === '?' ? lubang(b.slice(2, -1)) : el('i', { class: 'sl-pil' }, b.slice(1, -1))));
+}
+const W = { b: 'biru', h: 'hijau', u: 'ungu', o: 'oranye', t: 'toska', m: 'merah', k: 'kuning', a: 'abu', p: 'merahmuda' };
+// One command card: 'h|ATUR {A} MENJADI {3}' is green, without a prefix it is blue.
+export function kartuCmd(teks, onKetuk, cls = '') {
+  const [, w, isi] = teks.match(/^(?:(\w)\|)?(.*)$/s);
+  const b = el(onKetuk ? 'button' : 'div', { class: `sl-cmd ${W[w ?? 'b']} ${cls}`, type: onKetuk ? 'button' : null }, perintah(isi));
+  return onKetuk ? onTap(b, () => { if (!b.disabled) onKetuk(b); }) : b;
+}
+
+// A program with numbered lines. nyala(i) lights line i (counted from 0).
+// onBaris(i, node) makes every line a button.
+export function program(isi, { judul, nomor = true, onBaris, cls = '' } = {}) {
+  const baris = [];
+  function satu(x) {
+    const no = () => (nomor ? el('small', { class: 'sl-no' }, baris.length) : null);
+    const daftar = (b) => { baris.push(b); const i = baris.length - 1; if (onBaris) { b.classList.add('ketuk'); onTap(b, () => onBaris(i, b)); } return b; };
+    if (x instanceof Node) { const b = daftar(x); return el('div', { class: 'sl-brs' }, no(), b); }
+    if (typeof x === 'string') { const b = daftar(kartuCmd(x)); return el('div', { class: 'sl-brs' }, no(), b); }
+    const kepala = daftar(el('div', { class: 'sl-kepala' }, perintah(x.kepala)));
+    const node = el('div', { class: `sl-wadah ${x.w}` }, el('div', { class: 'sl-brs' }, no(), kepala), el('div', { class: 'sl-dalam' }, x.isi.map(satu)));
+    if (x.lain) {
+      const l = daftar(el('div', { class: 'sl-kepala' }, el('span', null, 'JIKA TIDAK')));
+      node.append(el('div', { class: 'sl-brs' }, no(), l), el('div', { class: 'sl-dalam' }, x.lain.map(satu)));
+    }
+    return node;
+  }
+  const node = el('div', { class: `sl-program ${nomor ? '' : 'polos'} ${cls}` }, judul ? el('b', { class: 'sl-judul' }, judul) : null, isi.map(satu));
+  return {
+    node, baris,
+    nyala(i) { baris.forEach((b, x) => b.classList.toggle('nyala', x === i)); },
+    tandai(i, c = 'galat') { baris[i]?.classList.add(c); },
+    bersih() { baris.forEach((b) => b.classList.remove('nyala', 'galat', 'betul')); },
+  };
+}
+
+// A flat program written by tapping command cards; tapping a line deletes it.
+export function tulisProgram({ palet, maks, judul = 'Programmu', sound, onUbah, awal = [] }) {
+  const isi = awal.slice();
+  let kunci = false, p = null;
+  const wadah = el('div', { class: 'sl-tulis' });
+  const kartu = el('div', { class: 'sl-palet' });
+  function gambar() {
+    p = program([...isi, ...Array.from({ length: maks - isi.length }, () => el('div', { class: 'sl-cmd kosong' }))], { judul });
+    p.baris.forEach((b, i) => { if (i < isi.length && !kunci) { b.classList.add('hapus'); onTap(b, () => { if (kunci) return; isi.splice(i, 1); sound?.tap(); gambar(); onUbah?.(isi); }); } });
+    wadah.replaceChildren(p.node);
+  }
+  const api = {
+    node: wadah, kartu, isi,
+    tambah(t, b) { if (kunci) return; if (isi.length >= maks) { if (b) shake(b); return; } isi.push(t); sound?.tap(); gambar(); onUbah?.(isi); },
+    atur(x) { isi.splice(0, isi.length, ...x); gambar(); onUbah?.(isi); },
+    kunci(v = true) { kunci = v; gambar(); kartu.classList.toggle('mati', v); },
+    get p() { return p; },
+  };
+  kartu.append(...palet.map((t) => kartuCmd(t, (b) => api.tambah(t, b))));
+  gambar();
+  return api;
+}
+
+// ---------- tables, numbers, faces, scenes ----------
+// A cell '?3' is blank number 3. sel[row][column] holds the cells.
+export function tabel(kepala, baris, cls = '') {
+  const isi = (v) => (typeof v === 'string' && v[0] === '?' && v.length > 1 ? lubang(v.slice(1)) : v);
+  const sel = baris.map((b) => b.map((v, j) => el(j ? 'td' : 'th', null, isi(v))));
+  const node = el('table', { class: `sl-tabel ${cls}` }, kepala ? el('thead', null, el('tr', null, kepala.map((h) => el('th', null, h)))) : null, el('tbody', null, sel.map((b) => el('tr', null, b))));
+  return { node, sel, isi(r, c, v, k = 'baru') { sel[r][c].replaceChildren(v instanceof Node ? v : String(v)); if (k) sel[r][c].classList.add(k); } };
+}
+
+// Number with − and ＋.
+export function stepper({ nilai = 0, min = 0, max = 99, langkah = 1, label, onUbah, tulis = String }) {
+  const angka = el('b', null, tulis(nilai));
+  const ubah = (d) => { const n = nilai + d * langkah; if (api.mati || n < min || n > max) return; nilai = n; angka.textContent = tulis(n); onUbah?.(n); };
+  const api = {
+    mati: false,
+    get nilai() { return nilai; },
+    set nilai(n) { nilai = n; angka.textContent = tulis(n); },
+    node: el('span', { class: 'sl-angka' }, label ? el('small', null, label) : null,
+      onTap(el('button', { type: 'button', 'aria-label': 'kurangi' }, '−'), () => ubah(-1)), angka, onTap(el('button', { type: 'button', 'aria-label': 'tambah' }, '＋'), () => ubah(1))),
+  };
+  return api;
+}
+
+// An inline SVG that takes at most `lebar` cqw and `tinggi` cqh.
+export function lukis(w, h, html, { cls = '', lebar = 90, tinggi = 40 } = {}) {
+  const d = el('div', { class: `sl-lukis ${cls}`, style: { '--lw': lebar, '--lh': tinggi, '--r': w / h } });
+  d.innerHTML = `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${html}</svg>`;
+  d.svg = d.firstChild;
+  return d;
+}
+
+const RAMBUT = 'M-16,1Q-17,-19 0,-18Q17,-19 16,1Q9,-9 0,-8Q-9,-9 -16,1Z';
+const UBAN = '<path d="M-16,1Q-17,-13 -8,-15Q-13,-6 -16,1ZM16,1Q17,-13 8,-15Q13,-6 16,1Z" fill="#d9dde3"/>';
+// A face in the style of the book. jenis: anak_l, anak_p, bapak, ibu, ibu_hijab, anak_hijab, kakek, nenek.
+export function kepala(jenis = 'anak_l', { baju = '#4f86c6', warna = '#8e6bbf', raut = 'senyum' } = {}) {
+  const hijab = jenis.endsWith('hijab'), tua = jenis === 'kakek' || jenis === 'nenek', r = '#3a2a1a';
+  const s = `<path d="M-21,38Q-21,19 0,19Q21,19 21,38Z" fill="${baju}"/>${hijab ? `<path d="M-19,18Q-24,-22 0,-22Q24,-22 19,18Q0,26 -19,18Z" fill="${warna}"/><ellipse cy="1" rx="12.5" ry="13.5" fill="#f1c8a0"/>` : `
+    ${jenis === 'anak_p' ? `<circle cx="-17" cy="-4" r="6" fill="${r}"/><circle cx="17" cy="-4" r="6" fill="${r}"/>` : ''}<circle r="15.5" fill="#f1c8a0"/>
+    ${jenis === 'nenek' ? '<circle cy="-19" r="7" fill="#d9dde3"/>' : jenis === 'ibu' ? `<circle cx="13" cy="-15" r="7" fill="${r}"/>` : ''}
+    ${jenis === 'kakek' ? UBAN : `<path d="${RAMBUT}" fill="${tua ? '#d9dde3' : r}"/>`}`}
+    <circle cx="-5.5" cy="1" r="1.9" fill="#3a3f4b"/><circle cx="5.5" cy="1" r="1.9" fill="#3a3f4b"/>
+    ${tua ? '<g fill="none" stroke="#5a6478" stroke-width="1.1"><circle cx="-5.5" cy="1" r="4.6"/><circle cx="5.5" cy="1" r="4.6"/><path d="M-1,1h2"/></g>' : ''}
+    ${jenis === 'bapak' ? '<path d="M-5,6q5,-3 10,0" stroke="#3a2a1a" stroke-width="2.2" fill="none"/>' : ''}
+    <path d="${raut === 'sedih' ? 'M-5,11q5,-4 10,0' : raut === 'kaget' ? 'M-2,9a2,2.6 0 1 0 4,0a2,2.6 0 1 0 -4,0' : 'M-5,8q5,4 10,0'}" stroke="#a33a3a" stroke-width="1.6" fill="none"/>
+    <g fill="#ff9da7" opacity="0.6"><circle cx="-9" cy="5" r="2.4"/><circle cx="9" cy="5" r="2.4"/></g>`;
+  const d = el('span', { class: 'sl-kepala-orang' });
+  d.innerHTML = `<svg viewBox="-24 -27 48 65" aria-hidden="true">${s}</svg>`;
+  return d;
+}
+export const orang = (nama, jenis, gaya) => el('div', { class: 'sl-orang' }, kepala(jenis, gaya), el('b', null, nama));
+// A person who says something.
+export const ucap = (siapa, teks) => el('div', { class: 'sl-ucap' }, siapa, el('div', { class: 'sl-kata' }, teks));
+export const dua = (...isi) => el('div', { class: 'sl-dua' }, isi);
+export const kolom = (...isi) => el('div', { class: 'sl-kolom' }, isi);
+export const panel = (judul, ...isi) => el('div', { class: 'sl-panel' }, judul ? el('b', { class: 'sl-judul' }, judul) : null, isi);
+export const catatan = (...isi) => el('p', { class: 'sl-catatan' }, isi);
+export const rp = (n) => Number(n).toLocaleString('id-ID');
+
+// ---------- two teams at the same time ----------
+// Both teams work on the same data side by side. baru(ctx, babak) makes the
+// data; sisi(data, i, siap, ctx) returns the board of one team, which calls
+// siap(hasil) once; banding(a, b, data) gives {poin: [a, b], pesan, node}.
+export function adu(cls, { teks, baru, sisi, banding, ulang = '🔁 Soal baru' }) {
+  return (root, ctx) => {
+    const wrap = el('div', { class: `act pk sl ${cls} dua-tim` });
+    root.append(wrap);
+    pas(wrap);
+    const skor = [0, 0];
+    let babak = 0;
+    function mulai() {
+      const data = baru(ctx, babak++), hasil = [], pesan = kabar();
+      const papan = [0, 1].map((i) => {
+        const kotak = el('div', { class: `sl-tim tim-${i + 1}` }, el('b', { class: 'sl-judul' }, `Tim ${i + 1}`));
+        kotak.append(sisi(data, i, (h) => {
+          if (hasil[i] !== undefined) return;
+          hasil[i] = h;
+          kotak.classList.add('siap');
+          ctx.sound.good();
+          if (hasil[1 - i] === undefined) { pesan.info(`Tim ${i + 1} sudah siap. Tunggu Tim ${2 - i}.`); return; }
+          const r = banding(hasil[0], hasil[1], data, papan);
+          Promise.resolve(r).then((r) => {
+            if (!wrap.isConnected) return;
+            r.poin.forEach((n, x) => { skor[x] += n; });
+            ctx.sound.win();
+            pesan.ok(r.pesan);
+            if (r.node) wrap.insertBefore(r.node, pesan.node);
+            wrap.append(el('p', { class: 'pk-skor' }, el('span', null, `Tim 1: ${skor[0]} poin`), el('span', null, `Tim 2: ${skor[1]} poin`)), button(ulang, mulai, 'primary'));
+          });
+        }, ctx));
+        return kotak;
+      });
+      const t = bikin(teks, data);
+      wrap.replaceChildren(tanya(t), el('div', { class: 'sl-adu' }, papan), pesan.node);
+    }
+    mulai();
+  };
+}

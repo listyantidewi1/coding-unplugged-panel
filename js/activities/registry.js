@@ -196,6 +196,14 @@ import sdlKuisBuatanku from './sdl-29-kuis-buatanku.js';
 import sdlLampuPenyeberangan from './sdl-30-lampu-penyeberangan.js';
 import sdlDetektifBug from './sdl-31-detektif-bug.js';
 import sdlCeritaInteraktif from './sdl-32-cerita-interaktif.js';
+import sdlDiagramNasi from './sdl-33-diagram-nasi.js';
+import sdlMejaHajatan from './sdl-34-meja-hajatan.js';
+import sdlTukarGelas from './sdl-35-tukar-gelas.js';
+import sdlSilsilah from './sdl-36-silsilah.js';
+import sdlMenaraGelas from './sdl-37-menara-gelas.js';
+import sdlKataKunci from './sdl-38-kata-kunci.js';
+import sdlSuit from './sdl-39-suit.js';
+import sdlPerahuKecil from './sdl-40-perahu-kecil.js';
 import smaRapikanKode from './sma-54-rapikan-kode.js';
 
 export const JENJANG = [
@@ -279,6 +287,8 @@ export const activities = [
   sdaKerjaBakti, sdaPapanPermainan, sdaIzinFoto, sdaFotoGabungan,
   sdlUbinTeras, sdlPilahSampah, sdlCelengan, sdlSampaiPenuh, sdlRobotLabirin, sdlTangkapMangga, sdlMotifTenun, sdlDaftarBelanja, sdlSyaratWahana, sdlSegiBanyak,
   sdlKuisBuatanku, sdlLampuPenyeberangan, sdlDetektifBug, sdlCeritaInteraktif,
+  sdlDiagramNasi, sdlMejaHajatan, sdlTukarGelas, sdlSilsilah, sdlMenaraGelas, sdlKataKunci,
+  sdlSuit, sdlPerahuKecil,
   smaRapikanKode,
 ]
   .sort((a, b) => order(a) - order(b) || a.id.localeCompare(b.id));
