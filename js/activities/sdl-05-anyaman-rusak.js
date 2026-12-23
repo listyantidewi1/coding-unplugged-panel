@@ -1,284 +1,248 @@
-// Anyaman yang Rusak — SD Lanjut (10–12 tahun), deteksi dan koreksi galat.
-// Bu Siti adds a sixth row and column so every row and column has an even
-// number of dark squares. One flipped square then shows up as the one odd
-// row meeting the one odd column. Ends with the ISBN check digit.
+// Anyaman yang Rusak — SD Lanjut, deteksi dan koreksi kesalahan data. Bu Siti
+// protects a woven pattern in three ways: one guard square (parity), sending
+// it three times (majority), and a guard row plus guard column. The round
+// ends with a table that compares the extra squares and what each way can do.
 
-import { el, onTap, button, shake } from '../core/util.js';
-import { choice } from '../core/kit.js';
+import { acak, button, dua, el, kabar, kolom, lengkapi, lubang, onTap, orang, panel, pas, pilihSemua, ronde, shake, tabel, tahap, tanya, ucap, uji } from './sdl-kit.js';
 
-const N = 6;
-const parse = (rows) => rows.flatMap((r) => r.split('').map((c) => (c === '■' ? 1 : 0)));
-
-// The worksheet's mats (■ dark, □ light).
-const MOTIF = ['■□■□□', '□■■■□', '■■□□□', '□□□■■', '■□■■■'];
-const BROKEN_1 = ['□■□□■□', '■■■■□■', '□□■■□□', '■□□□■□', '□■□■□□', '□■□□□■'];
-const BROKEN_2 = ['□■□□■□', '■■■□□■', '□□■■□□', '■□□□■□', '□■□■□□', '□□□□□■'];
-
-// Add the balancing column and row to a 5 × 5 motif (flat array of 25).
-export function withParity(m) {
-  const out = new Array(N * N).fill(0);
-  for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) out[r * N + c] = m[r * 5 + c];
-  for (let r = 0; r < 5; r++) out[r * N + 5] = [0, 1, 2, 3, 4].reduce((s, c) => s ^ out[r * N + c], 0);
-  for (let c = 0; c < N; c++) out[5 * N + c] = [0, 1, 2, 3, 4].reduce((s, r) => s ^ out[r * N + c], 0);
-  return out;
+const angka = (s) => [...s].map(Number);
+const gelap = (l) => l.reduce((a, b) => a + (b ?? 0), 0);
+// The motif with a guard column and a guard row.
+export function denganPenjaga(motif) {
+  const baris = motif.map((b) => [...b, gelap(b) % 2]);
+  return [...baris, baris[0].map((_, k) => gelap(baris.map((b) => b[k])) % 2)];
 }
-const rowSum = (v, r) => v.slice(r * N, r * N + N).reduce((a, b) => a + b, 0);
-const colSum = (v, c) => [0, 1, 2, 3, 4, 5].reduce((a, r) => a + v[r * N + c], 0);
-const balanced = (v) => [0, 1, 2, 3, 4, 5].every((k) => rowSum(v, k) % 2 === 0 && colSum(v, k) % 2 === 0);
-export const oddCell = (v) => {
-  const r = [0, 1, 2, 3, 4, 5].find((k) => rowSum(v, k) % 2);
-  const c = [0, 1, 2, 3, 4, 5].find((k) => colSum(v, k) % 2);
-  return r == null || c == null ? -1 : r * N + c;
-};
+const PITA = { P: '1101000', Q: '0100100', R: '1110110' };
+const TIBA = ['01101101', '10010011', '11100000', '00110000'];
+const TIGA = ['1011101', '1001100', '1001001'], BENAR = '1001101';
+const TIKAR_A = ['101100', '011001', '110011', '001010'].map(angka);
+const TIKAR_B = ['0110101', '1101001', '0111011', '1001000', '0001111'].map(angka);
+const siti = () => orang('Bu Siti', 'ibu_hijab', { baju: '#4b5563', warna: '#7b2d9b' }), rosna = () => orang('Bu Rosna', 'ibu', { baju: '#2a9d8f' });
 
-// A 6 × 6 mat with optional dark-square counts at the end of each row and
-// column. `onCell(i)` gets taps on cells the mat lets through.
-function mat(values, { onCell, editable = () => false, counts = false } = {}) {
-  const v = values.slice();
-  const cells = v.map((_, i) => {
-    const r = Math.floor(i / N);
-    const c = i % N;
-    const b = el('button', { class: `mat-cell ${r === 5 || c === 5 ? 'parity' : ''}`, type: 'button', 'aria-label': `baris ${r + 1} kolom ${c + 1}` });
-    onTap(b, () => onCell?.(i, api));
-    return b;
-  });
-  const rowCounts = Array.from({ length: N }, () => el('span', { class: 'mat-count' }));
-  const colCounts = Array.from({ length: N }, () => el('span', { class: 'mat-count' }));
-  const head = (t) => el('span', { class: 'mat-head' }, t);
-  const node = el('div', { class: 'mat' },
-    head(''), Array.from({ length: N }, (_, c) => head(`K${c + 1}`)), head('jml'),
-    Array.from({ length: N }, (_, r) => [head(`B${r + 1}`), cells.slice(r * N, r * N + N), rowCounts[r]]),
-    head('jml'), colCounts, head(''));
-  const api = {
-    node, values: v, cells,
-    set(i, x) { v[i] = x; draw(); },
-    flip(i) { v[i] = 1 - v[i]; draw(); },
-    showCounts(on) { counts = on; draw(); },
-    mark(i, cls) { cells[i].classList.add(cls); },
-    draw,
+// A woven piece. Squares hold 1 (dark), 0 (light) or null (still empty).
+// jaga(r, c) marks the guard squares, onKetuk(r, c) makes squares buttons.
+function anyam(isi, { jaga = () => false, onKetuk, bolehKetuk = () => true, nomor = false, tepi = false, hitung = false, onTepi, kecil = false } = {}) {
+  const v = isi.map((b) => b.slice()), R = v.length, C = v[0].length;
+  const nama = (k, n) => (tepi && k === n - 1 ? 'penjaga' : k + 1);
+  const sel = v.map((b, r) => b.map((_, c) => { const bisa = onKetuk && bolehKetuk(r, c); const x = el(bisa ? 'button' : 'span', { class: `ayt-sel ${jaga(r, c) ? 'jaga' : ''}`, type: bisa ? 'button' : null, 'aria-label': bisa ? `baris ${r + 1} kolom ${c + 1}` : null }); return bisa ? onTap(x, () => onKetuk(r, c, api)) : x; }));
+  const label = (jenis, k, n) => { const x = el(onTepi ? 'button' : 'span', { class: `ayt-nomor ${nama(k, n) === 'penjaga' ? 'p' : ''}`, type: onTepi ? 'button' : null, 'data-tepi': `${jenis}${k}`, 'aria-label': onTepi ? `${jenis} ${nama(k, n)}` : null }, nama(k, n)); return onTepi ? onTap(x, () => onTepi(jenis, k, x)) : x; };
+  const jmlB = v.map(() => el('span', { class: 'ayt-jumlah' })), jmlK = v[0].map(() => el('span', { class: 'ayt-jumlah' }));
+  const gambar = () => {
+    sel.forEach((b, r) => b.forEach((x, c) => { x.classList.toggle('gelap', v[r][c] === 1); x.classList.toggle('kosong', v[r][c] === null); }));
+    const tulis = (x, l) => { const n = gelap(l); x.textContent = hitung ? n : ''; x.classList.toggle('ganjil', Boolean(hitung) && n % 2 === 1); };
+    jmlB.forEach((x, r) => tulis(x, v[r])); jmlK.forEach((x, c) => tulis(x, v.map((b) => b[c])));
   };
-  function draw() {
-    cells.forEach((b, i) => {
-      b.classList.toggle('dark', v[i] === 1);
-      b.classList.toggle('editable', editable(i));
-    });
-    rowCounts.forEach((s, r) => { const n = rowSum(v, r); s.textContent = counts ? n : ''; s.classList.toggle('odd', counts && n % 2 === 1); });
-    colCounts.forEach((s, c) => { const n = colSum(v, c); s.textContent = counts ? n : ''; s.classList.toggle('odd', counts && n % 2 === 1); });
-  }
-  draw();
+  const api = {
+    v, sel,
+    atur(r, c, x) { v[r][c] = x; gambar(); },
+    ganti(r, c) { api.atur(r, c, v[r][c] === 1 ? 0 : 1); },
+    hitung(on) { hitung = on; gambar(); },
+    baris: (r) => gelap(v[r]), kolom: (c) => gelap(v.map((b) => b[c])),
+    node: el('div', { class: `ayt ${kecil ? 'kecil' : ''}`, style: { 'grid-template-columns': `${tepi ? 'auto ' : ''}repeat(${C}, auto) auto` } },
+      nomor || tepi ? [tepi ? el('span') : null, v[0].map((_, c) => label('kolom', c, C)), el('span')] : null,
+      v.map((_, r) => [tepi ? label('baris', r, R) : null, sel[r], jmlB[r]]), tepi ? [el('span'), jmlK, el('span')] : null),
+  };
+  gambar();
   return api;
 }
+const pita = (s, o = {}) => anyam([angka(s)], { jaga: (_, c) => c === 7, ...o });
+const bantuan = (...papan) => { let on = false; const b = button('🔢 Tampilkan banyak kotak gelap', () => { on = !on; b.textContent = on ? '🔢 Sembunyikan banyak kotak gelap' : '🔢 Tampilkan banyak kotak gelap'; papan.forEach((p) => p.hitung(on)); }); return b; };
+const tujuan = (r, c, nR = 5, nK = 7) => `${r === nR - 1 ? 'baris penjaga' : `baris ${r + 1}`}, ${c === nK - 1 ? 'kolom penjaga' : `kolom ${c + 1}`}`;
 
-// Fill in the balancing squares until every row and column is even.
-function fillRound(wrap, ctx, motif, next) {
-  const start = withParity(motif).map((x, i) => (i % N === 5 || i >= 5 * N ? 0 : x));
-  const want = withParity(motif);
-  let done = false;
-  const isParity = (i) => i % N === 5 || i >= 5 * N;
-  const m = mat(start, {
-    editable: (i) => !done && isParity(i),
-    onCell(i, a) {
-      if (done || !isParity(i)) return;
-      a.flip(i);
-      ctx.sound.tap();
-      if (a.values.every((x, k) => x === want[k])) {
-        done = true;
-        a.showCounts(true);
-        a.node.classList.add('solved');
-        next();
-      }
+// Colour the empty squares. benar(r, c) is the right colour; every tap switches a square.
+const warnai = ({ teks, papan, benar, salah, ok, scene, bantu = true, jeda = 3000 }) => (wrap, ctx, next) => {
+  const pesan = kabar();
+  let beres = false;
+  const P = papan((r, c, x) => { if (beres) return; x.sel[r][c].classList.remove('salah'); x.ganti(r, c); ctx.sound.tap(); pesan.hapus(); cek.disabled = P.some((p) => p.v.flat().includes(null)); });
+  const cek = button('Periksa', () => {
+    if (cek.disabled || beres) return;
+    const keliru = P.flatMap((p, i) => p.v.flatMap((b, r) => b.map((x, c) => (x === benar(i, r, c) ? null : [i, r, c])).filter(Boolean)));
+    if (keliru.length) { ctx.mistake(); keliru.forEach(([i, r, c]) => { P[i].sel[r][c].classList.add('salah'); shake(P[i].sel[r][c]); }); pesan.salah(salah); return; }
+    beres = true; P.forEach((p) => p.hitung(bantu)); tolong?.remove(); cek.remove(); pesan.ok(ok); next(jeda);
+  }, 'primary');
+  cek.disabled = true;
+  const tolong = bantu ? bantuan(...P) : null;
+  const alat = el('div', { class: 'row' }, tolong, cek);
+  wrap.append(tanya(teks), scene(P.map((p) => p.node), alat), scene.length > 1 ? '' : alat, pesan.node);
+};
+
+// Find the one broken square: first the odd row, then the odd column, then the square.
+const cariRusak = (wrap, ctx, next) => {
+  const pesan = kabar(), dapat = {};
+  let beres = false;
+  const p = tanya('');
+  const arah = () => { p.textContent = dapat.baris === undefined || dapat.kolom === undefined ? 'Tikar B tiba dengan satu kotak yang rusak. Hitung kotak gelapnya, lalu ketuk nomor baris yang ganjil dan nomor kolom yang ganjil.' : 'Kotak yang rusak terletak di persilangan baris ganjil dan kolom ganjil. Ketuk kotak itu.'; };
+  const a = anyam(TIKAR_B, {
+    tepi: true, jaga: (r, c) => r === 4 || c === 6,
+    onTepi(jenis, k, x) {
+      if (beres || dapat[jenis] !== undefined) return;
+      const n = a[jenis](k), nama = x.textContent === 'penjaga' ? `${jenis} penjaga` : `${jenis} ${k + 1}`, awal = nama[0].toUpperCase() + nama.slice(1);
+      if (n % 2 === 0) { ctx.mistake(); shake(x); pesan.salah(`${awal} memiliki ${n} kotak gelap. Banyaknya genap.`); return; }
+      dapat[jenis] = k; ctx.sound.good(); x.classList.add('pilih');
+      a.sel.forEach((b, r) => b.forEach((s, c) => { if ((jenis === 'baris' ? r : c) === k) s.classList.add('sorot'); }));
+      pesan.ok(`Benar. ${awal} memiliki ${n} kotak gelap. Banyaknya ganjil.`); arah();
+    },
+    onKetuk(r, c) {
+      if (beres) return;
+      if (dapat.baris === undefined || dapat.kolom === undefined) { pesan.info('Cari baris ganjil dan kolom ganjil lebih dulu. Ketuk nomornya di tepi tikar.'); return; }
+      if (r !== dapat.baris || c !== dapat.kolom) { ctx.mistake(); shake(a.sel[r][c]); pesan.salah(`Kotak itu terletak di ${tujuan(r, c)}. Cari kotak yang berada di baris ganjil dan kolom ganjil sekaligus.`); return; }
+      beres = true; a.sel[r][c].classList.add('ketemu'); a.hitung(true); tolong.remove();
+      pesan.ok('Tepat! Kotak yang rusak terletak di baris 3 kolom 2.'); next(3000);
     },
   });
-  wrap.append(
-    el('p', { class: 'prompt' }, 'Perajin menambahkan kotak penyeimbang (yang berbingkai putus-putus) di tepi tikar. Dengan kotak itu, jumlah kotak gelap di setiap baris dan setiap kolom harus GENAP. Ketuk kotak penyeimbang untuk menggelapkan atau memutihkannya.'),
-    m.node,
-    el('div', { class: 'row' }, helpButton(m)));
+  const tolong = bantuan(a);
+  arah();
+  wrap.append(p, dua(panel('Tikar B', a.node), el('div', { class: 'row' }, tolong)), pesan.node);
+};
+
+// A strip that children may break themselves.
+const cobaRusak = (ctx) => {
+  const ket = el('b', { class: 'ayt-ket' });
+  const tulis = (x) => { const n = x.baris(0); ket.textContent = `Banyak kotak gelap: ${n} (${n % 2 ? 'ganjil, jadi kerusakan diketahui' : 'genap, jadi pita tampak utuh'})`; };
+  const x = pita('10110010', { onKetuk: (r, c, a) => { a.ganti(r, c); a.sel[r][c].classList.toggle('ubah'); ctx.sound.tap(); tulis(a); } });
+  tulis(x);
+  return panel('Pita percobaan', x.node, ket);
+};
+
+// ---------- extra modes ----------
+const CARA = [
+  { nama: 'Cara 1', ket: 'satu kotak penjaga', tambah: 1 },
+  { nama: 'Cara 2', ket: 'mengirim tiga kali', tambah: 24 },
+  { nama: 'Cara 3', ket: 'penjaga baris dan kolom', tambah: 8 },
+];
+// What is sent for a 3 × 4 motif: a list of woven pieces.
+const kiriman = (motif, cara) => (cara === 0 ? [[...motif.map((b) => [...b]), [gelap(motif.flat()) % 2]]] : cara === 1 ? [0, 1, 2].map(() => motif.map((b) => [...b])) : [denganPenjaga(motif)]);
+
+const kirimanSendiri = (root, ctx) => {
+  const wrap = el('div', { class: 'act pk sl anyaman-rusak' });
+  root.append(wrap); pas(wrap);
+  const catat = CARA.map(() => ({ kirim: 0, temu: 0 }));
+  let giliran = 0;
+  const rekap = () => tabel(['Cara', 'Kotak tambahan', 'Kiriman', 'Kotak rusak ditemukan'], CARA.map((c, i) => [`${c.nama}: ${c.ket}`, c.tambah, `${catat[i].kirim} kali`, `${catat[i].temu} kali`]), 'kecil').node;
+  function susun() {
+    const a = `Tim ${giliran % 2 + 1}`, b = `Tim ${(giliran + 1) % 2 + 1}`;
+    const m = anyam([0, 1, 2].map(() => [0, 0, 0, 0]), { onKetuk: (r, c, x) => { x.ganti(r, c); ctx.sound.tap(); } });
+    wrap.replaceChildren(
+      tanya(`${a}, ketuk kotak untuk menyusun motif, lalu pilih cara menjaganya. Layar akan merusak satu kotak. ${b}, jangan melihat layar dulu.`),
+      dua(kolom(m.node, button('🎲 Motif acak', () => { m.v.forEach((x, r) => x.forEach((_, c) => m.atur(r, c, acak.int(0, 1)))); ctx.sound.tap(); })), el('div', { class: 'ayt-cara' }, CARA.map((c, i) => button(`${c.nama}: ${c.ket}`, () => tirai(m.v.map((x) => x.slice()), i, a, b))))),
+      rekap());
+  }
+  function tirai(motif, cara, a, b) {
+    ctx.sound.hop();
+    wrap.replaceChildren(el('div', { class: 'pk-tirai' }, '📦'), tanya(`Motif ${a} sudah dikirim dengan ${CARA[cara].nama}, dan satu kotaknya rusak. ${b}, sekarang kalian boleh melihat layar.`), button(`${b} siap memeriksa`, () => periksa(motif, cara, b), 'primary'));
+  }
+  function periksa(motif, cara, b) {
+    const isi = kiriman(motif, cara), semua = isi.flatMap((k, i) => k.flatMap((x, r) => x.map((_, c) => [i, r, c]))), rusak = acak.pick(semua), pesan = kabar();
+    isi[rusak[0]][rusak[1]][rusak[2]] ^= 1;
+    let beres = false;
+    const ketuk = (i) => (r, c, x) => {
+      if (beres) return;
+      beres = true;
+      const tepat = String([i, r, c]) === String(rusak);
+      catat[cara].kirim++; if (tepat) catat[cara].temu++;
+      P[rusak[0]].sel[rusak[1]][rusak[2]].classList.add('ketemu');
+      if (!tepat) x.sel[r][c].classList.add('ubah');
+      if (cara === 2) P[0].hitung(true);
+      const sebab = ['Dengan Cara 1, kalian hanya tahu bahwa ada kotak yang rusak. Letaknya harus ditebak.', 'Kotak yang rusak berbeda dari kotak yang sama pada dua kiriman lainnya.', 'Kotak yang rusak terletak di persilangan baris ganjil dan kolom ganjil.'][cara];
+      ctx.sound[tepat ? 'win' : 'bad']();
+      (tepat ? pesan.ok : pesan.salah)(`${tepat ? 'Tepat, itu kotak yang rusak.' : 'Bukan itu. Pilihan kalian bertanda jingga, dan kotak yang rusak bertanda merah.'} ${sebab}`);
+      wrap.querySelector('.ayt-alat')?.remove();
+      wrap.append(rekap(), button('🔁 Tukar peran', () => { giliran++; susun(); }, 'primary'));
+      wrap.scrollTop = 0;
+    };
+    const P = isi.map((k, i) => (cara === 0 ? satuPenjaga(k, ketuk(i)) : anyam(k, { onKetuk: ketuk(i), tepi: cara === 2, jaga: (r, c) => cara === 2 && (r === 3 || c === 4) })));
+    const teks = ['Ada satu kotak yang rusak. Hanya ada satu kotak penjaga, yaitu kotak yang terpisah.', 'Motif yang sama dikirim tiga kali. Satu kotak pada salah satu kiriman rusak.', 'Ada satu kotak yang rusak. Periksa banyak kotak gelap pada setiap baris dan kolom.'][cara];
+    wrap.replaceChildren(tanya(`${teks} ${b}, kalian hanya boleh mengetuk satu kali. Ketuk kotak yang rusak.`), pesan.node, dua(P.map((p, i) => (cara === 1 ? panel(`Kiriman ${i + 1}`, p.node) : p.node))), cara === 2 ? el('div', { class: 'row ayt-alat' }, bantuan(...P)) : '');
+  }
+  susun();
+};
+// Cara 1 for a mat: the motif and one separate guard square.
+function satuPenjaga(k, onKetuk) {
+  const m = anyam(k.slice(0, 3), { onKetuk }), j = anyam([k[3]], { jaga: () => true, onKetuk: (r, c, x) => onKetuk(3, 0, { sel: [, , , x.sel[0]] }) });
+  return { sel: [...m.sel, j.sel[0]], hitung() {}, node: kolom(m.node, el('div', { class: 'ayt-satu' }, 'penjaga ', j.node)) };
 }
 
-function helpButton(m) {
-  let on = false;
-  const b = button('🔢 Hitung kotak gelap', () => { on = !on; m.showCounts(on); b.classList.toggle('on', on); }, 'small');
-  return b;
-}
+const duaRusak = (root, ctx) => {
+  const wrap = el('div', { class: 'act pk sl anyaman-rusak' });
+  root.append(wrap); pas(wrap);
+  let lama = -1;
+  function mulai() {
+    let cara; do cara = acak.int(0, 2); while (cara === lama && acak.next() < 0.7);
+    lama = cara;
+    const m7 = Array.from({ length: 7 }, () => acak.int(0, 1));
+    const isi = cara === 0 ? [[[...m7, gelap(m7) % 2]]] : cara === 1 ? [0, 1, 2].map(() => [m7.slice()]) : [denganPenjaga([0, 1, 2, 3].map(() => Array.from({ length: 6 }, () => acak.int(0, 1))))];
+    const semua = acak.shuffle(isi.flatMap((k, i) => k.flatMap((x, r) => x.map((_, c) => [i, r, c])))), R = semua.slice(0, 2);
+    R.forEach(([i, r, c]) => { isi[i][r][c] ^= 1; });
+    const P = isi.map((k) => (cara === 2 ? anyam(k, { tepi: true, jaga: (r, c) => r === 4 || c === 6 }) : anyam(k, { jaga: (_, c) => cara === 0 && c === 7, nomor: cara === 1 })));
+    const tahu = cara !== 0, samaNomor = cara === 1 && R[0][2] === R[1][2];
+    const sebab = cara === 0 ? 'Banyak kotak gelapnya tetap genap, jadi pita itu tampak utuh.'
+      : cara === 1 ? (samaNomor ? `Ketiga pita tidak sama. Namun, kedua kerusakan terletak di kotak nomor ${R[0][2] + 1}, jadi warna terbanyak justru salah.` : 'Ketiga pita tidak sama, dan warna yang terbanyak masih menunjukkan pola yang benar.')
+        : `${R[0][1] === R[1][1] ? 'Dua kolom menjadi ganjil, tetapi barisnya tidak diketahui.' : R[0][2] === R[1][2] ? 'Dua baris menjadi ganjil, tetapi kolomnya tidak diketahui.' : 'Dua baris dan dua kolom menjadi ganjil, jadi letak kedua kotak itu belum pasti.'}`;
+    const alat = cara === 1 ? '' : el('div', { class: 'row' }, bantuan(...P));
+    wrap.replaceChildren();
+    uji(() => kolom(P.map((p, i) => (cara === 1 ? el('div', { class: 'ayt-satu' }, `Pita ${i + 1} `, p.node) : p.node)), alat), [{ teks: `Layar merusak dua kotak pada kiriman dengan ${CARA[cara].nama}, yaitu ${CARA[cara].ket}. Dapatkah Bu Rosna mengetahui bahwa kiriman itu rusak?`, opsi: ['Ya, kerusakannya diketahui', 'Tidak, kiriman itu tampak utuh'], benar: tahu ? 'Ya, kerusakannya diketahui' : 'Tidak, kiriman itu tampak utuh', salah: cara === 1 ? 'Bandingkan ketiga pita kotak demi kotak.' : 'Hitung kotak gelapnya. Apakah ada yang ganjil?', ok: `Benar. ${sebab}`, sesudah: () => R.forEach(([i, r, c]) => P[i].sel[r][c].classList.add('ketemu')) }], 200)(wrap, ctx, () => { ctx.sound.good(); wrap.append(button('Kiriman berikutnya', mulai, 'primary')); });
+  }
+  mulai();
+};
 
-// Find the one flipped square.
-function findRound(wrap, ctx, values, next, prompt = 'Tikar ini dikirim. Di perjalanan, ada satu kotak yang rusak sehingga warnanya berubah. Cari baris dan kolom yang jumlah kotak gelapnya GANJIL. Kotak yang rusak ada di persilangan baris dan kolom itu. Ketuk kotaknya!') {
-  const bad = oddCell(values);
-  let done = false;
-  const msg = el('p', { class: 'reveal' });
-  const m = mat(values, {
-    onCell(i, a) {
-      if (done) return;
-      if (i !== bad) { ctx.mistake(); shake(a.cells[i]); return; }
-      done = true;
-      a.mark(i, 'found');
-      a.showCounts(true);
-      const r = Math.floor(i / N) + 1;
-      const c = (i % N) + 1;
-      msg.textContent = `Ketemu: baris ${r} kolom ${c}, tempat baris ganjil bertemu kolom ganjil.`;
-      next();
-    },
-  });
-  wrap.append(el('p', { class: 'prompt' }, prompt), m.node, el('div', { class: 'row' }, helpButton(m), msg));
-}
-
-function randomMotif(rand) {
-  return Array.from({ length: 25 }, () => (rand.next() < 0.45 ? 1 : 0));
-}
-
-// ISBN: digits × 1, 3, 1, 3, … summed; a right number gives a multiple of 10.
-export const isbnSum = (digits) => digits.reduce((s, d, i) => s + d * (i % 2 ? 3 : 1), 0);
-function isbnTable(digits, showSum) {
-  const products = digits.map((d, i) => d * (i % 2 ? 3 : 1));
-  return el('table', { class: 'count-table isbn-table' }, el('tbody', null,
-    el('tr', null, el('td', null, 'Angka'), digits.map((d) => el('td', { class: 'num' }, d))),
-    el('tr', null, el('td', null, 'Dikali'), digits.map((_, i) => el('td', { class: 'num' }, i % 2 ? 3 : 1))),
-    el('tr', null, el('td', null, 'Hasil'), products.map((p) => el('td', { class: 'num' }, p))),
-    showSum ? el('tr', { class: 'total' }, el('td', null, 'Jumlah'), el('td', { colspan: digits.length, class: 'num' }, isbnSum(digits))) : null));
-}
-const ISBN_OK = [9, 7, 8, 6, 2, 3, 0, 0, 1, 2, 3, 4, 1];
-const ISBN_TYPO = [9, 7, 8, 6, 2, 3, 0, 0, 1, 2, 8, 4, 1];
+// ---------- the four questions ----------
+const contoh = () => el('div', { class: 'ayt-contoh' }, el('b', null, 'Contoh'), [['10110010', 'Motifnya memiliki 4 kotak gelap. Kotak penjaganya terang.'], ['01100101', 'Motifnya memiliki 3 kotak gelap. Kotak penjaganya gelap.']].map(([p, t]) => el('div', null, pita(p, { kecil: true }).node, el('span', null, t))));
+const tigaPita = () => el('div', { class: 'ayt-tiga' }, TIGA.map((p, i) => el('div', { class: 'ayt-satu' }, `Pita ${i + 1} `, anyam([angka(p)], { nomor: !i }).node)));
+const banding = (isi) => tabel(['Cara', 'Kotak tambahan', 'Tahu bahwa ada satu kotak yang rusak', 'Tahu letak kotak yang rusak'], [['Cara 1: satu kotak penjaga', 1, 'ya', 'tidak'], ['Cara 2: mengirim tiga kali', 48, 'ya', 'ya'], ['Cara 3: penjaga baris dan kolom', 11, 'ya', 'ya']].map((b, r) => (isi ? b : [b[0], `?t${r}`, `?r${r}`, `?l${r}`])), 'ayt-banding');
 
 export default {
   id: 'sdl-05-anyaman-rusak',
   title: 'Anyaman yang Rusak',
-  topic: 'Deteksi error (paritas)',
+  topic: 'Deteksi dan koreksi kesalahan data',
   jenjang: 'sd-lanjut',
   age: '10–12 tahun',
   icon: '🧺',
-  source: { name: 'CS Unplugged: Error Detection and Correction', url: 'https://www.csunplugged.org/en/topics/error-detection-and-correction/' },
-  rounds: 8,
+  source: { name: 'aktivitas Card Flip Magic dalam buku CS Unplugged karya Tim Bell, Ian H. Witten, dan Mike Fellows', url: 'https://www.csunplugged.org/en/topics/error-detection-and-correction/' },
+  rounds: 4,
   maxPlayers: 4,
-  goal: 'Murid melengkapi kotak penyeimbang supaya setiap baris dan kolom genap, menemukan satu kotak yang rusak, dan memeriksa nomor ISBN dengan digit cek.',
+  goal: 'Murid mencoba tiga cara untuk menjaga pola anyaman, menemukan kotak yang rusak, lalu membandingkan ketiga cara itu.',
   extraModes: [
-    { id: 'kirim', icon: '📦', label: 'Tikar Sendiri', desc: 'Susun motif 5 × 5 dan lengkapi kotak penyeimbangnya. Setelah dikirim, layar atau tim perajin merusak satu kotak, dan tim pemeriksa mencarinya.', create: createOwn },
-    { id: 'isbn', icon: '📚', label: 'Cek ISBN', desc: 'Ketik ISBN 13 angka dari buku sungguhan. Layar menunjukkan perkalian 1 dan 3, jumlahnya, dan apakah nomornya benar.', create: createIsbn },
+    { id: 'kirim', icon: '📦', label: 'Kiriman Sendiri', desc: 'Satu tim menyusun motif dan memilih satu dari tiga cara. Layar merusak satu kotak, lalu tim lain mencarinya.', create: kirimanSendiri },
+    { id: 'dua-rusak', icon: '💥', label: 'Dua Kotak Rusak', desc: 'Layar merusak dua kotak. Tim memutuskan apakah kerusakan itu masih dapat diketahui.', create: duaRusak },
   ],
-  create(root, ctx) {
-    const wrap = el('div', { class: 'act anyaman' });
-    root.append(wrap);
-    function render() {
-      wrap.replaceChildren();
-      const r = ctx.round;
-      const next = () => { if (ctx.solved()) setTimeout(render, 2400); };
-      if (r === 0) fillRound(wrap, ctx, parse(MOTIF), next);
-      else if (r === 1) findRound(wrap, ctx, parse(BROKEN_1), next);
-      else if (r === 2) findRound(wrap, ctx, parse(BROKEN_2), next, 'Ini adalah tikar lain, dan satu kotaknya juga rusak. Cari baris dan kolom yang jumlah kotak gelapnya ganjil, lalu ketuk kotak di persilangannya.');
-      else if (r === 3) {
-        const m = mat(parse(BROKEN_2), { counts: true });
-        m.mark(5 * N + 1, 'found');
-        choice(wrap, {
-          prompt: 'Kotak yang rusak pada tikar tadi ada di baris 6 kolom 2. Kotak itu termasuk bagian motif atau bagian kotak penyeimbang? Ketuk jawabanmu.', subject: m.node, ctx, onRight: next, columns: 2,
-          options: [{ label: 'kotak penyeimbang', correct: true }, { label: 'motif' }],
-        });
-      } else if (r === 4) {
-        choice(wrap, {
-          prompt: 'Nomor ISBN di buku juga memiliki angka pemeriksa. Setiap angka dikali 1 dan 3 secara bergantian, dan hasilnya ada di baris "Hasil". Jumlahkan semua angka di baris itu. Berapa jumlahnya? Ketuk jawabanmu.', subject: isbnTable(ISBN_OK), ctx, onRight: next, columns: 4,
-          options: [86, 90, 96, 100].map((n) => ({ label: String(n), correct: n === isbnSum(ISBN_OK) })),
-        });
-      } else if (r === 5) {
-        choice(wrap, {
-          prompt: 'ISBN yang benar selalu menghasilkan jumlah kelipatan 10. Nomor 978-623-00-1284-1 ini salah ketik. Lihat jumlahnya. Apakah jumlah itu kelipatan 10? Ketuk jawabanmu.', subject: isbnTable(ISBN_TYPO), ctx, onRight: next, columns: 2,
-          options: [{ label: 'ya, nomornya benar' }, { label: 'tidak, ada yang salah', correct: true }],
-        });
-      } else {
-        const v = withParity(randomMotif(ctx.rand));
-        v[ctx.rand.int(0, N * N - 1)] ^= 1;
-        findRound(wrap, ctx, v, next);
-      }
-    }
-    render();
-  },
+  create: ronde('sl anyaman-rusak', [
+    tahap(
+      warnai({
+        teks: 'Bu Siti menambahkan satu kotak penjaga di ujung kanan pita. Banyak kotak gelap pada setiap pita, termasuk kotak penjaga, harus genap. Ketuk kotak penjaga sampai warnanya tepat.',
+        papan: (ketuk) => Object.values(PITA).map((p) => anyam([[...angka(p), null]], { jaga: (_, c) => c === 7, bolehKetuk: (_, c) => c === 7, onKetuk: ketuk })),
+        benar: (i, _, c) => [...angka(Object.values(PITA)[i]), gelap(angka(Object.values(PITA)[i])) % 2][c],
+        scene: (P) => dua(contoh(), el('div', { class: 'ayt-tiga' }, P.map((n, i) => el('div', { class: 'ayt-satu' }, `Pita ${'PQR'[i]} `, n)))),
+        salah: 'Hitung kotak gelap pada pita yang ditandai, termasuk kotak penjaganya. Banyaknya harus genap.', ok: 'Benar. Sekarang, setiap pita memiliki kotak gelap yang banyaknya genap.' }),
+      lengkapi({ teks: 'Empat pita tiba di rumah Bu Rosna. Pada setiap pita, paling banyak satu kotak yang rusak. Tulis banyak kotak gelapnya, lalu tentukan keadaan pita itu.',
+        adegan: () => tabel(['Pita', 'Kotak yang tiba', 'Banyak kotak gelap', 'Keadaan'], TIBA.map((p, i) => [i + 1, pita(p, { kecil: true }).node, `?n${i}`, `?k${i}`])),
+        opsi: (i) => (i[0] === 'n' ? [1, 2, 3, 4, 5, 6] : ['rusak', 'tampak utuh']), jawab: Object.fromEntries(TIBA.flatMap((p, i) => { const n = gelap(angka(p)); return [[`n${i}`, n], [`k${i}`, n % 2 ? 'rusak' : 'tampak utuh']]; })),
+        salah: (k) => (k.some((x) => x[0] === 'n') ? 'Hitung lagi kotak gelapnya. Kotak penjaga ikut dihitung.' : 'Bu Siti selalu mengirim pita yang banyak kotak gelapnya genap. Apa artinya jika banyaknya ganjil?'), ok: 'Benar. Pita yang banyak kotak gelapnya ganjil pasti rusak.' }),
+      uji(() => kolom(ucap(rosna(), 'Pita 1 rusak.'), pita(TIBA[0]).node), [{ teks: 'Pita 1 memiliki 5 kotak gelap, jadi pita itu rusak. Dapatkah Bu Rosna mengetahui kotak mana yang rusak?', opsi: ['Ya, pasti kotak yang pertama', 'Ya, pasti kotak penjaganya', 'Tidak, karena kotak mana pun dapat membuat jumlahnya ganjil'], benar: 'Tidak, karena kotak mana pun dapat membuat jumlahnya ganjil', salah: 'Bayangkan satu kotak yang lain berubah warna. Apakah jumlahnya juga menjadi ganjil?', ok: 'Benar. Ada 8 kemungkinan letak kerusakan.' }], 3000),
+      (wrap, ctx, next) => uji(() => cobaRusak(ctx), [{ teks: 'Ketuk kotak pada pita percobaan untuk merusaknya. Jika dua kotak pada sebuah pita rusak, apakah kerusakan itu akan diketahui?', opsi: ['Ya, karena ada dua kotak yang berubah', 'Tidak, karena banyak kotak gelapnya tetap genap'], benar: 'Tidak, karena banyak kotak gelapnya tetap genap', salah: 'Rusaklah dua kotak pada pita percobaan, lalu baca keterangannya.', ok: 'Benar. Itulah sebabnya pita yang genap hanya disebut tampak utuh.' }], 3200)(wrap, ctx, next),
+    ),
+    tahap(
+      pilihSemua({ teks: 'Bu Siti mengirim pita yang sama tiga kali tanpa kotak penjaga. Setiap pita tiba dengan satu kotak yang rusak. Pada nomor berapa saja ketiga pita itu tidak sama?', adegan: tigaPita, opsi: [1, 2, 3, 4, 5, 6, 7], benar: [3, 5, 7], salah: 'Bandingkan ketiga pita dari atas ke bawah untuk setiap nomor kotak.', ok: 'Benar. Ketiga pita tidak sama pada kotak nomor 3, 5, dan 7.' }),
+      warnai({
+        teks: 'Pada setiap nomor kotak, pilih warna yang muncul paling sering. Ketuk kotak pada pita yang kosong sampai polanya benar.', bantu: false,
+        papan: (ketuk) => [anyam([Array(7).fill(null)], { onKetuk: ketuk })], benar: (_, __, c) => Number(BENAR[c]),
+        scene: ([n]) => kolom(tigaPita(), el('div', { class: 'ayt-satu hasil' }, 'Pola yang benar ', n)),
+        salah: 'Lihat kotak yang ditandai. Warna yang benar muncul pada dua atau tiga pita.', ok: 'Benar. Pola itu dapat diperbaiki tanpa bertanya kepada Bu Siti.' }),
+      lengkapi({ teks: 'Hitung biaya cara ini. Satu motif terdiri atas 7 kotak, dan motif itu dikirim tiga kali.', adegan: () => el('div', { class: 'ayt-hitung' }, el('span', null, 'Kotak yang dikirim: ', lubang('a')), el('span', null, 'Kotak tambahan selain motifnya: ', lubang('b'))), opsi: [7, 10, 14, 21, 28], jawab: { a: 21, b: 14 }, salah: 'Kotak yang dikirim adalah 3 × 7. Kurangi dengan 7 kotak motif untuk mendapat kotak tambahannya.', ok: 'Benar. Cara ini memerlukan 14 kotak tambahan hanya untuk 7 kotak motif.' }),
+    ),
+    tahap(
+      warnai({
+        teks: 'Isi kolom penjaga, lalu isi baris penjaga. Banyak kotak gelap pada setiap baris dan setiap kolom harus genap.',
+        papan: (ketuk) => [anyam([...TIKAR_A.map((b) => [...b, null]), Array(7).fill(null)], { tepi: true, jaga: (r, c) => r === 4 || c === 6, bolehKetuk: (r, c) => r === 4 || c === 6, onKetuk: ketuk })],
+        benar: (_, r, c) => denganPenjaga(TIKAR_A)[r][c], scene: ([n], alat) => dua(kolom(ucap(siti(), 'Mengirim tiga kali terlalu boros. Aku akan memakai kolom penjaga dan baris penjaga.'), alat), panel('Tikar A', n)),
+        salah: 'Periksa kotak yang ditandai. Hitung kotak gelap pada baris atau kolomnya.', ok: 'Benar. Setiap baris dan setiap kolom memiliki kotak gelap yang banyaknya genap.' }),
+      cariRusak,
+      uji(() => { const a = anyam(TIKAR_B, { tepi: true, jaga: (r, c) => r === 4 || c === 6, hitung: true }); a.sel[2][1].classList.add('ketemu'); return a.node; }, [{ teks: 'Seharusnya, kotak di baris 3 kolom 2 berwarna apa?', opsi: ['gelap', 'terang'], benar: 'terang', salah: 'Kotak itu berubah warna saat disalin. Warna yang tampak sekarang adalah warna yang keliru.', ok: 'Benar. Jika kotak itu terang, baris 3 dan kolom 2 menjadi genap lagi.' }]),
+    ),
+    tahap(
+      lengkapi({ teks: 'Bu Siti ingin mengirim motif 24 kotak yang terdiri atas 4 baris dan 6 kolom. Lengkapi tabel untuk membandingkan ketiga cara tadi.', adegan: () => banding(false), opsi: (i) => (i[0] === 't' ? [1, 10, 11, 24, 48] : ['ya', 'tidak']), jawab: { t0: 1, r0: 'ya', l0: 'tidak', t1: 48, r1: 'ya', l1: 'ya', t2: 11, r2: 'ya', l2: 'ya' }, salah: (k) => (k[0][0] === 't' ? 'Cara 2 mengirim motifnya dua kali lagi. Cara 3 memerlukan 4 penjaga baris, 6 penjaga kolom, dan 1 kotak pojok.' : 'Ingat pita yang rusak pada soal 1, tiga kiriman pada soal 2, dan Tikar B pada soal 3.'), ok: 'Benar. Sekarang, ketiga cara itu dapat dibandingkan.' }),
+      uji(() => banding(true).node, [
+        { teks: 'Cara mana yang dapat menunjukkan letak kerusakan dengan kotak tambahan paling sedikit?', opsi: ['Cara 1', 'Cara 2', 'Cara 3'], benar: 'Cara 3', salah: 'Pilih cara yang mengetahui letak kerusakan, lalu bandingkan kotak tambahannya.', ok: 'Benar. Cara 3 hanya memerlukan 11 kotak tambahan, sedangkan Cara 2 memerlukan 48.' },
+        { teks: 'Apa yang terjadi jika kotak yang rusak pada Cara 3 adalah kotak penjaga?', opsi: ['Aturan genap tetap menemukannya, dan motifnya tidak rusak', 'Seluruh motif harus dikirim ulang', 'Kerusakan itu tidak dapat diketahui'], benar: 'Aturan genap tetap menemukannya, dan motifnya tidak rusak', salah: 'Kotak penjaga juga termasuk dalam sebuah baris dan sebuah kolom.', ok: 'Benar. Pada komputer, penjaga seperti ini disebut bit paritas.' }], 3200),
+    ),
+  ]),
 };
-
-// Tikar Sendiri: build a motif, balance it, then one square is flipped by
-// the screen ("Kirim") or by a crafter team in secret; the checkers find it.
-function createOwn(root, ctx) {
-  const wrap = el('div', { class: 'act anyaman' });
-  root.append(wrap);
-  const isParity = (i) => i % N === 5 || i >= 5 * N;
-  let stage = 'motif';
-  let flipped = -1;
-  const msg = el('p', { class: 'reveal' });
-  const prompt = el('p', { class: 'prompt' });
-  const tools = el('div', { class: 'row' });
-  const m = mat(new Array(N * N).fill(0), {
-    editable: (i) => (stage === 'motif' ? !isParity(i) : stage === 'imbang' ? isParity(i) : stage === 'perajin'),
-    onCell(i, a) {
-      if (stage === 'motif' && !isParity(i)) { a.flip(i); ctx.sound.tap(); }
-      else if (stage === 'imbang' && isParity(i)) {
-        a.flip(i);
-        ctx.sound.tap();
-        if (balanced(a.values)) go('siap');
-      } else if (stage === 'perajin') {
-        a.flip(i);
-        flipped = i;
-        ctx.sound.tap();
-        go('periksa');
-      } else if (stage === 'periksa') {
-        if (i === flipped) {
-          a.mark(i, 'found');
-          a.showCounts(true);
-          ctx.sound.win();
-          msg.className = 'reveal';
-          msg.textContent = `Ketemu! Baris ${Math.floor(i / N) + 1} kolom ${(i % N) + 1}.`;
-          go('selesai');
-        } else { ctx.sound.bad(); shake(a.cells[i]); }
-      }
-    },
-  });
-  const help = helpButton(m);
-  function go(s) {
-    stage = s;
-    m.draw();
-    msg.textContent = '';
-    const texts = {
-      motif: 'Ketuk kotak di bagian 5 × 5 untuk membuat motif tikarmu. Setelah selesai, tekan Lanjut.',
-      imbang: 'Sekarang isi kotak penyeimbang di tepi tikar supaya jumlah kotak gelap di setiap baris dan setiap kolom genap.',
-      siap: 'Tikarnya siap dikirim! Tekan Kirim supaya layar merusak satu kotak secara acak, atau tekan Perajin membalik supaya tim perajin merusak satu kotak secara diam-diam.',
-      perajin: 'Tim perajin, ketuk SATU kotak untuk membalik warnanya. Tim lain menutup mata dulu, ya!',
-      periksa: 'Tim pemeriksa, ada satu kotak yang sudah rusak. Cari baris dan kolom yang jumlah kotak gelapnya ganjil, lalu ketuk kotak yang rusak.',
-      selesai: 'Hebat, kotak yang rusak sudah ditemukan! Buat tikar baru, atau kirim tikar yang sama lagi.',
-    };
-    prompt.textContent = texts[s];
-    const btns = {
-      motif: [button('Lanjut: isi penyeimbang ➜', () => go('imbang'), 'primary')],
-      imbang: [help],
-      siap: [button('📦 Kirim', () => { flipped = Math.floor(Math.random() * N * N); m.flip(flipped); go('periksa'); }, 'primary'), button('🤫 Perajin membalik', () => go('perajin'))],
-      perajin: [],
-      periksa: [help],
-      selesai: [button('Kirim lagi', () => { m.cells.forEach((c) => c.classList.remove('found')); m.flip(flipped); m.showCounts(false); go('siap'); }), button('Tikar baru', () => { m.cells.forEach((c) => c.classList.remove('found')); m.values.fill(0); m.showCounts(false); go('motif'); }, 'ghost')],
-    }[s];
-    tools.replaceChildren(...btns);
-    if (s === 'imbang' && balanced(m.values)) go('siap');
-  }
-  wrap.append(prompt, m.node, tools, msg);
-  go('motif');
-}
-
-// Cek ISBN: type 13 digits; the table and the verdict update live.
-function createIsbn(root) {
-  const wrap = el('div', { class: 'act anyaman' });
-  root.append(wrap);
-  let digits = [];
-  const shown = el('div', { class: 'msg-out' });
-  const table = el('div');
-  const verdict = el('p', { class: 'reveal' });
-  function draw() {
-    const s = digits.join('');
-    shown.textContent = s ? `${s.slice(0, 3)}-${s.slice(3, 6)}-${s.slice(6, 8)}-${s.slice(8, 12)}-${s.slice(12)}`.replace(/-+$/, '') : 'Ketik 13 angka ISBN';
-    table.replaceChildren(digits.length ? isbnTable(digits, true) : '');
-    if (digits.length === 13) {
-      const ok = isbnSum(digits) % 10 === 0;
-      verdict.className = ok ? 'reveal' : 'reveal bad';
-      verdict.textContent = ok ? `Jumlah ${isbnSum(digits)} adalah kelipatan 10, jadi nomornya benar ✓` : `Jumlah ${isbnSum(digits)} bukan kelipatan 10, jadi ada angka yang salah ✗`;
-    } else verdict.textContent = digits.length ? `${13 - digits.length} angka lagi` : '';
-  }
-  const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].map((k) => onTap(el('button', { class: 'key', type: 'button' }, k), () => { if (digits.length < 13) { digits.push(Number(k)); draw(); } }));
-  keys.push(onTap(el('button', { class: 'key wide', type: 'button', 'aria-label': 'hapus' }, '⌫'), () => { digits.pop(); draw(); }));
-  wrap.append(
-    el('p', { class: 'prompt' }, 'Ambil sebuah buku dan cari ISBN di sampul belakangnya. Ketuk angkanya satu per satu. Layar akan memeriksa apakah nomornya benar.'),
-    shown, el('div', { class: 'keys keypad' }, keys), table, verdict,
-    el('div', { class: 'row' }, button('Contoh 978-623-00-1234-1', () => { digits = ISBN_OK.slice(); draw(); }, 'small ghost')));
-  draw();
-}

@@ -398,9 +398,9 @@ export const PENGANTAR = {
   "Di aktivitas ini kamu akan menghitung kuota cara biasa dan cara ringkas, mencari cara paling hemat, membaca pesan balasan Nenek, dan merancang motif yang sangat hemat."
  ],
  "sdl-05-anyaman-rusak": [
-  "Bu Siti seorang perajin tikar pandan. Tikarnya bermotif kotak-kotak gelap dan terang yang indah. Bulan ini Bu Siti mendapat pesanan besar, jadi ia membagikan gambar pola motifnya kepada perajin lain di desa sebelah untuk ditiru. Masalahnya, gambar pola itu kadang tersalin keliru: satu kotak gelap menjadi terang, atau sebaliknya. Kalau tidak ketahuan, seluruh tikar yang dianyam menjadi salah.",
-  "Bu Siti punya cara pintar. Ia menambahkan kotak penyeimbang supaya kesalahan bisa ditemukan, bahkan diperbaiki, tanpa harus bertanya kepadanya. Komputer memakai cara yang mirip. Saat data dikirim lewat internet atau dibaca dari memori, bisa saja ada bit yang berubah. Dengan bit tambahan, komputer bisa tahu ada yang salah. Nomor buku (ISBN) juga punya angka penjaga seperti ini.",
-  "Di aktivitas ini kamu akan melengkapi kotak penyeimbang, menemukan kotak yang rusak, dan memeriksa nomor buku dengan digit cek."
+  "Bu Siti adalah seorang perajin tikar pandan. Tikarnya bermotif kotak-kotak gelap dan terang. Bulan ini ia mendapat pesanan besar. Karena itu, ia mengirim pola motifnya kepada Bu Rosna, perajin di desa sebelah, agar motif itu dapat ditiru.",
+  "Pola itu disalin dengan tangan. Kadang-kadang satu kotak tersalin keliru sehingga kotak gelap menjadi terang atau kotak terang menjadi gelap. Jika kekeliruan itu tidak diketahui, seluruh tikar akan dianyam dengan motif yang salah.",
+  "Komputer menghadapi masalah yang sama. Saat foto atau pesan dikirim melalui internet, sebagian datanya dapat berubah di perjalanan. Dalam aktivitas ini, kamu akan mencoba tiga cara untuk menjaga pola Bu Siti, lalu membandingkan ketiganya."
  ],
  "sdl-06-kartu-data": [
   "Bulan depan sekolahmu akan mengadakan Pekan Keselamatan Berlalu Lintas. Wali kelas 5B, Bu Novi, ingin tahu bagaimana murid-muridnya berangkat ke sekolah: siapa yang berjalan kaki, bersepeda, diantar motor, atau naik angkot. Data itu akan dipakai sekolah untuk memutuskan, misalnya, perlu tidaknya petugas penyeberangan di depan gerbang. Setiap murid mengisi satu <b>kartu data</b>.",
