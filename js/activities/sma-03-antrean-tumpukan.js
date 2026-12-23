@@ -114,7 +114,7 @@ function clinicRound(wrap, ctx, { list = PASIEN, rule = 'prioritas', done, free 
     }
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, free ? `Simulasi puskesmas (${rule === 'prioritas' ? 'antrean prioritas' : 'antrean biasa'}). Ada satu dokter, dan setiap pasien memerlukan 10 menit.` : 'Puskesmas Wanasari memiliki satu dokter. Setiap pasien memerlukan 10 menit, mulai pukul 08.00. Pilih pasien berikutnya.'), stage, msg);
+  wrap.append(el('p', { class: 'prompt' }, free ? `Simulasi puskesmas (${rule === 'prioritas' ? 'antrean prioritas' : 'antrean biasa'}). Ada satu dokter, dan setiap pasien memerlukan 10 menit.` : 'Puskesmas Wanaloka memiliki satu dokter. Setiap pasien memerlukan 10 menit, mulai pukul 08.00. Pilih pasien berikutnya.'), stage, msg);
 }
 const table = (rows) => el('div', { class: 'at-tabel' }, el('div', { class: 'at-baris kepala' }, ['', 'Pasien', 'Mulai', 'Selesai', 'Menunggu'].map((h) => el('span', null, h))),
   rows.map((r, k) => el('div', { class: `at-baris g-${r.color}` }, el('span', null, k + 1), el('span', null, r.name), el('span', null, jam(r.start)), el('span', null, jam(r.end)), el('span', null, `${r.wait} mnt`))));

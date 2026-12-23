@@ -10,11 +10,11 @@ import { choice } from '../core/kit.js';
 export const CATS = [['sekolah', 'Sekolah dan kelas'], ['umur', 'Umur dan tanggal lahir'], ['alamat', 'Alamat rumah'], ['rute', 'Jadwal dan rute pulang'], ['kosong', 'Kapan rumahnya kosong'], ['identitas', 'Nomor identitas'], ['ponsel', 'Nomor ponsel'], ['hewan', 'Nama hewan peliharaan']];
 // [[key|text]] marks a leak; the rest is split into sentence pieces.
 export const POSTS = [
-  ['U1', 'Januari', 'Hari pertama semester 2! Seragam baru. 📷 Foto: bet sekolah [[sekolah|"SMP Negeri 5 Wanasari"]] terbaca jelas.'],
+  ['U1', 'Januari', 'Hari pertama semester 2! Seragam baru. 📷 Foto: bet sekolah [[sekolah|"SMP Negeri 5 Wanaloka"]] terbaca jelas.'],
   ['U2', 'Februari', 'Akhirnya [[umur|14 tahun]]! Makasih ucapannya, teman-teman. [[umur|12-02]]'],
   ['U3', 'Maret', 'Rumah baru, cat baru! 📷 Foto: papan [[alamat|"Jl. Melati No. 27"]] terlihat jelas.'],
   ['U4', 'April', '[[hewan|Si Belang]], kucing kesayanganku, ulang tahun ke-3!'],
-  ['U5', 'Mei', 'Latihan futsal [[rute|tiap Selasa dan Kamis jam 4 sore di GOR Wanasari]]. [[rute|Pulangnya jalan kaki lewat gang belakang pasar.]]'],
+  ['U5', 'Mei', 'Latihan futsal [[rute|tiap Selasa dan Kamis jam 4 sore di GOR Wanaloka]]. [[rute|Pulangnya jalan kaki lewat gang belakang pasar.]]'],
   ['U6', 'Juni', '[[kosong|Seminggu liburan ke rumah nenek]] di luar kota. [[kosong|Rumah kosong, deh!]]'],
   ['U7', 'Juli', 'Kartu pelajar baru, fotonya aneh banget! 📷 Foto: [[identitas|nama lengkap dan NISN]] serta [[umur|tanggal lahir]] terbaca.'],
   ['U8', 'Agustus', 'Guru matematika kami pelit nilai!!! Nyebelin!!! (disertai nama lengkap gurunya)'],

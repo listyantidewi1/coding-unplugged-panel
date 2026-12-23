@@ -14,7 +14,7 @@ export const KOSONG = ["class Buku:", "    def __init__(self, kode, judul, jumla
 // The filled-in key of soal 2a, by worksheet line number.
 export const ISIAN = { 12: ['self._tersedia == 0', 'if ', ':'], 36: ['5', 'return ', ''], 38: ['14', 'return ', ''], 40: ['0', 'return ', ''], 45: ['anggota.lama_pinjam()', 'self.batas_kembali = hari_pinjam + ', ''], 50: ['self.anggota.denda_per_hari()', 'return terlambat * ', ''], 60: ['anggota.batas_buku()', 'if len(anggota.pinjaman) >= ', ':'] };
 export const KELAS = KOSONG.map((x, i) => (ISIAN[i + 1] ? x.replace(/\.{6,}/, ISIAN[i + 1][0]) : x));
-export const SETUP = ['perpus = Perpustakaan()', 'perpus.tambah(Buku("B01", "Sejarah Wanasari", 2))', 'perpus.tambah(Buku("B02", "Dasar Hidroponik", 1))', 'perpus.tambah(Buku("B03", "Cerita Rakyat Nusantara", 3))', 'perpus.tambah(Buku("B04", "Atlas Kabupaten Wanasari", 1))', 'perpus.tambah(BukuReferensi("R01", "Kamus Bahasa Daerah Wanasari", 1))', 'sari = Murid("Sari")', 'dodi = Murid("Dodi")', 'ratna = Guru("Bu Ratna")'];
+export const SETUP = ['perpus = Perpustakaan()', 'perpus.tambah(Buku("B01", "Sejarah Wanaloka", 2))', 'perpus.tambah(Buku("B02", "Dasar Hidroponik", 1))', 'perpus.tambah(Buku("B03", "Cerita Rakyat Nusantara", 3))', 'perpus.tambah(Buku("B04", "Atlas Kabupaten Wanaloka", 1))', 'perpus.tambah(BukuReferensi("R01", "Kamus Bahasa Daerah Wanaloka", 1))', 'sari = Murid("Sari")', 'dodi = Murid("Dodi")', 'ratna = Guru("Bu Ratna")'];
 export const SKENARIO = ['perpus.pinjam("B01", sari, 1)', 'perpus.pinjam("B01", dodi, 1)', 'perpus.pinjam("B01", ratna, 2)', 'perpus.pinjam("B02", ratna, 2)', 'perpus.pinjam("R01", sari, 3)', 'perpus.pinjam("B03", sari, 3)', 'perpus.pinjam("B04", sari, 3)', 'perpus.pinjam("B03", sari, 3)', 'perpus.kembalikan("B01", dodi, 8)', 'perpus.kembalikan("B01", sari, 10)', 'perpus.kembalikan("B02", ratna, 20)', 'perpus.kembalikan("B02", ratna, 20)'];
 export const RUDI = ['b = Buku("B09", "Contoh", 2)', 'b._tersedia = b._tersedia - 1', 'b._tersedia = b._tersedia - 1', 'b._tersedia = b._tersedia - 1', 'print(b._tersedia)'];
 export const STAF = ['class Staf(Anggota):', '    def batas_buku(self):', '        return 4', '    def lama_pinjam(self):', '        return 10'];
@@ -68,7 +68,7 @@ export function kartu(S, { sorot = null, judul = true } = {}) {
 }
 
 // ---- Permainan: Arsitek Perpustakaan ----
-// The team designs the library program of SMA Negeri 1 Wanasari (rekaan):
+// The team designs the library program of SMA Negeri 1 Wanaloka (rekaan):
 // rule words become classes, blanks in the blueprint are filled, the stock is
 // guarded from Hantu Stok Minus, and a busy day runs at the circulation desk.
 const HEAD47 = {

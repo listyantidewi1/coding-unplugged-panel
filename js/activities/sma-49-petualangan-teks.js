@@ -314,7 +314,7 @@ export default {
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid membaca peta Hutan Pendidikan Wanasari dari kode, lalu menelusuri satu sesi permainan. Murid juga menemukan ruang jebakan, menambahkan gerbang berkunci, lalu merancang petualangan sendiri.',
+  goal: 'Murid membaca peta Hutan Pendidikan Wanaloka dari kode, lalu menelusuri satu sesi permainan. Murid juga menemukan ruang jebakan, menambahkan gerbang berkunci, lalu merancang petualangan sendiri.',
   extraModes: [
     { id: 'main', icon: '🗺️', label: 'Permainan dari Tabel', desc: 'Isi tabel ruang, arah, barang, dan gerbang, lalu mainkan permainannya. Ruang buntu dan jebakan diberi tanda.', create: createPlay },
     { id: 'telusur', icon: '🔎', label: 'Penelusur', desc: 'Setiap perintah menyorot baris kode yang dijalankan beserta isi ruang, tas, dan barang.', create: createTrace },

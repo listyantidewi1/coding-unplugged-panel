@@ -6122,7 +6122,7 @@ button.cri-cek { cursor: pointer; }
 .misi-kartu.t-bool { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
 .misi-kartu.t-err { background: #1f2937; border-color: #000; color: #fca5a5; }
 
-/* sma-12 Kurir Kilat Wanasari (kr-) */
+/* sma-12 Kurir Kilat Wanaloka (kr-) */
 .kr-papan { display: flex; align-items: center; justify-content: center; gap: 2cqmin; width: 100%; min-height: 0; }
 .kr-peta { position: relative; }
 .kr-peta { flex: 1 1 0; }

@@ -82,7 +82,7 @@ export const keluaran = (id) => jalankan(COMMIT[id].isi);
 const FITUR = {
   1: { nama: 'Tambah soal keempat', isi: [...C2.slice(0, 11), 'jawab = input("Hasil 12 x 12? ")', 'if jawab == "144":', '    skor = skor + 10', 'print("Skor kamu:", skor, "dari 40")'] },
   2: { nama: 'Tampilkan "Hebat, semua benar!"', isi: [...C2, 'if skor == 30:', '    print("Hebat, semua benar!")'] },
-  3: { nama: 'Judul dengan nama klub', isi: C2.map((x, i) => (i === 0 ? 'print("Kuis Klub Informatika SMA Negeri 1 Wanasari")' : x)) },
+  3: { nama: 'Judul dengan nama klub', isi: C2.map((x, i) => (i === 0 ? 'print("Kuis Klub Informatika SMA Negeri 1 Wanaloka")' : x)) },
 };
 // The file the team intends when a set of features is in main.
 export function harapan(set) {

@@ -9,69 +9,69 @@ import { say, pickTeams, scoreBar, finishBoard, fmtNum } from './sma-kit.js';
 import { misiHead, fill, adeganDulu, grafikTumpuk } from './misi-kit.js';
 
 export const CARDS = [
-  [1, '@sekar.ayu', 'foto', 'Malam pembukaan meriah sekali', '#FESTIVALWANASARI #kulinerwanasari'],
-  [2, '@budi_wsr', 'video', 'Lampion di alun-alun cantik', '#festivalwanasari'],
-  [3, '@nina.kuliner', 'foto', 'Hari kedua makin ramai', '#FESTIVALWANASARI'],
-  [4, '@rendy88', 'video', 'Datang bersama keluarga besar', '#FESTIVALWANASARI'],
-  [5, '@tari_lestari', 'foto', 'Makan sate dulu, lalu ke stan batik', '#kulinerwanasari #BatikWanasari'],
+  [1, '@sekar.ayu', 'foto', 'Malam pembukaan meriah sekali', '#FESTIVALWANALOKA #kulinerwanaloka'],
+  [2, '@budi_wnl', 'video', 'Lampion di alun-alun cantik', '#festivalwanaloka'],
+  [3, '@nina.kuliner', 'foto', 'Hari kedua makin ramai', '#FESTIVALWANALOKA'],
+  [4, '@rendy88', 'video', 'Datang bersama keluarga besar', '#FESTIVALWANALOKA'],
+  [5, '@tari_lestari', 'foto', 'Makan sate dulu, lalu ke stan batik', '#kulinerwanaloka #BatikWanaloka'],
   [6, '@pakde_jono', 'foto', 'Jalan menuju alun-alun padat', '#MacetAlunAlun'],
-  [7, '@mbak_wulan', 'foto', 'Sampah plastik menumpuk di trotoar', '#SampahFestival #kulinerwanasari'],
-  [8, '@dika.foto', 'teks', 'Pertama kali datang ke festival ini', '#FestivalWanasari'],
-  [9, '@yusuf_r', 'foto', 'Pameran batik tulis motif kopi', '#BatikWanasari'],
-  [10, '@lia_kirana', 'foto', 'Kembang api tepat pukul sembilan', '#festivalwanasari'],
-  [11, '@ojek_anto', 'foto', 'Wedang jahe sambil menonton panggung', '#kulinerwanasari #PanggungRakyat'],
-  [12, '@bu_endah', 'video', 'Parade kostum dari setiap desa', '#paradebudaya #batikwanasari'],
+  [7, '@mbak_wulan', 'foto', 'Sampah plastik menumpuk di trotoar', '#SampahFestival #kulinerwanaloka'],
+  [8, '@dika.foto', 'teks', 'Pertama kali datang ke festival ini', '#FestivalWanaloka'],
+  [9, '@yusuf_r', 'foto', 'Pameran batik tulis motif kopi', '#BatikWanaloka'],
+  [10, '@lia_kirana', 'foto', 'Kembang api tepat pukul sembilan', '#festivalwanaloka'],
+  [11, '@ojek_anto', 'foto', 'Wedang jahe sambil menonton panggung', '#kulinerwanaloka #PanggungRakyat'],
+  [12, '@bu_endah', 'video', 'Parade kostum dari setiap desa', '#paradebudaya #batikwanaloka'],
   [13, '@rara.batik', 'foto', 'Satu jam terjebak di perempatan', '#MacetAlunAlun #panggungrakyat'],
-  [14, '@fajar_m', 'teks', 'Getuk lindri warna-warni', '#KulinerWanasari'],
-  [15, '@cici_jalan', 'teks', 'Barisan kuda lumping memukau', '#PARADEBUDAYA #FestivalWanasari'],
-  [16, '@gilang.p', 'teks', 'Panggung utama penuh penonton', '#FestivalWANASARI #KULINERWANASARI'],
-  [17, '@hana_s', 'video', 'Naik delman lebih cepat daripada mobil', '#FestivalWanasari #MacetAlunAlun'],
-  [18, '@wawan_sate', 'teks', 'Foto bersama maskot festival', '#FestivalWanasari'],
-  [19, '@intan.dewi', 'foto', 'Drumben SD ikut parade', '#PARADEBUDAYA #BatikWanasari'],
+  [14, '@fajar_m', 'teks', 'Getuk lindri warna-warni', '#KulinerWanaloka'],
+  [15, '@cici_jalan', 'teks', 'Barisan kuda lumping memukau', '#PARADEBUDAYA #FestivalWanaloka'],
+  [16, '@gilang.p', 'teks', 'Panggung utama penuh penonton', '#FestivalWANALOKA #KULINERWANALOKA'],
+  [17, '@hana_s', 'video', 'Naik delman lebih cepat daripada mobil', '#FestivalWanaloka #MacetAlunAlun'],
+  [18, '@wawan_sate', 'teks', 'Foto bersama maskot festival', '#FestivalWanaloka'],
+  [19, '@intan.dewi', 'foto', 'Drumben SD ikut parade', '#PARADEBUDAYA #BatikWanaloka'],
   [20, '@ardi_kamera', 'foto', 'Tempat sampah kurang banyak', '#SampahFestival'],
   [21, '@mila_n', 'foto', 'Parkir penuh sampai ke gang', '#macetalunalun #PanggungRakyat'],
-  [22, '@toni_wsr', 'foto', 'Banyak pengunjung dari luar kota', '#FestivalWANASARI #KULINERWANASARI'],
+  [22, '@toni_wnl', 'foto', 'Banyak pengunjung dari luar kota', '#FestivalWANALOKA #KULINERWANALOKA'],
   [23, '@sari.rasa', 'video', 'Relawan memungut sampah pagi ini', '#SampahFestival'],
-  [24, '@agus_b', 'video', 'Festival ramai, tetapi jalannya macet', '#FestivalWanasari #MacetAlunAlun'],
-  [25, '@desi_k', 'foto', 'Nasi jagung khas desa', '#KulinerWanasari'],
+  [24, '@agus_b', 'video', 'Festival ramai, tetapi jalannya macet', '#FestivalWanaloka #MacetAlunAlun'],
+  [25, '@desi_k', 'foto', 'Nasi jagung khas desa', '#KulinerWanaloka'],
   [26, '@rizal_t', 'foto', 'Gunungan hasil bumi diarak', '#ParadeBudaya'],
-  [27, '@umi_kulsum', 'foto', 'Lampu hias sepanjang jalan', '#FESTIVALWANASARI #kulinerwanasari'],
-  [28, '@bayu_aji', 'foto', 'Ke pameran batik, terjebak macet dulu', '#batikwanasari #macetalunalun'],
+  [27, '@umi_kulsum', 'foto', 'Lampu hias sepanjang jalan', '#FESTIVALWANALOKA #kulinerwanaloka'],
+  [28, '@bayu_aji', 'foto', 'Ke pameran batik, terjebak macet dulu', '#batikwanaloka #macetalunalun'],
   [29, '@nanda.r', 'video', 'Ketoprak semalam suntuk', '#PanggungRakyat #paradebudaya'],
-  [30, '@eka_putri', 'foto', 'Pulang jam sebelas, capek tetapi senang', '#FestivalWanasari'],
-  [31, '@joko_wsr', 'foto', 'Wahana bianglala antre panjang', '#festivalwanasari'],
+  [30, '@eka_putri', 'foto', 'Pulang jam sebelas, capek tetapi senang', '#FestivalWanaloka'],
+  [31, '@joko_wnl', 'foto', 'Wahana bianglala antre panjang', '#festivalwanaloka'],
   [32, '@vina_l', 'teks', 'Pawai pelajar berbaju adat', '#paradebudaya #panggungrakyat'],
-  [33, '@heru_s', 'foto', 'Hujan pun tetap ramai', '#festivalwanasari #KULINERWANASARI'],
+  [33, '@heru_s', 'foto', 'Hujan pun tetap ramai', '#festivalwanaloka #KULINERWANALOKA'],
   [34, '@putri.ayu', 'teks', 'Kereta hias dari desa tetangga', '#paradebudaya #MACETALUNALUN'],
   [35, '@dodi_k', 'foto', 'Pentas band pelajar keren', '#PanggungRakyat'],
-  [36, '@ratna_w', 'foto', 'Kirab lampion bersama teman sekelas', '#FestivalWanasari #KulinerWanasari'],
-  [37, '@ilham_f', 'video', 'Batik pewarna alami dari daun', '#batikwanasari'],
-  [38, '@yanti_m', 'foto', 'Jadwal acara besok sudah keluar', '#festivalwanasari #KULINERWANASARI'],
+  [36, '@ratna_w', 'foto', 'Kirab lampion bersama teman sekelas', '#FestivalWanaloka #KulinerWanaloka'],
+  [37, '@ilham_f', 'video', 'Batik pewarna alami dari daun', '#batikwanaloka'],
+  [38, '@yanti_m', 'foto', 'Jadwal acara besok sudah keluar', '#festivalwanaloka #KULINERWANALOKA'],
   [39, '@kiki_r', 'foto', 'Jalan kaki saja, trotoar penuh sampah', '#MacetAlunAlun #SampahFestival'],
-  [40, '@andre_p', 'video', 'Gerbang festival berhias kain batik', '#FestivalWanasari #batikwanasari'],
-  [41, '@lusi_a', 'foto', 'Es dawet paling segar', '#KulinerWanasari'],
-  [42, '@benny_t', 'foto', 'Mendoan hangat di sebelah stan batik', '#KULINERWANASARI #BatikWanasari'],
+  [40, '@andre_p', 'video', 'Gerbang festival berhias kain batik', '#FestivalWanaloka #batikwanaloka'],
+  [41, '@lusi_a', 'foto', 'Es dawet paling segar', '#KulinerWanaloka'],
+  [42, '@benny_t', 'foto', 'Mendoan hangat di sebelah stan batik', '#KULINERWANALOKA #BatikWanaloka'],
   [43, '@rina_h', 'video', 'Penari topeng di barisan depan', '#PARADEBUDAYA'],
-  [44, '@gita.s', 'foto', 'Lampu lalu lintas mati, semrawut', '#MACETALUNALUN #FestivalWANASARI'],
+  [44, '@gita.s', 'foto', 'Lampu lalu lintas mati, semrawut', '#MACETALUNALUN #FestivalWANALOKA'],
   [45, '@hendra_w', 'foto', 'Bawa botol minum sendiri, yuk', '#sampahfestival'],
-  [46, '@novi_k', 'video', 'Makan tempe bacem sambil menunggu macet', '#FestivalWanasari #kulinerwanasari #macetalunalun'],
+  [46, '@novi_k', 'video', 'Makan tempe bacem sambil menunggu macet', '#FestivalWanaloka #kulinerwanaloka #macetalunalun'],
   [47, '@infopanggung_01', 'teks', 'Panggung Rakyat malam ini, WAJIB datang!!!', '#panggungrakyat'],
   [48, '@infopanggung_02', 'teks', 'Panggung Rakyat malam ini, WAJIB datang!!!', '#panggungrakyat'],
-  [49, '@ucok_m', 'teks', 'Selesai parade, sampahnya banyak', '#FestivalWANASARI #PARADEBUDAYA #sampahfestival'],
+  [49, '@ucok_m', 'teks', 'Selesai parade, sampahnya banyak', '#FestivalWANALOKA #PARADEBUDAYA #sampahfestival'],
   [50, '@infopanggung_03', 'teks', 'Panggung Rakyat malam ini, WAJIB datang!!!', '#PanggungRakyat'],
-  [51, '@wati_s', 'video', 'Angkot berhenti sembarangan', '#FestivalWANASARI #MACETALUNALUN #ParadeBudaya'],
+  [51, '@wati_s', 'video', 'Angkot berhenti sembarangan', '#FestivalWANALOKA #MACETALUNALUN #ParadeBudaya'],
   [52, '@infopanggung_01', 'teks', 'Panggung Rakyat malam ini, WAJIB datang!!!', '#PanggungRakyat'],
   [53, '@infopanggung_02', 'teks', 'Panggung Rakyat malam ini, WAJIB datang!!!', '#panggungrakyat'],
-  [54, '@zaki_r', 'video', 'Sega megono lauk lengkap', '#FestivalWanasari #KulinerWanasari'],
+  [54, '@zaki_r', 'video', 'Sega megono lauk lengkap', '#FestivalWanaloka #KulinerWanaloka'],
   [55, '@infopanggung_03', 'teks', 'Panggung Rakyat malam ini, WAJIB datang!!!', '#PanggungRakyat'],
-  [56, '@melati_p', 'foto', 'Kain batik motif gunung', '#BatikWanasari #paradebudaya'],
+  [56, '@melati_p', 'foto', 'Kain batik motif gunung', '#BatikWanaloka #paradebudaya'],
   [57, '@infopanggung_01', 'teks', 'Panggung Rakyat malam ini, WAJIB datang!!!', '#PanggungRakyat'],
-  [58, '@ferry_k', 'foto', 'Macet dari jembatan sampai pasar', '#festivalwanasari #MACETALUNALUN'],
+  [58, '@ferry_k', 'foto', 'Macet dari jembatan sampai pasar', '#festivalwanaloka #MACETALUNALUN'],
   [59, '@infopanggung_02', 'teks', 'Panggung Rakyat malam ini, WAJIB datang!!!', '#panggungrakyat'],
-  [60, '@ayu_n', 'teks', 'Jajan pasar murah, bungkusnya daun', '#KULINERWANASARI #SampahFestival #FESTIVALWANASARI'],
+  [60, '@ayu_n', 'teks', 'Jajan pasar murah, bungkusnya daun', '#KULINERWANALOKA #SampahFestival #FESTIVALWANALOKA'],
 ];
-export const TAGS = ['batikwanasari', 'festivalwanasari', 'kulinerwanasari', 'macetalunalun', 'panggungrakyat', 'paradebudaya', 'sampahfestival'];
-export const SHORT = { batikwanasari: 'batik', festivalwanasari: 'festival', kulinerwanasari: 'kuliner', macetalunalun: 'macet', panggungrakyat: 'panggung', paradebudaya: 'parade', sampahfestival: 'sampah' };
+export const TAGS = ['batikwanaloka', 'festivalwanaloka', 'kulinerwanaloka', 'macetalunalun', 'panggungrakyat', 'paradebudaya', 'sampahfestival'];
+export const SHORT = { batikwanaloka: 'batik', festivalwanaloka: 'festival', kulinerwanaloka: 'kuliner', macetalunalun: 'macet', panggungrakyat: 'panggung', paradebudaya: 'parade', sampahfestival: 'sampah' };
 export const PARTS = [['A', 1, 15], ['B', 16, 30], ['C', 31, 45], ['D', 46, 60]];
 export const FAKE = ['@infopanggung_01', '@infopanggung_02', '@infopanggung_03'];
 export const tagsOf = (c, lower = true) => c[4].split(' ').map((t) => (lower ? t.slice(1).toLowerCase() : t.slice(1)));
@@ -149,12 +149,12 @@ function mapRound(area, ctx, { done }) {
 
 // Misi 1: the raw count splits one tag into many spellings; merge them.
 function mergeRound(area, ctx, { oops, done }) {
-  const focus = ['festivalwanasari', 'kulinerwanasari', 'panggungrakyat', 'macetalunalun'];
+  const focus = ['festivalwanaloka', 'kulinerwanaloka', 'panggungrakyat', 'macetalunalun'];
   const tot = count(CARDS);
   let groups = Object.entries(count(CARDS, false)).filter(([t]) => focus.includes(t.toLowerCase())).map(([t, n]) => ({ id: t, low: t.toLowerCase(), k: 1, n }));
   const rest = TAGS.filter((t) => !focus.includes(t)).map((t) => ({ id: t, low: t, k: 1, n: tot[t], fixed: true }));
   let sel = null;
-  const msg = msg31('Tanpa menyamakan huruf, #FestivalWanasari (10) dan #PanggungRakyat (8) tampak paling ramai. Ketuk dua ejaan yang sama untuk menggabungkannya.');
+  const msg = msg31('Tanpa menyamakan huruf, #FestivalWanaloka (10) dan #PanggungRakyat (8) tampak paling ramai. Ketuk dua ejaan yang sama untuk menggabungkannya.');
   const board = el('div', { class: 'md31-trend' });
   const draw = () => {
     const all = [...groups, ...rest].sort((a, b) => b.n - a.n || a.id.localeCompare(b.id)); const mx = all[0].n;
@@ -165,7 +165,7 @@ function mergeRound(area, ctx, { oops, done }) {
       if (sel.low !== g.low) { oops(); shake(e.currentTarget); say(msg, 'bad', `#${sel.id} dan #${g.id} adalah tagar yang berbeda, bukan beda huruf besar-kecil saja.`); return; }
       sel.k += g.k; sel.n += g.n; sel.id = sel.low; groups = groups.filter((x) => x !== g); sel = null; ctx.sound.tap();
       if (groups.length > focus.length) { say(msg, '', 'Tergabung.'); draw(); return; }
-      draw(); say(msg, '', 'Setelah disamakan, festivalwanasari muncul 26 kali dan langsung menjadi trending nomor 1, sedangkan panggungrakyat turun ke nomor 3.'); done();
+      draw(); say(msg, '', 'Setelah disamakan, festivalwanaloka muncul 26 kali dan langsung menjadi trending nomor 1, sedangkan panggungrakyat turun ke nomor 3.'); done();
     })));
   };
   draw();
@@ -212,7 +212,7 @@ function balanceRound(area, ctx, { done }) {
     const L = drawLoad();
     if (Math.max(...L) > 26 || Math.min(...L) < 20) { say(msg, 'info', `Beban: ${L.join(', ')} kertas.`); return; }
     over = true; board.querySelectorAll('[data-drag]').forEach((x) => x.classList.add('locked'));
-    say(msg, '', `Seimbang: ${L.join(', ')} kertas. festivalwanasari (26) cukup sendirian; tagar lain berpasangan.`); done();
+    say(msg, '', `Seimbang: ${L.join(', ')} kertas. festivalwanaloka (26) cukup sendirian; tagar lain berpasangan.`); done();
   });
   drawLoad();
   area.append(board, msg);
@@ -238,7 +238,7 @@ function reduceRound(area, ctx, { oops, done }) {
     blank.textContent = String(n); blank.classList.add('isi'); chip.remove(); ctx.sound.tap(); left--;
     if (left) { say(msg, '', `#${t}: ${per.map((c) => c[t] || 0).join(' + ')} = ${n}.`); return; }
     sumCell.textContent = '96';
-    say(msg, '', 'Reduce selesai: 96 kemunculan. Tiga teratas: festivalwanasari 26, kulinerwanasari 17, panggungrakyat 14.'); done();
+    say(msg, '', 'Reduce selesai: 96 kemunculan. Tiga teratas: festivalwanaloka 26, kulinerwanaloka 17, panggungrakyat 14.'); done();
   });
   area.append(board, msg);
 }
@@ -254,7 +254,7 @@ function fakeRound(area, ctx, { oops, done }) {
     if (!FAKE_IDS.includes(c[0])) { oops(); shake(e.currentTarget); say(msg, 'bad', `${c[1]} adalah unggahan asli, karena isinya berbeda dari yang lain.`); return; }
     found.add(c[0]); e.currentTarget.classList.add('palsu'); ctx.sound.tap(); left--;
     if (left) { say(msg, '', `Kamu sudah menangkap ${found.size} dari 8.`); return; }
-    drawTrend(true); say(msg, '', 'Ada delapan kalimat yang sama dari tiga akun yang dibuat sehari sebelum festival. Setelah dibuang, hasilnya festivalwanasari 26, kulinerwanasari 17, dan macetalunalun 12.'); done();
+    drawTrend(true); say(msg, '', 'Ada delapan kalimat yang sama dari tiga akun yang dibuat sehari sebelum festival. Setelah dibuang, hasilnya festivalwanaloka 26, kulinerwanaloka 17, dan macetalunalun 12.'); done();
   })));
   drawTrend(false);
   area.append(el('div', { class: 'md31-dua' }, grid, trend), msg);
@@ -350,7 +350,7 @@ export default {
   source: null,
   rounds: 10,
   maxPlayers: 4,
-  goal: 'Murid menjadi server yang menghitung 60 unggahan Festival Budaya Wanasari dengan map–reduce. Murid juga menyeimbangkan beban, menangkap akun siluman, balapan melawan Komputer Tunggal, dan menjaga privasi warga.',
+  goal: 'Murid menjadi server yang menghitung 60 unggahan Festival Budaya Wanaloka dengan map–reduce. Murid juga menyeimbangkan beban, menangkap akun siluman, balapan melawan Komputer Tunggal, dan menjaga privasi warga.',
   extraModes: [
     { id: 'simulasi', icon: '🗂', label: 'Simulasi Map–Reduce', desc: 'Empat pekerja memproses 60 kartu bersamaan. Nyalakan atau matikan "Samakan huruf" dan "Buang akun palsu", atur pembagian tagar, dan bandingkan waktunya.', create: createSim },
     { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Map Antartim', desc: 'Tim bergiliran memetakan satu kartu. Tulis tagarnya dengan huruf kecil dan kirim ke kelompok yang benar. Setiap tagar yang benar mendapat 1 poin.', create: createTeams },

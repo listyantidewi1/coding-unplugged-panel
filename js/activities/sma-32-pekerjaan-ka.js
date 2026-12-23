@@ -196,7 +196,7 @@ function pressRound(area, ctx, { oops, done }) {
 }
 
 function debateBoss(area, ctx, { oops, done }) {
-  const msg = msg32('Mosinya, "KA akan lebih banyak menciptakan pekerjaan daripada menghilangkannya di Wanasari dalam sepuluh tahun." Nilai setiap argumen.');
+  const msg = msg32('Mosinya, "KA akan lebih banyak menciptakan pekerjaan daripada menghilangkannya di Wanaloka dalam sepuluh tahun." Nilai setiap argumen.');
   const score = { Pro: 0, Kontra: 0 }; let i = 0; let sel = new Set();
   const board = el('div', { class: 'kj32-skor' });
   const drawScore = () => fill(board, ['Pro', 'Kontra'].map((t) => el('div', { class: `kj32-tim t-${t}` }, el('span', null, `Tim ${t}`), el('b', null, String(score[t])))));
@@ -285,7 +285,7 @@ function createDebate(root, ctx) {
   const run = () => { if (timer) { stop(); return; } if (left <= 0) left = 60; timer = setInterval(() => { if (!wrap.isConnected) { stop(); return; } left--; if (left <= 0) { left = 0; stop(); ctx.sound.bad(); } tickDraw(); }, 1000); tickDraw(); };
   function draw() {
     wrap.replaceChildren(
-      el('p', { class: 'prompt' }, 'Mosinya, "Dalam sepuluh tahun ke depan, KA akan lebih banyak menciptakan pekerjaan daripada menghilangkannya di Kabupaten Wanasari."'),
+      el('p', { class: 'prompt' }, 'Mosinya, "Dalam sepuluh tahun ke depan, KA akan lebih banyak menciptakan pekerjaan daripada menghilangkannya di Kabupaten Wanaloka."'),
       el('div', { class: 'kj-skor' }, NAMES.map((n, i) => onTap(el('button', { class: `kj-tim ${i === turn ? 'giliran' : ''} t${i}`, type: 'button' }, el('span', null, n), el('b', null, String(pts[i]))), () => { turn = i; left = 60; stop(); draw(); }))),
       el('div', { class: 'kj-jam-baris' }, clock, button(timer ? '⏸ Jeda' : '▶ Mulai bicara 1 menit', () => { run(); draw(); }, 'primary'), button('↻ Ganti giliran', () => { turn = 1 - turn; left = 60; stop(); draw(); })),
       el('div', { class: 'kj-kriteria' }, DEBATE.map(([k, l, p]) => onTap(el('button', { class: `kj-poin ${p < 0 ? 'minus' : ''}`, type: 'button' }, el('b', null, p > 0 ? `+${p}` : `−${-p}`), l), () => { pts[turn] += p; log.unshift(`${NAMES[turn]}: ${l} (${p > 0 ? '+' : '−'}${Math.abs(p)})`); ctx.sound[p > 0 ? 'good' : 'bad'](); draw(); }))),

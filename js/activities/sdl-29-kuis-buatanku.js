@@ -5,14 +5,14 @@
 
 import { el, onTap, button, choice, shake } from '../core/kit.js';
 
-export const WANASARI = [
-  { q: 'Sungai terbesar di Wanasari?', a: 'Kali Jernih' },
-  { q: 'Berapa banyak kecamatan di Wanasari?', a: '12' },
-  { q: 'Makanan khas Wanasari?', a: 'keripik talas' },
-  { q: 'Tarian khas Wanasari?', a: 'Tari Panen' },
-  { q: 'Gunung di utara Wanasari?', a: 'Gunung Arga' },
+export const WANALOKA = [
+  { q: 'Sungai terbesar di Wanaloka?', a: 'Kali Jernih' },
+  { q: 'Berapa banyak kecamatan di Wanaloka?', a: '12' },
+  { q: 'Makanan khas Wanaloka?', a: 'keripik talas' },
+  { q: 'Tarian khas Wanaloka?', a: 'Tari Panen' },
+  { q: 'Gunung di utara Wanaloka?', a: 'Gunung Arga' },
 ];
-const MSGS = { top: 'Hebat! Kamu ahli Wanasari!', mid: 'Bagus! Sedikit lagi.', low: 'Ayo jelajahi Wanasari lagi!' };
+const MSGS = { top: 'Hebat! Kamu ahli Wanaloka!', mid: 'Bagus! Sedikit lagi.', low: 'Ayo jelajahi Wanaloka lagi!' };
 export const PLAYERS = {
   Dika: ['Kali Jernih', '12', 'keripik singkong', 'Tari Panen', 'Gunung Arga'],
   Rina: ['Kali Jernih', '10', 'keripik pisang', 'Tari Panen', 'Gunung Agung'],
@@ -21,7 +21,7 @@ export const PLAYERS = {
 };
 const RINA2 = { 1: '12', 2: 'keripik talas', 4: 'Gunung Arga' };
 
-export const makeQuiz = (o = {}) => ({ title: 'Kuis Kenali Wanasari!', qs: WANASARI, msgs: MSGS, op: '≥', mid: 3, addVar: 'skor', second: false, ignoreCase: false, ...o });
+export const makeQuiz = (o = {}) => ({ title: 'Kuis Kenali Wanaloka!', qs: WANALOKA, msgs: MSGS, op: '≥', mid: 3, addVar: 'skor', second: false, ignoreCase: false, ...o });
 
 // The program as lines. Line numbers follow the worksheet: 1 ATUR, 2 TAMPILKAN,
 // then two lines (or seven, with a second chance) for every question.
@@ -179,7 +179,7 @@ const q = (x) => `"${x}"`;
 // Worksheet questions in order. `who` is whose answers run after the right
 // answer; `upto` stops the run early.
 const PLAN = [
-  { quiz: BASE, who: 'Toni', upto: 6, prompt: 'Ini adalah program kuis Kenali Wanasari. Di atasnya ada jawaban yang diketik seorang pemain. Masukan adalah sesuatu yang diberikan pemain kepada program. Baris mana yang menerima masukan dari pemain? Ketuk jawabanmu.', opts: textOpts('baris 3 dan 5', ['baris 2 dan 20', 'baris 4 dan 6', 'baris 1 dan 13']) },
+  { quiz: BASE, who: 'Toni', upto: 6, prompt: 'Ini adalah program kuis Kenali Wanaloka. Di atasnya ada jawaban yang diketik seorang pemain. Masukan adalah sesuatu yang diberikan pemain kepada program. Baris mana yang menerima masukan dari pemain? Ketuk jawabanmu.', opts: textOpts('baris 3 dan 5', ['baris 2 dan 20', 'baris 4 dan 6', 'baris 1 dan 13']) },
   { quiz: BASE, who: 'Toni', prompt: 'Keluaran adalah sesuatu yang ditunjukkan program kepada pemain. Baris mana yang menampilkan keluaran? Ketuk jawabanmu.', opts: textOpts('baris 2, 14, 17, 19, dan 20', ['baris 3 dan 5', 'baris 1, 13, dan 16', 'baris 14, 17, dan 19 saja']) },
   { quiz: BASE, who: 'Toni', upto: 6, prompt: 'Toni sedang bermain. Lihat jawaban Toni. Apa isi kotak jawaban tepat setelah baris 5 dijalankan? Ketuk jawabanmu.', opts: textOpts('"12"', ['"Kali Jernih"', '"Kali Jernih" dan "12"', '1']) },
   { quiz: BASE, who: 'Dika', prompt: 'Sekarang Dika yang bermain. Lihat jawaban Dika dan telusuri programnya. Berapa skor Dika di akhir? Ketuk jawabanmu.', ...nums([2, 3, 4, 5], 4) },
@@ -349,7 +349,7 @@ function createMaker(root, ctx) {
   const host = el('div', { class: 'kbk-tempat' });
   const form = makerForm(ctx, makeQuiz());
   const examples = el('div', { class: 'row' }, el('span', { class: 'label' }, 'Contoh'),
-    button('Kuis Wanasari', () => form.load(makeQuiz()), 'small'),
+    button('Kuis Wanaloka', () => form.load(makeQuiz()), 'small'),
     button('Program Raka (bug)', () => form.load(RAKA), 'small'),
     button('Kosongkan', () => form.load(makeQuiz({ title: 'Kuis Buatanku!', qs: [], msgs: { top: 'Hebat!', mid: 'Bagus! Sedikit lagi.', low: 'Ayo coba lagi!' } })), 'small'));
   const playBtn = button('▶ Main kuis', () => {

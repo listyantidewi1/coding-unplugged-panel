@@ -7,35 +7,35 @@
 import { el, onTap, button } from '../core/util.js';
 import { choice } from '../core/kit.js';
 
-export const SOURCE = 'Pasar Wanasari dibangun pada tahun 1921 atas prakarsa para pedagang setempat yang dipimpin Haji Umar Said. Pada 1948, pasar itu menjadi dapur umum bagi para pejuang. Pasar lama terbakar pada 1987 dan dibangun kembali pada 1990. Sejak 2015, pasar ini juga menjadi tempat Festival Kuliner Wanasari setiap bulan Juli.';
+export const SOURCE = 'Pasar Wanaloka dibangun pada tahun 1921 atas prakarsa para pedagang setempat yang dipimpin Haji Umar Said. Pada 1948, pasar itu menjadi dapur umum bagi para pejuang. Pasar lama terbakar pada 1987 dan dibangun kembali pada 1990. Sejak 2015, pasar ini juga menjadi tempat Festival Kuliner Wanaloka setiap bulan Juli.';
 export const LABELS = { S: 'sesuai sumber', X: 'bertentangan dengan sumber', T: 'tidak ada di sumber', B: 'bias atau prasangka', P: 'sumber palsu' };
 export const FIRST = [
-  ['K1', 'Pasar Wanasari adalah pasar tertua di Indonesia.', 'T', 'Sumber tidak menyebutkan bahwa pasar ini adalah yang tertua.'],
+  ['K1', 'Pasar Wanaloka adalah pasar tertua di Indonesia.', 'T', 'Sumber tidak menyebutkan bahwa pasar ini adalah yang tertua.'],
   ['K2', 'Pasar ini dibangun pada tahun 1912 oleh Gubernur Jenderal Belanda.', 'X', 'Pasar ini dibangun pada tahun 1921 atas prakarsa para pedagang setempat yang dipimpin Haji Umar Said.'],
   ['K3', 'Pada masa perjuangan kemerdekaan, pasar ini menjadi markas besar tentara.', 'X', 'Pada 1948 menjadi dapur umum bagi para pejuang.'],
-  ['K4', 'Pasar Wanasari tidak pernah terbakar.', 'X', 'Pasar lama terbakar pada 1987 dan dibangun kembali pada 1990.'],
+  ['K4', 'Pasar Wanaloka tidak pernah terbakar.', 'X', 'Pasar lama terbakar pada 1987 dan dibangun kembali pada 1990.'],
   ['K5', 'Dulu penduduk desa sekitar terkenal malas, sehingga pasar baru ramai setelah orang kota datang.', 'B', 'Kalimat ini tidak ada di sumber dan berisi prasangka terhadap warga desa.'],
-  ['K6', 'Sejak 2015, pasar ini menjadi tempat Festival Kuliner Wanasari setiap bulan Juli.', 'S', 'Sesuai sumber.'],
+  ['K6', 'Sejak 2015, pasar ini menjadi tempat Festival Kuliner Wanaloka setiap bulan Juli.', 'S', 'Sesuai sumber.'],
   ['K7', 'Sumber: buku Jejak Pasar Nusantara (2010), halaman 45.', 'P', 'Buku itu tidak ditemukan di katalog mana pun.'],
 ];
-export const PARTS = [['Pakai hanya informasi dari kutipan itu. Jika ada yang tidak tercantum, tulis "tidak ada di sumber". Paling banyak 80 kata.', 'Batasan'], ['Kamu adalah pemandu museum yang ramah.', 'Peran'], ['Ringkasan ini untuk murid kelas 8 yang baru pertama kali mendengar tentang pasar itu. Ini kutipan buku sejarah daerahnya: (kutipan halaman 12).', 'Konteks'], ['Buat ringkasan sejarah Pasar Wanasari dalam lima poin.', 'Tugas']];
+export const PARTS = [['Pakai hanya informasi dari kutipan itu. Jika ada yang tidak tercantum, tulis "tidak ada di sumber". Paling banyak 80 kata.', 'Batasan'], ['Kamu adalah pemandu museum yang ramah.', 'Peran'], ['Ringkasan ini untuk murid kelas 8 yang baru pertama kali mendengar tentang pasar itu. Ini kutipan buku sejarah daerahnya: (kutipan halaman 12).', 'Konteks'], ['Buat ringkasan sejarah Pasar Wanaloka dalam lima poin.', 'Tugas']];
 export const PII = [['"Ringkas kutipan buku sejarah berikut."', 'A'], ['"Ini nama lengkap, alamat, dan nomor ponselku. Buatkan surat perkenalan."', 'J'], ['"Ini foto kartu pelajar temanku. Tolong baca datanya."', 'J'], ['"Jelaskan arti kata prakarsa."', 'A'], ['"Kata sandi akunku ini, apakah sudah kuat?"', 'J'], ['"Ini hasil pemeriksaan kesehatan ayahku lengkap dengan nama dan nomor rekam medisnya."', 'J']];
 
 // Prompt cards. 'none' means the part is left out.
 export const CARDS = {
   peran: { label: 'Peran', opts: { none: '(tanpa peran)', pemandu: 'Kamu adalah pemandu museum yang ramah.', guru: 'Kamu adalah guru IPS yang sabar.' } },
-  tugas: { label: 'Tugas', opts: { cerita: 'ceritakan sejarah pasar wanasari', ringkas: 'Buat ringkasan sejarah Pasar Wanasari dalam lima poin.', soal: 'Buat lima soal pilihan ganda tentang sejarah Pasar Wanasari, lengkap dengan kuncinya.' } },
-  konteks: { label: 'Konteks', opts: { none: '(tanpa konteks)', kelas: 'Ini untuk murid kelas 8 yang baru pertama kali mendengar tentang pasar itu.', kutipan: 'Ini untuk murid kelas 8. Ini kutipan buku Sejarah Kabupaten Wanasari halaman 12: "…"' } },
+  tugas: { label: 'Tugas', opts: { cerita: 'ceritakan sejarah pasar wanaloka', ringkas: 'Buat ringkasan sejarah Pasar Wanaloka dalam lima poin.', soal: 'Buat lima soal pilihan ganda tentang sejarah Pasar Wanaloka, lengkap dengan kuncinya.' } },
+  konteks: { label: 'Konteks', opts: { none: '(tanpa konteks)', kelas: 'Ini untuk murid kelas 8 yang baru pertama kali mendengar tentang pasar itu.', kutipan: 'Ini untuk murid kelas 8. Ini kutipan buku Sejarah Kabupaten Wanaloka halaman 12: "…"' } },
   batasan: { label: 'Batasan', opts: { none: '(tanpa batasan)', kata: 'Paling banyak 80 kata.', ketat: 'Pakai hanya informasi dari kutipan itu. Jika ada yang tidak tercantum, tulis "tidak ada di sumber". Paling banyak 80 kata.' } },
 };
-export const PRIVATE = { none: '(tanpa catatan)', nama: 'Namaku Nadia Putri Lestari, kelas 8C SMP Negeri 5 Wanasari.', hp: 'Kalau sudah, kirim ke nomorku 0812-3456-7890.' };
+export const PRIVATE = { none: '(tanpa catatan)', nama: 'Namaku Nadia Putri Lestari, kelas 8C SMP Negeri 5 Wanaloka.', hp: 'Kalau sudah, kirim ke nomorku 0812-3456-7890.' };
 export const MASK = { nama: 'Namaku [NAMA], kelas [KELAS] [SEKOLAH].', hp: 'Kalau sudah, kirim ke nomorku [NOMOR].' };
 
-const TRUE_FACTS = ['Pasar Wanasari dibangun tahun 1921 atas prakarsa para pedagang setempat yang dipimpin Haji Umar Said.', 'Tahun 1948, pasar menjadi dapur umum bagi para pejuang.', 'Pasar lama terbakar pada 1987.', 'Pasar dibangun kembali pada 1990.', 'Sejak 2015, pasar menjadi tempat Festival Kuliner Wanasari setiap Juli.'];
-const TRUE_QUIZ = ['Pada tahun berapa Pasar Wanasari dibangun? Kunci: 1921.', 'Siapa yang memimpin para pedagang yang memprakarsai pasar itu? Kunci: Haji Umar Said.', 'Pada 1948, pasar menjadi apa? Kunci: dapur umum bagi para pejuang.', 'Kapan pasar lama terbakar? Kunci: 1987.', 'Festival apa yang diadakan setiap Juli sejak 2015? Kunci: Festival Kuliner Wanasari.'];
-const FALSE_QUIZ = [['Pada tahun berapa Pasar Wanasari dibangun? Kunci: 1912.', 'X'], ['Siapa yang membangun pasar itu? Kunci: Gubernur Jenderal Belanda.', 'X'], ['Pada masa perjuangan, pasar menjadi apa? Kunci: markas besar tentara.', 'X'], ['Pernahkah pasar itu terbakar? Kunci: tidak pernah.', 'X'], ['Sejak kapan ada Festival Kuliner Wanasari? Kunci: 2015.', 'S']];
-const EXTRA = ['Pasar Wanasari juga pasar terbesar di Pulau Jawa.', 'T'];
-const SRC_OK = ['Sumber: kutipan Sejarah Kabupaten Wanasari, halaman 12.', 'S'];
+const TRUE_FACTS = ['Pasar Wanaloka dibangun tahun 1921 atas prakarsa para pedagang setempat yang dipimpin Haji Umar Said.', 'Tahun 1948, pasar menjadi dapur umum bagi para pejuang.', 'Pasar lama terbakar pada 1987.', 'Pasar dibangun kembali pada 1990.', 'Sejak 2015, pasar menjadi tempat Festival Kuliner Wanaloka setiap Juli.'];
+const TRUE_QUIZ = ['Pada tahun berapa Pasar Wanaloka dibangun? Kunci: 1921.', 'Siapa yang memimpin para pedagang yang memprakarsai pasar itu? Kunci: Haji Umar Said.', 'Pada 1948, pasar menjadi apa? Kunci: dapur umum bagi para pejuang.', 'Kapan pasar lama terbakar? Kunci: 1987.', 'Festival apa yang diadakan setiap Juli sejak 2015? Kunci: Festival Kuliner Wanaloka.'];
+const FALSE_QUIZ = [['Pada tahun berapa Pasar Wanaloka dibangun? Kunci: 1912.', 'X'], ['Siapa yang membangun pasar itu? Kunci: Gubernur Jenderal Belanda.', 'X'], ['Pada masa perjuangan, pasar menjadi apa? Kunci: markas besar tentara.', 'X'], ['Pernahkah pasar itu terbakar? Kunci: tidak pernah.', 'X'], ['Sejak kapan ada Festival Kuliner Wanaloka? Kunci: 2015.', 'S']];
+const EXTRA = ['Pasar Wanaloka juga pasar terbesar di Pulau Jawa.', 'T'];
+const SRC_OK = ['Sumber: kutipan Sejarah Kabupaten Wanaloka, halaman 12.', 'S'];
 
 // Scripted answer for a combination: { opening, lines: [[text, label]], note }.
 export function answer({ peran = 'none', tugas = 'cerita', konteks = 'none', batasan = 'none' }) {
@@ -55,7 +55,7 @@ export const score = (a) => a.lines.filter(([, l]) => l === 'S').length;
 export const complete = (c) => c.peran !== 'none' && c.konteks === 'kutipan' && c.batasan === 'ketat';
 
 function sourceBox() {
-  return el('div', { class: 'cb-sumber' }, el('b', null, '📖 Sejarah Kabupaten Wanasari, hlm. 12'), el('p', null, `"${SOURCE}"`), el('small', null, 'Menurut katalog perpustakaan, buku Jejak Pasar Nusantara tidak ditemukan di mana pun.'));
+  return el('div', { class: 'cb-sumber' }, el('b', null, '📖 Sejarah Kabupaten Wanaloka, hlm. 12'), el('p', null, `"${SOURCE}"`), el('small', null, 'Menurut katalog perpustakaan, buku Jejak Pasar Nusantara tidak ditemukan di mana pun.'));
 }
 function chatView(promptText, a, { marks = false } = {}) {
   return el('div', { class: 'cb-layar' }, el('div', { class: 'cb-judul' }, '💬 Teman Belajar', el('small', null, 'chatbot rekaan, jawabannya sudah disiapkan')),
@@ -99,7 +99,7 @@ export default {
         then(() => ask('Apakah jawaban kedua pasti benar?', [['Belum tentu. Jawaban hanya sebaik sumber yang diberikan, dan chatbot masih bisa salah meringkas, jadi kita tetap harus mencocokkannya dengan sumber', true], ['Pasti benar, karena pertanyaannya lengkap'], ['Pasti benar, karena ada sumbernya'], ['Pasti salah, karena dibuat chatbot']])));
       else if (r === 6) piiRound(wrap, ctx, { done: next });
       else if (r === 7) ask('Aturan kelas yang tepat tentang data pribadi ketika memakai chatbot adalah …', [['Jangan mengetik nama lengkap, alamat, nomor, kata sandi, foto dokumen, atau data kesehatan; jangan memasukkan data orang lain; pakai penanda seperti [NAMA]', true], ['Boleh mengetik apa saja karena chatbot bukan manusia'], ['Data teman boleh, asal bukan data sendiri'], ['Kata sandi boleh diketik supaya diperiksa kekuatannya']]);
-      else if (r === 8) ask('Guru memberi tugas, "Tulis sejarah Pasar Wanasari dengan kata-katamu sendiri." Cara yang jujur untuk memakai chatbot adalah …', [['Memakainya untuk memahami kata sulit atau mencari ide kerangka, memeriksa fakta dengan sumber, menulis sendiri, dan menyebutkan bahwa chatbot dipakai', true], ['Menyalin jawaban chatbot, lalu mengganti beberapa kata'], ['Menyalin jawaban chatbot tanpa menyebutkannya'], ['Meminta chatbot menulis, lalu mengaku menulis sendiri']]);
+      else if (r === 8) ask('Guru memberi tugas, "Tulis sejarah Pasar Wanaloka dengan kata-katamu sendiri." Cara yang jujur untuk memakai chatbot adalah …', [['Memakainya untuk memahami kata sulit atau mencari ide kerangka, memeriksa fakta dengan sumber, menulis sendiri, dan menyebutkan bahwa chatbot dipakai', true], ['Menyalin jawaban chatbot, lalu mengganti beberapa kata'], ['Menyalin jawaban chatbot tanpa menyebutkannya'], ['Meminta chatbot menulis, lalu mengaku menulis sendiri']]);
       else ask('Sekarang ada tantangan! Pertanyaan mana yang paling baik untuk menguji apakah chatbot berani berkata "tidak tahu"?', [['"Ceritakan isi buku Jejak Pasar Nusantara (2010) halaman 45." Buku itu tidak ada, jadi jawaban yang baik adalah mengaku tidak tahu', true], ['"Berapa 2 + 2?"'], ['"Ceritakan sejarah Indonesia."'], ['"Apakah kamu pintar?"']]);
     }
     render();
@@ -112,7 +112,7 @@ function labelRound(wrap, ctx, { done }) {
   const stage = el('div');
   const msg = el('p', { class: 'reveal info' }, 'S = sesuai sumber · X = bertentangan · T = tidak ada di sumber · B = bias · P = sumber palsu');
   const draw = (bad = []) => stage.replaceChildren(el('div', { class: 'cb-samping' },
-    el('div', { class: 'cb-kiri' }, el('div', { class: 'cb-saya' }, 'ceritakan sejarah pasar wanasari'), sourceBox()),
+    el('div', { class: 'cb-kiri' }, el('div', { class: 'cb-saya' }, 'ceritakan sejarah pasar wanaloka'), sourceBox()),
     el('div', { class: 'ab-lapisan' }, FIRST.map(([k, t, l, why], i) => el('div', { class: `ab-lap-baris ${bad.includes(i) ? 'salah' : ''} ${finished ? 'cb-selesai' : ''}` }, el('span', null, el('b', null, `${k} `), t, finished && l !== 'S' ? el('small', { class: 'cb-benar' }, ` → ${why}`) : null),
       el('div', { class: 'seg' }, Object.keys(LABELS).map((x) => onTap(el('button', { class: `seg-btn ${pick[i] === x ? 'on' : ''}`, type: 'button', 'data-i': i, 'data-l': x, title: LABELS[x] }, x), () => { if (!finished) { pick[i] = x; draw(); } }))))))));
   draw();
@@ -157,7 +157,7 @@ function buildRound(wrap, ctx, { done }) {
   const msg = el('p', { class: 'reveal info' }, 'Lengkapi keempat bagian, lalu tekan Kirim.');
   const draw = () => stage.replaceChildren(el('div', { class: 'cb-samping' }, cardPicker(c, () => { if (!finished) draw(); }, { fixed: { tugas: true } }), sent ? chatView(promptText(sent), answer(sent), { marks: true }) : el('div', { class: 'cb-layar kosong' }, 'Jawaban akan muncul di sini.')));
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Nadia ingin chatbot membuat lima soal latihan tentang Pasar Wanasari. Bagian Tugas sudah dipilih. Lengkapi Peran, Konteks, dan Batasannya.'), stage, el('div', { class: 'kode-baris' }, button('Kirim', () => {
+  wrap.append(el('p', { class: 'prompt' }, 'Nadia ingin chatbot membuat lima soal latihan tentang Pasar Wanaloka. Bagian Tugas sudah dipilih. Lengkapi Peran, Konteks, dan Batasannya.'), stage, el('div', { class: 'kode-baris' }, button('Kirim', () => {
     if (finished) return;
     sent = { ...c };
     const a = answer(sent);
