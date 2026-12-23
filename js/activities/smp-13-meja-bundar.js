@@ -98,8 +98,8 @@ export function tryAll(rule) {
 }
 
 // Round table seen from above: people N, E, S, W; tools on the diagonals.
-const SEAT = { Ani: [50, 12], Bayu: [88, 50], Citra: [50, 88], Dedi: [12, 50] };
-const SPOT = { S1: [27, 27], G1: [73, 27], S2: [73, 73], G2: [27, 73] };
+const SEAT = { Ani: [50, 12], Bayu: [12, 50], Citra: [50, 88], Dedi: [88, 50] };
+const SPOT = { S1: [73, 27], G1: [27, 27], S2: [27, 73], G2: [73, 73] };
 const ICON = { S1: '🥄', S2: '🥄', G1: '🍴', G2: '🍴' };
 function tableView(st, { onPerson, mine } = {}) {
   const cyc = cycle(st.waits) || [];

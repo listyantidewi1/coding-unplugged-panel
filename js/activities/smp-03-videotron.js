@@ -73,7 +73,7 @@ export default {
       else if (r === 7) sampleRound(wrap, ctx, { target: KENTONGAN, showCurve: true, prompt: 'Baca bunyi kentongan dengan mengetuk nilai sampel di setiap waktu t.', done: next });
       else if (r === 8) sampleRound(wrap, ctx, { target: PELUIT, showList: true, prompt: 'Bunyi disimpan sebagai deretan angka yang disebut sampel. Taruh sampel bunyi peluit di bawah ini pada grafik. Ketuk titik yang tepat untuk setiap waktu t, lalu tekan Periksa.', done: next });
       else if (r === 9) ask('Bunyi mana yang getarannya lebih cepat, sehingga nadanya lebih tinggi?', [['Peluit', true], ['Kentongan'], ['Sama saja']], 3, graphView(PELUIT, { compare: KENTONGAN }));
-      else if (r === 10) ask('Dari bunyi peluit, hanya sampel t = 0, 2, 4, 6, 8, dan 10 yang disimpan. Nilainya adalah 0, −2, −2, −2, −1, dan −1. Apa yang terjadi?', [['Zig-zagnya hilang, jadi sampel harus diambil lebih rapat', true], ['Bunyinya tetap sama persis'], ['Nadanya jadi lebih tinggi'], ['Berkasnya jadi lebih besar']], 1, graphView(PELUIT, { every2: true }));
+      else if (r === 10) ask('Dari bunyi peluit, hanya sampel t = 0, 2, 4, 6, 8, dan 10 yang disimpan. Nilainya adalah 0, −2, −2, −2, −1, dan −1. Apa yang terjadi?', [['Zigzagnya hilang, jadi sampel harus diambil lebih rapat', true], ['Bunyinya tetap sama persis'], ['Nadanya jadi lebih tinggi'], ['Berkasnya jadi lebih besar']], 1, graphView(PELUIT, { every2: true }));
       else ask('Setiap sampel bernilai −4 sampai 4 (9 nilai). Berapa bit paling sedikit yang dibutuhkan untuk 1 sampel dan untuk 12 sampel?', [['4 bit; 48 bit', true], ['3 bit; 36 bit'], ['9 bit; 108 bit'], ['2 bit; 24 bit']], 2);
     }
     render();

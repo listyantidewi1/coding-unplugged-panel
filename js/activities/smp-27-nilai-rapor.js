@@ -53,7 +53,7 @@ export default {
   extraModes: [
     { id: 'jejak', icon: '🔎', label: 'Penelusur Variabel', desc: 'Jalankan pseudocode satu baris demi satu baris. Kotak variabel yang berubah menyala, dan tipe datanya diberi warna.', create: createTrace },
     { id: 'urutan', icon: '🌳', label: 'Urutan Operasi', desc: 'Ketik ekspresi, lalu lihat bagian mana yang dihitung lebih dulu langkah demi langkah. Tambah atau hapus tanda kurung.', create: createOps },
-    { id: 'bayu', icon: '🐞', label: 'Program Bayu yang Pertama', desc: 'Pasang tanda kurung yang terlupakan di baris 2 dan 5, lalu bandingkan nilai 114, 4.773, dan 8.173 dengan nilai yang benar.', create: createBayu },
+    { id: 'bayu', icon: '🐞', label: 'Program Bayu yang Pertama', desc: 'Pasang tanda kurung yang terlupakan di baris 2 dan 5, lalu bandingkan nilai 114, 4773, dan 8173 dengan nilai yang benar.', create: createBayu },
     { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak Nilai Akhir', desc: 'Satu tim memilih nilai tugas, ulangan, dan ujian. Tim lain menebak nilai akhir dan status tuntas sebelum program dijalankan.', create: createTeams },
   ],
   create(root, ctx) {

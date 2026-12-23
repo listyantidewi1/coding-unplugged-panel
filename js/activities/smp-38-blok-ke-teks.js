@@ -63,7 +63,7 @@ function kancilTracer(lines, o = {}) {
 
 export default {
   id: 'smp-38-blok-ke-teks',
-  title: 'Dari Blok ke Teks',
+  title: 'Dari Blok ke Python',
   topic: 'Dari blok ke Python: perintah gerak, for dan range, if dan else, indentasi, print, serta kesalahan sintaks dan logika',
   jenjang: 'smp',
   age: '13–15 th',

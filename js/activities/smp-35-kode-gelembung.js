@@ -55,7 +55,7 @@ function sortTracer(lines, poin, o = {}) {
 
 export default {
   id: 'smp-35-kode-gelembung',
-  title: 'Kode Gelembung',
+  title: 'Pengurutan Gelembung dalam Kode',
   topic: 'Pengurutan gelembung dalam pseudocode: penukaran dengan variabel bantu, perulangan bersarang, jumlah perbandingan, bug batas perulangan, dan tanda sudah urut',
   jenjang: 'smp',
   age: '13–15 th',

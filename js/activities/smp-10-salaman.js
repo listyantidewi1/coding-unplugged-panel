@@ -169,7 +169,7 @@ function pairRound(wrap, ctx, { data, done }) {
   let finished = false;
   const n = data.length;
   const stage = el('div');
-  const msg = el('p', { class: 'reveal info' }, 'Ketuk pasangan (i, j) sesuai urutan pseudocode.');
+  const msg = el('p', { class: 'reveal info' }, 'Mulai dari pasangan (1, 2).');
   function draw() {
     const done2 = new Set(seen.slice(0, k).map(([i, j]) => `${i}-${j}`));
     stage.replaceChildren(dataTable(data, finished ? hit : []), el('div', { class: 'salam-kode' }, el('pre', null, 'UNTUK i ← 1 SAMPAI n − 1\n    UNTUK j ← i + 1 SAMPAI n\n        JIKA tanggal[i] = tanggal[j] MAKA\n            TAMPILKAN nama[i], nama[j]'),
@@ -196,7 +196,7 @@ function pairRound(wrap, ctx, { data, done }) {
     draw();
   }
   draw();
-  wrap.append(el('p', { class: 'prompt' }, 'Kita ingin tahu apakah ada dua murid yang tanggal lahirnya sama. Cara 1 membandingkan setiap pasangan murid. Tekan Langkah untuk menjalankan algoritmanya satu langkah.'), stage, msg);
+  wrap.append(el('p', { class: 'prompt' }, 'Kita ingin tahu apakah ada dua murid yang tanggal lahirnya sama. Cara 1 membandingkan setiap pasangan murid. Ketuk kotak pasangan satu per satu, yaitu (1, 2), (1, 3), dan seterusnya, sampai tanggal yang sama ditemukan.'), stage, msg);
 }
 
 function calendarBoard(marks, { hi = [], onCell } = {}) {
