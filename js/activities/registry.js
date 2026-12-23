@@ -216,6 +216,10 @@ import sdlTakaranBubur from './sdl-49-takaran-bubur.js';
 import sdlSambungKalimat from './sdl-50-sambung-kalimat.js';
 import sdlAkuarium from './sdl-51-akuarium.js';
 import sdlDuaKeran from './sdl-52-dua-keran.js';
+import sdlTombolUrungkan from './sdl-53-tombol-urungkan.js';
+import sdlDetektifLayangan from './sdl-54-detektif-layangan.js';
+import sdlGambarBergerak from './sdl-55-gambar-bergerak.js';
+import sdlIndraSensor from './sdl-56-indra-sensor.js';
 import smaRapikanKode from './sma-54-rapikan-kode.js';
 
 export const JENJANG = [
@@ -302,7 +306,7 @@ export const activities = [
   sdlDiagramNasi, sdlMejaHajatan, sdlTukarGelas, sdlSilsilah, sdlMenaraGelas, sdlKataKunci,
   sdlSuit, sdlPerahuKecil, sdlPanggungKoordinat, sdlKelasKomputer, sdlKardusBantuan, sdlUndianDuduk,
   sdlPengenalAngka, sdlSandiwaraRadio, sdlJalurEvakuasi, sdlHadiahPalsu, sdlTakaranBubur, sdlSambungKalimat,
-  sdlAkuarium, sdlDuaKeran,
+  sdlAkuarium, sdlDuaKeran, sdlTombolUrungkan, sdlDetektifLayangan, sdlGambarBergerak, sdlIndraSensor,
   smaRapikanKode,
 ]
   .sort((a, b) => order(a) - order(b) || a.id.localeCompare(b.id));

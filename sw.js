@@ -245,6 +245,10 @@ const FILES = [
   'js/activities/sdl-50-sambung-kalimat.js',
   'js/activities/sdl-51-akuarium.js',
   'js/activities/sdl-52-dua-keran.js',
+  'js/activities/sdl-53-tombol-urungkan.js',
+  'js/activities/sdl-54-detektif-layangan.js',
+  'js/activities/sdl-55-gambar-bergerak.js',
+  'js/activities/sdl-56-indra-sensor.js',
   'js/activities/sdl-kit.js',
   'js/activities/sma-54-rapikan-kode.js',
 ];
