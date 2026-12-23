@@ -8,12 +8,12 @@ function hitung(dadu, keran) { let a = 0; return dadu.map((d) => { const datang 
 const DUA = hitung(DADU, 2), TIGA = hitung(DADU, 3), puncak = (h) => Math.max(...h.map((x) => x.antre));
 const JENIS = ['anak_p', 'anak_l', 'anak_hijab', 'anak_l', 'anak_p'], BAJU = ['#e15759', '#4f86c6', '#59a14f', '#f28e2b', '#8e6bbf'];
 const anak = (i) => kepala(JENIS[i % 5], { baju: BAJU[(i * 3) % 5], warna: '#2a9d8f' });
-const dadu = (n) => el('span', { class: 'krn-dadu' }, '⚀⚁⚂⚃⚄⚅'[n - 1]);
+const dadu = (n) => el('span', { class: 'dkr-dadu' }, '⚀⚁⚂⚃⚄⚅'[n - 1]);
 // The washing place with the children who wait in front of it.
 function tempat(keran) {
-  const antre = el('div', { class: 'krn-antre' }), ket = el('small', null, 'antrean kosong');
-  const k = Array.from({ length: keran }, () => el('div', { class: 'krn-keran' }, el('span', null, '🚰'), el('div')));
-  const node = el('div', { class: 'krn-tempat' }, el('div', { class: 'krn-bak' }, k), el('div', { class: 'krn-garis' }, antre, ket));
+  const antre = el('div', { class: 'dkr-antre' }), ket = el('small', null, 'antrean kosong');
+  const k = Array.from({ length: keran }, () => el('div', { class: 'dkr-keran' }, el('span', null, '🚰'), el('div')));
+  const node = el('div', { class: 'dkr-tempat' }, el('div', { class: 'dkr-bak' }, k), el('div', { class: 'dkr-garis' }, antre, ket));
   let nomor = 0;
   return { node, isi(tunggu, layani) {
     const n = Math.min(keran, layani ? tunggu : 0);
@@ -23,7 +23,7 @@ function tempat(keran) {
     if (layani) nomor += n;
   } };
 }
-const tabelSim = (h, isi) => tabel(['Menit', ...h.map((_, i) => i + 1)], [['Mata dadu', ...h.map((x) => dadu(x.d))], ['Anak datang', ...h.map((x, i) => (i < isi ? x.datang : ''))], ['Menunggu', ...h.map((x, i) => (i < isi ? x.tunggu : ''))], ['Masih mengantre', ...h.map((x, i) => (i < isi ? x.antre : ''))]], 'kecil krn-tabel');
+const tabelSim = (h, isi) => tabel(['Menit', ...h.map((_, i) => i + 1)], [['Mata dadu', ...h.map((x) => dadu(x.d))], ['Anak datang', ...h.map((x, i) => (i < isi ? x.datang : ''))], ['Menunggu', ...h.map((x, i) => (i < isi ? x.tunggu : ''))], ['Masih mengantre', ...h.map((x, i) => (i < isi ? x.antre : ''))]], 'kecil dkr-tabel');
 
 // Minute by minute: who arrives, who is served, how many still wait?
 const jalankan = (keran, h, mulai, pembuka) => (wrap, ctx, next) => {
@@ -55,12 +55,12 @@ const garis = (h, w) => `<polyline points="${h.map((x, i) => `${X(i + 1)},${Y(x.
 const titikDua = (m, n) => `<circle cx="${X(m)}" cy="${Y(n)}" r="8" fill="#2b5797"/>`, titikTiga = (m, n) => `<path d="M${X(m) - 7},${Y(n) - 7}l14,14m0,-14l-14,14" stroke="#c4600c" stroke-width="5"/>`;
 function grafik({ duaKeran, tigaKeran, onTitik } = {}) {
   const d = lukis(W, 300, `${[0, 1, 2, 3, 4, 5, 6, 7].map((n) => `<path d="M60,${Y(n)}H630" stroke="#cbd5e1" stroke-width="1.5"/><text x="44" y="${Y(n)}" font-size="16">${n}</text>`).join('')}${DUA.map((_, i) => `<path d="M${X(i + 1)},26V250" stroke="#e2e8f0" stroke-width="1.5"/><text x="${X(i + 1)}" y="270" font-size="16">${i + 1}</text>`).join('')}<path d="M60,250H630M60,26V250" stroke="#334155" stroke-width="3"/><text x="345" y="292" font-size="16">menit</text><text transform="translate(16,140) rotate(-90)" font-size="16">anak yang mengantre</text>
-    <g class="krn-isi">${duaKeran ? garis(DUA, '#2b5797') + DUA.map((x, i) => titikDua(i + 1, x.antre)).join('') : ''}${tigaKeran ? garis(TIGA, '#c4600c') + TIGA.map((x, i) => titikTiga(i + 1, x.antre)).join('') : ''}</g>${onTitik ? DUA.map((_, i) => [0, 1, 2, 3, 4, 5, 6, 7].map((n) => `<rect class="krn-sel" data-m="${i + 1}" data-n="${n}" x="${X(i + 1) - 28}" y="${Y(n) - 16}" width="56" height="32" fill="transparent"/>`).join('')).join('') : ''}`, { tinggi: 50, lebar: 56 });
-  if (onTitik) d.querySelectorAll('.krn-sel').forEach((r) => onTap(r, () => onTitik(Number(r.dataset.m), Number(r.dataset.n))));
-  d.tambah = (html) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.innerHTML = html; d.querySelector('.krn-isi').append(g); };
+    <g class="dkr-isi">${duaKeran ? garis(DUA, '#2b5797') + DUA.map((x, i) => titikDua(i + 1, x.antre)).join('') : ''}${tigaKeran ? garis(TIGA, '#c4600c') + TIGA.map((x, i) => titikTiga(i + 1, x.antre)).join('') : ''}</g>${onTitik ? DUA.map((_, i) => [0, 1, 2, 3, 4, 5, 6, 7].map((n) => `<rect class="dkr-sel" data-m="${i + 1}" data-n="${n}" x="${X(i + 1) - 28}" y="${Y(n) - 16}" width="56" height="32" fill="transparent"/>`).join('')).join('') : ''}`, { tinggi: 50, lebar: 56 });
+  if (onTitik) d.querySelectorAll('.dkr-sel').forEach((r) => onTap(r, () => onTitik(Number(r.dataset.m), Number(r.dataset.n))));
+  d.tambah = (html) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.innerHTML = html; d.querySelector('.dkr-isi').append(g); };
   return d;
 }
-const tanda = () => panel('Tanda', el('span', { class: 'krn-tanda' }, '🔵 dua keran'), el('span', { class: 'krn-tanda oranye' }, '✖ tiga keran'));
+const tanda = () => panel('Tanda', el('span', { class: 'dkr-tanda' }, '🔵 dua keran'), el('span', { class: 'dkr-tanda oranye' }, '✖ tiga keran'));
 function gambarTitik(wrap, ctx, next) {
   const pesan = kabar();
   let m = 1;
@@ -80,13 +80,13 @@ function gambarTitik(wrap, ctx, next) {
 
 const ULANGAN = [['Simulasi tadi', 6, 2]];
 function ulangi(wrap, ctx, next) {
-  const pesan = kabar(), t = tabel(['Simulasi', 'Mata dadu', 'Antrean terpanjang, dua keran', 'Antrean terpanjang, tiga keran'], [['Simulasi tadi', el('span', { class: 'krn-dadus' }, DADU.map(dadu)), ...ULANGAN[0].slice(1)], ...[2, 3, 4].map((n) => [`Ulangan ${n}`, '', '', ''])], 'kecil');
+  const pesan = kabar(), t = tabel(['Simulasi', 'Mata dadu', 'Antrean terpanjang, dua keran', 'Antrean terpanjang, tiga keran'], [['Simulasi tadi', el('span', { class: 'dkr-dadus' }, DADU.map(dadu)), ...ULANGAN[0].slice(1)], ...[2, 3, 4].map((n) => [`Ulangan ${n}`, '', '', ''])], 'kecil');
   let n = 1;
   const b = button('🎲 Ulangi dengan dadu baru', () => {
     if (n > 3) return;
     let d;
     do d = Array.from({ length: 10 }, () => acak.int(1, 6)); while (puncak(hitung(d, 2)) <= puncak(hitung(d, 3)));
-    t.isi(n, 1, el('span', { class: 'krn-dadus' }, d.map(dadu))); t.isi(n, 2, puncak(hitung(d, 2))); t.isi(n, 3, puncak(hitung(d, 3)));
+    t.isi(n, 1, el('span', { class: 'dkr-dadus' }, d.map(dadu))); t.isi(n, 2, puncak(hitung(d, 2))); t.isi(n, 3, puncak(hitung(d, 3)));
     ctx.sound.hop(); n++;
     if (n > 3) { b.remove(); pesan.ok('Bandingkan keempat hasil itu.'); setTimeout(() => { if (!wrap.isConnected) return; wrap.replaceChildren(); uji(t.node, SOAL5, 3000)(wrap, ctx, next); }, 2200); }
   }, 'primary');
