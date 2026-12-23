@@ -418,9 +418,9 @@ export const PENGANTAR = {
   "Di aktivitas ini kamu akan mengurutkan delapan kartu buku dengan dua cara, menghitung perbandingan setiap cara, lalu menuliskan algoritmanya."
  ],
  "sdl-09-rel-kereta": [
-  "Di stasiun langsir, gerbong-gerbong kereta disusun ulang sebelum berangkat. Pak Hendra, petugas langsir, sedang menunggu enam gerbong barang yang datang tidak berurutan. Gerbong itu harus disusun menurut nomornya, karena setiap gerbong akan dilepas di stasiun yang berbeda di sepanjang perjalanan. Waktunya sempit. Kereta harus segera berangkat, jadi gerbong tidak bisa dipindah satu per satu.",
-  "Rahasianya ada pada <b>pos wesel</b> yang bekerja <b>bersamaan</b>. Setiap pos hanya membandingkan dua gerbong, tetapi kalau pos-posnya disusun dengan tepat, semua gerbong keluar berurutan. Komputer modern juga mengerjakan banyak hal bersamaan. Susunan pembanding seperti ini disebut <b>jaringan pengurutan</b>, dan bisa mengurutkan data jauh lebih cepat daripada bekerja satu per satu.",
-  "Di aktivitas ini kamu akan menjalankan gerbong melewati jadwal pos wesel, menguji apakah gerbong selalu keluar berurutan, mengurutkan nama kota, dan merancang rel 3 jalur."
+  "Di stasiun langsir, gerbong-gerbong kereta disusun ulang sebelum berangkat. Pak Hendra, petugas langsir, menunggu lima gerbong barang yang datang tidak berurutan. Gerbong itu harus disusun menurut nomornya karena setiap gerbong akan dilepas di stasiun yang berbeda.",
+  "Waktunya sempit sehingga gerbong tidak dapat dipindahkan satu per satu. Untunglah stasiun ini memiliki <b>pos wesel</b>. Wesel adalah alat untuk memindahkan kereta ke rel di sebelahnya. Setiap pos hanya membandingkan dua gerbong, tetapi banyak pos dapat bekerja pada waktu yang sama.",
+  "Komputer juga mengerjakan banyak perbandingan sekaligus agar pekerjaannya cepat selesai. Dalam aktivitas ini, kamu akan menjalankan gerbong melewati pos wesel dan menyelidiki banyaknya baris pos yang diperlukan. Kamu juga akan menguji rel yang salah satu posnya rusak."
  ],
  "sdl-10-cari-kata": [
   "Kelas 5 akan mengikuti lomba cepat-tepat mencari kata di kamus pada Bulan Bahasa. Untuk latihan, Bu Wati, guru Bahasa Indonesia, membagikan <b>Kamus Mini Hewan</b> berisi 31 nama hewan Nusantara yang tersusun menurut abjad. Ada murid yang mencari dari kata pertama sampai ketemu. Ada juga yang langsung membuka di tengah. Untuk kamus 31 kata, bedanya belum terasa. Tetapi kamus sungguhan berisi puluhan ribu kata. Cara mana yang tetap cepat kalau kamusnya makin tebal?",
