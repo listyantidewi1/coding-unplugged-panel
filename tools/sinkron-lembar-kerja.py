@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Ambil pengantar, kategori, dan label Pengayaan dari lembar kerja ke js/activities/meta.js.
 
-Pemakaian: python3 tools/sinkron-lembar-kerja.py <folder kurikulum>
+Pemakaian: python3 tools/sinkron-lembar-kerja.py <folder kurikulum> [awalan id ...]
+Dengan awalan id (misalnya paud- atau sdl-33), hanya aktivitas itu yang
+diperbarui; pengantar dan kategori aktivitas lain di meta.js tetap.
 Pengantar diambil dari blok <!-- pengantar --> ... <!-- /pengantar --> di
 lembar-kerja/<id>.md; kategori dari baris "| **Kategori** | ... |" di
 lembar kerja, atau dari tabel di kategori.md bila baris itu belum ada.
@@ -18,6 +20,7 @@ KAT = {'coding': 'coding', 'computational thinking': 'ct', 'literasi digital & k
 
 def inline(text):
     t = html.escape(text, quote=False)
+    t = re.sub(r'\*\*\*(.+?)\*\*\*', r'<b><i>\1</i></b>', t)
     t = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', t)
     t = re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])', r'<i>\1</i>', t)
     t = re.sub(r'`([^`]+)`', r'<code>\1</code>', t)
@@ -62,6 +65,17 @@ for f in sorted((root / 'lembar-kerja').glob('*.md')):
         kat[f.stem] = kategori(re.sub(r'(?i)[·,;+]?\s*pengayaan', '', m.group(1)))
     if re.search(r'^\|\s*\*\*(Kategori|Label)\*\*\s*\|[^|]*pengayaan', text, re.M | re.I):
         extra.add(f.stem)
+
+awalan = tuple(sys.argv[2:])
+if awalan:
+    lama = out.read_text(encoding='utf-8')
+
+    def ambil(nama):
+        return json.loads(re.search(rf'export const {nama} = (.*?);\n(?=export|\Z)', lama, re.S).group(1))
+
+    pilih = lambda baru, dulu: {**dulu, **{k: v for k, v in baru.items() if k.startswith(awalan)}}
+    intro, kat = dict(sorted(pilih(intro, ambil('PENGANTAR')).items())), pilih(kat, ambil('KATEGORI'))
+    extra = {k for k in extra if k.startswith(awalan)} | {k for k in ambil('PENGAYAAN') if not k.startswith(awalan)}
 
 body = ('// Dibuat oleh tools/sinkron-lembar-kerja.py dari lembar kerja; jangan disunting langsung.\n'
         f'export const PENGANTAR = {json.dumps(intro, ensure_ascii=False, indent=1)};\n'

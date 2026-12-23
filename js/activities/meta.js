@@ -72,6 +72,151 @@ export const PENGANTAR = {
   "Komputer juga bekerja seperti itu. Komputer membaca program dan menjalankannya satu per satu, tepat seperti yang tertulis. Kalau programnya salah, hasilnya juga salah, walaupun komputernya bekerja dengan rajin. Karena itu, kita perlu memeriksa hasilnya dan memperbaiki program yang salah.",
   "Ayo kita jalankan program kalung, cari program yang cocok dengan gambar kalung, perbaiki program yang salah, lalu buat program kalung kita sendiri!"
  ],
+ "paud-13-susun-mangkuk": [
+  "<i>Dibacakan oleh orang dewasa:</i>",
+  "Sore ini, Lala membantu Ibu di dapur. Ibu baru selesai mencuci lima mangkuk. Ukuran mangkuk-mangkuk itu tidak sama. Ada mangkuk yang besar, dan ada mangkuk yang kecil. Ibu ingin menyimpan semuanya di lemari yang sempit. Supaya muat, semua mangkuk harus ditumpuk menjadi satu.",
+  "Sayangnya, Lala bingung. Mangkuk yang besar tidak bisa masuk ke dalam mangkuk yang kecil. Jadi, mangkuk harus disusun dulu menurut ukurannya. Mangkuk yang paling besar ditaruh paling bawah.",
+  "Ayo, bantu Lala menyusun mangkuk dari yang paling besar sampai yang paling kecil. Kegiatan menyusun benda menurut urutan seperti ini disebut <b>mengurutkan</b>. Komputer juga sering mengurutkan, misalnya mengurutkan nama dan angka."
+ ],
+ "paud-14-sandal-tertukar": [
+  "<i>Dibacakan oleh orang dewasa:</i>",
+  "Hari ini ada acara keluarga di rumah Nenek. Paman, Bibi, dan para sepupu datang bersama-sama. Semua orang melepas sandal di depan pintu. Lama-kelamaan, sandal di teras makin banyak dan bercampur.",
+  "Saat tiba waktu pulang, Bayu kebingungan. Banyak sandal yang mirip di teras itu. Ada dua sandal yang sama-sama merah, tetapi ukurannya berbeda. Ada juga dua sandal yang sama-sama biru, tetapi gambarnya berbeda.",
+  "Ayo, bantu Bayu mencari pasangan setiap sandal. Perhatikan tiga hal, yaitu warna, ukuran, dan gambarnya. Dua sandal disebut sepasang jika ketiga hal itu sama. Komputer juga mencocokkan benda dengan cara memeriksa ciri-cirinya satu per satu."
+ ],
+ "paud-15-robi-bingung": [
+  "<i>Dibacakan oleh orang dewasa:</i>",
+  "Di kelas Bu Rina, ada robot yang bernama Robi. Robi dibuat dari kardus. Robi senang membantu anak-anak. Ia mau mengambilkan benda apa saja.",
+  "Sayangnya, Robi hanya mengerti perintah yang jelas. Tadi pagi, Tio berkata, \"Robi, ambil itu!\" Robi diam saja dan tampak bingung. Ia tidak tahu benda mana yang dimaksud Tio. Di meja ada gelas, bola, dan buku.",
+  "Komputer dan robot memang seperti Robi. Keduanya tidak bisa menebak isi pikiran kita. Jadi, perintah untuk robot harus jelas dan lengkap. Sebutkan nama bendanya, warnanya, atau ukurannya. Ayo, bantu Tio memberi perintah yang dimengerti Robi!"
+ ],
+ "paud-16-cari-oyen": [
+  "<i>Dibacakan oleh orang dewasa:</i>",
+  "Oyen adalah kucing milik Sekar. Bulunya berwarna oranye. Oyen sangat suka bermain petak umpet. Setiap sore, Oyen bersembunyi di tempat yang berbeda. Kadang-kadang, Oyen ada di bawah meja. Kadang-kadang, Oyen meringkuk di dalam kardus.",
+  "Sore ini, Sekar mencari Oyen di seluruh rumah. Kakak tahu tempat Oyen bersembunyi. Namun, Kakak tidak mau menunjuk tempat itu. Kakak hanya memberi petunjuk dengan kata-kata.",
+  "Supaya bisa menemukan Oyen, kamu harus mengerti kata-kata letak. Kata-kata itu adalah di atas, di bawah, di dalam, dan di samping. Robot dan komputer juga perlu tahu letak benda dengan tepat. Ayo, dengarkan petunjuknya, lalu temukan Oyen!"
+ ],
+ "paud-17-lebah-nektar": [
+  "<i>Dibacakan oleh orang dewasa:</i>",
+  "Pagi ini, matahari bersinar cerah di taman. Seekor lebah kecil keluar dari sarangnya. Lebah itu mencari nektar. Nektar adalah cairan manis di dalam bunga. Lebah mengisap nektar, lalu membawanya pulang untuk dijadikan madu.",
+  "Di taman ada dua bunga, yaitu bunga merah dan bunga kuning. Sayangnya, di taman juga ada jaring laba-laba. Lebah tidak boleh terbang ke jaring itu.",
+  "Lebah terbang dengan mengikuti kartu perintah. Kartu panah menyuruh lebah terbang satu kotak. Kartu isap menyuruh lebah mengisap nektar. Kartu isap hanya berguna jika lebah berada tepat di kotak bunga. Ayo, jalankan dan susun kartu-kartu itu dengan urutan yang benar!"
+ ],
+ "paud-18-kue-lapis": [
+  "<i>Dibacakan oleh orang dewasa:</i>",
+  "Nenek sedang membuat kue lapis untuk arisan. Kue lapis dibuat selapis demi selapis. Nenek menuang adonan merah, lalu mengukusnya. Setelah itu, Nenek menuang adonan putih, lalu adonan hijau. Urutan itu diulang terus sampai kuenya tinggi.",
+  "Rara memperhatikan kue buatan Nenek. Warnanya selalu berurutan, yaitu merah, putih, dan hijau. Susunan yang berulang seperti itu disebut <b>pola</b>. Kalau kita tahu polanya, kita bisa menebak warna lapisan berikutnya. Kita bahkan bisa menebak warna lapisan yang tertutup!",
+  "Komputer juga pandai mencari pola. Ayo, temukan pola kue lapis Nenek. Ingat, lapisan kue dihitung dari bawah."
+ ],
+ "paud-19-katak-melompat": [
+  "<i>Dibacakan oleh orang dewasa:</i>",
+  "Di kolam belakang sekolah, tinggal seekor katak hijau. Katak itu bernama Kiko. Kiko suka melompat dari daun teratai ke daun teratai. Di ujung kolam, ada bunga teratai yang sedang mekar. Kiko ingin duduk di dekat bunga itu.",
+  "Kiko melompat dengan mengikuti kartu perintah. Di setiap kartu ada satu angka. Kartu \"lompat 3\" menyuruh Kiko maju tiga daun. Kartu \"lompat 1\" menyuruh Kiko maju satu daun saja.",
+  "Satu kartu dengan angka bisa menggantikan banyak perintah. Program komputer juga sering memakai angka seperti ini. Kalau angkanya terlalu kecil, Kiko tidak sampai di bunga. Kalau angkanya terlalu besar, Kiko melewati bunga itu. Ayo, pilih angka yang tepat untuk Kiko!"
+ ],
+ "paud-20-isi-tumpeng": [
+  "<i>Dibacakan oleh orang dewasa:</i>",
+  "Kebun sekolah baru saja dipanen. Ada jagung dan ada timun. Untuk merayakannya, kelas Bu Laras akan mengadakan syukuran. Di acara syukuran, biasanya ada tumpeng. Tumpeng adalah nasi kuning berbentuk kerucut dengan lauk di sekelilingnya.",
+  "Membuat satu tumpeng yang utuh tampaknya sulit sekali. Namun, tumpeng sebenarnya terdiri atas beberapa bagian. Ada nasi kuning, telur rebus, tempe goreng, perkedel jagung, dan timun. Setiap bagian bisa dibuat sendiri-sendiri. Setelah itu, semua bagian ditata menjadi satu.",
+  "Pekerjaan besar terasa lebih mudah jika dipecah menjadi bagian-bagian kecil. Para pembuat program komputer juga bekerja seperti itu. Ayo, kita lihat bagian-bagian tumpeng satu per satu!"
+ ],
+ "paud-21-menara-kartu": [
+  "<i>Dibacakan oleh orang dewasa:</i>",
+  "Galih dan Tika bermain di Sudut Balok. Mereka punya permainan baru. Galih menyusun kartu bergambar balok dalam satu deret. Tika membaca kartu itu satu per satu. Setiap membaca satu kartu, Tika menaruh satu balok.",
+  "Kartu pertama adalah balok paling bawah. Kartu berikutnya adalah balok di atasnya. Begitu terus sampai kartunya habis. Deret kartu itu disebut <b>program</b>. Program adalah urutan perintah untuk membuat sesuatu.",
+  "Komputer juga bekerja dengan program. Kalau urutan kartunya berubah, menaranya ikut berubah. Ayo, bangun menara dari kartu!"
+ ],
+ "paud-22-buah-kesukaan": [
+  "<i>Dibacakan oleh orang dewasa:</i>",
+  "Besok anak-anak di kelas Bu Wina akan makan buah bersama. Buah apa yang sebaiknya dibeli? Bu Wina tidak mau asal menebak. Bu Wina bertanya kepada semua anak, \"Apa buah kesukaanmu?\"",
+  "Setiap anak menempelkan satu gambar buah di papan. Semua gambar di papan itu disebut <b>data</b>. Data adalah catatan dari hal yang kita tanyakan atau kita hitung.",
+  "Sayangnya, gambar di papan masih berantakan. Kita sulit melihat buah yang paling banyak dipilih. Ayo, hitung dan rapikan datanya! Dengan data yang rapi, kita bisa memilih dengan adil."
+ ],
+ "paud-23-salah-langkah": [
+  "<i>Dibacakan oleh orang dewasa:</i>",
+  "Robi adalah robot yang rajin. Robi selalu mengerjakan perintah sesuai urutannya. Pagi ini, Naya meminta Robi menyiapkan susu. Robi menuang susu lebih dulu. Padahal, gelasnya belum diambil! Susu pun tumpah ke meja.",
+  "Robi tidak nakal. Robi hanya mengikuti urutan perintah yang salah. Ada satu langkah yang dikerjakan terlalu cepat. Kalau langkah itu dipindahkan, Robi pasti berhasil.",
+  "Pembuat program juga sering menemukan urutan yang salah. Mereka mencari langkah yang salah, lalu memperbaikinya. Ayo, bantu Naya memperbaiki urutan perintah Robi!"
+ ],
+ "paud-24-terapung": [
+  "<i>Dibacakan oleh orang dewasa:</i>",
+  "Sore itu, Bagas bermain air di halaman bersama Kakek. Bagas menaruh perahu kertas di baskom. Perahu itu tetap berada di atas air. Kata Kakek, perahu itu <b>terapung</b>.",
+  "Lalu, Bagas menjatuhkan sebutir kelereng. Plung! Kelereng itu turun sampai ke dasar baskom. Kata Kakek, kelereng itu <b>tenggelam</b>.",
+  "Bagas penasaran dengan benda yang lain. Kakek pun berkata, \"Tebak dulu, lalu kita coba!\"",
+  "Ilmuwan dan pembuat program juga bekerja seperti itu. Mereka menebak, mencoba, lalu mencatat hasilnya. Ayo, lakukan seperti Bagas!"
+ ],
+ "paud-25-perahu-nelayan": [
+  "<i>Dibacakan oleh orang dewasa:</i>",
+  "Pagi-pagi sekali, Pak Nelayan sudah berada di dermaga. Hari ini Pak Nelayan ingin menangkap ikan. Ikan berkumpul di tengah laut. Sayangnya, di laut juga ada karang. Perahu bisa rusak kalau menabrak karang.",
+  "Pak Nelayan punya dua program untuk perahunya. Program adalah deret kartu panah. Setiap kartu panah menggerakkan perahu sejauh satu kotak.",
+  "Program mana yang aman? Kita tidak perlu berlayar untuk mencari tahu. Kita cukup membaca programnya dengan jari di peta. Pembuat program juga selalu membaca programnya sebelum dijalankan. Ayo, bantu Pak Nelayan!"
+ ],
+ "paud-26-peta-harta": [
+  "<i>Dibacakan oleh orang dewasa:</i>",
+  "Bu Intan menyembunyikan sebuah kotak harta di kelas. Isinya stiker bintang untuk semua anak. Bu Intan hanya memberi satu petunjuk, yaitu selembar peta harta.",
+  "Peta itu adalah <b>denah</b> kelas. Denah adalah gambar ruangan yang dilihat dari atas. Di denah, meja hanya digambar sebagai kotak. Karpet hanya digambar sebagai lingkaran. Gambarnya sederhana, tetapi letaknya sama dengan benda sungguhan.",
+  "Tanda silang menunjukkan tempat harta. Ayo, baca denahnya dan temukan harta itu!"
+ ],
+ "paud-27-kotor-bersih": [
+  "<i>Dibacakan oleh orang dewasa:</i>",
+  "Sore ini, Salsa membantu Ibu merapikan baju. Ada baju yang kotor, dan ada baju yang bersih. Semua baju itu tercampur di atas kasur.",
+  "Ibu memberi Salsa satu aturan. <b>Jika</b> baju itu kotor, masukkan ke ember cucian. <b>Jika tidak</b>, simpan di lemari.",
+  "Aturan itu punya dua jalur. Setiap baju pasti masuk ke salah satu jalur. Komputer juga memakai aturan seperti ini untuk memilih. Ayo, jalankan aturan Ibu!"
+ ],
+ "paud-28-semut-pulang": [
+  "<i>Dibacakan oleh orang dewasa:</i>",
+  "Mimi adalah seekor semut kecil. Hari ini Mimi menemukan remah roti. Remah itu besar dan berat. Mimi harus membawanya pulang ke sarang.",
+  "Ada banyak jalan menuju sarang. Ada jalan yang buntu, ada jalan yang panjang, dan ada jalan yang pendek. Mimi ingin cepat sampai, karena remahnya berat.",
+  "Peta di ponsel juga mencari jalan yang paling pendek untuk kita. Ayo, bantu Mimi memilih jalan!"
+ ],
+ "paud-29-mesin-ajaib": [
+  "<i>Dibacakan oleh orang dewasa:</i>",
+  "Kak Danu membawa kardus besar ke kelas Putri. Kardus itu punya dua lubang. Kak Danu menyebutnya mesin ajaib.",
+  "Putri memasukkan satu apel ke lubang kiri. Mesin itu berbunyi, lalu dua apel keluar dari lubang kanan! Putri mencoba lagi dengan dua apel, lalu tiga apel keluar.",
+  "Benda yang masuk disebut <b>masukan</b>. Benda yang keluar disebut <b>keluaran</b>. Mesin itu selalu mengikuti satu <b>aturan</b>. Komputer juga bekerja seperti itu. Ayo, tebak aturan mesin ajaib!"
+ ],
+ "paud-30-lagu-gambar": [
+  "<i>Dibacakan oleh orang dewasa:</i>",
+  "Hari ini kelas Kinan bermain musik bersama Pak Jaka. Ada rebana dan botol berisi beras. Rebana berbunyi \"dug\" saat dipukul. Botol berbunyi \"cik\" saat digoyang.",
+  "Pak Jaka tidak menulis lagunya dengan huruf. Pak Jaka menggambar lingkaran dan bintang di papan tulis. Lingkaran berarti pukul rebana. Bintang berarti goyangkan botol.",
+  "Gambar itu adalah <b>tanda</b>. Setiap tanda mewakili satu bunyi. Komputer juga menyimpan lagu dengan tanda. Ayo, mainkan lagu dari gambar!"
+ ],
+ "paud-31-bus-halte": [
+  "<i>Dibacakan oleh orang dewasa:</i>",
+  "Setiap pagi, Pak Yuda mengemudikan bus sekolah. Bus itu menjemput anak-anak di halte. Halte adalah tempat bus berhenti.",
+  "Pak Yuda hanya memerlukan satu perintah, yaitu <b>jalan terus sampai halte</b>. Bus maju satu kotak, lalu Pak Yuda memeriksa jalan. Apakah bus sudah tiba di halte? Jika belum, bus maju lagi. Jika sudah, bus berhenti.",
+  "Kata <b>sampai</b> memberi tahu kapan kita berhenti mengulang. Komputer juga memakai perintah seperti ini. Ayo, jalankan bus Pak Yuda!"
+ ],
+ "paud-32-pemilik-payung": [
+  "<i>Dibacakan oleh orang dewasa:</i>",
+  "Hujan sudah reda, dan anak-anak bersiap pulang. Sayangnya, ada satu payung yang tertinggal di kelas. Bu Vina mengangkat payung itu. Payung siapa ini?",
+  "Tidak ada nama di payung itu. Namun, Bu Vina ingat beberapa hal tentang pemiliknya. Setiap hal adalah satu <b>petunjuk</b>.",
+  "Dengan satu petunjuk, kita dapat mencoret anak yang tidak cocok. Makin banyak petunjuk, makin sedikit anak yang tersisa. Ayo, temukan pemilik payung itu!"
+ ],
+ "paud-33-menari-berdua": [
+  "<i>Dibacakan oleh orang dewasa:</i>",
+  "Nala dan Tegar akan menari di pentas seni. Mereka menari berdua pada saat yang sama. Namun, gerakan mereka tidak selalu sama.",
+  "Nala punya satu deret kartu gerak. Tegar punya deret kartu gerak yang lain. Setiap deret adalah satu <b>program</b>. Pada setiap ketukan, Nala dan Tegar melakukan satu kartu masing-masing.",
+  "Komputer juga dapat menjalankan dua program <b>bersamaan</b>. Ayo, baca kedua program itu!"
+ ],
+ "paud-34-siang-malam": [
+  "<i>Dibacakan oleh orang dewasa:</i>",
+  "Ayam jago berkokok, dan Kirana bangun tidur. Hari sudah pagi. Sesudah pagi, datang siang, lalu sore, lalu malam.",
+  "Apa yang datang sesudah malam? Pagi datang lagi! Urutan itu berputar terus dan tidak pernah habis. Kirana menggambarnya sebagai roda hari.",
+  "Komputer juga dapat <b>mengulang</b> perintah terus-menerus. Contohnya, jam di layar berjalan terus sepanjang hari. Ayo, putar roda hari!"
+ ],
+ "paud-35-layar-istirahat": [
+  "<i>Dibacakan oleh orang dewasa:</i>",
+  "Banyu suka menonton video di tablet. Videonya lucu, sehingga Banyu lupa waktu. Lama-lama, mata Banyu terasa lelah.",
+  "Ibu datang dan tersenyum. Ibu mengajak Banyu mengistirahatkan layar. Banyu menaruh tablet di keranjang. Keranjang itu adalah tempat <b>gawai</b>, yaitu tablet dan ponsel.",
+  "Layar boleh dipakai, tetapi tidak boleh terlalu lama. Mata dan badan kita perlu bergerak dan beristirahat. Ayo, belajar memakai layar dengan sehat!"
+ ],
+ "paud-36-tanya-dulu": [
+  "<i>Dibacakan oleh orang dewasa:</i>",
+  "Zaki sedang bermain puzzle di tablet. Tiba-tiba, muncul gambar hadiah yang besar. Di bawahnya ada tombol merah. Zaki belum pernah melihat gambar itu.",
+  "Zaki ingat pesan Ibu. Jika ada gambar yang asing, jangan diketuk dulu. Asing berarti belum kamu kenal. Zaki berhenti, lalu memanggil Ayah.",
+  "Di layar, tidak semua gambar aman untuk diketuk. Gambar pilihan Ibu boleh diketuk. Gambar yang asing harus ditanyakan dulu. Ayo, berlatih bersama Zaki!"
+ ],
  "sda-01-motif-batik": [
   "Bu Ratna punya kios kain di pasar. Ia menjual kain batik dan tenun dari berbagai daerah di Nusantara. Setiap kain punya motif yang berulang dari ujung ke ujung. Hari ini ada kain yang sobek di bagian tengah, dan seorang pembeli ingin memesan kain baru dengan motif yang sama persis.",
   "Untuk memperbaiki kain atau membuat yang baru, kita harus tahu <b>aturan</b> motifnya. Bentuknya boleh berbeda-beda, tetapi aturannya bisa ditulis singkat dengan huruf, misalnya A A B. Komputer juga mencari aturan seperti ini. Dengan aturan yang pendek, komputer bisa menyimpan dan menggambar ulang motif yang panjang.",
@@ -969,6 +1114,30 @@ export const KATEGORI = {
  "sma-54-rapikan-kode": "coding",
  "sma-55-git-kertas": "coding",
  "sma-56-mikrokontroler": "coding",
- "sma-57-proyek-aplikasi": "coding"
+ "sma-57-proyek-aplikasi": "coding",
+ "paud-13-susun-mangkuk": "ct",
+ "paud-14-sandal-tertukar": "ct",
+ "paud-15-robi-bingung": "coding",
+ "paud-16-cari-oyen": "ct",
+ "paud-17-lebah-nektar": "coding",
+ "paud-18-kue-lapis": "ct",
+ "paud-19-katak-melompat": "coding",
+ "paud-20-isi-tumpeng": "ct",
+ "paud-21-menara-kartu": "coding",
+ "paud-22-buah-kesukaan": "ct",
+ "paud-23-salah-langkah": "coding",
+ "paud-24-terapung": "ct",
+ "paud-25-perahu-nelayan": "coding",
+ "paud-26-peta-harta": "ct",
+ "paud-27-kotor-bersih": "coding",
+ "paud-28-semut-pulang": "ct",
+ "paud-29-mesin-ajaib": "coding",
+ "paud-30-lagu-gambar": "ct",
+ "paud-31-bus-halte": "coding",
+ "paud-32-pemilik-payung": "ct",
+ "paud-33-menari-berdua": "coding",
+ "paud-34-siang-malam": "coding",
+ "paud-35-layar-istirahat": "literasi",
+ "paud-36-tanya-dulu": "literasi"
 };
 export const PENGAYAAN = ["sda-08-timbangan", "sda-09-gambar-rahasia", "sda-13-tombol-lift", "sdl-01-lampu-gapura", "sdl-02-piksel-warna", "sdl-03-sandi-senter", "sdl-04-hemat-kuota", "sdl-05-anyaman-rusak", "sdl-09-rel-kereta", "sdl-13-kurir-kampung", "sdl-14-merpati-pos", "sdl-15-mesin-kantin", "sma-14-menara-bts", "sma-15-pipa-air", "sma-17-plat-nomor", "sma-21-sandi-berkunci", "sma-22-arisan-jujur", "smp-04-lagu-mampat", "smp-05-angka-cek", "smp-06-tebak-huruf", "smp-13-meja-bundar", "smp-16-gerbang-tol", "smp-18-sandi-geser", "smp-19-aplikasi-jadwal"];
