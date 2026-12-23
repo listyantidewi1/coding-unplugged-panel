@@ -67,7 +67,7 @@ const tulis = ({ teks, awal, tujuan, maks, ok, petunjuk }) => (wrap, ctx, next) 
     } });
   }, 'primary');
   jalan.disabled = true;
-  wrap.append(tanya(teks), dua(kolom(panel('Isi gelas', g.node), panel('Tujuan', deret(tujuan).node)), kolom(tp.node, tp.kartu), t.node), jalan, pesan.node);
+  wrap.append(tanya(teks), dua(kolom(panel('Isi gelas', g.node), panel('Tujuan', deret(tujuan).node)), tp.node, tp.kartu, t.node), jalan, pesan.node);
 };
 
 const TIGA = { P: [T('A', 'C'), T('C', 'B'), T('B', 'A')], Q: [T('B', 'C'), T('A', 'B'), T('C', 'A')], R: [T('A', 'C'), T('B', 'A'), T('C', 'A')] };

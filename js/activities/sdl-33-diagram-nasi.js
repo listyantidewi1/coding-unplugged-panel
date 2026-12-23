@@ -167,7 +167,7 @@ const TEH = ['Seduh teh dengan air hangat.', 'Tambah satu sendok gula.', 'Aduk, 
 const KEGIATAN = [['Menyiram tanaman', SIRAM, ['2', '3']], ['Mengisi bak mandi', BAK, ['3']], ['Membuat teh manis', TEH, ['2']]];
 
 // Extra mode: one team builds a chart, possibly with a mistake; the other team runs it.
-const susunJalankan = duaTim('sl diagram-nasi dua', {
+const susunJalankan = duaTim('diagram-nasi dua', {
   tirai: false,
   sembunyi(wrap, t) {
     const [nama, L, P] = KEGIATAN[Math.floor(Math.random() * 3)];

@@ -1,9 +1,13 @@
 // Shared pieces for the SD Lanjut activities 33 to 64. Builds on sda-kit.js and
 // adds command programs, tables, blanks to fill, faces, and a two-team contest.
 
-import { beruntun, button, el, kabar, onTap, ronde as rondeDasar, shake, tanya } from './sda-kit.js';
+import { beruntun, button, duaTim as duaTimDasar, el, kabar, onTap, ronde as rondeDasar, shake, tanya } from './sda-kit.js';
 
 export * from './sda-kit.js';
+import { makeRng, newSeed } from '../core/util.js';
+
+// Random numbers for draws and for the two-team modes.
+export const acak = makeRng(newSeed());
 
 // ---------- boards that fill the pane ----------
 // Sets --z on the screen, the scale of everything on the board, to the largest
@@ -18,7 +22,12 @@ export function pas(wrap) {
     const isi = [...wrap.children].reduce((n, x) => n + x.offsetHeight, 0);
     return isi < wrap.clientHeight * (v > 1 ? 0.84 : 0.97);
   };
-  const cari = (mulai) => { z = SKALA.slice(mulai).find(muat) ?? SKALA.at(-1); wrap.style.setProperty('--z', z); };
+  const cari = (mulai) => {
+    // The same marks as session.js, set early so that the prompt has its real size.
+    wrap.querySelectorAll('.prompt').forEach((p) => { const n = p.textContent.length; p.classList.toggle('panjang', n > 70 && n <= 150); p.classList.toggle('sangat-panjang', n > 150); });
+    wrap.parentElement?.classList.remove('rapat', 'rapat-2');
+    z = SKALA.slice(mulai).find(muat) ?? SKALA.at(-1); wrap.style.setProperty('--z', z);
+  };
   const atur = () => {
     if (!wrap.isConnected || !wrap.clientHeight) return;
     const p = wrap.querySelector('.prompt'), u = `${wrap.clientWidth}x${wrap.clientHeight}`;
@@ -27,10 +36,13 @@ export function pas(wrap) {
   };
   new MutationObserver(atur).observe(wrap, { childList: true, subtree: true, characterData: true });
   new ResizeObserver(atur).observe(wrap);
+  atur();
+  return atur;
 }
+export const duaTim = (cls, isi) => (root, ctx) => { const r = duaTimDasar(`sl ${cls}`, isi)(root, ctx); pas(root.lastElementChild); return r; };
 export const ronde = (cls, plan, jeda) => {
-  const siap = new WeakSet();
-  return rondeDasar(cls, plan.map((f) => (wrap, ctx, next) => { if (!siap.has(wrap)) { siap.add(wrap); pas(wrap); } f(wrap, ctx, next); }), jeda);
+  const siap = new WeakMap();
+  return rondeDasar(cls, plan.map((f) => (wrap, ctx, next) => { if (!siap.has(wrap)) siap.set(wrap, pas(wrap)); f(wrap, ctx, next); siap.get(wrap)(); }), jeda);
 };
 
 // ---------- steps inside one round ----------
@@ -244,6 +256,34 @@ export const kolom = (...isi) => el('div', { class: 'sl-kolom' }, isi);
 export const panel = (judul, ...isi) => el('div', { class: 'sl-panel' }, judul ? el('b', { class: 'sl-judul' }, judul) : null, isi);
 export const catatan = (...isi) => el('p', { class: 'sl-catatan' }, isi);
 export const rp = (n) => Number(n).toLocaleString('id-ID');
+
+// A board of w × h cells with (1, 1) at the bottom left. The cell size is 60 units.
+export function kisi(w, h, { nomor = true, tirai = false, onPetak, tinggi = 46, lebar = 48, warna } = {}) {
+  const X = (x) => 34 + (x - 0.5) * 60, Y = (y) => 24 + (h - y + 0.5) * 60;
+  const sel = [];
+  for (let y = 1; y <= h; y++) for (let x = 1; x <= w; x++) sel.push(`<rect class="ks-sel" data-x="${x}" data-y="${y}" x="${X(x) - 30}" y="${Y(y) - 30}" width="60" height="60" fill="${warna?.(x, y) ?? '#fffdf0'}" stroke="#d8c98a" stroke-width="2"/>`);
+  const d = lukis(w * 60 + 54, h * 60 + 58, `${sel.join('')}<rect x="34" y="24" width="${w * 60}" height="${h * 60}" fill="none" stroke="#b9a24e" stroke-width="3"/>
+    ${tirai ? `<path d="M26,4H${w * 60 + 42}V18${Array.from({ length: w * 2 }, () => 'q-15.5,14 -31,0').join('').replace(/31/g, String((w * 60 + 16) / (w * 2))).replace(/15\.5/g, String((w * 60 + 16) / (w * 4)))}Z" fill="#c43a2f" stroke="#8f241c" stroke-width="2"/>` : ''}
+    ${nomor ? `${Array.from({ length: w }, (_, i) => `<text x="${X(i + 1)}" y="${h * 60 + 42}" font-size="20">${i + 1}</text>`).join('')}${Array.from({ length: h }, (_, i) => `<text x="16" y="${Y(i + 1)}" font-size="20">${i + 1}</text>`).join('')}<g font-size="20" font-style="italic"><text x="${w * 60 + 44}" y="${h * 60 + 42}" style="fill:#b91c1c">x</text><text x="16" y="8" style="fill:#b91c1c">y</text></g>` : ''}
+    <g class="ks-jalur"></g><g class="ks-tokoh"></g>`, { cls: 'ks-papan', tinggi, lebar });
+  const jalur = d.querySelector('.ks-jalur'), wadah = d.querySelector('.ks-tokoh'), tokoh = {};
+  if (onPetak) d.querySelectorAll('.ks-sel').forEach((r) => { r.classList.add('ketuk'); onTap(r, () => onPetak(Number(r.dataset.x), Number(r.dataset.y))); });
+  const svg = (html) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.innerHTML = html; return g; };
+  d.X = X; d.Y = Y; d.svgBaru = svg;
+  // Puts a figure on a cell. gambar is an emoji or SVG drawn around (0, 0).
+  d.taruh = (id, gambar, x, y) => {
+    tokoh[id]?.remove();
+    const g = svg(gambar[0] === '<' ? gambar : `<text font-size="42" y="3">${gambar}</text>`);
+    g.setAttribute('class', 'ks-satu'); g.style.transform = `translate(${X(x)}px,${Y(y)}px)`;
+    tokoh[id] = g; wadah.append(g); return d;
+  };
+  d.pindah = (id, x, y) => { tokoh[id].style.transform = `translate(${X(x)}px,${Y(y)}px)`; };
+  d.buang = (id) => { tokoh[id]?.remove(); delete tokoh[id]; };
+  d.garis = (a, b, w = '#dc2626') => { jalur.append(svg(`<path d="M${X(a[0])},${Y(a[1])}L${X(b[0])},${Y(b[1])}" stroke="${w}" stroke-width="5" stroke-dasharray="2 11" fill="none"/>`)); };
+  d.hapusGaris = () => jalur.replaceChildren();
+  d.petak = (x, y) => d.querySelector(`.ks-sel[data-x="${x}"][data-y="${y}"]`);
+  return d;
+}
 
 // ---------- two teams at the same time ----------
 // Both teams work on the same data side by side. baru(ctx, babak) makes the

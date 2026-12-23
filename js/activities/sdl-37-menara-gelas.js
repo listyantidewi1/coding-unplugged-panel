@@ -67,7 +67,7 @@ function rancang(wrap, ctx, next) {
   wrap.append(tanya('Rancang menara dengan paling banyak 30 gelas. Bentuknya tidak boleh sama dengan menara Vito. Ubah tiga angka pada program, lalu lihat hasilnya.'), dua(kolom(a.node, k.node, c.node, info), layar, kode), b, pesan.node);
 }
 
-const bentukProgram = duaTim('sl menara-gelas dua', {
+const bentukProgram = duaTim('menara-gelas dua', {
   tirai: false,
   sembunyi(wrap, t) {
     const r = [5], layar = el('div', { class: 'mng-tempat' });
