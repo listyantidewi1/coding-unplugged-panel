@@ -180,7 +180,7 @@ function beatRound(wrap, ctx, { items = OLEH, cap = CAP, done }) {
     if (finished) return;
     const at = bag.indexOf(i);
     if (at >= 0) bag.splice(at, 1);
-    else if (wOf(items, bag) + items[i][1] > cap) { ctx.sound.bad(); shake(b); say(msg, 'bad', `Tidak muat, karena ${wOf(items, bag)} + ${items[i][1]} > ${cap} kg.`); return; }
+    else if (wOf(items, bag) + items[i][1] > cap) { ctx.sound.bad(); shake(b); say(msg, 'bad', `Tidak muat karena ${wOf(items, bag)} + ${items[i][1]} > ${cap} kg.`); return; }
     else bag.push(i);
     ctx.sound.tap();
     draw();
@@ -428,7 +428,7 @@ function knifeRound(wrap, ctx, { done }) {
       fill(tools, button('−', () => { cutKg = Math.max(1, cutKg - 1); ctx.sound.tap(); draw(); }), el('span', { class: 'kb10-pisau' }, `✂️ ${it[0]}: `, el('b', null, `${cutKg} kg`), ` = ${it[2]} × ${cutKg} : ${it[1]} = ${fmtNum((it[2] * cutKg) / it[1], 1)}`), button('+', () => { cutKg = Math.min(it[1], cutKg + 1); ctx.sound.tap(); draw(); }),
         button('Masukkan potongan', () => {
           const room = CAP - wOf(items, take);
-          if (cutKg !== room) { ctx.mistake(); shake(stage); say(msg, 'bad', cutKg > room ? `Tidak muat, karena sisa ruangnya ${room} kg.` : `Masih ada ruang ${room - cutKg} kg.`); return; }
+          if (cutKg !== room) { ctx.mistake(); shake(stage); say(msg, 'bad', cutKg > room ? `Tidak muat karena sisa ruangnya ${room} kg.` : `Masih ada ruang ${room - cutKg} kg.`); return; }
           phase = 'tanya'; ctx.sound.good(); draw(); ask();
         }, 'primary'));
     } else if (phase === 'isi') fill(tools);
@@ -447,9 +447,9 @@ function knifeRound(wrap, ctx, { done }) {
     const v = vOf(items, take) + (items[cutIdx][2] * cutKg) / items[cutIdx][1];
     say(msg, 'info', `Nilainya ${fmtNum(v, 1)}. Tidak ada koper, utuh atau dipotong, yang nilainya lebih dari ini. Apa artinya untuk koper utuh yang bernilai 34 di Misi 2?`);
     const opts = ctx.rand.shuffle([
-      ['34 pasti terbaik, karena nilai koper utuh selalu bulat dan 35 > 34,4', true],
-      ['Belum pasti, karena mungkin ada koper utuh bernilai 35', false],
-      ['34 kalah, karena 34,4 lebih besar sehingga ada isi utuh yang lebih baik', false],
+      ['34 pasti terbaik karena nilai koper utuh selalu bulat dan 35 > 34,4', true],
+      ['Belum pasti karena mungkin ada koper utuh bernilai 35', false],
+      ['34 kalah karena 34,4 lebih besar sehingga ada isi utuh yang lebih baik', false],
     ]);
     fill(tools, opts.map(([l, ok]) => button(l, (ev) => {
       if (phase !== 'tanya') return;
@@ -488,11 +488,11 @@ const HEAD10 = {
   robot: ['Robot Rakus', 'Rani hanya memiliki sisa bagasi 10 kg, dan setiap oleh-oleh memiliki berat serta nilai kegembiraan bagi keluarga. Tujuannya adalah nilai total terbesar tanpa melebihi 10 kg. Robot rakus selalu mengambil oleh-oleh menurut satu aturan sederhana. Tebak oleh-oleh yang diambil robot berikutnya sebelum robot bergerak.'],
   lawan: ['Kalahkan Robot', 'Robot rakus tidak selalu menemukan isi koper terbaik. Isi koper dengan nilai yang lebih tinggi daripada kedua robot, tanpa melewati batas berat. Cari isi koper dengan nilai terbaik.'],
   semua: ['Periksa Semua', 'Cara yang pasti benar adalah mencoba semua kemungkinan isi koper. Setiap kemungkinan ditulis sebagai kode. Angka 1 berarti oleh-oleh dibawa dan 0 berarti tidak. Timmu memeriksa 16 kode. Coret kode yang terlalu berat, lalu ketuk kode dengan nilai terbaik.'],
-  mesin: ['Mesin Pemeriksa', 'Mencoba semua kemungkinan menjadi sangat lama jika oleh-olehnya banyak, karena setiap oleh-oleh baru menggandakan jumlah kode. Hitung berapa oleh-oleh sampai mesin pemeriksa bekerja lebih dari setahun.'],
+  mesin: ['Mesin Pemeriksa', 'Mencoba semua kemungkinan menjadi sangat lama jika oleh-olehnya banyak karena setiap oleh-oleh baru menggandakan jumlah kode. Hitung berapa oleh-oleh sampai mesin pemeriksa bekerja lebih dari setahun.'],
   papan: ['Papan Ingatan', 'Pemrograman dinamis mengisi papan ingatan supaya tidak perlu mencoba semua kode. Setiap sel menyimpan nilai terbaik untuk batas berat di kolomnya dengan oleh-oleh sampai barisnya. Untuk sel kuning, pilih yang lebih besar. Ketuk sel biru jika oleh-oleh ini tidak dibawa, atau sel hijau jika dibawa dan ditambah nilainya.'],
   jejak: ['Papan Ingatan', 'Sel kanan bawah papan ingatan berisi nilai terbaik, tetapi kita juga perlu tahu isi kopernya. Isi baris terakhir dengan mengetuk sel biru atau hijau, lalu telusuri mundur dari sel kanan bawah. Jika nilainya berbeda dari baris di atasnya, oleh-oleh itu dibawa.'],
   kejadian: ['Kartu Kejadian', 'Papan ingatan yang sudah terisi bisa menjawab banyak pertanyaan baru tanpa menghitung ulang. Jawab setiap kartu kejadian dengan mengetuk satu sel papan, atau nyatakan bahwa jawabannya tidak bisa dibaca jika papan tidak menyimpan jawabannya.'],
-  boss: ['Boleh Dipotong', 'Bayangkan oleh-oleh boleh dipotong, misalnya separuh kue. Ambil dulu yang nilai per kg-nya terbesar. Berapa nilai tertinggi yang bisa dicapai? Nilai itu adalah batas atas, karena koper berisi oleh-oleh utuh tidak mungkin melebihinya.'],
+  boss: ['Boleh Dipotong', 'Bayangkan oleh-oleh boleh dipotong, misalnya separuh kue. Ambil dulu yang nilai per kg-nya terbesar. Berapa nilai tertinggi yang bisa dicapai? Nilai itu adalah batas atas karena koper berisi oleh-oleh utuh tidak mungkin melebihinya.'],
 };
 
 export default {
@@ -591,7 +591,7 @@ function createTeams(root, ctx) {
       wrap.replaceChildren(scoreBar(bags.map(v), team), el('p', { class: 'prompt' }, `Putaran ${Math.floor(t / n) + 1}/${TURNS} · koper Tim ${team + 1}`),
         el('div', { class: 'bg-rak' }, OLEH.map((it, i) => onTap(card(it, i, { on: bag.has(i) }), () => {
           if (locked) return;
-          if (!bag.has(i) && w(bag) + it[1] > CAP) { ctx.sound.bad(); say(msg, 'bad', `Tidak muat, karena ${w(bag)} + ${it[1]} > 10 kg.`); return; }
+          if (!bag.has(i) && w(bag) + it[1] > CAP) { ctx.sound.bad(); say(msg, 'bad', `Tidak muat karena ${w(bag)} + ${it[1]} > 10 kg.`); return; }
           locked = true;
           if (bag.has(i)) bag.delete(i); else bag.add(i);
           ctx.sound.tap(); t++; setTimeout(play, 700);

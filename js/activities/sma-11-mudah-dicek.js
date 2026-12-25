@@ -101,7 +101,7 @@ function scaleRound(wrap, ctx, { ws, props, done }) {
     const p = props[n];
     const A = sum(p.a.map((i) => ws[i]));
     const B = sum(ws) - A;
-    if (fair !== (A === B)) { ctx.mistake(); shake(stage); say(msg, 'bad', fair ? 'Coba jumlahkan lagi, karena beratnya belum sama.' : 'Coba jumlahkan lagi, karena beratnya sudah sama.'); return; }
+    if (fair !== (A === B)) { ctx.mistake(); shake(stage); say(msg, 'bad', fair ? 'Coba jumlahkan lagi karena beratnya belum sama.' : 'Coba jumlahkan lagi karena beratnya sudah sama.'); return; }
     wait = true;
     clock.stop();
     times.push(clock.secs());
@@ -110,7 +110,7 @@ function scaleRound(wrap, ctx, { ws, props, done }) {
     fill(tools);
     n++;
     if (n < props.length) { say(msg, '', `Beratnya ${A} dan ${B} kg, jadi ${A === B ? 'adil' : 'tidak adil'}. Kamu memeriksanya dalam ${clock.secs()} detik.`); setTimeout(() => { if (stage.isConnected) { say(msg, 'info', 'Jumlahkan berat kedua truk, lalu putuskan.'); start(); } }, 2600); return; }
-    say(msg, '', `Beratnya ${A} dan ${B} kg, jadi ${A === B ? 'adil' : 'tidak adil'}. Setiap usulan bisa diperiksa dalam beberapa detik, karena hanya perlu ${ws.length} penjumlahan.`);
+    say(msg, '', `Beratnya ${A} dan ${B} kg, jadi ${A === B ? 'adil' : 'tidak adil'}. Setiap usulan bisa diperiksa dalam beberapa detik karena hanya perlu ${ws.length} penjumlahan.`);
     done();
   }
   wrap.append(stage, tools, msg);
@@ -315,7 +315,7 @@ function proofRound(wrap, ctx, { done }) {
 }
 
 const HEAD11 = {
-  timbang: ['Meja Timbang', 'Sepuluh karung kopi harus dibagi ke dua truk dengan muatan sama berat, karena kedua sopir dibayar sama. Memeriksa usulan pembagian itu cepat, karena berat setiap truk tinggal dijumlahkan. Periksa setiap usulan, lalu tekan Adil atau Tidak adil. Jam mencatat waktumu.'],
+  timbang: ['Meja Timbang', 'Sepuluh karung kopi harus dibagi ke dua truk dengan muatan sama berat karena kedua sopir dibayar sama. Memeriksa usulan pembagian itu cepat karena berat setiap truk tinggal dijumlahkan. Periksa setiap usulan, lalu tekan Adil atau Tidak adil. Jam mencatat waktumu.'],
   cari: ['Lomba Cari', 'Sekarang cari pembagianmu sendiri. Menemukan pembagian yang adil jauh lebih lama daripada memeriksanya. Pindahkan karung sampai kedua truk sama berat. Penghitung mencatat berapa pembagian yang sudah kamu coba.'],
   robot: ['Robot Penyeimbang', 'Robot penyeimbang memakai cara rakus. Robot mengambil karung terberat yang tersisa, lalu menaruhnya di truk yang sedang lebih ringan. Tebak truk tujuan setiap karung sebelum robot bergerak, lalu lihat apakah hasilnya benar-benar adil.'],
   semesta: ['Kalkulator Alam Semesta', 'Mencoba semua pembagian pasti menemukan jawaban, tetapi setiap karung baru menggandakan jumlah pembagian. Komputer memeriksa 10⁸ pembagian per detik. Perkirakan berapa lama untuk gudang yang lebih besar.'],

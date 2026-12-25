@@ -96,9 +96,9 @@ const HEAD37 = {
   peringkat: ['Papan Peringkat', 'Panitia harus mengumumkan peringkat menurut total nilai keempat mata lomba. Hitung total setiap regu dengan sum, lalu urutkan kartu tuple (nama, total) dari total terbesar.', 'Papan peringkat masih kosong!'],
   seri: ['Nilai Seri', 'Ketika tuple diurutkan, Python membandingkan isi pertamanya dulu. Jika tuple ditulis (total, nama), urutan menurut total. Urutkan tuple yang ditulis terbalik, lalu perbaiki nilai P3K Melati yang salah catat.', 'Tuple ditulis terbalik!'],
   juara: ['Juara Setiap Pos', 'Program mencari juara setiap mata lomba dengan menyimpan regu terbaik sementara, lalu menggantinya jika menemukan nilai yang lebih tinggi. Ketuk regu yang menjadi terbaik setelah setiap pemeriksaan.', 'Kartu terbaik tertukar!'],
-  frek: ['Hitung Juara Umum', 'Juara umum adalah regu yang paling sering menjadi juara pos. Program menghitungnya dengan dictionary frekuensi. Setiap nama memiliki amplop berisi hitungan. Untuk setiap nama, tambah isi amplopnya, atau buat amplop baru jika belum ada.', 'Sepuluh nama datang sekaligus!'],
-  rudi: ['Bug Rudi', 'Rudi menghapus pemeriksaan apakah amplop sudah ada, sehingga program berhenti dengan KeyError ketika bertemu nama baru. Temukan error-nya, lalu ganti baris Rudi dengan get, yang memberi nilai awal 0 jika kuncinya belum ada.', 'Rudi menghapus pemeriksaan in!'],
-  alias: ['Jebakan Alias', 'Di Python, menulis semua_regu = regu_putra tidak membuat salinan. Kedua nama menjadi label untuk list yang sama, sehingga mengubah satu ikut mengubah yang lain. Ini disebut alias. Tempelkan label pada list yang tepat, lalu tambahkan regu putri dan lihat akibatnya.', 'Satu list diberi dua label!'],
+  frek: ['Hitung Juara Umum', 'Daftar juara_umum berisi juara umum lomba selama sepuluh tahun terakhir. Program menghitung berapa kali setiap regu menjadi juara umum dengan dictionary frekuensi. Setiap nama memiliki amplop berisi hitungan. Untuk setiap nama, tambah isi amplopnya, atau buat amplop baru jika belum ada.', 'Sepuluh nama datang sekaligus!'],
+  rudi: ['Bug Rudi', 'Rudi menghapus pemeriksaan apakah amplop sudah ada sehingga program berhenti dengan KeyError ketika bertemu nama baru. Temukan error-nya, lalu ganti baris Rudi dengan get, yang memberi nilai awal 0 jika kuncinya belum ada.', 'Rudi menghapus pemeriksaan in!'],
+  alias: ['Jebakan Alias', 'Di Python, menulis semua_regu = regu_putra tidak membuat salinan. Kedua nama menjadi label untuk list yang sama sehingga mengubah satu ikut mengubah yang lain. Ini disebut alias. Tempelkan label pada list yang tepat, lalu tambahkan regu putri dan lihat akibatnya.', 'Satu list diberi dua label!'],
   salin: ['Pakai .copy()', 'Supaya list benar-benar terpisah, buat salinannya dengan .copy(). Pisahkan list regu putra dan putri dengan .copy(), lalu bandingkan dengan bilangan, yang tidak mengalami masalah alias.', 'Lapangan putra kemasukan regu putri!'],
   bos: ['Lomba Kemah dan Penentu Seri', 'Lomba kemah memakai data bersarang, yaitu dictionary yang berisi list dan dictionary lain. Ambil nilai dari struktur bersarang ini, lalu jadikan nilai P3K penentu jika total dua regu seri.', 'Nilai seri lagi di upacara penutupan!'],
 };
@@ -116,8 +116,8 @@ export const RANK_83 = ['Rajawali', 'Melati', 'Anggrek', 'Elang'];
 export const JUARA_LAIN = [[1, 'Rajawali'], [2, 'Elang'], [3, 'Rajawali']];
 export const JU = ['Anggrek', 'Elang', 'Anggrek', 'Rajawali', 'Anggrek', 'Melati', 'Elang', 'Anggrek', 'Rajawali', 'Elang'];
 export const GET_TILES = [['get', 'frekuensi[regu] = frekuensi.get(regu, 0) + 1'], ['x1', 'frekuensi[regu] = frekuensi.get(regu) + 1', 'Tanpa nilai default, get memberi None, dan None + 1 menimbulkan error.'], ['x2', 'frekuensi[regu] = frekuensi[regu] + 1', 'Itu baris Rudi, jadi KeyError muncul lagi.'], ['x3', 'frekuensi.get(regu, 0) + 1', 'Hasilnya tidak disimpan ke dictionary.']];
-export const COPY_TILES = [['copy', 'semua_regu = regu_putra.copy()'], ['x1', 'semua_regu = regu_putra', 'Itu alias lagi, karena hanya menjadi label kedua pada list yang sama.'], ['x2', 'semua_regu == regu_putra', '== membandingkan, tidak membuat variabel.'], ['x3', 'semua_regu = regu_putra.append()', 'append menambah anggota dan memberi None, bukan list baru.']];
-export const KEMAH_TILES = [['e', '["Elang"]'], ['n', '["nilai"]'], ['h', '[1]'], ['p', '["pionering"]'], ['x1', '[2]', 'Hari kedua berindeks 1, karena indeks list mulai dari 0.'], ['x2', '["anggota"]', 'Nilai lomba disimpan di kunci "nilai".'], ['x3', '["Melati"]', 'Yang ditanyakan adalah regu Elang.']];
+export const COPY_TILES = [['copy', 'semua_regu = regu_putra.copy()'], ['x1', 'semua_regu = regu_putra', 'Itu alias lagi karena hanya menjadi label kedua pada list yang sama.'], ['x2', 'semua_regu == regu_putra', '== membandingkan, tidak membuat variabel.'], ['x3', 'semua_regu = regu_putra.append()', 'append menambah anggota dan memberi None, bukan list baru.']];
+export const KEMAH_TILES = [['e', '["Elang"]'], ['n', '["nilai"]'], ['h', '[1]'], ['p', '["pionering"]'], ['x1', '[2]', 'Hari kedua berindeks 1 karena indeks list mulai dari 0.'], ['x2', '["anggota"]', 'Nilai lomba disimpan di kunci "nilai".'], ['x3', '["Melati"]', 'Yang ditanyakan adalah regu Elang.']];
 export const SERI_TILES = [['app', 'pasangan.append((total[regu],\n    nilai[regu][3], regu))'], ['prt', 'print(posisi + 1, pasangan[posisi][2],\n      pasangan[posisi][0])'], ['x1', 'pasangan.append((total[regu],\n    nilai[regu][0], regu))', 'Indeks 0 adalah semafor. Penentu seri lomba ini adalah P3K, yaitu indeks 3.'], ['x2', 'print(posisi + 1, pasangan[posisi][1],\n      pasangan[posisi][0])', 'Tuple sekarang berisi tiga anggota, dan nama regu ada di indeks 2.']];
 const tup = (a, b) => `(${typeof a === 'number' ? a : `'${a}'`}, ${typeof b === 'number' ? b : `'${b}'`})`;
 
@@ -249,7 +249,7 @@ function frekRound(area, ctx, { oops, done }) {
     else freq.set(name, freq.get(name) + 1);
     ctx.sound.tap(); k++; draw();
     if (k < 10) { say(msg, 'info', `${name}: ${freq.get(name)}.`); return; }
-    play(out, run(FREK()).out, { end: () => { say(msg, '', 'Anggrek menjadi juara umum karena muncul 4 kali. Kunci baru dibuat dengan nilai 1, kunci lama ditambah 1.'); done(); } });
+    play(out, run(FREK()).out, { end: () => { say(msg, '', 'Anggrek paling sering menjadi juara umum, yaitu 4 kali. Kunci baru dibuat dengan nilai 1, kunci lama ditambah 1.'); done(); } });
   });
   draw();
   area.append(host, msg);

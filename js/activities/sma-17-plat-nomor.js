@@ -238,7 +238,7 @@ function pionRound(wrap, ctx, { d, texts, draw: paint, auto = () => false, win =
   function pickGate(open, node) {
     if (phase !== 'palang') return;
     const ok = !dead && d.accept.includes(s);
-    if (open !== ok) { ctx.mistake(); shake(node || tools); say(msg, 'bad', dead ? 'Pion sudah mati, jadi teksnya pasti ditolak.' : ok ? `${s} keadaan terima (lingkaran ganda).` : `${s} bukan keadaan terima, karena tidak berlingkaran ganda.`); return; }
+    if (open !== ok) { ctx.mistake(); shake(node || tools); say(msg, 'bad', dead ? 'Pion sudah mati, jadi teksnya pasti ditolak.' : ok ? `${s} keadaan terima (lingkaran ganda).` : `${s} bukan keadaan terima karena tidak berlingkaran ganda.`); return; }
     phase = 'tunggu'; fill(tools); g.set(ok ? 'buka' : 'tolak'); ctx.sound.good();
     const t = text();
     ti++;
@@ -369,7 +369,7 @@ function regexRound(wrap, ctx, { done }) {
     const re = regex();
     const bad = P.samples.filter((t) => P.re.test(t) !== re.test(t));
     if (bad.length) { ctx.mistake(); say(msg, 'bad', `Ada ${bad.length} plat yang salah dinilai, misalnya ${show(bad[0])}. Plat itu seharusnya ${P.re.test(bad[0]) ? 'sah' : 'tidak sah'}. Tukar ubinnya.`); return; }
-    if (TILES[holes[3]] === '*') { ctx.mistake(); say(msg, 'bad', 'Polamu lulus 12 plat, tetapi pengecoh WS␣12␣A␣B juga lolos, karena * membolehkan grup huruf akhir berulang. Grup itu boleh ada paling banyak sekali.'); return; }
+    if (TILES[holes[3]] === '*') { ctx.mistake(); say(msg, 'bad', 'Polamu lulus 12 plat, tetapi pengecoh WS␣12␣A␣B juga lolos karena * membolehkan grup huruf akhir berulang. Grup itu boleh ada paling banyak sekali.'); return; }
     ctx.sound.good(); phase = 'jangkar'; draw();
     say(msg, 'info', 'Tepat! Sekarang Andi menghapus ^ dan $, jadi pola boleh cocok di bagian mana pun. Ketuk semua plat tidak sah yang sekarang ikut lolos.');
     showGrid(tapPlate);
@@ -405,7 +405,7 @@ function programRound(wrap, ctx, { done }) {
     if (phase !== 'syarat') return;
     if (ok !== true) { ctx.mistake(); shake(e.currentTarget); say(msg, 'bad', ok); return; }
     cond = t; phase = 'hapus'; ctx.sound.tap(); draw(); fill(tools);
-    say(msg, 'info', 'Rudi menghapus syarat itu, sehingga baris 6–8 menjadi TAMPILKAN "sah" saja. Ketuk plat tidak sah yang sekarang lolos.');
+    say(msg, 'info', 'Rudi menghapus syarat itu sehingga baris 6–8 menjadi TAMPILKAN "sah" saja. Ketuk plat tidak sah yang sekarang lolos.');
     fill(grid, P.samples.map((x, j) => onTap(el('button', { type: 'button' }, `${j + 1}. ${show(x)}`), (ev) => tapPlate(j, ev.currentTarget))));
   })));
   function tapPlate(j, node) {
@@ -463,7 +463,7 @@ const HEAD17 = {
   pion: ['Pion Keadaan', 'Kamera parkir kadang salah membaca plat nomor, jadi program harus memeriksa apakah tulisan yang terbaca berbentuk plat yang sah. Automata membaca pita karakter satu per satu dan memindahkan pion dari keadaan ke keadaan mengikuti panah. Jika tidak ada panah yang cocok, pion masuk MATI. Geser pion mengikuti pita, lalu putuskan apakah palang dibuka.'],
   rakit: ['Rakit Mesin', 'Sekarang rakit sendiri automata pemeriksa plat. Setiap panah diberi label jenis karakter, misalnya huruf, spasi, atau angka 1–9. Keadaan terima adalah keadaan tempat pion boleh berhenti jika platnya sah. Pasang panah dan keadaan terima sampai mesin lulus uji 12 plat.'],
   antre: ['Antrean Mobil', 'Mobil antre di gerbang parkir. Untuk setiap plat, putuskan apakah palang dibuka (plat sah) atau ditutup. Pion acuan menjalankan automata untuk membuktikan apakah keputusanmu benar.'],
-  pola: ['Rumus Pola', 'Programmer biasanya menulis aturan plat sebagai ekspresi reguler, yaitu rumus pola teks. [A-Z] berarti satu huruf kapital, [0-9] satu angka, dan {1,2} berarti muncul 1 sampai 2 kali. Isi lubang rumus dengan ubin yang tepat supaya polanya sama dengan aturan plat.'],
+  pola: ['Rumus Pola', 'Pemrogram biasanya menulis aturan plat sebagai ekspresi reguler, yaitu rumus pola teks. [A-Z] berarti satu huruf kapital, [0-9] satu angka, dan {1,2} berarti muncul 1 sampai 2 kali. Isi lubang rumus dengan ubin yang tepat supaya polanya sama dengan aturan plat.'],
   surel: ['Gerbang Surel', 'Gerbang yang sama dipakai untuk memeriksa alamat surel sekolah. Nama sebelum @ boleh sepanjang apa pun, jadi automata ini memiliki panah yang berputar kembali ke keadaan yang sama. Geser pion mengikuti pita dan putuskan apakah alamatnya sah.'],
   boss: ['Mesin Jadi Program', 'Automata bisa ditulis sebagai program. Tabel TRANSISI menyimpan semua panah, dan program memindahkan keadaan untuk setiap karakter. Lengkapi bagian program yang kosong, lalu cari celah, yaitu tulisan yang lolos padahal seharusnya ditolak.'],
 };

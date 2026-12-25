@@ -97,7 +97,7 @@ const HEAD56 = {
   tidur: ['Papan yang Tertidur', 'Program pertama memakai delay() untuk mengedipkan LAMPU. Selama delay, papan seperti tidur dan tidak membaca tombol darurat. Tandai ketika LAMPU menyala, lalu ketika tombol benar-benar terbaca.', PENIDUR, 'Selama delay, aku menutup telinga papan.'],
   tekan: ['Tekan Ketika Papan Bangun', 'Akibat delay, tekanan singkat sering tidak terbaca. Tekan tombol darurat selama 300 ms sepuluh kali. Hitung berapa tekanan yang benar-benar terbaca oleh papan.', PENIDUR, 'Coba saja, kebanyakan kutelan!'],
   millis: ['Bangunkan Papan', 'millis() memberi waktu sejak papan menyala dalam milidetik. Dengan millis, papan memeriksa apakah waktu kedip sudah tiba tanpa tidur, jadi tombol selalu terbaca. Susun loop() tanpa delay, lalu tekan tombol.', PENIDUR, 'Tanpa delay, tombolmu dibaca 300 kali!'],
-  dodi: ['Deteksi Perubahan', 'Tanpa delay, loop berjalan ratusan kali selama tombol ditekan, sehingga darurat berganti berkali-kali. Dodi mengusulkan deteksi perubahan, yaitu hanya bereaksi ketika tombol berubah dari LOW ke HIGH. Pasang usulannya, lalu hadapi tombol yang memantul.', MEMANTUL, 'Satu tekanan, empat pantulan!'],
+  dodi: ['Deteksi Perubahan', 'Tanpa delay, loop berjalan ratusan kali selama tombol ditekan sehingga darurat berganti berkali-kali. Dodi mengusulkan deteksi perubahan, yaitu hanya bereaksi ketika tombol berubah dari LOW ke HIGH. Pasang usulannya, lalu hadapi tombol yang memantul.', MEMANTUL, 'Satu tekanan, empat pantulan!'],
   lambat: ['Jinakkan Si Tombol Memantul', 'Tombol sungguhan memantul. Artinya, satu tekanan terbaca sebagai beberapa naik turun singkat. Debounce menerima perubahan hanya jika keadaannya stabil lebih dari 50 ms. Perlambat waktu dan tangkap ketika versi 3 menerima tekanan.', MEMANTUL, 'Coba tangkap aku dalam gerak lambat!'],
   tebak: ['Tebak Keluaran Papan', 'Setiap kartu memberi versi program, bacaan sensor, dan pola tombol. Tebak keadaan KIPAS, LAMPU, dan darurat pada waktu yang ditanyakan, lalu jalankan papan untuk memeriksa tebakanmu.', PENIDUR, 'Tebakanmu pasti meleset!'],
   bos: ['Meteran Waktu', 'Nilai millis() suatu saat kembali ke nol karena tempat simpannya terbatas. Meteran empat angka di sini kembali ke 0000 setelah 9999. Bongkar cara Rudi, lalu uji cara mana yang tetap benar ketika meteran berputar.', MEMANTUL, 'Waktu juga bisa berputar ke nol, lho!'],
@@ -141,7 +141,7 @@ function bangunRound(area, ctx, { oops, done }) {
         t += 250; if (t <= 3000) { setTimeout(tick, 260); return; }
         say(msg, 'info', 'setup() hanya sekali, loop() berulang selama listrik menyala. Berapa lama satu putaran?');
         fill(kanan, box, fillBoard(ctx, { oops, msg, view: rowsView([['satu putaran loop() = ', '_', ' ms'], ['loop() dalam 1 menit = ', '_', ' kali']]), chips: ['1000', '500', '60', '120', '1'], want: ['1000', '60'],
-          hints: ['Hanya delay yang memakan waktu, yaitu 500 + 500.', '60.000 ms dibagi 1000 ms.'], done: () => { say(msg, '', 'Satu putaran berlangsung 1000 ms, jadi ada 60 putaran setiap menit. Program pengendali tidak pernah selesai, karena terus mengawasi sensor dan tombol.'); done(); } }));
+          hints: ['Hanya delay yang memakan waktu, yaitu 500 + 500.', '60.000 ms dibagi 1000 ms.'], done: () => { say(msg, '', 'Satu putaran berlangsung 1000 ms, jadi ada 60 putaran setiap menit. Program pengendali tidak pernah selesai karena terus mengawasi sensor dan tombol.'); done(); } }));
       };
       setTimeout(tick, 700);
     }
@@ -182,11 +182,11 @@ function batasRound(area, ctx, { oops, done }) {
     onTap(el('button', { class: 'btn primary pg56-kunci', type: 'button' }, '🔒 Kunci bacaan ini'), kunci));
   function kunci() {
     if (tahap === 'on') {
-      if (b !== 727) { oops(); say(msg, 'bad', lembapDari(b) > 70 ? 'Kipas menyala, tetapi masih ada bacaan lebih kecil yang juga menyalakannya.' : 'Kipas belum menyala, karena lembap harus lebih dari 70.'); return; }
+      if (b !== 727) { oops(); say(msg, 'bad', lembapDari(b) > 70 ? 'Kipas menyala, tetapi masih ada bacaan lebih kecil yang juga menyalakannya.' : 'Kipas belum menyala karena lembap harus lebih dari 70.'); return; }
       tahap = 'off'; b = 650; ctx.sound.good(); draw(); say(msg, 'info', 'Bacaan 727 memberi 71, jadi kipas menyala. Sekarang geser ke bacaan terbesar yang mematikannya (lembap < 60).'); return;
     }
     if (tahap !== 'off') return;
-    if (b !== 613) { oops(); say(msg, 'bad', lembapDari(b) < 60 ? 'Kipas mati, tetapi masih ada bacaan lebih besar yang juga mematikannya.' : 'Kipas masih menyala, karena lembap harus kurang dari 60.'); return; }
+    if (b !== 613) { oops(); say(msg, 'bad', lembapDari(b) < 60 ? 'Kipas mati, tetapi masih ada bacaan lebih besar yang juga mematikannya.' : 'Kipas masih menyala karena lembap harus kurang dari 60.'); return; }
     tahap = 'selesai'; ctx.sound.good(); draw(); say(msg, '', 'Bacaan 613 memberi 59, jadi kipas mati. Di antara 614 dan 726, kipas mempertahankan keadaannya. Dua batas mencegah kipas menyala-mati setiap detik.'); done();
   }
   draw();
@@ -215,7 +215,7 @@ function tidurRound(area, ctx, { oops, done }) {
       const ok = want.length === tanda.size && want.every((t) => tanda.has(t));
       if (!ok) { oops(); say(msg, 'bad', 'Tombol hanya dibaca di awal putaran (0, 1000, 2000, …) dan hanya terhitung jika saat itu sedang ditekan.'); return; }
       fill(kiri, kotak56({ darurat: J[8000].darurat }), el('p', { class: 'pg56-tally' }, `darurat dibalik pada ${want.join(', ')}: ${want.map((t) => J[t].darurat).join(', ')}`));
-      say(msg, '', 'Tekanan 1200–1500 terlewat karena papan sedang tidur. Tekanan panjang 4800–7300 terbaca tiga kali, jadi darurat bolak-balik. Si Penidur membuat papan tuli.'); done();
+      say(msg, '', 'Tekanan 1200–1500 terlewat karena papan sedang tidur. Tekanan panjang 4800–7300 terbaca tiga kali, jadi darurat bolak-balik. Si Penidur membuat papan tidak menanggapi tombol.'); done();
     }));
     draw();
   }
@@ -232,7 +232,7 @@ function tekanRound(area, ctx, { oops, done }) {
     if (hasil.length >= 10) return;
     const a = t; const dengar = Math.ceil(a / 1000) * 1000 < a + 300; hasil.push(dengar); ctx.sound.tap();
     strip.append(el('span', { class: dengar ? 'dengar' : '' }, `${a % 1000} ms ${dengar ? '✓' : '✗'}`));
-    if (hasil.length < 10) { say(msg, 'info', `${dengar ? 'Terbaca!' : 'Terlewat, karena papan sedang tidur.'} Ini tekanan ke-${hasil.length} dari 10.`); return; }
+    if (hasil.length < 10) { say(msg, 'info', `${dengar ? 'Terbaca!' : 'Terlewat karena papan sedang tidur.'} Ini tekanan ke-${hasil.length} dari 10.`); return; }
     henti = true; const n = hasil.filter(Boolean).length;
     say(msg, 'info', `Sebanyak ${n} dari 10 tekanan terbaca. Tekanan hanya terbaca jika mencakup awal putaran. Berapa peluangnya?`);
     kanan.append(fillBoard(ctx, { oops, msg, view: rowsView([['tekanan 300 ms dalam putaran 1000 ms → ', '_']]), chips: ['30%', '3%', '50%', '100%'], want: ['30%'], hints: ['Tekanan terbaca jika dimulai dalam 300 ms sebelum awal putaran, jadi peluangnya 300 dari 1000.'],
@@ -252,7 +252,7 @@ function millisRound(area, ctx, { oops, done }) {
       const S = simulasi('v2', SK_RAPI, 2000); const box = el('div'); const hit = el('p', { class: 'pg56-tally' }); fill(kanan, box, hit);
       let t = 1150; const tick = () => { if (!box.isConnected) return; const j = S.jejak[t]; fill(box, kotak56({ lampu: j.lampu, tombol: j.tombol, darurat: j.darurat, t })); hit.textContent = `darurat dibalik: ${S.balik.filter((x) => x <= t).length} kali`; t += 10; if (t <= 1560) { setTimeout(tick, 40); return; }
         kanan.append(fillBoard(ctx, { oops, msg, view: rowsView([['dibalik ', '_', ' kali, akhirnya ', '_']]), chips: ['300', '1', 'false', 'true'], want: [String(S.balik.length), String(S.P.darurat)],
-          hints: ['Tombol dibaca setiap milidetik selama 300 ms.', 'Dibalik 300 kali, dan karena genap, darurat kembali ke awal.'], done: () => { say(msg, '', 'Papan tidak tuli lagi, tetapi darurat dibalik selama tombol ditekan, bukan sekali ketika mulai ditekan.'); done(); } })); };
+          hints: ['Tombol dibaca setiap milidetik selama 300 ms.', 'Dibalik 300 kali, dan karena genap, darurat kembali ke awal.'], done: () => { say(msg, '', 'Papan sudah menanggapi tombol lagi, tetapi darurat dibalik selama tombol ditekan, bukan sekali ketika mulai ditekan.'); done(); } })); };
       tick();
     } }));
   area.append(dua56(kiri, kanan), msg);
@@ -283,10 +283,10 @@ function lambatRound(area, ctx, { oops, done }) {
   fill(kanan, pantulView(), tabel, el('div', { class: 'pg56-geser' }, [-10, -1, 1, 10].map((d) => onTap(el('button', { class: 'pg56-tik-btn', type: 'button', 'data-d': String(d) }, d > 0 ? `+${d} ms` : `${d} ms`), () => { t = Math.max(95, Math.min(470, t + d)); ctx.sound.tap(); draw(); }))),
     onTap(el('button', { class: 'btn primary pg56-tangkap', type: 'button' }, '📸 Tangkap'), () => {
       if (kanan.querySelector('.mk-papan')) return;
-      if (t !== terima) { oops(); say(msg, 'bad', t < terima ? 'Belum tepat, karena darurat belum berbalik. Lihat selisih sejak perubahan terakhir.' : 'Waktunya sudah lewat. Mundur sampai milidetik pertama darurat berbalik.'); return; }
+      if (t !== terima) { oops(); say(msg, 'bad', t < terima ? 'Belum tepat karena darurat belum berbalik. Lihat selisih sejak perubahan terakhir.' : 'Waktunya sudah lewat. Mundur sampai milidetik pertama darurat berbalik.'); return; }
       ctx.sound.good(); kanan.querySelector('.pg56-geser').hidden = true; kanan.querySelector('.pg56-tangkap').hidden = true; say(msg, 'info', `Tertangkap! Waktunya tepat t = ${t}, yaitu ${t - SK_PANTUL.tombol[0].a} ms setelah sentuhan pertama. Rina ingin batasnya 500 ms supaya lebih aman.`);
       kanan.append(fillBoard(ctx, { oops, msg, view: rowsView([['batas 500 ms → tekanan ', '_']]), chips: ['tidak pernah diterima', 'diterima pada t = 600'], want: [simulasi('rina', SK_PANTUL, 1000).balik.length ? 'diterima pada t = 600' : 'tidak pernah diterima'],
-        hints: ['HIGH hanya stabil dari 106 sampai 399, yaitu 294 ms, dan itu kurang dari 500.'], done: () => { say(msg, '', 'Si Tombol Memantul sudah jinak, karena versi 3 membalik tepat satu kali. Batas yang terlalu besar membuat tekanan tidak pernah diterima.'); done(); } }));
+        hints: ['HIGH hanya stabil dari 106 sampai 399, yaitu 294 ms, dan itu kurang dari 500.'], done: () => { say(msg, '', 'Si Tombol Memantul sudah jinak karena versi 3 membalik tepat satu kali. Batas yang terlalu besar membuat tekanan tidak pernah diterima.'); done(); } }));
     }));
   draw();
   area.append(dua56(kiri, kanan), msg);
@@ -332,7 +332,7 @@ function bosRound56(area, ctx, { oops, done }) {
     fill(kiri, angka, putar, el('small', { class: 'pg56-ket' }, 'Lampu seharusnya berganti ketika 500 ms sudah lewat, yaitu mulai 0300.')); fill(kanan, lampu, el('small', { class: 'pg56-ket' }, 'Putar meteran, lalu ketuk cara yang selalu benar.'));
     function pilih(k) {
       if (n >= 2) {
-        if (k !== 'A') { oops(); say(msg, 'bad', 'Cara B sudah "berganti" pada 9800, 9900, dan 0000, padahal 500 ms belum lewat, karena waktuKedip + 500 terpotong menjadi 0300.'); return; }
+        if (k !== 'A') { oops(); say(msg, 'bad', 'Cara B sudah "berganti" pada 9800, 9900, dan 0000, padahal 500 ms belum lewat karena waktuKedip + 500 terpotong menjadi 0300.'); return; }
         ctx.sound.good(); say(msg, 'info', 'Cara A selalu benar karena selisihnya ikut berputar. millis() juga kembali ke 0. Setelah berapa lama?');
         fill(kanan, fillBoard(ctx, { oops, msg, view: rowsView([['millis() kembali ke 0 setelah 2³² ms ≈ ', '_', ' hari']]), chips: ['49,71', '4,97', '497'], want: ['49,71'], hints: ['2³² = 4.294.967.296 ms. Bagi dengan 86.400.000 ms, yaitu satu hari.'],
           done: () => { say(msg, '', 'Alat pengering bekerja berbulan-bulan, jadi pakai selalu sekarang - waktuKedip >= 500. Si Penidur dan Si Tombol Memantul sudah kalah!'); done(); } }));

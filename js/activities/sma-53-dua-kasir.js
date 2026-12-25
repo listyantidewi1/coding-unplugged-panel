@@ -138,7 +138,7 @@ const HEAD53 = {
   pertama: ['Pesanan Pertama', 'Toko tenun memiliki stok 1 kain dan dua kasir daring yang menjual bersamaan. Setiap kasir menjalankan 4 baris, yaitu cek stok, salin stok ke s, kurangi, dan kirim. Jalankan Kasir A sampai selesai, lalu Kasir B. Hasilnya benar karena tidak ada yang menyela.', 'Satu pesanan? Membosankan.'],
   x: ['Urutan X', 'Penjadwal komputer boleh menyela kasir di tengah langkah. Tekan A dan B persis sesuai urutan penjadwal, lalu lihat stok dan jumlah kain yang dikirim. Bisakah satu kain terjual dua kali?', 'Sela di tengah, hehe!'],
   y: ['Urutan Y', 'Urutan lain bisa memberi kesalahan yang tidak terlihat. Kedua kasir membaca stok yang sama, lalu satu pengurangan hilang. Ini disebut pembaruan hilang. Tekan A dan B sesuai urutan penjadwal.', 'Kali ini kesalahanku tidak terlihat.'],
-  buru: ['Berburu Urutan Celaka', 'Kondisi balapan adalah bug yang muncul hanya pada urutan sela tertentu, sehingga sulit ditemukan dengan sekali uji. Jadilah penjadwal. Temukan urutan yang benar, urutan yang membuat stok −1, dan urutan pembaruan hilang.', 'Ada 64 urutan, pilih yang terburuk!'],
+  buru: ['Berburu Urutan Celaka', 'Kondisi balapan adalah bug yang muncul hanya pada urutan sela tertentu sehingga sulit ditemukan dengan sekali uji. Jadilah penjadwal. Temukan urutan yang benar, urutan yang membuat stok −1, dan urutan pembaruan hilang.', 'Ada 64 urutan, pilih yang terburuk!'],
   kunci: ['Kartu KUNCI STOK', 'Kunci membuat hanya satu kasir yang boleh menjalankan bagian penting (cek dan kurangi stok) pada satu waktu. Kasir lain menunggu sampai kunci dilepas. Seret kartu kunci ke kasir yang menjalankan ambil(kunci).', 'Kunci? Aku tetap menunjuk B!'],
   dodi: ['Dodi Lupa Melepas', 'Dodi memasang kunci, tetapi lupa melepasnya ketika pesanan ditolak karena stok habis. Jalankan A, lalu B, lalu C pada versi Dodi, dan lihat apa yang terjadi pada kasir yang menunggu kunci.', 'Kuncinya hilang di saku B!'],
   buntu: ['Paket dan Si Buntu', 'Paket kain dan tas membutuhkan dua kunci. Jika Kasir A memegang kunci kain sambil menunggu kunci tas, dan Kasir B sebaliknya, keduanya menunggu selamanya. Ini disebut buntu (deadlock). Jadilah penjadwal jahil dan buat buntu.', 'Kain dan tas, saling kunci!'],
@@ -184,8 +184,8 @@ function jadwal53(ctx, { oops, msg, v, strip = null, seret = false, onStep = nul
     if (strip) {
       const t = strip[k]; if (!t) return;
       if (tokenKasir(t) !== c) { say(msg, 'info', `Penjadwal menunjuk ${t.replace(' (menunggu)', '')}.`); return; }
-      if (tunggu(t)) { k++; ctx.sound.tap(); draw(); say(msg, 'info', `${c} membeku, karena ${KUNCI53[butuh(S, c)]} dipegang ${S.pegang[butuh(S, c)]}. Langkah menunggu tidak dihitung.`); return; }
-    } else if (menunggu(S, c)) { say(msg, 'info', `${c} membeku, karena ${KUNCI53[butuh(S, c)]} dipegang ${S.pegang[butuh(S, c)]}.`); return; }
+      if (tunggu(t)) { k++; ctx.sound.tap(); draw(); say(msg, 'info', `${c} membeku karena ${KUNCI53[butuh(S, c)]} dipegang ${S.pegang[butuh(S, c)]}. Langkah menunggu tidak dihitung.`); return; }
+    } else if (menunggu(S, c)) { say(msg, 'info', `${c} membeku karena ${KUNCI53[butuh(S, c)]} dipegang ${S.pegang[butuh(S, c)]}.`); return; }
     const L = butuh(S, c);
     if (seret && L && !S.pegang[L] && !dariSeret) { say(msg, 'info', `Baris ini menjalankan ambil(kunci), jadi seret kartu ${KUNCI53[L]} ke Kasir ${c}.`); return; }
     S = langkah(S, c); k++; ctx.sound.tap(); draw(); onStep?.(S);
@@ -379,7 +379,7 @@ function banner(S) {
   let w = HASIL[h].w;
   if (h === 'buntu') w = kasirOf(S).filter((k) => menunggu(S, k)).map((k) => `${k} memegang ${Object.keys(S.pegang).filter((L) => S.pegang[L] === k).map((L) => NAMA_KUNCI[L]).join(', ')} dan menunggu ${NAMA_KUNCI[butuh(S, k)]}`).join(', dan ');
   if (h === 'tertahan') w = kasirOf(S).filter((k) => menunggu(S, k)).map((k) => `${k} menunggu ${NAMA_KUNCI[butuh(S, k)]} selamanya, padahal ${S.pegang[butuh(S, k)]} sudah selesai`).join('; ');
-  return el('p', { class: `dk-hasil ${h}` }, `${['buntu', 'tertahan'].includes(h) ? '⚠️ ' : h === 'benar' ? '✅ ' : '❌ '}${HASIL[h].t}, karena ${w}. Akhirnya, ${akhirTeks(S)}.`);
+  return el('p', { class: `dk-hasil ${h}` }, `${['buntu', 'tertahan'].includes(h) ? '⚠️ ' : h === 'benar' ? '✅ ' : '❌ '}${HASIL[h].t} karena ${w}. Akhirnya, ${akhirTeks(S)}.`);
 }
 // Scheduler stage: one column per cashier with its program and its own s.
 function panggung(S, { onPilih, log }) {

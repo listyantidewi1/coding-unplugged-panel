@@ -334,7 +334,7 @@ function reverseRound(area, ctx, { meter, done }) {
     const row = el('div', { class: 'bl28-yt' }, KINDS.map(([k, l, ok, why]) => onTap(el('button', { class: 'bl28-tuas', type: 'button', 'data-k': k }, l), (e) => {
       if (row.classList.contains('beres')) return;
       if (!ok) { ctx.mistake(); shake(e.currentTarget); say(msg, 'bad', why); return; }
-      row.classList.add('beres'); e.currentTarget.classList.add('on'); ctx.sound.tap(); meter.stop(); say(msg, '', `${why} Itulah sebabnya hasil diurutkan dari yang paling lama, karena yang dicari adalah kemunculan pertama.`); done();
+      row.classList.add('beres'); e.currentTarget.classList.add('on'); ctx.sound.tap(); meter.stop(); say(msg, '', `${why} Itulah sebabnya hasil diurutkan dari yang paling lama karena yang dicari adalah kemunculan pertama.`); done();
     })));
     area.insertBefore(row, msg);
   });

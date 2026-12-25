@@ -244,7 +244,7 @@ function descendRound(wrap, ctx, word, done) {
     if (node.ch) {
       out += node.ch;
       say(msg, 'info', `Token sampai di daun ${node.ch}. Token kembali ke puncak.`);
-      if (pos === bits.length) { draw(); say(msg, '', `Pesannya adalah ${out}. Jeda tidak diperlukan, karena setiap huruf ada di ujung cabang.`); done(); return; }
+      if (pos === bits.length) { draw(); say(msg, '', `Pesannya adalah ${out}. Jeda tidak diperlukan karena setiap huruf ada di ujung cabang.`); done(); return; }
       busy = true; draw();
       setTimeout(() => { node = tree; path = [tree.id]; busy = false; draw(); }, 650);
       return;
@@ -334,7 +334,7 @@ function fixRound(wrap, ctx, done) {
       const codes = { ...RAKA, A: o };
       if (!isPrefixFree(codes)) {
         const [a, b] = Object.entries(codes).flatMap(([x, cx]) => Object.entries(codes).filter(([y, cy]) => x !== y && cy.startsWith(cx)).map(([y]) => [x, y]))[0];
-        ctx.mistake(); say(msg, 'bad', `Artinya masih ganda, karena kode ${a} (${codes[a]}) adalah awal kode ${b} (${codes[b]}).`); return;
+        ctx.mistake(); say(msg, 'bad', `Artinya masih ganda karena kode ${a} (${codes[a]}) adalah awal kode ${b} (${codes[b]}).`); return;
       }
       ctx.sound.good(); wrap.replaceChildren(misiHead('Bos', 'Kode Raka Diperbaiki', 'Sekarang A = 00, N = 1, dan L = 01. Coba lagi semua cara membaca 0101.', '📟'));
       readingsRound(wrap, ctx, { bits: '0101', codes, done, end: 'Sekarang 0101 hanya bisa dibaca sebagai LL. Kode prefiks tidak membutuhkan jeda.' });

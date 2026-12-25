@@ -63,7 +63,7 @@ const HEAD48 = {
   rudi: ['Rudi Lupa Menskalakan', 'Rudi menskalakan data contoh, tetapi lupa menskalakan mangga baru. Ketuk tetangga yang dipilih kode Rudi, lalu perbaiki kodenya.', 'Mangga baru tetap pakai gram, hehe.'],
   k: ['Berapa Tetangga yang Didengar?', 'k adalah jumlah tetangga yang didengar. Jika k terlalu kecil, satu mangga aneh bisa menyesatkan. Jika k terlalu besar, mangga yang jauh ikut bersuara. Adili mangga P dengan k = 1, 3, 5, dan 7.', 'Aku M6, matang tetapi agak keras…'],
   suara: ['Kotak Suara', 'Fungsi tebak menghitung suara dengan dictionary. Setiap label memiliki kotak, dan setiap tetangga menjatuhkan satu token. Jatuhkan token setiap tetangga ke kotak suara, lalu ketuk putusan Hakim.', 'Kuncinya belum ada di dictionary!'],
-  seri: ['Suara Seri', 'Dengan k = 2, dua tetangga bisa memiliki dua label berbeda, sehingga suaranya seri. Seret dua token ke kotak suara dan lihat siapa yang menang. Itulah sebabnya k biasanya ganjil.', 'Seri! Hakim pasti bingung.'],
+  seri: ['Suara Seri', 'Dengan k = 2, dua tetangga bisa memiliki dua label berbeda sehingga suaranya seri. Seret dua token ke kotak suara dan lihat siapa yang menang. Itulah sebabnya k biasanya ganjil.', 'Seri! Hakim pasti bingung.'],
   duel: ['Duel Tebak k', 'Uji pemahamanmu. Untuk mangga baru (340, 5), tebak putusan mesin dengan k yang tertulis sebelum layar menghitung.', 'Tebakanmu pasti meleset!'],
   bos: ['Ujian Tinggal Satu', 'Bagaimana mengukur ketepatan mesin dengan jujur? Caranya adalah uji tinggal satu, yaitu setiap mangga contoh ditebak oleh mangga lainnya, tanpa dirinya sendiri. Susun fungsi uji_tinggal_satu, lalu uji setiap mangga.', 'Ujiannya kubuat curang!'],
 };
@@ -106,7 +106,7 @@ function petaRound(area, ctx, { oops, done }) {
     if (v !== 'belum') { oops(); say(msg, 'bad', fase === 'Q' ? 'Q ada di tengah kelompok ○ di bagian atas.' : 'P dekat M6 yang matang, tetapi lebih banyak tetangga ○ di sekitarnya.'); return; }
     ctx.sound.tap();
     if (fase === 'Q') { fase = 'P'; draw(); tebakan(); say(msg, 'info', 'Ya, belum. Sekarang P memang meragukan, tetapi cenderung ke mana?'); return; }
-    fase = 'fitur'; draw(); say(msg, 'info', 'Ya, belum, meskipun meragukan. Fitur mana yang memisahkan kedua kelompok?');
+    fase = 'fitur'; draw(); say(msg, 'info', 'Ya, belum meskipun meragukan. Fitur mana yang memisahkan kedua kelompok?');
     fill(kanan, fillBoard(ctx, { oops, msg, view: rowsView([['fitur pembeda: ', '_'], ['matang: kekerasan ', '_'], ['belum: kekerasan ', '_']]), chips: ['kekerasan', 'berat', '2–6', '7–9', '220–420'], want: ['kekerasan', '2–6', '7–9'],
       hints: ['Berat kedua kelompok sama-sama tersebar dari kiri ke kanan.', 'Lihat ketinggian titik ●.', 'Lihat ketinggian titik ○.'], done: () => { fase = 'M6'; draw(); fill(kanan, el('b', { class: 'sn48-cari' }, '🕵️ Ketuk Mangga Penyamar')); say(msg, 'info', 'Satu mangga matang berada paling dekat dengan kelompok belum. Ketuk mangga itu!'); } }));
   }
@@ -282,7 +282,7 @@ function bosRound(area, ctx, { oops, done }) {
     if (n < 12) return;
     say(msg, 'info', 'Semua diuji. Catat hasilnya.');
     fill(kanan, fillBoard(ctx, { oops, msg, view: rowsView([['dengan skala, k = 1: ', '_', ' dari 12'], ['yang salah: ', '_'], ['tanpa skala, k = 1: ', '_', ' dari 12']]), chips: [String(benar), '12', salah, 'M2', String(mentah), '6'], want: [String(benar), salah, String(mentah)],
-      hints: ['Hitung titik yang lulus.', 'Mangga Penyamar.', 'Si Gram Raksasa membuat model lebih buruk daripada menebak asal.'], done: () => { say(msg, '', `Tanpa mengeluarkan mangga uji, k = 1 tampak benar 12 dari 12, karena setiap mangga menjadi tetangga dirinya sendiri. Sekarang sidangnya adil!`); done(); } })); };
+      hints: ['Hitung titik yang lulus.', 'Mangga Penyamar.', 'Si Gram Raksasa membuat model lebih buruk daripada menebak asal.'], done: () => { say(msg, '', `Tanpa mengeluarkan mangga uji, k = 1 tampak benar 12 dari 12 karena setiap mangga menjadi tetangga dirinya sendiri. Sekarang sidangnya adil!`); done(); } })); };
   fill(kanan, tileSlots(ctx, { oops, msg, build: ['def uji_tinggal_satu(data, k):', '  benar = 0', '  for i in range(len(data)):', ['l', 2], ['t', 2], ['b', 3], '  return benar'],
     tiles: [['l', 'latih = data[:i] + data[i + 1:]'], ['t', 'if tebak(latih, data[i], k) == data[i][2]:'], ['b', 'benar = benar + 1'], ['x', 'latih = data', 'Mangga yang diuji harus dikeluarkan dulu.'], ['y', 'if tebak(data, data[i], k) == data[i][2]:', 'Dengan data, mangga itu menjadi tetangga dirinya sendiri.']],
     onFull: () => { say(msg, 'info', 'Ketuk setiap mangga untuk mengujinya dengan 11 mangga lainnya (data2, k = 1).'); fill(fieldBox, kebun({ mode: 'skala', tanda, onTap: uji })); } }));

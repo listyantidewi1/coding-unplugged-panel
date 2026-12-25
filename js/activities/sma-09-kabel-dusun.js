@@ -224,7 +224,7 @@ function offerRound(wrap, ctx, { kind, done }) {
       ctx.sound.good();
       fill(ctl);
       draw(true);
-      say(msg, '', 'Kesalahannya ditemukan! Putaran K–S–N memboroskan satu kabel, dan Pandanwangi tidak tersambung. Enam kabel belum tentu menjadi pohon merentang, karena harus tanpa putaran dan menyambung semua dusun.');
+      say(msg, '', 'Kesalahannya ditemukan! Putaran K–S–N memboroskan satu kabel, dan Pandanwangi tidak tersambung. Enam kabel belum tentu menjadi pohon merentang karena harus tanpa putaran dan menyambung semua dusun.');
       done();
     }));
     draw();
@@ -410,7 +410,7 @@ const HEAD09 = {
   prim: ['Zona Sinyal', 'Algoritma Prim menumbuhkan zona sinyal dari balai desa di Krajan. Setiap kali, pilih kabel termurah yang menghubungkan dusun di dalam zona dengan dusun di luar zona. Ulangi sampai semua dusun masuk zona, lalu bandingkan biayanya dengan Kruskal.'],
   tawaran: ['Periksa Tawaran', 'Kontraktor lain mengajukan tawaran jaringan kabel. Jaringan termurah tidak memiliki putaran dan memakai kabel sesedikit mungkin, yaitu jumlah dusun dikurangi satu. Periksa tawarannya dan tunjukkan kelemahannya.'],
   kejadian: ['Kartu Kejadian', 'Harga satu kabel berubah. Kadang jaringan termurah tetap, kadang satu kabel harus ditukar. Baca kartu kejadian, lalu putuskan apakah jaringan tetap atau harus menukar kabel.'],
-  badai: ['Tim Badai', 'Badai memutus satu kabel, sehingga sebagian dusun terputus dari internet. Pasang kabel cadangan termurah yang menyambungkan kembali kedua bagian, lalu uji jaringan sebagai Tim Badai.'],
+  badai: ['Tim Badai', 'Badai memutus satu kabel sehingga sebagian dusun terputus dari internet. Pasang kabel cadangan termurah yang menyambungkan kembali kedua bagian, lalu uji jaringan sebagai Tim Badai.'],
   boss: ['Rapat Serentak', 'Ada cara ketiga untuk membangun jaringan termurah, yaitu semua dusun memilih bersamaan. Setiap dusun atau kelompok menunjuk kabel termurah yang keluar darinya, lalu kelompok yang tersambung disatukan. Ulangi sampai semua dusun menjadi satu kelompok. Ketuk angka biaya pada kabel yang dipilih.'],
 };
 

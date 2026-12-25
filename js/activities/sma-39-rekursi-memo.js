@@ -108,9 +108,9 @@ const HEAD39 = {
   digit: ['Klon Pemecah Digit', 'Fungsi jumlah_digit melepas satu digit terakhir dengan n % 10 dan sisanya dikirim ke klon berikutnya dengan n // 10. Tumpuk klon sampai tinggal satu digit, lalu antar nilainya naik sambil dijumlahkan.', 'Mengacak digit 2026!'],
   banyak: ['Rakit banyak_digit', 'Setiap fungsi rekursif membutuhkan dua bagian, yaitu kasus dasar yang berhenti dan langkah rekursif yang memanggil masalah lebih kecil. Susun fungsi banyak_digit dari kartu baris yang tepat, dan buang kartu yang salah.', 'Menukar kartu baris!'],
   tangga: ['Naik Tangga', 'Berapa cara menaiki anak tangga jika setiap langkah naik 1 atau 2? Cara menaiki n anak tangga sama dengan cara(n − 1) ditambah cara(n − 2). Temukan semua cara menaiki 4 anak tangga dengan menekan naik 1 dan naik 2.', '"Pasti cuma ada dua cara!"'],
-  pohon: ['Pohon Klon', 'Setiap klon cara(n) memanggil dua klon anak, sehingga pemanggilannya bercabang seperti pohon. Banyak klon menghitung hal yang sama berulang-ulang. Tumbuhkan pohon cara(6), lalu hitung klon yang kembar.', 'Siap menghitung ulang cara(2)…'],
+  pohon: ['Pohon Klon', 'Setiap klon cara(n) memanggil dua klon anak sehingga pemanggilannya bercabang seperti pohon. Banyak klon menghitung hal yang sama berulang-ulang. Tumbuhkan pohon cara(6), lalu hitung klon yang kembar.', 'Siap menghitung ulang cara(2)…'],
   memo: ['Papan Memo', 'Memo adalah papan catatan hasil yang sudah dihitung. Sebelum menghitung, klon memeriksa papan memo. Jika hasilnya sudah ada, klon langsung memakainya. Jalankan cara_memo dan hitung berapa klon yang dihemat.', 'Menunggu klon yang lupa melihat memo!'],
-  dodi: ['Memo Dodi', 'Dodi menaruh memo di dalam fungsi, sehingga setiap klon membuat papan memo baru yang kosong. Bandingkan memo bersama dengan memo milik Dodi, lalu lihat apakah masih ada penghematan.', '"Taruh saja memo di dalam fungsi!"'],
+  dodi: ['Memo Dodi', 'Dodi menaruh memo di dalam fungsi sehingga setiap klon membuat papan memo baru yang kosong. Bandingkan memo bersama dengan memo milik Dodi, lalu lihat apakah masih ada penghematan.', '"Taruh saja memo di dalam fungsi!"'],
   kura: ['Kura-Kura Fraktal', 'Rekursi juga bisa menggambar. Kura-kura menggambar pohon fraktal. Setiap cabang menumbuhkan dua cabang yang lebih kecil sampai kedalaman 0. Jadilah kura-kura. Ketuk perintah maju dan belok sesuai kode.', 'Mengacak arah kura-kura!'],
   bos: ['Tabel dari Bawah', 'Hasil yang sama bisa dihitung tanpa rekursi, dengan mengisi tabel dari anak tangga terkecil ke atas. Rakit fungsi cara_tabel tanpa rekursi, lalu isi tabelnya.', '"Tanpa klon, mana bisa?"'],
 };
@@ -121,7 +121,7 @@ export const KLON = {
     hints: ['Kasus dasar: faktorial(0) langsung mengembalikan 1.', 'faktorial(1) = 1 × faktorial(0).', 'faktorial(2) = 2 × faktorial(1).', 'faktorial(3) = 3 × faktorial(2).', 'faktorial(4) = 4 × faktorial(3).'],
     wrong: (cur) => `n = ${cur}, jadi klon berikutnya faktorial(${cur} - 1).` },
   digit: { name: 'jumlah_digit', code: DIGIT_SCREEN, labels: ['5', '6', '7', '8', '8'], chain: [2026, 202, 20, 2], push: ['202', '20', '2', '6', '26', '226'], vals: ['2', '2', '4', '10'], chips: ['2', '2', '4', '10', '6', '0', '20'],
-    hints: ['jumlah_digit(2) adalah kasus dasar, karena 2 < 10. Jadi, kembalikan 2.', '20 % 10 = 0, ditambah nilai dari klon di atasnya.', '202 % 10 = 2, ditambah nilai dari klon di atasnya.', '2026 % 10 = 6, ditambah nilai dari klon di atasnya.'],
+    hints: ['jumlah_digit(2) adalah kasus dasar karena 2 < 10. Jadi, kembalikan 2.', '20 % 10 = 0, ditambah nilai dari klon di atasnya.', '202 % 10 = 2, ditambah nilai dari klon di atasnya.', '2026 % 10 = 6, ditambah nilai dari klon di atasnya.'],
     wrong: (cur) => `n // 10 membuang digit terakhir: ${cur} // 10 = ${Math.floor(cur / 10)}.` },
 };
 const klonCard = (name, arg, extra = null, cls = '') => el('div', { class: `kl39-klon ${cls}` }, el('b', null, `${name}(${arg})`), extra);
@@ -175,7 +175,7 @@ function runtuhRound(area, ctx, { oops, done }) {
   function pickLine() {
     area.querySelector('.kl39-dua > .mk-kode').replaceWith(codeView(FAK, { labels: lab(1, 4), cls: 'ketuk', onLine: (i) => {
       if (i !== 1) { oops(); say(msg, 'bad', i === 3 ? 'Baris 4 membuat klon baru. Baris mana yang seharusnya berkata cukup?' : 'Baris ini tidak memutuskan kapan berhenti.'); return; }
-      ctx.sound.good(); say(msg, '', 'Kasus dasar n == 0 tidak pernah tercapai, karena -1, -2, -3, … terus menjauh dari 0. Python menghentikannya dengan RecursionError.'); done();
+      ctx.sound.good(); say(msg, '', 'Kasus dasar n == 0 tidak pernah tercapai karena -1, -2, -3, … terus menjauh dari 0. Python menghentikannya dengan RecursionError.'); done();
     } }));
   }
 }
@@ -278,7 +278,7 @@ function memoRound(area, ctx, { oops, done }) {
     if (k >= ev.length) { say(msg, '', `Ada ${made} klon, dan ${fromMemo} di antaranya dari memo. Isi memo akhirnya ${pyRepr(memo)}. Si Pengulang tidak mendapat poin.`); done(); }
   }
   draw();
-  area.append(el('div', { class: 'kl39-dua' }, el('div', { class: 'kl39-kolom' }, codeView(MEMO().slice(0, 5), { labels: lab(12, 5) }), board), cur), msg);
+  area.append(el('div', { class: 'kl39-dua' }, el('div', { class: 'kl39-kolom' }, codeView(MEMO().slice(0, 5), { labels: lab(13, 5) }), board), cur), msg);
 }
 
 // Misi 5b: n = 30 with a shared memo, and Dodi's local memo.
@@ -356,7 +356,7 @@ export default {
   goal: 'Murid menelusuri faktorial dan jumlah digit, lalu menumbuhkan pohon pemanggilan tangga perpustakaan. Murid juga menghemat pemanggilan dengan memo, lalu menggambar pohon fraktal sebagai kura-kura.',
   extraModes: [
     { id: 'pohon', icon: '🌲', label: 'Pohon Pemanggilan', desc: 'Pilih fungsi dan n. Setiap pemanggilan menambah kotak, nilai kembalian naik, dan memo terisi.', create: createTree },
-    { id: 'kura', icon: '🐢', label: 'Kura-kura Fraktal', desc: 'Kura-kura menggambar pohon langkah demi langkah. Geser kedalaman 1–7 dan coba tanpa baris 32.', create: createTurtle },
+    { id: 'kura', icon: '🐢', label: 'Kura-Kura Fraktal', desc: 'Kura-kura menggambar pohon langkah demi langkah. Geser kedalaman 1–7 dan coba tanpa baris 32.', create: createTurtle },
     { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Tebak Banyak Pemanggilan', desc: 'Satu tim memilih fungsi dan n, dan tim lain menebak jumlah pemanggilannya. Tebakan terdekat mendapat poin.', create: createTeams },
   ],
   create(root, ctx) {

@@ -121,7 +121,7 @@ export default {
         head(2, r === 5 ? 'Riak dari SMA' : 'Riak dari Terminal', r === 2 ? `Jadilah mesin BFS yang mencari rute dari ${awal} ke ${tujuan}. Pada setiap putaran, ambil kartu terdepan di antrean, masukkan tetangganya yang baru ke bagian belakang antrean, lalu pasang panah asal pada tetangga itu. Jalankan 5 putaran.`
           : r === 3 ? `Lanjutkan mesin BFS dari ${awal} ke ${tujuan}, mulai dari putaran 6 sampai ${tujuan} diambil dari antrean.` : `Ada penumpang baru yang ingin pergi dari ${awal} ke ${tujuan}. Jalankan mesin BFS sampai ${tujuan} diambil dari antrean.`);
         bfsMachine(wrap, ctx, { graf, awal, tujuan, from: r === 3 ? 5 : 0, until: r === 2 ? 5 : Infinity, onEnd(e) {
-          if (e.done) say(e.msg, '', `${tujuan} diambil pada pengambilan ke-${e.pops}, sehingga mesin berhenti di baris 4. Sekarang panah asal menunjukkan jalan pulang ke ${awal}.`);
+          if (e.done) say(e.msg, '', `${tujuan} diambil pada pengambilan ke-${e.pops} sehingga mesin berhenti di baris 4. Sekarang panah asal menunjukkan jalan pulang ke ${awal}.`);
           else say(e.msg, '', `5 putaran sudah selesai. Isi antrean sekarang adalah ${e.q.join(', ')}. Halte yang masuk lebih dulu juga diambil lebih dulu.`);
           next(3600);
         } });
@@ -211,7 +211,7 @@ function bfsMachine(host, ctx, { graf, awal, tujuan, from = 0, until = Infinity,
     q = q.slice(1); s = h; pops++; baru = []; ctx.sound.tap();
     if (s === tujuan) { over = true; draw(); ctx.sound.good(); onEnd({ done: true, pops, msg, q }); return; }
     todo = graf[s].filter((t) => !(t in asal));
-    say(msg, 'hint', todo.length ? `Periksa tetangga "${s}" mulai dari kiri. Ketuk di peta setiap halte yang belum memiliki panah asal.` : `Semua tetangga "${s}" sudah memiliki asal, sehingga tidak ada halte yang masuk ke antrean.`);
+    say(msg, 'hint', todo.length ? `Periksa tetangga "${s}" mulai dari kiri. Ketuk di peta setiap halte yang belum memiliki panah asal.` : `Semua tetangga "${s}" sudah memiliki asal sehingga tidak ada halte yang masuk ke antrean.`);
     draw();
     if (!todo.length) setTimeout(endTurn, 1400);
   }
@@ -219,7 +219,7 @@ function bfsMachine(host, ctx, { graf, awal, tujuan, from = 0, until = Infinity,
     if (!s || !todo.length || h === s) return;
     if (h === todo[0]) { asal[h] = s; q = [...q, h]; baru.push(h); todo.shift(); ctx.sound.tap(); msg.className = 'reveal hint'; draw(); if (!todo.length) setTimeout(endTurn, 700); return; }
     ctx.mistake(); shake(box);
-    if (h in asal) say(msg, 'bad', `"${h}" sudah memiliki panah asal (${asal[h] ?? 'awal'}), sehingga mesin melewatinya.`);
+    if (h in asal) say(msg, 'bad', `"${h}" sudah memiliki panah asal (${asal[h] ?? 'awal'}) sehingga mesin melewatinya.`);
     else if (!graf[s].includes(h)) say(msg, 'bad', `"${h}" tidak bisa dicapai dari "${s}" dengan sekali naik.`);
     else say(msg, 'bad', `Mesin membaca graf["${s}"] dari kiri, jadi "${todo[0]}" diperiksa lebih dulu.`);
   }
@@ -283,7 +283,7 @@ function sabotage(host, ctx, graf, versi, done) {
       if (fin) return;
       if (v !== versi) { ctx.mistake(); shake(cards); say(msg, 'bad', v === 'bersih' ? 'Mesin BFS biasa menghasilkan rute Terminal – Pasar – Perumahan – Desa (3 kali naik) dan berhenti sendiri.' : 'Bukan. Perhatikan dari mana kartu diambil, dan apakah sebuah halte bisa mendapat panah asal dua kali.'); return; }
       fin = true; ctx.sound.good();
-      say(msg, '', versi === 'dodi' ? 'Tepat! pop() mengambil kartu yang paling akhir masuk, sehingga mesin terus menyelam ke satu arah (seperti DFS) dan tidak menjamin jumlah naik yang paling sedikit.' : `Tepat! Tanpa pemeriksaan asal, halte yang sudah ditemukan dimasukkan lagi ke antrean dan panah asalnya ditimpa. Akibatnya, asal["Terminal"] menjadi "${R.asal.Terminal}", rantai asal berputar-putar, dan antrean tidak pernah habis.`);
+      say(msg, '', versi === 'dodi' ? 'Tepat! pop() mengambil kartu yang paling akhir masuk sehingga mesin terus menyelam ke satu arah (seperti DFS) dan tidak menjamin jumlah naik yang paling sedikit.' : `Tepat! Tanpa pemeriksaan asal, halte yang sudah ditemukan dimasukkan lagi ke antrean dan panah asalnya ditimpa. Akibatnya, asal["Terminal"] menjadi "${R.asal.Terminal}", rantai asal berputar-putar, dan antrean tidak pernah habis.`);
       done();
     })));
   }
@@ -324,11 +324,11 @@ function createSteps(root, ctx) {
     const asal = st ? st.asal : { [awal]: null }; const q = st ? st.q : [awal];
     const kelas = (h) => [h === awal ? 'awal' : '', h === tujuan ? 'tujuan' : '', st && h === st.s ? 'kini' : '', st && st.baru.includes(h) ? 'baru' : '', h in asal && versi === 'bfs' && h in J ? `lap${J[h]}` : h in asal ? 'ditemu' : '', end && R.jalur?.includes(h) ? 'jalur' : ''].join(' ');
     const sub = (h) => (h in asal ? `asal: ${asal[h] ?? 'None'}` : '');
-    const status = !st ? `antrean = deque(['${awal}'])` : st.tujuan ? `Putaran ${k}: ${st.s} adalah tujuan, sehingga mesin berhenti di baris 24.` : `Putaran ${k}: ambil ${st.s}. Halte baru: ${st.baru.join(', ') || 'tidak ada'}.`;
+    const status = !st ? `antrean = deque(['${awal}'])` : st.tujuan ? `Putaran ${k}: ${st.s} adalah tujuan sehingga mesin berhenti di baris 24.` : `Putaran ${k}: ambil ${st.s}. Halte baru: ${st.baru.join(', ') || 'tidak ada'}.`;
     let akhir = null;
     if (end) akhir = R.jalur ? el('p', { class: 'reveal good' }, `${L(R.jalur)} (${pindahText(R.jalur)}). ${petunjuk(R.jalur, aktif)}`)
       : R.berhenti ? el('p', { class: 'reveal bad' }, R.berhenti === 'rantai' ? `Mesin dihentikan karena rantai asalnya berputar: ${R.rantai.join(' → ')} → …` : `Mesin dihentikan oleh batas langkah. Sudah ada ${R.ambil} pengambilan, dan antrean masih berisi ${R.steps[n - 1].q.length} halte.`)
-        : el('p', { class: 'reveal bad' }, `${tujuan} tidak bisa dicapai, sehingga cari_rute mengembalikan None.`);
+        : el('p', { class: 'reveal bad' }, `${tujuan} tidak bisa dicapai sehingga cari_rute mengembalikan None.`);
     wrap.replaceChildren(el('p', { class: 'prompt' }, `BFS: ${awal} → ${tujuan}`),
       el('div', { class: 'ba-atur' }, el('div', { class: 'seg' }, SEMUA.map((t) => onTap(el('button', { class: `seg-btn ba-tr ${aktif.includes(t) ? 'on' : ''}`, type: 'button', style: { '--tr': WARNA[t][1] } }, t), () => { aktif = aktif.includes(t) ? aktif.filter((x) => x !== t) : SEMUA.filter((x) => x === t || aktif.includes(x)); reset(); draw(); }))),
         el('div', { class: 'seg' }, [['bfs', 'popleft()'], ['dodi', 'pop() Dodi'], ['rudi', 'tanpa cek Rudi']].map(([v, t]) => onTap(el('button', { class: `seg-btn ${versi === v ? 'on' : ''}`, type: 'button' }, t), () => { versi = v; reset(); draw(); }))),

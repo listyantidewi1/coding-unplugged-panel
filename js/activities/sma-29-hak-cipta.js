@@ -22,7 +22,7 @@ export const LICENSES = [['CC BY', ['BY']], ['CC BY-SA', ['BY', 'SA']], ['CC BY-
 
 export const CASES = [
   [1, 'Lagu pop terbaru dari penyanyi terkenal dipakai sebagai musik latar video promosi bazar di kanal video sekolah, tanpa izin.', 'T', 'HC', 'Lagu dilindungi hak cipta; video promosi bazar bersifat komersial.', 'Musik berlisensi yang mengizinkan (misalnya CC BY dengan atribusi) atau musik buatan sendiri.'],
-  [2, 'Foto pemandangan dari hasil mesin pencari dipakai untuk sampul katalog bazar, karena "fotonya ada di internet".', 'T', 'HC', 'Hak cipta timbul otomatis, jadi foto di internet tetap milik pemotretnya.', 'Foto sendiri, foto berlisensi yang mengizinkan penggunaan komersial (bukan NC), atau minta izin pemotretnya.'],
+  [2, 'Foto pemandangan dari hasil mesin pencari dipakai untuk sampul katalog bazar karena "fotonya ada di internet".', 'T', 'HC', 'Hak cipta timbul otomatis, jadi foto di internet tetap milik pemotretnya.', 'Foto sendiri, foto berlisensi yang mengizinkan penggunaan komersial (bukan NC), atau minta izin pemotretnya.'],
   [3, 'Ilustrasi berlisensi CC BY-NC dipakai di poster pameran karya di perpustakaan yang gratis dan tidak menjual apa pun, dengan atribusi lengkap.', 'B', 'HC', 'Pemakaiannya nonkomersial dan atribusinya lengkap, jadi syarat BY dan NC terpenuhi.', ''],
   [4, 'Ilustrasi CC BY-NC yang sama dicetak di kaos untuk dijual di bazar.', 'T', 'HC', 'Kaos yang dijual adalah penggunaan komersial, dan NC melarangnya.', 'Desain sendiri, karya CC BY atau CC0, atau izin tersendiri dari pencipta.'],
   [5, 'Foto berlisensi CC BY dipakai di salindia presentasi kelas, tanpa menyebut nama pemotretnya.', 'BS', 'HC', 'CC BY membolehkan semua penggunaan asalkan ada atribusi.', 'Syaratnya, cantumkan judul, pemotret, sumber, dan lisensinya.'],
@@ -150,7 +150,7 @@ export const CHECKS = [['c1', 'Siapa penciptanya, dan apakah ada izin atau lisen
 // The stall: each spot has a fine version and a violating version taken from a bazaar case.
 export const SPOTS = [
   ['musik', '🎵', 'Musik video promosi', 'Lagu ciptaan anggota kelas sendiri.', 'Lagu pop terbaru penyanyi terkenal, tanpa izin.', 1],
-  ['katalog', '📒', 'Sampul katalog', 'Foto CC0 dari galeri-foto.example, sumbernya dicantumkan.', 'Foto dari mesin pencari, karena "ada di internet".', 2],
+  ['katalog', '📒', 'Sampul katalog', 'Foto CC0 dari galeri-foto.example, sumbernya dicantumkan.', 'Foto dari mesin pencari karena "ada di internet".', 2],
   ['kaos', '👕', 'Kaos yang dijual', 'Desain buatan kelas sendiri.', 'Ilustrasi berlisensi CC BY-NC.', 4],
   ['salindia', '🖥️', 'Salindia presentasi', 'Foto CC BY dengan atribusi lengkap.', 'Foto CC BY tanpa nama pemotretnya.', 5],
   ['laptop', '💻', 'Laptop kasir', 'Aplikasi pengolah gambar sumber terbuka.', 'Aplikasi pengolah gambar berbayar versi bajakan.', 7],
@@ -276,7 +276,7 @@ function labelRound(area, ctx, { done }) {
   const posters = el('div', { class: 'hc29-poster-poster' }, ATTRIB.map(([k, t, why]) => onTap(el('button', { class: 'hc29-poster', type: 'button', 'data-k': k }, el('span', { class: 'hc29-sawah' }, '🌄'), el('small', null, t)), (e) => {
     if (area.dataset.tahap) return;
     if (why) { ctx.mistake(); shake(e.currentTarget); e.currentTarget.classList.add('kurang'); say(msg, 'bad', why); return; }
-    area.dataset.tahap = '2'; e.currentTarget.classList.add('on'); ctx.sound.tap(); say(msg, '', 'Label (iv) lengkap, karena memuat judul, pencipta, sumber, lisensi, dan keterangan perubahan.'); setTimeout(build, 1700);
+    area.dataset.tahap = '2'; e.currentTarget.classList.add('on'); ctx.sound.tap(); say(msg, '', 'Label (iv) lengkap karena memuat judul, pencipta, sumber, lisensi, dan keterangan perubahan.'); setTimeout(build, 1700);
   })));
   area.append(posters, msg);
   function build() {

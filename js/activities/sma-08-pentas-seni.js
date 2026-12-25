@@ -106,7 +106,7 @@ function timeline(host, ctx, { staff = 'banyak', days = 20, onPlace, onDone, onB
   });
   function remove(t) {
     const dep = KODE.filter((s) => placed[s] && pre(s).includes(t));
-    if (dep.length) { say(info, 'bad', `${t} tidak bisa diangkat, karena ${dep.join(', ')} sudah dijadwalkan sesudahnya.`); return; }
+    if (dep.length) { say(info, 'bad', `${t} tidak bisa diangkat karena ${dep.join(', ')} sudah dijadwalkan sesudahnya.`); return; }
     delete placed[t]; draw();
   }
   const info = el('p', { class: 'reveal info' });
@@ -116,7 +116,7 @@ function timeline(host, ctx, { staff = 'banyak', days = 20, onPlace, onDone, onB
     if (placed[t]) { say(info, 'bad', `${t} sudah dijadwalkan. Ketuk balok ${t} untuk mengangkatnya.`); return; }
     const len = TUGAS[t][1];
     const bad = pre(t).filter((p) => !placed[p] || finish(p) >= d);
-    if (bad.length) { ctx.mistake(); shake(grid); say(info, 'bad', `${t} (${TUGAS[t][0]}) belum boleh mulai hari ${d}, karena prasyarat ${bad.map((p) => (placed[p] ? `${p} selesai hari ${finish(p)}` : `${p} belum dijadwalkan`)).join(', ')}.`); if (onBad) onBad(t, bad); return; }
+    if (bad.length) { ctx.mistake(); shake(grid); say(info, 'bad', `${t} (${TUGAS[t][0]}) belum boleh mulai hari ${d} karena prasyarat ${bad.map((p) => (placed[p] ? `${p} selesai hari ${finish(p)}` : `${p} belum dijadwalkan`)).join(', ')}.`); if (onBad) onBad(t, bad); return; }
     if (d + len - 1 > days) { say(info, 'bad', `${t} membutuhkan ${len} hari, melewati hari ${days}.`); return; }
     if (staff !== 'banyak') {
       const clash = KODE.find((s) => placed[s] && placed[s].row === r && !(finish(s) < d || placed[s].start > d + len - 1));
@@ -152,7 +152,7 @@ const readyOf = (got) => KODE.filter((t) => !got.includes(t) && pre(t).every((p)
 function orderRound(wrap, ctx, { done }) {
   const got = [];
   const out = el('div', { class: 'au-status' }, '…');
-  const msg = el('p', { class: 'reveal info' }, 'Lingkaran hijau bergaris adalah tugas yang sudah siap, karena semua panah masuknya sudah selesai. Ketuk salah satu.');
+  const msg = el('p', { class: 'reveal info' }, 'Lingkaran hijau bergaris adalah tugas yang sudah siap karena semua panah masuknya sudah selesai. Ketuk salah satu.');
   const box = dagBox({}, (t, b) => {
     if (got.includes(t)) return;
     const miss = pre(t).filter((p) => !got.includes(p));
@@ -215,13 +215,13 @@ function proposalRound(wrap, ctx, { proposals, done }) {
     if (ok !== !miss.length) { ctx.mistake(); shake(row); say(msg, 'bad', miss.length ? `${t} masih menunggu ${miss.join(', ')}.` : `Semua prasyarat ${t} (${pre(t).join(', ') || 'tidak ada'}) sudah selesai.`); return; }
     ctx.sound.tap();
     if (!ok) {
-      say(msg, 'bad', `Usulan ${p + 1} ditolak, karena ${t} dikerjakan sebelum ${miss.join(' dan ')}.`);
+      say(msg, 'bad', `Usulan ${p + 1} ditolak karena ${t} dikerjakan sebelum ${miss.join(' dan ')}.`);
       setTimeout(advance, 2400);
       return;
     }
     k++;
     draw();
-    if (k === seq.length) { say(msg, 'info', `Usulan ${p + 1} sah, karena semua 12 kartu siap pada gilirannya.`); setTimeout(advance, 2000); }
+    if (k === seq.length) { say(msg, 'info', `Usulan ${p + 1} sah karena semua 12 kartu siap pada gilirannya.`); setTimeout(advance, 2000); }
   }
   function advance() {
     p++;
@@ -292,9 +292,9 @@ const HEAD08 = {
   urut: ['Urutan Sah', 'Panitia pentas seni memiliki dua belas tugas, dari rapat tema sampai gladi resik. Panah di graf berarti sebuah tugas harus menunggu tugas lain selesai (prasyarat). Di misi ini satu orang mengerjakan semua tugas. Ketuk tugas yang sudah siap satu per satu sampai semua selesai, tanpa mendahului prasyaratnya.'],
   usul: ['Periksa Usulan', 'Dua anggota panitia mengusulkan urutan kerja. Urutan hanya sah jika setiap tugas dikerjakan setelah semua prasyaratnya selesai. Mainkan kartu usulan satu per satu dan tandai setiap tugas siap atau belum siap, lalu putuskan apakah usulannya sah.'],
   waktu: ['Garis Waktu', 'Panitia ingin tahu kapan pentas paling cepat bisa digelar. Setiap tugas memiliki lama pengerjaan dalam hari. Letakkan setiap tugas di garis waktu dengan mengetuk hari mulainya. Tugas baru boleh mulai setelah semua prasyaratnya selesai.'],
-  kritis: ['Spidol Jalur Kritis', 'Jalur kritis adalah rangkaian tugas dari awal sampai akhir yang jumlah harinya terbesar. Tugas di jalur ini tidak boleh terlambat sehari pun, karena hari pentas ikut mundur. Tandai tugas-tugas jalur kritis dari A sampai L.'],
+  kritis: ['Spidol Jalur Kritis', 'Jalur kritis adalah rangkaian tugas dari awal sampai akhir yang jumlah harinya terbesar. Tugas di jalur ini tidak boleh terlambat sehari pun karena hari pentas ikut mundur. Tandai tugas-tugas jalur kritis dari A sampai L.'],
   kejadian: ['Kartu Kejadian', 'Di lapangan, lama sebuah tugas bisa berubah. Jika tugas itu di jalur kritis, hari pentas ikut bergeser. Jika tugas itu memiliki hari longgar, pentas bisa tetap aman. Baca kartu kejadian, lalu tentukan apakah hari pentas aman, maju, atau mundur.'],
-  siklus: ['Rencana Mustahil', 'Sebuah aturan baru membuat beberapa tugas saling menunggu melingkar, sehingga tidak ada yang bisa mulai dan rencana macet total. Temukan tugas-tugas yang membentuk lingkaran itu, lalu tekan Periksa lingkaran.'],
+  siklus: ['Rencana Mustahil', 'Sebuah aturan baru membuat beberapa tugas saling menunggu melingkar sehingga tidak ada yang bisa mulai dan rencana macet total. Temukan tugas-tugas yang membentuk lingkaran itu, lalu tekan Periksa lingkaran.'],
   boss: ['Panitia Dua Orang', 'Kali ini hanya dua orang panitia yang bekerja, dan setiap orang hanya bisa mengerjakan satu tugas dalam satu waktu. Atur tugas di baris kedua panitia tanpa mendahului prasyarat. Pentas paling cepat bisa digelar hari ke-19. Bisakah kamu mencapainya?'],
 };
 

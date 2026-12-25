@@ -24,7 +24,7 @@ export const PROG = [
     tunjuk: [3], sebab: [2], fixLine: 2, fix: ['piket = ["Ayu", "Bima", "Citra", "Dodi", "Eka"]', 'hari = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"]', 'for i in range(5):', '    print(hari[i], piket[i])'],
     rows: [['p', 'Penjelasan', ['range(1, 6) menghasilkan 1 sampai 5, padahal list 5 anggota hanya memiliki indeks 0 sampai 4', 'list hari lebih pendek daripada list piket', 'print tidak bisa mencetak dua list sekaligus', 'nama "Eka" tidak ada di list hari']],
       ['f', 'Perbaikan baris 3', ['for i in range(5):', 'for i in range(1, 5):', 'for i in range(0, 6):', 'for i in range(1, 7):']],
-      ['k', 'Selain error-nya, apa lagi yang salah?', ['Senin dan Ayu terlewat, karena perulangan mulai dari indeks 1', 'Jumat dicetak dua kali', 'urutan hari terbalik', 'tidak ada yang salah']]] },
+      ['k', 'Selain error-nya, apa lagi yang salah?', ['Senin dan Ayu terlewat karena perulangan mulai dari indeks 1', 'Jumat dicetak dua kali', 'urutan hari terbalik', 'tidak ada yang salah']]] },
   { id: 'p2', name: 'program2.py', judul: 'Program 2: kasir kantin', jenis: 'KeyError',
     code: ['harga = {"nasi goreng": 12000, "soto": 10000, "es teh": 3000}', 'pesanan = ["soto", "es teh", "Nasi goreng"]', 'total = 0', 'for menu in pesanan:', '    total = total + harga[menu]', 'print("Total:", total)'],
     layar: ['Traceback (most recent call last):', '  File "program2.py", line 5, in <module>', '    total = total + harga[menu]', '                    ~~~~~^^^^^^', "KeyError: 'Nasi goreng'"],
@@ -113,7 +113,7 @@ const HEAD42 = {
   p6: ['Pasien 6: Barang Habis', T42, 'Tidak ada keluaran sama sekali!'],
   rapat: ['Rapat Dokter', 'Setelah memeriksa keenam pasien, para dokter mencari pola. Ada error yang ketahuan sebelum program berjalan, ada yang muncul ketika berjalan, dan ada yang tidak menimbulkan pesan sama sekali. Kelompokkan keenam pasien menurut pola penyakitnya.', 'Pola apa yang sama?'],
   sunyi: ['Pasien Tanpa Gejala', 'Program iuran tidak menampilkan pesan error, tetapi hasilnya salah. Bug tanpa gejala dicari dengan titik periksa, yaitu print yang menampilkan isi variabel di tengah program. Pasang paling banyak tiga titik periksa untuk mengepung bug.', 'Iuran 143000, bendahara 71000. Tanpa pesan error!'],
-  bos: ['Pasien yang Bandel', 'Petugas mengetik "dua belas" alih-alih angka, sehingga int() gagal. Program yang tangguh tidak berhenti, tetapi meminta ulang sampai masukannya benar. Rakit program yang meminta ulang sampai petugas mengetik angka.', 'Petugas mengetik "dua belas"!'],
+  bos: ['Pasien yang Bandel', 'Petugas mengetik "dua belas" alih-alih angka sehingga int() gagal. Program yang tangguh tidak berhenti, tetapi meminta ulang sampai masukannya benar. Rakit program yang meminta ulang sampai petugas mengetik angka.', 'Petugas mengetik "dua belas"!'],
 };
 const msg42 = (t) => el('p', { class: 'reveal info' }, t);
 export const JENIS = ['TypeError', 'IndexError', 'KeyError', 'ZeroDivisionError', 'NameError', 'IndentationError', 'ValueError', 'SyntaxError'];
@@ -191,7 +191,7 @@ function patientRound(area, ctx, { oops, done }, p, { rapor = false } = {}) {
 }
 
 // Misi 4: three questions, tap every patient that fits.
-export const RAPAT = [['Ketahuan sebelum satu baris pun berjalan', ['p6'], 'Program 6 tidak mencetak apa pun, bahkan baris 2, karena Python memeriksa tata tulis seluruh berkas dulu.'],
+export const RAPAT = [['Ketahuan sebelum satu baris pun berjalan', ['p6'], 'Program 6 tidak mencetak apa pun, bahkan baris 2 karena Python memeriksa tata tulis seluruh berkas dulu.'],
   ['Hanya sakit untuk data tertentu', ['p2', 'p4', 'p5'], 'Program 2, 4, dan 5 sehat untuk data lain, misalnya "nasi goreng", kelas yang memiliki nilai, dan nilai 80.'],
   ['Baris yang ditunjuk berbeda dengan baris yang diobati', ['p1', 'p2', 'p3', 'p4', 'p5'], 'Lima dari enam! Baris yang ditunjuk adalah tempat Python berhenti, sedangkan penyebabnya sering ada di atasnya.']];
 function rapatRound(area, ctx, { oops, done }) {
@@ -266,7 +266,7 @@ function bosRound(area, ctx, { oops, done }) {
     scr.append(el('b', { class: 'mk-galat' }, "\nValueError: invalid literal for int() with base 10: 'dua belas'"));
     say(msg, 'info', 'Rakit program yang meminta ulang dengan while True, try, break, dan except ValueError.');
     fill(left, tileSlots(ctx, { oops, msg, build: BANDEL, tiles: [['try', 'try:'], ['masuk', 'masuk = int(input("Barang masuk: "))'], ['break', 'break'], ['exc', 'except ValueError:'], ['cetak', 'print("Ketik angka bulat!")'],
-      ['semua', 'except:', 'except tanpa nama error menangkap semua error, termasuk salah ketik, sehingga bug lain tersembunyi.'], ['lanjut', 'continue', 'continue mengulang dari atas, padahal di sini kita perlu keluar dari perulangan.']],
+      ['semua', 'except:', 'except tanpa nama error menangkap semua error, termasuk salah ketik sehingga bug lain tersembunyi.'], ['lanjut', 'continue', 'continue mengulang dari atas, padahal di sini kita perlu keluar dari perulangan.']],
       onFull: () => { say(msg, 'info', 'Petugas mengetik "dua belas", "12,5", lalu "12"…');
         const R = runPy(BANDEL_KODE, { limit: 5000, input: ['dua belas', '12,5', '12'] });
         play(scr, ['dua belas', '12,5', '12'].flatMap((x, i) => [`Barang masuk: ${x}`, R.out[i]]), { gap: 420, end: () => { say(msg, '', 'Pasien bandel sembuh. Petugas dua kali diminta mengetik ulang, lalu layar menampilkan Stok sekarang: 52. Tangkap hanya error yang kamu duga (ValueError).'); done(); } }); } }));

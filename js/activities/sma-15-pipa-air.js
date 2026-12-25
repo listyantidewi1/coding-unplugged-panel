@@ -243,7 +243,7 @@ const HEAD15 = {
   saingan: ['Tim Saingan', 'Tim lain memasang jaringan yang hampir tepat. Bandingkan dengan jaringan terpendek, lalu tebak apakah jaringan mereka lebih pendek, sama, atau lebih panjang.'],
   sudut: ['Aturan 120°', 'Di jaringan pipa terpendek, setiap titik cabang mempertemukan tiga pipa dengan sudut yang sama besar, yaitu 120°. Gunakan aturan ini untuk memeriksa dan memperbaiki jaringan.'],
   panjang: ['Persegi Panjang', 'Untuk dusun di sudut persegi panjang, satu titik cabang di pusat justru lebih panjang daripada pohon merentang minimum, yaitu jaringan termurah tanpa titik cabang tambahan. Seret titik cabang untuk mencari jaringan yang lebih pendek.'],
-  boss: ['Segitiga Lebar', 'Dusun Tegal hampir segaris dengan dua dusun lain, sehingga sudut di Tegal lebih dari 120°. Tentukan di mana titik cabang terbaik, atau apakah titik cabang tidak dibutuhkan sama sekali.'],
+  boss: ['Segitiga Lebar', 'Dusun Tegal hampir segaris dengan dua dusun lain sehingga sudut di Tegal lebih dari 120°. Tentukan di mana titik cabang terbaik, atau apakah titik cabang tidak dibutuhkan sama sekali.'],
 };
 
 export default {

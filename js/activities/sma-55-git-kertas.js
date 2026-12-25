@@ -106,7 +106,7 @@ const PENIMPA = '🧨 Si Penimpa'; const BUG55 = '🐛 Si Bug Penyusup';
 const HEAD55 = {
   commit: ['Kartu Commit', 'Klub membuat program kuis bersama. Git mencatat setiap perubahan sebagai commit, yaitu kartu berisi nama pembuat, pesan, perubahan, dan induk, yaitu commit sebelumnya. Susun isi c2 buatan Dodi, lalu lengkapi kartunya.', PENIMPA, 'Untuk apa mencatat induk? Timpa saja!'],
   pesan: ['Pesan Commit', 'Pesan commit membantu tim memahami riwayat tanpa membuka kode. Pesan yang baik singkat dan menyebut apa yang berubah. Urutkan pesan commit dari yang paling jelas sampai yang paling buruk.', PENIMPA, '"asdfgh" juga pesan, kan?'],
-  label: ['Tempel Label Cabang', 'Cabang adalah label yang menunjuk commit terakhir sebuah jalur kerja, sehingga Dodi dan Rina bisa bekerja tanpa saling mengganggu. Tempel label main, soal-tiga, dan jawaban-rapi pada commit yang tepat, lalu buat c4.', PENIMPA, 'Pindahkan semua label sekaligus!'],
+  label: ['Tempel Label Cabang', 'Cabang adalah label yang menunjuk commit terakhir sebuah jalur kerja sehingga Dodi dan Rina bisa bekerja tanpa saling mengganggu. Tempel label main, soal-tiga, dan jawaban-rapi pada commit yang tepat, lalu buat c4.', PENIMPA, 'Pindahkan semua label sekaligus!'],
   gabung: ['Gabung Tanpa Bentrok', 'Menggabungkan (merge) mempertemukan dua cabang. Git mencari leluhur bersama, yaitu commit terakhir yang dimiliki kedua cabang, lalu menyatukan perubahannya. Ketuk leluhur bersama, gabungkan soal-tiga ke main, lalu buat c5.', PENIMPA, 'Pilih saja yang lebih panjang.'],
   konflik: ['Anatomi Konflik', 'Konflik terjadi jika dua cabang mengubah baris yang sama dengan cara berbeda. Git menandainya dengan <<<<<<<, =======, dan >>>>>>>. Bandingkan kolom leluhur, main, dan cabang, lalu baca arti setiap penanda.', PENIMPA, 'Konflik? Hapus saja salah satu!'],
   selesai: ['Kalahkan Si Penimpa', 'Menyelesaikan konflik bukan memilih salah satu versi, tetapi menyusun hasil yang menjaga maksud kedua orang. Susun bagian akhir c6 yang memuat perubahan Dodi dan Rina sekaligus.', PENIMPA, 'Pakai versi jawaban-rapi saja, cepat!'],
@@ -167,7 +167,7 @@ function labelRound(area, ctx, { oops, done }) {
   }
   function geser(l) {
     if (tahap !== 2) return;
-    if (l !== 'jawaban-rapi') { oops(); say(msg, 'bad', `Label ${l} tidak berpindah, karena commit baru hanya menggeser label cabang tempat commit itu dibuat.`); return; }
+    if (l !== 'jawaban-rapi') { oops(); say(msg, 'bad', `Label ${l} tidak berpindah karena commit baru hanya menggeser label cabang tempat commit itu dibuat.`); return; }
     tahap = 3; pasang['jawaban-rapi'] = 'c4'; ctx.sound.tap(); draw();
     say(msg, '', 'Hanya jawaban-rapi yang berpindah ke c4. main tetap di c1, jadi kelas lain aman memakai main selama fitur baru belum diuji.'); done();
   }
@@ -224,7 +224,7 @@ function selesaiRound(area, ctx, { oops, done }) {
       const a = layar(); const b = layar();
       fill(kiri, kol55(el('small', null, '🧨 versi Rudi'), a), kol55(el('small', null, '✅ penyelesaianmu'), b));
       play(a, ['Hasil 7 x 8? 56', 'Planet terbesar? Jupiter', jalankan(rudi)], { gap: 380 });
-      play(b, ['Hasil 7 x 8? 56', 'Planet terbesar? Jupiter', 'Rumus kimia air? H2O', jalankan(sari)], { gap: 380, end: () => { say(msg, '', 'Versi Rudi diam-diam menghapus soal ketiga Dodi. Itulah ulah Si Penimpa. Penyelesaianmu tidak sama dengan versi mana pun, karena memadukan maksud keduanya. Namun, skornya 20, bukan 30…'); done(); } });
+      play(b, ['Hasil 7 x 8? 56', 'Planet terbesar? Jupiter', 'Rumus kimia air? H2O', jalankan(sari)], { gap: 380, end: () => { say(msg, '', 'Versi Rudi diam-diam menghapus soal ketiga Dodi. Itulah ulah Si Penimpa. Penyelesaianmu tidak sama dengan versi mana pun karena memadukan maksud keduanya. Namun, skornya 20, bukan 30…'); done(); } });
     } }));
   area.append(dua55(kiri, kanan), msg);
 }
@@ -242,13 +242,13 @@ function buruRound(area, ctx, { oops, done }) {
   };
   function tunjuk(c) {
     if (tertangkap) return;
-    if (!uji.has(c) || COMMIT[c].induk.some((p) => !uji.has(p))) { say(msg, 'info', `Uji dulu ${c} dan induknya, supaya buktinya lengkap.`); return; }
+    if (!uji.has(c) || COMMIT[c].induk.some((p) => !uji.has(p))) { say(msg, 'info', `Uji dulu ${c} dan induknya supaya buktinya lengkap.`); return; }
     if (c !== 'c3') { oops(); say(msg, 'bad', lolos55(c) ? `${c} lolos uji, jadi bug belum ada di sana.` : `${c} memang gagal, tetapi induknya juga gagal. Bug masuk lebih awal.`); return; }
     tertangkap = true; ctx.sound.good(); draw();
     say(msg, 'info', 'Tepat. c3 gagal, padahal induknya c1 lolos. Apa yang dilakukan c3?');
     fill(kanan, codeView([C3[5].replace('").strip', '")\n  .strip'), C3[6]].join('\n').split('\n'), { labels: ['6', '', '7'], warn: [0, 1, 2] }),
       fillBoard(ctx, { oops, msg, view: rowsView([['baris 6 mengubah jawaban menjadi ', '_'], ['baris 7 membandingkan dengan ', '_']]), chips: ['huruf kecil', 'huruf besar', '"Jupiter"', '"jupiter"'], want: ['huruf kecil', '"Jupiter"'],
-        hints: ['.lower() membuat semua huruf kecil.', 'Lihat teks di baris 7.'], done: () => { say(msg, '', 'Si Bug Penyusup masuk lewat c3, karena "jupiter" tidak pernah sama dengan "Jupiter". Bug ini seharusnya ketahuan ketika Rina menguji cabangnya, sebelum digabungkan.'); done(); } }));
+        hints: ['.lower() membuat semua huruf kecil.', 'Lihat teks di baris 7.'], done: () => { say(msg, '', 'Si Bug Penyusup masuk lewat c3 karena "jupiter" tidak pernah sama dengan "Jupiter". Bug ini seharusnya ketahuan ketika Rina menguji cabangnya, sebelum digabungkan.'); done(); } }));
   }
   draw();
   area.append(dua55(graf, kanan), msg);
@@ -275,7 +275,7 @@ function revertRound(area, ctx, { oops, done }) {
       if (coba.has(j)) return; coba.add(j); ctx.sound.tap(); draw();
       if (coba.size < JW.length) return;
       say(msg, 'info', 'Semuanya diterima, dan fitur Rina tetap ada. Bolehkah jawaban kimia juga diberi .lower()?');
-      kanan.append(fillBoard(ctx, { oops, msg, view: rowsView([['H2O juga diberi .lower()? ', '_']]), chips: ['tidak', 'ya'], want: ['tidak'], hints: ['Rumus kimia peka huruf besar, karena Co (kobalt) berbeda dengan CO (karbon monoksida).'],
+      kanan.append(fillBoard(ctx, { oops, msg, view: rowsView([['H2O juga diberi .lower()? ', '_']]), chips: ['tidak', 'ya'], want: ['tidak'], hints: ['Rumus kimia peka huruf besar karena Co (kobalt) berbeda dengan CO (karbon monoksida).'],
         done: () => { say(msg, '', 'Tepat. Revert membatalkan tanpa menghapus riwayat, sedangkan perbaikan maju menjaga fiturnya. Rumus kimia peka huruf besar, jadi tidak diberi .lower().'); done(); } }));
     }))), out);
   }
@@ -325,8 +325,8 @@ function bosRound55(area, ctx, { oops, done }) {
     say(msg, 'info', `Commit pertama yang rusak adalah c${b}, ditemukan dengan ${n} uji. Itulah cara kerja git bisect. Sekarang pasangkan perintah Git.`);
     kanan.append(fillBoard(ctx, { oops, msg, view: rowsView([['simpan commit → ', '_'], ['gabungkan cabang → ', '_'], ['batalkan commit lama → ', '_'], ['cari commit bug → ', '_'], ['100 commit, paling banyak ', '_', ' uji']]),
       chips: ['git commit', 'git merge', 'git revert', 'git bisect', 'git switch', '7', '50'], want: ['git commit', 'git merge', 'git revert', 'git bisect', '7'],
-      hints: ['Commit menyimpan potret berkas.', 'Merge menggabungkan cabang.', 'Revert membuat commit pembalik.', 'Bisect membagi dua riwayat.', '2⁷ = 128 ≥ 100, karena setiap uji membuang separuh kemungkinan.'],
-      done: () => { say(msg, '', 'Si Bug Penyusup tertangkap. Membagi dua: 100 commit cukup 7 uji, karena 2⁷ = 128.'); done(); } }));
+      hints: ['Commit menyimpan potret berkas.', 'Merge menggabungkan cabang.', 'Revert membuat commit pembalik.', 'Bisect membagi dua riwayat.', '2⁷ = 128 ≥ 100 karena setiap uji membuang separuh kemungkinan.'],
+      done: () => { say(msg, '', 'Si Bug Penyusup tertangkap. Membagi dua: 100 commit cukup 7 uji karena 2⁷ = 128.'); done(); } }));
   }
   draw();
   area.append(dua55(kol55(hitung, pita), kanan), msg);
@@ -448,7 +448,7 @@ function createGraf(root, ctx) {
 }
 
 const KONFLIK = {
-  c6: { judul: 'jawaban-rapi ke main (c6)', m: M6, jawab: JAWAB, cek: [['Soal ketiga dari Dodi tetap ada', (t) => t.includes('Rumus kimia air')], ['Tulisan "Skor akhir" dari Rina dipakai', (t) => /print\("Skor akhir:", skor, "dari 30"\)/.test(t)], ['Skor penuh 30, karena ada tiga soal', (t) => t.includes('"dari 30"') && !t.includes('"dari 20"')], ['Baris 6 versi Rina (tergabung otomatis) tetap ada', (t) => t.includes('.strip().lower()')]] },
+  c6: { judul: 'jawaban-rapi ke main (c6)', m: M6, jawab: JAWAB, cek: [['Soal ketiga dari Dodi tetap ada', (t) => t.includes('Rumus kimia air')], ['Tulisan "Skor akhir" dari Rina dipakai', (t) => /print\("Skor akhir:", skor, "dari 30"\)/.test(t)], ['Skor penuh 30 karena ada tiga soal', (t) => t.includes('"dari 30"') && !t.includes('"dari 20"')], ['Baris 6 versi Rina (tergabung otomatis) tetap ada', (t) => t.includes('.strip().lower()')]] },
   tim: { judul: 'Tim, soal keempat dan "Hebat" (tim-2 ke main)', m: gabung3(C2, FITUR[1].isi, FITUR[2].isi, { namaMereka: 'tim-2' }), jawab: JAWAB4, cek: [['Soal keempat tetap ada', (t) => t.includes('Hasil 12 x 12')], ['"Hebat, semua benar!" tetap ada', (t) => t.includes('Hebat, semua benar!')], ['Skor penuh 40 di baris skor', (t) => t.includes('"dari 40"') && !t.includes('"dari 30"')], ['Syarat skor penuh ikut menjadi 40', (t) => /if skor == 40:/.test(t)]] },
 };
 function createKonflik(root, ctx) {
@@ -468,7 +468,7 @@ function createKonflik(root, ctx) {
       ta,
       button('Periksa', () => {
         const baris = ta.value.replace(/\r/g, '').split('\n'); const sisa = baris.findIndex((x) => PENANDA.test(x));
-        if (sisa >= 0) { ctx.mistake(); shake(ta); say(msg, 'bad', `Hasilnya ditolak, karena penanda konflik masih tertinggal di baris ${sisa + 1} (${baris[sisa].slice(0, 7)}).`); hasilBox.replaceChildren(); return; }
+        if (sisa >= 0) { ctx.mistake(); shake(ta); say(msg, 'bad', `Hasilnya ditolak karena penanda konflik masih tertinggal di baris ${sisa + 1} (${baris[sisa].slice(0, 7)}).`); hasilBox.replaceChildren(); return; }
         const R = runPy(baris, { input: [...K.jawab], limit: 5000 }); const teks = baris.join('\n');
         const hasil = K.cek.map(([t, f]) => [t, f(teks)]); const semua = hasil.every((x) => x[1]) && !R.error;
         hasilBox.replaceChildren(el('ul', null, hasil.map(([t, ok]) => el('li', { class: ok ? 'ok' : 'tidak' }, `${ok ? '✓' : '✗'} ${t}`))),

@@ -81,7 +81,7 @@ const HEAD47 = {
   sibuk1: ['Hari Sibuk: Perintah 1–6', 'Hari sibuk di meja sirkulasi. Setiap perintah pinjam atau kembalikan mengubah stok buku dan catatan peminjaman. Layani perintah 1 sampai 6 seperti program dan perhatikan perintah yang harus ditolak.', 'Antreannya panjang hari ini!'],
   sibuk2: ['Hari Sibuk: Perintah 7–12', 'Lanjutkan sampai perintah 12. Ada yang mengembalikan buku dua kali, dan ada yang terlambat. Layani setiap perintah, lalu hitung dendanya.', 'Ada yang mengembalikan buku dua kali!'],
   serang: ['Rancang dan Serang', 'Kartu uji terbaik ada di sekitar batas, misalnya tepat di hari denda mencapai batas tertinggi. Pilih tiga kartu uji di sekitar batas denda, lalu serang kode tim lain.', 'Kodeku sudah benar, coba saja!'],
-  bos: ['Daftar Tunggu', 'Jika stok habis, peminjam sekarang masuk daftar tunggu, sehingga setiap Buku memiliki Antrean. Susun perubahan kelasnya, lalu telusuri perintah 3 dan 9.', 'Stok habis? Pulang saja!'],
+  bos: ['Daftar Tunggu', 'Jika stok habis, peminjam sekarang masuk daftar tunggu sehingga setiap Buku memiliki Antrean. Susun perubahan kelasnya, lalu telusuri perintah 3 dan 9.', 'Stok habis? Pulang saja!'],
 };
 const msg47 = (t) => el('p', { class: 'reveal info' }, t);
 
@@ -140,7 +140,7 @@ function bedahRound(area, ctx, { oops, done }) {
 function bukuRound(area, ctx, { oops, done }) {
   const msg = msg47('keluar() harus menolak jika tidak ada eksemplar tersisa.'); const box = el('div', { class: 'ap47-kolom' });
   const guru = () => {
-    say(msg, 'info', 'Murid hanya berisi pass, karena aturannya diwarisi dari Anggota. Guru menimpa tiga metode.');
+    say(msg, 'info', 'Murid hanya berisi pass karena aturannya diwarisi dari Anggota. Guru menimpa tiga metode.');
     const T = runPy([...KELAS, 'g = Guru("Bu Ratna")', 'a = g.batas_buku()', 'b = g.lama_pinjam()', 'c = g.denda_per_hari()']).vars;
     fill(box, el('small', null, 'Aturan guru adalah 5 buku, 14 hari, dan tidak didenda'), fillBoard(ctx, { oops, msg, view: codeFill(['class Guru(Anggota):', '  def batas_buku(self):', ['    return ', '_'], '  def lama_pinjam(self):', ['    return ', '_'], '  def denda_per_hari(self):', ['    return ', '_']], { labels: ['34', '35', '36', '37', '38', '39', '40'] }),
       chips: ['5', '14', '0', '3', '7', '500'], want: ['5', '14', '0'], hints: ['Guru boleh meminjam paling banyak 5 buku.', 'Guru meminjam selama 14 hari.', 'Guru tidak didenda, jadi Rp0 setiap hari.'],
@@ -205,7 +205,7 @@ function hantuRound(area, ctx, { oops, done }) {
       say(msg, 'info', 'Stok selalu di antara 0 dan 2. Satu pertanyaan lagi.');
       fill(kiri, el('small', null, 'Lewat metode'), codeView(CMD.map(([m]) => (m === 'keluar' ? 'b.keluar()' : 'b.masuk(); b.tersedia()'))));
       kanan.append(fillBoard(ctx, { oops, msg, view: rowsView([['garis bawah di _tersedia: ', '_']]), chips: ['kesepakatan, Python tidak melarang', 'Python melarang perubahan dari luar', 'atributnya hanya bisa dibaca'], want: ['kesepakatan, Python tidak melarang'],
-        hints: ['Kode Rudi tadi tetap berjalan, jadi Python tidak melarangnya.'], done: () => { say(msg, '', 'Hantu sudah terusir, karena stok hanya diubah lewat keluar() dan masuk(). Itulah enkapsulasi.'); done(); } }));
+        hints: ['Kode Rudi tadi tetap berjalan, jadi Python tidak melarangnya.'], done: () => { say(msg, '', 'Hantu sudah terusir karena stok hanya diubah lewat keluar() dan masuk(). Itulah enkapsulasi.'); done(); } }));
     }
     draw();
   }
@@ -216,7 +216,7 @@ function hantuRound(area, ctx, { oops, done }) {
 
 // Misi 4: "adalah" or "memiliki" arrows between class pairs.
 export const PASANGAN47 = [['Guru', 'Anggota', 'adalah'], ['Peminjaman', 'Buku', 'memiliki'], ['BukuReferensi', 'Buku', 'adalah'], ['Perpustakaan', 'Buku', 'memiliki'], ['Anggota', 'Peminjaman', 'memiliki']];
-const JANGGAL = { adalah: (a, b) => `"${a} adalah ${b}" janggal. Coba "${a} memiliki ${b}".`, memiliki: (a, b) => `Bukan "${a} memiliki ${b}", karena ${a} memang sejenis ${b}, jadi pewarisan.` };
+const JANGGAL = { adalah: (a, b) => `"${a} adalah ${b}" janggal. Coba "${a} memiliki ${b}".`, memiliki: (a, b) => `Bukan "${a} memiliki ${b}" karena ${a} memang sejenis ${b}, jadi pewarisan.` };
 function panahRound(area, ctx, { oops, done }) {
   const msg = msg47('Seret ▷ adalah atau ◆ memiliki ke celah di antara dua kelas. Bacakan kalimatnya!'); const box = el('div', { class: 'ap47-kolom' }); let got = 0;
   const rows = PASANGAN47.map(([a, b], i) => el('div', { class: 'ap47-pasang' }, el('span', { class: 'ap47-k' }, a), el('span', { class: 'ap47-celah', 'data-drop': String(i) }, '?'), el('span', { class: 'ap47-k' }, b)));

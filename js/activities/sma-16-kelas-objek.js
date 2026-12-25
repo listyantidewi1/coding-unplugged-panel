@@ -381,7 +381,7 @@ function inheritRound(wrap, ctx, { done }) {
         m.V = { ...VER.soal6, an: 1 };
         m.reset({ a: angkot() });
         say(m.msg, 'info', 'Kodenya sudah diperbaiki. Uji ulang dengan objek baru.');
-        setTimeout(() => { if (!wrap.isConnected) return; m.run(cmds, () => { ctx.sound.good(); say(m.msg, '', 'a.naik(6) sekarang mengembalikan False dan pendapatan tetap 32.000. Pewarisan bisa ikut membawa bug, karena metode yang menimpa harus memakai jawaban super().'); done(); }, { pickSet: false, pickIf: false, fast: true }); }, 900);
+        setTimeout(() => { if (!wrap.isConnected) return; m.run(cmds, () => { ctx.sound.good(); say(m.msg, '', 'a.naik(6) sekarang mengembalikan False dan pendapatan tetap 32.000. Pewarisan bisa ikut membawa bug karena metode yang menimpa harus memakai jawaban super().'); done(); }, { pickSet: false, pickIf: false, fast: true }); }, 900);
       })));
     } });
   }, { tap: true });
@@ -392,14 +392,14 @@ function ghostRound(wrap, ctx, { done }) {
   const m = armada(wrap, ctx, { objs: { o: ojek() }, intro: 'Ojek OJ-21 belum membawa penumpang, tetapi o.antar(5) dipanggil.' });
   const GUARD = [['if self.penumpang == 0:', '    return False'], ['if self.penumpang > 0:', '    return False']];
   m.run([C('o', 'antar', 5)], () => {
-    say(m.msg, 'bad', 'Terjadi ojek hantu, karena jarak 5 km tercatat dan penumpangnya −1. Pilih kartu pengaman, lalu ketuk baris tempat menyisipkannya (di atas baris itu).');
+    say(m.msg, 'bad', 'Terjadi ojek hantu karena jarak 5 km tercatat dan penumpangnya −1. Pilih kartu pengaman, lalu ketuk baris tempat menyisipkannya (di atas baris itu).');
     let g = null;
     const cards = () => fill(m.tray, GUARD.map((t, j) => onTap(el('button', { type: 'button', class: `ka16-chip kode ${g === j ? 'on' : ''}` }, t.join('\n')), () => { g = j; ctx.sound.tap(); cards(); say(m.msg, 'info', 'Sekarang ketuk baris yang akan didahului pengaman ini.'); })));
     cards();
     m.view('O.antar0', { onLine: (i, node) => {
       if (g == null) { shake(m.tray); say(m.msg, 'info', 'Pilih kartu pengaman dulu.'); return; }
       if (g === 1) { ctx.mistake(); shake(node); say(m.msg, 'bad', 'Pengaman ini menolak ojek yang sedang membawa penumpang, jadi antar tidak pernah berjalan.'); return; }
-      if (i !== 1) { ctx.mistake(); shake(node); say(m.msg, 'bad', i === 0 ? 'Pengaman harus ada di dalam metode, sesudah def.' : 'Terlambat, karena jarak_total sudah bertambah sebelum diperiksa.'); return; }
+      if (i !== 1) { ctx.mistake(); shake(node); say(m.msg, 'bad', i === 0 ? 'Pengaman harus ada di dalam metode, sesudah def.' : 'Terlambat karena jarak_total sudah bertambah sebelum diperiksa.'); return; }
       ctx.sound.tap(); fill(m.tray);
       m.view('O.antar1', { mark: [1, 2] });
       m.V = { ...VER.awal, oa: 1 };
@@ -436,7 +436,7 @@ const HEAD16 = {
   perintah: ['Jalankan Perintah', 'Perintah seperti a.naik(5) menjalankan metode naik milik objek a. Penunjuk baris menunjukkan baris kode yang sedang dijalankan. Ikuti penunjuk baris satu per satu dan perbarui kartu objek setiap kali isinya berubah.'],
   dua: ['Satu Perintah, Dua Perilaku', 'Angkot dan Ojek sama-sama mewarisi kelas Kendaraan, tetapi Angkot menulis ulang metode naik dengan caranya sendiri. Perintah yang sama, misalnya k.naik(1), bisa berperilaku berbeda untuk objek yang berbeda. Untuk setiap objek, tentukan metode naik dari kelas mana yang dijalankan.'],
   penguji: ['Tim Penguji', 'Tim penguji mencoba merusak program sebelum dipakai. Keadaan mustahil adalah isi objek yang tidak mungkin terjadi di dunia nyata, misalnya penumpang negatif atau melebihi kapasitas. Susun kartu perintah sampai muncul tiga keadaan mustahil.'],
-  warisan: ['Bug Warisan', 'Ada bug di kelas turunan, sehingga pendapatan angkot dihitung salah. Jadilah penunjuk baris. Jalankan perintah baris demi baris dan lihat isi kartu objek. Temukan baris yang salah, lalu pilih perbaikannya.'],
+  warisan: ['Bug Warisan', 'Ada bug di kelas turunan sehingga pendapatan angkot dihitung salah. Jadilah penunjuk baris. Jalankan perintah baris demi baris dan lihat isi kartu objek. Temukan baris yang salah, lalu pilih perbaikannya.'],
   boss: ['Ojek Hantu', 'Ada laporan yang aneh. Ojek yang tidak membawa penumpang tetap tercatat mengantar penumpang. Telusuri metode antar untuk menemukan penyebabnya, lalu pasang pengaman, yaitu pemeriksaan sebelum perubahan, di tempat yang tepat.'],
 };
 
@@ -491,7 +491,7 @@ export default {
       } else if (r === 3) {
         head('dua', 3);
         const m = armada(wrap, ctx, { objs: { a: at(angkot(), { penumpang: 10, pendapatan: 60000 }), o: at(ojek(), { jarak_total: 7 }) }, loop: 'for k in [a, o]: k.naik(1)' });
-        m.run([C('a', 'naik', 1, 'k = a'), C('o', 'naik', 1, 'k = o')], win(m, 'Perintahnya sama, tetapi perilakunya berbeda. Objek a menjadi 11 penumpang dan 64.000 (naik milik Angkot), sedangkan o menjadi 1 penumpang (naik milik Kendaraan, karena Ojek tidak menimpanya). Inilah polimorfisme.'), { dispatch: true });
+        m.run([C('a', 'naik', 1, 'k = a'), C('o', 'naik', 1, 'k = o')], win(m, 'Perintahnya sama, tetapi perilakunya berbeda. Objek a menjadi 11 penumpang dan 64.000 (naik milik Angkot), sedangkan o menjadi 1 penumpang (naik milik Kendaraan karena Ojek tidak menimpanya). Inilah polimorfisme.'), { dispatch: true });
       } else if (r === 4) {
         head('penguji', 4);
         testerRound(wrap, ctx, { hand: [C('a', 'naik', 8), C('a', 'naik', 6), C('a', 'naik', 3), C('a', 'turun', 15), C('a', 'turun', 4), C('o', 'naik', 1), C('o', 'naik', 2), C('o', 'antar', 5)], done: () => next(6400) });

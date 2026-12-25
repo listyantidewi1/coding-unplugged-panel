@@ -213,7 +213,7 @@ function secretRound(wrap, ctx, { root, target, known = false, done }) {
     if (over) return;
     const w = g.dataset.w;
     if (guessed.includes(w)) return;
-    if (!(w > lo && w < hi)) { ctx.mistake(); shake(box); say(msg, 'bad', `${w} pasti bukan kata rahasianya, karena sudah dicoret oleh jawaban mesin sebelumnya.`); return; }
+    if (!(w > lo && w < hi)) { ctx.mistake(); shake(box); say(msg, 'bad', `${w} pasti bukan kata rahasianya karena sudah dicoret oleh jawaban mesin sebelumnya.`); return; }
     guessed.push(w);
     if (w === target) {
       over = true;
@@ -252,7 +252,7 @@ function printRound(wrap, ctx, { root, done }) {
     if (w !== want[got.length]) {
       ctx.mistake(); shake(box);
       const left = inorder(findNode(root, w).l).filter((x) => !got.includes(x));
-      say(msg, 'bad', left.length ? `Cabang kiri ${w} belum habis dicetak. Yang belum adalah ${left.join(', ')}.` : `${w} belum boleh dicetak, karena masih ada kata yang harus dicetak lebih dulu.`);
+      say(msg, 'bad', left.length ? `Cabang kiri ${w} belum habis dicetak. Yang belum adalah ${left.join(', ')}.` : `${w} belum boleh dicetak karena masih ada kata yang harus dicetak lebih dulu.`);
       return;
     }
     got.push(w);
@@ -352,7 +352,7 @@ const HEAD04 = {
   cetak: ['Mesin Cetak', 'Kamus harus dicetak urut abjad. Mesin cetak memakai aturan kiri, simpul, kanan. Cetak seluruh cabang kiri lebih dulu, lalu kata di simpul itu, lalu seluruh cabang kanan. Ketuk kata sesuai aturan ini. Berhasil jika kertas berisi semua kata dengan urutan abjad.'],
   miring: ['Kiriman Urut Abjad', 'Hari ini kartu kata datang sudah urut abjad. Tanam setiap kartu dengan mengetuk ◀ sebelum atau sesudah ▶ seperti biasa, lalu perhatikan bentuk pohonnya. Bandingkan jumlah tingkatnya dengan pohon di Misi 1.'],
   pendek: ['Pohon Terpendek', 'Bentuk pohon bergantung pada urutan kata ditanam. Kata yang ditanam lebih dulu berada di tempat yang lebih tinggi. Pohon yang rendah membuat pencarian cepat. Ketuk kata satu per satu untuk menentukan urutan tanamnya, dan buat pohon serendah mungkin.'],
-  boss: ['Cabut Kata Bercabang Dua', 'Dua kata harus dicabut dari kamus tanpa merusak urutan abjad. Kata yang memiliki dua cabang tidak bisa dicabut begitu saja, karena cabangnya akan terlepas. Gantikan dengan kata terkecil di cabang kanannya. Berhasil jika cetakan kamus tetap urut abjad.'],
+  boss: ['Cabut Kata Bercabang Dua', 'Dua kata harus dicabut dari kamus tanpa merusak urutan abjad. Kata yang memiliki dua cabang tidak bisa dicabut begitu saja karena cabangnya akan terlepas. Gantikan dengan kata terkecil di cabang kanannya. Berhasil jika cetakan kamus tetap urut abjad.'],
 };
 
 export default {

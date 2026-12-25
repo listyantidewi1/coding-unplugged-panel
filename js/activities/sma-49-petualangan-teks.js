@@ -95,7 +95,7 @@ const HEAD49 = {
   peta: ['Peta dari Kode', 'Klub Informatika membuat permainan petualangan teks tentang hutan. Tujuannya membawa bibit dari persemaian dan menanamnya di bukit. Peta hutan disimpan dalam dictionary transisi. Untuk setiap ruang dan arah, tertulis ruang tujuannya. Ketuk ruang tujuan yang ditulis dictionary transisi.', 'Petanya kusimpan di dalam kode, hihi.'],
   jalan1: ['Jalan-Jalan di Hutan 1–6', 'Satu sesi permainan adalah deretan perintah pemain, seperti utara atau ambil bibit. Untuk setiap perintah, ramalkan hasilnya. Ketuk ruang tujuan, atau tombol hasilnya jika pemain tidak berpindah.', 'Ayo tersesat!'],
   jalan2: ['Jalan-Jalan di Hutan 7–12', 'Lanjutkan sesi permainan dari perintah 7 sampai bibit tertanam di bukit. Perhatikan perintah yang ditulis dengan huruf besar.', 'Ada perintah berhuruf besar, lho.'],
-  dodi: ['Bug Dodi dan Kebun Kopi', 'Dodi menulis program dengan banyak if untuk setiap ruang, sehingga menambah ruang berarti mengubah kode. Jalankan versi Dodi, tunjuk bugnya, lalu tambahkan kebun kopi lewat dictionary transisi saja, tanpa mengubah kode.', 'Dodi: ruang = perintah, beres!'],
+  dodi: ['Bug Dodi dan Kebun Kopi', 'Dodi mengubah satu baris, yaitu ruang = perintah. Akibatnya, permainan bisa berhenti di tengah jalan. Jalankan versi Dodi, tunjuk bugnya, lalu tambahkan kebun kopi lewat dictionary transisi saja, tanpa mengubah kode.', 'Dodi: ruang = perintah, beres!'],
   jebak: ['Ruang Jebakan', 'Riska menambahkan air terjun ke peta, tetapi lupa memberi jalan keluar. Ruang seperti ini membuat pemain terjebak. Masuk ke air terjun, lalu coba keluar.', 'Riska: air terjun tanpa pintu keluar!'],
   buntu: ['Buru Ruang Buntu', 'Fungsi ruang_buntu mencari ruang yang tidak memiliki jalan keluar, kecuali ruang tujuan akhir. Lengkapi fungsi itu, lalu periksa peta Riska.', 'Rawa dan semakku lolos pemeriksaan!'],
   gerbang: ['Gerbang Berkunci', 'Versi 2 menambahkan gerbang berkunci, yaitu ruang bukit hanya bisa dimasuki jika pemain membawa kunci. Lengkapi pemeriksaan gerbang, lalu jalankan rute lama dan lihat apa yang berubah.', 'Gerbang bukit kukunci!'],
@@ -229,7 +229,7 @@ function jebakRound(area, ctx, { oops, done }) {
 function buntuRound(area, ctx, { oops, done }) {
   const msg = msg49('Lengkapi pemeriksa ruang buntu.'); const box = el('div', { class: 'ek49-kolom' }); const out = layar(); const R = PETA.riska; const T = tidakSampai(R); const got = [];
   const hasil = runPy([...V1.slice(0, 8), ...BUNTU]).out[0]; const hasilR = runPy([...kodePeta(R).slice(0, R.ruang.length + 2), ...BUNTU]).out[0];
-  const riska = () => { say(msg, 'info', `Peta Riska lolos, karena ruang_buntu memberi ${hasilR}. Namun, ketuk ruang yang tidak bisa mencapai bukit.`);
+  const riska = () => { say(msg, 'info', `Peta Riska lolos karena ruang_buntu memberi ${hasilR}. Namun, ketuk ruang yang tidak bisa mencapai bukit.`);
     const kanan = el('div', { class: 'ek49-kolom' }); const draw = () => fill(kanan, peta49(R, { onRoom: got.length < T.length ? tap : null, cls: 'riska' }), el('p', { class: 'ek49-tas' }, `tertangkap: ${got.join(', ') || '-'}`));
     function tap(r) { if (got.includes(r)) return; if (!T.includes(r)) { oops(); say(msg, 'bad', `Dari ${r} masih ada jalan ke bukit.`); return; } got.push(r); ctx.sound.tap(); draw(); if (got.length < T.length) { say(msg, 'info', `Dari ${r}, pemain berputar tanpa jalan ke bukit. Masih ada satu.`); return; }
       say(msg, '', `${T.join(' dan ')} memiliki jalan keluar, tetapi tidak pernah sampai ke bukit. Untuk menemukannya diperlukan BFS, bukan hanya len(...) == 0.`); done(); }
@@ -296,7 +296,7 @@ function bosRound(area, ctx, { oops, done }) {
   const cmds = [...SALAH8, ...terpendek(PETA.v2)]; const A = jalankan(programMatahari(true), cmds); const B = jalankan(programMatahari(false), cmds);
   fill(box, tileSlots(ctx, { oops, msg, build: ['while True:', '  print("Kamu di", ruang)', ['m', 1], '    print("Bibit tertanam…"); break', ['k', 1], '    print("Matahari terbenam…"); break', '  perintah = input("> ")…', ['l', 1]],
     tiles: [['m', 'if ruang == "bukit" and "bibit" in tas:'], ['k', 'if langkah == 15:'], ['l', 'langkah = langkah + 1'], ['x', 'if langkah > 15:', 'Setelah perintah ke-15 matahari sudah terbenam, jadi pakai == 15.']],
-    order: 'Periksa kemenangan dulu, supaya pemain yang tiba di perintah ke-15 tetap menang.',
+    order: 'Periksa kemenangan dulu supaya pemain yang tiba di perintah ke-15 tetap menang.',
     onFull: () => { say(msg, 'info', `Rina salah ketik 8 kali (barat di pos), lalu rute ${terpendek(PETA.v2).length} perintah…`); const kn = el('div', { class: 'ek49-kolom' }, out); fill(box, dua49(box.firstChild, kn));
       play(out, [`> barat ×8 → Tidak bisa.`, `> ${terpendek(PETA.v2).join(', ')}`, ...A.out.slice(-2)], { gap: 600, end: () => {
         kn.append(fillBoard(ctx, { oops, msg, view: rowsView([['jika pemeriksaan kalah ditaruh lebih dulu: ', '_']]), chips: [B.out.at(-1), A.out.at(-1)], want: [B.out.at(-1)], hints: ['Di perintah ke-15, langkah sudah 15 sebelum sempat diperiksa menang.'],

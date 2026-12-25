@@ -20,7 +20,7 @@ export const TASKS = [
 ];
 export const chance = (p, e, t) => (e || t ? 'Rendah' : p ? 'Tinggi' : 'Sedang');
 export const suggested = (task) => chance(task[2], task[3], task[4]);
-export const reason = (task) => (task[3] ? 'Perlu empati dan kepercayaan secara langsung.' : task[4] ? 'Perlu keterampilan tangan di tempat yang berbeda-beda.' : task[2] ? 'Berulang dan berpola, serta banyak contoh datanya.' : 'Tidak berpola, karena perlu kreativitas dan rasa.');
+export const reason = (task) => (task[3] ? 'Perlu empati dan kepercayaan secara langsung.' : task[4] ? 'Perlu keterampilan tangan di tempat yang berbeda-beda.' : task[2] ? 'Berulang dan berpola, serta banyak contoh datanya.' : 'Tidak berpola karena perlu kreativitas dan rasa.');
 
 export const JOKO = [['a', 'Memindai barang', 'ambil'], ['b', 'Menerima pembayaran', 'ambil'], ['c', 'Mencatat stok', 'ambil'], ['d', 'Membantu pelanggan dan menangani keluhan', 'tetap'], ['e', 'Menjaga kerapian area kasir', 'tetap'], ['f', 'Membantu pelanggan memakai mesin bayar mandiri', 'baru'], ['g', 'Mengawasi dan melaporkan gangguan mesin', 'baru'], ['h', 'Memeriksa kewajaran laporan stok buatan KA', 'baru']];
 const JOKO_OPTS = [['ambil', 'Diambil alih mesin'], ['tetap', 'Tetap'], ['baru', 'Tugas baru']];
@@ -39,7 +39,7 @@ export const DEBATE = [['jelas', 'Klaimnya jelas', 1], ['data', 'Didukung data M
 // ---------- Bursa Kerja 2035: the ten missions ----------
 export const PCT_DECOYS = ['+80,0%', '−71,4%', '+71,4%'];
 export const PROMISE = [['1', '📅 Jadwal diumumkan 3 hari sebelumnya; perubahan mendadak perlu persetujuan pegawai'], ['2', '🧑‍⚖️ Alasan setiap perubahan ditampilkan, dan keputusan akhir di tangan kepala toko'], ['3', '⚖️ Ukuran kinerja disusun bersama pegawai'], ['4', '🔒 Hanya data yang perlu untuk jadwal, dan lokasi tidak dilacak'], ['5', '📄 Jadwal tercetak atau SMS bagi pegawai tanpa ponsel pintar'], ['x', '⚡ Aplikasi dibuat lebih cepat']];
-export const TEACHER = [['g1', 'Memeriksa jawaban pilihan ganda ulangan harian', 'Tinggi', 'Berpola: kunci jawabannya jelas.'], ['g2', 'Merekap nilai dan kehadiran ke rapor', 'Tinggi', 'Tugas ini berpola, karena angka dipindahkan dan dijumlahkan.'], ['g3', 'Menenangkan murid yang bertengkar di kelas', 'Rendah', 'Tugas ini perlu empati dan kehadiran langsung.'], ['g4', 'Mendampingi praktik di bengkel sekolah', 'Rendah', 'Tugas ini perlu tangan dan mata di tempat.'], ['g5', 'Merancang cerita pembuka pelajaran yang menarik', 'Sedang', 'Tugas ini tidak berpola. KA bisa memberi draf, dan guru yang menimbang.']];
+export const TEACHER = [['g1', 'Memeriksa jawaban pilihan ganda ulangan harian', 'Tinggi', 'Berpola: kunci jawabannya jelas.'], ['g2', 'Merekap nilai dan kehadiran ke rapor', 'Tinggi', 'Tugas ini berpola karena angka dipindahkan dan dijumlahkan.'], ['g3', 'Menenangkan murid yang bertengkar di kelas', 'Rendah', 'Tugas ini perlu empati dan kehadiran langsung.'], ['g4', 'Mendampingi praktik di bengkel sekolah', 'Rendah', 'Tugas ini perlu tangan dan mata di tempat.'], ['g5', 'Merancang cerita pembuka pelajaran yang menarik', 'Sedang', 'Tugas ini tidak berpola. KA bisa memberi draf, dan guru yang menimbang.']];
 export const CHANCES = [['Tinggi', '🌊 Tinggi'], ['Sedang', '〰️ Sedang'], ['Rendah', '🏝 Rendah']];
 export const SWING = [['kasir', 'Kasir', -30], ['terjemah', 'Penerjemah dokumen', -5], ['input', 'Petugas input data', -25], ['operator', 'Operator sistem KA', 16], ['teknisi', 'Teknisi mesin dan sensor', 12], ['pendamping', 'Pendamping digital UMKM', 15]];
 export const NET = ['−17 (−7,6%)', '+17 (+7,6%)', '−103 (−46,2%)'];
@@ -54,7 +54,7 @@ const HEAD32 = {
   gel1: ['Tebak Gelombang KA I', 'Sebuah pekerjaan terdiri atas banyak tugas, dan KA hanya mengubah sebagian. Tugas yang berpola mudah dikerjakan mesin, sedangkan tugas yang perlu empati atau keterampilan tangan sulit. Tandai setiap tugas kasir, penerjemah, dan perawat dengan P (berpola), E (perlu empati), atau T (perlu tangan), lalu lepaskan gelombang KA untuk melihat tugas mana yang tersapu.'],
   gel2: ['Tebak Gelombang KA II', 'Lanjutkan dengan pekerjaan lain. Tandai setiap tugas petani, desainer, dan montir dengan P (berpola), E (perlu empati), atau T (perlu tangan), lalu lepaskan gelombang KA.'],
   joko: ['Kartu Kerja Baru Pak Joko', 'Toko tempat Pak Joko bekerja memasang mesin bayar mandiri dan KA pencatat stok. Pekerjaannya berubah. Ada tugas yang diambil mesin, ada yang tetap, dan ada tugas baru. Seret setiap tugas ke kotak yang tepat.'],
-  papan: ['Papan Bursa Kerja', 'Papan bursa kerja menunjukkan jumlah lowongan setiap pekerjaan pada 2024 dan 2026. Hitung persentase perubahannya, lalu seret angka yang tepat ke setiap pekerjaan.'],
+  papan: ['Papan Bursa Kerja', 'Papan bursa kerja menunjukkan jumlah pekerja di setiap pekerjaan pada tahun 2024 dan 2026. Hitung persentase perubahannya, lalu seret angka yang tepat ke setiap pekerjaan.'],
   neraca: ['Neraca Pekerjaan', 'KA menghapus sebagian pekerjaan tetapi juga menciptakan pekerjaan baru. Seret setiap perubahan ke piring Hilang atau Baru, lalu baca neracanya. Apakah lebih banyak yang hilang atau yang baru?'],
   profesi: ['Bursa Profesi KA', 'KA juga membuka profesi baru, seperti ilmuwan data atau perancang interaksi KA. Seret setiap profesi ke tugasnya.'],
   prinsip: ['Sidang Atur Shift', 'Toko memakai aplikasi KA untuk mengatur jadwal shift, dan pegawai mengirim keluhan. KA yang berpusat pada manusia harus memenuhi prinsip seperti transparansi dan kesejahteraan pengguna. Seret prinsip yang dilanggar ke setiap keluhan pegawai.'],
@@ -184,7 +184,7 @@ function promiseRound(area, ctx, { oops, done }) {
   const pn = Object.fromEntries(PRINCIPLES);
   sortBoard(area, ctx, { oops, msg, items: PROMISE, need: 5, tray: 'kj32-baki baris', bins: el('div', { class: 'kj32-baris-baris' }, FEEDBACK.map(([k, t, p]) => rowBin(k, `${t} · ${pn[p]}`, 'kutip'))),
     check: (it, k) => (it[0] === 'x' ? 'Lebih cepat tidak menjawab keluhan pegawai mana pun.' : it[0] !== k ? 'Janji ini menjawab masukan lain.' : ''), place: toSlot,
-    after: () => say(msg, '', 'Masuk piagam.'), done: () => { area.querySelector('.pengecoh')?.remove(); say(msg, '', 'Piagamnya selesai. "Itu keputusan sistem" tidak boleh lagi menjadi jawaban, karena selalu ada manusia yang bertanggung jawab.'); done(); } });
+    after: () => say(msg, '', 'Masuk piagam.'), done: () => { area.querySelector('.pengecoh')?.remove(); say(msg, '', 'Piagamnya selesai. "Itu keputusan sistem" tidak boleh lagi menjadi jawaban karena selalu ada manusia yang bertanggung jawab.'); done(); } });
   area.querySelector('[data-drag="x"]')?.classList.add('pengecoh');
 }
 

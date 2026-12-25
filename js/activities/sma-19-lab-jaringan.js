@@ -57,20 +57,20 @@ export function ping(net, d, target) {
   const c = net.cfg[d];
   if (!c.link) return { ok: false, path: [d], text: d === 'laptop' ? 'Wi-Fi tidak tersambung.' : 'Kabel jaringan tidak tersambung.' };
   if (!c.ip) return { ok: false, path: [d], text: 'Perangkat belum memiliki alamat IP.' };
-  if (!inNet(c.ip, c.mask)) return { ok: false, path: [d, hub(d)], text: `Tidak ada balasan, karena ${c.ip} tidak berada di jaringan 192.168.10.x, jadi tidak ada perangkat yang bisa menjawabnya.` };
+  if (!inNet(c.ip, c.mask)) return { ok: false, path: [d, hub(d)], text: `Tidak ada balasan karena ${c.ip} tidak berada di jaringan 192.168.10.x, jadi tidak ada perangkat yang bisa menjawabnya.` };
   const other = clashWith(net, d);
-  if (other && net.tick++ % 2 === 0) return { ok: false, path: [d, hub(d)], text: `Tidak ada balasan, karena alamat ${c.ip} bentrok dengan ${label(other)} sehingga balasannya salah alamat.` };
+  if (other && net.tick++ % 2 === 0) return { ok: false, path: [d, hub(d)], text: `Tidak ada balasan karena alamat ${c.ip} bentrok dengan ${label(other)} sehingga balasannya salah alamat.` };
   if (target.startsWith(NET)) {
     const to = owner(net, target, d);
-    if (!to) return { ok: false, path: [d, hub(d)], text: `Tidak ada balasan, karena tidak ada perangkat di ${target}.` };
+    if (!to) return { ok: false, path: [d, hub(d)], text: `Tidak ada balasan karena tidak ada perangkat di ${target}.` };
     const p = route(d, to);
     const dc = net.cfg[to];
-    if (dc && !dc.link) return { ok: false, path: p.slice(0, -1), text: `Tidak ada balasan, karena kabel ${label(to)} terlepas.` };
+    if (dc && !dc.link) return { ok: false, path: p.slice(0, -1), text: `Tidak ada balasan karena kabel ${label(to)} terlepas.` };
     return { ok: true, path: p, text: `Ada balasan dari ${target} (${label(to)}), lewat switch tanpa gateway.` };
   }
   const gw = owner(net, c.gw, d);
-  if (gw !== 'router') return { ok: false, path: [d, hub(d)], text: c.gw ? `Tidak ada balasan, karena gateway ${c.gw} tidak ada, jadi data ke luar jaringan tidak bisa dikirim.` : 'Tidak ada balasan, karena gateway kosong.' };
-  if (!net.isp) return { ok: false, path: route(d, 'modem'), text: 'Tidak ada balasan, karena router dan modem tidak mendapat sambungan dari penyedia internet.' };
+  if (gw !== 'router') return { ok: false, path: [d, hub(d)], text: c.gw ? `Tidak ada balasan karena gateway ${c.gw} tidak ada, jadi data ke luar jaringan tidak bisa dikirim.` : 'Tidak ada balasan karena gateway kosong.' };
+  if (!net.isp) return { ok: false, path: route(d, 'modem'), text: 'Tidak ada balasan karena router dan modem tidak mendapat sambungan dari penyedia internet.' };
   if (target !== INTERNET) return { ok: false, path: route(d, 'inet'), text: `Tidak ada balasan dari ${target}.` };
   return { ok: true, path: route(d, 'inet'), text: `Ada balasan dari ${INTERNET} di internet, lewat gateway ${ROUTER}.` };
 }
@@ -82,7 +82,7 @@ export function open(net, d, name) {
   const base = ping(net, d, ROUTER);
   if (!c.link || !c.ip || !inNet(c.ip, c.mask)) { const r = ping(net, d, SITES[name]); return { ...r, text: `Situs tidak terbuka. ${r.text}` }; }
   if (!c.dns) return { ok: false, path: [d], text: 'Alamat situs tidak ditemukan. DNS-nya kosong, jadi tidak ada yang menerjemahkan nama menjadi alamat IP.' };
-  if (c.dns !== ROUTER) return { ok: false, path: [d, hub(d)], text: `Alamat situs tidak ditemukan, karena server DNS ${c.dns} tidak menjawab.` };
+  if (c.dns !== ROUTER) return { ok: false, path: [d, hub(d)], text: `Alamat situs tidak ditemukan karena server DNS ${c.dns} tidak menjawab.` };
   if (!base.ok) return { ...base, text: `Alamat situs tidak ditemukan. ${base.text}` };
   const r = ping(net, d, SITES[name]);
   return { ...r, text: r.ok ? `DNS router menerjemahkan ${name} menjadi ${SITES[name]}; situs terbuka.` : `DNS menjawab ${SITES[name]}, tetapi situs tidak terbuka. ${r.text}` };
@@ -161,7 +161,7 @@ function animate(box, path, ok, cb) {
 export const DEVICE_JOBS = [['Modem (ONT)', 'Mengubah sinyal dari penyedia internet menjadi sinyal untuk jaringan sekolah'], ['Router', 'Menghubungkan jaringan sekolah dengan jaringan lain dan menjadi pintu keluarnya (gateway)'], ['Switch', 'Menghubungkan semua perangkat berkabel sehingga bisa saling berkirim data di dalam sekolah'], ['Titik akses Wi-Fi', 'Menghubungkan perangkat tanpa kabel ke jaringan sekolah'], ['Kabel UTP', 'Membawa sinyal antara sebuah komputer dan switch'], ['Server ujian', 'Menyimpan soal dan mengirimkannya ketika diminta komputer murid']];
 export const ADDRS = [['192.168.10.37', true, 'Di jaringan yang sama dan belum dipakai.'], ['192.168.10.0', false, 'Alamat jaringan.'], ['192.168.10.255', false, 'Alamat siaran.'], ['192.168.11.37', false, 'Jaringan lain: angka ketiganya 11.'], ['192.168.10.256', false, 'Bukan alamat sah: angka paling besar 255.'], ['192.168.10.1', false, 'Sudah dipakai router, jadi alamatnya akan bentrok.']];
 // PC1–PC6 config cards; the wrong field on each card, or null when it is right.
-export const CARDS = [['PC1', '192.168.10.21', MASK, ROUTER, ROUTER, null, 'Benar'], ['PC2', '192.168.10.25', MASK, ROUTER, ROUTER, 'ip', 'Alamatnya bentrok dengan PC5 (.25). Ganti, misalnya ke 192.168.10.22'], ['PC3', '192.168.11.23', MASK, ROUTER, ROUTER, 'ip', 'Alamatnya berada di jaringan lain. Ubah ke 192.168.10.23'], ['PC4', '192.168.10.24', MASK, '192.168.10.254', ROUTER, 'gw', 'Gatewaynya salah, karena tidak ada perangkat di .254. Ubah ke 192.168.10.1'], ['PC5', '192.168.10.25', MASK, ROUTER, ROUTER, 'ip', 'Alamatnya bentrok dengan PC2 (.25). Ganti salah satunya'], ['PC6', '192.168.10.26', MASK, ROUTER, '', 'dns', 'DNS kosong; isi 192.168.10.1']];
+export const CARDS = [['PC1', '192.168.10.21', MASK, ROUTER, ROUTER, null, 'Benar'], ['PC2', '192.168.10.25', MASK, ROUTER, ROUTER, 'ip', 'Alamatnya bentrok dengan PC5 (.25). Ganti, misalnya ke 192.168.10.22'], ['PC3', '192.168.11.23', MASK, ROUTER, ROUTER, 'ip', 'Alamatnya berada di jaringan lain. Ubah ke 192.168.10.23'], ['PC4', '192.168.10.24', MASK, '192.168.10.254', ROUTER, 'gw', 'Gatewaynya salah karena tidak ada perangkat di .254. Ubah ke 192.168.10.1'], ['PC5', '192.168.10.25', MASK, ROUTER, ROUTER, 'ip', 'Alamatnya bentrok dengan PC2 (.25). Ganti salah satunya'], ['PC6', '192.168.10.26', MASK, ROUTER, '', 'dns', 'DNS kosong; isi 192.168.10.1']];
 const FIELDS = [['ip', 'Alamat IP', 1], ['mask', 'Subnet mask', 2], ['gw', 'Gateway', 3], ['dns', 'DNS', 4]];
 export const REPORTS = [
   { dev: 'perpus', fault: 'kabel', title: 'Laporan 1. Komputer perpustakaan (berkabel) melapor, "Internetnya tidak bisa!"' },
@@ -288,7 +288,7 @@ function modelRound(wrap, ctx, { done }) {
     done: () => setTimeout(() => { if (area.isConnected) outage(); }, 2600),
   });
   const EV = [
-    { text: '✂️ Kabel PC3 putus.', opts: [['Hanya PC3 terputus', true], ['Semua PC terputus'], ['Semua perangkat terputus']], cut: [['sw', 'PC3']], dark: ['PC3'], why: 'Ini disebut topologi bintang, karena setiap perangkat memiliki kabel sendiri ke switch.' },
+    { text: '✂️ Kabel PC3 putus.', opts: [['Hanya PC3 terputus', true], ['Semua PC terputus'], ['Semua perangkat terputus']], cut: [['sw', 'PC3']], dark: ['PC3'], why: 'Ini disebut topologi bintang karena setiap perangkat memiliki kabel sendiri ke switch.' },
     { text: '⚡ Switch mati.', opts: [['Semua perangkat berkabel terputus, tetapi laptop Wi-Fi masih terhubung ke internet', true], ['Hanya switch yang mati'], ['Semua perangkat terputus, termasuk Wi-Fi']], dark: ['sw', 'server', 'printer', 'PC1', 'PC2', 'PC3', 'PC4', 'PC5', 'PC6', 'perpus', 'tu', 'kepsek'], why: 'Switch adalah pusat bintang. Titik akses tersambung ke router, bukan ke switch.' },
   ];
   function outage(n = 0) {
@@ -347,7 +347,7 @@ function dhcpRound(wrap, ctx, { done }) {
   const grid = el('div', { class: 'lj19-rak kecil' }, Array.from({ length: 100 }, (_, i) => el('i', { title: `.${100 + i}` })));
   const paint = () => [...grid.children].forEach((c, i) => c.classList.toggle('isi', i < given));
   fill(area, grid, stepper(50, { lo: 0, hi: 300, onOk: (v, node, st) => {
-    if (v !== 100) { ctx.mistake(); shake(node); say(msg, 'bad', v === 99 ? 'Hitung juga kedua ujungnya, karena .100 dan .199 ikut.' : 'Hitung dari .100 sampai .199.'); return; }
+    if (v !== 100) { ctx.mistake(); shake(node); say(msg, 'bad', v === 99 ? 'Hitung juga kedua ujungnya karena .100 dan .199 ikut.' : 'Hitung dari .100 sampai .199.'); return; }
     ctx.sound.good(); st.remove(); pour();
   } }), msg);
   function pour() {
@@ -373,7 +373,7 @@ function dhcpRound(wrap, ctx, { done }) {
       draw();
       tapDenah(box, (k) => {
         if (pick.size === 2 || pick.has(k)) return;
-        if (k !== 'server' && k !== 'printer') { ctx.mistake(); shake(box); say(msg, 'bad', `${label(k)} boleh berganti alamat setiap hari, karena tidak ada yang mencarinya lewat alamatnya.`); return; }
+        if (k !== 'server' && k !== 'printer') { ctx.mistake(); shake(box); say(msg, 'bad', `${label(k)} boleh berganti alamat setiap hari karena tidak ada yang mencarinya lewat alamatnya.`); return; }
         pick.add(k); ctx.sound.tap(); draw();
         if (pick.size === 2) { ctx.sound.good(); say(msg, '', 'Server ujian .5 dan printer .9 dicari banyak komputer lewat alamatnya. Karena itu alamatnya harus tetap dan berada di luar .100–.199 supaya DHCP tidak membagikannya.'); done(); }
       });
@@ -499,7 +499,7 @@ const examAfter = (tail, msg, fin) => {
   say(msg, 'info', 'Gangguannya ada di penyedia internet. Bisakah ujian besok tetap berjalan?');
   fill(tail, el('div', { class: 'lj19-tombol' }, [['Tetap jalan', true], ['Batal', false]].map(([l, ok]) => button(l, (e) => {
     if (!ok) { e?.currentTarget && shake(e.currentTarget); say(msg, 'bad', 'Di mana server ujian berada? Lihat denahnya.'); return; }
-    fill(tail); say(msg, '', 'Ujian tetap berjalan, karena server ujian ada di jaringan sekolah dan dicapai lewat switch tanpa internet.'); fin();
+    fill(tail); say(msg, '', 'Ujian tetap berjalan karena server ujian ada di jaringan sekolah dan dicapai lewat switch tanpa internet.'); fin();
   }))));
 };
 // Several reports in a row inside one round.
@@ -532,7 +532,7 @@ function wifiFort(wrap, ctx, { done }) {
     fill(meter, el('i', { style: { width: `${(s / 7) * 100}%` } }), el('span', null, `🛡️ Nilai keamanan ${s} / 7`));
     fill(box, WIFI.map(([name, cur, opts], i) => el('div', { class: `lj19-atur ${fixed[i] ? 'aman' : ''}` }, el('b', null, `${fixed[i] ? '🛡️' : '⚠️'} ${name}`), el('span', null, fixed[i] && i !== 6 ? opts.find((o) => o[1])[0] : cur),
       fixed[i] ? null : el('div', { class: 'lj19-tombol kiri' }, ctx.rand.shuffle([['Biarkan', i === 6], ...opts.map(([l, ok]) => [l, ok])]).map(([l, ok]) => onTap(el('button', { class: 'lj19-opsi', type: 'button' }, l), (e) => {
-        if (!ok) { ctx.mistake(); shake(e.currentTarget); say(msg, 'bad', i === 6 ? 'Jangan, karena siapa pun yang tersambung ke Wi-Fi bisa mencoba mengubah pengaturan.' : l === 'Biarkan' ? `"${cur}" masih menjadi celah.` : 'Perbaikan itu belum cukup aman.'); return; }
+        if (!ok) { ctx.mistake(); shake(e.currentTarget); say(msg, 'bad', i === 6 ? 'Jangan karena siapa pun yang tersambung ke Wi-Fi bisa mencoba mengubah pengaturan.' : l === 'Biarkan' ? `"${cur}" masih menjadi celah.` : 'Perbaikan itu belum cukup aman.'); return; }
         fixed[i] = true; ctx.sound.tap(); say(msg, 'info', i === 6 ? 'Benar. Halaman pengaturan hanya bisa dibuka lewat kabel dari ruang server.' : opts.find((o) => o[1])[2]); draw();
         if (fixed.every(Boolean)) { ctx.sound.good(); say(msg, '', 'Benteng Wi-Fi utuh: WPA2/WPA3, sandi panjang, akun pengelola kuat, jaringan tamu terpisah, WPS mati, firmware baru.'); done(); }
       }))))));
@@ -594,7 +594,7 @@ function subnetBoss(wrap, ctx, { done }) {
   }
   function dhcp() {
     const pick = {};
-    say(msg, 'info', 'Berkasnya lewat router, karena .100 dan .130 sekarang berbeda jaringan. Rentang DHCP lama .100–.199 menyeberangi batas. Pilih rentang baru untuk lab dan kantor.');
+    say(msg, 'info', 'Berkasnya lewat router karena .100 dan .130 sekarang berbeda jaringan. Rentang DHCP lama .100–.199 menyeberangi batas. Pilih rentang baru untuk lab dan kantor.');
     const draw = () => {
       const ex = [[100, 199, 'lama', 'DHCP lama .100–.199']];
       if (pick.lab) ex.push([50, 120, 'baru', 'lab .50–.120']);
@@ -619,7 +619,7 @@ const HEAD19 = {
   alamat: ['Jatah Alamat', 'Setiap komputer di jaringan membutuhkan alamat IP yang unik. Pada jaringan 192.168.10.0 dengan subnet mask 255.255.255.0, alamat yang boleh dipakai adalah .1 sampai .254. Alamat .0 adalah alamat jaringan, .255 alamat siaran, dan .1 sudah dipakai router. Pilih alamat yang boleh dipakai komputer baru di lab.'],
   dhcp: ['Jatah Alamat', 'Mengisi alamat IP satu per satu merepotkan, jadi router memiliki mesin DHCP yang membagikan alamat secara otomatis dari sebuah rentang. Jika alamatnya habis, perangkat baru tidak bisa tersambung. Tebak berapa perangkat yang bisa mendapat alamat otomatis, lalu tekan Pasang.'],
   razia: ['Razia Kartu', 'Setiap komputer memiliki kartu konfigurasi yang berisi alamat IP, subnet mask, gateway, dan DNS. Satu isian yang salah saja membuat komputer tidak bisa terhubung. Periksa setiap kartu, temukan isian yang salah, lalu pasang perbaikannya.'],
-  pohon: ['Pohon Diagnosis', 'Laporan gangguan masuk. Pohon diagnosis memeriksa jaringan langkah demi langkah dari perangkat terdekat sampai internet. Buka kartu uji seperlunya dan berhentilah di langkah pertama yang gagal, karena di situlah masalahnya.'],
+  pohon: ['Pohon Diagnosis', 'Laporan gangguan masuk. Pohon diagnosis memeriksa jaringan langkah demi langkah dari perangkat terdekat sampai internet. Buka kartu uji seperlunya dan berhentilah di langkah pertama yang gagal karena di situlah masalahnya.'],
   acak: ['Pohon Diagnosis', 'Laporan gangguan datang secara acak. Pakai pohon diagnosis yang sama. Periksa langkah demi langkah dan berhenti di langkah pertama yang gagal. Temukan penyebabnya dengan membuka kartu sesedikit mungkin.'],
   wifi: ['Benteng Wi-Fi', 'Wi-Fi sekolah dipakai banyak murid, jadi harus aman dari penyusup. Setiap pengaturan titik akses bisa menjadi celah, misalnya pengamanan lama atau kata sandi yang mudah ditebak. Pilih pengaturan yang aman untuk setiap baris sampai nilai keamanan penuh.'],
   boss: ['Lab dan Kantor', 'Lab dan kantor sekolah harus dipisah menjadi dua jaringan supaya ujian tidak terganggu. Subnet mask 255.255.255.128 membagi 256 alamat menjadi dua bagian yang sama besar. Ketuk tempat garis pemisahnya pada rak alamat, lalu tentukan alamat setiap bagian.'],
