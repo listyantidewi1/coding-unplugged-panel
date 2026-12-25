@@ -23,7 +23,7 @@ export const EMPATHY = [[1, '"Tulisan di buku tabungan terlalu kecil."', 'kataka
 const QUAD = [['katakan', '💬 Katakan'], ['pikirkan', '💭 Pikirkan'], ['lakukan', '🖐 Lakukan'], ['rasakan', '❤️ Rasakan']];
 const EMPATHY_WHY = { katakan: 'Ini kutipan langsung yang ia ucapkan.', pikirkan: 'Ini tidak diucapkan, tetapi tersirat dari sikapnya.', lakukan: 'Ini tindakan yang terlihat.', rasakan: 'Bagian Rasakan untuk perasaan, misalnya bangga, cemas, atau senang.' };
 
-export const STATEMENTS = [['a', 'Bagaimana kita membuat aplikasi bank sampah?', 'luas'], ['b', 'Bagaimana kita membuat tombol hijau selebar 2 cm di halaman saldo?', 'sempit'], ['c', 'Bagaimana kita membantu Mbah Sumi mengetahui saldonya tanpa harus membaca tulisan kecil, supaya ia yakin tabungannya tercatat benar?', 'tepat']];
+export const STATEMENTS = [['a', 'Bagaimana kita membuat aplikasi bank sampah?', 'luas'], ['b', 'Bagaimana kita membuat tombol hijau selebar 2 cm di halaman saldo?', 'sempit'], ['c', 'Bagaimana kita membantu Mbah Sumi mengetahui saldonya tanpa harus membaca tulisan kecil supaya ia yakin tabungannya tercatat benar?', 'tepat']];
 const RATING = [['luas', 'Terlalu luas'], ['sempit', 'Terlalu sempit'], ['tepat', 'Tepat']];
 
 export const IDEAS = [['A', 'Saldo dan nota setoran dikirim sebagai pesan suara dan pesan berhuruf besar.', ['besar-mudah']], ['B', 'Kamera ponsel menebak jenis sampah dari foto (fitur KA).', ['besar-sulit']], ['C', 'Rekap otomatis berat setiap jenis sampah untuk pengepul.', ['besar-mudah']], ['D', 'Timbangan digital yang langsung tersambung ke aplikasi.', ['besar-sulit']], ['E', 'Aplikasi tetap bisa mencatat tanpa sinyal, lalu mengirim datanya ketika sinyal kembali.', ['besar-sulit', 'besar-mudah']], ['F', 'Papan peringkat nasabah yang paling banyak menyetor, ditampilkan untuk semua warga.', ['kecil-mudah']]];
@@ -151,13 +151,13 @@ const QUAD_HINT = { katakan: 'Bagian Katakan hanya untuk kutipan langsung.', pik
 const INSIGHTS = [['yakin', '💡 Ingin yakin setorannya tercatat benar', [3]], ['tenang', '💡 Ingin tampilan yang tidak menakutkan dan bisa dibatalkan', [7, 8]]];
 
 export const STATEMENTS2 = [...STATEMENTS,
-  ['d', 'Bagaimana kita membantu Bu Darmi mengetahui berat setiap jenis sampah yang terkumpul, supaya ia mengirim mobil bak pada waktu yang tepat?', 'tepat'],
+  ['d', 'Bagaimana kita membantu Bu Darmi mengetahui berat setiap jenis sampah yang terkumpul supaya ia mengirim mobil bak pada waktu yang tepat?', 'tepat'],
   ['e', 'Bagaimana kita membuat bank sampah lebih modern?', 'luas'],
   ['f', 'Bagaimana kita menambah tombol "Rekap" berwarna biru di pojok kanan atas?', 'sempit']];
 const TRAYS = [['luas', '🔭', 'Terlalu luas'], ['tepat', '🎯', 'Tepat'], ['sempit', '🔬', 'Terlalu sempit']];
 const RATE_HINT = { luas: 'Siapa yang dibantu, dan masalah apa? Rumusan ini tidak menyebutnya.', sempit: 'Rumusan ini sudah menentukan solusi yang sangat rinci (tombol, warna, letak).', tepat: 'Rumusan ini menyebut siapa, apa yang ingin dilakukan, dan tujuannya, tanpa menyebut solusi.' };
 const SENTENCE = [['siapa', 'Bagaimana kita membantu'], ['apa', ''], ['tujuan', 'supaya']];
-export const CHIPS = [['Mas Arif', 'siapa'], ['semua warga dusun', null, 'Ini terlalu luas. Sebutkan satu pengguna yang jelas.'], ['mencatat 60 setoran setiap Sabtu', 'apa'], ['memakai aplikasi Excel', null, 'Itu sudah solusi. Rumusan belum boleh menyebut solusi.'], ['menekan tombol rekap biru', null, 'Ini terlalu sempit, karena sudah menentukan tombol dan warnanya.'], ['rekapnya tepat tanpa menghabiskan malam', 'tujuan'], ['aplikasinya terlihat modern', null, 'Tujuan itu untuk aplikasinya, bukan untuk Mas Arif.'], ['bank sampah juara lomba', null, 'Itu bukan kebutuhan Mas Arif.']];
+export const CHIPS = [['Mas Arif', 'siapa'], ['semua warga dusun', null, 'Ini terlalu luas. Sebutkan satu pengguna yang jelas.'], ['mencatat 60 setoran setiap Sabtu', 'apa'], ['memakai aplikasi Excel', null, 'Itu sudah solusi. Rumusan belum boleh menyebut solusi.'], ['menekan tombol rekap biru', null, 'Ini terlalu sempit karena sudah menentukan tombol dan warnanya.'], ['rekapnya tepat tanpa menghabiskan malam', 'tujuan'], ['aplikasinya terlihat modern', null, 'Tujuan itu untuk aplikasinya, bukan untuk Mas Arif.'], ['bank sampah juara lomba', null, 'Itu bukan kebutuhan Mas Arif.']];
 const SLOT_NAME = { siapa: 'siapa yang dibantu', apa: 'apa yang ingin ia lakukan', tujuan: 'tujuannya' };
 
 const IDEA_SHORT = { A: 'Saldo lewat pesan suara dan huruf besar', B: 'Kamera KA menebak jenis sampah', C: 'Rekap otomatis berat setiap jenis', D: 'Timbangan digital tersambung ke aplikasi', E: 'Tetap mencatat tanpa sinyal', F: 'Papan peringkat nasabah untuk semua warga' };
@@ -195,7 +195,7 @@ const HEAD24 = {
   ide: ['Papan Ide', 'Banyak ide muncul, tetapi waktu terbatas. Taruh setiap ide di matriks menurut dampaknya bagi pengguna dan kemudahan membuatnya, tempel 3 stiker suara untuk ide terbaik, lalu tandai risikonya.'],
   audit: ['Audit Kamera KA', 'Salah satu ide adalah kamera KA yang menebak jenis sampah dari foto. Tebakan KA bisa salah, dan salah tebak berarti saldo nasabah keliru. Bandingkan foto asli dengan tebakan KA, temukan tebakan yang salah, lalu hitung siapa yang rugi.'],
   batas: ['Batas Keyakinan', 'KA memberi persentase keyakinan pada setiap tebakannya. Jika keyakinannya di bawah batas, KA harus bertanya kepada pengelola. Atur batas keyakinan supaya tebakan salah sedikit tetapi pengelola tidak terlalu sering ditanya, lalu jadilah pengelola.'],
-  rakit: ['Prototipe Kertas', 'Prototipe kertas adalah gambar sederhana layar aplikasi yang bisa diuji sebelum diprogram. Susun layar saldo untuk Mbah Sumi yang penglihatannya kurang dan tidak suka mengetik, sehingga memenuhi semua prinsip rancangan.'],
+  rakit: ['Prototipe Kertas', 'Prototipe kertas adalah gambar sederhana layar aplikasi yang bisa diuji sebelum diprogram. Susun layar saldo untuk Mbah Sumi yang penglihatannya kurang dan tidak suka mengetik sehingga memenuhi semua prinsip rancangan.'],
   uji: ['Uji Silang', 'Rancangan diuji dengan memerankan pengguna. Jalankan kartu skenario pada rancangan awal tim lain sebagai Mbah Sumi, hitung ketukannya, tandai masalahnya, lalu coba rancangan yang sudah diperbaiki.'],
   fn: ['Mesin Pemilah Kebutuhan', 'Daftar kebutuhan sistem ditulis untuk tim pemrogram. Kebutuhan fungsional menyebut apa yang dapat dilakukan sistem. Kebutuhan nonfungsional menyebut seberapa baik sistem bekerja, misalnya tetap berjalan tanpa sinyal. Pilah setiap kartu kebutuhan.'],
   bos: ['Presentasi Sayembara', 'Saatnya mempresentasikan rancangan di sayembara Karang Taruna dalam dua menit. Juri menilai masalah yang jelas, prototipe yang menjawab rumusan, hasil uji, dan peran manusia pada KA. Susun kartu presentasi supaya semua penilaian juri terjawab.'],
@@ -570,7 +570,7 @@ function bosRound(area, ctx, { done }) {
     const s = SLIDES[+card.dataset.drag]; const j = +box.dataset.drop;
     if (!s[0]) { ctx.mistake(); shake(card); say(msg, 'bad', s[3]); return; }
     if (box.querySelector('.bs24-kartu')) { ctx.mistake(); say(msg, 'bad', 'Slot ini sudah terisi.'); return; }
-    if ((j === 0) !== (s[0] === 'masalah')) { ctx.mistake(); shake(card); say(msg, 'bad', j === 0 ? 'Buka dengan masalahnya, karena juri perlu tahu dulu siapa yang dibantu.' : 'Masalah disampaikan paling awal, di 0:00.'); return; }
+    if ((j === 0) !== (s[0] === 'masalah')) { ctx.mistake(); shake(card); say(msg, 'bad', j === 0 ? 'Buka dengan masalahnya karena juri perlu tahu dulu siapa yang dibantu.' : 'Masalah disampaikan paling awal, di 0:00.'); return; }
     lock(card); box.append(card); judges.find((x) => x.dataset.k === s[0]).classList.add('nyala'); ctx.sound.tap();
     if (++filled < 4) { say(msg, '', `Juri "${KRITERIA.find((x) => x[0] === s[0])[1]}" mengangkat ✓.`); return; }
     tray.remove(); bar.classList.add('jalan'); say(msg, 'info', '⏱ Presentasi berjalan…');
@@ -666,7 +666,7 @@ function createTeams(root, ctx) {
     const pts = Array(nT).fill(0); let k = 0; const turns = nT * 2;
     const order = ctx.rand.shuffle([0, 1, 2]);
     function turn() {
-      if (k >= turns) { finishBoard(wrap, ctx, { title: 'Uji skenario selesai', pts, again: () => pickTeams(wrap, 'Uji Skenario', start) }); return; }
+      if (k >= turns) { finishBoard(wrap, ctx, { title: 'Uji silang selesai', pts, again: () => pickTeams(wrap, 'Uji Silang', start) }); return; }
       const a = k % nT; const sc = SCENARIOS[order[k % 3]];
       const msg = el('p', { class: 'reveal info' }, `Tim ${a + 1} memerankan ${sc.who}. Tim lain mengamati tanpa membantu.`);
       const host = el('div');
@@ -688,5 +688,5 @@ function createTeams(root, ctx) {
     }
     turn();
   }
-  pickTeams(wrap, 'Uji Skenario', start);
+  pickTeams(wrap, 'Uji Silang', start);
 }

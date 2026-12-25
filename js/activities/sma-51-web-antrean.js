@@ -1,4 +1,4 @@
-// Aplikasi Web Nomor Antrean — SMA/SMK (16–18 tahun), coding. The Desa Sukamaju
+// Aplikasi Web Nomor Antrean — SMA/SMK (16–18 tahun), coding. The Desa Sukaharum
 // queue page: HTML ids, the DOM tree, getElementById returning null for the
 // nomor_anda typo, click handlers that keep counting after the error, Sari's
 // "A" + terakhir + 1, the Panggil button with the dipanggil < terakhir guard,
@@ -11,7 +11,7 @@ import { dnd } from '../core/kit.js';
 import { say, pickTeams, scoreBar, finishBoard } from './smp-kit.js';
 import { misiHead, fill, codeView, codeFill, rowsView, fillBoard, tileSlots } from './misi-kit.js';
 
-export const HTML1 = ['<!DOCTYPE html>', '<html lang="id">', '<head>', '  <meta charset="utf-8">', '  <title>Antrean Kantor Desa</title>', '</head>', '<body>', '  <h1>Antrean Pelayanan Kantor Desa Sukamaju</h1>', '  <p>Nomor Anda: <span id="nomor-anda">-</span></p>', '  <button id="tombol-ambil">Ambil nomor</button>', '  <p>Sedang dipanggil: <span id="nomor-dipanggil">-</span></p>', '  <script src="antrean.js"></script>', '</body>', '</html>'];
+export const HTML1 = ['<!DOCTYPE html>', '<html lang="id">', '<head>', '  <meta charset="utf-8">', '  <title>Antrean Kantor Desa</title>', '</head>', '<body>', '  <h1>Antrean Pelayanan Kantor Desa Sukaharum</h1>', '  <p>Nomor Anda: <span id="nomor-anda">-</span></p>', '  <button id="tombol-ambil">Ambil nomor</button>', '  <p>Sedang dipanggil: <span id="nomor-dipanggil">-</span></p>', '  <script src="antrean.js"></script>', '</body>', '</html>'];
 export const HTML2 = [...HTML1.slice(0, 11), '  <button id="tombol-panggil">Panggil berikutnya</button>', ...HTML1.slice(11)];
 export const HTML_HEAD = [...HTML1.slice(0, 5), '  <script src="antrean.js"></script>', '</head>', ...HTML1.slice(6, 11), '</body>', '</html>'];
 export const HTML_DEFER = HTML_HEAD.map((x) => (x.includes('<script') ? '  <script src="antrean.js" defer></script>' : x));
@@ -105,7 +105,7 @@ export const BUG = [
 const FIXES = BUG.map((b) => b.fix);
 
 // ---- Permainan: Teater Peramban ----
-// The team plays the browser running the Desa Sukamaju queue page: it builds
+// The team plays the browser running the Desa Sukaharum queue page: it builds
 // the DOM tree, clicks the live page, predicts what the handler writes, moves
 // the script tag, reloads, and fights Si Null, who is handed over silently by
 // getElementById and only explodes when used.
@@ -115,11 +115,11 @@ const HEAD51 = {
   tangkap: ['Tangkap Si Null', 'getElementById mencari elemen dengan id tertentu. Jika id di JavaScript berbeda satu huruf saja dengan id di HTML, hasilnya null, artinya tidak ada apa-apa, dan tombol tidak bekerja. Cari baris yang menghasilkan null, lalu perbaiki id-nya.', 'Garis bawah atau tanda hubung? Hihi.'],
   petugas: ['Tombol Petugas', 'Petugas perlu tombol Panggil untuk memanggil nomor berikutnya. Penangan kejadian adalah fungsi yang dijalankan ketika tombol diklik. Lengkapi id, jenis kejadian, dan syaratnya, lalu jalankan kejadian 1–5.', 'Panggil terus, walau antrean kosong!'],
   sisa: ['Antrean Habis', 'Bagaimana jika petugas memanggil terus, padahal semua warga sudah dilayani? Syarat dipanggil < terakhir mencegah nomor hantu. Jalankan kejadian 6–9, lalu ramalkan apa yang terjadi jika Dodi menggantinya menjadi if (true).', 'Dodi menulis true, aku senang!'],
-  bangun: ['Kapan Kode Bangun?', 'Urutan baca peramban penting. Jika script ditaruh di head, kode berjalan sebelum tombol dibuat, sehingga getElementById mendapat null. Pindahkan script ke head, muat ulang, dan amati error-nya.', 'Tombolnya belum lahir ketika kode jalan!'],
+  bangun: ['Kapan Kode Bangun?', 'Urutan baca peramban penting. Jika script ditaruh di head, kode berjalan sebelum tombol dibuat sehingga getElementById mendapat null. Pindahkan script ke head, muat ulang, dan amati error-nya.', 'Tombolnya belum lahir ketika kode jalan!'],
   ulang: ['Tombol Muat Ulang', 'Variabel JavaScript hanya hidup selama halaman terbuka. Jika tablet dimuat ulang, nomor kembali ke nol dan warga bisa mendapat nomor ganda. Ambil nomor sampai A5, lalu tekan Muat Ulang dan lihat akibatnya.', 'Muat ulang, semua lupa!'],
   uji: ['Penulis lawan Penguji', 'Petugas ingin tombol Ulangi untuk memanggil nomor yang sama sekali lagi. Satu pemain menyusun penangannya, dan pemain lain menjadi penguji yang mencari kejadian yang membuatnya salah, misalnya Ulangi sebelum ada panggilan.', 'Ulangi sebelum ada panggilan? Coba saja!'],
   bug: ['Bug Tersembunyi', 'Halaman antrean ini tidak bekerja dan konsol menunjukkan error. Kesalahan satu huruf di HTML atau JavaScript sudah cukup untuk merusaknya. Ketuk baris penyebabnya.', 'Satu huruf saja sudah cukup.'],
-  bos: ['Nomor yang Tak Terlupa', 'localStorage adalah tempat simpan kecil di peramban yang tetap ada meskipun halaman dimuat ulang. Susun kode yang menyimpan dan membaca nomor terakhir di localStorage, supaya antrean tidak kembali ke nol.', 'Muat ulang menghapus semuanya!'],
+  bos: ['Nomor yang Tak Terlupa', 'localStorage adalah tempat simpan kecil di peramban yang tetap ada meskipun halaman dimuat ulang. Susun kode yang menyimpan dan membaca nomor terakhir di localStorage supaya antrean tidak kembali ke nol.', 'Muat ulang menghapus semuanya!'],
 };
 const msg51 = (t) => el('p', { class: 'reveal info' }, t);
 const dua51 = (...k) => el('div', { class: 'tp51-dua' }, ...k);
@@ -169,7 +169,7 @@ function pohonRound(area, ctx, { oops, done }) {
     if (!IDS51[id]) { oops(); say(msg, 'bad', `${NODE51.find((n) => n[0] === id)[1]} tidak memiliki id, jadi getElementById tidak bisa menemukannya.`); return; }
     got.add(id); ctx.sound.tap(); fill(kanan, pohonTap());
     if (got.size < 3) { say(msg, 'info', `getElementById("${IDS51[id]}") → ketemu.`); return; }
-    say(msg, '', 'Hanya dua span dan tombol yang memiliki id, karena hanya elemen itu yang diubah atau diklik kode. Si Null muncul jika id-nya salah tulis.'); done();
+    say(msg, '', 'Hanya dua span dan tombol yang memiliki id karena hanya elemen itu yang diubah atau diklik kode. Si Null muncul jika id-nya salah tulis.'); done();
   }
   fill(kiri, htmlWin(2)); fill(kanan, susun);
   area.append(dua51(kiri, kanan), msg);
@@ -334,7 +334,7 @@ function ujiRound(area, ctx, { oops, done }) {
   const msg = msg51('Susun penangan tombol Ulangi panggilan.'); const box = kol51(); const { html, js } = pasangTugas('ulang', []); let t = 0;
   const ujian = () => { const seq = UJI51[t]; say(msg, 'info', `Uji ${t + 1}: ${seq.join(', ')}. Klik sesuai urutan.`);
     fill(box, acara51(ctx, { oops, msg, html, js, seq, ramal: (b) => b === 'Ulangi', pool: ['-', 'Panggilan ulang: A0', 'Panggilan ulang: A1', 'Panggilan ulang: A2'],
-      hint: (S) => (S.vars().dipanggil > 0 ? 'Ulangi menampilkan nomor yang terakhir dipanggil.' : 'dipanggil masih 0, sehingga syarat if salah dan tulisan tidak berubah.'),
+      hint: (S) => (S.vars().dipanggil > 0 ? 'Ulangi menampilkan nomor yang terakhir dipanggil.' : 'dipanggil masih 0 sehingga syarat if salah dan tulisan tidak berubah.'),
       onEnd: () => { t++; if (t < UJI51.length) { setTimeout(ujian, 900); return; } say(msg, '', 'Kedua uji lolos. Penguji menang jika menemukan urutan yang membuat penangan salah.'); done(); } })); };
   fill(box, tileSlots(ctx, { oops, msg, build: ['const tombolUlang =', '  document.getElementById("tombol-ulang");', 'tombolUlang.addEventListener(', '  "click", function () {', ['c', 1], ['t', 2], '  }', '});'],
     tiles: [['c', 'if (dipanggil > 0) {'], ['t', 'layarPanggil.textContent =\n  "Panggilan ulang: A" + dipanggil;'], ['x1', 'if (dipanggil >= 0) {', 'Sebelum ada panggilan, dipanggil masih 0, jadi belum ada yang bisa diulang.'], ['x2', 'layarPanggil.textContent =\n  "Panggilan ulang: A" + terakhir;', 'Yang diulang adalah nomor yang terakhir dipanggil, bukan yang terakhir diambil.']],
@@ -372,7 +372,7 @@ function bosRound(area, ctx, { oops, done }) {
   const msg = msg51('Susun penangan yang menyimpan nomor di localStorage.'); const box = kol51(); let fase = 0; let mem = 0; let store = null; let tampil = '-';
   const pad = (n) => `A${String(n).padStart(3, '0')}`;
   const kiri = kol51(); const kanan = kol51();
-  const page = () => el('div', { class: 'wa-peramban' }, el('div', { class: 'wa-tab' }, '🗂 Antrean Kantor Desa'), el('div', { class: 'wa-hal' }, el('h1', { class: 'wa-h1' }, 'Antrean Pelayanan Kantor Desa Sukamaju'), el('p', { class: 'wa-p' }, 'Nomor Anda: ', el('span', { class: 'wa-span' }, tampil)),
+  const page = () => el('div', { class: 'wa-peramban' }, el('div', { class: 'wa-tab' }, '🗂 Antrean Kantor Desa'), el('div', { class: 'wa-hal' }, el('h1', { class: 'wa-h1' }, 'Antrean Pelayanan Kantor Desa Sukaharum'), el('p', { class: 'wa-p' }, 'Nomor Anda: ', el('span', { class: 'wa-span' }, tampil)),
     onTap(el('button', { class: 'wa-btn', type: 'button' }, 'Ambil nomor'), ambil)));
   const draw = (extra = null) => { fill(kiri, el('div', { class: 'tp51-vars' }, el('span', { class: 'tp51-var' }, el('b', null, 'terakhir'), String(mem)), el('span', { class: 'tp51-var simpan' }, el('b', null, 'localStorage'), store === null ? '{ }' : `{"terakhir": "${store}"}`)), muatBtn(muatUlang), page());
     fill(kanan, codeView(['function perbaruiLayar() {', '  layarNomor.textContent =', '    "A" + String(terakhir)', '      .padStart(3, "0");', '}']), extra); };

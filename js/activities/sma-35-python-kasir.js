@@ -188,7 +188,7 @@ function rudiSteps() {
     { line: 4, box: 'banyak', value: s('"23"'), opts: [{ text: '5', kind: 'int' }, s('"5"'), { text: '23', kind: 'int' }], why: '+ pada dua teks menyambung: "2" + "3" = "23".' },
     { line: 5, box: 'layar', value: { text: 'Banyak barang: 23', kind: 'out' }, opts: [{ text: 'Banyak barang: 5', kind: 'out' }, { text: 'Banyak barang: "23"', kind: 'out' }, { text: 'Banyak barang: 2 3', kind: 'out' }], why: 'Pembeli bingung: dua barang ditulis 23!' },
     { line: 6, box: 'total', value: s('teks 7.500 karakter'), opts: [{ text: '18000', kind: 'int' }, { text: '💥 TypeError', kind: 'err' }, s('"45003000"')], why: '4500 * "2" mengulang teks "2" sebanyak 4500 kali. total menjadi teks sepanjang 7.500 karakter.' },
-    { line: 7, box: '?', warn: true, value: { text: '💥 TypeError', kind: 'err' }, opts: [{ text: 'True', kind: 'bool' }, { text: 'False', kind: 'bool' }, s('"True"')], why: 'Komputer macet, karena teks tidak bisa dibandingkan dengan bilangan (TypeError). Perbaikannya adalah int(input(...)).' },
+    { line: 7, box: '?', warn: true, value: { text: '💥 TypeError', kind: 'err' }, opts: [{ text: 'True', kind: 'bool' }, { text: 'False', kind: 'bool' }, s('"True"')], why: 'Komputer macet karena teks tidak bisa dibandingkan dengan bilangan (TypeError). Perbaikannya adalah int(input(...)).' },
   ] };
 }
 function taxSteps() {

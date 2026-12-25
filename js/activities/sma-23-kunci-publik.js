@@ -212,7 +212,7 @@ function sigRound(host, ctx, { done }) {
       if (!shown[i]) { shake(box); say(msg, 'bad', 'Periksa dulu dengan kunci publik.'); return; }
       if (v2 !== ok) { ctx.mistake(); shake(box); say(msg, 'bad', `Bandingkan ${v} dengan kode rapat ${code}.`); return; }
       res[i] = v2; ctx.sound.tap(); draw();
-      if (Object.keys(res).length === cases.length) { say(msg, 'info', 'Tanda tangan 28 sah. Tanda tangan 30 palsu, karena hasilnya 50, bukan 9 (yang sah untuk 9 adalah 4).'); done(); }
+      if (Object.keys(res).length === cases.length) { say(msg, 'info', 'Tanda tangan 28 sah. Tanda tangan 30 palsu karena hasilnya 50, bukan 9 (yang sah untuk 9 adalah 4).'); done(); }
     })))); }));
   host.append(box, msg);
   draw();
@@ -287,7 +287,7 @@ function mitmRound(host, ctx, { done }) {
     say(msg, 'info', 'Nadia berbagi kunci 6 dengan Rudi, dan Fajar berbagi kunci 20 dengan Rudi. Rudi bisa membaca dan mengubah semua pesan tanpa ketahuan. Apa penangkalnya?');
     bar.replaceChildren(...ctx.rand.shuffle([['✍️ Tempelan ditandatangani kunci privat pemiliknya (sertifikat)', true], ['📏 Pakai p yang lebih besar', false], ['📌 Tempel angka dua kali', false]]).map(([l, ok]) => button(l, () => {
       if (stage !== 2) return;
-      if (!ok) { ctx.mistake(); shake(bar); say(msg, 'bad', 'Rudi tidak perlu menebak rahasia apa pun, karena ia cukup menukar tempelan. Yang perlu dicegah adalah tempelan palsu.'); return; }
+      if (!ok) { ctx.mistake(); shake(bar); say(msg, 'bad', 'Rudi tidak perlu menebak rahasia apa pun karena ia cukup menukar tempelan. Yang perlu dicegah adalah tempelan palsu.'); return; }
       stage = 3; bar.replaceChildren(); drawB(); ctx.sound.good();
       say(msg, '', 'Dengan tanda tangan, tempelan 10 milik Rudi tidak memiliki tanda tangan sah Nadia atau Fajar, jadi langsung ditolak. Inilah tugas sertifikat pada HTTPS.'); done();
     }, 'gp23-pilihan')));

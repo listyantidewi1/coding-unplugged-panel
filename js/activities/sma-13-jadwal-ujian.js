@@ -210,7 +210,7 @@ function boardRound(wrap, ctx, { murid = MURID, cap = 8, sessions = 5, start = {
   const host = el('div', { class: 'rk13-papan' });
   wrap.append(host, msg);
   const check = (col, angry) => {
-    if (!MAPEL.every((m) => col[m]) || angry.length) { if (angry.length) say(msg, 'bad', `Ada protes dari ${angry.join(', ')}, karena dua ujian mereka berada di sesi yang sama.`); else say(msg, 'info', intro); return false; }
+    if (!MAPEL.every((m) => col[m]) || angry.length) { if (angry.length) say(msg, 'bad', `Ada protes dari ${angry.join(', ')} karena dua ujian mereka berada di sesi yang sama.`); else say(msg, 'info', intro); return false; }
     const n = usedSessions(col);
     if (n > best) { say(msg, 'info', `Tidak ada protes, tetapi jadwalnya memakai ${n} sesi. Bisakah lebih hemat?`); return false; }
     b.lock = true;
@@ -332,7 +332,7 @@ function randomEvent(rand) {
 
 const KEJADIAN13 = {
   iwan: { text: 'Iwan ternyata hanya perlu susulan Ekonomi.', murid: { ...MURID, Iwan: ['Eko'] }, why: 'Benang Eko–Sos hilang, tetapi Fis, Inf, dan Sos masih saling bentrok, jadi tidak bisa kurang dari 3.' },
-  joko: { text: 'Murid baru, Joko, perlu susulan Biologi, Fisika, dan Ekonomi.', murid: { ...MURID, Joko: ['Bio', 'Fis', 'Eko'] }, why: 'Ada benang baru Bio–Fis dan Bio–Eko, sehingga Bio, Fis, Inf, Eko, dan Sos sekarang saling bentrok.' },
+  joko: { text: 'Murid baru, Joko, perlu susulan Biologi, Fisika, dan Ekonomi.', murid: { ...MURID, Joko: ['Bio', 'Fis', 'Eko'] }, why: 'Ada benang baru Bio–Fis dan Bio–Eko sehingga Bio, Fis, Inf, Eko, dan Sos sekarang saling bentrok.' },
   kiki: { text: 'Murid baru, Kiki, perlu susulan Kimia dan Matematika Tingkat Lanjut.', murid: { ...MURID, Kiki: ['Kim', 'MTL'] }, why: 'Ada benang baru Kim–MTL, tetapi Kim dan MTL sudah beda sesi. Jadwal lama tetap sah.' },
 };
 
@@ -341,7 +341,7 @@ const HEAD13 = {
   robot: ['Robot Penjadwal', 'Robot penjadwal memakai cara rakus. Untuk setiap ujian, robot memilih sesi bernomor terkecil yang belum dipakai ujian tetangganya di graf bentrok. Ketuk sesi yang akan dipilih robot untuk setiap ujian.'],
   warnai: ['Warnai Jadwal', 'Setiap sesi ujian seperti satu warna, dan ujian yang terhubung benang tidak boleh berwarna sama. Tempel kartu mata pelajaran di papan sesi. Jadwal harus lolos uji protes, yaitu tidak ada murid yang ujiannya bentrok, dengan sesi sesedikit mungkin.'],
   bukti: ['Bukti Hemat', 'Bagaimana kita tahu jadwal tidak bisa lebih hemat? Jika ada beberapa ujian yang semuanya saling bentrok, setiap ujian itu membutuhkan sesi sendiri. Temukan bukti bahwa jadwal tidak bisa kurang dari 4 sesi.'],
-  kejadian: ['Kartu Kejadian', 'Data murid berubah, sehingga benang bentrok bertambah atau berkurang. Tebak apakah jumlah sesinya naik, turun, atau tetap, lalu perbaiki jadwalnya.'],
+  kejadian: ['Kartu Kejadian', 'Data murid berubah sehingga benang bentrok bertambah atau berkurang. Tebak apakah jumlah sesinya naik, turun, atau tetap, lalu perbaiki jadwalnya.'],
   boss: ['Dua Ruang', 'Hanya ada dua ruang ujian, jadi setiap sesi paling banyak berisi 2 ujian. Ujian yang bentrok tetap tidak boleh satu sesi. Ketuk kartu ujian, lalu ketuk sesinya. Susun jadwal dengan sesi sesedikit mungkin.'],
 };
 

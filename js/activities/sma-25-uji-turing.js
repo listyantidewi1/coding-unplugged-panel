@@ -161,7 +161,7 @@ const REVEALS = { 2: 'Sekar tidak mengerti kata "tidak" dan malah membalas "aku 
 
 export const PATCHES = [
   { keys: ['tidak suka'], reply: 'Oh, kamu tidak suka {sesudah}? Kenapa?', test: 'Aku tidak suka hujan.', why: 'Aturan "tidak suka" harus di atas aturan "suka". Jika di bawahnya, aturan "suka" selalu cocok lebih dulu.' },
-  { keys: ['gurumu'], reply: 'Aku tidak punya guru, karena aku program buatan OSIS.', test: 'Siapa nama gurumu?', why: 'Aturan "gurumu" harus di atas aturan "nama". Jika di bawahnya, Sekar tetap menjawab namanya sendiri.' },
+  { keys: ['gurumu'], reply: 'Aku tidak punya guru karena aku program buatan OSIS.', test: 'Siapa nama gurumu?', why: 'Aturan "gurumu" harus di atas aturan "nama". Jika di bawahnya, Sekar tetap menjawab namanya sendiri.' },
 ];
 export const TARGETS = ['pergi ke desa', 'pergi ke sawah menanam padi ditanam di tepi kali', 'pergi ke pasar membeli kain dibawa pulang ke desa'];
 export const CASES = [
@@ -171,19 +171,19 @@ export const CASES = [
   ['hak', '💬', 'Pembeli tidak tahu bahwa yang membalas pesannya adalah mesin. Bagaimana seharusnya?'],
 ];
 export const VERDICTS = [
-  ['fajar', '🧑 Fajar, karena yang memakai dan mengumpulkan wajib memeriksa'],
+  ['fajar', '🧑 Fajar karena yang memakai dan mengumpulkan wajib memeriksa'],
   ['toko', '🏪 Toko: chatbot berbicara atas nama toko'],
-  ['osis', '🙅 Tidak pantas diserahkan sepenuhnya, karena manusia harus memutuskan dengan kriteria yang jelas'],
+  ['osis', '🙅 Tidak pantas diserahkan sepenuhnya karena manusia harus memutuskan dengan kriteria yang jelas'],
   ['hak', '📢 Ia berhak diberi tahu bahwa lawan bicaranya mesin'],
   [null, '🤖 Chatbot itu sendiri', 'Chatbot hanyalah alat, jadi tidak bisa dimintai tanggung jawab.'],
-  [null, '🤷 Tidak ada, karena itu kesalahan mesin', 'Selalu ada manusia yang memasang atau memakai mesin itu.'],
+  [null, '🤷 Tidak ada karena itu kesalahan mesin', 'Selalu ada manusia yang memasang atau memakai mesin itu.'],
 ];
 
 const HEAD25 = {
   jalan: ['Jalankan Sekar', 'Di stan "Manusia atau Mesin?", kamu memerankan Sekar, mesin yang hanya menjawab dari buku aturan. Untuk setiap pesan, cari aturan pertama dari atas yang kata kuncinya ada di pesan, lalu pakai jawabannya. Mesin tidak benar-benar mengerti isi pesan.'],
   bongkar: ['Rekaman Stan', 'Pengunjung yang cerdik bisa membongkar mesin dengan pesan yang tidak terduga. Jalankan pesan e sampai g dengan buku aturan, lalu tempel cap 🤖 pada balasan yang membuat Sekar ketahuan sebagai mesin.'],
   turing: ['Stan Uji Turing', 'Dalam uji Turing, penanya bercakap dengan dua lawan bicara tanpa melihat mereka, lalu menebak mana yang mesin. Kirim tiga pertanyaan ke jendela A dan B, lalu tebak mana mesinnya.'],
-  tambal: ['Tambal Buku Aturan', 'Buku aturan Sekar memiliki celah, sehingga ada pesan yang dijawab aneh. Aturan dibaca dari atas, jadi letak aturan baru menentukan hasilnya. Seret kartu aturan baru ke celah yang membuat Sekar menjawab benar.'],
+  tambal: ['Tambal Buku Aturan', 'Buku aturan Sekar memiliki celah sehingga ada pesan yang dijawab aneh. Aturan dibaca dari atas, jadi letak aturan baru menentukan hasilnya. Seret kartu aturan baru ke celah yang membuat Sekar menjawab benar.'],
   hitung: ['Tabel Kata Berikutnya', 'Model bahasa sederhana menebak kata berikutnya dari kata sebelumnya. Bahannya adalah korpus, yaitu kumpulan teks, di sini pantun. Ketuk setiap kemunculan kata di pantun, dan tabel kata berikutnya terisi sendiri.'],
   dadu: ['Mesin Pantun Berdadu', 'Dengan tabel kata berikutnya, mesin bisa membuat pantun baru. Dadu menentukan kata berikutnya. Kata yang lebih sering muncul di korpus mendapat lebih banyak mata dadu. Lempar dadu dan sambung kata menurut tabel sampai kalimat selesai.'],
   pohon: ['Pohon Peluang', 'Peluang sebuah kalimat dibuat mesin adalah hasil kali peluang setiap pilihan katanya. Telusuri jalur setiap kalimat di pohon peluang, dan kalikan peluangnya di setiap cabang.'],
@@ -210,7 +210,7 @@ function runRound(area, ctx, { msgs, done }) {
   const draw = (hi = -1) => {
     fill(book, el('b', { class: 'tu25-judul' }, '📕 Buku Aturan Sekar'), bookRows(RULES, (i, b) => {
       const m = msgs[k]; if (!m) return;
-      if (i !== m[2]) { ctx.mistake(); shake(b); const fits = !RULES[i].keys.length || RULES[i].keys.some((x) => keyMatch(m[1], x)); say(msg, 'bad', fits ? `Aturan ${i + 1} memang cocok, tetapi ada aturan di atasnya yang cocok lebih dulu.` : `Aturan ${i + 1} tidak cocok, karena pesannya tidak memuat ${ruleText(RULES[i])}.`); return; }
+      if (i !== m[2]) { ctx.mistake(); shake(b); const fits = !RULES[i].keys.length || RULES[i].keys.some((x) => keyMatch(m[1], x)); say(msg, 'bad', fits ? `Aturan ${i + 1} memang cocok, tetapi ada aturan di atasnya yang cocok lebih dulu.` : `Aturan ${i + 1} tidak cocok karena pesannya tidak memuat ${ruleText(RULES[i])}.`); return; }
       const s = sekar(m[1]); fill(log, chatLine('Pengunjung', m[1], 'kiri'), chatLine(`Sekar · aturan ${i + 1}`, s.reply, 'kanan')); ctx.sound.tap();
       say(msg, '', m[0] === 'c' ? 'Pesan c juga memuat "?", tetapi aturan 6 cocok lebih dulu.' : m[0] === 'e' ? 'Aturannya tidak mengerti kata "tidak", jadi Sekar salah paham.' : m[0] === 'f' ? 'Ditanya nama guru, Sekar menjawab namanya sendiri.' : m[0] === 'g' ? 'Tidak ada aturan yang cocok, jadi Sekar tidak bisa bercerita.' : 'Tepat.');
       k++; draw(i);
@@ -361,7 +361,7 @@ function trialRound(area, ctx, { done }) {
     if (v[0] !== box.dataset.drop) { ctx.mistake(); shake(card); say(msg, 'bad', 'Putusan ini untuk kasus lain. Baca lagi kasusnya.'); return; }
     card.remove(); box.removeAttribute('data-drop'); box.classList.add('beres'); box.querySelector('.tu25-putus').textContent = v[1]; ctx.sound.tap();
     if (--left) { say(msg, '', 'Tepat.'); return; }
-    tray.remove(); say(msg, '', 'Mesin tidak bisa dimintai tanggung jawab, karena yang memakai, yang memasang, dan yang memutuskan tetap manusia.'); done();
+    tray.remove(); say(msg, '', 'Mesin tidak bisa dimintai tanggung jawab karena yang memakai, yang memasang, dan yang memutuskan tetap manusia.'); done();
   });
   area.append(board, msg);
 }
@@ -377,7 +377,7 @@ function loopRound(area, ctx, { done }) {
     fill(host, el('div', { class: 'tu25-jejak' }, path.map((x, i) => el('span', { class: i === path.length - 1 ? 'kini' : '' }, x)), fin ? null : el('span', { class: 'tu25-tanya-kata' }, '?')),
       fin ? null : el('div', { class: 'tu25-cabang' }, nx.map((x) => onTap(el('button', { class: 'tu25-ranting', type: 'button', 'data-w': x }, el('b', null, x === END ? '⏹ SELESAI' : x)), () => {
         if (fin) return; ctx.sound.tap();
-        if (x === END) { tries++; say(msg, 'info', `Jalannya buntu, karena "${w}" bisa berakhir di sini. Ini percobaan ke-${tries}. Mulai lagi dari "ke".`); path = ['ke']; draw(); return; }
+        if (x === END) { tries++; say(msg, 'info', `Jalannya buntu karena "${w}" bisa berakhir di sini. Ini percobaan ke-${tries}. Mulai lagi dari "ke".`); path = ['ke']; draw(); return; }
         path.push(x);
         if (x === 'ke') {
           fin = true; draw();
@@ -441,7 +441,7 @@ export default {
 };
 
 // --- extra modes ---
-const CHAT_BANK = ['Hai, apa kabar?', 'Aku suka main bola.', 'Aku tidak suka hujan.', 'Siapa nama kamu?', 'Siapa nama gurumu?', 'Kenapa langit biru?', 'Berapa 17 ditambah 25?', 'Aku capek sekali.', 'Ceritakan liburanmu.', 'Kamu suka makan apa?', 'Halo Sekar, kamu robot?', 'Aku sedih nilaiku turun.'];
+const CHAT_BANK = ['Hai, apa kabar?', 'Aku suka main bola.', 'Aku tidak suka hujan.', 'Siapa nama kamu?', 'Siapa nama gurumu?', 'Kenapa langit berwarna biru?', 'Berapa 17 ditambah 25?', 'Aku capek sekali.', 'Ceritakan liburanmu kemarin.', 'Kamu suka makan apa?', 'Halo Sekar, kamu robot?', 'Aku sedih nilaiku turun.'];
 const RULE_BANK = [...PATCHES, { keys: ['robot', 'mesin'], reply: 'Iya, aku chatbot aturan buatan OSIS.' }, { keys: ['makan'], reply: 'Aku tidak makan, tetapi katanya nasi goreng enak.' }];
 function createChatbot(root, ctx) {
   const wrap = el('div', { class: 'act uji-turing tu25-extra' });

@@ -177,7 +177,7 @@ function kapitalRound(area, ctx, { oops, done }) {
 function spasiRound(area, ctx, { oops, done }) {
   const line = `${PANTUN.p1[0]} `; const box = el('div', { class: 'rp40-kolom' });
   const msg = msg40('Si Pengecoh menyelipkan sesuatu. Ketuk dua kartu yang diambil b[-2:].');
-  const pick = windowPicker([line.length - 2, line.length - 1], { oops, msg, onOk: () => { ctx.sound.good(); say(msg, 'info', 'Yang terambil adalah koma dan spasi! rstrip(".,!?;:") berhenti di spasi, jadi komanya tidak terbuang. Pasang pembersih spasi lebih dulu.'); setTimeout(fix, 1600); }, start: 'Hitung dari ujung, yaitu kartu −2.', end: 'Kartu terakhir juga ikut, meskipun tidak terlihat.' });
+  const pick = windowPicker([line.length - 2, line.length - 1], { oops, msg, onOk: () => { ctx.sound.good(); say(msg, 'info', 'Yang terambil adalah koma dan spasi! rstrip(".,!?;:") berhenti di spasi, jadi komanya tidak terbuang. Pasang pembersih spasi lebih dulu.'); setTimeout(fix, 1600); }, start: 'Hitung dari ujung, yaitu kartu −2.', end: 'Kartu terakhir juga ikut meskipun tidak terlihat.' });
   const draw = (lit = []) => fill(box, hurufView(line, { tail: 8, lit, onCard: (i, b) => { const l = pick(i, b); if (l) { ctx.sound.tap(); draw(l); } } }));
   draw();
   area.append(box, msg);

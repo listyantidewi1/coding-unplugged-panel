@@ -63,7 +63,7 @@ export const COUNT_WANT = ['3', '12', '3', '30'];
 export const DODI = ['jumlah = 0', 'total_hari = []', 'for h in range(len(hari)):', '    for s in range(len(stan)):', '        jumlah = jumlah + penjualan[h][s]', '    total_hari.append(jumlah)', '    print(hari[h], jumlah)'];
 export const DODI_CHIPS = ['310', '320', '470', '630', '790', '1100'];
 export const DODI_WANT = ['310', '630', '1100'];
-const DODI_GAPS = { g1: [2, 'Tepat. Variabel jumlah dinolkan setiap hari baru, sebelum perulangan stan.'], g2: [3, 'Di dalam perulangan stan, jumlah dinolkan setiap stan, jadi hanya berisi satu angka. Kamis menjadi 45.'], g3: [5, 'Terlambat, karena jumlah sudah ditambahkan ke total_hari sebelum dinolkan.'] };
+const DODI_GAPS = { g1: [2, 'Tepat. Variabel jumlah dinolkan setiap hari baru, sebelum perulangan stan.'], g2: [3, 'Di dalam perulangan stan, jumlah dinolkan setiap stan, jadi hanya berisi satu angka. Kamis menjadi 45.'], g3: [5, 'Terlambat karena jumlah sudah ditambahkan ke total_hari sebelum dinolkan.'] };
 export const TERLARIS = ['terlaris = 0', 'for h in range(1, len(hari)):', '    if total_hari[h] > total_hari[terlaris]:', '        terlaris = h', 'print("Hari terlaris:", hari[terlaris])'];
 export const STAN_BUILD = ['total_stan = []', ['fs', 0], ['j0', 1], ['fh', 1], ['acc', 2], '    total_stan.append(jumlah)'];
 export const STAN_TILES = [['fs', 'for s in range(len(stan)):'], ['j0', 'jumlah = 0'], ['fh', 'for h in range(len(hari)):'], ['acc', 'jumlah = jumlah + penjualan[h][s]'], ['x1', 'jumlah = jumlah + penjualan[s][h]', 'penjualan[s][h] membaca baris ke-s. Ketika s = 3, tidak ada hari ke-3, jadi muncul IndexError.'], ['x2', 'for s in range(len(hari)):', 'Ada 4 stan, jadi s berjalan sebanyak len(stan).']];

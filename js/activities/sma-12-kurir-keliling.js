@@ -7,9 +7,9 @@ import { el, onTap, button, shake } from '../core/util.js';
 import { say, pickTeams, scoreBar, finishBoard, fmtNum } from './sma-kit.js';
 import { misiHead, gauge, stars } from './misi-kit.js';
 
-export const KOTA = { G: ['Gudang', 6, 9], A: ['Arjasari', 9, 8], B: ['Bumijaya', 17, 0], C: ['Cempakawangi', 30, 14], D: ['Dukuhsari', 14, 9], E: ['Endahrejo', 3, 4] };
+export const KOTA = { G: ['Gudang', 6, 9], A: ['Argawening', 9, 8], B: ['Banyulirih', 17, 0], C: ['Cempakaloka', 30, 14], D: ['Damarasri', 14, 9], E: ['Endahrejo', 3, 4] };
 export const JARAK = { GA: 3, GB: 14, GC: 25, GD: 8, GE: 6, AB: 11, AC: 22, AD: 5, AE: 7, BC: 19, BD: 9, BE: 15, CD: 17, CE: 29, DE: 12 };
-const NAMA = { A: 'Arjasari', B: 'Bumijaya', C: 'Cempakawangi', D: 'Dukuhsari', E: 'Endahrejo', F: 'Fajarmulya', H: 'Harjosari', I: 'Indrakila', J: 'Jatiluhur', K: 'Karangsari' };
+const NAMA = { A: 'Argawening', B: 'Banyulirih', C: 'Cempakaloka', D: 'Damarasri', E: 'Endahrejo', F: 'Fajarmulya', H: 'Harumloka', I: 'Intanloka', J: 'Jatiwening', K: 'Karanglirih' };
 
 export function makeMap(kota, dist) {
   const ids = Object.keys(kota);
@@ -183,7 +183,7 @@ export default {
         } });
       } else if (r === 1 || r === 7 || r === 9) {
         const m = r === 1 ? PETA : MAPS[r]; const tank = r === 1 ? 70 : tankFor(m); const best = shortest(m).best;
-        head(r === 1 ? 2 : r === 7 ? 6 : 8, 'Rute Hemat Bensin', `Susun rute sendiri yang mendatangi semua kota lalu kembali ke Gudang. Tangkinya hanya cukup untuk ${tank} km, jadi total jarak rute tidak boleh melebihi ${tank} km.${r > 1 ? ' Peta baru!' : ''}`);
+        head(2, 'Rute Hemat Bensin', `Susun rute sendiri yang mendatangi semua kota lalu kembali ke Gudang. Tangkinya hanya cukup untuk ${tank} km, jadi total jarak rute tidak boleh melebihi ${tank} km.${r > 1 ? ' Peta baru!' : ''}`);
         courier(wrap, ctx, { map: m, tank, onEnd(e) {
           if (e.stalled) { ctx.mistake(); say(e.msg, 'bad', `Motornya mogok di ruas ${e.at}! Coba rute yang lain.`); setTimeout(e.reset, 2200); return; }
           const n = e.len === best ? 3 : e.len - best <= 3 ? 2 : 1;
@@ -194,7 +194,7 @@ export default {
       } else if (r === 2 || r === 3) {
         const [a, z] = r === 2 ? ['A', 'E'] : ['D', 'E'];
         const best = r === 2 ? 65 : 68;
-        head(r + 1, 'Bagi Tugas', `Untuk lima kota ada 60 rute berbeda, jadi kelasmu membagi tugas untuk mencoba semuanya. Timmu memegang kantong (${a}, ${z}), yaitu 6 rute yang kota keduanya ${a} dan kota terakhirnya ${z}. Temukan rute terpendek di kantongmu.`);
+        head(3, 'Bagi Tugas', `Untuk lima kota ada 60 rute berbeda, jadi kelasmu membagi tugas untuk mencoba semuanya. Timmu memegang kantong (${a}, ${z}), yaitu 6 rute yang kota keduanya ${a} dan kota terakhirnya ${z}. Temukan rute terpendek di kantongmu.`);
         const tried = new Map();
         const log = el('div', { class: 'kr-kantong' });
         const drawLog = () => log.replaceChildren(el('small', null, `Kantong (${a}, ${z}), ${tried.size} dari 6 rute sudah dicoba`), ...[...tried].sort((p, q) => p[1] - q[1]).map(([k, v]) => el('span', { class: v === best ? 'terbaik' : '' }, `${k} = ${v} km`)));
@@ -206,17 +206,17 @@ export default {
         } });
       } else if (r === 4 || r === 5) {
         const s = r === 4 ? 'D' : 'E';
-        head(r + 1, 'Mulai dari Kota Lain', `Hasil kurir malas bergantung pada kota tempat ia mulai. Sekarang ia berangkat dari ${PETA.kota[s][0]} (${s}), dengan tangki 70 km. Ketuk kota terdekat berikutnya sampai semua didatangi. Apakah rutenya lebih hemat daripada jika mulai dari Gudang (86 km)?`);
+        head(4, 'Mulai dari Kota Lain', `Hasil kurir malas bergantung pada kota tempat ia mulai. Sekarang ia berangkat dari ${PETA.kota[s][0]} (${s}), dengan tangki 70 km. Ketuk kota terdekat berikutnya sampai semua didatangi. Apakah rutenya lebih hemat daripada jika mulai dari Gudang (86 km)?`);
         courier(wrap, ctx, { map: PETA, tank: 70, rule: 'nn', start: s, onEnd(e) {
           const len = tourLen(PETA, e.route);
-          if (e.stalled) say(e.msg, 'bad', `Motornya mogok ${e.short} km sebelum ${e.home}, karena rute ini ${len} km. Mulai dari kota lain tidak selalu menolong.`);
+          if (e.stalled) say(e.msg, 'bad', `Motornya mogok ${e.short} km sebelum ${e.home} karena rute ini ${len} km. Mulai dari kota lain tidak selalu menolong.`);
           else say(e.msg, '', `Kurir sampai dengan rute ${len} km! Jika ditulis dari Gudang, rutenya ${fmtRoute(rotateTo(e.route))}. Rute ini sama dengan rute terpendek, tetapi itu kebetulan.`);
           next(4200);
         } });
       } else {
         const m = r === 6 ? PETA : MAPS[8];
         const route = nearest(m);
-        head(r === 6 ? 7 : 9, 'Urai Simpul', `Rute kurir malas ${tourLen(m, route)} km memiliki ruas jalan yang bersilangan. Rute yang bersilangan selalu bisa dipendekkan dengan menukar kedua ruas itu. Ketuk dua ruas yang bersilangan untuk mengurainya, lalu lihat jaraknya berkurang.`);
+        head(5, 'Urai Simpul', `Rute kurir malas ${tourLen(m, route)} km memiliki ruas jalan yang bersilangan. Rute yang bersilangan selalu bisa dipendekkan dengan menukar kedua ruas itu. Ketuk dua ruas yang bersilangan untuk mengurainya, lalu lihat jaraknya berkurang.`);
         untangle(wrap, ctx, m, route, (len, before) => next(4200));
       }
     }

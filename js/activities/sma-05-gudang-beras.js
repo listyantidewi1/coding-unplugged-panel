@@ -306,7 +306,7 @@ function fewestRound(wrap, ctx, { n, done }) {
       ctx.mistake(); shake(line);
       const other = open.find((p) => !order.every((s, k) => p[s] === k));
       const alt = other ? names.map((_, s) => s).sort((x, y) => other[x] - other[y]).map((s) => names[s]).join(' < ') : '';
-      say(msg, 'bad', fits.length ? `Belum pasti, karena timbanganmu juga cocok dengan ${alt}. Timbang lagi.` : `Jajaran ini bertentangan dengan hasil timbangan.`);
+      say(msg, 'bad', fits.length ? `Belum pasti karena timbanganmu juga cocok dengan ${alt}. Timbang lagi.` : `Jajaran ini bertentangan dengan hasil timbangan.`);
       order = [];
       setTimeout(draw, 1400);
       return;
@@ -349,7 +349,7 @@ function saboteurRound(wrap, ctx, { goal = 23, done }) {
       tries++;
       if (total < goal) {
         ctx.mistake();
-        say(msg, 'bad', `Regu lawan hanya memakai ${total} kupon. ${tries > 1 ? 'Petunjuknya, pastikan karung yang terlihat (pertama, tengah, dan terakhir) selalu memuat karung paling ringan, supaya pivotnya adalah karung terkecil kedua.' : 'Coba susunan yang lain.'}`);
+        say(msg, 'bad', `Regu lawan hanya memakai ${total} kupon. ${tries > 1 ? 'Petunjuknya, pastikan karung yang terlihat (pertama, tengah, dan terakhir) selalu memuat karung paling ringan supaya pivotnya adalah karung terkecil kedua.' : 'Coba susunan yang lain.'}`);
         setTimeout(() => { seq = []; host.replaceChildren(); draw(); }, 2600);
         return;
       }
@@ -363,9 +363,9 @@ function saboteurRound(wrap, ctx, { goal = 23, done }) {
 
 const HEAD05 = {
   pilah: ['Timbang dan Pilah', 'Regu gudang menjajarkan karung dari yang paling ringan. Setiap kali dua karung dibandingkan di timbangan, satu kupon tenaga disobek, dan sehari hanya ada 30 kupon. Caranya, pilih satu karung sebagai pivot (karung pembanding). Di misi ini pivot selalu karung pertama. Karung lain ditimbang dengan pivot, lalu dikirim ke lajur ringan atau berat. Ulangi pada setiap lajur sampai semua urut.'],
-  urut: ['Hari Sial: Kiriman Sudah Urut', 'Hari ini hari sial, karena karung datang sudah urut dari yang paling ringan. Regu tetap memakai karung pertama sebagai pivot (karung pembanding). Jalankan seperti Misi 1, lalu lihat apakah 30 kupon tenaga cukup dan mengapa.'],
-  tengah: ['Nilai Tengah dari Tiga', 'Ada siasat baru untuk memilih pivot (karung pembanding). Lihat karung pertama, tengah, dan terakhir, lalu pilih yang beratnya di tengah. Pivot seperti ini membagi karung menjadi dua lajur yang lebih seimbang, sehingga kupon tenaga lebih hemat. Memilih pivot tidak memakai kupon.'],
-  bebas: ['Pilih Pivot Sendiri', 'Kamu bebas memilih pivot (karung pembanding) di setiap kelompok. Pivot terbaik membagi kelompok menjadi dua lajur yang hampir sama besar, karena itulah yang paling hemat kupon. Usahakan memakai kupon sesedikit mungkin.'],
+  urut: ['Hari Sial: Kiriman Sudah Urut', 'Hari ini hari sial karena karung datang sudah urut dari yang paling ringan. Regu tetap memakai karung pertama sebagai pivot (karung pembanding). Jalankan seperti Misi 1, lalu lihat apakah 30 kupon tenaga cukup dan mengapa.'],
+  tengah: ['Nilai Tengah dari Tiga', 'Ada siasat baru untuk memilih pivot (karung pembanding). Lihat karung pertama, tengah, dan terakhir, lalu pilih yang beratnya di tengah. Pivot seperti ini membagi karung menjadi dua lajur yang lebih seimbang sehingga kupon tenaga lebih hemat. Memilih pivot tidak memakai kupon.'],
+  bebas: ['Pilih Pivot Sendiri', 'Kamu bebas memilih pivot (karung pembanding) di setiap kelompok. Pivot terbaik membagi kelompok menjadi dua lajur yang hampir sama besar karena itulah yang paling hemat kupon. Usahakan memakai kupon sesedikit mungkin.'],
   sedikit: ['Timbang Paling Sedikit', 'Kali ini berat karung tersembunyi. Timbangan hanya menunjukkan karung mana yang lebih berat, dan setiap timbangan memakai satu kupon. Timbang pasangan karung sampai hanya tersisa satu susunan yang mungkin, lalu jajarkan karung dari yang paling ringan. Berhasil jika jajarannya benar dengan timbangan sesedikit mungkin.'],
   boss: ['Penyabot', 'Sekarang kamu regu lawan yang ingin membuat regu gudang boros tenaga. Mereka selalu memilih pivot dengan siasat nilai tengah dari tiga. Susun 10 karung sedemikian rupa sehingga siasat itu memakai kupon sebanyak mungkin.'],
 };

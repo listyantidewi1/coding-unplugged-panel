@@ -85,7 +85,7 @@ function sisipRound(area, ctx, { oops, done }) {
     if (!gap.classList.contains('lk44-celah')) return; const p = +gap.dataset.drop; const want = posSisip(a, i);
     if (p !== want) { oops(); shake(card); say(msg, 'bad', p < want ? `${a[p]} lebih kecil daripada ${a[i]}, jadi perulangan while berhenti sebelum sampai sini.` : `${a[p - 1]} lebih besar daripada ${a[i]}, jadi ${a[p - 1]} harus digeser.`); return; }
     const k = a[i]; const s = i - p; geser += s; cek += s + (p > 0 ? 1 : 0); a.splice(i, 1); a.splice(p, 0, k); ctx.sound.tap(); i++; draw();
-    if (i < a.length) { say(msg, 'info', s ? `${s} kartu digeser ke kanan. Kunci berikutnya.` : 'Tidak ada yang digeser, karena kunci sudah di tempatnya.'); return; }
+    if (i < a.length) { say(msg, 'info', s ? `${s} kartu digeser ke kanan. Kunci berikutnya.` : 'Tidak ada yang digeser karena kunci sudah di tempatnya.'); return; }
     say(msg, 'info', `Urut: ${pyRepr(a)}. Catat token loket.`);
     box.append(fillBoard(ctx, { oops, msg, view: rowsView([['total geseran: ', '_'], ['total pemeriksaan a[j] > kunci: ', '_']]), chips: [String(geser), String(cek), '5', '15', '11'], want: [String(geser), String(cek)],
       hints: ['1 + 0 + 2 + 0 + 3.', 'Satu pemeriksaan lagi setiap kali while berhenti karena a[j] <= kunci, jadi 1 + 1 + 3 + 1 + 4.'], done: () => { say(msg, '', `Ada ${geser} geseran dan ${cek} pemeriksaan. Tanpa kunci, geseran pertama akan menimpa a[i].`); done(); } }));
@@ -104,7 +104,7 @@ function pitaRound(area, ctx, { oops, done }) {
     fill(box, el('div', { class: 'lk44-soal' }, `i = ${i}: a = ${pyRepr(a)}`), el('div', { class: 'lk44-deret' }, a.map((v, k) => onTap(el('button', { type: 'button', class: `lk44-kartu ${k <= lit ? 'urut' : ''}`, 'data-k': String(k) }, el('small', null, String(k)), el('b', null, String(v))), () => tap(k)))), lit >= 0 ? el('div', { class: 'lk44-pita', style: { width: `${((lit + 1) / a.length) * 100}%` } }, `a[0] sampai a[${lit}]`) : null); };
   function tap(k) {
     if (q >= PITA44.length) return; const i = PITA44[q];
-    if (k !== i - 1) { oops(); say(msg, 'bad', k < i - 1 ? 'Masih ada kartu sesudahnya yang sudah pasti urut.' : `a[${k}] belum diproses, karena putaran i = ${i} baru akan dimulai.`); return; }
+    if (k !== i - 1) { oops(); say(msg, 'bad', k < i - 1 ? 'Masih ada kartu sesudahnya yang sudah pasti urut.' : `a[${k}] belum diproses karena putaran i = ${i} baru akan dimulai.`); return; }
     ctx.sound.tap(); q++;
     if (q < PITA44.length) { draw(); say(msg, 'info', `Tepat. Yang sudah urut adalah a[0] sampai a[${i - 1}]. Sekarang i = 5.`); return; }
     draw(k); say(msg, 'info', 'Pita selalu menutup a[0] sampai a[i − 1]. Lengkapi invariannya.');
@@ -221,7 +221,7 @@ function cRound(area, ctx, { oops, done }) {
   function uji(x) {
     if (fase !== 'uji') return; tok++; const b = jalanCari(x).keluaran; const s = jalanCari(x, 'C').keluaran; const beda = b !== s; ctx.sound.tap();
     log.append(el('span', { class: beda ? 'beda' : 'sama' }, `cari ${x} → benar ${b} | C ${s} ${beda ? '✗' : '='}`));
-    if (!beda) { oops(); say(msg, 'bad', x === 125 ? 'Keduanya -1, karena 125 memang tidak ada.' : `${x} ditemukan sebelum rentangnya menyusut menjadi satu kartu. Coba nomor di ujung.`); return; }
+    if (!beda) { oops(); say(msg, 'bad', x === 125 ? 'Keduanya -1 karena 125 memang tidak ada.' : `${x} ditemukan sebelum rentangnya menyusut menjadi satu kartu. Coba nomor di ujung.`); return; }
     fase = 'baris'; draw(); say(msg, 'info', 'Bug terbongkar! Ketuk baris yang diubah.');
   }
   function tapLine(i) {

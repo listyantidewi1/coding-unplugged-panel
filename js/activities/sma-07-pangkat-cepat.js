@@ -242,7 +242,7 @@ function rootRound(wrap, ctx, { N, done }) {
     k++;
     ctx.sound.tap();
     draw();
-    if (k === rows.length) { const last = rows.at(-1); const lo = last.up ? last.lo : last.t; say(msg, '', `√${N} ≈ ${dec(Math.floor(lo * 1000) / 1000)} setelah ${rows.length} langkah, karena kedua penjepit sudah sama sampai tiga angka desimal. Setiap langkah membagi dua lebar selang.`); done(); }
+    if (k === rows.length) { const last = rows.at(-1); const lo = last.up ? last.lo : last.t; say(msg, '', `√${N} ≈ ${dec(Math.floor(lo * 1000) / 1000)} setelah ${rows.length} langkah karena kedua penjepit sudah sama sampai tiga angka desimal. Setiap langkah membagi dua lebar selang.`); done(); }
   };
   draw();
   wrap.append(stage, el('div', { class: 'kode-baris' }, onTap(el('button', { class: 'btn primary', type: 'button', 'data-jepit': 'bawah' }, '🗜 Penjepit bawah ke t'), () => pick(false)), onTap(el('button', { class: 'btn primary', type: 'button', 'data-jepit': 'atas' }, '🗜 Penjepit atas ke t'), () => pick(true))), msg);

@@ -183,7 +183,7 @@ function traceRound(wrap, ctx, { from, to, done }) {
     area.replaceChildren(eventCard(row.e));
     choice(area, { prompt: 'Apa yang dikirim pengendali?', ctx, shuffle: true, columns: 4, options: traceOptions(row).map(([l, c]) => ({ label: l, correct: c })), onRight: () => {
       ctx.sound.good(); cv.mark(row.hit);
-      say(msg, '', `Hasil ${row.e[0]} adalah ${describe(row.out)}${row.e[5] ? ', karena pesannya tidak sampai' : ''}. Sekarang pompa ${row.pompa} dan kipas ${row.kipas}.`);
+      say(msg, '', `Hasil ${row.e[0]} adalah ${describe(row.out)}${row.e[5] ? ' karena pesannya tidak sampai' : ''}. Sekarang pompa ${row.pompa} dan kipas ${row.kipas}.`);
       board.play(row, () => { i++; setTimeout(ask, 900); });
     } });
   }
@@ -198,7 +198,7 @@ export const NUMS = [-127, 0, 20, 28, 30, 50, 100];
 export const SAFETY = [['pelampung', '🎚️ Saklar pelampung di tandon', true, 'Saklar pelampung memutus listrik pompa langsung, tanpa jaringan.'], ['dasbor3', '🖥 Dasbor ketiga', false, 'Dasbor juga membutuhkan jaringan dan hanya menampilkan.'], ['ponsel2', '📱 Ponsel tambahan', false, 'Ponsel juga membutuhkan jaringan, dan perintah yang hilang tetap hilang.']];
 export const SLOTS7 = [['sensor', 'Sensor'], ['awas', 'Ambang peringatan'], ['sirene', 'Ambang sirene'], ['tahan', 'Anti salah baca'], ['valid', 'Batas validasi'], ['pengawas', 'Pengawas'], ['daya', 'Daya cadangan']];
 export const CARDS7 = [['c1', 'sensor', '📏 Sensor tinggi air sungai', true], ['c2', 'sensor', '🌡 Sensor suhu air', false, 'Yang perlu diukur adalah tinggi air, bukan suhu.'], ['c3', 'awas', '> 2 m: peringatan ke ponsel ketua RT', true], ['c4', 'awas', '> 1 m: peringatan ke semua warga', false, 'Kebutuhannya 2 m; 1 m membuat peringatan terlalu sering sehingga diabaikan.'], ['c5', 'sirene', '> 3 m: sirene di balai desa', true], ['c6', 'tahan', 'Sirene jika dua pembacaan berturut-turut > 3 m', true], ['c7', 'tahan', 'Sirene langsung pada satu pembacaan > 3 m', false, 'Satu pembacaan yang salah bisa membunyikan sirene dan membuat warga panik.'], ['c8', 'valid', '< 0 m atau > 8 m: peringatan "sensor rusak?"', true], ['c9', 'pengawas', 'Tanpa pesan lebih dari 30 menit: peringatan', true], ['c10', 'daya', '🔋 Baterai cadangan dan panel surya', true], ['c11', 'daya', '🎨 Dasbor berwarna biru', false, 'Warna tidak membuat sistem tetap hidup ketika listrik padam.']];
-export const STORMS = [['b1', 'Tinggi air 1,5 m', 'tidak', 'Di bawah 2 m, tidak ada tindakan.'], ['b2', 'Tinggi air 2,4 m', 'awas', 'Lebih dari 2 m, peringatan dikirim ke ponsel ketua RT.'], ['b3', '3,2 m, lalu 3,4 m', 'sirene', 'Jika dua pembacaan berturut-turut lebih dari 3 m, sirene menyala pada pembacaan kedua.'], ['b4', 'Satu pembacaan 9,9 m', 'rusak', 'Di luar 0–8 m, ada peringatan sensor rusak dan sirene tidak menyala.'], ['b5', 'Listrik padam, sensor diam 30 menit', 'diam', 'Pengawas memberi peringatan karena tidak ada pesan.']];
+export const STORMS = [['b1', 'Tinggi air 1,5 m', 'tidak', 'Di bawah 2 m, tidak ada tindakan.'], ['b2', 'Tinggi air 2,4 m', 'awas', 'Lebih dari 2 m, peringatan dikirim ke ponsel ketua RT.'], ['b3', '3,2 m, lalu 3,4 m', 'sirene', 'Jika dua pembacaan berturut-turut lebih dari 3 m, sirene menyala pada pembacaan kedua.'], ['b4', 'Satu pembacaan 9,9 m', 'rusak', 'Di luar 0–8 m, ada peringatan sensor rusak dan sirene tidak menyala.'], ['b5', 'Listrik padam, sensor diam 40 menit', 'diam', 'Pengawas memberi peringatan karena tidak ada pesan.']];
 export const OUTCOMES = [['tidak', '😴 Tidak ada'], ['awas', '⚠️ Peringatan'], ['sirene', '🚨 Sirene'], ['rusak', '🔧 Sensor rusak?'], ['diam', '⏱️ Pengawas']];
 export const QUOTA = [[3, 'sensor'], [6, 'pesan per jam'], [24, 'jam'], [50, 'byte per pesan'], [30, 'hari']];
 export const QUOTA_CHIPS = [3, 6, 24, 50, 30, 10, 60, 12];
@@ -213,7 +213,7 @@ const HEAD30 = {
   batas: ['Uji Nilai Batas', 'Nilai batas adalah nilai tepat di tepi aturan, misalnya 30 atau 28, tempat bug paling sering bersembunyi. Seret tujuh nilai uji ke hasil yang akan diberikan aturan suhu versi 2.'],
   sungai: ['Rancang Pemantau Sungai', 'Sekarang rancang perangkat IoT sendiri, yaitu pemantau banjir sungai Desa Sukaharum. Rakit dari kartu blok, mulai dari sensor, ambang peringatan, ambang sirene, sampai pengaman yang sudah kamu pelajari.'],
   badai: ['Uji Badai', 'Uji rancangan pemantau sungai dengan keadaan buruk, seperti listrik padam atau sensor salah baca. Seret setiap kartu badai ke hasil yang akan terjadi pada rakitanmu.'],
-  bos: ['Hemat Kuota', 'Pemantau sungai mengirim pesan lewat kartu SIM yang kuotanya terbatas. Hitung jumlah pesan dan byte dalam sebulan, lalu pilih cara hemat kuota yang tetap aman bagi warga.'],
+  bos: ['Hemat Kuota', 'Tiga sensor kebun mengirim pesan lewat paket data yang kuotanya terbatas. Hitung jumlah pesan dan byte dalam sebulan, lalu pilih cara hemat kuota yang tetap aman bagi kebun.'],
 };
 const msg30 = (t) => el('p', { class: 'reveal info' }, t);
 function leafPot(start = 10) {
@@ -280,7 +280,7 @@ function dayRound(area, ctx, { oops, pot, from, to, finale, done }) {
     const want = new Set(row.out.map(pickKey));
     if (want.size !== sel.size || [...want].some((k) => !sel.has(k))) { oops(); shake(box); say(msg, 'bad', row.e[5] ? 'Pesannya tidak sampai ke perantara, jadi pengendali tidak menerima apa-apa.' : `Ikuti aturan untuk nilai ${fmt(row.e[2], row.e[3])}, dan periksa setiap JIKA.`); return; }
     busy = true; box.classList.add('sibuk'); ctx.sound.tap(); cv.mark(row.hit);
-    say(msg, '', `${row.e[0]}: ${describe(row.out)}${row.e[5] ? ', karena pesannya hilang' : ''}.`);
+    say(msg, '', `${row.e[0]}: ${describe(row.out)}${row.e[5] ? ' karena pesannya hilang' : ''}.`);
     board.play(row, () => {
       if (HARM[row.e[0]]) { pot.drop(); say(msg, 'info', HARM[row.e[0]]); }
       i++;
@@ -305,7 +305,7 @@ function dayRound(area, ctx, { oops, pot, from, to, finale, done }) {
 
 // Misi 3: validation bounds for the temperature rule.
 function bugRound(area, ctx, { oops, pot, done }) {
-  const msg = msg30('Di K7, nilai −127 berarti kabel sensor lepas. Seret angka ke dua kotak supaya nilai mustahil ditandai rusak, karena suhu larutan selalu 0–50 °C.');
+  const msg = msg30('Di K7, nilai −127 berarti kabel sensor lepas. Seret angka ke dua kotak supaya nilai mustahil ditandai rusak karena suhu larutan selalu 0–50 °C.');
   const blanks = [0, 50].map((w, i) => el('span', { class: 'hk30-celah', 'data-drop': i }, '?'));
   const cardV = el('div', { class: 'hk30-kartu-aturan' }, el('div', null, 'SAAT kebun/suhu = x:'), el('div', { class: 'baru' }, '  JIKA x < ', blanks[0], ' ATAU x > ', blanks[1], ':'), el('div', { class: 'baru' }, '    peringatan "Sensor rusak?"'), el('div', null, '  LAINNYA JIKA x > 30:'), el('div', null, '    kipas NYALA'), el('div', null, '  LAINNYA JIKA x < 28:'), el('div', null, '    kipas MATI'));
   const tray = el('div', { class: 'hk30-angka-angka' }, NUMS.map((x) => el('div', { class: 'hk30-angka', 'data-drag': x }, fmt('suhu', x))));
@@ -329,8 +329,8 @@ function lostRound(area, ctx, { oops, done }) {
   let routine = false; let wd = null; let stage = 1;
   const panel = el('div', { class: 'hk30-panel' });
   const drawPanel = () => fill(panel, onTap(el('button', { class: `hk30-sakelar ${routine ? 'on' : ''}`, type: 'button', 'data-k': 'rutin' }, `📨 Pesan rutin sensor setiap 10 menit ${routine ? 'NYALA' : 'mati'}`), () => { if (routine) return; routine = true; ctx.sound.tap(); drawPanel(); say(msg, '', 'Sensor sekarang mengirim nilai setiap 10 menit, baik berubah maupun tidak.'); }),
-    el('div', { class: 'hk30-pengawas' }, el('b', null, '⏱️ Pengawas memberi peringatan jika tidak ada pesan air selama lebih dari'), el('div', { class: 'hk30-yt' }, [[5, 'Lebih cepat dari pesan rutin, jadi peringatan muncul terus-menerus.'], [30, ''], [1440, 'Sehari penuh terlalu lambat, karena tanaman sudah layu.']].map(([m, why]) => onTap(el('button', { class: `hk30-tindak ${wd === m ? 'on' : ''}`, type: 'button', 'data-m': m }, `${m === 1440 ? '24 jam' : `${m} menit`}`), (e) => {
-      if (wd) return; if (!routine) { say(msg, 'info', 'Nyalakan dulu pesan rutin, karena pengawas membutuhkan pesan yang datang teratur.'); return; }
+    el('div', { class: 'hk30-pengawas' }, el('b', null, '⏱️ Pengawas memberi peringatan jika tidak ada pesan air selama lebih dari'), el('div', { class: 'hk30-yt' }, [[5, 'Lebih cepat dari pesan rutin, jadi peringatan muncul terus-menerus.'], [30, ''], [1440, 'Sehari penuh terlalu lambat karena tanaman sudah layu.']].map(([m, why]) => onTap(el('button', { class: `hk30-tindak ${wd === m ? 'on' : ''}`, type: 'button', 'data-m': m }, `${m === 1440 ? '24 jam' : `${m} menit`}`), (e) => {
+      if (wd) return; if (!routine) { say(msg, 'info', 'Nyalakan dulu pesan rutin karena pengawas membutuhkan pesan yang datang teratur.'); return; }
       if (why) { oops(); shake(e.currentTarget); say(msg, 'bad', why); return; }
       wd = m; ctx.sound.tap(); drawPanel(); stage = 2; timeline();
     })))));
@@ -520,7 +520,7 @@ function createTeams(root, ctx) {
         if (answered) return; answered = true; box.classList.add('sibuk');
         const want = new Set(row.out.map(pickKey)); const ok = want.size === sel.size && [...want].every((x) => sel.has(x));
         if (ok) pts[t] += 2; ctx.sound[ok ? 'good' : 'bad'](); cv.mark(row.hit);
-        say(msg, ok ? '' : 'bad', `${ok ? 'Tepat, timmu mendapat 2 poin. ' : 'Belum tepat. '}Hasil ${row.e[0]} adalah ${describe(row.out)}${row.e[5] ? ', karena pesannya tidak sampai' : ''}.`);
+        say(msg, ok ? '' : 'bad', `${ok ? 'Tepat, timmu mendapat 2 poin. ' : 'Belum tepat. '}Hasil ${row.e[0]} adalah ${describe(row.out)}${row.e[5] ? ' karena pesannya tidak sampai' : ''}.`);
         wrap.querySelector('.pb-skor')?.replaceWith(scoreBar(pts, t));
         board.play(row, () => { k++; setTimeout(turn, 1600); }, 300);
       }, 'primary')));

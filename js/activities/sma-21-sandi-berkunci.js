@@ -191,7 +191,7 @@ function sieve(host, ctx, { dists, msg, done }) {
     const all = dists.every((d) => d % x === 0);
     if (!all) say(msg, 'info', `${x} tidak membagi habis semua jarak. Kunci ${x} huruf tidak cocok.`);
     else if (x === 2) say(msg, 'info', '2 membagi habis semuanya, tetapi kunci sepanjang 2 berarti kunci sepanjang 4 pun berulang. Cari bilangan terbesar yang membagi semuanya.');
-    else { fin = true; say(msg, '', `Panjang kuncinya ${x}, karena FPB(${dists.join(', ')}) = ${x}. Deret yang sama muncul lagi karena huruf yang sama bertemu huruf kunci yang sama.`); done(); }
+    else { fin = true; say(msg, '', `Panjang kuncinya ${x} karena FPB(${dists.join(', ')}) = ${x}. Deret yang sama muncul lagi karena huruf yang sama bertemu huruf kunci yang sama.`); done(); }
   }
   say(msg, 'info', 'Jaraknya 8, 36, 20, dan 8. Panjang kunci harus membagi habis semua jarak. Cobalah satu per satu!');
   host.append(out);
@@ -205,7 +205,7 @@ function crackGame(host, ctx, { text, plain, len: fixed = null, lens = [2, 3, 4,
   const top_ = el('div', { class: 'jm21-saring-btn' });
   const cols = el('div', { class: 'sv-kolom-kolom jm21-kolom' });
   const prev = el('code', { class: 'jm21-baca' });
-  const msg = el('p', { class: 'reveal info' }, hint || 'Ketuk batang tertinggi di setiap kolom, karena huruf itu kemungkinan sandi dari A.');
+  const msg = el('p', { class: 'reveal info' }, hint || 'Ketuk batang tertinggi di setiap kolom karena huruf itu kemungkinan sandi dari A.');
   const key = () => shifts.map((s) => ABC[s]).join('');
   const check = () => {
     if (fin || !len) return;
@@ -374,7 +374,7 @@ function gearRound(host, ctx, { done }) {
     say(msg, 'info', `Keduanya mulai lagi di huruf ke-${L + 1}, jadi kunci gabungannya ${L} huruf (KPK 4 dan 6), yaitu ${comb}.`);
     setTimeout(() => stage('REGU', 'TUNAS', (L2) => {
       say(msg, 'info', `Kunci gabungan REGU dan TUNAS panjangnya ${L2} huruf (KPK 4 dan 5). Jadi, apakah sandi dua lapis ini aman?`);
-      verdict.replaceChildren(...ctx.rand.shuffle([['Tetap bisa dipecahkan, karena kuncinya masih berulang dan hanya membutuhkan pesan lebih panjang', true], ['Tidak bisa dipecahkan lagi karena dua kunci', false]]).map(([l, ok]) => button(l, () => {
+      verdict.replaceChildren(...ctx.rand.shuffle([['Tetap bisa dipecahkan karena kuncinya masih berulang dan hanya membutuhkan pesan lebih panjang', true], ['Tidak bisa dipecahkan lagi karena dua kunci', false]]).map(([l, ok]) => button(l, () => {
         if (!ok) { ctx.mistake(); shake(verdict); say(msg, 'bad', `Lihat baris Gabungan. Setelah ${L2} huruf, kuncinya berulang lagi. Penghitung kolom tetap bisa dipakai.`); return; }
         verdict.replaceChildren(); ctx.sound.good();
         say(msg, '', `Dua kunci berulang tetap menjadi satu kunci berulang sepanjang KPK-nya (12 dan 20). Pencari jejak dan penghitung kolom tetap bisa memecahkannya, asal pesannya cukup panjang. Yang benar-benar aman hanya kunci acak yang tidak berulang.`);
@@ -407,10 +407,10 @@ const HEAD21 = {
   jejak: ['Pencari Jejak', 'Tim Rudi menyadap sandi tanpa tahu kuncinya. Jika deret huruf yang sama muncul dua kali di sandi, jaraknya biasanya kelipatan panjang kunci. Temukan deret yang berulang, catat jaraknya, lalu tebak panjang kuncinya.'],
   kolom: ['Penghitung Kolom', 'Setelah panjang kunci diketahui, setiap kolom sandi digeser dengan satu huruf kunci yang sama, seperti sandi geser biasa. Huruf yang paling sering muncul di bahasa Indonesia adalah A. Geser diagram setiap kolom sampai batang tertingginya jatuh di A dan pesannya terbaca.'],
   peta: ['Ikuti Petunjuk Pos Lima', 'Sandi Pos Lima sudah terbuka. Sekarang jalankan isi pesannya di peta perkemahan. Ikuti arah dan tempat yang disebut di pesan sampai menemukan barang yang dicari.'],
-  sekali: ['Kunci Sekali Pakai', 'Kunci sekali pakai sama panjang dengan pesannya, dibuat acak dengan dadu, dan hanya dipakai satu kali. Sandi seperti ini tidak bisa dipecahkan, karena setiap pesan sepanjang itu sama mungkinnya. Baca sandi KQJDF dengan kuncinya, lalu lihat penyadap mencoba memecahkannya.'],
+  sekali: ['Kunci Sekali Pakai', 'Kunci sekali pakai sama panjang dengan pesannya, dibuat acak dengan dadu, dan hanya dipakai satu kali. Sandi seperti ini tidak bisa dipecahkan karena setiap pesan sepanjang itu sama mungkinnya. Baca sandi KQJDF dengan kuncinya, lalu lihat penyadap mencoba memecahkannya.'],
   ulang: ['Kunci Dipakai Lagi', 'Regu Merpati malas membuat kunci baru dan memakai lembar kunci sekali pakai yang sama untuk dua pesan. Begitu satu pesan tertebak, kuncinya terbongkar dan pesan lain ikut terbaca. Ketuk tebakan Tim Rudi untuk pesan Senin, lalu lihat akibatnya.'],
   regu: ['Duel Pemecah Sandi', 'Ini duel pemecah sandi. Kalian menyadap pesan regu lain dan belum tahu panjang kuncinya. Pakai jejak deret berulang untuk memilih panjang kunci, lalu geser setiap kolom sampai batang tertingginya jatuh di A.'],
-  jebakan: ['Pesan Pendek', 'Pada pesan pendek, huruf yang paling sering muncul belum tentu A, karena hurufnya terlalu sedikit untuk mengikuti pola bahasa. Coba beberapa geseran untuk setiap kolom dan periksa apakah pesannya masuk akal.'],
+  jebakan: ['Pesan Pendek', 'Pada pesan pendek, huruf yang paling sering muncul belum tentu A karena hurufnya terlalu sedikit untuk mengikuti pola bahasa. Coba beberapa geseran untuk setiap kolom dan periksa apakah pesannya masuk akal.'],
   boss: ['Sandi Dua Lapis', 'Pesan disandikan dua kali, yaitu dengan kunci REGU (4 huruf), lalu dengan kunci PELUIT (6 huruf). Hasilnya sama dengan memakai satu kunci gabungan. Cari setelah berapa huruf pola kedua kunci berulang bersama, yaitu panjang kunci gabungannya.'],
 };
 
@@ -537,11 +537,11 @@ function createCracker(root, ctx) {
   root.append(wrap);
   const load = (text, label) => {
     const host = el('div', { class: 'sv-pecah' });
-    wrap.replaceChildren(el('p', { class: 'prompt' }, `Penghitung huruf per kolom · ${label}`), el('div', { class: 'seg' }, onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Teks soal 3'), () => load(CIPHER3, 'teks soal 3')),
+    wrap.replaceChildren(el('p', { class: 'prompt' }, `Penghitung huruf per kolom · ${label}`), el('div', { class: 'seg' }, onTap(el('button', { class: 'seg-btn', type: 'button' }, 'Teks Misi 3'), () => load(CIPHER3, 'teks Misi 3')),
       onTap(el('button', { class: 'seg-btn', type: 'button' }, '🎲 Pesan acak'), () => { const k = Array.from({ length: ctx.rand.int(2, 5) }, () => ABC[ctx.rand.int(1, 25)]).join(''); load(vig(ctx.rand.pick(MESSAGES), k), `pesan acak, kunci ${k.length} huruf`); })), host);
     cracker(host, ctx, { text, len: 4 });
   };
-  load(CIPHER3, 'teks soal 3');
+  load(CIPHER3, 'teks Misi 3');
 }
 
 function createPad(root, ctx) {

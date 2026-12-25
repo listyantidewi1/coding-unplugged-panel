@@ -38,7 +38,7 @@ export function checkBrackets(s) {
   return st.length ? { ok: false, why: 'terbuka', trace } : { ok: true, trace };
 }
 export const RUMUS = ['( [ 2 + 3 ] × { 4 − 1 } )', '( 2 + [ 3 × 4 ) ]', '( ( 5 + 2 ) × 3', '{ [ ( ) ] } ( )', ') 2 + 3 ('];
-const WHY = { pasangan: 'Tidak sah, karena kurung tutup tidak cocok dengan puncak tumpukan', terbuka: 'Tidak sah, karena tumpukan belum kosong di akhir', kosong: 'Tidak sah, karena kurung tutup datang ketika tumpukan kosong' };
+const WHY = { pasangan: 'Tidak sah karena kurung tutup tidak cocok dengan puncak tumpukan', terbuka: 'Tidak sah karena tumpukan belum kosong di akhir', kosong: 'Tidak sah karena kurung tutup datang ketika tumpukan kosong' };
 
 export const PASIEN = [['Pak Ahmad', 0, 'hijau'], ['Bu Sinta', 2, 'kuning'], ['Dek Raffi', 5, 'hijau'], ['Pak Jono', 7, 'merah'], ['Nenek Ijah', 12, 'kuning'], ['Mas Bayu', 15, 'merah']];
 const RANK = { merah: 0, kuning: 1, hijau: 2 };
@@ -210,7 +210,7 @@ function orderRound(wrap, ctx, { input, targets, done }) {
   function never() {
     if (ti >= targets.length) return;
     if (stackPossible(input, target())) { ctx.mistake(); say(msg, 'bad', 'Urutan ini sebenarnya mungkin. Coba lagi.'); return; }
-    finishOne(`Benar, ${target().join('–')} tidak mungkin, karena piring yang diminta sudah tertindih piring lain.`);
+    finishOne(`Benar, ${target().join('–')} tidak mungkin karena piring yang diminta sudah tertindih piring lain.`);
   }
   function draw(over = false) {
     const t = target() || targets.at(-1);
@@ -252,7 +252,7 @@ function guardRound(wrap, ctx, formulas, done) {
     ctx.sound.tap();
     if (a === 'taruh') { st.push(tk); pos += 1; skip(); draw(); return; }
     if (a === 'pasang') { st.pop(); pos += 1; skip(); draw(); return; }
-    const text = a === 'sah' ? `${formulas[f]} sah, karena tumpukannya kosong di akhir.` : `${formulas[f]}: ${WHY[a]}.`;
+    const text = a === 'sah' ? `${formulas[f]} sah karena tumpukannya kosong di akhir.` : `${formulas[f]}: ${WHY[a]}.`;
     f += 1; pos = 0; st = []; verdict = false;
     if (f === formulas.length) { say(msg, '', text); draw(true); done(); return; }
     skip(); say(msg, 'info', `${text} Rumus berikutnya.`); draw();
@@ -342,10 +342,10 @@ function twoStackRound(wrap, ctx, done) {
       keluar.push(masuk.pop()); poured = true; ctx.sound.tap(); draw(); return;
     } else if (a === 'keluar') {
       if (!keluar.length) { ctx.mistake(); say(msg, 'bad', 'KELUAR kosong. Tuang dulu dari MASUK.'); return; }
-      if (poured && masuk.length) { ctx.mistake(); say(msg, 'bad', 'Tuang sampai MASUK kosong dulu, supaya yang datang paling awal ada di puncak KELUAR.'); return; }
+      if (poured && masuk.length) { ctx.mistake(); say(msg, 'bad', 'Tuang sampai MASUK kosong dulu supaya yang datang paling awal ada di puncak KELUAR.'); return; }
       out.push(keluar.pop()); k += 1; poured = false; ctx.sound.tap();
     } else { ctx.mistake(); say(msg, 'bad', 'Puncak MASUK adalah orang yang datang paling akhir. Ambil dari KELUAR.'); return; }
-    if (k === DUA.length) { draw(); say(msg, '', `Yang dilayani adalah ${out.join(', ')}. Dua tumpukan bekerja seperti satu antrean, karena urutannya dibalik dua kali.`); done(); return; }
+    if (k === DUA.length) { draw(); say(msg, '', `Yang dilayani adalah ${out.join(', ')}. Dua tumpukan bekerja seperti satu antrean karena urutannya dibalik dua kali.`); done(); return; }
     say(msg, 'info', `Perintah ${k + 1}: ${DUA[k].filter(Boolean).join(' ')}.`); draw();
   }
   const tube = (items, label, a) => onTap(el('div', { class: 'at-wadah at-tabung', role: 'button', 'data-a': a }, el('div', { class: 'at-tumpuk' }, items.length ? items.map((x, i) => el('span', { class: `at-orang ${i === items.length - 1 ? 'depan' : ''}` }, x)) : el('span', { class: 'at-kosong' }, 'kosong')), el('small', null, label)), () => act(a));
@@ -362,7 +362,7 @@ function twoStackRound(wrap, ctx, done) {
 }
 
 const HEAD03 = {
-  piring: ['Meja Piring', 'Sebelum menguji aplikasi puskesmas, kalian pemanasan di dapur hajatan. Tumpukan piring adalah contoh tumpukan (stack), karena piring yang terakhir ditaruh selalu diambil lebih dulu. Jalankan setiap perintah TARUH dan AMBIL dengan tangan. Berhasil jika semua perintah selesai tanpa salah.'],
+  piring: ['Meja Piring', 'Sebelum menguji aplikasi puskesmas, kalian pemanasan di dapur hajatan. Tumpukan piring adalah contoh tumpukan (stack) karena piring yang terakhir ditaruh selalu diambil lebih dulu. Jalankan setiap perintah TARUH dan AMBIL dengan tangan. Berhasil jika semua perintah selesai tanpa salah.'],
   urutan: ['Tebak Urutan', 'Piring merah, biru, hijau, dan kuning datang berurutan dari dapur. Dengan satu tumpukan, kamu boleh menaruh piring yang datang dan mengambil piring teratas kapan saja. Coba hasilkan urutan ambil sesuai pesanan. Jika pesanan itu mustahil dibuat, tekan Tidak mungkin.'],
   loket: ['Loket', 'Loket pendaftaran puskesmas memakai antrean (queue), jadi pasien yang datang lebih dulu dilayani lebih dulu. DATANG berarti pasien baru berdiri di belakang antrean. LAYANI berarti pasien paling depan dilayani. Jalankan perintahnya satu per satu.'],
   salah: ['Loket Salah Pasang', 'Program loket ini keliru memakai tumpukan, bukan antrean. Jalankan perintah DATANG dan LAYANI yang sama dengan tumpukan, lalu lihat siapa yang dilayani lebih dulu. Inilah mengapa pilihan struktur data penting. Pasien yang datang pertama bisa dilayani terakhir.'],
@@ -399,7 +399,7 @@ export default {
       let solved = false;
       const next = (wait = 3600) => { if (!solved) { solved = true; if (ctx.solved()) setTimeout(render, wait); } };
       const head = (key, no) => wrap.append(misiHead(no, ...HEAD03[key], '🏥'));
-      if (r === 0) { head('piring', 1); boxGame(wrap, ctx, { kind: 'tumpukan', ops: STACK_OPS, label: 'Tumpukan piring', done: () => next(), end: 'Yang diambil adalah hijau, kuning, dan biru, sehingga tersisa merah dan putih. Yang terakhir ditaruh menjadi yang pertama diambil.' }); }
+      if (r === 0) { head('piring', 1); boxGame(wrap, ctx, { kind: 'tumpukan', ops: STACK_OPS, label: 'Tumpukan piring', done: () => next(), end: 'Yang diambil adalah hijau, kuning, dan biru sehingga tersisa merah dan putih. Yang terakhir ditaruh menjadi yang pertama diambil.' }); }
       else if (r === 1) { head('loket', 2); boxGame(wrap, ctx, { kind: 'antrean', ops: QUEUE_OPS, label: 'Antrean loket', done: () => next(), end: 'Yang dilayani adalah Ani, Budi, dan Citra, sedangkan Dodi dan Eka masih mengantre. Yang datang dulu dilayani dulu.' }); }
       else if (r === 2) { head('urutan', 1); orderRound(wrap, ctx, { input: ['merah', 'biru', 'hijau', 'kuning'], targets: [['hijau', 'kuning', 'biru', 'merah'], ['hijau', 'merah', 'biru', 'kuning'], ['biru', 'hijau', 'merah', 'kuning']], done: () => next(4600) }); }
       else if (r === 3) { head('kurung', 3); guardRound(wrap, ctx, [RUMUS[0], RUMUS[1]], () => next()); }
@@ -455,7 +455,7 @@ function createBrackets(root, ctx) {
       else if (!st.length) { bad = 'kosong'; break; } else if (st.at(-1) !== PAIR[c]) { bad = 'pasangan'; break; } else st.pop();
     }
     const end = k >= idx.length;
-    const verdict = bad ? WHY[bad] : end ? (st.length ? WHY.terbuka : 'Sah, karena semua kurung tutup cocok dan tumpukannya kosong') : `Langkah ${k} dari ${idx.length}`;
+    const verdict = bad ? WHY[bad] : end ? (st.length ? WHY.terbuka : 'Sah karena semua kurung tutup cocok dan tumpukannya kosong') : `Langkah ${k} dari ${idx.length}`;
     out.replaceChildren(el('div', { class: 'au-status at-rumus' }, chars.map((c, i) => el('span', { class: idx.indexOf(i) === k - 1 ? 'at-kini' : idx.indexOf(i) >= 0 && idx.indexOf(i) < k ? 'at-lewat' : '' }, c))),
       el('div', { class: 'at-tumpuk at-kurung' }, st.length ? st.map((c, i) => el('div', { class: `at-piring ${i === st.length - 1 ? 'puncak' : ''}`, style: { '--w': '#e0e7ff' } }, c)) : el('span', { class: 'at-kosong' }, 'kosong')),
       el('p', { class: bad || (end && st.length) ? 'reveal bad' : end ? 'reveal' : 'reveal info' }, verdict));

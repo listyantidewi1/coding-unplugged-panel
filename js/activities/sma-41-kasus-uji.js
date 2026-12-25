@@ -52,7 +52,7 @@ const HEAD41 = {
   batas: ['Jaga Perbatasan', 'Bug paling sering bersembunyi di batas kelas, misalnya umur 4 dan 5. Nilai batas adalah umur tepat di kedua sisi setiap batas. Tancapkan bendera di kedua sisi setiap batas kelas.', 'Bug suka bersembunyi di perbatasan!'],
   tembak: ['Tembak Mesin Tiket', 'Jalankan fungsi tarif dengan kartu nilai batas, bandingkan dengan harga yang diharapkan, lalu cap LULUS atau GAGAL. Kartu yang GAGAL menunjukkan bug. Bongkar bugnya.', 'Bug pertama bersembunyi di satu umur saja!'],
   kombi: ['Kombinasi Hari Libur', 'Hari libur menambah harga, jadi kelas umur juga harus diuji bersama hari libur. Uji gabungan kelas umur dan hari libur, lalu bongkar bug kedua.', 'Bug kedua menunggu hari libur…'],
-  rudi: ['Uji Gaya Rudi', 'Rudi menulis uji dengan assert. assert berhenti di kegagalan pertama dan menampilkan pesannya, sehingga kegagalan berikutnya tidak terlihat. Ramalkan apa yang tampil ketika assert gagal.', 'assert berhenti di kegagalan pertama!'],
+  rudi: ['Uji Gaya Rudi', 'Rudi menulis uji dengan assert. assert berhenti di kegagalan pertama dan menampilkan pesannya sehingga kegagalan berikutnya tidak terlihat. Ramalkan apa yang tampil ketika assert gagal.', 'assert berhenti di kegagalan pertama!'],
   rina: ['Uji Gaya Rina', 'Rina menulis semua kasus uji dalam tabel, lalu memeriksa semuanya dan melaporkan setiap yang gagal. Ketuk kasus yang gagal di tabel Rina, lalu bandingkan dengan cara Rudi.', 'Menyembunyikan kegagalan kedua…'],
   dulu: ['Uji Lebih Dulu', 'Ada aturan baru, yaitu anggota museum mendapat setengah harga. Dalam cara "uji lebih dulu", uji ditulis sebelum kodenya ada, jadi aturan yang belum jelas harus ditanyakan dulu. Ajukan pertanyaan yang tepat, lalu tulis empat assert.', 'Aturan baru: anggota setengah harga!'],
   mutan: ['Berburu Mutan', 'Mutan adalah versi program yang satu karakternya diubah diam-diam, misalnya < menjadi <=. Uji yang baik bisa menangkap mutan. Tembakkan kartu uji sampai mutan ketahuan, dengan tembakan sesedikit mungkin.', 'Satu karakter di mesin diam-diam diubah!'],
@@ -131,7 +131,7 @@ function tembakRound(area, ctx, { oops, done }) {
   const msg = msg41('Mesin menjawab setiap kartu batas. Cap LULUS atau GAGAL.'); const right = el('div', { class: 'pb41-kolom' }); const left = el('div', { class: 'pb41-kolom' });
   fill(left, half('asli', 0));
   fill(right, stampBoard(ctx, { oops, msg, id: 'asli', cases: BATAS.map((u) => [u, false, false]), onEnd: () => {
-    say(msg, 'info', 'Hanya umur 60 yang gagal, karena mesin menagih Rp15.000. Ketuk baris bugnya.');
+    say(msg, 'info', 'Hanya umur 60 yang gagal karena mesin menagih Rp15.000. Ketuk baris bugnya.');
     fill(left, half('asli', 0, { cls: 'ketuk', onLine: (i) => {
       if (i !== 7) { oops(); say(msg, 'bad', 'Cari baris yang memutuskan siapa lansia.'); return; }
       ctx.sound.good(); say(msg, 'info', 'Baris 8! Pasang tanda yang memasukkan 60 ke kelas lansia.');
@@ -192,7 +192,7 @@ function rinaRound(area, ctx, { oops, done }) {
   const draw = () => fill(left, codeView(RINA.slice(0, 6), { labels: RINA.slice(0, 6).map((_, i) => `T${i + 1}`), cls: 'ketuk', hl: [...got], onLine: (i) => tap(i) }));
   function tap(i) {
     if (got.size >= failIdx.length || got.has(i)) return;
-    if (!failIdx.includes(i)) { oops(); say(msg, 'bad', i >= 1 && i <= 4 ? 'Kasus ini lulus, karena harapan sama dengan hasil mesin.' : 'Ketuk baris kasus (tuple).'); return; }
+    if (!failIdx.includes(i)) { oops(); say(msg, 'bad', i >= 1 && i <= 4 ? 'Kasus ini lulus karena harapan sama dengan hasil mesin.' : 'Ketuk baris kasus (tuple).'); return; }
     got.add(i); ctx.sound.tap(); draw();
     if (got.size < failIdx.length) { say(msg, 'info', 'Tepat. Masih ada lagi.'); return; }
     say(msg, 'info', 'Dua kasus gagal. Lengkapi baris terakhir keluaran Rina.');

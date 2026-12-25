@@ -354,7 +354,7 @@ function clockRound(wrap, ctx, tasks, done) {
     const before = u;
     u = (((u + d) % 256) + 256) % 256; moved += d; ctx.sound.tap();
     if (d > 0 && before + d >= 256) say(msg, 'info', 'Token melewati 11111111 → 00000000. Bit ke-9 dibuang, dan putaran dimulai lagi.');
-    else if (d > 0 && before <= 127 && before + d >= 128) say(msg, 'bad', 'Token melewati 01111111 → 10000000, sehingga nilainya melompat dari 127 ke −128. Itulah yang disebut luapan.');
+    else if (d > 0 && before <= 127 && before + d >= 128) say(msg, 'bad', 'Token melewati 01111111 → 10000000 sehingga nilainya melompat dari 127 ke −128. Itulah yang disebut luapan.');
     draw();
   }
   function next() {
@@ -450,7 +450,7 @@ const ROUND_HEAD = {
   unpack: ['Buka Paket', 'Paket datang hanya berlabel heksa. Awalan bit kotak pertama memberi tahu ukuran paket: 0 berarti 1 kotak, 110 berarti 2 kotak, 1110 berarti 3 kotak, dan 11110 berarti 4 kotak. Kotak lanjutan selalu diawali 10. Buka kotak pertama, tentukan berapa kotak untuk satu karakter, lalu tebak karakternya.'],
   lost: ['Paket Hilang', 'Satu kotak hilang di perjalanan sehingga ada karakter yang rusak. Ingat, kotak lanjutan selalu diawali 10. Buka paket satu per satu. Jika kotak yang seharusnya lanjutan tidak diawali 10, tandai karakter itu rusak dan lanjutkan ke karakter berikutnya. Berhasil jika semua karakter yang utuh terbaca.'],
   ship: ['Ongkos Kirim', 'Dimas mengirim status yang mencampur huruf Latin, aksara Jawa, dan emoji. Ongkos kirim dihitung per byte. Jumlah kotaknya bergantung pada titik kodenya. Sampai U+007F perlu 1 kotak, sampai U+07FF 2 kotak, sampai U+FFFF 3 kotak, dan di atasnya 4 kotak. Taruh setiap kartu karakter di nampan yang sesuai, lalu tekan Timbang.'],
-  clock: ['Jam 8 Bit', 'Sensor ruang pembeku mengirim suhu dalam 8 bit, yang hanya memiliki 256 pola. Dengan aturan komplemen dua, pola 0 sampai 127 berarti bilangan positif dan pola 128 sampai 255 berarti −128 sampai −1, sehingga suhu di bawah nol bisa dikirim. Jam 256 posisi menunjukkan kedua arti itu. Putar token sampai pola bitnya sesuai dengan suhu yang diminta, lalu tekan Kirim.'],
+  clock: ['Jam 8 Bit', 'Sensor ruang pembeku mengirim suhu dalam 8 bit, yang hanya memiliki 256 pola. Dengan aturan komplemen dua, pola 0 sampai 127 berarti bilangan positif dan pola 128 sampai 255 berarti −128 sampai −1 sehingga suhu di bawah nol bisa dikirim. Jam 256 posisi menunjukkan kedua arti itu. Putar token sampai pola bitnya sesuai dengan suhu yang diminta, lalu tekan Kirim.'],
   sum: ['Jam 8 Bit: Penjumlahan', 'Menjumlah di jam 8 bit berarti memutar token ke depan sebanyak angka yang ditambahkan. Karena hanya ada 256 posisi, token yang melewati puncak kembali ke awal, dan nilai bertandanya bisa melompat dari positif ke negatif. Putar token sesuai tugas, lalu amati apa yang terjadi ketika token melewati puncak dan dasar jam.'],
   frac: ['Mesin Pengganda', 'Sensor juga mengirim angka pecahan, misalnya 0,625, yang harus disimpan dalam biner. Caranya, kalikan pecahan dengan 2. Jika hasilnya 1 atau lebih, bit 1 keluar dan angka 1 dibuang. Jika kurang dari 1, bit 0 keluar. Ulangi dengan sisanya. Bit yang keluar berurutan adalah pecahan binernya.'],
   boss: ['Emoji Keluarga', 'Emoji keluarga tampak satu gambar, tetapi tersusun dari 5 titik kode: tiga emoji orang yang direkatkan dua ZWJ (penyambung tidak terlihat). Taruh setiap kartu di nampan yang sesuai dengan jumlah kotaknya, lalu tekan Timbang. Berhasil jika total byte paket emoji ini tepat.'],
@@ -517,7 +517,7 @@ export default {
           groups: [['👨'], ['‍', 'ZWJ'], ['👩'], ['‍', 'ZWJ'], ['👧']],
           after: [
             { q: 'Berapa byte UTF-8 emoji keluarga ini?', opts: [['18 byte', true], ['4 byte'], ['20 byte'], ['12 byte']], hint: 'Tiga emoji × 4 kotak + dua ZWJ × 3 kotak.', end: 'Satu gambar ini memerlukan 3 × 4 + 2 × 3 = 18 byte.' },
-            { q: 'Nama grup dibatasi 10 titik kode. Berapa emoji keluarga yang muat?', opts: [['2', true], ['10'], ['1'], ['3']], hint: 'Satu emoji keluarga terdiri dari 5 titik kode.', end: '10 ÷ 5 = 2. Batas 10 titik kode hanya memuat 2 emoji keluarga, meskipun tampak seperti 2 gambar saja.' },
+            { q: 'Nama grup dibatasi 10 titik kode. Berapa emoji keluarga yang muat?', opts: [['2', true], ['10'], ['1'], ['3']], hint: 'Satu emoji keluarga terdiri dari 5 titik kode.', end: '10 ÷ 5 = 2. Batas 10 titik kode hanya memuat 2 emoji keluarga meskipun tampak seperti 2 gambar saja.' },
           ],
           done: () => next(4600),
         });

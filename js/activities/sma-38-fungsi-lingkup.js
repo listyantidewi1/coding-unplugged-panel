@@ -273,7 +273,7 @@ function menaraRound(area, ctx, { oops, done }) {
     { at: 'B5', act: 'pop', ret: 3, say: 'B5: return 3.' },
     { at: 'B11', act: 'push', f: 'poin', t: 2, say: 'Di B11, t = "menghapus papan", lalu poin(t) dipanggil.' },
     { at: 'B7', act: 'pop', ret: 1, say: 'B7: return 1.' },
-    { at: 'B13', act: 'pop', ret: 'total', say: 'B13: return total. Ambil bingkai poin_regu.' },
+    { at: 'B12', act: 'pop', ret: 'total', say: 'B12: return total. Ambil bingkai poin_regu.' },
     { at: 'B15', act: 'cetak', say: 'B15 menjalankan print(hasil, total). Apa yang tampil?' },
   ];
   const codeBox = el('div', { class: 'bf38-kodedua' }); const tower = el('div', { class: 'bf38-kolom' }); const tray = el('div', { class: 'bf38-baki' });
@@ -315,7 +315,7 @@ function menaraRound(area, ctx, { oops, done }) {
   }
   function cetak() {
     fill(rc, counter, el('small', null, 'Layar'), fillBoard(ctx, { oops, msg, view: rowsView([['print(hasil, total) → ', '_', ' ', '_']]), chips: ['6', '100', '106', '0', '2'], want: ['6', '100'],
-      hints: ['hasil menerima nilai yang dikembalikan poin_regu, yaitu 2 + 3 + 1.', 'total global tidak pernah diubah, karena total di poin_regu milik bingkainya sendiri.'],
+      hints: ['hasil menerima nilai yang dikembalikan poin_regu, yaitu 2 + 3 + 1.', 'total global tidak pernah diubah karena total di poin_regu milik bingkainya sendiri.'],
       done: () => { say(msg, '', `Bingkai poin dibuat ${made} kali dan selalu hilang setelah return. total di poin_regu bersifat lokal, jadi total global tetap 100.`); done(); } }));
   }
   const drawTray = () => fill(tray, el('small', null, 'Bingkai baru:'), ['poin_regu', 'poin'].map((n) => el('div', { class: 'bf38-tag bingkai', 'data-drag': n }, `📦 ${n}`)));

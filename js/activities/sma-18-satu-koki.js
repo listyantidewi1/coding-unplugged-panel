@@ -207,7 +207,7 @@ function sotoRound(wrap, ctx, { done }) {
     const s = stepOf(id);
     if (!s) return;
     if (stove) { shake(node); say(msg, 'info', `Kompor masih dipakai ${stove === 'S' ? 'soto' : stove === 'T' ? 'tempe' : 'gado-gado'}.`); return; }
-    if (pot === id) { ctx.mistake(); shake(node); say(msg, 'bad', 'Soto belum bisa disajikan, karena kuahnya belum mendidih.'); return; }
+    if (pot === id) { ctx.mistake(); shake(node); say(msg, 'bad', 'Soto belum bisa disajikan karena kuahnya belum mendidih.'); return; }
     stove = id; ctx.sound.tap(); draw(); say(msg, 'info', `${SOTO.find((o) => o.id === id).menu} sekarang ${s[0]} di kompor. Tekan "Menit berikutnya".`);
   }
   function advance(id) { st[id].k++; const s = stepOf(id); if (s) st[id].left = s[1]; return s; }

@@ -139,7 +139,7 @@ function scanRound(wrap, ctx, { codes, pairs, labels, done, end, manualFirst = 4
     if (saysTwin) {
       found = p;
       ctx.sound.good();
-      say(msg, 'info', `Kode kembar ditemukan di perbandingan ke-${k}, yaitu ${labels ? labels[p[0]] : `#${p[0] + 1}`} dan ${labels ? labels[p[1]] : `#${p[1] + 1}`} (${codes[p[0]]}). Mesin tetap memeriksa sisanya, karena mungkin ada kembar yang lain…`);
+      say(msg, 'info', `Kode kembar ditemukan di perbandingan ke-${k}, yaitu ${labels ? labels[p[0]] : `#${p[0] + 1}`} dan ${labels ? labels[p[1]] : `#${p[1] + 1}`} (${codes[p[0]]}). Mesin tetap memeriksa sisanya karena mungkin ada kembar yang lain…`);
       draw();
       timer = setInterval(() => {
         if (!wrap.isConnected) { stop(); return; }
@@ -281,7 +281,7 @@ function duelRound(wrap, ctx, { a, b, ns, done }) {
 const digitSum = (c) => [...String(c)].reduce((t, d) => t + Number(d), 0);
 const HEAD06 = {
   mesinA: ['Mesin A: Semua Pasangan', 'Server harus menemukan pendaftar yang terdaftar dua kali, yaitu dua kartu dengan kode yang sama (kode kembar). Mesin A membandingkan pendaftar ke-1 dengan semua yang lain, lalu ke-2 dengan sisanya, dan seterusnya. Setiap perbandingan dicatat dengan satu turus. Tekan Bandingkan jika kodenya beda, atau tekan Kembar jika kodenya sama.'],
-  mesinB: ['Mesin B: Urutkan, Lalu Tetangga', 'Mesin B lebih cerdik. Kartu dijajarkan dulu dari kode terkecil, sehingga kode kembar pasti bersebelahan. Setelah itu mesin hanya membandingkan kartu yang bertetangga. Ketuk kartu dari kode terkecil untuk menjajarkannya.'],
+  mesinB: ['Mesin B: Urutkan, Lalu Tetangga', 'Mesin B lebih cerdik. Kartu dijajarkan dulu dari kode terkecil sehingga kode kembar pasti bersebelahan. Setelah itu mesin hanya membandingkan kartu yang bertetangga. Ketuk kartu dari kode terkecil untuk menjajarkannya.'],
   laci: ['Laci Hash', 'Mesin C memakai laci hash. Setiap kartu dimasukkan ke laci menurut aturan, misalnya angka terakhir kodenya. Kode kembar pasti masuk laci yang sama, jadi kartu hanya perlu dibandingkan dengan isi lacinya sendiri. Ketuk nomor laci untuk setiap kartu yang datang.'],
   waktu: ['Mesin Waktu', 'Bayangkan pendaftar se-provinsi, yaitu 1.000.000 orang, dan data ganda harus diperiksa setiap 10 menit. Server mengerjakan 10⁸ langkah per detik. Lihat berapa langkah dan berapa detik yang dibutuhkan setiap mesin, lalu tentukan mesin mana yang selesai sebelum tenggat.'],
   batas: ['Batas Mesin A', 'Mesin A paling sederhana, tetapi langkahnya tumbuh sangat cepat. Ubah n dengan tombol − dan +, lalu cari n terbesar yang masih selesai dalam tenggat 10 menit. Tekan Kunci n jika sudah yakin.'],
@@ -341,7 +341,7 @@ export default {
         const fix = onTap(el('button', { class: 'btn primary', type: 'button', 'data-aksi': 'perbaiki' }, '🔧 Ganti aturan: angka terakhir'), () => {
           wrap.replaceChildren();
           head('boss', 'Bos');
-          drawerRound(wrap, ctx, { codes: region, labels: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], rule: (c) => c % 10, explain: (c) => `Angka terakhir ${c} adalah ${c % 10}.`, prompt: 'Aturan barunya adalah angka terakhir. Masukkan lagi kartu yang sama.', done: () => next(5600), end: ({ cmp, steps }) => `Sekarang hanya ada ${cmp} perbandingan (${steps} langkah). Aturan laci yang baik menyebar kode, sehingga hash tetap O(n).` });
+          drawerRound(wrap, ctx, { codes: region, labels: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], rule: (c) => c % 10, explain: (c) => `Angka terakhir ${c} adalah ${c % 10}.`, prompt: 'Aturan barunya adalah angka terakhir. Masukkan lagi kartu yang sama.', done: () => next(5600), end: ({ cmp, steps }) => `Sekarang hanya ada ${cmp} perbandingan (${steps} langkah). Aturan laci yang baik menyebar kode sehingga hash tetap O(n).` });
         });
         drawerRound(wrap, ctx, { codes: region, labels: [30, 31, 32, 33, 34, 35, 36, 37, 38, 39], rule: (c) => Math.floor(c / 100), explain: (c) => `Dua angka pertama ${c} adalah ${Math.floor(c / 100)}.`, prompt: 'Aturan lacinya adalah dua angka pertama kode. Semua pendaftar berasal dari wilayah 32…', done: () => wrap.append(el('div', { class: 'kode-baris' }, fix)), end: ({ cmp, steps }) => `Semua kartu masuk ke satu laci, jadi ada ${cmp} perbandingan (${steps} langkah termasuk memilih laci). Ini sama buruknya dengan Mesin A. Untuk sejuta NIK, ada 499.999.500.000 perbandingan ≈ 83 menit.` });
       }

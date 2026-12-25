@@ -93,7 +93,7 @@ export function duaSekolah() {
 const HEAD43 = {
   jalan: ['Jalankan Si Bersarang', 'Server pendaftaran harus menemukan kode kembar di antara 512.000 kode dalam 1 menit. Program pertama memakai perulangan bersarang, jadi setiap kode dibandingkan dengan semua kode sesudahnya. Satu token berarti satu perbandingan. Jadilah mesinnya dan bayar satu token untuk setiap perbandingan.', '512.000 kode harus beres dalam 1 menit!'],
   menara: ['Menara Token', 'Pada perulangan bersarang, jumlah token naik hampir empat kali lipat setiap kali datanya dua kali lebih banyak. Hitung token untuk data yang makin besar.', 'Datanya akan jauh lebih besar…'],
-  rudi: ['Bug Rudi', 'Rudi mengetik ulang programnya dengan terburu-buru dan mengubah satu baris, sehingga setiap kode juga dibandingkan dengan dirinya sendiri. Temukan baris yang salah, ramalkan hasilnya, lalu jalankan versi Rudi.', 'Rudi mengetik ulang terburu-buru!'],
+  rudi: ['Bug Rudi', 'Rudi mengetik ulang programnya dengan terburu-buru dan mengubah satu baris sehingga setiap kode juga dibandingkan dengan dirinya sendiri. Temukan baris yang salah, ramalkan hasilnya, lalu jalankan versi Rudi.', 'Rudi mengetik ulang terburu-buru!'],
   laci: ['Laci Ajaib set', 'set di Python bekerja seperti laci ajaib. Kode langsung disimpan di lacinya, dan memeriksa apakah kode sudah ada cukup membuka satu laci. Masukkan setiap kode ke laci angka terakhirnya. Satu laci berarti satu token.', 'Masih membuka semua kartu?'],
   jam: ['Lawan Jam Pengumuman', 'Waktu pengumuman hanya 1 menit. Perkirakan waktu kedua program untuk 1.000 sampai 8.000 kode, lalu adu dengan Jam Pengumuman.', 'Waktu hanya 1 menit (60.000 ms)!'],
   cepat: ['Komputer 10 Kali Lebih Cepat', 'Ada yang mengusulkan membeli komputer 10 kali lebih cepat. Bandingkan hasilnya dengan mengganti algoritma bersarang menjadi set.', '"Beli komputer baru saja!"'],
@@ -191,7 +191,7 @@ function laciRound(area, ctx, { oops, done }) {
     cards.remove(); say(msg, 'info', 'Semua kode diperiksa. Isi papan hasil.');
     fill(box, el('div', { class: 'bk43-dua' }, bodyView('set', { hl: [3] }), fillBoard(ctx, { oops, msg, view: rowsView([['isi sudah ketika 2917 kedua: ', '_', ' kode'], ['baris 6 berjalan: ', '_', ' kali'], ['yang dikorbankan: ', '_']]), chips: [String(atSecond), '11', String(tok), '66', 'memori', 'ketepatan'], want: [String(atSecond), String(tok), 'memori'],
       hints: ['Hitung kartu di laci sebelum 2917 kedua datang.', 'Satu kali untuk setiap kode, jadi n kali.', 'Laci-laci set membutuhkan tempat penyimpanan tambahan.'],
-      done: () => { say(msg, '', `Hanya ${tok} token, bukan 66, karena set langsung membuka satu laci (hash). Sebagai gantinya, set membutuhkan memori tambahan.`); done(); } })));
+      done: () => { say(msg, '', `Hanya ${tok} token, bukan 66 karena set langsung membuka satu laci (hash). Sebagai gantinya, set membutuhkan memori tambahan.`); done(); } })));
   });
   fill(box, host);
   area.append(box, msg);

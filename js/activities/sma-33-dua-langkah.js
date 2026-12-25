@@ -43,10 +43,10 @@ export const MESSAGES = [
   ['2', 'SMS: "Kode verifikasi Anda 482913. JANGAN BERIKAN KODE INI KEPADA SIAPA PUN, termasuk petugas kami." (Sekar tidak sedang masuk ke aplikasi.)', 'A', 'Pesannya asli, tetapi kode yang tidak diminta berarti ada orang lain yang memakai kata sandi Sekar. Jangan berikan kodenya, ganti kata sandi, dan periksa perangkat.'],
   ['3', 'Pesan dari akun teman: "Eh, aku salah memasukkan nomor, kode OTP-nya terkirim ke ponselmu. Tolong kirimkan ke aku, ya, cepat!"', 'P', 'Pesannya meminta kode dan terburu-buru, jadi akun teman mungkin dibajak. Jangan kirim kodenya, dan hubungi teman lewat telepon langsung.'],
   ['4', 'Pesan: "Selamat! Anda memenangkan saldo Rp5.000.000. Klik dompet-hadiah.example lalu masukkan nomor ponsel dan kode yang masuk."', 'P', 'Hadiahnya tidak masuk akal, situsnya bukan situs resmi, dan pesannya meminta kode. Jangan klik tautannya. Hapus dan laporkan.'],
-  ['5', 'Penjual di loka pasar: "Transfer langsung ke rekening saya saja, di luar aplikasi, supaya dapat diskon 20%."', 'P', 'Penjual meminta pembayaran di luar sistem loka pasar dengan iming-iming diskon. Bayar hanya lewat sistem resmi, supaya uang tertahan sampai barang diterima.'],
+  ['5', 'Penjual di loka pasar: "Transfer langsung ke rekening saya saja di luar aplikasi supaya dapat diskon 20%."', 'P', 'Penjual meminta pembayaran di luar sistem loka pasar dengan iming-iming diskon. Bayar hanya lewat sistem resmi supaya uang tertahan sampai barang diterima.'],
 ];
 export const AUTH = [['1', 'Kode lewat SMS', 'R'], ['2', 'Aplikasi autentikator', 'P'], ['3', 'Kunci keamanan fisik', 'S'], ['4', 'Biometrik (sidik jari atau wajah)', 'Q']];
-export const AUTH_TEXT = { P: 'Kode 6 angka dibuat di ponsel setiap 30 detik dan bisa dipakai tanpa sinyal', Q: 'Mudah dan cepat, tetapi tidak bisa diganti jika bocor, sehingga sebaiknya tetap digabung dengan PIN', R: 'Kode dikirim operator seluler, tetapi penipu bisa membajak nomor dengan kartu SIM pengganti', S: 'Benda kecil yang dicolokkan atau ditempelkan ke perangkat dan hanya mau bekerja di situs asli' };
+export const AUTH_TEXT = { P: 'Kode 6 angka dibuat di ponsel setiap 30 detik dan bisa dipakai tanpa sinyal', Q: 'Mudah dan cepat, tetapi tidak bisa diganti jika bocor sehingga sebaiknya tetap digabung dengan PIN', R: 'Kode dikirim operator seluler, tetapi penipu bisa membajak nomor dengan kartu SIM pengganti', S: 'Benda kecil yang dicolokkan atau ditempelkan ke perangkat dan hanya mau bekerja di situs asli' };
 export const ATTACKS = [['1', 'Data situs lain bocor, dan kata sandimu sama', 'R'], ['2', 'Penyerang mencoba miliaran tebakan pada berkas kata sandi yang dicuri', 'T'], ['3', 'Penelepon mengaku petugas dan meminta kode OTP', 'Q'], ['4', 'Situs palsu yang tampak sama persis dengan situs asli', 'U'], ['5', 'Nomor ponselmu dibajak dengan kartu SIM pengganti', 'P'], ['6', 'Ponselmu hilang dalam keadaan tidak terkunci', 'S']];
 export const DEFENSES = { P: 'Aplikasi autentikator atau kunci fisik, bukan SMS', Q: 'Tidak pernah memberikan kode, lalu menghubungi layanan resmi lewat aplikasi', R: 'Kata sandi berbeda untuk setiap akun, dibuat dan disimpan manajer kata sandi', S: 'Kunci layar, PIN aplikasi, dan mengeluarkan perangkat dari jarak jauh', T: 'Kata sandi panjang dan acak, misalnya frasa sandi lima kata', U: 'Kunci keamanan fisik, atau memeriksa alamat situs sebelum memasukkan apa pun' };
 // [kunci, pengaturan, pilihan[], indeks benar, alasan]
@@ -78,7 +78,7 @@ function makeSim(ctx, { scen, onEnd, choose = true }) {
     for (const L of Object.values(lanes)) L.classList.remove('aktif');
     lanes[a].classList.add('aktif');
     if (flag === 'pilih' && choose) {
-      ctrl.replaceChildren(button('Sekar menyebutkan kodenya', () => { log.append(el('li', null, text)); lanes.K.querySelector('.dl-isi').textContent = `"${toyCode(37, period)}"`; i++; ctx.sound.bad(); step(); }), button('Sekar menutup telepon', () => { log.append(el('li', null, 'Sekar menutup telepon dan menghubungi layanan resmi lewat aplikasi')); ctx.sound.good(); end('aman', 'Serangannya gagal, karena kode tidak pernah diberikan.'); }, 'primary'));
+      ctrl.replaceChildren(button('Sekar menyebutkan kodenya', () => { log.append(el('li', null, text)); lanes.K.querySelector('.dl-isi').textContent = `"${toyCode(37, period)}"`; i++; ctx.sound.bad(); step(); }), button('Sekar menutup telepon', () => { log.append(el('li', null, 'Sekar menutup telepon dan menghubungi layanan resmi lewat aplikasi')); ctx.sound.good(); end('aman', 'Serangannya gagal karena kode tidak pernah diberikan.'); }, 'primary'));
       return;
     }
     log.append(el('li', null, text));
@@ -87,7 +87,7 @@ function makeSim(ctx, { scen, onEnd, choose = true }) {
     i++;
     if (flag === 'bobol') { ctx.sound.bad(); end('bobol', 'Akun dibobol: saldo dipindahkan.'); return; }
     if (flag === 'aman' && i >= steps.length) { end('aman', 'Serangan gagal.'); return; }
-    if (i >= steps.length) { end('aman', 'Serangannya gagal di langkah 4, karena penyerang tidak memiliki kodenya. Kode yang tidak diminta adalah tanda bahaya.'); return; }
+    if (i >= steps.length) { end('aman', 'Serangannya gagal di langkah 4 karena penyerang tidak memiliki kodenya. Kode yang tidak diminta adalah tanda bahaya.'); return; }
     ctrl.replaceChildren(button(`▶ Langkah ${i + 1}`, step, 'primary'));
   }
   ctrl.replaceChildren(button('▶ Langkah 1', step, 'primary'));
@@ -129,7 +129,7 @@ const HEAD33 = {
   drama: ['Drama Pencurian Akun', 'Kode sekali pakai (OTP) dikirim ke ponsel pemilik setiap kali ada yang masuk, jadi kata sandi saja tidak cukup. Jalankan skenario A tanpa OTP dan skenario B dengan OTP, lalu tunjuk langkah tempat serangan B berhenti.'],
   dramaC: ['Penelepon Misterius', 'Di skenario C, penyerang sudah memiliki kata sandi Sekar, lalu menelepon berpura-pura menjadi petugas dan meminta kode OTP. Tentukan apa yang harus dilakukan Sekar, lalu hitung kode sekali pakai mainan.'],
   telepon: ['Telepon Berdering', 'Lima pesan masuk ke ponsel Sekar. Penipu sering memakai hadiah, ancaman, atau desakan waktu. Putuskan apakah setiap pesan asli atau penipuan. Penipuan yang dipercaya akan menguras saldo.'],
-  gembok: ['Pilih Gembok', 'Ada beberapa cara untuk masuk ke akun, yaitu PIN, sidik jari, kode SMS, aplikasi autentikator, dan kunci keamanan fisik. Seret setiap cara ke penjelasannya, lalu susun podium dari yang paling tahan situs palsu.'],
+  gembok: ['Pilih Gembok', 'Ada beberapa cara untuk masuk ke akun, yaitu kode SMS, aplikasi autentikator, kunci keamanan fisik, dan biometrik seperti sidik jari. Seret setiap cara ke penjelasannya, lalu susun podium dari yang paling tahan situs palsu.'],
   benteng: ['Atur Benteng Akun', 'Akun dompet digital Sekar memiliki banyak pengaturan keamanan. Pilih pengaturan yang tepat untuk setiap baris. Setiap pengaturan yang tepat menambah satu bata benteng.'],
   duel1: ['Duel Serangan I', 'Ini duel serangan. Setiap serangan memiliki pertahanan yang tepat. Seret kartu pertahanan ke serangannya sebelum waktunya habis.'],
   duel2: ['Duel Serangan II', 'Tiga serangan lagi datang. Seret pertahanan yang tepat ke setiap serangan sebelum waktunya habis.'],
@@ -210,7 +210,7 @@ function dramaRound(area, ctx, { oops, done }) {
     const list = el('div', { class: 'dl33-langkah' }, SCEN.B.map(([a, t], j) => onTap(el('button', { class: 'dl33-lk', type: 'button', 'data-j': j }, el('b', null, `${j + 1}`), el('span', null, `${ACTORS.find((x) => x[0] === a)[1]} ${t}`)), (e) => {
       if (over) return;
       if (j !== 3) { oops(); shake(e.currentTarget); say(msg, 'bad', j < 3 ? 'Di langkah ini penyerang masih maju.' : 'Serangan sudah berhenti sebelum langkah ini.'); return; }
-      over = true; e.currentTarget.classList.add('on'); ctx.sound.tap(); say(msg, '', 'Jawabannya langkah 4, karena penyerang tidak memiliki kodenya. Kode yang tidak diminta di langkah 5 adalah tanda kata sandi Sekar bocor.'); done();
+      over = true; e.currentTarget.classList.add('on'); ctx.sound.tap(); say(msg, '', 'Jawabannya langkah 4 karena penyerang tidak memiliki kodenya. Kode yang tidak diminta di langkah 5 adalah tanda kata sandi Sekar bocor.'); done();
     })));
     area.replaceChildren(list, msg);
   }

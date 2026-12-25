@@ -15,9 +15,9 @@ export const JOURNEY = [['H', 'Dina mengetik https://osis.sekolah.example/jadwal
 const HOPS = [['hp', 'dns', 'B · tanya DNS'], ['dns', 'hp', 'C · 198.51.100.20'], ['hp', 'web', 'D · buka sambungan aman'], ['web', 'hp', 'D · sertifikat'], ['hp', 'web', 'E · GET /jadwal'], ['web', 'hp', 'F · 200 OK + HTML'], ['hp', 'web', 'G · GET /logo.png, /gaya.css'], ['web', 'hp', 'G · 200 OK ×2']];
 
 export const CODES = { 200: 'OK (berhasil)', 301: 'Pindah permanen', 403: 'Dilarang', 404: 'Tidak ditemukan', 500: 'Kesalahan server' };
-export const EVENTS = [['Dina membuka /jadwal, dan halamannya ada.', 200], ['Dina membuka /pengumuman-lama, padahal halaman itu sudah dipindah ke /pengumuman.', 301], ['Dina salah ketik menjadi /jadwl.', 404], ['Program di server rusak setelah diperbarui, sehingga semua halaman gagal dibuat.', 500], ['Murid yang bukan pengurus mencoba membuka /pengurus.', 403], ['Dina membuka /galeri/pentas.jpg, dan fotonya ada.', 200]];
+export const EVENTS = [['Dina membuka /jadwal, dan halamannya ada.', 200], ['Dina membuka /pengumuman-lama, padahal halaman itu sudah dipindah ke /pengumuman.', 301], ['Dina salah ketik menjadi /jadwl.', 404], ['Program di server rusak setelah diperbarui sehingga semua halaman gagal dibuat.', 500], ['Murid yang bukan pengurus mencoba membuka /pengurus.', 403], ['Dina membuka /galeri/pentas.jpg, dan fotonya ada.', 200]];
 // More events for the quick-fire mode.
-export const MORE_EVENTS = [['Situs perpustakaan pindah ke alamat baru untuk selamanya, dan alamat lama mengarahkan ke sana.', 301], ['Tautan di grup kelas menunjuk ke /pengumuman-2019 yang sudah dihapus.', 404], ['Server basis data OSIS mati, sehingga halaman jadwal gagal dibuat.', 500], ['Murid membuka /pengurus dengan cookie sesi yang sudah kedaluwarsa.', 403], ['Peramban meminta /gaya.css, dan berkasnya ada.', 200], ['Dina berhasil mengirim formulir masuk dengan kata sandi yang benar.', 200], ['Pengunjung membuka /admin yang hanya boleh dibuka pengelola, tanpa masuk.', 403], ['Pembuat situs salah menulis program setelah menambah fitur, sehingga semua halaman error.', 500]];
+export const MORE_EVENTS = [['Situs perpustakaan pindah ke alamat baru untuk selamanya, dan alamat lama mengarahkan ke sana.', 301], ['Tautan di grup kelas menunjuk ke /pengumuman-2019 yang sudah dihapus.', 404], ['Server basis data OSIS mati sehingga halaman jadwal gagal dibuat.', 500], ['Murid membuka /pengurus dengan cookie sesi yang sudah kedaluwarsa.', 403], ['Peramban meminta /gaya.css, dan berkasnya ada.', 200], ['Dina berhasil mengirim formulir masuk dengan kata sandi yang benar.', 200], ['Pengunjung membuka /admin yang hanya boleh dibuka pengelola, tanpa masuk.', 403], ['Pembuat situs salah menulis program setelah menambah fitur sehingga semua halaman error.', 500]];
 
 const PAGES = ['/jadwal', '/pengumuman', '/galeri', '/masuk'];
 // The server's rule book. sessions: Set of valid session codes.
@@ -119,7 +119,7 @@ function stampRound(wrap, ctx, { events, done }) {
       if (code === 404 || code === 500) {
         say(msg, 'info', 'Siapa yang perlu memperbaikinya?');
         fill(tools, [['👧 Peminta atau pembuat tautan', 404], ['🛠️ Pengelola server', 500]].map(([l, w]) => button(l, (ev) => {
-          if (w !== code) { ctx.mistake(); shake(ev?.currentTarget || tools); say(msg, 'bad', code === 404 ? 'Servernya benar, karena alamat yang diminta memang tidak ada.' : 'Peminta tidak berbuat salah.'); return; }
+          if (w !== code) { ctx.mistake(); shake(ev?.currentTarget || tools); say(msg, 'bad', code === 404 ? 'Servernya benar karena alamat yang diminta memang tidak ada.' : 'Peminta tidak berbuat salah.'); return; }
           fill(tools); say(msg, '', code === 404 ? `${code}: peminta memperbaiki alamatnya.` : `${code}: pengelola server memperbaiki programnya.`); next();
         })));
       } else { say(msg, '', `${c} ${CODES[c]}.`); next(); }
@@ -425,7 +425,7 @@ export default {
       if (r === 0) { head('urut', 1); orderRound(wrap, ctx, { done: () => next(3000) }); }
       else if (r === 1) { head('kode', 2); stampRound(wrap, ctx, { events: EVENTS, done: () => next(3000) }); }
       else if (r === 2) { head('estafet', 3); relayRound(wrap, ctx, { goals: GOALS.slice(0, 4), sessions: new Set(), wallet: [], summary: 'Keempat kartu dijawab dengan 200, 301 lalu 200, 404, dan 403.', done: () => next(4000) }); }
-      else if (r === 3) { head('estafet', 3); relayRound(wrap, ctx, { goals: GOALS.slice(4), sessions: new Set(), wallet: [], summary: 'Sesi yang dibatalkan ketika keluar tidak berlaku lagi, meskipun kodenya sudah disalin.', done: () => next(5000) }); }
+      else if (r === 3) { head('estafet', 3); relayRound(wrap, ctx, { goals: GOALS.slice(4), sessions: new Set(), wallet: [], summary: 'Sesi yang dibatalkan ketika keluar tidak berlaku lagi meskipun kodenya sudah disalin.', done: () => next(5000) }); }
       else if (r === 4) { head('sesi', 4); sessionGuess(wrap, ctx, { done: () => next(6000) }); }
       else if (r === 5) { head('sadap', 5); sniffGame(wrap, ctx, { done: () => next(6400) }); }
       else if (r === 6) { head('galeri', 6); galleryRace(wrap, ctx, { done: () => next(6000) }); }

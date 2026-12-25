@@ -43,7 +43,7 @@ const JENIS = ['bug', 'perubahan data', 'keputusan pemilik', 'fitur baru'];
 const MASUKAN = [
   { id: 'M1', dari: 'Rahmat', t: 'Saya menandai pesanan nomor 3 sudah dikirim, tetapi yang berubah malah pesanan nomor 4. Waktu saya menandai nomor 4, aplikasinya berhenti dengan pesan error.', jenis: 'bug', versi: '1.0.1' },
   { id: 'M2', dari: 'Bu Wartini', t: 'Harga keripik tempe naik menjadi Rp13.000 mulai besok.', jenis: 'perubahan data', versi: '1.0.1, setelah cara menyimpan harga diperbaiki' },
-  { id: 'M3', dari: 'Bu Lina', t: 'Pesanan saya 9 bungkus tidak dapat harga grosir, padahal saya langganan.', jenis: 'keputusan pemilik', versi: 'belum ada perubahan kode sebelum Bu Wartini memutuskan' },
+  { id: 'M3', dari: 'Bu Lina', t: 'Pesanan saya yang berisi 9 bungkus tidak mendapat harga grosir walaupun saya pelanggan tetap.', jenis: 'keputusan pemilik', versi: 'belum ada perubahan kode sebelum Bu Wartini memutuskan' },
   { id: 'M4', dari: 'Bu Wartini', t: 'Saya ingin tahu berapa bungkus tiap rasa yang harus digoreng untuk pesanan yang belum dikirim.', jenis: 'fitur baru', versi: '1.1.0' },
 ];
 const MASUKAN_LAIN = [
@@ -63,7 +63,7 @@ const KUTU = '🐜 Si Kutu Batas'; const ALAMAT = '📮 Si Salah Alamat';
 const HEAD57 = {
   wartini: ['Wawancara Bu Wartini', 'Bu Wartini pemilik usaha keripik yang mencatat pesanan di buku tulis. Sebelum membuat aplikasi, tim pengembang harus memahami masalahnya. Ajukan pertanyaan terbuka, lalu pilah jawabannya menjadi masalah, kebutuhan, dan batasan.', KUTU, 'Tanya saja "mau aplikasi?", pasti dijawab ya!'],
   dua: ['Wawancara Rahmat dan Bu Lina', 'Persona adalah gambaran pengguna nyata. Selain pemilik usaha, ada Rahmat si pengantar dan Bu Lina pemilik warung pelanggan. Gali masalah, kebutuhan, dan batasan mereka lewat pertanyaan yang tepat.', KUTU, 'Pengguna lain tidak penting.'],
-  cerita: ['Kartu Cerita', 'Cerita pengguna menulis kebutuhan dengan pola "sebagai siapa, saya ingin apa, supaya apa". Prioritas menentukan mana yang Harus ada di rilis pertama dan mana yang bisa menunggu. Susun ceritanya, lalu tempel prioritasnya.', KUTU, 'Kerjakan semua fitur sekaligus!'],
+  cerita: ['Kartu Cerita', 'Cerita pengguna menulis kebutuhan dengan pola "sebagai siapa, saya ingin apa supaya apa". Prioritas menentukan mana yang Harus ada di rilis pertama dan mana yang bisa menunggu. Susun ceritanya, lalu tempel prioritasnya.', KUTU, 'Kerjakan semua fitur sekaligus!'],
   grosir: ['Keanehan Grosir', 'Menurut aturan Bu Wartini, pesanan 10 bungkus atau lebih dipotong Rp2.000 untuk setiap bungkus. Aturan ini membuat keanehan di batas 10. Cari dua pesanan berurutan, dan pesanan yang lebih banyak justru lebih murah.', KUTU, 'Aku tinggal tepat di angka 10.'],
   cetak: ['Cetak Biru Data', 'Cetak biru data menentukan fungsi dan data yang dibutuhkan setiap cerita Harus. Pasang kartu fungsi ke cerita yang dilayaninya, lalu buktikan mengapa setiap pesanan perlu nomor, bukan hanya nama pelanggan.', ALAMAT, 'Nama pelanggan sudah cukup sebagai alamat.'],
   program: ['Pemrogram lawan Penguji', 'Satu pemain menjadi pemrogram yang menyusun fungsi total untuk menghitung harga pesanan. Pemain lain menjadi penguji yang menulis harapan uji U1–U6 dari aturan harga saja, tanpa melihat kode.', KUTU, 'Satu tanda > sudah cukup, kan?'],
@@ -140,12 +140,12 @@ function ceritaRound(area, ctx, { oops, done }) {
   const msg = msg57('Susun cerita pengguna C2 dari tiga potongan.'); const kanan = kol57();
   fill(kanan, tileSlots(ctx, { oops, msg, build: ['Sebagai', ['a', 1], 'saya ingin', ['b', 1], 'supaya', ['c', 1]],
     tiles: [['a', 'Bu Wartini'], ['b', 'total pesanan dihitung otomatis'], ['c', 'harga grosir tidak salah hitung'], ['x', 'tombol berwarna merah', 'Cerita pengguna menyebut kebutuhan, bukan tampilan.'], ['y', 'tim pengembang', 'Cerita ditulis dari sudut pandang pengguna.']],
-    order: 'Sebagai siapa, ingin apa, supaya apa.', onFull: () => {
+    order: 'Sebagai siapa, ingin apa supaya apa.', onFull: () => {
       say(msg, 'info', 'Kriteria penerimaan C2: 9 bungkus balado Rp135.000, 10 bungkus Rp130.000. Sekarang tempel prioritas rilis 1.0.0.');
       const C = [['c2', 'C2 total otomatis', 'harus'], ['c3', 'C3 daftar belum lunas', 'harus'], ['c4', 'C4 belum dikirim dan menandai', 'harus'], ['c5', 'C5 rekap per rasa', 'sebaiknya'], ['c7', 'C7 total Bu Lina', 'bisa'], ['c8', 'Pelanggan memesan sendiri', 'tidak']];
       const why = { harus: 'Tanpa cerita ini aplikasi belum bisa menggantikan buku.', sebaiknya: 'Membantu, tetapi buku masih bisa dipakai tanpa fitur ini dulu.', bisa: 'Sudah tercakup sebagian oleh daftar belum lunas.', tidak: 'Fitur besar yang belum diminta pemilik.' };
       fill(kanan, pilah57(ctx, { oops, msg, kolom: [['harus', '🔴 Harus'], ['sebaiknya', '🟠 Sebaiknya'], ['bisa', '🟢 Bisa'], ['tidak', '⚪ Tidak sekarang']], kartu: C.map(([id, t, w]) => ({ id, t, want: w, why: `Belum tepat. ${why[w]}` })),
-        onDone: () => { say(msg, '', 'Rilis 1.0.0 hanya berisi cerita Harus, supaya cepat dipakai dan masukan nyata datang lebih awal.'); done(); } }));
+        onDone: () => { say(msg, '', 'Rilis 1.0.0 hanya berisi cerita Harus supaya cepat dipakai dan masukan nyata datang lebih awal.'); done(); } }));
     } }));
   area.append(dua57(kol57(el('div', { class: 'dr57-persona' }, '📇 Kartu cerita'), codeView(['Kebutuhan nonfungsional:', '• tulisan besar, sedikit tombol', '• dipakai di ponsel', '• data tidak boleh hilang'])), kanan), msg);
 }
@@ -166,7 +166,7 @@ function grosirRound(area, ctx, { oops, done }) {
       if (harga(l) >= harga(k)) { oops(); say(msg, 'bad', `${l} bungkus tidak lebih murah daripada ${k}. Cari di sekitar batas grosir.`); return; }
       say(msg, 'info', `${l} bungkus ${rp(harga(l))} lebih murah daripada ${k} bungkus ${rp(harga(k))}! Siapa yang berhak memutuskan aturannya?`);
       kanan.append(fillBoard(ctx, { oops, msg, view: rowsView([['yang memutuskan: ', '_']]), chips: ['Bu Wartini', 'tim pengembang', 'Bu Lina'], want: ['Bu Wartini'], hints: ['Aturan harga adalah keputusan pemilik usaha. Tim memberi tahu akibatnya.'],
-        done: () => { say(msg, '', 'Kode yang benar mengikuti aturan, meskipun aturannya aneh. Tim melaporkan keanehannya, dan pemilik usaha yang memutuskan.'); done(); } }));
+        done: () => { say(msg, '', 'Kode yang benar mengikuti aturan meskipun aturannya aneh. Tim melaporkan keanehannya, dan pemilik usaha yang memutuskan.'); done(); } }));
     })), log);
   draw();
   area.append(dua57(kol57(codeView(['HARGA = {"balado": 15000, …}', 'GROSIR_MIN = 10', 'POTONGAN = 2000'])), kanan), msg);
@@ -196,7 +196,7 @@ function programRound(area, ctx, { oops, done }) {
   const msg = msg57('Pemrogram, susun isi fungsi total(isi). Awas, ada tiga kartu pengecoh.'); const kiri = kol57(); const kanan = kol57();
   fill(kiri, el('small', { class: 'dr57-judul' }, 'def total(isi):'), tileSlots(ctx, { oops, msg, build: ['  jumlah = 0', '  banyak = 0', ['f', 1], ['j', 2], ['b', 2], ['g', 1], ['p', 2], '  return jumlah'],
     tiles: [['f', 'for rasa in isi:'], ['j', 'jumlah = jumlah + HARGA[rasa] * isi[rasa]'], ['b', 'banyak = banyak + isi[rasa]'], ['g', 'if banyak >= GROSIR_MIN:'], ['p', 'jumlah = jumlah - POTONGAN * banyak'],
-      ['x1', 'banyak = banyak + 1', 'Grosir menghitung bungkus, bukan rasa.'], ['x2', 'if banyak > GROSIR_MIN:', 'Tepat 10 bungkus juga grosir, karena syaratnya paling sedikit 10.'], ['x3', 'jumlah = jumlah - POTONGAN', 'Potongan berlaku untuk setiap bungkus.']],
+      ['x1', 'banyak = banyak + 1', 'Grosir menghitung bungkus, bukan rasa.'], ['x2', 'if banyak > GROSIR_MIN:', 'Tepat 10 bungkus juga grosir karena syaratnya paling sedikit 10.'], ['x3', 'jumlah = jumlah - POTONGAN', 'Potongan berlaku untuk setiap bungkus.']],
     order: 'Ulangi setiap rasa dulu, lalu periksa grosir setelah perulangan.', onFull: penguji }));
   function penguji() {
     kiri.hidden = true; say(msg, 'info', 'Kodenya disembunyikan. Penguji, tulis harapan U1–U6 dari aturan Bu Wartini, tanpa melihat kode.');
@@ -252,7 +252,7 @@ function buruRound57(area, ctx, { oops, done }) {
   area.append(dua57(kiri, kanan), msg);
 }
 
-const PENDEK57 = { M1: 'tandai nomor 3, yang berubah nomor 4; tandai nomor 4, aplikasinya error.', M2: 'harga tempe naik jadi Rp13.000 mulai besok.', M3: '9 bungkus saya tidak dapat harga grosir, padahal saya langganan.', M4: 'ingin tahu berapa bungkus tiap rasa yang harus digoreng.' };
+const PENDEK57 = { M1: 'tandai nomor 3, yang berubah nomor 4; tandai nomor 4, aplikasinya error.', M2: 'harga tempe naik jadi Rp13.000 mulai besok.', M3: '9 bungkus saya tidak mendapat harga grosir walaupun saya pelanggan tetap.', M4: 'ingin tahu berapa bungkus tiap rasa yang harus digoreng.' };
 // Misi 6: triage feedback after release 1.0.0, then choose the next versions.
 function rilisRound(area, ctx, { oops, done }) {
   const msg = msg57('Rilis 1.0.0 sudah dipakai seminggu. Pilah setiap masukan ke tumpukannya.'); const kanan = kol57();
@@ -281,7 +281,7 @@ function bosRound57(area, ctx, { oops, done }) {
       dikirim[3] = true; tahap = 1; ctx.sound.tap(); drawKartu(); say(msg, 'info', 'Pesanan nomor 4 yang berubah! Sekarang tandai_dikirim(pesanan, 4). Apa yang terjadi?'); return;
     }
     if (tahap === 1) {
-      if (x !== 'galat') { oops(); say(msg, 'bad', 'Posisi 4 tidak ada, karena daftar hanya memiliki posisi 0–3.'); return; }
+      if (x !== 'galat') { oops(); say(msg, 'bad', 'Posisi 4 tidak ada karena daftar hanya memiliki posisi 0–3.'); return; }
       tahap = 2; ctx.sound.tap(); drawKartu(); say(msg, 'info', 'IndexError: list index out of range. Pasang perbaikannya, yaitu mencari pesanan dengan nomor yang sama.');
       fill(kanan, tileSlots(ctx, { oops, msg, build: ['def tandai_dikirim(daftar, no):', ['a', 1], ['b', 2], ['c', 3], '      return True', '  return False'],
         tiles: [['a', 'for p in daftar:'], ['b', 'if p["no"] == no:'], ['c', 'p["dikirim"] = True'], ['x', 'daftar[no]["dikirim"] = True', 'Itu kode lama yang memakai posisi, bukan nomor.']],

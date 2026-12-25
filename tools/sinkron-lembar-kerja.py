@@ -19,12 +19,36 @@ KAT = {'coding': 'coding', 'computational thinking': 'ct', 'literasi digital & k
 
 
 def inline(text):
+    """Markdown tebal, miring, dan kode menjadi HTML, termasuk yang bersarang (**jenis *error***)."""
     t = html.escape(text, quote=False)
-    t = re.sub(r'\*\*\*(.+?)\*\*\*', r'<b><i>\1</i></b>', t)
-    t = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', t)
-    t = re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])', r'<i>\1</i>', t)
-    t = re.sub(r'`([^`]+)`', r'<code>\1</code>', t)
-    return t
+    keluar, tumpuk = [], []
+    for bagian in re.split(r'(`[^`]+`)', t):
+        if bagian.startswith('`') and len(bagian) > 2:
+            keluar.append(f'<code>{bagian[1:-1]}</code>')
+            continue
+        posisi = 0
+        for m in re.finditer(r'\*{1,3}', bagian):
+            keluar.append(bagian[posisi:m.start()])
+            posisi = m.end()
+            sebelum = keluar[-1][-1:] or (keluar[-2][-1:] if len(keluar) > 1 else '')
+            sesudah, n = bagian[m.end():m.end() + 1], len(m.group())
+            if sesudah.strip() != sesudah and (not sebelum or sebelum.isspace()):
+                keluar.append(m.group())
+            elif not sebelum or sebelum.isspace() or (sebelum in '("[/-' and (sesudah.isalnum() or not tumpuk)):
+                for tag, lebar in (('b', 2), ('i', 1)):
+                    if n >= lebar:
+                        keluar.append(f'<{tag}>')
+                        tumpuk.append(tag)
+                        n -= lebar
+            else:
+                while n and tumpuk and n >= (2 if tumpuk[-1] == 'b' else 1):
+                    n -= 2 if tumpuk[-1] == 'b' else 1
+                    keluar.append(f'</{tumpuk.pop()}>')
+                keluar.append('*' * n)
+        keluar.append(bagian[posisi:])
+    if tumpuk:
+        sys.exit(f'Tanda bintang tidak berpasangan: {text[:120]}')
+    return ''.join(keluar)
 
 
 def kategori(cell):
@@ -48,6 +72,23 @@ def untuk_web(t):
     return t
 
 
+# Paragraf penutup pengantar SMA di buku menceritakan permainan dengan kartu,
+# benang, dan tim lain di kelas. Layar tidak selalu memilikinya, jadi kalimat
+# yang berbeda diganti di sini. Setiap teks lama harus ada tepat satu kali
+# supaya perubahan di buku tidak terlewat tanpa ketahuan.
+GANTI = json.loads((pathlib.Path(__file__).resolve().parent / 'pengantar-web.json').read_text(encoding='utf-8'))
+
+
+def sesuaikan(id, paras):
+    if id.startswith('sma-'):
+        paras = [re.sub(r'\bDalam (?:lima|enam|tujuh) misi,', 'Dalam permainan ini,', p) for p in paras]
+    for lama, baru in GANTI.get(id, []):
+        if sum(p.count(lama) for p in paras) != 1:
+            sys.exit(f'{id}: teks ini tidak ada tepat satu kali di pengantar, perbarui tools/pengantar-web.json: {lama}')
+        paras = [p.replace(lama, baru) for p in paras]
+    return paras
+
+
 intro, kat, extra = {}, {}, set()
 for line in (root / 'kategori.md').read_text(encoding='utf-8').splitlines():
     m = re.match(r'\|\s*`([a-z]+-\d+-[a-z0-9-]+)`[^|]*\|[^|]*\|([^|]*)\|', line)
@@ -60,7 +101,7 @@ for f in sorted((root / 'lembar-kerja').glob('*.md')):
     m = re.search(r'<!-- pengantar -->\s*\n(.*?)\n\s*<!-- /pengantar -->', text, re.S)
     if m:
         paras = [p.strip() for p in re.split(r'\n\s*\n', m.group(1)) if p.strip()]
-        intro[f.stem] = [untuk_web(inline(' '.join(l.strip().lstrip('> ').strip() for l in p.splitlines()))) for p in paras]
+        intro[f.stem] = sesuaikan(f.stem, [untuk_web(inline(' '.join(l.strip().lstrip('> ').strip() for l in p.splitlines()))) for p in paras])
     m = re.search(r'^\|\s*\*\*Kategori\*\*\s*\|([^|]*)\|', text, re.M)
     if m and kategori(re.sub(r'(?i)[·,;+]?\s*pengayaan', '', m.group(1))):
         kat[f.stem] = kategori(re.sub(r'(?i)[·,;+]?\s*pengayaan', '', m.group(1)))

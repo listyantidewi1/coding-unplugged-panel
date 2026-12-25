@@ -158,15 +158,15 @@ function verifyRound(wrap, ctx, { map: m, props, done }) {
     if (lit.has(v)) { ctx.mistake(); shake(box); const by = p.t.filter((t) => m.area(t).includes(v)); say(msg, 'bad', `${v} dilayani menara ${by.join(', ')}.`); return; }
     marks.push(v); ctx.sound.tap(); draw();
     const dark = m.ids.filter((x) => !lit.has(x));
-    if (marks.length === dark.length) finish(`Usulannya tidak sah, karena ${dark.join(', ')} masih gelap. Untuk memeriksanya, ${m.ids.length} desa cukup dilihat satu kali.`);
+    if (marks.length === dark.length) finish(`Usulannya tidak sah karena ${dark.join(', ')} masih gelap. Untuk memeriksanya, ${m.ids.length} desa cukup dilihat satu kali.`);
     else say(msg, 'info', `${v} gelap. Ada lagi?`);
   });
   fill(tools, button('✓ Sah, semua menyala', () => {
     if (wait) return;
     const p = props[n];
     const dark = m.ids.filter((x) => !served(m, p.t).has(x));
-    if (dark.length) { ctx.mistake(); shake(box); say(msg, 'bad', 'Belum sah, karena masih ada desa yang gelap.'); return; }
-    finish(`Usulannya sah, karena ${p.t.length} menara menyalakan semua ${m.ids.length} desa.`);
+    if (dark.length) { ctx.mistake(); shake(box); say(msg, 'bad', 'Belum sah karena masih ada desa yang gelap.'); return; }
+    finish(`Usulannya sah karena ${p.t.length} menara menyalakan semua ${m.ids.length} desa.`);
   }, 'primary'));
   wrap.append(card, box, tools, msg);
   say(msg, 'info', 'Ketuk setiap desa yang masih gelap, atau nyatakan bahwa usulannya sah.');
@@ -191,7 +191,7 @@ function robotRound14(wrap, ctx, { map: m, done }) {
       if (!all) { say(msg, 'info', `Menara ke-${towers.length} di ${s.v} menyalakan ${s.nw.join(', ')}. Yang masih gelap adalah ${s.left.join(', ')}.`); return; }
       b.done = true;
       const k = best(m).k;
-      say(msg, '', `Robot memakai ${towers.length} menara (${towers.join(', ')}).${towers.length > k ? ` Padahal yang paling sedikit ${k}, karena robot tidak pernah memikirkan ulang pilihannya.` : ''}`);
+      say(msg, '', `Robot memakai ${towers.length} menara (${towers.join(', ')}).${towers.length > k ? ` Padahal yang paling sedikit ${k} karena robot tidak pernah memikirkan ulang pilihannya.` : ''}`);
       done();
     },
   });

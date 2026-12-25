@@ -228,7 +228,7 @@ function pustakaRound(area, ctx, { oops, done }) {
     cards: [['celah keamanan baru tidak ditambal', 'update', 'Siapa yang menambal celah jika library-nya tidak pernah diperbarui?'], ['cara pakai harus ditebak', 'dok', 'Tanpa dokumentasi, fungsi dan argumennya harus ditebak.'], ['izin pakai dan jual tidak jelas', 'lis', 'Izin pakai diatur oleh lisensi.'], ['bug yang dilaporkan dibiarkan', 'lapor', 'Laporan yang tidak dijawab berarti bug tidak diperbaiki.'], ['terlalu banyak pengguna', null, 'Justru pengguna yang sedikit (40 proyek) menjadi tanda bahaya. Kartu ini bukan risiko.']],
     done: () => { say(msg, 'info', 'Empat risiko sudah ditemukan. Sekarang bandingkan dengan Library B.');
       fill(box, dua52(tabelPustaka(), fillBoard(ctx, { oops, msg, view: rowsView([['antara A dan B: ', '_'], ['untuk kalender pasaran: ', '_']]), chips: ['Library B', 'Library A', 'datetime bawaan', 'tulis sendiri seperti Rudi'], want: ['Library B', 'datetime bawaan'],
-        hints: ['Dirawat, terdokumentasi, berlisensi jelas.', 'Library default Python sudah cukup, karena pasaran hanya perlu sisa bagi.'], done: () => { say(msg, '', 'Pakai library yang dirawat dan jelas lisensinya. Jika library default sudah cukup, tidak perlu menambah library.'); done(); } }))); } }));
+        hints: ['Dirawat, terdokumentasi, berlisensi jelas.', 'Library default Python sudah cukup karena pasaran hanya perlu sisa bagi.'], done: () => { say(msg, '', 'Pakai library yang dirawat dan jelas lisensinya. Jika library default sudah cukup, tidak perlu menambah library.'); done(); } }))); } }));
   area.append(box, msg);
 }
 
