@@ -54,7 +54,7 @@ export function scene1(ai) {
   ${faces.join('')}`;
 }
 export function scene2(ai) {
-  const sign = ai ? 'JMEBTAN SKUAMKER' : 'JEMBATAN SUKAMEKAR';
+  const sign = ai ? 'JMBEATNA SUKHAARMU' : 'JEMBATAN SUKAHARUM';
   const earL = '<circle cx="121" cy="138" r="5" fill="#facc15" stroke="#a16207"/>';
   const earR = ai ? '<polygon points="179,131 186,144 172,144" fill="#facc15" stroke="#a16207"/>' : '<circle cx="179" cy="138" r="5" fill="#facc15" stroke="#a16207"/>';
   const rails = ai
@@ -163,7 +163,7 @@ export default {
       const next = () => { if (!solved) { solved = true; if (ctx.solved()) setTimeout(render, 2400); } };
       const ask = (prompt, opts, columns = 1, subject = null, onRight = next) => choice(wrap, { prompt, subject, ctx, shuffle: true, onRight, columns, options: opts.map(([l, correct]) => ({ label: String(l), correct })) });
       const then = (fn) => () => { wrap.replaceChildren(); fn(); };
-      if (r === 0) pairRound(wrap, ctx, { pair: flip1 ? ['B', 'A'] : ['A', 'B'], ai: 'B', title: 'Pasangan 1, lomba panjat pinang di Desa Sukamekar', done: next });
+      if (r === 0) pairRound(wrap, ctx, { pair: flip1 ? ['B', 'A'] : ['A', 'B'], ai: 'B', title: 'Pasangan 1, lomba panjat pinang di Desa Sukaharum', done: next });
       else if (r === 1) pairRound(wrap, ctx, { pair: flip2 ? ['D', 'C'] : ['C', 'D'], ai: 'D', title: 'Pasangan 2: Bu Kepala Desa meresmikan jembatan', done: next });
       else if (r === 2) ask('"BARU SAJA!! Harimau lepas di Pasar Wanaloka, jangan keluar rumah!!" Kamu tidak menemukan kejanggalan. Apakah gambar ini pasti asli?', [['Belum tentu, karena gambar buatan KA bisa sangat meyakinkan, dan gambar asli bisa diberi keterangan palsu', true], ['Pasti asli, karena tidak ada kejanggalan'], ['Pasti palsu, karena harimau tidak mungkin ke pasar'], ['Pasti asli, karena banyak yang membagikan']], 1, picture('E', { caption: '@infoviral_terkini' }),
         then(() => ask('Apa yang perlu diperiksa sebelum percaya atau membagikannya?', [['Siapa pengunggah pertamanya, apakah akun resmi atau media pers memberitakannya, kapan dan di mana gambar itu dibuat, serta hasil pencarian gambar terbalik', true], ['Jumlah suka dan komentar'], ['Apakah gambarnya tajam dan berwarna'], ['Tidak ada, karena gambarnya dibagikan dulu supaya orang waspada']])));

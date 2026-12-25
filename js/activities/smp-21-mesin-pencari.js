@@ -7,11 +7,11 @@ import { el, onTap, button } from '../core/util.js';
 import { choice } from '../core/kit.js';
 
 export const PAGES = [
-  { id: 'H1', title: 'Pantai Tanjung Wangi', body: 'Pantai Tanjung Wangi cocok untuk liburan keluarga. Tiket masuknya murah. Di tepi pantai ada warung sate ikan.', links: ['H4', 'H8'] },
+  { id: 'H1', title: 'Pantai Tanjung Camar', body: 'Pantai Tanjung Camar cocok untuk liburan keluarga. Tiket masuknya murah. Di tepi pantai ada warung sate ikan.', links: ['H4', 'H8'] },
   { id: 'H2', title: 'Air Terjun Lembah Kabut', body: 'Air terjun setinggi 40 meter di tengah hutan pinus. Tiketnya murah, tetapi jalan setapaknya licin dan kurang cocok untuk anak kecil.', links: ['H8'] },
   { id: 'H3', title: 'Museum Batik Wanaloka', body: 'Museum ini menyimpan ratusan kain batik dan menceritakan sejarah batik Wanaloka. Pengunjung bisa belajar membatik bersama keluarga.', links: ['H5', 'H8'] },
   { id: 'H4', title: 'Kuliner Malam Alun-Alun', body: 'Pusat kuliner dengan sate kambing, sate ayam, dan wedang jahe. Harganya murah dan tempatnya ramai oleh keluarga.', links: ['H1'] },
-  { id: 'H5', title: 'Kampung Batik Kali Sari', body: 'Kampung para perajin batik. Pengunjung bisa membeli batik tulis langsung dari perajin dan melihat cara membatik.', links: ['H3'] },
+  { id: 'H5', title: 'Kampung Batik Kali Canting', body: 'Kampung para perajin batik. Pengunjung bisa membeli batik tulis langsung dari perajin dan melihat cara membatik.', links: ['H3'] },
   { id: 'H6', title: 'Blog Promo: Pantai Paling Keren!!!', body: 'Pantai terbaik! Pantai termurah! Klik di sini untuk promo pantai murah murah murah!', links: [] },
   { id: 'H7', title: 'Paralayang Bukit Angin', body: 'Rasakan serunya terjun dari bukit dengan parasut paralayang. Bawa air minum dan topi, karena puncak bukit sangat panas.', links: ['H8'] },
   { id: 'H8', title: 'Peta Wisata Wanaloka (situs resmi)', body: 'Daftar tempat wisata: pantai, air terjun, museum, kampung batik, dan pusat kuliner, lengkap dengan jam buka dan harga tiket. Pengumuman 1 Oktober: Air Terjun Lembah Kabut ditutup sementara untuk perbaikan jalan.', links: ['H1', 'H2', 'H3', 'H4', 'H5'] },
