@@ -46,7 +46,7 @@ function seqTracer(lines, seq, o = {}) {
 
 export default {
   id: 'smp-37-simulasi-dadu',
-  title: 'Simulasi Dadu',
+  title: 'Simulasi Dadu dan Bilangan Acak',
   topic: 'Simulasi dengan bilangan acak: dua dadu, array pencacah, peluang, deret acak tetap untuk menguji, ukuran array, dan benih',
   jenjang: 'smp',
   age: '13–15 th',

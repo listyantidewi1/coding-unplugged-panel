@@ -28,7 +28,7 @@ export const CARDS = {
   konteks: { label: 'Konteks', opts: { none: '(tanpa konteks)', kelas: 'Ini untuk murid kelas 8 yang baru pertama kali mendengar tentang pasar itu.', kutipan: 'Ini untuk murid kelas 8. Ini kutipan buku Sejarah Kabupaten Wanaloka halaman 12: "…"' } },
   batasan: { label: 'Batasan', opts: { none: '(tanpa batasan)', kata: 'Paling banyak 80 kata.', ketat: 'Pakai hanya informasi dari kutipan itu. Jika ada yang tidak tercantum, tulis "tidak ada di sumber". Paling banyak 80 kata.' } },
 };
-export const PRIVATE = { none: '(tanpa catatan)', nama: 'Namaku Nadia Putri Lestari, kelas 8C SMP Negeri 5 Wanaloka.', hp: 'Kalau sudah, kirim ke nomorku 0812-3456-7890.' };
+export const PRIVATE = { none: '(tanpa catatan)', nama: 'Namaku Nadia Putri Lestari, kelas 9C SMP Negeri 5 Wanaloka.', hp: 'Kalau sudah, kirim ke nomorku 08xx-xxxx-xxxx.' };
 export const MASK = { nama: 'Namaku [NAMA], kelas [KELAS] [SEKOLAH].', hp: 'Kalau sudah, kirim ke nomorku [NOMOR].' };
 
 const TRUE_FACTS = ['Pasar Wanaloka dibangun tahun 1921 atas prakarsa para pedagang setempat yang dipimpin Haji Umar Said.', 'Tahun 1948, pasar menjadi dapur umum bagi para pejuang.', 'Pasar lama terbakar pada 1987.', 'Pasar dibangun kembali pada 1990.', 'Sejak 2015, pasar menjadi tempat Festival Kuliner Wanaloka setiap Juli.'];

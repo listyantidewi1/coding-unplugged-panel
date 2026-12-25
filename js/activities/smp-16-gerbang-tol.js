@@ -44,8 +44,8 @@ export function differ(m1, m2, max = 8) {
 }
 
 // State diagram: circles at positions, curved arrows with event labels.
-const TOLL_POS = { MENUNGGU: [14, 50], MEMERIKSA: [50, 16], 'SALDO KURANG': [86, 50], TERBUKA: [50, 84] };
-const TOLL_EDGES = [['MENUNGGU', 'MEMERIKSA', 'kartu', 0], ['MEMERIKSA', 'TERBUKA', 'cukup', 0], ['MEMERIKSA', 'SALDO KURANG', 'kurang', 7], ['SALDO KURANG', 'MEMERIKSA', 'kartu', 7], ['SALDO KURANG', 'MENUNGGU', 'batal', -10], ['TERBUKA', 'MENUNGGU', 'lewat', 0], ['MEMERIKSA', 'MENUNGGU', 'waktu habis', 9]];
+const TOLL_POS = { MENUNGGU: [14, 50], MEMERIKSA: [86, 50], 'SALDO KURANG': [50, 84], TERBUKA: [50, 16] };
+const TOLL_EDGES = [['MENUNGGU', 'MEMERIKSA', 'kartu', -7], ['MEMERIKSA', 'TERBUKA', 'cukup', 0], ['MEMERIKSA', 'SALDO KURANG', 'kurang', 7], ['SALDO KURANG', 'MEMERIKSA', 'kartu', 7], ['SALDO KURANG', 'MENUNGGU', 'batal', 0], ['TERBUKA', 'MENUNGGU', 'lewat', 0], ['MEMERIKSA', 'MENUNGGU', 'waktu habis', -7]];
 function diagram(pos, edges, { at = null, flash = null } = {}) {
   const R = 11;
   const arrows = edges.map(([a, b, label, bend]) => {

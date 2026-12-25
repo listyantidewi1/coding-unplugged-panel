@@ -1,6 +1,6 @@
 // Komputer dari Kertas — SMP (13–15 tahun), cara kerja CPU dan memori.
 // A 16-box memory holds both instructions and numbers. The CPU repeats
-// fetch, PC + 1, execute; a number or an empty box at PC is GALAT. Pupils
+// fetch, PC + 1, execute; a number or an empty box at PC is ERROR. Pupils
 // trace programs, write their own, and see data overwrite the program.
 
 import { el, onTap, button, shake, makeRng, newSeed } from '../core/util.js';
@@ -27,7 +27,7 @@ export function step(st) {
   const c = st.mem[pc];
   st.changed = null;
   st.steps++;
-  if (!c || typeof c !== 'object') { st.halted = true; st.galat = true; st.out.push('GALAT'); return { pc, ins: text(c) || '(kosong)' }; }
+  if (!c || typeof c !== 'object') { st.halted = true; st.galat = true; st.out.push('ERROR'); return { pc, ins: text(c) || '(kosong)' }; }
   st.PC = (pc + 1) % 16;
   const v = (x) => (typeof st.mem[x] === 'number' ? st.mem[x] : 0);
   switch (c.op) {

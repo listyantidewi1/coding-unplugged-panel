@@ -45,7 +45,7 @@ function tabTracer(lines, harga, o = {}) {
 
 export default {
   id: 'smp-29-target-tabungan',
-  title: 'Target Tabungan Sepeda',
+  title: 'Menabung untuk Sepeda',
   topic: 'Perulangan SELAMA: syarat berhenti, perulangan yang tidak pernah berhenti, kesalahan selisih satu, serta pilihan UNTUK atau SELAMA',
   jenjang: 'smp',
   age: '13–15 th',

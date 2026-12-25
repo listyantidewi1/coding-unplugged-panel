@@ -54,7 +54,7 @@ function lasTracer(lines, data = BAYAR, o = {}) {
 
 export default {
   id: 'smp-28-iuran-kas',
-  title: 'Iuran Kas Kelompok',
+  title: 'Rekap Iuran Kas Kelas',
   topic: 'Perulangan bersarang, pencacah dan akumulator, serta letak nilai awal variabel',
   jenjang: 'smp',
   age: '13–15 th',

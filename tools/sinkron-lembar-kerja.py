@@ -42,8 +42,9 @@ for f in (root / 'lembar-kerja').glob('*.md'):
 
 
 def untuk_web(t):
-    t = re.sub(r'<code>([a-z]+-\d+-[a-z0-9-]+)</code>', lambda m: f'aktivitas <i>{TITLES.get(m.group(1), m.group(1))}</i>', t)
+    t = re.sub(r'(\b[Aa]ktivitas )?<code>([a-z]+-\d+-[a-z0-9-]+)</code>', lambda m: f'{m.group(1) or "aktivitas "}<i>{TITLES.get(m.group(2), m.group(2))}</i>', t)
     t = re.sub(r'\b([Dd])i lembar ini\b', r'\1i aktivitas ini', t)
+    t = t.replace(' kebutuhan di bawah ini.', ' kebutuhan.')
     return t
 
 

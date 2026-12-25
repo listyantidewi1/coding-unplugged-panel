@@ -1524,6 +1524,7 @@ button.bit-sel { cursor: pointer; }
 .salam-kode { display: flex; gap: 3cqw; align-items: center; justify-content: center; margin-top: 1cqmin; }
 .salam-kode pre { margin: 0; padding: 0.6em 0.9em; border-radius: 0.8cqmin; background: #0f172a; color: #e2e8f0; font-size: clamp(0.5rem, 2.2cqmin, 1rem); }
 .pasangan { display: grid; grid-template-columns: auto repeat(var(--n), min(6cqw, 7.5cqh)); gap: 0.3cqmin; align-items: center; font-size: clamp(0.5rem, 2.2cqmin, 1rem); }
+@container (max-aspect-ratio: 1/1) { .salaman .salam-kode { flex-direction: column; } }
 .pas-kepala { text-align: center; color: var(--muted); font-weight: 800; padding: 0 0.3em; }
 .pas, .pas-mati { aspect-ratio: 1; border-radius: 0.4cqmin; }
 .pas { font: inherit; font-weight: 900; border: max(2px, 0.35cqmin) solid #94a3b8; background: #fff; cursor: pointer; padding: 0; color: #1e293b; }

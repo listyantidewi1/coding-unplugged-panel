@@ -112,7 +112,7 @@ export default {
   maxPlayers: 4,
   goal: 'Murid menguraikan kebutuhan Bu Sari menjadi fungsi, lalu melengkapi PESAN, BATAL, dan HITUNG_TOTAL. Murid juga menyusun kasus uji dan menemukan empat bug di program Kelompok Kenanga.',
   extraModes: [
-    { id: 'aplikasi', icon: '🍜', label: 'Kerangka dan Aplikasi', desc: 'Pilih isi setiap baris yang kosong, lalu tekan "Coba aplikasi" untuk memakainya seperti di komputer kantin, lengkap dengan tabel stok dan pesanan.', create: createApp },
+    { id: 'aplikasi', icon: '🍜', label: 'Kerangka dan Aplikasi', desc: 'Pilih isi setiap baris yang kosong, lalu pakai tombol 2 Pesan, 3 Batal, dan 4 Selesai seperti di komputer kantin, lengkap dengan tabel stok dan pesanan.', create: createApp },
     { id: 'penguji', icon: '🧪', label: 'Penguji', desc: 'Ada 10 kasus uji dan beberapa kasus tambahan. Muat program Kenanga, tekan "Uji semua", tandai baris yang dicurigai, lalu perbaiki dan uji ulang.', create: createTester },
     { id: 'giliran', icon: '🧑‍🤝‍🧑', label: 'Buat dan Uji', desc: 'Satu tim menyusun program dari kerangka, lalu tim lain memilih kasus uji. Penguji mendapat poin untuk bug yang ditemukan, dan pembuat mendapat poin untuk kasus yang lulus.', create: createTeams },
   ],
@@ -163,7 +163,7 @@ function createApp(root, ctx) {
   const prog = () => (ver === 'kenanga' ? kenanga() : ver === 'benar' ? BENAR : kerangka(b));
   const act = (steps) => { if (ver === 'kerangka' && !complete(b)) { msg = 'Isi dulu semua baris yang kosong.'; draw(); return; } const r = exec(prog(), steps, st); if (!r.error) st = { ...st, stok: r.vars.stok, pesanan: r.vars.pesanan }; msg = r.text; ctx.sound[r.error ? 'bad' : 'tap'](); struk = steps[0][0] === 'TOTAL' && !r.error ? st.pesanan.map((p, i) => (p ? `${NAMA[i]} ${p} × ${HARGA[i]} = ${p * HARGA[i]}` : null)).filter(Boolean).concat(`Total bayar: ${r.out[0]}`) : null; draw(); };
   function draw() {
-    wrap.replaceChildren(...[el('p', { class: 'prompt' }, 'Ini adalah kerangka fungsi dan aplikasi. Ketuk fungsi untuk melihat masukan, keluaran, dan array yang diubahnya.'),
+    wrap.replaceChildren(...[el('p', { class: 'prompt' }, 'Pilih isi setiap baris yang kosong di program. Setelah lengkap, coba aplikasinya dengan tombol 2 Pesan, 3 Batal, dan 4 Selesai.'),
       el('div', { class: 'seg' }, [['kerangka', 'kerangka kelompokku'], ['kenanga', 'program Kenanga'], ['benar', 'kunci']].map(([k, t]) => onTap(el('button', { class: `seg-btn ${ver === k ? 'on' : ''}`, type: 'button' }, t), () => { ver = k; st = fresh(); msg = ''; struk = null; draw(); }))),
       el('div', { class: 'kn-dua' },
         el('div', { class: 'kn-kiri' }, ver === 'kerangka' ? blankPicker(b, draw) : null, view(prog(), { cls: 'kn-kecil' })),
